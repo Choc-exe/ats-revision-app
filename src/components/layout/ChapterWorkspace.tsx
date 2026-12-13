@@ -9,6 +9,7 @@ import {
   CheckSquare,
   ChevronRight,
 } from "lucide-react";
+import AiPromptAssistant from "@/components/pedagogy/AiPromptAssistant";
 
 export type ChapterTabId = "cours" | "synthese" | "flashcards" | "qcm";
 
@@ -156,6 +157,15 @@ export default function ChapterWorkspace({
           {qcmNode}
         </div>
       </div>
+
+      {/* Assistant de génération de prompt IA spécialisé par matière et chapitre */}
+      <AiPromptAssistant
+        subjectId={subjectId}
+        subjectTitle={subjectTitle}
+        chapterNumber={chapterNumber}
+        chapterTitle={chapterTitle}
+        activeTab={activeTab}
+      />
     </div>
   );
 }
