@@ -204,13 +204,13 @@ export default function SimulateurFourierPage() {
           </div>
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
-              Laboratoire Numérique Interactif
+              Labo Maths &amp; Python
             </span>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              Séries de Fourier, Parseval & Algorithme de Newton
+              Séries de Fourier &amp; Newton
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Visualisez la synthèse harmonique d'un signal périodique (Maths, Physique, SII) et la convergence quadratique de Newton-Raphson (Python).
+              Synthèse harmonique, Parseval et convergence de Newton-Raphson.
             </p>
           </div>
         </div>

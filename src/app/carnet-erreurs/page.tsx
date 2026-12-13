@@ -54,13 +54,13 @@ export default function CarnetErreursPage() {
           </div>
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-              Méthode de Progression Active
+              Révision Active
             </span>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              Carnet d'Erreurs & Révisions Espacées (SRS)
+              Carnet d&apos;Erreurs &amp; SRS
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Concentrez votre énergie sur les questions qui vous ont mis en échec en Examen Blanc et sur les flashcards arrivées à échéance aujourd'hui.
+              Reprenez vos erreurs de QCM et vos flashcards arrivées à échéance.
             </p>
           </div>
         </div>

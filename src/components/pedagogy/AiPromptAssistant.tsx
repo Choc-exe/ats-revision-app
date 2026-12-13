@@ -7,8 +7,6 @@ import {
   Copy,
   Check,
   Wand2,
-  BookOpen,
-  HelpCircle,
 } from "lucide-react";
 import type { ChapterTabId } from "@/components/layout/ChapterWorkspace";
 
@@ -37,77 +35,71 @@ const SUBJECT_PROFILES: Record<
   }
 > = {
   "physique-chimie": {
-    role: "Professeur Agrégé de Physique-Chimie en classe préparatoire ATS",
+    role: "Professeur Agrégé de Physique-Chimie en prépa ATS",
     guidelines:
-      "Respecte strictement les conventions françaises (convention récepteur/générateur, unités SI, homogénéité des formules, bilans explicites, schémas conceptuels si utile, ordres de grandeur).",
+      "Conventions françaises (récepteur/générateur), unités SI, homogénéité et bilans explicites.",
   },
   mathematiques: {
-    role: "Professeur Agrégé de Mathématiques en classe préparatoire ATS",
+    role: "Professeur Agrégé de Mathématiques en prépa ATS",
     guidelines:
-      "Précise systématiquement les hypothèses des théorèmes utilisés, détaille chaque étape de calcul sans sauter d'intermédiaire, donne l'interprétation géométrique ou intuitive puis un contre-exemple si pertinent.",
+      "Hypothèses des théorèmes explicites, étapes de calcul détaillées, rigueur de rédaction.",
   },
   sii: {
-    role: "Professeur Agrégé de Sciences Industrielles de l'Ingénieur (SII) en prépa ATS",
+    role: "Professeur Agrégé de SII en prépa ATS",
     guidelines:
-      "Utilise les notations normalisées ATS (SLCI, transformée de Laplace p, torseurs avec point de réduction et base de projection, chaînes fonctionnelles, lecture de diagrammes de Bode/SysML).",
+      "Notations ATS (SLCI, Laplace p, torseurs avec point et base, chaînes fonctionnelles).",
   },
   informatique: {
-    role: "Professeur d'Informatique en classe préparatoire ATS",
+    role: "Professeur d'Informatique en prépa ATS",
     guidelines:
-      "Utilise exclusivement du Python impératif conforme au programme ATS (sans bibliothèques exotiques sauf numpy/matplotlib si numérique), précise les préconditions, les invariants de boucle, les cas limites et la complexité.",
+      "Python impératif programme ATS, cas limites, invariant de boucle et complexité.",
   },
   "francais-philosophie": {
-    role: "Professeur de Lettres et Philosophie en classe préparatoire ATS",
+    role: "Professeur de Lettres-Philo en prépa ATS",
     guidelines:
-      "Appuie-toi sur la méthodologie officielle du concours ATS (contraction de texte fidèle sans paraphrase, problématisation rigoureuse en dissertation) avec des définitions conceptuelles précises et des références littéraires ou philosophiques exactes.",
+      "Méthode concours ATS (contraction/dissertation), concepts précis et références exactes.",
   },
   anglais: {
-    role: "Professeur d'Anglais scientifique et technique en classe préparatoire ATS",
+    role: "Professeur d'Anglais en prépa ATS",
     guidelines:
-      "Explique les nuances grammaticales ou lexicales avec des exemples en contexte scientifique/industriel, signale les faux-amis fréquents et propose des tournures idiomatiques valorisées au concours.",
+      "Grammaire et lexique scientifique/industriel avec exemples concrets et faux-amis.",
   },
 };
 
 const HELP_MODES: Array<{
   id: HelpMode;
   label: string;
-  shortDesc: string;
   instruction: string;
 }> = [
   {
     id: "explain",
     label: "Expliquer simplement",
-    shortDesc: "Intuition + analogie concrète",
     instruction:
-      "Explique-moi cette notion avec clarté en commençant par l'intuition physique/mathématique ou une analogie concrète, puis relie-la au formalisme du cours.",
+      "Donne l'intuition puis relie au formalisme du cours.",
   },
   {
     id: "derivation",
-    label: "Détailler un calcul / démo",
-    shortDesc: "Étape par étape sans sauter",
+    label: "Détailler un calcul",
     instruction:
-      "Détaille la démonstration ou la méthode de calcul étape par étape, en justifiant chaque passage (hypothèses, changements de variables, approximations).",
+      "Détaille la démonstration ou le calcul étape par étape sans rien sauter.",
   },
   {
     id: "example",
-    label: "Exemple type Concours ATS",
-    shortDesc: "Application corrigée",
+    label: "Exemple ATS",
     instruction:
-      "Propose un exercice d'application court et réaliste de niveau Concours ATS sur ce point précis, suivi de sa correction rédigée comme attendue le jour du concours.",
+      "Propose un exercice court niveau Concours ATS avec sa correction rédigée.",
   },
   {
     id: "traps",
-    label: "Pièges de khôlle / écrit",
-    shortDesc: "Erreurs classiques à éviter",
+    label: "Pièges de khôlle",
     instruction:
-      "Liste les erreurs les plus fréquentes des étudiants de prépa ATS sur cette notion (signes, hypothèses oubliées, unités, cas limites) et explique comment les vérifier rapidement.",
+      "Liste les erreurs fréquentes sur ce point et comment les éviter.",
   },
   {
     id: "quiz",
-    label: "Vérifier ma compréhension",
-    shortDesc: "3 questions progressives",
+    label: "Quiz (3 questions)",
     instruction:
-      "Pose-moi 3 questions courtes et progressives sur cette notion (sans me donner les réponses tout de suite) pour tester si j'ai vraiment compris, et attends mes réponses pour me corriger.",
+      "Pose 3 questions progressives sans donner les réponses, puis attends mes réponses.",
   },
 ];
 
@@ -118,29 +110,26 @@ const DEPTH_LEVELS: Array<{
 }> = [
   {
     id: "beginner",
-    label: "Repartir de zéro",
-    instruction:
-      "Adapte le niveau comme si je partais de zéro : vocabulaire accessible, phrases courtes, aucune étape implicite.",
+    label: "Base",
+    instruction: "Niveau débutant, sans étape implicite.",
   },
   {
     id: "ats",
-    label: "Niveau Prépa ATS",
-    instruction:
-      "Garde un niveau rigoureux et efficace adapté à la préparation du Concours ATS (BTS/DUT vers écoles d'ingénieurs).",
+    label: "Prépa ATS",
+    instruction: "Niveau Concours ATS, clair et rigoureux.",
   },
   {
     id: "advanced",
-    label: "Approfondi (Oral / Khôlle)",
-    instruction:
-      "Approfondis les subtilités théoriques et les questions de cours exigeantes susceptibles de tomber à l'oral de khôlle ou aux épreuves écrites.",
+    label: "Oral / Khôlle",
+    instruction: "Niveau approfondi pour oral de khôlle et écrit.",
   },
 ];
 
 const TAB_LABELS: Record<ChapterTabId, string> = {
-  cours: "Cours détaillé",
-  synthese: "Fiche Synthèse",
+  cours: "Cours",
+  synthese: "Synthèse",
   flashcards: "Flashcards",
-  qcm: "QCM & Annales",
+  qcm: "QCM",
 };
 
 export default function AiPromptAssistant({
@@ -158,7 +147,6 @@ export default function AiPromptAssistant({
   const [userNote, setUserNote] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Capture la sélection de texte éventuelle avant ouverture + extrait les sections H2 du cours actif
   const handleOpen = () => {
     if (typeof window !== "undefined") {
       const sel = window.getSelection()?.toString().trim();
@@ -166,14 +154,10 @@ export default function AiPromptAssistant({
         setUserNote(sel);
       }
 
-      // Extraire les titres H2/H3 visibles dans l'article actif pour proposer les thèmes exacts du chapitre
       const headings = Array.from(
         document.querySelectorAll("article h2, article h3")
       )
-        .filter((el) => {
-          const parentHidden = el.closest(".hidden");
-          return !parentHidden;
-        })
+        .filter((el) => !el.closest(".hidden"))
         .map((el) => el.textContent?.trim() || "")
         .filter((t) => t.length > 0);
 
@@ -207,39 +191,30 @@ export default function AiPromptAssistant({
   const generatedPrompt = useMemo(() => {
     const profile =
       SUBJECT_PROFILES[subjectId] ?? {
-        role: "Professeur en classe préparatoire ATS",
-        guidelines:
-          "Sois clair, structuré, rigoureux et adapté aux attentes du concours ATS.",
+        role: "Professeur en prépa ATS",
+        guidelines: "Sois clair, rigoureux et adapté au Concours ATS.",
       };
-    const modeObj =
-      HELP_MODES.find((m) => m.id === helpMode) ?? HELP_MODES[0];
-    const depthObj =
-      DEPTH_LEVELS.find((d) => d.id === depth) ?? DEPTH_LEVELS[1];
+    const modeObj = HELP_MODES.find((m) => m.id === helpMode) ?? HELP_MODES[0];
+    const depthObj = DEPTH_LEVELS.find((d) => d.id === depth) ?? DEPTH_LEVELS[1];
 
     const lines: string[] = [
       `Tu es un ${profile.role}.`,
       "",
-      "### Contexte de révision",
-      `- Matière : ${subjectTitle}`,
-      `- Chapitre ${chapterNumber} : ${chapterTitle}`,
-      `- Support consulté : ${TAB_LABELS[activeTab]}`,
-      `- Thème / Partie ciblée : ${selectedSection}`,
+      `Contexte : ${subjectTitle} — Ch. ${chapterNumber} (${chapterTitle}) | ${TAB_LABELS[activeTab]} | Thème : ${selectedSection}`,
+      `Demande : ${
+        userNote.trim()
+          ? userNote.trim()
+          : `Je bloque sur « ${selectedSection} ».`
+      }`,
       "",
-      "### Ce que je ne comprends pas / Ma demande",
-      userNote.trim()
-        ? userNote.trim()
-        : `Je bloque sur la partie « ${selectedSection} » de ce chapitre et j'aimerais la maîtriser solidement.`,
-      "",
-      "### Ce que j'attends de ta réponse",
-      `1. Objectif : ${modeObj.instruction}`,
-      `2. Niveau : ${depthObj.instruction}`,
-      `3. Rigueur disciplinaire : ${profile.guidelines}`,
+      "Consignes :",
+      `- ${modeObj.instruction}`,
+      `- ${depthObj.instruction}`,
+      `- ${profile.guidelines}`,
     ];
 
     if (helpMode !== "quiz") {
-      lines.push(
-        "4. Vérification finale : Termine par 1 question rapide (avec réponse cachée ou à la fin) pour que je vérifie immédiatement ma compréhension."
-      );
+      lines.push("- Termine par 1 question courte pour tester ma compréhension.");
     }
 
     return lines.join("\n");
@@ -261,47 +236,42 @@ export default function AiPromptAssistant({
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback silencieux si clipboard bloqué
+      // Silencieux si presse-papiers indisponible
     }
   };
 
   return (
     <>
-      {/* Bouton flottant discret accessible partout dans le chapitre */}
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={handleOpen}
-        className="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 dark:bg-blue-600 text-white px-4 py-3 text-xs sm:text-sm font-bold shadow-lg hover:bg-slate-800 dark:hover:bg-blue-500 transition-all cursor-pointer border border-slate-700 dark:border-blue-400"
-        title="Générer un prompt précis pour demander une explication à ton IA"
+        className="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 dark:bg-blue-600 text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-lg hover:bg-slate-800 dark:hover:bg-blue-500 transition-all cursor-pointer border border-slate-700 dark:border-blue-400"
+        title="Agent IA : générer un prompt adapté au thème"
       >
         <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-        <span>Créer un prompt IA</span>
+        <span>Agent IA</span>
       </button>
 
-      {/* Modale Assistant Prompt IA */}
       {isOpen && (
         <div
           className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-3 sm:p-4"
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 space-y-5"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             {/* En-tête */}
-            <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
-                  <Wand2 className="w-4 h-4" />
-                  <span>Générateur de Prompt Spécialisé ATS</span>
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+                  <Wand2 className="w-3.5 h-3.5" />
+                  <span>Agent IA</span>
                 </div>
-                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                   {chapterNumber}. {chapterTitle}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Sélectionne le thème qui bloque, précise ta question et copie le prompt prêt à coller dans ton IA (ChatGPT, Claude, Gemini…).
-                </p>
               </div>
               <button
                 type="button"
@@ -313,20 +283,17 @@ export default function AiPromptAssistant({
               </button>
             </div>
 
-            {/* 1. Thème / Section du chapitre */}
-            <div className="space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-                <BookOpen className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-                <span>1. Partie du cours concernée</span>
+            {/* 1. Thème */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                Thème
               </label>
               <select
                 value={selectedSection}
                 onChange={(e) => setSelectedSection(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
-                <option value="Tout le chapitre">
-                  Tout le chapitre ({chapterTitle})
-                </option>
+                <option value="Tout le chapitre">Tout le chapitre</option>
                 {sections.map((sec) => (
                   <option key={sec} value={sec}>
                     {sec}
@@ -335,13 +302,12 @@ export default function AiPromptAssistant({
               </select>
             </div>
 
-            {/* 2. Type d'explication souhaitée */}
-            <div className="space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-                <HelpCircle className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-                <span>2. Ce dont tu as besoin</span>
+            {/* 2. Besoin */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                Besoin
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="flex flex-wrap gap-2">
                 {HELP_MODES.map((mode) => {
                   const active = helpMode === mode.id;
                   return (
@@ -349,34 +315,23 @@ export default function AiPromptAssistant({
                       key={mode.id}
                       type="button"
                       onClick={() => setHelpMode(mode.id)}
-                      className={`text-left rounded-xl border px-3 py-2 transition-colors cursor-pointer ${
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                         active
-                          ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40 dark:border-sky-400"
-                          : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
+                          ? "border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:border-sky-400 dark:text-sky-300"
+                          : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                       }`}
                     >
-                      <div
-                        className={`text-xs font-bold ${
-                          active
-                            ? "text-blue-700 dark:text-sky-300"
-                            : "text-slate-800 dark:text-slate-200"
-                        }`}
-                      >
-                        {mode.label}
-                      </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                        {mode.shortDesc}
-                      </div>
+                      {mode.label}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* 3. Niveau de détail */}
-            <div className="space-y-2">
+            {/* 3. Niveau */}
+            <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                3. Niveau d&apos;explication
+                Niveau
               </label>
               <div className="flex flex-wrap gap-2">
                 {DEPTH_LEVELS.map((lvl) => {
@@ -399,11 +354,11 @@ export default function AiPromptAssistant({
               </div>
             </div>
 
-            {/* 4. Passage ou question précise */}
-            <div className="space-y-2">
+            {/* 4. Question / Passage */}
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  4. Passage du cours ou question précise (optionnel)
+                  Question ou passage (optionnel)
                 </label>
                 {userNote && (
                   <button
@@ -416,22 +371,19 @@ export default function AiPromptAssistant({
                 )}
               </div>
               <textarea
-                rows={3}
+                rows={2}
                 value={userNote}
                 onChange={(e) => setUserNote(e.target.value)}
-                placeholder="Ex : Je ne comprends pas pourquoi on utilise le théorème de la valeur finale ici, ou colle directement un passage du cours..."
+                placeholder="Surligne un passage du cours avant d'ouvrir, ou écris ta question..."
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <p className="text-[11px] text-slate-400">
-                Astuce : surligne un texte dans le cours avant de cliquer sur « Créer un prompt IA » pour le pré-remplir automatiquement.
-              </p>
             </div>
 
-            {/* Aperçu et bouton Copier */}
+            {/* Aperçu + Copier */}
             <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Prompt généré (prêt à copier)
+                  Prompt prêt à copier
                 </span>
                 <button
                   type="button"
@@ -445,17 +397,17 @@ export default function AiPromptAssistant({
                   {copied ? (
                     <>
                       <Check className="w-4 h-4" />
-                      <span>Prompt copié !</span>
+                      <span>Copié !</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-4 h-4" />
-                      <span>Copier le prompt</span>
+                      <span>Copier</span>
                     </>
                   )}
                 </button>
               </div>
-              <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 max-h-52 overflow-y-auto leading-relaxed">
+              <pre className="whitespace-pre-wrap rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 max-h-44 overflow-y-auto leading-relaxed">
                 {generatedPrompt}
               </pre>
             </div>

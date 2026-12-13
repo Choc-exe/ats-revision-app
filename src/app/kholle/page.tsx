@@ -446,13 +446,13 @@ export default function KhollePage() {
             </div>
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
-                Entraînement intensif « Objectif Major »
+                Entraînement Oral &amp; Écrit
               </span>
               <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-                Planches de Khôlle & Problèmes Écrits à Tiroirs
+                Planches de Khôlle
               </h1>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Travaillez sur feuille blanche dans les conditions exactes des écrits et des oraux du Concours ATS : démonstration de cours + problème progressif avec barème sur 20.
+                Question de cours + problème progressif avec barème sur 20.
               </p>
             </div>
           </div>

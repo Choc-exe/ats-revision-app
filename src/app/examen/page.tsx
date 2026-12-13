@@ -597,10 +597,10 @@ export default function ExamenPage() {
                     Simulateur d'�0preuve sur Mesure
                   </span>
                   <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-                    Configurateur d'Examen Blanc & Colle ATS
+                    Configurateur d&apos;Examen Blanc
                   </h1>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                    Sélectionnez précisément vos matières et vos chapitres, configurez le barème et analysez vos résultats par thème.
+                    Choisissez vos chapitres, le barème et lancez l&apos;épreuve.
                   </p>
                 </div>
               </div>

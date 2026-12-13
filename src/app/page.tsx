@@ -90,13 +90,13 @@ export default function HomePage() {
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-sky-950/80 dark:text-sky-300 border border-blue-200/60 dark:border-sky-800/60">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Programme Officiel CPGE ATS — Édition Concours Complet</span>
+              <span>Programme Officiel CPGE ATS</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Plateforme d&apos;Entraînement Intensif &amp; Révision Active
+              Plateforme de Révision ATS
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Couverture intégrale des <strong>6 pôles d&apos;évaluation</strong> (Physique-Chimie, Mathématiques, SII, Informatique Python, Français-Philosophie et Anglais) avec répétition espacée SRS, carnet d&apos;erreurs dynamique, simulateur d&apos;oral de khôlle et laboratoires numériques.
+              Cours, fiches synthèses, flashcards SRS, QCM et simulateurs pour les 6 matières du concours.
             </p>
           </div>
 
@@ -172,10 +172,10 @@ export default function HomePage() {
           </div>
           <div>
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400">
-              Examen Blanc sur Mesure
+              Examen Blanc
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Choix granulaire des thèmes, barème strict (-0,25) et rapport analytique par chapitre.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              QCM ciblés par thème, barème strict et bilan.
             </p>
           </div>
         </Link>
@@ -194,10 +194,10 @@ export default function HomePage() {
           </div>
           <div>
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-              Planches de Khôlle &amp; Écrits
+              Planches de Khôlle
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Questions de cours démontrées et problèmes longs à tiroirs avec barème sur 20.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Questions de cours et problèmes corrigés sur 20.
             </p>
           </div>
         </Link>
@@ -216,10 +216,10 @@ export default function HomePage() {
           </div>
           <div>
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
-              Labo Fourier, Parseval &amp; Newton
+              Labo Fourier &amp; Newton
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Synthèse harmonique en temps réel, phénomène de Gibbs et convergence de Newton.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Synthèse harmonique, Gibbs et méthode de Newton.
             </p>
           </div>
         </Link>
@@ -240,8 +240,8 @@ export default function HomePage() {
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">
               Traceur de Bode &amp; Indicielle
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Diagrammes asymptotiques et réels, pulsation de coupure et dépassement temporel.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Bode asymptotique/réel et réponse indicielle.
             </p>
           </div>
         </Link>
@@ -254,11 +254,8 @@ export default function HomePage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-blue-600 dark:text-sky-400" />
-            <span>Référentiel Complet des 6 Matières du Concours ATS</span>
+            <span>Programme par matière</span>
           </h2>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            Accès direct aux Cours, Fiches Synthèses, Flashcards SRS et QCM
-          </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
