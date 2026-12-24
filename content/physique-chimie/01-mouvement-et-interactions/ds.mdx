@@ -1,0 +1,132 @@
+---
+title: "DS n°1 — Mécanique du point : Dynamique, Énergie potentielle et Oscillations"
+subject: "physique-chimie"
+chapter: "01-mouvement-et-interactions"
+duration: "1h30"
+points: 20
+---
+
+# DS n°1 — Mouvement et Interactions (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données numériques :**
+- Accélération de la pesanteur : $g = 9{,}81\,\text{m}\cdot\text{s}^{-2}$
+- Chariot de masse $m = 0{,}500\,\text{kg}$
+- Angle d'inclinaison du rail : $\alpha = 30{,}0^\circ$ ($\sin 30^\circ = 0{,}500$ ; $\cos 30^\circ = 0{,}866$)
+- Coefficient de frottement fluide (Partie I) : $\lambda = 1{,}50\,\text{kg}\cdot\text{s}^{-1}$
+- Raideur du ressort de butée (Parties II et III) : $k = 20{,}0\,\text{N}\cdot\text{m}^{-1}$, longueur à vide $\ell_0 = 0{,}300\,\text{m}$
+
+</div>
+
+---
+
+## Partie I — Descente freinée sur rail incliné (7 points)
+
+Un chariot assimilé à un point matériel $M$ de masse $m$ descend sans frottement solide le long d'un rail rectiligne incliné d'un angle $\alpha$ par rapport à l'horizontale. L'axe $(Ox)$ est dirigé vers le bas suivant la ligne de plus grande pente, de vecteur unitaire $\vec{u}_x$. L'axe $(Oy)$ est normal au rail, dirigé vers le haut ($\vec{u}_y$).
+
+Un frein électromagnétique exerce sur le chariot une force de frottement fluide modélisée par $\vec{f} = -\lambda \vec{v}(M)$ où $\vec{v}(M) = v(t)\vec{u}_x$. À $t = 0$, le chariot est lâché depuis $x = 0$ avec une vitesse initiale nulle.
+
+1. **(2 pts)** Faire le bilan des forces appliquées au chariot et appliquer le principe fondamental de la dynamique (PFD) dans le référentiel terrestre supposé galiléen. Exprimer la réaction normale $\vec{R}_N$ du rail et établir l'équation différentielle vérifiée par la vitesse $v(t)$.
+2. **(2 pts)** Définir la constante de temps $\tau$ du système et la vitesse limite $v_{\text{lim}}$. Calculer leurs valeurs numériques.
+3. **(2 pts)** Résoudre l'équation différentielle pour obtenir l'expression littérale de $v(t)$ pour $t \ge 0$, puis en déduire la position $x(t)$.
+4. **(1 pt)** Au bout de quelle durée, exprimée en multiple de $\tau$, le chariot atteint-il $95\,\%$ de sa vitesse limite ?
+
+<DsSolution title="Corrigé — Partie I : Descente freinée sur rail" points="7 pts">
+
+1. **Bilan et PFD** (2 pts) :
+   - **Système** : point matériel $M$ de masse $m$. **Référentiel** : terrestre supposé galiléen.
+   - **Forces** : poids $\vec{P} = m g \sin\alpha\,\vec{u}_x - m g \cos\alpha\,\vec{u}_y$, réaction normale $\vec{R}_N = R_N\,\vec{u}_y$, frottement fluide $\vec{f} = -\lambda v\,\vec{u}_x$.
+   - Le mouvement ayant lieu selon $(Ox)$, $y(t) = 0 \implies a_y = 0$. La projection du PFD $m\vec{a} = \vec{P} + \vec{R}_N + \vec{f}$ donne :
+     - Sur $\vec{u}_y$ : $0 = R_N - mg\cos\alpha \implies R_N = mg\cos\alpha \approx 4{,}25\,\text{N}$.
+     - Sur $\vec{u}_x$ : $m\frac{\mathrm{d}v}{\mathrm{d}t} = mg\sin\alpha - \lambda v$, soit :
+     $$\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{\lambda}{m}v = g\sin\alpha$$
+
+2. **Constante de temps et vitesse limite** (2 pts) :
+   - $\tau = \frac{m}{\lambda} = \frac{0{,}500}{1{,}50} = 0{,}333\,\text{s}$.
+   - En régime permanent ($\frac{\mathrm{d}v}{\mathrm{d}t} = 0$), $v_{\text{lim}} = \frac{mg\sin\alpha}{\lambda} = g\tau\sin\alpha = \frac{0{,}500 \times 9{,}81 \times 0{,}500}{1{,}50} = 1{,}64\,\text{m}\cdot\text{s}^{-1}$.
+
+3. **Résolution $v(t)$ et $x(t)$** (2 pts) :
+   - Solution générale de $\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{v}{\tau} = \frac{v_{\text{lim}}}{\tau}$ : $v(t) = A e^{-t/\tau} + v_{\text{lim}}$.
+   - Avec $v(0) = 0 \implies A = -v_{\text{lim}}$, donc :
+     $$v(t) = v_{\text{lim}}\left(1 - e^{-t/\tau}\right)$$
+   - Par intégration avec $x(0) = 0$ :
+     $$x(t) = \int_0^t v(t')\,\mathrm{d}t' = v_{\text{lim}}\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$$
+
+4. **Temps de réponse à 95 %** (1 pt) :
+   - $1 - e^{-t_{95}/\tau} = 0{,}95 \implies e^{-t_{95}/\tau} = 0{,}05 \implies t_{95} = \tau \ln(20) \approx 3{,}00\,\tau \approx 1{,}00\,\text{s}$.
+
+</DsSolution>
+
+---
+
+## Partie II — Approche énergétique, équilibre et stabilité (7 points)
+
+On supprime désormais le frein électromagnétique ($\lambda = 0$). En bas du rail incliné (toujours d'angle $\alpha = 30{,}0^\circ$), un ressort de raideur $k$ et de longueur à vide $\ell_0$ est fixé en un point $B$ d'abscisse $x_B = L = 1{,}50\,\text{m}$ sur l'axe $(Ox)$ orienté vers le bas. Le chariot reste accroché à l'extrémité libre du ressort (qui travaille donc en compression et en traction le long du rail). On prendra l'origine de l'énergie potentielle de pesanteur en $x = 0$.
+
+1. **(2 pts)** Exprimer l'énergie potentielle totale $E_p(x)$ du chariot en fonction de $m, g, \alpha, k, L, \ell_0$ et de son abscisse $x$.
+2. **(2 pts)** Déterminer la position d'équilibre $x_{\text{éq}}$ du chariot et vérifier qu'elle correspond bien à un équilibre **stable**. Calculer numériquement $x_{\text{éq}}$ et la compression (ou l'allongement) du ressort à l'équilibre.
+3. **(2 pts)** Le chariot est lancé depuis $x = 0$ vers le bas avec une vitesse initiale $v_0 = 2{,}00\,\text{m}\cdot\text{s}^{-1}$. En utilisant la conservation de l'énergie mécanique $E_m$, déterminer l'abscisse maximale $x_{\max}$ atteinte par le chariot au cours de son mouvement.
+4. **(1 pt)** Décrire qualitativement la nature du mouvement (état lié ou état de diffusion) et en justifier l'allure à l'aide du graphe d'énergie potentielle $E_p(x)$.
+
+<DsSolution title="Corrigé — Partie II : Énergie potentielle et stabilité" points="7 pts">
+
+1. **Énergie potentielle totale** (2 pts) :
+   - L'altitude décroît quand $x$ augmente (axe vers le bas) : $z(x) = -x\sin\alpha$, donc $E_{pp}(x) = -mg x\sin\alpha$.
+   - La longueur du ressort vaut $\ell(x) = L - x$, donc son énergie potentielle élastique vaut $E_{pe}(x) = \frac{1}{2}k(\ell(x) - \ell_0)^2 = \frac{1}{2}k(L - \ell_0 - x)^2$.
+   - Au total :
+     $$E_p(x) = -mgx\sin\alpha + \frac{1}{2}k(L - \ell_0 - x)^2$$
+
+2. **Position d'équilibre et stabilité** (2 pts) :
+   - Condition d'équilibre : $\frac{\mathrm{d}E_p}{\mathrm{d}x}(x_{\text{éq}}) = 0 \implies -mg\sin\alpha - k(L - \ell_0 - x_{\text{éq}}) = 0$.
+   - On en déduit :
+     $$x_{\text{éq}} = L - \ell_0 + \frac{mg\sin\alpha}{k}$$
+   - Application numérique : $L - \ell_0 = 1{,}50 - 0{,}300 = 1{,}20\,\text{m}$, et $\frac{mg\sin\alpha}{k} = \frac{0{,}500 \times 9{,}81 \times 0{,}500}{20{,}0} = 0{,}123\,\text{m}$.
+     Donc $x_{\text{éq}} = 1{,}323\,\text{m}$ (le ressort est comprimé de $\Delta\ell_{\text{éq}} = 0{,}123\,\text{m}$ par rapport à $\ell_0$).
+   - Stabilité : $\frac{\mathrm{d}^2 E_p}{\mathrm{d}x^2}(x_{\text{éq}}) = k > 0$, il s'agit bien d'un minimum d'énergie potentielle, donc d'un **équilibre stable**.
+
+3. **Abscisse maximale $x_{\max}$** (2 pts) :
+   - Toutes les forces travaillant étant conservatives ($\vec{R}_N \perp \vec{v}$ ne travaille pas), $E_m = E_c + E_p$ se conserve.
+   - En $x = 0$ : $E_m = \frac{1}{2}m v_0^2 + \frac{1}{2}k(L - \ell_0)^2 = \frac{1}{2}(0{,}500)(2{,}00)^2 + \frac{1}{2}(20{,}0)(1{,}20)^2 = 1{,}00 + 14{,}40 = 15{,}40\,\text{J}$.
+   - En posant $u = x - x_{\text{éq}}$, on peut réécrire $E_p(x) = E_p(x_{\text{éq}}) + \frac{1}{2}k(x - x_{\text{éq}})^2$ (par développement exact d'un polynôme de degré 2 autour de son minimum).
+   - Calculons $E_p(x_{\text{éq}}) = -0{,}500 \times 9{,}81 \times 0{,}500 \times 1{,}3226 + \frac{1}{2}(20{,}0)(-0{,}1226)^2 = -3{,}244 + 0{,}150 = -3{,}094\,\text{J}$.
+   - Au point de rebroussement $x_{\max}$, $v = 0 \implies E_p(x_{\max}) = E_m \implies \frac{1}{2}k(x_{\max} - x_{\text{éq}})^2 = E_m - E_p(x_{\text{éq}}) = 15{,}40 - (-3{,}094) = 18{,}49\,\text{J}$.
+   - Ainsi $|x_{\max} - x_{\text{éq}}| = \sqrt{\frac{2 \times 18{,}49}{20{,}0}} = 1{,}360\,\text{m}$. Comme on cherche l'abscisse maximale vers le bas ($x_{\max} > x_{\text{éq}}$), $x_{\max} = 1{,}323 + 1{,}360 = 2{,}68\,\text{m}$ (en supposant le rail assez long et la compression purement linéaire).
+
+4. **Nature du mouvement** (1 pt) :
+   - $E_p(x)$ est une parabole tournée vers le haut qui tend vers $+\infty$ lorsque $x \to \pm\infty$. La droite horizontale $E_m = \text{cte}$ coupe la courbe en deux points de rebroussement : il s'agit d'un **état lié**, donnant lieu à des oscillations périodiques entre $x_{\min} = x_{\text{éq}} - 1{,}360\,\text{m}$ et $x_{\max}$.
+
+</DsSolution>
+
+---
+
+## Partie III — Oscillateur harmonique amorti (6 points)
+
+On réintroduit un faible amortisseur visqueux de coefficient $c = 0{,}250\,\text{kg}\cdot\text{s}^{-1}$ pendant que le chariot oscille autour de sa position d'équilibre $x_{\text{éq}}$. On note $u(t) = x(t) - x_{\text{éq}}$ l'écart à la position d'équilibre.
+
+1. **(2 pts)** Établir l'équation différentielle canonique vérifiée par $u(t)$ en faisant apparaître la pulsation propre $\omega_0$ et le facteur de qualité $Q$.
+2. **(2 pts)** Calculer numériquement $\omega_0$, la période propre $T_0$ et le facteur de qualité $Q$. Dans quel régime d'amortissement se trouve le chariot ?
+3. **(2 pts)** Exprimer la pseudo-période $T_d$ des oscillations en fonction de $T_0$ et $Q$, puis la comparer numériquement à $T_0$. Combien de pseudo-périodes environ faut-il pour que l'amplitude des oscillations soit divisée par $e$ ?
+
+<DsSolution title="Corrigé — Partie III : Oscillateur harmonique amorti" points="6 pts">
+
+1. **Équation différentielle canonique** (2 pts) :
+   - Le PFD projeté sur $\vec{u}_x$ donne $m\ddot{x} = mg\sin\alpha - c\dot{x} + k(L - \ell_0 - x)$.
+   - En utilisant $mg\sin\alpha + k(L - \ell_0 - x_{\text{éq}}) = 0$ et $u = x - x_{\text{éq}}$ ($\dot{u}=\dot{x}$, $\ddot{u}=\ddot{x}$), on obtient :
+     $$\ddot{u} + \frac{c}{m}\dot{u} + \frac{k}{m}u = 0 \quad \Longleftrightarrow \quad \ddot{u} + \frac{\omega_0}{Q}\dot{u} + \omega_0^2 u = 0$$
+   - Avec $\omega_0 = \sqrt{\frac{k}{m}}$ et $Q = \frac{m\omega_0}{c} = \frac{\sqrt{km}}{c}$.
+
+2. **Grandeurs numériques et régime** (2 pts) :
+   - $\omega_0 = \sqrt{\frac{20{,}0}{0{,}500}} = \sqrt{40} = 6{,}32\,\text{rad}\cdot\text{s}^{-1}$.
+   - $T_0 = \frac{2\pi}{\omega_0} = 0{,}993\,\text{s}$.
+   - $Q = \frac{0{,}500 \times 6{,}325}{0{,}250} = 12{,}65$.
+   - Comme $Q > \frac{1}{2}$, le régime est **pseudo-périodique** (faiblement amorti).
+
+3. **Pseudo-période et décroissance exponentielle** (2 pts) :
+   - La pulsation pseudo-périodique vaut $\omega_d = \omega_0\sqrt{1 - \frac{1}{4Q^2}}$, donc :
+     $$T_d = \frac{T_0}{\sqrt{1 - \frac{1}{4Q^2}}} = \frac{0{,}9935}{\sqrt{1 - \frac{1}{4 \times 12{,}65^2}}} = 0{,}994\,\text{s}$$
+     L'écart relatif entre $T_d$ et $T_0$ est inférieur à $0{,}1\,\%$ ($T_d \approx T_0$).
+   - L'enveloppe des oscillations décroît en $e^{-t/\tau_{\text{env}}}$ avec $\tau_{\text{env}} = \frac{2m}{c} = \frac{2Q}{\omega_0} = \frac{Q}{\pi}T_0$.
+   - L'amplitude est divisée par $e$ au bout de $t = \tau_{\text{env}}$, soit environ $N = \frac{\tau_{\text{env}}}{T_d} \approx \frac{Q}{\pi} = \frac{12{,}65}{\pi} \approx 4{,}0$ pseudo-périodes.
+
+</DsSolution>

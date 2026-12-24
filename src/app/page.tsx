@@ -22,6 +22,7 @@ import {
   Layers,
   CheckSquare,
   Sparkles,
+  ClipboardList,
 } from "lucide-react";
 
 // ─── Pré-calcul statique au build ────────────────────────────────────────────
@@ -124,7 +125,7 @@ export default function HomePage() {
                 {TOTAL_BANK_QUESTIONS}+ QCM
               </span>
               <span className="text-[11px] text-blue-600 dark:text-sky-400 font-semibold block">
-                + 8 Planches Khôlle
+                + 8 Khôlles • 9 DS Physique
               </span>
             </div>
 
@@ -333,6 +334,15 @@ export default function HomePage() {
                           >
                             <CheckSquare className="w-3.5 h-3.5" />
                           </Link>
+                          {subject.id === "physique-chimie" && (
+                            <Link
+                              href={`/${subject.id}/${ch.id}/ds`}
+                              title="DS type Concours"
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/60"
+                            >
+                              <ClipboardList className="w-3.5 h-3.5" />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     ))}

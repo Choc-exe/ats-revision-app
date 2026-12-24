@@ -92,8 +92,17 @@ export default function Sidebar() {
   }, [effectiveWidth]);
 
   // Ferme automatiquement le tiroir mobile dès qu'on navigue vers une nouvelle page
+  // et déplie automatiquement la matière consultée
   useEffect(() => {
     setMobileOpen(false);
+    const activeSubject = ATS_CURRICULUM.find((s) =>
+      pathname.startsWith(`/${s.id}`)
+    );
+    if (activeSubject) {
+      setOpenSubjects((prev) =>
+        prev[activeSubject.id] ? prev : { ...prev, [activeSubject.id]: true }
+      );
+    }
   }, [pathname]);
 
   // Verrouille le scroll de la page d'arrière-plan quand le menu mobile est ouvert
@@ -379,7 +388,11 @@ export default function Sidebar() {
             isCollapsed && !mobileOpen ? "p-2 space-y-2" : "p-3 space-y-1.5"
           }`}
         >
-          {(!isCollapsed || mobileOpen) && <SearchModal />}
+          {isCollapsed && !mobileOpen ? (
+            <SearchModal compact />
+          ) : (
+            <SearchModal />
+          )}
 
           <Link
             href="/"
@@ -592,6 +605,22 @@ export default function Sidebar() {
             isCollapsed && !mobileOpen ? "p-2 space-y-2" : "p-3 space-y-2.5"
           }`}
         >
+          {(!isCollapsed || mobileOpen) && (
+            <div className="flex items-center justify-between px-2 pb-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Matières ({ATS_CURRICULUM.length})
+              </span>
+              <button
+                type="button"
+                onClick={toggleAllSubjects}
+                title={allExpanded ? "Tout réduire" : "Tout déplier"}
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400 cursor-pointer"
+              >
+                <ChevronsUpDown className="w-3 h-3" />
+                <span>{allExpanded ? "Réduire" : "Tout ouvrir"}</span>
+              </button>
+            </div>
+          )}
           {ATS_CURRICULUM.map((subject) => {
             const isOpen = openSubjects[subject.id];
             const isSubjectActive = pathname.startsWith(`/${subject.id}`);

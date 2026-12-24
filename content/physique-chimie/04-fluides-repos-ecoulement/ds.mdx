@@ -1,0 +1,122 @@
+---
+title: "DS n°4 — Mécanique des fluides : Hydrostatique, Venturi et Pompage réel"
+subject: "physique-chimie"
+chapter: "04-fluides-repos-ecoulement"
+duration: "1h30"
+points: 20
+---
+
+# DS n°4 — Fluides au Repos ou en Écoulement (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Masse volumique de l'eau : $\rho = 1{,}00 \times 10^3\,\text{kg}\cdot\text{m}^{-3}$
+- Masse volumique du mercure : $\rho_{\text{Hg}} = 13{,}6 \times 10^3\,\text{kg}\cdot\text{m}^{-3}$
+- Pesanteur : $g = 9{,}81\,\text{m}\cdot\text{s}^{-2}$
+- Pression atmosphérique : $P_0 = 1{,}013 \times 10^5\,\text{Pa}$
+
+</div>
+
+---
+
+## Partie I — Hydrostatique et manométrie (6 points)
+
+Une cuve ouverte à l'air libre contient de l'eau sur une hauteur totale $H = 4{,}00\,\text{m}$. Au fond de la cuve, une vanne plane rectangulaire verticale de largeur $b = 0{,}800\,\text{m}$ et de hauteur $h = 0{,}500\,\text{m}$ s'étend entre les profondeurs $z_1 = 3{,}50\,\text{m}$ et $z_2 = 4{,}00\,\text{m}$ sous la surface libre (l'air extérieur à la pression $P_0$ s'applique sur la face externe de la vanne).
+
+1. **(1,5 pt)** Écrire la relation fondamentale de l'hydrostatique pour l'eau et exprimer la pression relative $P(z) - P_0$ à une profondeur $z$.
+2. **(2,5 pts)** Par intégration sur la hauteur de la vanne, calculer la norme de la résultante nette $\vec{F}$ des forces de pression exercées sur la vanne (en tenant compte de la pression atmosphérique extérieure). Comparer avec le produit $P_{\text{centre}} \cdot S_{\text{vanne}}$.
+3. **(2 pts)** On mesure ailleurs la surpression relative $P_A - P_0$ dans une conduite d'eau à l'aide d'un manomètre en U contenant du mercure. La surface libre du mercure côté air est située $\Delta h = 0{,}150\,\text{m}$ au-dessus de l'interface eau-mercure (la colonne d'eau au-dessus de l'interface a une hauteur négligeable devant $\Delta h$ ou égale à $d = 0{,}200\,\text{m}$ en dessous du point $A$, l'interface étant $0{,}200\,\text{m}$ plus basse que $A$). Calculer $P_A - P_0$.
+
+<DsSolution title="Corrigé — Partie I : Hydrostatique et manométrie" points="6 pts">
+
+1. **Relation de l'hydrostatique** (1,5 pt) :
+   - Pour un fluide incompressible de masse volumique $\rho$ au repos dans le champ de pesanteur uniforme (axe $z$ orienté vers le bas, $z=0$ en surface) :
+     $$\frac{\mathrm{d}P}{\mathrm{d}z} = +\rho g \implies P(z) - P_0 = \rho g z$$
+
+2. **Résultante des forces de pression sur la vanne** (2,5 pts) :
+   - Sur une bande horizontale élémentaire de surface $\mathrm{d}S = b\,\mathrm{d}z$ à la profondeur $z$, la face interne subit $P(z)\,\mathrm{d}S$ et la face externe subit $-P_0\,\mathrm{d}S$.
+   - La force nette élémentaire dirigée vers l'extérieur vaut $\mathrm{d}F = (P(z) - P_0)b\,\mathrm{d}z = \rho g b z\,\mathrm{d}z$.
+   - Intégration entre $z_1$ et $z_2$ :
+     $$F = \int_{z_1}^{z_2} \rho g b z\,\mathrm{d}z = \rho g b \frac{z_2^2 - z_1^2}{2} = \rho g (b \cdot h)\frac{z_1 + z_2}{2} = P_{\text{rel, centre}} \cdot S_{\text{vanne}}$$
+   - Numériquement : $S_{\text{vanne}} = 0{,}800 \times 0{,}500 = 0{,}400\,\text{m}^2$ et $z_{\text{centre}} = 3{,}75\,\text{m}$.
+     $$F = 10^3 \times 9{,}81 \times 3{,}75 \times 0{,}400 = 14{,}7\,\text{kN}$$
+
+3. **Manomètre différentiel en U** (2 pts) :
+   - Soit $z_i$ l'altitude de l'interface eau-mercure (à $0{,}200\,\text{m}$ en dessous de $A$).
+   - Côté eau : $P_{\text{interface}} = P_A + \rho g d$.
+   - Côté mercure (même altitude $z_i$ dans le même fluide continu au repos) : $P_{\text{interface}} = P_0 + \rho_{\text{Hg}} g \Delta h$.
+   - Égalité : $P_A - P_0 = \rho_{\text{Hg}} g \Delta h - \rho g d$.
+   - Numériquement : $P_A - P_0 = 13600 \times 9{,}81 \times 0{,}150 - 1000 \times 9{,}81 \times 0{,}200 = 20012 - 1962 = 18{,}05\,\text{kPa}$.
+
+</DsSolution>
+
+---
+
+## Partie II — Débitmètre à effet Venturi (7 points)
+
+De l'eau circule en régime stationnaire dans une conduite horizontale équipée d'un tube de Venturi dont le diamètre passe de $D_1 = 20{,}0\,\text{cm}$ à l'entrée (section $S_1$) à $D_2 = 10{,}0\,\text{cm}$ au col (section $S_2$). L'écoulement est supposé parfait et incompressible.
+
+Un capteur différentiel mesure une chute de pression statique entre l'entrée et le col égale à $\Delta P = P_1 - P_2 = 12{,}0\,\text{kPa}$.
+
+1. **(1,5 pt)** Écrire la conservation du débit volumique $D_v$ et relier $v_1$ à $v_2$ en fonction des diamètres $D_1$ et $D_2$.
+2. **(2,5 pts)** Appliquer le théorème de Bernoulli entre l'entrée et le col. En déduire l'expression littérale de la vitesse $v_2$ au col en fonction de $\Delta P$, $\rho$, $D_1$ et $D_2$.
+3. **(2 pts)** Calculer numériquement $v_2$, $v_1$ et le débit volumique $D_v$ (en $\text{m}^3\cdot\text{s}^{-1}$ puis en $\text{L}\cdot\text{s}^{-1}$).
+4. **(1 pt)** Expliquer pourquoi le rétrécissement de section crée une dépression au col et quel risque physique apparaît si $P_2$ descend sous la pression de vapeur saturante de l'eau.
+
+<DsSolution title="Corrigé — Partie II : Débitmètre de Venturi" points="7 pts">
+
+1. **Conservation du débit** (1,5 pt) :
+   - Fluide incompressible en régime stationnaire : $D_v = S_1 v_1 = S_2 v_2$.
+   - Comme $S = \frac{\pi D^2}{4}$, $v_1 = \left(\frac{D_2}{D_1}\right)^2 v_2 = \frac{1}{4} v_2$.
+
+2. **Théorème de Bernoulli et vitesse $v_2$** (2,5 pts) :
+   - Sur une ligne de courant horizontale ($z_1 = z_2$), écoulement parfait incompressible stationnaire :
+     $$P_1 + \frac{1}{2}\rho v_1^2 = P_2 + \frac{1}{2}\rho v_2^2 \implies \Delta P = P_1 - P_2 = \frac{1}{2}\rho \left(v_2^2 - v_1^2\right) = \frac{1}{2}\rho v_2^2 \left[1 - \left(\frac{D_2}{D_1}\right)^4\right]$$
+   - D'où :
+     $$v_2 = \sqrt{\frac{2\Delta P}{\rho\left(1 - \left(\frac{D_2}{D_1}\right)^4\right)}}$$
+
+3. **Applications numériques** (2 pts) :
+   - $(D_2/D_1)^4 = (1/2)^4 = 1/16 = 0{,}0625$.
+   - $v_2 = \sqrt{\frac{2 \times 12{,}0 \times 10^3}{1000 \times (1 - 0{,}0625)}} = \sqrt{\frac{24{,}0}{0{,}9375}} = \sqrt{25{,}6} = 5{,}06\,\text{m}\cdot\text{s}^{-1}$.
+   - $v_1 = \frac{5{,}06}{4} = 1{,}26\,\text{m}\cdot\text{s}^{-1}$.
+   - $D_v = S_2 v_2 = \pi (0{,}0500)^2 \times 5{,}06 = 0{,}0397\,\text{m}^3\cdot\text{s}^{-1} = 39{,}7\,\text{L}\cdot\text{s}^{-1}$.
+
+4. **Interprétation physique et cavitation** (1 pt) :
+   - Par conservation du débit, la vitesse augmente au col, donc l'énergie cinétique volumique $\frac{1}{2}\rho v^2$ augmente au détriment de la pression statique $P$ (dépression au col).
+   - Si $P_2 \le P_{\text{sat}}(T)$, l'eau entre localement en ébullition froide : c'est le phénomène de **cavitation** (formation puis implosion de bulles de vapeur pouvant endommager les parois).
+
+</DsSolution>
+
+---
+
+## Partie III — Écoulement réel et dimensionnement d'une pompe (7 points)
+
+Une pompe élève de l'eau d'un bassin inférieur ouvert à l'atmosphère (niveau $z_A = 0$) vers un château d'eau ouvert à l'atmosphère (niveau $z_B = 18{,}0\,\text{m}$) avec un débit volumique nominal $D_v = 40{,}0\,\text{L}\cdot\text{s}^{-1}$. La conduite a un diamètre uniforme entre l'aspiration et le refoulement ($v_A \approx 0$ et $v_B \approx 0$ à la surface des deux bassins).
+
+Les pertes de charge totales (régulières et singulières) sur le circuit équivalent à une chute de pression $\Delta P_{\text{pertes}} = 35{,}0\,\text{kPa}$.
+
+1. **(2 pts)** Rappeler le théorème de Bernoulli généralisé avec machine hydraulique et pertes de charge, en précisant les unités de chaque terme.
+2. **(2,5 pts)** Calculer la hauteur manométrique totale $H_{\text{mt}}$ que doit fournir la pompe (ou l'écart de pression utile $\Delta P_{\text{pompe}}$) et la puissance hydraulique utile $\mathcal{P}_{\text{hyd}}$ communiquée au fluide.
+3. **(1,5 pt)** Sachant que le groupe motopompe a un rendement global $\eta_p = 75{,}0\,\%$, calculer la puissance électrique $\mathcal{P}_{\text{élec}}$ absorbée sur le réseau.
+4. **(1 pt)** Expliquer brièvement pourquoi l'aspiration de la pompe ne doit pas être placée trop haut au-dessus du bassin inférieur $z_A$.
+
+<DsSolution title="Corrigé — Partie III : Pompage réel et pertes de charge" points="7 pts">
+
+1. **Bernoulli généralisé** (2 pts) :
+   - En termes de pressions ($\text{Pa}$ ou $\text{J}\cdot\text{m}^{-3}$) entre les surfaces libres $A$ et $B$ ($P_A = P_B = P_0$, $v_A \approx v_B \approx 0$) :
+     $$\left(P_B + \frac{1}{2}\rho v_B^2 + \rho g z_B\right) - \left(P_A + \frac{1}{2}\rho v_A^2 + \rho g z_A\right) = \Delta P_{\text{pompe}} - \Delta P_{\text{pertes}}$$
+   - Ou en hauteur de fluide ($\text{m}$ de colonne d'eau) : $H_B - H_A = H_{\text{mt}} - \Delta H_{\text{pertes}}$.
+
+2. **Hauteur manométrique et puissance hydraulique** (2,5 pts) :
+   - $\Delta P_{\text{pompe}} = \rho g (z_B - z_A) + \Delta P_{\text{pertes}} = 1000 \times 9{,}81 \times 18{,}0 + 35{,}0 \times 10^3 = 176{,}58\,\text{kPa} + 35{,}0\,\text{kPa} = 211{,}6\,\text{kPa}$.
+   - Hauteur manométrique totale : $H_{\text{mt}} = \frac{\Delta P_{\text{pompe}}}{\rho g} = 18{,}0 + \frac{35{,}0 \times 10^3}{9810} = 21{,}6\,\text{m}$.
+   - Puissance hydraulique utile : $\mathcal{P}_{\text{hyd}} = D_v \, \Delta P_{\text{pompe}} = 0{,}0400 \times 211{,}58 \times 10^3 = 8{,}46\,\text{kW}$.
+
+3. **Puissance électrique absorbée** (1,5 pt) :
+   - $\mathcal{P}_{\text{élec}} = \frac{\mathcal{P}_{\text{hyd}}}{\eta_p} = \frac{8{,}46}{0{,}750} = 11{,}3\,\text{kW}$.
+
+4. **Hauteur maximale d'aspiration** (1 pt) :
+   - À l'entrée de la pompe (à la hauteur $h_{\text{asp}}$ au-dessus de $z_A$), $P_{\text{entrée}} = P_0 - \rho g h_{\text{asp}} - \frac{1}{2}\rho v^2 - \Delta P_{\text{asp}}$. Si la pompe est placée trop haut (au-delà d'environ $8$ à $10\,\text{m}$), $P_{\text{entrée}}$ chute sous $P_{\text{sat}}$ et provoque une **cavitation destructrice** dans la roue de la pompe.
+
+</DsSolution>

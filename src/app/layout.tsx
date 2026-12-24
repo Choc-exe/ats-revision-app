@@ -15,14 +15,18 @@ export const metadata: Metadata = {
   description: "Application locale de révision du programme officiel CPGE ATS Ingénierie Industrielle",
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ats-theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(!t&&d)){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={inter.variable}>
-      {/* Fond gris très doux (bg-slate-50) et texte contrasté non agressif (text-slate-800) */}
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased min-h-screen">
         <Sidebar />
         {/* 0px de marge à gauche sur mobile/tablette + 56px en haut pour la barre mobile ; 288px à gauche sur Desktop (lg:) */}

@@ -47,8 +47,8 @@ function sanitizeMdxForCompiler(mdx: string): string {
         .join(" ");
       return `\n\n$$${singleLine}$$\n\n`;
     })
-    .replace(/(<(?:CriticalFormula|WarningBox)[^>]*>)\s*/g, "$1\n\n")
-    .replace(/\s*(<\/(?:CriticalFormula|WarningBox)>)/g, "\n\n$1");
+    .replace(/(<(?:CriticalFormula|WarningBox|DsSolution)[^>]*>)\s*/g, "$1\n\n")
+    .replace(/\s*(<\/(?:CriticalFormula|WarningBox|DsSolution)>)/g, "\n\n$1");
 }
 
 interface BuiltinChapterBundle {
@@ -1062,7 +1062,7 @@ const QCM_MEMORY_CACHE = new Map<string, QcmQuestion[]>();
 export function getMdxContent(
   subjectId: string,
   chapterId: string,
-  type: "course" | "summary"
+  type: "course" | "summary" | "ds"
 ): { frontmatter: Record<string, unknown>; content: string } | null {
   // 1. Vérification dans le cache mémoire
   const cacheKey = `${subjectId}/${chapterId}/${type}`;
@@ -1076,6 +1076,8 @@ export function getMdxContent(
     const candidates =
       type === "summary"
         ? ["summary.mdx", "synthesis.mdx"]
+        : type === "ds"
+        ? ["ds.mdx"]
         : ["course.mdx"];
 
     for (const filename of candidates) {
@@ -1093,7 +1095,10 @@ export function getMdxContent(
     }
   }
 
-  // 3. Fallback sur le contenu intégré
+  // 3. Fallback sur le contenu intégré (hors DS)
+  if (type === "ds") {
+    return null;
+  }
   const builtin = getBuiltinBundle(subjectId, chapterId);
   if (builtin) {
     const result = {

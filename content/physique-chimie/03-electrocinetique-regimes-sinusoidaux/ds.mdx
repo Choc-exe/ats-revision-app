@@ -1,0 +1,121 @@
+---
+title: "DS n°3 — Électrocinétique : Régimes transitoire, sinusoïdal et facteur de puissance"
+subject: "physique-chimie"
+chapter: "03-electrocinetique-regimes-sinusoidaux"
+duration: "1h30"
+points: 20
+---
+
+# DS n°3 — Électrocinétique (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Partie I : $E = 12{,}0\,\text{V}$, $R_1 = 200\,\Omega$, $R_2 = 200\,\Omega$, $C = 50{,}0\,\mu\text{F}$.
+- Partie II : $R = 20{,}0\,\Omega$, $L = 100\,\text{mH}$, $C_0 = 10{,}0\,\mu\text{F}$, générateur sinusoïdal $e(t) = E_m \cos(\omega t)$ avec $E_m = 10{,}0\,\text{V}$.
+- Partie III : Réseau $U_{\text{eff}} = 230\,\text{V}$, fréquence $f = 50{,}0\,\text{Hz}$, moteur absorbant $P = 12{,}0\,\text{kW}$ sous un facteur de puissance $\cos\varphi_1 = 0{,}700$.
+
+</div>
+
+---
+
+## Partie I — Régime transitoire du premier ordre et bilan énergétique (6 points)
+
+On considère un circuit composé d'un générateur de tension idéal $E$ en série avec un interrupteur $K$, une résistance $R_1$, puis une dérivation comprenant le condensateur $C$ en parallèle avec la résistance $R_2$. À $t < 0$, $K$ est ouvert et le condensateur est complètement déchargé. À $t = 0$, on ferme $K$. On note $u(t)$ la tension aux bornes de $C$.
+
+1. **(1,5 pt)** Donner les valeurs de $u(0^+)$ et du courant délivré par le générateur $i(0^+)$ juste après la fermeture de $K$.
+2. **(2 pts)** Établir l'équation différentielle vérifiée par $u(t)$ pour $t \ge 0$, en faisant apparaître la constante de temps $\tau$ et la tension limite $u_\infty$. Calculer numériquement $\tau$ et $u_\infty$.
+3. **(1,5 pt)** En déduire l'expression temporelle de $u(t)$ pour $t \ge 0$.
+4. **(1 pt)** Calculer l'énergie électrostatique finale $E_C(\infty)$ stockée dans le condensateur et la comparer à l'énergie qu'il aurait stockée si $R_2$ était absente.
+
+<DsSolution title="Corrigé — Partie I : Régime transitoire RC" points="6 pts">
+
+1. **Conditions initiales à $t = 0^+$** (1,5 pt) :
+   - La tension aux bornes d'un condensateur est continue : $u(0^+) = u(0^-) = 0\,\text{V}$.
+   - La tension aux bornes de $R_2$ étant nulle ($u = 0$), le courant dans $R_2$ est nul à $t = 0^+$, et la loi des mailles dans la boucle de gauche donne $E = R_1 i(0^+) + u(0^+)$, soit :
+     $$i(0^+) = \frac{E}{R_1} = \frac{12{,}0}{200} = 60{,}0\,\text{mA}$$
+
+2. **Équation différentielle, $\tau$ et $u_\infty$** (2 pts) :
+   - Loi des nœuds en haut du condensateur : $i = i_C + i_2$, avec $i = \frac{E - u}{R_1}$, $i_C = C\frac{\mathrm{d}u}{\mathrm{d}t}$ et $i_2 = \frac{u}{R_2}$.
+   - D'où :
+     $$C\frac{\mathrm{d}u}{\mathrm{d}t} + \left(\frac{1}{R_1} + \frac{1}{R_2}\right)u = \frac{E}{R_1}$$
+   - En posant $R_{\text{th}} = R_1 // R_2 = \frac{R_1 R_2}{R_1 + R_2} = 100\,\Omega$, on obtient :
+     $$\tau \frac{\mathrm{d}u}{\mathrm{d}t} + u = u_\infty \quad \text{avec} \quad \tau = R_{\text{th}} C \quad \text{et} \quad u_\infty = \frac{R_2}{R_1 + R_2} E$$
+   - Applications numériques : $\tau = 100 \times 50{,}0 \times 10^{-6} = 5{,}00\,\text{ms}$, et $u_\infty = \frac{200}{400}\times 12{,}0 = 6{,}00\,\text{V}$.
+
+3. **Expression de $u(t)$** (1,5 pt) :
+   - Solution de la forme $u(t) = A e^{-t/\tau} + u_\infty$. Avec $u(0^+) = 0 \implies A = -u_\infty$ :
+     $$u(t) = u_\infty\left(1 - e^{-t/\tau}\right) = 6{,}00\left(1 - e^{-t/5{,}00\,\text{ms}}\right)\,\text{V}$$
+
+4. **Énergie électrostatique finale** (1 pt) :
+   - $E_C(\infty) = \frac{1}{2} C u_\infty^2 = \frac{1}{2} \times 50{,}0 \times 10^{-6} \times 6{,}00^2 = 0{,}900\,\text{mJ}$.
+   - Sans $R_2$, $u_\infty = E = 12{,}0\,\text{V}$ et l'énergie serait $\frac{1}{2} C E^2 = 3{,}60\,\text{mJ}$, soit 4 fois plus élevée.
+
+</DsSolution>
+
+---
+
+## Partie II — Résonance d'intensité dans un circuit RLC série (8 points)
+
+On branche maintenant en série la résistance $R$, la bobine idéale d'inductance $L$ et le condensateur $C_0$, alimentés par $e(t) = E_m\cos(\omega t)$. On note $i(t)$ l'intensité dans la maille et $u_C(t)$ la tension aux bornes de $C_0$.
+
+1. **(2 pts)** Écrire l'impédance complexe équivalente $\underline{Z}(\omega)$ du dipôle RLC série. En déduire l'amplitude complexe $\underline{I}_m$ puis l'amplitude réelle $I_m(\omega)$ du courant.
+2. **(2 pts)** Définir et calculer la pulsation de résonance $\omega_0$, la fréquence de résonance $f_0$ et l'intensité maximale $I_{\max}$.
+3. **(2 pts)** Exprimer puis calculer le facteur de qualité $Q$ du circuit et la largeur de bande passante à $-3\,\text{dB}$, $\Delta f = f_2 - f_1$.
+4. **(2 pts)** À la résonance ($\omega = \omega_0$), calculer le déphasage $\varphi$ du courant par rapport à $e(t)$ et l'amplitude de la tension $U_{C,m}$ aux bornes du condensateur. Expliquer le danger potentiel de ce phénomène sur un réseau industriel.
+
+<DsSolution title="Corrigé — Partie II : Résonance d'intensité RLC" points="8 pts">
+
+1. **Impédance et amplitude du courant** (2 pts) :
+   - $\underline{Z}(\omega) = R + j\left(L\omega - \frac{1}{C_0\omega}\right)$.
+   - $\underline{I}_m = \frac{\underline{E}_m}{\underline{Z}} \implies I_m(\omega) = \frac{E_m}{\sqrt{R^2 + \left(L\omega - \frac{1}{C_0\omega}\right)^2}}$.
+
+2. **Résonance en intensité** (2 pts) :
+   - $I_m(\omega)$ est maximale lorsque la réactance s'annule : $L\omega_0 - \frac{1}{C_0\omega_0} = 0$, soit :
+     $$\omega_0 = \frac{1}{\sqrt{LC_0}} = \frac{1}{\sqrt{0{,}100 \times 10{,}0 \times 10^{-6}}} = 1000\,\text{rad}\cdot\text{s}^{-1}$$
+   - $f_0 = \frac{\omega_0}{2\pi} = \frac{1000}{2\pi} = 159\,\text{Hz}$.
+   - $I_{\max} = \frac{E_m}{R} = \frac{10{,}0}{20{,}0} = 0{,}500\,\text{A}$.
+
+3. **Facteur de qualité et bande passante** (2 pts) :
+   - $Q = \frac{L\omega_0}{R} = \frac{0{,}100 \times 1000}{20{,}0} = 5{,}00$.
+   - Bande passante à $-3\,\text{dB}$ (définie par $I_m \ge \frac{I_{\max}}{\sqrt{2}}$) :
+     $$\Delta f = \frac{f_0}{Q} = \frac{159{,}15}{5{,}00} = 31{,}8\,\text{Hz}$$
+
+4. **Déphasage et surtension à la résonance** (2 pts) :
+   - À $\omega = \omega_0$, $\underline{Z}(\omega_0) = R \in \mathbb{R}^+$, donc $i(t)$ et $e(t)$ sont en phase ($\varphi = 0\,\text{rad}$).
+   - Tension aux bornes de $C_0$ : $U_{C,m} = \frac{I_{\max}}{C_0\omega_0} = \frac{E_m}{R C_0 \omega_0} = Q \cdot E_m = 5{,}00 \times 10{,}0 = 50{,}0\,\text{V}$.
+   - **Surtension** : si $Q \gg 1$, la tension aux bornes de $L$ ou de $C_0$ vaut $Q E_m \gg E_m$, ce qui peut provoquer le claquage diélectrique du condensateur ou la destruction d'isolants.
+
+</DsSolution>
+
+---
+
+## Partie III — Puissances en RSE et relèvement du facteur de puissance (6 points)
+
+Un atelier alimenté sous $U_{\text{eff}} = 230\,\text{V}$ ($f = 50{,}0\,\text{Hz}$) consomme une puissance active $P = 12{,}0\,\text{kW}$ avec un facteur de puissance inductif $\cos\varphi_1 = 0{,}700$.
+
+1. **(2 pts)** Calculer la puissance apparente $S_1$, la puissance réactive $Q_1$ absorbée par l'atelier et le courant efficace $I_{1,\text{eff}}$ en ligne.
+2. **(2,5 pts)** On souhaite relever le facteur de puissance à $\cos\varphi_2 = 0{,}930$ (toujours inductif) en branchant un condensateur $C'$ en parallèle sur l'installation. Établir l'expression littérale de la capacité $C'$ en fonction de $P$, $U_{\text{eff}}$, $\omega = 2\pi f$, $\tan\varphi_1$ et $\tan\varphi_2$, puis calculer $C'$.
+3. **(1,5 pt)** Calculer le nouveau courant efficace $I_{2,\text{eff}}$ en ligne et l'intérêt énergétique de ce relèvement pour le transport de l'électricité (pertes Joule en ligne).
+
+<DsSolution title="Corrigé — Partie III : Relèvement du facteur de puissance" points="6 pts">
+
+1. **Bilan de puissances initial** (2 pts) :
+   - $S_1 = \frac{P}{\cos\varphi_1} = \frac{12{,}0 \times 10^3}{0{,}700} = 17{,}14\,\text{kVA}$.
+   - Atelier inductif $\implies \varphi_1 > 0$ : $\varphi_1 = \arccos(0{,}700) = 0{,}7954\,\text{rad}$ ($\tan\varphi_1 = 1{,}0202$).
+   - $Q_1 = P\tan\varphi_1 = 12{,}0 \times 1{,}0202 = +12{,}24\,\text{kvar}$.
+   - $I_{1,\text{eff}} = \frac{S_1}{U_{\text{eff}}} = \frac{17143}{230} = 74{,}5\,\text{A}$.
+
+2. **Dimensionnement du condensateur $C'$** (2,5 pts) :
+   - Par le théorème de Boucherot, le condensateur idéal branché en parallèle consomme $P_{C'} = 0$ et fournit une puissance réactive $Q_{C'} = -C'\omega U_{\text{eff}}^2$.
+   - La puissance active totale reste $P$, et la nouvelle puissance réactive vaut $Q_2 = Q_1 + Q_{C'} = P\tan\varphi_2$.
+   - Donc $Q_1 - C'\omega U_{\text{eff}}^2 = P\tan\varphi_2$, soit :
+     $$C' = \frac{P\left(\tan\varphi_1 - \tan\varphi_2\right)}{\omega U_{\text{eff}}^2}$$
+   - Numériquement : $\tan\varphi_2 = \tan(\arccos(0{,}930)) = 0{,}3952$, et $\omega = 2\pi \times 50{,}0 = 314{,}16\,\text{rad}\cdot\text{s}^{-1}$.
+     $$C' = \frac{12{,}0 \times 10^3 \times (1{,}0202 - 0{,}3952)}{314{,}16 \times 230^2} = 451\,\mu\text{F}$$
+
+3. **Nouveau courant en ligne et réduction des pertes** (1,5 pt) :
+   - $I_{2,\text{eff}} = \frac{P}{U_{\text{eff}}\cos\varphi_2} = \frac{12{,}0 \times 10^3}{230 \times 0{,}930} = 56{,}1\,\text{A}$.
+   - Les pertes par effet Joule dans la ligne d'alimentation de résistance $r_{\text{ligne}}$ valent $P_J = r_{\text{ligne}} I_{\text{eff}}^2$. Le rapport vaut $\left(\frac{56{,}1}{74{,}5}\right)^2 = 0{,}567$ : les pertes en ligne diminuent d'environ **$43\,\%$** à puissance utile identique.
+
+</DsSolution>

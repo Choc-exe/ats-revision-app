@@ -1,0 +1,113 @@
+---
+title: "DS n°5 — Transferts thermiques : Conduction, Convection, ARQS et Bilan radiatif"
+subject: "physique-chimie"
+chapter: "05-transferts-thermiques"
+duration: "1h30"
+points: 20
+---
+
+# DS n°5 — Transferts Thermiques (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Paroi plane de surface $S = 15{,}0\,\text{m}^2$ séparant un local à $T_{\text{int}} = 20{,}0\,^\circ\text{C}$ de l'extérieur à $T_{\text{ext}} = -5{,}0\,^\circ\text{C}$.
+- Couche 1 (béton) : épaisseur $e_1 = 20{,}0\,\text{cm}$, conductivité $\lambda_1 = 1{,}40\,\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$.
+- Couche 2 (laine minérale) : épaisseur $e_2 = 12{,}0\,\text{cm}$, conductivité $\lambda_2 = 0{,}040\,\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$.
+- Coefficients conducto-convectifs : $h_{\text{int}} = 8{,}00\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ ; $h_{\text{ext}} = 20{,}0\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$.
+- Constante de Stefan-Boltzmann : $\sigma = 5{,}67 \times 10^{-8}\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$.
+
+</div>
+
+---
+
+## Partie I — Conduction stationnaire unidimensionnelle (Démonstration exigible) (6 points)
+
+On considère d'abord un mur homogène plan d'épaisseur $e$, de section $S$ et de conductivité $\lambda$ constante, sans source interne de chaleur, en régime stationnaire 1D selon l'axe $(Ox)$. Les faces en $x = 0$ et $x = e$ sont maintenues respectivement aux températures uniformes $T_1$ et $T_2$ ($T_1 > T_2$).
+
+1. **(1,5 pt)** Énoncer la loi de Fourier pour le vecteur densité de flux thermique $\vec{j}_{\text{th}}$ et préciser la signification physique du signe moins.
+2. **(2,5 pts)** En effectuant un bilan d'énergie sur une tranche élémentaire comprise entre $x$ et $x + \mathrm{d}x$, démontrer que le flux thermique $\Phi$ est conservatif le long du mur et établir le profil de température $T(x)$.
+3. **(2 pts)** En déduire l'expression de la résistance thermique de conduction $R_{\text{th}} = \frac{T_1 - T_2}{\Phi}$ en fonction de $e$, $\lambda$ et $S$, et l'analogie avec la loi d'Ohm électrique.
+
+<DsSolution title="Corrigé — Partie I : Résistance thermique de conduction" points="6 pts">
+
+1. **Loi de Fourier** (1,5 pt) :
+   - $\vec{j}_{\text{th}} = -\lambda\,\overrightarrow{\text{grad}}\,T$, qui devient en 1D selon $(Ox)$ : $j_{\text{th}}(x) = -\lambda \frac{\mathrm{d}T}{\mathrm{d}x}$.
+   - Le signe moins traduit le second principe : l'énergie thermique s'écoule spontanément des zones chaudes vers les zones froides (dans le sens des températures décroissantes).
+
+2. **Conservation de $\Phi$ et profil $T(x)$** (2,5 pts) :
+   - Sur la tranche $[x, x + \mathrm{d}x]$ de volume $S\,\mathrm{d}x$, en régime stationnaire ($\frac{\partial U}{\partial t} = 0$) et sans source interne :
+     $$\Phi(x) - \Phi(x + \mathrm{d}x) = 0 \implies \frac{\mathrm{d}\Phi}{\mathrm{d}x} = 0 \implies \Phi = \text{cte}$$
+   - Or $\Phi = S j_{\text{th}}(x) = -\lambda S \frac{\mathrm{d}T}{\mathrm{d}x} = \text{cte} \implies \frac{\mathrm{d}^2 T}{\mathrm{d}x^2} = 0$.
+   - Le profil est affine : $T(x) = a x + b$. Avec $T(0) = T_1$ et $T(e) = T_2$ :
+     $$T(x) = T_1 - \frac{T_1 - T_2}{e}\,x$$
+
+3. **Résistance thermique de conduction** (2 pts) :
+   - On injecte dans $\Phi = -\lambda S \frac{\mathrm{d}T}{\mathrm{d}x} = \frac{\lambda S}{e}(T_1 - T_2)$, d'où :
+     $$R_{\text{th}} = \frac{T_1 - T_2}{\Phi} = \frac{e}{\lambda S}$$
+   - Par analogie électrique : $T$ joue le rôle du potentiel $V$, $\Phi$ celui de l'intensité $I$, et $R_{\text{th}}$ celui de la résistance $R$.
+
+</DsSolution>
+
+---
+
+## Partie II — Mur composite et convection pariétale (7 points)
+
+On étudie maintenant le mur réel décrit dans les données (air intérieur $\to$ béton $\to$ laine minérale $\to$ air extérieur) en régime stationnaire.
+
+1. **(1,5 pt)** Donner le schéma électrique équivalent complet de la paroi en précisant chacune des 4 résistances thermiques.
+2. **(2,5 pts)** Calculer numériquement les 4 résistances thermiques ($R_{\text{si}}$, $R_1$, $R_2$, $R_{\text{se}}$), la résistance totale $R_{\text{tot}}$ et le flux thermique $\Phi$ perdu à travers la paroi. Quelle couche assure quasiment toute l'isolation ?
+3. **(2 pts)** Calculer la température de surface intérieure du mur $T_{p,\text{int}}$ et la température d'interface béton/isolant $T_{\text{inter}}$. Commenter le risque de condensation intérieure.
+4. **(1 pt)** Quelle aurait été la puissance thermique perdue sans laine minérale ($e_2 = 0$) ? Calculer le facteur de réduction des pertes apporté par l'isolant.
+
+<DsSolution title="Corrigé — Partie II : Paroi multicouche et convection" points="7 pts">
+
+1. **Schéma équivalent en série** (1,5 pt) :
+   - Le même flux $\Phi$ traverse successivement les 4 résistances en série :
+     $$T_{\text{int}} \xrightarrow{R_{\text{si}}} T_{p,\text{int}} \xrightarrow{R_1} T_{\text{inter}} \xrightarrow{R_2} T_{p,\text{ext}} \xrightarrow{R_{\text{se}}} T_{\text{ext}}$$
+     avec $R_{\text{si}} = \frac{1}{h_{\text{int}} S}$, $R_1 = \frac{e_1}{\lambda_1 S}$, $R_2 = \frac{e_2}{\lambda_2 S}$ et $R_{\text{se}} = \frac{1}{h_{\text{ext}} S}$.
+
+2. **Calcul des résistances et du flux** (2,5 pts) :
+   - $R_{\text{si}} = \frac{1}{8{,}00 \times 15{,}0} = 8{,}33 \times 10^{-3}\,\text{K}\cdot\text{W}^{-1}$
+   - $R_1 = \frac{0{,}200}{1{,}40 \times 15{,}0} = 9{,}52 \times 10^{-3}\,\text{K}\cdot\text{W}^{-1}$
+   - $R_2 = \frac{0{,}120}{0{,}040 \times 15{,}0} = 0{,}200\,\text{K}\cdot\text{W}^{-1}$
+   - $R_{\text{se}} = \frac{1}{20{,}0 \times 15{,}0} = 3{,}33 \times 10^{-3}\,\text{K}\cdot\text{W}^{-1}$
+   - $R_{\text{tot}} = 0{,}2212\,\text{K}\cdot\text{W}^{-1}$, d'où $\Phi = \frac{T_{\text{int}} - T_{\text{ext}}}{R_{\text{tot}}} = \frac{20{,}0 - (-5{,}0)}{0{,}2212} = 113\,\text{W}$.
+   - La laine minérale représente $90{,}4\,\%$ de la résistance thermique totale.
+
+3. **Températures remarquables** (2 pts) :
+   - $T_{p,\text{int}} = T_{\text{int}} - \Phi R_{\text{si}} = 20{,}0 - 113 \times 8{,}33 \times 10^{-3} = 19{,}1\,^\circ\text{C}$ (paroi intérieure chaude, confort thermique et absence de condensation superficielle).
+   - $T_{\text{inter}} = T_{p,\text{int}} - \Phi R_1 = 19{,}1 - 113 \times 9{,}52 \times 10^{-3} = 18{,}0\,^\circ\text{C}$ (l'isolant placé à l'extérieur maintient le béton à température quasi-intérieure, limitant la condensation dans le béton).
+
+4. **Gain énergétique de l'isolant** (1 pt) :
+   - Sans isolant : $R_{\text{sans}} = R_{\text{si}} + R_1 + R_{\text{se}} = 0{,}0212\,\text{K}\cdot\text{W}^{-1}$, soit $\Phi_{\text{sans}} = \frac{25{,}0}{0{,}0212} = 1{,}18\,\text{kW}$.
+   - L'isolant divise les pertes thermiques par un facteur $\frac{1180}{113} \approx 10{,}4$.
+
+</DsSolution>
+
+---
+
+## Partie III — Régime quasi stationnaire (ARQS) et rayonnement (7 points)
+
+1. **(4 pts)** Un bloc d'acier de masse $m = 0{,}800\,\text{kg}$, de capacité thermique massique $c = 450\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$ et de surface totale $S_b = 0{,}0400\,\text{m}^2$, initialement à $T_0 = 200\,^\circ\text{C}$, est plongé à $t = 0$ dans un grand bain d'huile thermostaté à $T_a = 25{,}0\,^\circ\text{C}$ ($h = 25{,}0\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$). On admet que la température $T(t)$ du bloc reste uniforme à chaque instant.
+   - a) **(2 pts)** Établir l'équation différentielle vérifiée par $T(t)$ et identifier la constante de temps $\tau_{\text{th}}$.
+   - b) **(2 pts)** Calculer $\tau_{\text{th}}$ et déterminer la température du bloc au bout de $6{,}00\,\text{min}$.
+2. **(3 pts)** On modélise la Terre (rayon $R_T$) comme un corps noir à la température effective $T_T$ recevant du Soleil une puissance surfacique incidente moyenne (sur l'ensemble de la sphère) $\bar{\varphi}_s = \frac{1 - A}{4}\varphi_0$, avec l'albédo $A = 0{,}30$ et la constante solaire $\varphi_0 = 1361\,\text{W}\cdot\text{m}^{-2}$. Calculer la température d'équilibre radiatif $T_T$ sans effet de serre et comparer brièvement aux $15\,^\circ\text{C}$ mesurés sur Terre.
+
+<DsSolution title="Corrigé — Partie III : ARQS thermique et bilan radiatif" points="7 pts">
+
+1. **Refroidissement en ARQS thermique** (4 pts) :
+   - **a)** Bilan d'enthalpie/énergie interne sur le bloc incompressible entre $t$ et $t + \mathrm{d}t$ : $\mathrm{d}U = m c\,\mathrm{d}T = \delta Q = \Phi_{\text{reçu}}\,\mathrm{d}t$, avec la loi de Newton $\Phi_{\text{reçu}} = -h S_b (T(t) - T_a)$.
+     D'où :
+     $$m c \frac{\mathrm{d}T}{\mathrm{d}t} = -h S_b (T - T_a) \implies \tau_{\text{th}} \frac{\mathrm{d}T}{\mathrm{d}t} + T = T_a \quad \text{avec} \quad \tau_{\text{th}} = \frac{mc}{h S_b}$$
+   - **b)** Numériquement : $\tau_{\text{th}} = \frac{0{,}800 \times 450}{25{,}0 \times 0{,}0400} = 360\,\text{s} = 6{,}00\,\text{min}$.
+     La solution est $T(t) = T_a + (T_0 - T_a) e^{-t/\tau_{\text{th}}}$.
+     À $t = 6{,}00\,\text{min} = \tau_{\text{th}}$, $T(\tau_{\text{th}}) = 25{,}0 + (200 - 25{,}0)e^{-1} = 25{,}0 + 175 \times 0{,}3679 = 89{,}4\,^\circ\text{C}$.
+
+2. **Bilan radiatif terrestre sans effet de serre** (3 pts) :
+   - À l'équilibre radiatif, le flux moyen absorbé égale le flux émis par la loi de Stefan-Boltzmann :
+     $$\sigma T_T^4 = \frac{1 - A}{4}\varphi_0 = \frac{0{,}70}{4}\times 1361 = 238{,}2\,\text{W}\cdot\text{m}^{-2}$$
+   - D'où $T_T = \left(\frac{238{,}2}{5{,}67 \times 10^{-8}}\right)^{1/4} = 254{,}6\,\text{K} \approx -18{,}5\,^\circ\text{C}$.
+   - L'écart de $+33{,}5\,\text{K}$ jusqu'à $+15\,^\circ\text{C}$ s'explique par **l'effet de serre** naturel de l'atmosphère ($\text{H}_2\text{O}, \text{CO}_2, \text{CH}_4$) qui absorbe le rayonnement infrarouge terrestre et réémet vers le sol.
+
+</DsSolution>

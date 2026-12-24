@@ -1,0 +1,123 @@
+---
+title: "DS n°8 — Chimie & Nucléaire : Combustions, Bilan Carbone et Fission"
+subject: "physique-chimie"
+chapter: "08-structure-matiere-transformations"
+duration: "1h30"
+points: 20
+---
+
+# DS n°8 — Structure de la Matière, Combustions et Nucléaire (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Masses molaires ($\text{g}\cdot\text{mol}^{-1}$) : $M(\text{C}) = 12{,}0$ ; $M(\text{H}) = 1{,}00$ ; $M(\text{O}) = 16{,}0$ ; $M(\text{N}) = 14{,}0$.
+- Composition de l'air sec : $20\,\%$ de $\text{O}_2$ et $80\,\%$ de $\text{N}_2$ en volume (soit $n(\text{N}_2) = 4\,n(\text{O}_2)$).
+- Pouvoir calorifique inférieur molaire du méthane $\text{CH}_4$ : $\text{PCI}_m = 802\,\text{kJ}\cdot\text{mol}^{-1}$.
+- Masses atomiques : $m(^{235}_{92}\text{U}) = 235{,}0439\,\text{u}$, $m(^{92}_{36}\text{Kr}) = 91{,}9261\,\text{u}$, $m(^{141}_{56}\text{Ba}) = 140{,}9144\,\text{u}$, $m(^1_0\text{n}) = 1{,}0087\,\text{u}$.
+- Constantes : $1\,\text{u} \leftrightarrow 931{,}5\,\text{MeV}/c^2$ ; $1\,\text{eV} = 1{,}602 \times 10^{-19}\,\text{J}$ ; $N_A = 6{,}022 \times 10^{23}\,\text{mol}^{-1}$ ; $1\,\text{kWh} = 3{,}60\,\text{MJ}$.
+
+</div>
+
+---
+
+## Partie I — Structure atomique et combustion du méthane (7 points)
+
+Le méthane $\text{CH}_4$ est le principal constituant du gaz naturel.
+
+1. **(1,5 pt)** Donner le nombre de protons, de neutrons et d'électrons de l'atome de carbone $^{12}_{6}\text{C}$ et de son isotope $^{14}_{6}\text{C}$. Écrire la configuration électronique de l'atome de carbone ($Z = 6$) et de l'atome d'oxygène ($Z = 8$) à l'état fondamental et préciser leur nombre d'électrons de valence.
+2. **(1,5 pt)** Écrire l'équation de la combustion complète du méthane dans le dioxygène $\text{O}_2$.
+3. **(4 pts)** On brûle $m = 1{,}00\,\text{kg}$ de méthane dans un excès d'air contenant initialement $150\,\text{mol}$ de dioxygène $\text{O}_2$ (et le diazote $\text{N}_2$ associé).
+   - a) Calculer la quantité de matière initiale $n_0(\text{CH}_4)$.
+   - b) Construire le **tableau d'avancement** complet de la réaction et identifier le réactif limitant ainsi que l'avancement maximal $\xi_{\max}$.
+   - c) Déterminer la composition finale du mélange gazeux (en moles) et la masse de dioxyde de carbone $\text{CO}_2$ rejetée.
+
+<DsSolution title="Corrigé — Partie I : Atomes et stœchiométrie de combustion" points="7 pts">
+
+1. **Isotopes et configurations électroniques** (1,5 pt) :
+   - $^{12}_{6}\text{C}$ : $6$ protons, $6$ neutrons, $6$ électrons. $^{14}_{6}\text{C}$ : $6$ protons, $8$ neutrons, $6$ électrons.
+   - Carbone ($Z = 6$) : $1s^2\,2s^2\,2p^2$ ($4$ électrons de valence).
+   - Oxygène ($Z = 8$) : $1s^2\,2s^2\,2p^4$ ($6$ électrons de valence).
+
+2. **Équation de combustion complète** (1,5 pt) :
+   $$\text{CH}_4\text{(g)} + 2\,\text{O}_2\text{(g)} \longrightarrow \text{CO}_2\text{(g)} + 2\,\text{H}_2\text{O}\text{(g)}$$
+
+3. **Tableau d'avancement pour $1{,}00\,\text{kg}$ de $\text{CH}_4$** (4 pts) :
+   - **a)** $M(\text{CH}_4) = 12{,}0 + 4 \times 1{,}00 = 16{,}0\,\text{g}\cdot\text{mol}^{-1}$, donc $n_0(\text{CH}_4) = \frac{1000}{16{,}0} = 62{,}5\,\text{mol}$.
+   - **b)** Quantité de diazote inerte : $n(\text{N}_2) = 4 \times 150 = 600\,\text{mol}$.
+     - Si $\text{CH}_4$ est limitant : $\xi_1 = 62{,}5\,\text{mol}$.
+     - Si $\text{O}_2$ est limitant : $\xi_2 = 150 / 2 = 75{,}0\,\text{mol}$.
+     - Donc $\text{CH}_4$ est le réactif limitant et $\xi_{\max} = 62{,}5\,\text{mol}$.
+   - **c)** À l'état final ($\xi = 62{,}5\,\text{mol}$) :
+     - $n_f(\text{CH}_4) = 0\,\text{mol}$
+     - $n_f(\text{O}_2) = 150 - 2 \times 62{,}5 = 25{,}0\,\text{mol}$
+     - $n_f(\text{CO}_2) = 62{,}5\,\text{mol}$
+     - $n_f(\text{H}_2\text{O}) = 2 \times 62{,}5 = 125\,\text{mol}$
+     - $n_f(\text{N}_2) = 600\,\text{mol}$
+   - Masse de $\text{CO}_2$ produite : $M(\text{CO}_2) = 12{,}0 + 2 \times 16{,}0 = 44{,}0\,\text{g}\cdot\text{mol}^{-1}$, soit $m(\text{CO}_2) = 62{,}5 \times 44{,}0 = 2{,}75\,\text{kg}$.
+
+</DsSolution>
+
+---
+
+## Partie II — Pouvoir calorifique et facteur d'émission carbone (5 points)
+
+1. **(2 pts)** Définir le pouvoir calorifique inférieur ($\text{PCI}$) d'un combustible et expliquer la différence avec le pouvoir calorifique supérieur ($\text{PCS}$).
+2. **(1,5 pt)** Calculer l'énergie thermique $Q_{\text{lib}}$ libérée par la combustion complète de $1{,}00\,\text{kg}$ de méthane (en $\text{MJ}$ et en $\text{kWh}$). En déduire le $\text{PCI}$ massique du méthane en $\text{MJ}\cdot\text{kg}^{-1}$.
+3. **(1,5 pt)** Déterminer le facteur d'émission massique de $\text{CO}_2$ par kilowattheure thermique produit (en $\text{gCO}_2\cdot\text{kWh}^{-1}$). Comparer brièvement cet ordre de grandeur avec celui du charbon (environ $340\,\text{gCO}_2\cdot\text{kWh}^{-1}$ thermique).
+
+<DsSolution title="Corrigé — Partie II : Pouvoir calorifique et bilan carbone" points="5 pts">
+
+1. **PCI et PCS** (2 pts) :
+   - Le **PCI** correspond à l'énergie thermique libérée par la combustion complète d'une unité de masse (ou de mole) de combustible lorsque l'eau produite reste à l'état **gazeux** (vapeur).
+   - Le **PCS** inclut en plus l'enthalpie de vaporisation/liquéfaction récupérée lorsque la vapeur d'eau produite est **condensée** à l'état liquide ($\text{PCS} > \text{PCI}$).
+
+2. **Énergie libérée et PCI massique** (1,5 pt) :
+   - $Q_{\text{lib}} = n_0(\text{CH}_4) \times \text{PCI}_m = 62{,}5 \times 802\,\text{kJ} = 50{,}125\,\text{MJ}$.
+   - En kilowattheures : $E_{\text{th}} = \frac{50{,}125}{3{,}60} = 13{,}92\,\text{kWh}$.
+   - $\text{PCI}_{\text{massique}} = 50{,}1\,\text{MJ}\cdot\text{kg}^{-1}$.
+
+3. **Facteur d'émission carbone** (1,5 pt) :
+   - Pour $13{,}92\,\text{kWh}$ produits, on émet $2750\,\text{g}$ de $\text{CO}_2$, soit :
+     $$\text{FE}(\text{CH}_4) = \frac{2750}{13{,}92} = 198\,\text{gCO}_2\cdot\text{kWh}^{-1}$$
+   - Le méthane émet nettement moins de $\text{CO}_2$ par kWh thermique que le charbon car son rapport hydrogène/carbone ($\text{H}/\text{C} = 4$) est le plus élevé des hydrocarbures.
+
+</DsSolution>
+
+---
+
+## Partie III — Fission nucléaire de l'Uranium 235 (8 points)
+
+Dans un réacteur à eau pressurisée (REP), un noyau d'uranium $^{235}_{92}\text{U}$ capture un neutron thermique $^1_0\text{n}$ et subit la fission suivante :
+$$^{235}_{92}\text{U} + ^1_0\text{n} \longrightarrow ^{92}_{36}\text{Kr} + ^{A}_{Z}\text{Ba} + 3\,^1_0\text{n}$$
+
+1. **(1,5 pt)** Énoncer les lois de conservation de Soddy et déterminer les nombres $A$ et $Z$ du noyau de baryum $\text{Ba}$ formé.
+2. **(2,5 pts)** Calculer la perte de masse $\Delta m$ (en $\text{u}$) lors de cette réaction, puis l'énergie $E_{\text{lib}}$ libérée par la fission d'un seul noyau d'uranium 235 (en $\text{MeV}$ et en $\text{J}$).
+3. **(2,5 pts)** Calculer l'énergie libérée par la fission complète de $1{,}00\,\text{kg}$ d'uranium 235 (en $\text{TJ}$). Comparer à la combustion de $1{,}00\,\text{kg}$ de méthane calculée en Partie II.
+4. **(1,5 pt)** Expliquer brièvement pourquoi cette réaction permet une réaction en chaîne et quel rôle joue le modérateur dans un réacteur REP.
+
+<DsSolution title="Corrigé — Partie III : Fission nucléaire" points="8 pts">
+
+1. **Lois de Soddy** (1,5 pt) :
+   - Conservation du nombre de nucléons $A$ : $235 + 1 = 92 + A + 3 \times 1 \implies A = 236 - 95 = 141$.
+   - Conservation du nombre de charge $Z$ : $92 + 0 = 36 + Z + 0 \implies Z = 92 - 36 = 56$.
+   - Le noyau formé est le baryum $^{141}_{56}\text{Ba}$.
+
+2. **Défaut de masse et énergie par fission** (2,5 pts) :
+   - $\Delta m = m_{\text{réactifs}} - m_{\text{produits}} = (235{,}0439 + 1{,}0087) - (91{,}9261 + 140{,}9144 + 3 \times 1{,}0087)$
+     $$\Delta m = 236{,}0526 - 235{,}8666 = 0{,}1860\,\text{u}$$
+   - Par la relation d'Einstein $E_{\text{lib}} = \Delta m\,c^2$ :
+     $$E_{\text{lib}} = 0{,}1860 \times 931{,}5 = 173{,}3\,\text{MeV}$$
+   - En joules : $E_{\text{lib}} = 173{,}26 \times 10^6 \times 1{,}602 \times 10^{-19} = 2{,}776 \times 10^{-11}\,\text{J}$.
+
+3. **Énergie libérée par $1{,}00\,\text{kg}$ d'uranium 235** (2,5 pts) :
+   - Nombre de noyaux dans $1{,}00\,\text{kg}$ ($M \approx 235\,\text{g}\cdot\text{mol}^{-1}$) :
+     $$N = \frac{m}{M}N_A = \frac{1000}{235} \times 6{,}022 \times 10^{23} = 2{,}563 \times 10^{24}\,\text{noyaux}$$
+   - Énergie totale : $E_{\text{tot}} = N \cdot E_{\text{lib}} = 2{,}563 \times 10^{24} \times 2{,}776 \times 10^{-11} = 7{,}11 \times 10^{13}\,\text{J} = 71{,}1\,\text{TJ}$.
+   - Comparaison : $\frac{71{,}1 \times 10^{12}}{50{,}1 \times 10^6} \approx 1{,}42 \times 10^6$ : la fission libère environ **1,4 million de fois plus d'énergie** à masse égale que la combustion chimique.
+
+4. **Réaction en chaîne et modérateur** (1,5 pt) :
+   - Un neutron absorbé génère 3 neutrons rapides susceptibles de provoquer à leur tour de nouvelles fissions : c'est la réaction en chaîne.
+   - Le **modérateur** (eau légère dans un REP) ralentit ces neutrons rapides par chocs successifs pour en faire des neutrons thermiques, beaucoup plus efficaces pour induire la fission de $^{235}\text{U}$.
+
+</DsSolution>

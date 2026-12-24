@@ -1,0 +1,124 @@
+---
+title: "DS n°9 — Mesures, Incertitudes-types, Écart normalisé et Régression linéaire"
+subject: "physique-chimie"
+chapter: "09-mesures-incertitudes-regression"
+duration: "1h30"
+points: 20
+---
+
+# DS n°9 — Mesures Expérimentales et Incertitudes (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Valeur théorique locale de l'accélération de la pesanteur : $g_{\text{réf}} = 9{,}81\,\text{m}\cdot\text{s}^{-2}$.
+- On étudie un pendule simple de longueur $L$ oscillant avec de faibles amplitudes ($\theta_{\max} < 10^\circ$), dont la période théorique est :
+  $$T = 2\pi\sqrt{\frac{L}{g}}$$
+
+</div>
+
+---
+
+## Partie I — Évaluation de type A et de type B d'une incertitude (6 points)
+
+Pour une longueur fixée $L$, un étudiant mesure $N = 6$ fois de suite la période $T$ d'oscillation (en secondes) à l'aide d'un chronomètre automatique :
+
+| Mesure $i$ | 1 | 2 | 3 | 4 | 5 | 6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| $T_i$ ($\text{s}$) | $1{,}98$ | $2{,}02$ | $1{,}99$ | $2{,}04$ | $2{,}01$ | $1{,}96$ |
+
+Par ailleurs, la longueur du fil mesurée au réglet vaut $L = 1{,}000\,\text{m}$. La tolérance de lecture/alignement est estimée à $\pm \Delta L = \pm 3{,}5\,\text{mm}$ suivant une loi uniforme (rectangulaire).
+
+1. **(2,5 pts)** Calculer la moyenne empirique $\bar{T}$, l'écart-type expérimental $s_{n-1}(T)$ et l'incertitude-type de répétabilité $u_A(\bar{T})$ associée à la moyenne des 6 mesures.
+2. **(1,5 pt)** Calculer l'incertitude-type $u_B(L)$ sur la longueur $L$ liée à une loi uniforme de demi-largeur $\Delta L = 3{,}5\,\text{mm}$.
+3. **(2 pts)** On suppose l'incertitude de type B du chronomètre négligeable devant $u_A(\bar{T})$. Écrire proprement les résultats de mesure de $\bar{T}$ et de $L$ avec leur incertitude-type normalisée à **2 chiffres significatifs**.
+
+<DsSolution title="Corrigé — Partie I : Incertitudes de type A et B" points="6 pts">
+
+1. **Évaluation de type A sur la période** (2,5 pts) :
+   - Moyenne : $\bar{T} = \frac{1{,}98 + 2{,}02 + 1{,}99 + 2{,}04 + 2{,}01 + 1{,}96}{6} = \frac{12{,}00}{6} = 2{,}000\,\text{s}$.
+   - Écarts à la moyenne $(T_i - \bar{T})$ : $-0{,}02$ ; $+0{,}02$ ; $-0{,}01$ ; $+0{,}04$ ; $+0{,}01$ ; $-0{,}04$.
+   - Somme des carrés : $\sum (T_i - \bar{T})^2 = 0{,}0004 + 0{,}0004 + 0{,}0001 + 0{,}0016 + 0{,}0001 + 0{,}0016 = 0{,}0042\,\text{s}^2$.
+   - Écart-type expérimental :
+     $$s_{n-1}(T) = \sqrt{\frac{0{,}0042}{6 - 1}} = \sqrt{0{,}00084} = 0{,}0290\,\text{s}$$
+   - Incertitude-type sur la moyenne :
+     $$u_A(\bar{T}) = \frac{s_{n-1}(T)}{\sqrt{6}} = \frac{0{,}0290}{\sqrt{6}} = 0{,}0118\,\text{s}$$
+
+2. **Évaluation de type B sur la longueur** (1,5 pt) :
+   - Loi uniforme sur $[-\Delta L, +\Delta L]$ : $u_B(L) = \frac{\Delta L}{\sqrt{3}} = \frac{3{,}5 \times 10^{-3}}{\sqrt{3}} = 2{,}02 \times 10^{-3}\,\text{m}$.
+
+3. **Écriture normalisée** (2 pts) :
+   - Avec 2 chiffres significatifs sur l'incertitude-type : $u(T) = 0{,}012\,\text{s}$ et $u(L) = 0{,}0020\,\text{m}$.
+   - D'où :
+     $$\bar{T} = (2{,}000 \pm 0{,}012)\,\text{s} \qquad \text{et} \qquad L = (1{,}0000 \pm 0{,}0020)\,\text{m}$$
+
+</DsSolution>
+
+---
+
+## Partie II — Propagation des incertitudes et écart normalisé (7 points)
+
+À partir des valeurs $\bar{T} = (2{,}000 \pm 0{,}012)\,\text{s}$ et $L = (1{,}0000 \pm 0{,}0020)\,\text{m}$, on détermine expérimentalement l'intensité de la pesanteur :
+$$g_{\text{exp}} = \frac{4\pi^2 L}{\bar{T}^2}$$
+
+1. **(2,5 pts)** Établir l'expression littérale de l'incertitude-type relative $\frac{u(g_{\text{exp}})}{g_{\text{exp}}}$ en fonction de $\frac{u(L)}{L}$ et $\frac{u(\bar{T})}{\bar{T}}$ (variables supposées indépendantes).
+2. **(2,5 pts)** Calculer $g_{\text{exp}}$, l'incertitude-type $u(g_{\text{exp}})$, identifier la source d'erreur dominante et écrire le résultat final sous forme normalisée.
+3. **(2 pts)** Calculer l'écart normalisé (score $z$) entre $g_{\text{exp}}$ et $g_{\text{réf}} = 9{,}81\,\text{m}\cdot\text{s}^{-2}$. Conclure sur la compatibilité de l'expérience avec la valeur de référence.
+
+<DsSolution title="Corrigé — Partie II : Propagation et écart normalisé" points="7 pts">
+
+1. **Formule de propagation des incertitudes** (2,5 pts) :
+   - $g$ étant de la forme $c \cdot L^1 \cdot \bar{T}^{-2}$, pour des grandeurs indépendantes :
+     $$\frac{u(g_{\text{exp}})}{g_{\text{exp}}} = \sqrt{\left(\frac{u(L)}{L}\right)^2 + \left(2\,\frac{u(\bar{T})}{\bar{T}}\right)^2}$$
+
+2. **Calcul de $g_{\text{exp}}$ et $u(g_{\text{exp}})$** (2,5 pts) :
+   - $g_{\text{exp}} = \frac{4\pi^2 \times 1{,}0000}{2{,}000^2} = \pi^2 = 9{,}870\,\text{m}\cdot\text{s}^{-2}$.
+   - Termes relatifs : $\frac{u(L)}{L} = 0{,}0020 = 0{,}20\,\%$ ; $2\,\frac{u(\bar{T})}{\bar{T}} = 2 \times \frac{0{,}012}{2{,}000} = 0{,}012 = 1{,}20\,\%$.
+   - La mesure du temps $\bar{T}$ est très largement dominante (facteur 6 en amplitude, facteur 36 en variance) à cause du facteur 2 lié à l'exposant $-2$.
+   - $\frac{u(g_{\text{exp}})}{g_{\text{exp}}} = \sqrt{0{,}0020^2 + 0{,}012^2} = 0{,}01217 \implies u(g_{\text{exp}}) = 9{,}870 \times 0{,}01217 = 0{,}120\,\text{m}\cdot\text{s}^{-2}$.
+   - Écriture normalisée (2 CS sur $u$) : $g_{\text{exp}} = (9{,}87 \pm 0{,}12)\,\text{m}\cdot\text{s}^{-2}$.
+
+3. **Écart normalisé (Score $z$)** (2 pts) :
+   - $z = \frac{|g_{\text{exp}} - g_{\text{réf}}|}{u(g_{\text{exp}})} = \frac{|9{,}870 - 9{,}81|}{0{,}120} = 0{,}50$.
+   - Comme $z < 2$, l'écart entre la mesure expérimentale et la valeur de référence est **statistiquement compatible** (aucun biais systématique significatif détecté).
+
+</DsSolution>
+
+---
+
+## Partie III — Linéarisation et régression linéaire (7 points)
+
+Afin d'affiner la mesure sans hypothèse a priori sur d'éventuels décalages systématiques, on fait varier la longueur $L$ du pendule et on relève la période $T$ correspondante :
+
+| $L$ ($\text{m}$) | $0{,}400$ | $0{,}600$ | $0{,}800$ | $1{,}000$ | $1{,}200$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $T^2$ ($\text{s}^2$) | $1{,}62$ | $2{,}41$ | $3{,}22$ | $4{,}02$ | $4{,}83$ |
+
+1. **(1,5 pt)** Quelle grandeur tracer en ordonnée en fonction de $L$ en abscisse pour obtenir une droite affine ? Exprimer la pente théorique $a$ de cette droite en fonction de $g$.
+2. **(2,5 pts)** Déterminer par la méthode des moindres carrés les paramètres $a$ et $b$ du modèle $T^2 = a L + b$ (avec $\bar{L} = 0{,}800\,\text{m}$ et $\overline{T^2} = 3{,}220\,\text{s}^2$).
+3. **(1,5 pt)** En déduire la valeur expérimentale de $g$ obtenue par cette régression linéaire.
+4. **(1,5 pt)** Calculer les résidus $r_i = T_i^2 - (a L_i + b)$ aux points extrêmes $L_1 = 0{,}400\,\text{m}$ et $L_5 = 1{,}200\,\text{m}$. Expliquer comment l'analyse graphique des résidus permet de valider un modèle linéaire.
+
+<DsSolution title="Corrigé — Partie III : Régression linéaire et résidus" points="7 pts">
+
+1. **Linéarisation** (1,5 pt) :
+   - En élevant $T = 2\pi\sqrt{L/g}$ au carré, on obtient $T^2 = \frac{4\pi^2}{g} L$.
+   - On trace $y = T^2$ en fonction de $x = L$. La pente théorique vaut $a = \frac{4\pi^2}{g}$ et l'ordonnée à l'origine théorique est $b = 0$.
+
+2. **Moindres carrés** (2,5 pts) :
+   - Écarts $x_i - \bar{x}$ : $-0{,}400$ ; $-0{,}200$ ; $0$ ; $+0{,}200$ ; $+0{,}400$.
+   - $\sum (x_i - \bar{x})^2 = 0{,}16 + 0{,}04 + 0 + 0{,}04 + 0{,}16 = 0{,}400\,\text{m}^2$.
+   - Écarts $y_i - \bar{y}$ : $-1{,}60$ ; $-0{,}81$ ; $0{,}00$ ; $+0{,}80$ ; $+1{,}61$.
+   - $\sum (x_i - \bar{x})(y_i - \bar{y}) = (-0{,}4)(-1{,}60) + (-0{,}2)(-0{,}81) + 0 + (0{,}2)(0{,}80) + (0{,}4)(1{,}61) = 0{,}640 + 0{,}162 + 0{,}160 + 0{,}644 = 1{,}606$.
+   - Pente : $a = \frac{1{,}606}{0{,}400} = 4{,}015\,\text{s}^2\cdot\text{m}^{-1}$.
+   - Ordonnée à l'origine : $b = \bar{y} - a\bar{x} = 3{,}220 - 4{,}015 \times 0{,}800 = 0{,}008\,\text{s}^2 \approx 0$.
+
+3. **Détermination de $g$** (1,5 pt) :
+   - $g = \frac{4\pi^2}{a} = \frac{39{,}478}{4{,}015} = 9{,}83\,\text{m}\cdot\text{s}^{-2}$ (en très bon accord avec $9{,}81\,\text{m}\cdot\text{s}^{-2}$).
+
+4. **Résidus et validation du modèle** (1,5 pt) :
+   - Pour $L_1 = 0{,}400\,\text{m}$ : modèle $= 4{,}015 \times 0{,}400 + 0{,}008 = 1{,}614 \implies r_1 = 1{,}62 - 1{,}614 = +0{,}006\,\text{s}^2$.
+   - Pour $L_5 = 1{,}200\,\text{m}$ : modèle $= 4{,}015 \times 1{,}200 + 0{,}008 = 4{,}826 \implies r_5 = 4{,}83 - 4{,}826 = +0{,}004\,\text{s}^2$.
+   - Un modèle linéaire est validé si les résidus sont faibles devant les incertitudes et **répartis aléatoirement autour de zéro** (sans forme parabolique ou tendance systématique).
+
+</DsSolution>

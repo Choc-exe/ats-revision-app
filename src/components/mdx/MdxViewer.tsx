@@ -1,5 +1,6 @@
 import React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import CriticalFormula from "./CriticalFormula";
@@ -7,10 +8,11 @@ import WarningBox from "./WarningBox";
 import SchemaPlaceholder from "./SchemaPlaceholder";
 import PythonSandbox from "./PythonSandbox";
 import PrintPdfButton from "./PrintPdfButton";
+import DsSolution from "./DsSolution";
 
 interface MdxViewerProps {
   source: string;
-  variant?: "detailed" | "synthetic";
+  variant?: "detailed" | "synthetic" | "ds";
 }
 
 // 1. FONCTION UTILITAIRE (placée EN DEHORS de mdxComponents)
@@ -32,6 +34,7 @@ const mdxComponents = {
   CriticalFormula,
   WarningBox,
   SchemaPlaceholder,
+  DsSolution,
   // 1. Masque le <h1> redondant du fichier MDX (déjà affiché dans l'en-tête de page)
   // 1. Masque le <h1> redondant du fichier MDX (déjà affiché dans l'en-tête de page)
   h1: () => null,
@@ -102,6 +105,37 @@ const mdxComponents = {
     );
   },
 
+  // TABLEAUX MARKDOWN (GFM)
+  table: (props: React.TableHTMLAttributes<HTMLTableElement>) => (
+    <div className="my-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
+      <table
+        className="w-full border-collapse text-left text-xs sm:text-sm"
+        {...props}
+      />
+    </div>
+  ),
+  thead: (props: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <thead
+      className="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold border-b border-slate-200 dark:border-slate-700"
+      {...props}
+    />
+  ),
+  tr: (props: React.HTMLAttributes<HTMLTableRowElement>) => (
+    <tr
+      className="border-b border-slate-200/80 dark:border-slate-800 last:border-b-0 even:bg-slate-50/60 dark:even:bg-slate-800/30"
+      {...props}
+    />
+  ),
+  th: (props: React.ThHTMLAttributes<HTMLTableCellElement>) => (
+    <th className="px-3.5 py-2.5 font-bold whitespace-nowrap" {...props} />
+  ),
+  td: (props: React.TdHTMLAttributes<HTMLTableCellElement>) => (
+    <td
+      className="px-3.5 py-2.5 text-slate-700 dark:text-slate-200"
+      {...props}
+    />
+  ),
+
   // CODE INLINE (ex: `int`, `+`, `-`)
   code: (props: React.HTMLAttributes<HTMLElement>) => (
     <code
@@ -121,27 +155,29 @@ export default function MdxViewer({
     variant === "synthetic" ? "border-t-4 border-t-blue-600" : ""
   }`}
 >
-      <div className="no-print flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-          {variant === "synthetic"
-            ? "Fiche Synthèse Officielle � Format Révision Rapide"
-            : "Cours Complet & Démonstrations Exigibles"}
-        </span>
-        <PrintPdfButton
-          label={
-            variant === "synthetic"
-              ? "Exporter la Fiche en PDF"
-              : "Exporter le Cours en PDF"
-          }
-        />
-      </div>
+      {variant !== "ds" && (
+        <div className="no-print flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            {variant === "synthetic"
+              ? "Fiche Synthèse Officielle — Format Révision Rapide"
+              : "Cours Complet & Démonstrations Exigibles"}
+          </span>
+          <PrintPdfButton
+            label={
+              variant === "synthetic"
+                ? "Exporter la Fiche en PDF"
+                : "Exporter le Cours en PDF"
+            }
+          />
+        </div>
+      )}
 
       <MDXRemote
         source={source}
         components={mdxComponents}
         options={{
           mdxOptions: {
-            remarkPlugins: [remarkMath],
+            remarkPlugins: [remarkGfm, remarkMath],
             rehypePlugins: [rehypeKatex],
           },
         }}

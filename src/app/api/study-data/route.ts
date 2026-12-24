@@ -9,10 +9,23 @@ import {
 // Cache ISR : revalidation toutes les heures (le contenu pédagogique ne change pas à chaque requête)
 export const revalidate = 3600;
 
+function cleanMdxSnippet(raw: string): string {
+  return raw
+    .replace(/<WarningBox[\s\S]*?<\/WarningBox>/gi, " ")
+    .replace(/<\/?(?:CriticalFormula|SchemaPlaceholder|DsSolution|WarningBox)[^>]*>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/^#.*$/gm, " ")
+    .replace(/[#*`|]/g, " ")
+    .replace(/\$\$?[\s\S]*?\$\$?/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 180);
+}
+
 export async function GET() {
   const searchIndex: Array<{
     id: string;
-    type: "Chapitre" | "Flashcard" | "QCM";
+    type: "Chapitre" | "DS" | "Flashcard" | "QCM";
     subjectId: string;
     subjectTitle: string;
     chapterId: string;
@@ -47,10 +60,29 @@ export async function GET() {
         chapterTitle: fullChapterTitle,
         title: fullChapterTitle,
         snippet: course
-          ? course.content.replace(/[#*`\$<>]/g, " ").slice(0, 260) + "..."
+          ? `${cleanMdxSnippet(course.content)}...`
           : subject.title,
         href: `${baseHref}/cours`,
       });
+
+      // 1b. Indexation du DS Concours s'il existe
+      const ds = await getMdxContent(subject.id, chapter.id, "ds");
+      if (ds) {
+        searchIndex.push({
+          id: `ds-${subject.id}-${chapter.id}`,
+          type: "DS",
+          subjectId: subject.id,
+          subjectTitle: subject.shortTitle,
+          chapterId: chapter.id,
+          chapterTitle: fullChapterTitle,
+          title:
+            typeof ds.frontmatter?.title === "string"
+              ? ds.frontmatter.title
+              : `DS — ${fullChapterTitle}`,
+          snippet: `${cleanMdxSnippet(ds.content)}...`,
+          href: `${baseHref}/ds`,
+        });
+      }
 
       // 2. Indexation des Flashcards
       const deck = await getFlashcardsData(subject.id, chapter.id);

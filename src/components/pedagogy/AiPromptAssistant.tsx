@@ -130,6 +130,7 @@ const TAB_LABELS: Record<ChapterTabId, string> = {
   synthese: "Synthèse",
   flashcards: "Flashcards",
   qcm: "QCM",
+  ds: "DS Concours",
 };
 
 export default function AiPromptAssistant({

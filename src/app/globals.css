@@ -513,3 +513,25 @@ input[type="range"].ats-range-slider::-moz-range-thumb {
   cursor: pointer;
   transition: transform 0.12s ease;
 }
+
+/* Encadré Données numériques des sujets de DS officiels */
+.ds-data-box {
+  margin: 1rem 0 1.5rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #334155;
+  background-color: #f8fafc;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+html.dark .ds-data-box {
+  border-color: #334155;
+  border-left-color: #94a3b8;
+  background-color: #1e293b;
+}
+
+.ds-data-box ul {
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}

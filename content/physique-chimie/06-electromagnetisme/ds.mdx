@@ -1,0 +1,121 @@
+---
+title: "DS n°6 — Électromagnétisme : Gauss, Ampère et Rails de Laplace"
+subject: "physique-chimie"
+chapter: "06-electromagnetisme"
+duration: "1h30"
+points: 20
+---
+
+# DS n°6 — Électromagnétisme et Induction (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Permittivité du vide : $\varepsilon_0 = 8{,}854 \times 10^{-12}\,\text{F}\cdot\text{m}^{-1}$
+- Perméabilité du vide : $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$
+- Câble coaxial : rayon du conducteur interne $a = 2{,}00\,\text{mm}$, rayon interne de la gaine externe $b = 8{,}00\,\text{mm}$.
+- Rails de Laplace : écartement $L = 0{,}250\,\text{m}$, masse de la barre $m = 0{,}100\,\text{kg}$, résistance totale $R = 0{,}400\,\Omega$, champ magnétique uniforme et stationnaire $\vec{B} = B\vec{u}_z$ avec $B = 0{,}800\,\text{T}$, force de traction constante $\vec{F}_{\text{ext}} = F_{\text{ext}}\vec{u}_x$ avec $F_{\text{ext}} = 0{,}500\,\text{N}$.
+
+</div>
+
+---
+
+## Partie I — Électrostatique : Capacité d'un câble coaxial (6 points)
+
+On modélise un câble coaxial très long de longueur $\ell \gg b$ par un cylindre conducteur plein de rayon $a$ portant une charge linéique uniforme $+\lambda > 0$ ($\text{C}\cdot\text{m}^{-1}$) et une gaine cylindrique conductrice coaxiale de rayon intérieur $b$ portant la charge linéique opposée $-\lambda$. Entre $a$ et $b$, on suppose le vide.
+
+1. **(2 pts)** À l'aide des symétries et invariances en coordonnées cylindriques $(r, \theta, z)$, déterminer la direction du champ électrostatique $\vec{E}(M)$ et les variables dont dépend sa norme.
+2. **(2 pts)** Appliquer le théorème de Gauss pour établir l'expression de $\vec{E}(r)$ pour $a < r < b$ (et montrer qu'il est nul pour $r > b$).
+3. **(2 pts)** Calculer la différence de potentiel $U = V(a) - V(b)$ entre les deux conducteurs, puis en déduire la capacité linéique $C_{\text{lin}} = \frac{\lambda}{U}$ du câble. Faire l'application numérique en $\text{pF}\cdot\text{m}^{-1}$.
+
+<DsSolution title="Corrigé — Partie I : Théorème de Gauss et câble coaxial" points="6 pts">
+
+1. **Symétries et invariances** (2 pts) :
+   - **Invariances** : la distribution est invariante par translation selon $(Oz)$ et par rotation d'angle $\theta$ autour de $(Oz)$, donc $\vec{E}(M)$ ne dépend que de $r$.
+   - **Symétries** : tout plan contenant l'axe $(Oz)$ et le plan perpendiculaire à $(Oz)$ passant par $M$ sont des plans de symétrie de la distribution de charges. $\vec{E}(M)$ appartient à l'intersection de ces plans, donc $\vec{E}(M) = E(r)\vec{u}_r$.
+
+2. **Théorème de Gauss** (2 pts) :
+   - On choisit pour surface de Gauss un cylindre fermé coaxial de rayon $r$ et de hauteur $h$.
+   - Le flux à travers les deux bases est nul car $\vec{E} = E(r)\vec{u}_r \perp \pm \vec{u}_z$.
+   - Sur la surface latérale, $\vec{E} \cdot \mathrm{d}\vec{S} = E(r)\,\mathrm{d}S$, d'où $\Phi_E = 2\pi r h E(r)$.
+   - Pour $a < r < b$, $Q_{\text{int}} = \lambda h$, donc $2\pi r h E(r) = \frac{\lambda h}{\varepsilon_0}$, soit :
+     $$\vec{E}(r) = \frac{\lambda}{2\pi\varepsilon_0 r}\vec{u}_r$$
+   - Pour $r > b$, $Q_{\text{int}} = (\lambda - \lambda)h = 0 \implies \vec{E}(r) = \vec{0}$.
+
+3. **Tension $U$ et capacité linéique** (2 pts) :
+   - $\mathrm{d}V = -\vec{E}\cdot\mathrm{d}\vec{r} = -E(r)\,\mathrm{d}r$, d'où :
+     $$U = V(a) - V(b) = \int_a^b E(r)\,\mathrm{d}r = \frac{\lambda}{2\pi\varepsilon_0}\ln\left(\frac{b}{a}\right)$$
+   - Capacité linéique :
+     $$C_{\text{lin}} = \frac{\lambda}{U} = \frac{2\pi\varepsilon_0}{\ln(b/a)} = \frac{2\pi \times 8{,}854 \times 10^{-12}}{\ln(4)} = 40{,}1\,\text{pF}\cdot\text{m}^{-1}$$
+
+</DsSolution>
+
+---
+
+## Partie II — Magnétostatique : Champ et inductance linéique (6 points)
+
+Dans le même câble coaxial, le conducteur central est parcouru par un courant stationnaire d'intensité $I$ dirigé selon $+\vec{u}_z$, et le courant revient uniformément en sens opposé ($-I\vec{u}_z$) par la gaine conductrice externe.
+
+1. **(2 pts)** Justifier par les symétries et invariances la forme du champ magnétostatique $\vec{B}(M)$ en coordonnées cylindriques.
+2. **(2 pts)** Appliquer le théorème d'Ampère pour déterminer $\vec{B}(r)$ dans l'espace inter-conducteur ($a < r < b$) ainsi que pour $r > b$.
+3. **(2 pts)** En exprimant l'énergie magnétique $\mathrm{d}E_m = \frac{B^2}{2\mu_0}\mathrm{d}\tau$ stockée dans un tronçon de longueur $h$ entre $a$ et $b$, retrouver la formule de l'inductance linéique $L_{\text{lin}} = \frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right)$ (on rappelle que $E_m = \frac{1}{2} L I^2$) et la calculer numériquement en $\text{nH}\cdot\text{m}^{-1}$.
+
+<DsSolution title="Corrigé — Partie II : Théorème d'Ampère et inductance" points="6 pts">
+
+1. **Symétries et invariances magnétiques** (2 pts) :
+   - Invariance par translation selon $z$ et rotation selon $\theta$ : $\vec{B}$ ne dépend que de $r$.
+   - Tout plan méridien contenant $(Oz)$ et $M$ est un plan de symétrie des courants $\vec{j}$, donc $\vec{B}(M)$ (pseudovecteur) lui est **orthogonal** : $\vec{B}(M) = B(r)\vec{u}_\theta$.
+
+2. **Théorème d'Ampère** (2 pts) :
+   - On choisit un cercle d'Ampère de rayon $r$ centré sur $(Oz)$, orienté selon $+\vec{u}_\theta$ (cohérent avec $+\vec{u}_z$ par la règle de la main droite).
+   - Circulation : $\oint \vec{B}\cdot\mathrm{d}\vec{\ell} = 2\pi r B(r) = \mu_0 I_{\text{enlacé}}$.
+   - Pour $a < r < b$ : $I_{\text{enlacé}} = +I \implies \vec{B}(r) = \frac{\mu_0 I}{2\pi r}\vec{u}_\theta$.
+   - Pour $r > b$ : $I_{\text{enlacé}} = I - I = 0 \implies \vec{B}(r) = \vec{0}$ (absence de rayonnement magnétique extérieur).
+
+3. **Énergie magnétique et inductance linéique** (2 pts) :
+   - Dans une couronne cylindrique de rayon $r$, d'épaisseur $\mathrm{d}r$ et de hauteur $h$, $\mathrm{d}\tau = 2\pi r h\,\mathrm{d}r$ :
+     $$E_m = \int_a^b \frac{1}{2\mu_0}\left(\frac{\mu_0 I}{2\pi r}\right)^2 2\pi r h\,\mathrm{d}r = \frac{\mu_0 h I^2}{4\pi}\int_a^b \frac{\mathrm{d}r}{r} = \frac{1}{2}\left[\frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) h\right] I^2$$
+   - Par identification avec $\frac{1}{2}(L_{\text{lin}} h)I^2$, on obtient :
+     $$L_{\text{lin}} = \frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) = 2 \times 10^{-7}\ln(4) = 277\,\text{nH}\cdot\text{m}^{-1}$$
+
+</DsSolution>
+
+---
+
+## Partie III — Induction et Rails de Laplace (8 points)
+
+On considère deux rails conducteurs horizontaux parallèles selon $(Ox)$, distants de $L$, fermés à gauche ($x = 0$) par une résistance fixe $R$. Une barre mobile $MN$ (vecteur $\overrightarrow{MN} = L\vec{u}_y$) de masse $m$, de résistance négligeable, glisse sans frottement sur les rails. L'ensemble baigne dans le champ magnétique uniforme $\vec{B} = B\vec{u}_z$. On néglige l'auto-inductance du circuit.
+
+À $t = 0$, la barre est immobile en $x = 0$ et soumise à une force motrice constante $\vec{F}_{\text{ext}} = F_{\text{ext}}\vec{u}_x$. Elle se déplace à la vitesse $\vec{v} = v(t)\vec{u}_x$.
+
+1. **(2 pts)** En orientant le circuit dans le sens horaire (de $N$ vers $M$ dans la barre, dont le vecteur surface est dirigé selon $-\vec{u}_z$, ou en précisant votre orientation), exprimer le flux magnétique $\Phi(t)$ à travers le circuit et la force électromotrice induite $e(t)$ par la loi de Faraday. En déduire le courant induit $i(t)$ et vérifier son sens par la loi de Lenz.
+2. **(2 pts)** Exprimer la force de Laplace $\vec{F}_L$ subie par la barre mobile en fonction de $B, L, R$ et $v(t)$.
+3. **(2 pts)** Appliquer le PFD à la barre mobile, établir l'équation différentielle en $v(t)$, puis calculer numériquement la constante de temps $\tau$, la vitesse limite $v_{\text{lim}}$ et le courant limite $i_{\text{lim}}$.
+4. **(2 pts)** Établir le bilan de puissance instantané du système et vérifier qu'en régime permanent, toute la puissance mécanique fournie par l'opérateur est intégralement dissipée par effet Joule dans la résistance $R$.
+
+<DsSolution title="Corrigé — Partie III : Rails de Laplace et couplage électromécanique" points="8 pts">
+
+1. **Flux, loi de Faraday et courant induit** (2 pts) :
+   - Orientons la maille dans le sens horaire : la normale associée (règle de la main droite) est $\vec{n} = -\vec{u}_z$ (ou sens trigonométrique avec $\vec{n} = +\vec{u}_z$, le résultat physique final étant indépendant du choix d'orientation).
+   - Avec sens horaire ($\vec{n} = -\vec{u}_z$, courant positif de $N$ vers $M$ dans la barre) : $\Phi(t) = \vec{B}\cdot\vec{S} = -B L x(t)$.
+   - Loi de Faraday : $e(t) = -\frac{\mathrm{d}\Phi}{\mathrm{d}t} = +B L v(t)$.
+   - Loi des mailles : $e(t) = R i(t) \implies i(t) = \frac{B L v(t)}{R} > 0$ (courant circulant effectivement de $N$ vers $M$ pour $v > 0$).
+
+2. **Force de Laplace** (2 pts) :
+   - $\vec{F}_L = i \overrightarrow{NM} \wedge \vec{B} = i (-L\vec{u}_y) \wedge (B\vec{u}_z) = -i L B \vec{u}_x = -\frac{B^2 L^2}{R}v(t)\,\vec{u}_x$.
+   - Elle s'oppose bien au mouvement (loi de Lenz).
+
+3. **Équation différentielle et grandeurs limites** (2 pts) :
+   - PFD projeté sur $\vec{u}_x$ : $m\frac{\mathrm{d}v}{\mathrm{d}t} = F_{\text{ext}} - \frac{B^2 L^2}{R}v$, soit :
+     $$\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{v}{\tau} = \frac{F_{\text{ext}}}{m} \quad \text{avec} \quad \tau = \frac{mR}{B^2 L^2} \quad \text{et} \quad v_{\text{lim}} = \frac{F_{\text{ext}} R}{B^2 L^2}$$
+   - Applications numériques :
+     - $B^2 L^2 = 0{,}800^2 \times 0{,}250^2 = 0{,}64 \times 0{,}0625 = 0{,}0400\,\text{T}^2\cdot\text{m}^2$.
+     - $\tau = \frac{0{,}100 \times 0{,}400}{0{,}0400} = 1{,}00\,\text{s}$.
+     - $v_{\text{lim}} = \frac{0{,}500 \times 0{,}400}{0{,}0400} = 5{,}00\,\text{m}\cdot\text{s}^{-1}$.
+     - $i_{\text{lim}} = \frac{0{,}800 \times 0{,}250 \times 5{,}00}{0{,}400} = 2{,}50\,\text{A}$.
+
+4. **Bilan de puissance** (2 pts) :
+   - Multiplions le PFD par $v$ : $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}mv^2\right) = F_{\text{ext}} v + F_L v = \mathcal{P}_{\text{ext}} - \frac{B^2 L^2 v^2}{R} = \mathcal{P}_{\text{ext}} - R i^2$.
+   - En régime permanent ($v = v_{\text{lim}}$) : $\mathcal{P}_{\text{ext}} = F_{\text{ext}} v_{\text{lim}} = 0{,}500 \times 5{,}00 = 2{,}50\,\text{W}$, et $\mathcal{P}_{\text{Joule}} = R i_{\text{lim}}^2 = 0{,}400 \times 2{,}50^2 = 2{,}50\,\text{W}$. La conservation de la puissance est vérifiée.
+
+</DsSolution>

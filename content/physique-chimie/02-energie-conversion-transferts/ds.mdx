@@ -1,0 +1,128 @@
+---
+title: "DS n°2 — Thermodynamique : Cycle de Brayton et Machine frigorifique"
+subject: "physique-chimie"
+chapter: "02-energie-conversion-transferts"
+duration: "1h30"
+points: 20
+---
+
+# DS n°2 — Énergie : Conversion et Transferts (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- L'air est assimilé à un gaz parfait diatomique de masse molaire $M = 29{,}0\,\text{g}\cdot\text{mol}^{-1}$, de rapport des capacités thermiques $\gamma = 1{,}40$ et de capacité thermique massique à pression constante $c_p = 1{,}005\,\text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+- Constante des gaz parfaits : $R = 8{,}314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$.
+
+</div>
+
+---
+
+## Partie I — Étude élémentaire des transformations d'un gaz parfait (6 points)
+
+On considère $m = 1{,}00\,\text{kg}$ d'air pris initialement dans l'état $A_1$ ($P_1 = 1{,}00\,\text{bar}$, $T_1 = 300\,\text{K}$). On lui fait subir :
+- Une **compression adiabatique réversible** jusqu'à l'état $A_2$ tel que le taux de compression vaut $r_p = \frac{P_2}{P_1} = 8{,}00$.
+- Un **échauffement isobare réversible** de $A_2$ à $A_3$ jusqu'à la température $T_3 = 1200\,\text{K}$.
+
+1. **(1,5 pt)** Rappeler l'expression de $c_v$ en fonction de $c_p$ et $\gamma$, ainsi que la constante massique $r = R/M$ en fonction de $c_p$ et $\gamma$. Calculer $c_v$ et le volume $V_1$ occupé par l'air en $A_1$.
+2. **(2 pts)** Déterminer la température $T_2$ en fin de compression adiabatique réversible. Calculer le travail massique $w_{12}$ et le transfert thermique massique $q_{12}$ reçus par l'air.
+3. **(2,5 pts)** Pour la transformation $A_2 \to A_3$, calculer les grandeurs massiques $\Delta u_{23}$, $\Delta h_{23}$, $q_{23}$ et $w_{23}$.
+
+<DsSolution title="Corrigé — Partie I : Transformations du gaz parfait" points="6 pts">
+
+1. **Grandeurs du gaz parfait** (1,5 pt) :
+   - Relation de Mayer massique : $c_p - c_v = r$ et $\gamma = \frac{c_p}{c_v}$, d'où :
+     $$c_v = \frac{c_p}{\gamma} = \frac{1005}{1{,}40} = 717{,}9\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+     $$r = c_p\left(1 - \frac{1}{\gamma}\right) = \frac{8{,}314}{29{,}0 \times 10^{-3}} = 286{,}7\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+   - Équation d'état $P_1 V_1 = m r T_1 \implies V_1 = \frac{1{,}00 \times 286{,}7 \times 300}{1{,}00 \times 10^5} = 0{,}860\,\text{m}^3$.
+
+2. **Compression adiabatique réversible $A_1 \to A_2$** (2 pts) :
+   - Loi de Laplace en $(T, P)$ : $T_1 P_1^{\frac{1-\gamma}{\gamma}} = T_2 P_2^{\frac{1-\gamma}{\gamma}}$, soit :
+     $$T_2 = T_1 \left(\frac{P_2}{P_1}\right)^{\frac{\gamma - 1}{\gamma}} = 300 \times 8{,}00^{0{,}40/1{,}40} = 300 \times 8{,}00^{2/7} = 543{,}4\,\text{K}$$
+   - Transformation adiabatique $\implies q_{12} = 0$.
+   - Premier principe massique pour un GP : $w_{12} = \Delta u_{12} = c_v(T_2 - T_1) = 717{,}9 \times (543{,}4 - 300) = +174{,}7\,\text{kJ}\cdot\text{kg}^{-1}$.
+
+3. **Échauffement isobare $A_2 \to A_3$** (2,5 pts) :
+   - $\Delta u_{23} = c_v(T_3 - T_2) = 717{,}9 \times (1200 - 543{,}4) = +471{,}4\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - $\Delta h_{23} = c_p(T_3 - T_2) = 1005 \times (1200 - 543{,}4) = +659{,}9\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - Transformation isobare en système fermé : $q_{23} = \Delta h_{23} = +659{,}9\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - Travail des forces de pression à $P_2 = \text{cte}$ : $w_{23} = -P_2(v_3 - v_2) = -r(T_3 - T_2) = \Delta u_{23} - q_{23} = -188{,}5\,\text{kJ}\cdot\text{kg}^{-1}$.
+
+</DsSolution>
+
+---
+
+## Partie II — Cycle moteur de Brayton et Second Principe (8 points)
+
+On ferme le cycle moteur (cycle de Joule-Brayton modélisant une turbine à gaz) par :
+- Une **détente adiabatique réversible** $A_3 \to A_4$ ramenant la pression de $P_2$ à $P_1$.
+- Un **refroidissement isobare réversible** $A_4 \to A_1$ ramenant le gaz à $(P_1, T_1)$.
+
+1. **(2 pts)** Calculer la température $T_4$ en fin de détente et le transfert thermique massique $q_{41}$ échangé avec la source froide.
+2. **(2,5 pts)** Calculer le travail total massique $w_{\text{cycle}}$ sur un cycle et montrer que le rendement thermodynamique $\eta$ du cycle s'écrit uniquement en fonction de $r_p$ et $\gamma$ :
+   $$\eta = 1 - r_p^{-\frac{\gamma - 1}{\gamma}}$$
+   Calculer $\eta$ et le comparer au rendement maximal de Carnot $\eta_C$ entre les températures extrêmes $T_1$ et $T_3$. Justifier l'écart.
+3. **(2 pts)** Calculer la variation d'entropie massique $\Delta s_{23}$ au cours de la phase d'échauffement isobare $A_2 \to A_3$.
+4. **(1,5 pt)** On suppose maintenant que le refroidissement $A_4 \to A_1$ se fait au contact brutal d'un thermostat à température $T_1 = 300\,\text{K}$. Écrire le bilan entropique massique sur cette étape et calculer l'entropie créée $s_{\text{créée}, 41}$. Vérifier le signe.
+
+<DsSolution title="Corrigé — Partie II : Cycle de Brayton et entropie" points="8 pts">
+
+1. **État $A_4$ et transfert $q_{41}$** (2 pts) :
+   - Par la loi de Laplace entre $A_3$ et $A_4$ : $T_4 = T_3 \left(\frac{P_1}{P_2}\right)^{\frac{\gamma-1}{\gamma}} = 1200 \times 8{,}00^{-2/7} = 662{,}5\,\text{K}$.
+   - Isobare $A_4 \to A_1$ : $q_{41} = c_p(T_1 - T_4) = 1005 \times (300 - 662{,}5) = -364{,}3\,\text{kJ}\cdot\text{kg}^{-1}$ (cédé au milieu extérieur).
+
+2. **Travail net, rendement et Carnot** (2,5 pts) :
+   - Sur le cycle fermé, $\Delta u_{\text{cycle}} = 0 \implies w_{\text{cycle}} = -(q_{23} + q_{41}) = -(659{,}9 - 364{,}3) = -295{,}6\,\text{kJ}\cdot\text{kg}^{-1} < 0$ (moteur).
+   - Rendement : $\eta = \frac{-w_{\text{cycle}}}{q_{23}} = 1 + \frac{q_{41}}{q_{23}} = 1 - \frac{T_4 - T_1}{T_3 - T_2}$.
+   - Comme $T_2 = T_1 r_p^{\frac{\gamma-1}{\gamma}}$ et $T_3 = T_4 r_p^{\frac{\gamma-1}{\gamma}}$, on factorise : $T_3 - T_2 = (T_4 - T_1) r_p^{\frac{\gamma-1}{\gamma}}$, d'où :
+     $$\eta = 1 - r_p^{-\frac{\gamma-1}{\gamma}} = 1 - 8{,}00^{-2/7} = 0{,}448 = 44{,}8\,\%$$
+   - Carnot entre $T_1 = 300\,\text{K}$ et $T_3 = 1200\,\text{K}$ : $\eta_C = 1 - \frac{T_1}{T_3} = 1 - \frac{300}{1200} = 75{,}0\,\%$.
+   - On a $\eta < \eta_C$ car même si le cycle est intérieurement réversible, les échanges thermiques $A_2 \to A_3$ et $A_4 \to A_1$ n'ont pas lieu de façon isotherme à $T_3$ et $T_1$.
+
+3. **Variation d'entropie $\Delta s_{23}$** (2 pts) :
+   - Pour un GP, $\mathrm{d}s = c_p\frac{\mathrm{d}T}{T} - r\frac{\mathrm{d}P}{P}$. À pression constante ($\mathrm{d}P = 0$) :
+     $$\Delta s_{23} = c_p \ln\left(\frac{T_3}{T_2}\right) = 1005 \times \ln\left(\frac{1200}{543{,}4}\right) = +796{,}2\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+
+4. **Entropie créée lors du refroidissement au contact de $T_1$** (1,5 pt) :
+   - $\Delta s_{41} = c_p\ln\left(\frac{T_1}{T_4}\right) = 1005 \times \ln\left(\frac{300}{662{,}5}\right) = -796{,}2\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+   - Entropie échangée avec le thermostat à $T_1$ : $s_{\text{éch}, 41} = \frac{q_{41}}{T_1} = \frac{-364{,}3 \times 10^3}{300} = -1214{,}3\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+   - D'où $s_{\text{créée}, 41} = \Delta s_{41} - s_{\text{éch}, 41} = -796{,}2 - (-1214{,}3) = +418{,}1\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1} \ge 0$, conforme au second principe.
+
+</DsSolution>
+
+---
+
+## Partie III — Machine frigorifique en écoulement permanent (6 points)
+
+On étudie un climatiseur fonctionnant selon un cycle frigorifique en régime stationnaire avec un fluide frigorigène de débit massique $D_m = 0{,}080\,\text{kg}\cdot\text{s}^{-1}$. Les variations d'énergie cinétique et potentielle macroscopiques sont négligées dans les différents organes :
+- Compression adiabatique (non réversible) : $h_1 = 395\,\text{kJ}\cdot\text{kg}^{-1} \to h_2 = 435\,\text{kJ}\cdot\text{kg}^{-1}$.
+- Condenseur isobare (cédant la puissance thermique $|\dot{Q}_C|$ à l'extérieur) : $h_2 = 435\,\text{kJ}\cdot\text{kg}^{-1} \to h_3 = 245\,\text{kJ}\cdot\text{kg}^{-1}$.
+- Détendeur isenthalpique adiabatique : $h_3 \to h_4$.
+- Évaporateur isobare (prélevant la puissance frigorifique $\dot{Q}_F$ dans la pièce refroidie) : $h_4 \to h_1$.
+
+1. **(1,5 pt)** Rappeler le premier principe de la thermodynamique en système ouvert en régime permanent et justifier la valeur de $h_4$.
+2. **(2 pts)** Calculer la puissance mécanique reçue par le fluide au compresseur $\dot{W}_i$ et la puissance frigorifique $\dot{Q}_F$ prélevée dans la pièce.
+3. **(1,5 pt)** Calculer l'efficacité frigorifique réelle $\text{COP}_{\text{froid}}$ de l'installation et vérifier la conservation globale d'énergie avec $|\dot{Q}_C|$.
+4. **(1 pt)** Si la pièce est à $T_F = 293\,\text{K}$ ($20\,^\circ\text{C}$) et l'extérieur à $T_C = 308\,\text{K}$ ($35\,^\circ\text{C}$), calculer le $\text{COP}_{\text{max}}$ de Carnot et commenter.
+
+<DsSolution title="Corrigé — Partie III : Machine frigorifique en système ouvert" points="6 pts">
+
+1. **Premier principe industriel et détente isenthalpique** (1,5 pt) :
+   - En régime stationnaire, en négligeant $\Delta e_c$ et $\Delta e_p$, pour un organe traversé par le débit massique $D_m$ :
+     $$\dot{m}\,(h_{\text{sortie}} - h_{\text{entrée}}) = \dot{W}_u + \dot{Q}$$
+   - Dans le détendeur, il n'y a ni pièce mobile ($\dot{W}_u = 0$) ni échange thermique ($\dot{Q} = 0$), donc $h_4 = h_3 = 245\,\text{kJ}\cdot\text{kg}^{-1}$.
+
+2. **Puissances au compresseur et à l'évaporateur** (2 pts) :
+   - Compresseur adiabatique ($\dot{Q} = 0$) : $\dot{W}_i = D_m (h_2 - h_1) = 0{,}080 \times (435 - 395) = +3{,}20\,\text{kW}$.
+   - Évaporateur ($\dot{W}_u = 0$) : $\dot{Q}_F = D_m (h_1 - h_4) = 0{,}080 \times (395 - 245) = +12{,}0\,\text{kW}$.
+
+3. **Efficacité frigorifique et bilan global** (1,5 pt) :
+   - $\text{COP}_{\text{froid}} = \frac{\dot{Q}_F}{\dot{W}_i} = \frac{12{,}0}{3{,}20} = 3{,}75$.
+   - Au condenseur : $\dot{Q}_C = D_m (h_3 - h_2) = 0{,}080 \times (245 - 435) = -15{,}2\,\text{kW}$.
+   - On vérifie bien le premier principe global : $\dot{W}_i + \dot{Q}_F + \dot{Q}_C = 3{,}20 + 12{,}0 - 15{,}2 = 0$.
+
+4. **Comparaison avec Carnot** (1 pt) :
+   - $\text{COP}_{\text{max}} = \frac{T_F}{T_C - T_F} = \frac{293}{308 - 293} = \frac{293}{15} = 19{,}5$.
+   - Le COP réel ($3{,}75$) reste bien inférieur à $\text{COP}_{\text{max}}$ ($19{,}5$) à cause des irréversibilités (compression non isentropique, détente isenthalpique, écarts finis de température aux échangeurs).
+
+</DsSolution>

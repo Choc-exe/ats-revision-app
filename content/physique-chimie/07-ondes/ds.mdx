@@ -1,0 +1,118 @@
+---
+title: "DS n°7 — Ondes : Câble coaxial, Ondes stationnaires et OPPM / Poynting"
+subject: "physique-chimie"
+chapter: "07-ondes"
+duration: "1h30"
+points: 20
+---
+
+# DS n°7 — Propagation d'Ondes et Aspects Énergétiques (Type Concours ATS)
+
+<div className="ds-data-box">
+
+**Données :**
+- Câble coaxial sans pertes : capacité linéique $C_{\text{lin}} = 100\,\text{pF}\cdot\text{m}^{-1}$, inductance linéique $L_{\text{lin}} = 250\,\text{nH}\cdot\text{m}^{-1}$, longueur $D = 1{,}50\,\text{m}$.
+- OPPM dans le vide : $c = 3{,}00 \times 10^8\,\text{m}\cdot\text{s}^{-1}$, $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$, amplitude du champ électrique $E_0 = 600\,\text{V}\cdot\text{m}^{-1}$, fréquence $f = 5{,}00 \times 10^{14}\,\text{Hz}$.
+- Panneau photovoltaïque : surface utile $S = 0{,}200\,\text{m}^2$, rendement de conversion $\eta = 18{,}0\,\%$.
+
+</div>
+
+---
+
+## Partie I — Équation de d'Alembert dans un câble coaxial (Démonstration exigible) (7 points)
+
+On modélise une tranche infinitésimale $[x, x + \mathrm{d}x]$ d'un câble coaxial sans pertes par une inductance série $L_{\text{lin}}\,\mathrm{d}x$ et une capacité parallèle $C_{\text{lin}}\,\mathrm{d}x$. On note $u(x, t)$ la tension et $i(x, t)$ l'intensité à l'abscisse $x$ et à l'instant $t$.
+
+1. **(2 pts)** Appliquer la loi des mailles et la loi des nœuds sur le tronçon $[x, x + \mathrm{d}x]$ pour établir les deux équations couplées des télégraphistes :
+   $$\frac{\partial u}{\partial x} = -L_{\text{lin}}\frac{\partial i}{\partial t} \qquad \text{et} \qquad \frac{\partial i}{\partial x} = -C_{\text{lin}}\frac{\partial u}{\partial t}$$
+2. **(2 pts)** En supposant les dérivées secondes croisées égales (théorème de Schwarz), éliminer $i(x, t)$ pour obtenir l'équation de propagation de d'Alembert vérifiée par $u(x, t)$. Donner l'expression de la célérité $v$ de l'onde.
+3. **(1,5 pt)** Calculer numériquement $v$ et l'impédance caractéristique $Z_c = \sqrt{\frac{L_{\text{lin}}}{C_{\text{lin}}}}$ du câble. Expliquer pourquoi $v < c$.
+4. **(1,5 pt)** Vérifier que toute fonction de la forme $u(x, t) = f(x - vt)$ est solution de l'équation de d'Alembert et interpréter son sens de propagation.
+
+<DsSolution title="Corrigé — Partie I : Câble coaxial et équation de d'Alembert" points="7 pts">
+
+1. **Équations des télégraphistes** (2 pts) :
+   - Loi des mailles sur $[x, x + \mathrm{d}x]$ : $u(x, t) - L_{\text{lin}}\,\mathrm{d}x\,\frac{\partial i}{\partial t}(x, t) - u(x + \mathrm{d}x, t) = 0$.
+     Au premier ordre : $u(x + \mathrm{d}x, t) - u(x, t) = \frac{\partial u}{\partial x}\,\mathrm{d}x$, d'où $\frac{\partial u}{\partial x} = -L_{\text{lin}}\frac{\partial i}{\partial t}$.
+   - Loi des nœuds : le courant entrant en $x$ vaut $i(x, t)$, celui sortant en $x + \mathrm{d}x$ vaut $i(x + \mathrm{d}x, t)$, et le courant dérivé dans la capacité vaut $C_{\text{lin}}\,\mathrm{d}x\,\frac{\partial u}{\partial t}$.
+     D'où $i(x, t) - i(x + \mathrm{d}x, t) = C_{\text{lin}}\,\mathrm{d}x\,\frac{\partial u}{\partial t} \implies \frac{\partial i}{\partial x} = -C_{\text{lin}}\frac{\partial u}{\partial t}$.
+
+2. **Équation de d'Alembert** (2 pts) :
+   - Dérivons la première équation par rapport à $x$ et la seconde par rapport à $t$ :
+     $$\frac{\partial^2 u}{\partial x^2} = -L_{\text{lin}}\frac{\partial^2 i}{\partial x\partial t} = -L_{\text{lin}}\frac{\partial^2 i}{\partial t\partial x} = L_{\text{lin}} C_{\text{lin}}\frac{\partial^2 u}{\partial t^2}$$
+   - On obtient l'équation de d'Alembert : $\frac{\partial^2 u}{\partial x^2} - \frac{1}{v^2}\frac{\partial^2 u}{\partial t^2} = 0$, avec $v = \frac{1}{\sqrt{L_{\text{lin}} C_{\text{lin}}}}$.
+
+3. **Applications numériques** (1,5 pt) :
+   - $v = \frac{1}{\sqrt{250 \times 10^{-9} \times 100 \times 10^{-12}}} = \frac{1}{\sqrt{2{,}5 \times 10^{-17}}} = 2{,}00 \times 10^8\,\text{m}\cdot\text{s}^{-1} = \frac{2}{3}c$.
+   - $Z_c = \sqrt{\frac{250 \times 10^{-9}}{100 \times 10^{-12}}} = \sqrt{2500} = 50{,}0\,\Omega$.
+   - $v < c$ car un isolant diélectrique ($\varepsilon_r > 1$) remplit l'espace entre les deux conducteurs ($v = c/\sqrt{\varepsilon_r}$).
+
+4. **Solution progressive** (1,5 pt) :
+   - Posons $X = x - vt$. Par dérivation composée : $\frac{\partial^2 u}{\partial x^2} = f''(X)$ et $\frac{\partial^2 u}{\partial t^2} = v^2 f''(X)$, donc $\frac{\partial^2 u}{\partial x^2} - \frac{1}{v^2}\frac{\partial^2 u}{\partial t^2} = 0$.
+   - Entre $t$ et $t + \Delta t$, la perturbation se retrouve inchangée à la position $x + v\Delta t$ : il s'agit d'une onde se propageant sans déformation dans le sens des $x$ croissants à la vitesse $v$.
+
+</DsSolution>
+
+---
+
+## Partie II — Ondes stationnaires (6 points)
+
+Le câble coaxial de longueur $D = 1{,}50\,\text{m}$ est maintenant court-circuité à ses deux extrémités ($u(0, t) = 0$ et $u(D, t) = 0$ pour tout $t$). On cherche une solution stationnaire sinusoïdale de pulsation $\omega = 2\pi f$ sous la forme :
+$$u(x, t) = A \cos(\omega t + \varphi) \sin(k x + \psi)$$
+
+1. **(1,5 pt)** En injectant cette expression dans l'équation de d'Alembert, établir la relation de dispersion reliant $k$, $\omega$ et $v$.
+2. **(2,5 pts)** Exploiter les deux conditions aux limites en $x = 0$ et $x = D$ pour montrer que la pulsation ne peut prendre que des valeurs discrètes (modes propres). Calculer la fréquence fondamentale $f_1$ et les fréquences des deux premiers harmoniques $f_2$ et $f_3$.
+3. **(2 pts)** Pour le mode $n = 3$, déterminer le nombre et la position des **nœuds** et des **ventres** de tension sur $[0, D]$.
+
+<DsSolution title="Corrigé — Partie II : Ondes stationnaires" points="6 pts">
+
+1. **Relation de dispersion** (1,5 pt) :
+   - $\frac{\partial^2 u}{\partial x^2} = -k^2 u$ et $\frac{\partial^2 u}{\partial t^2} = -\omega^2 u$.
+   - L'équation de d'Alembert impose $\left(-k^2 + \frac{\omega^2}{v^2}\right)u = 0$, soit $k = \frac{\omega}{v}$ (pour une solution non identiquement nulle).
+
+2. **Conditions aux limites et fréquences propres** (2,5 pts) :
+   - $u(0, t) = 0 \; \forall t \implies \sin(\psi) = 0 \implies \psi = 0$ (quitte à absorber $\pm 1$ dans $A$).
+   - $u(D, t) = 0 \; \forall t \implies \sin(k D) = 0 \implies k_n D = n\pi$ avec $n \in \mathbb{N}^*$.
+   - D'où $\frac{2\pi f_n}{v} D = n\pi \implies f_n = n \frac{v}{2D}$.
+   - Numériquement : $f_1 = \frac{2{,}00 \times 10^8}{2 \times 1{,}50} = 66{,}7\,\text{MHz}$, $f_2 = 133\,\text{MHz}$, $f_3 = 200\,\text{MHz}$.
+
+3. **Nœuds et ventres pour $n = 3$** (2 pts) :
+   - Pour $n = 3$, l'enveloppe spatiale est $|\sin(3\pi x / D)|$.
+   - **Nœuds** ($\sin(3\pi x / D) = 0$) : $x = 0$, $x = D/3 = 0{,}50\,\text{m}$, $x = 2D/3 = 1{,}00\,\text{m}$ et $x = D = 1{,}50\,\text{m}$ (4 nœuds).
+   - **Ventres** ($|\sin(3\pi x / D)| = 1$) : $x = D/6 = 0{,}25\,\text{m}$, $x = D/2 = 0{,}75\,\text{m}$ et $x = 5D/6 = 1{,}25\,\text{m}$ (3 ventres).
+
+</DsSolution>
+
+---
+
+## Partie III — Structure d'une OPPM et énergie rayonnée (7 points)
+
+Dans le vide, une onde électromagnétique plane progressive monochromatique (OPPM) se propage dans le sens des $x$ croissants ($\vec{u}_x$). Son champ électrique est polarisé rectilignement selon $\vec{u}_y$ :
+$$\vec{E}(x, t) = E_0 \cos(\omega t - k x)\,\vec{u}_y$$
+
+1. **(2 pts)** À l'aide des propriétés de structure d'une OPPM dans le vide, donner les expressions de la norme $B_0$, du vecteur champ magnétique $\vec{B}(x, t)$ et vérifier que le trièdre $(\vec{k}, \vec{E}, \vec{B})$ est direct. Calculer numériquement $B_0$ et la longueur d'onde $\lambda$.
+2. **(2 pts)** Définir le vecteur de Poynting $\vec{\Pi}(x, t)$ et préciser son unité SI. Établir son expression instantanée puis sa valeur moyenne temporelle $\langle \vec{\Pi} \rangle$.
+3. **(1,5 pt)** Calculer l'éclairement (puissance surfacique moyenne) $\mathcal{E} = \|\langle \vec{\Pi} \rangle\|$ transporté par l'onde.
+4. **(1,5 pt)** Cette onde éclaire sous incidence normale le panneau photovoltaïque de surface $S$ et de rendement $\eta$. Calculer la puissance électrique $\mathcal{P}_{\text{élec}}$ délivrée par le panneau.
+
+<DsSolution title="Corrigé — Partie III : OPPM, Poynting et photovoltaïque" points="7 pts">
+
+1. **Structure de l'OPPM** (2 pts) :
+   - Pour une OPPM dans le vide de direction de propagation $\vec{u}_x$ : $\vec{B} = \frac{\vec{u}_x \wedge \vec{E}}{c}$.
+   - Comme $\vec{u}_x \wedge \vec{u}_y = \vec{u}_z$, on a $\vec{B}(x, t) = \frac{E_0}{c}\cos(\omega t - kx)\,\vec{u}_z$.
+   - $(\vec{u}_x, \vec{u}_y, \vec{u}_z)$ forme bien un trièdre orthogonal direct.
+   - Numériquement : $B_0 = \frac{E_0}{c} = \frac{600}{3{,}00 \times 10^8} = 2{,}00\,\mu\text{T}$, et $\lambda = \frac{c}{f} = \frac{3{,}00 \times 10^8}{5{,}00 \times 10^{14}} = 600\,\text{nm}$ (lumière visible rouge-orangé).
+
+2. **Vecteur de Poynting** (2 pts) :
+   - $\vec{\Pi} = \frac{\vec{E} \wedge \vec{B}}{\mu_0}$, exprimé en $\text{W}\cdot\text{m}^{-2}$.
+   - $\vec{\Pi}(x, t) = \frac{E_0^2}{\mu_0 c}\cos^2(\omega t - kx)\,\vec{u}_x$.
+   - Comme $\langle \cos^2(\omega t - kx) \rangle = \frac{1}{2}$, on obtient :
+     $$\langle \vec{\Pi} \rangle = \frac{E_0^2}{2\mu_0 c}\,\vec{u}_x$$
+
+3. **Éclairement moyen** (1,5 pt) :
+   - $\mathcal{E} = \frac{600^2}{2 \times 4\pi \times 10^{-7} \times 3{,}00 \times 10^8} = \frac{3{,}60 \times 10^5}{753{,}98} = 477\,\text{W}\cdot\text{m}^{-2}$.
+
+4. **Puissance photovoltaïque** (1,5 pt) :
+   - $\mathcal{P}_{\text{élec}} = \eta \cdot \mathcal{E} \cdot S = 0{,}180 \times 477{,}5 \times 0{,}200 = 17{,}2\,\text{W}$.
+
+</DsSolution>

@@ -92,8 +92,10 @@ function ensureMathDelimiters(str?: string): string {
 }
 
 export default function QcmEngine({ qcm }: QcmEngineProps) {
-  const [questions, setQuestions] = useState<QcmQuestion[]>(() =>
-    qcm.questions.map(shuffleQuestionOptions)
+  // Initialisation déterministe SSR == Client pour éviter tout mismatch d'hydratation (#418) ;
+  // le mélange aléatoire complet est appliqué dans useEffect juste après montage.
+  const [questions, setQuestions] = useState<QcmQuestion[]>(
+    () => qcm.questions
   );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
@@ -135,7 +137,6 @@ export default function QcmEngine({ qcm }: QcmEngineProps) {
   }, [buildFreshDeck]);
 
   const currentQuestion: QcmQuestion | undefined = questions[currentIndex];
-  if (!currentQuestion) return null;
 
   // Couleur du badge selon le niveau de difficulté
   const getDifficultyStyle = (difficulty: QcmQuestion["difficulty"] | string) => {
@@ -152,40 +153,43 @@ export default function QcmEngine({ qcm }: QcmEngineProps) {
   };
 
   // Sélection et validation immédiate d'une option + synchronisation avec le Carnet d'Erreurs
-  const handleSelectOption = (optionId: string) => {
-    if (isSubmitted) return;
+  const handleSelectOption = useCallback(
+    (optionId: string) => {
+      if (isSubmitted || !currentQuestion) return;
 
-    setSelectedOptionId(optionId);
-    setIsSubmitted(true);
+      setSelectedOptionId(optionId);
+      setIsSubmitted(true);
 
-    const isCorrect = optionId === currentQuestion.correctOptionId;
-    if (isCorrect) {
-      setScore((prev) => prev + 1);
-      resolveQcmMistake(currentQuestion.id);
-    } else {
-      const correctOpt = currentQuestion.options.find(
-        (o) => o.id === currentQuestion.correctOptionId
-      );
-      recordQcmMistake({
-        questionId: currentQuestion.id,
-        subjectId: qcm.subject,
-        subjectTitle: qcm.subject,
-        chapterId: qcm.chapterId,
-        chapterTitle: qcm.title,
-        questionText: currentQuestion.questionText,
-        correctAnswerText: correctOpt?.text ?? "",
-        keyFormula: currentQuestion.explanation?.keyFormula,
-      });
-    }
+      const isCorrect = optionId === currentQuestion.correctOptionId;
+      if (isCorrect) {
+        setScore((prev) => prev + 1);
+        resolveQcmMistake(currentQuestion.id);
+      } else {
+        const correctOpt = currentQuestion.options.find(
+          (o) => o.id === currentQuestion.correctOptionId
+        );
+        recordQcmMistake({
+          questionId: currentQuestion.id,
+          subjectId: qcm.subject,
+          subjectTitle: qcm.subject,
+          chapterId: qcm.chapterId,
+          chapterTitle: qcm.title,
+          questionText: currentQuestion.questionText,
+          correctAnswerText: correctOpt?.text ?? "",
+          keyFormula: currentQuestion.explanation?.keyFormula,
+        });
+      }
 
-    setAnswersHistory((prev) => ({
-      ...prev,
-      [currentQuestion.id]: { selected: optionId, isCorrect },
-    }));
-  };
+      setAnswersHistory((prev) => ({
+        ...prev,
+        [currentQuestion.id]: { selected: optionId, isCorrect },
+      }));
+    },
+    [isSubmitted, currentQuestion, qcm.subject, qcm.chapterId, qcm.title]
+  );
 
   // Passage à la question suivante
-  const handleNextQuestion = () => {
+  const handleNextQuestion = useCallback(() => {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex((prev) => prev + 1);
       setSelectedOptionId(null);
@@ -193,7 +197,53 @@ export default function QcmEngine({ qcm }: QcmEngineProps) {
     } else {
       setIsFinished(true);
     }
-  };
+  }, [currentIndex, questions.length]);
+
+  // Raccourcis clavier (1-4 / A-D pour répondre, Entrée / Flèche droite pour avancer)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        isFinished ||
+        document.activeElement?.tagName === "INPUT" ||
+        document.activeElement?.tagName === "TEXTAREA"
+      ) {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (!isSubmitted && currentQuestion) {
+        const idxMap: Record<string, number> = {
+          "1": 0,
+          A: 0,
+          "2": 1,
+          B: 1,
+          "3": 2,
+          C: 2,
+          "4": 3,
+          D: 3,
+        };
+        const idx = idxMap[key];
+        if (idx !== undefined && currentQuestion.options[idx]) {
+          handleSelectOption(currentQuestion.options[idx].id);
+        }
+      } else if (
+        isSubmitted &&
+        (e.key === "Enter" || e.code === "ArrowRight")
+      ) {
+        e.preventDefault();
+        handleNextQuestion();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    isFinished,
+    isSubmitted,
+    currentQuestion,
+    handleSelectOption,
+    handleNextQuestion,
+  ]);
+
+  if (!currentQuestion) return null;
 
   // Réinitialisation complète du QCM avec nouveau mélange et nouveaux nombres aléatoires !
   const handleRestart = () => {
