@@ -55,11 +55,13 @@ export default function ChapterWorkspace({
 
   const [progress, setProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [showFloatingAgent, setShowFloatingAgent] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       const height = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(height > 0 ? Math.min(100, (window.scrollY / height) * 100) : 0);
+      setShowFloatingAgent(window.scrollY > 240);
       setShowScrollTop(window.scrollY > 600);
     };
     onScroll();
@@ -98,6 +100,8 @@ export default function ChapterWorkspace({
               chapterId={chapterId}
               chapterNumber={chapterNumber}
               chapterTitle={chapterTitle}
+              activeTab={activeTab}
+              showFloating={showFloatingAgent}
             />
           </div>
 
@@ -177,7 +181,7 @@ export default function ChapterWorkspace({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Remonter en haut de la page"
-          className="no-print fixed bottom-4 right-4 z-30 p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-md cursor-pointer"
+          className="no-print fixed bottom-4 right-32 z-30 p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-md cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>
