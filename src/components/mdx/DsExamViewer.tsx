@@ -1,9 +1,14 @@
 import React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import type { DsItem } from "@/lib/ds";
+import DsGrader from "./DsGrader";
 import DsToolbar from "./DsToolbar";
 import { extractText, mdxComponents, mdxOptions } from "./MdxViewer";
 
 interface DsExamViewerProps {
+  chapter: { subjectId: string; chapterId: string };
+  scale: DsItem[];
+  minutes: number;
   source: string;
   frontmatter: Record<string, unknown>;
   subjectTitle: string;
@@ -190,7 +195,7 @@ const dsComponents = {
   },
 };
 
-export default function DsExamViewer({ source, frontmatter, subjectTitle, literary = false }: DsExamViewerProps) {
+export default function DsExamViewer({ chapter, scale, minutes, source, frontmatter, subjectTitle, literary = false }: DsExamViewerProps) {
   const text = (key: string, fallback: string) =>
     typeof frontmatter[key] === "string" || typeof frontmatter[key] === "number"
       ? String(frontmatter[key])
@@ -218,8 +223,9 @@ export default function DsExamViewer({ source, frontmatter, subjectTitle, litera
         </div>
       </div>
 
-      <DsToolbar />
+      <DsToolbar minutes={minutes} />
       <MDXRemote source={source} components={dsComponents} options={mdxOptions} />
+      <DsGrader {...chapter} scale={scale} subjectTitle={subjectTitle} title={text("title", "Devoir surveillé")} />
     </article>
   );
 }

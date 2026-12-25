@@ -6,9 +6,10 @@ import { getContentCounts } from "@/lib/content-loader";
 import { KHOLLES } from "@/lib/kholles";
 import Dashboard from "@/components/home/Dashboard";
 import SubjectList from "@/components/home/SubjectList";
-import { Activity, FileDown, Landmark, Presentation, Timer, Waves } from "lucide-react";
+import { Activity, FileDown, Landmark, PenLine, Presentation, Timer, Waves } from "lucide-react";
 
 const TOOLS = [
+  { href: "/devoirs", title: "Devoirs surveillés", text: "Un DS noté sur 20 par chapitre, avec chrono", Icon: PenLine },
   { href: "/annales", title: "Annales", text: "Sujets et rapports de jury officiels", Icon: Landmark },
   { href: "/kholle", title: "Khôlles", text: "Tire un sujet d'oral, avec chronomètre", Icon: Presentation },
   { href: "/examen", title: "Test chronométré", text: "QCM par thème ou anglais format concours", Icon: Timer },
@@ -40,7 +41,7 @@ export default function HomePage() {
           <Link
             key={href}
             href={href}
-            className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 p-4 transition-colors"
+            className="first:col-span-2 lg:first:col-span-3 min-w-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 p-4 transition-colors"
           >
             <Icon className="w-5 h-5 shrink-0 text-blue-600 dark:text-sky-400" />
             <span className="min-w-0">

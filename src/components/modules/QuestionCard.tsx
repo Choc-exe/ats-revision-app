@@ -5,7 +5,9 @@ import { AlertTriangle, CheckCircle2, Flame, ListChecks, XCircle } from "lucide-
 import type { QcmQuestion } from "@/types/pedagogy";
 import { correctLetter } from "@/lib/qcm";
 import { isDynamic } from "@/lib/dynamic-qcm";
+import { questionPrompt } from "@/lib/tutor";
 import MathText from "@/components/mdx/MathText";
+import AiLinks from "@/components/pedagogy/AiLinks";
 
 const DIFFICULTY_STYLE: Record<string, string> = {
   "Application directe":
@@ -156,6 +158,17 @@ export function QuestionCorrection({ question, selected }: { question: QcmQuesti
             <MathText text={question.trap} />
           </div>
         </div>
+      )}
+
+      {!isRight && (
+        <details className="no-print rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+          <summary className="text-sm font-bold text-blue-700 dark:text-sky-300 cursor-pointer">
+            Je ne comprends pas : demander à une IA
+          </summary>
+          <div className="mt-3">
+            <AiLinks prompt={questionPrompt(question, selected)} />
+          </div>
+        </details>
       )}
     </div>
   );

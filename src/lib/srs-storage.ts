@@ -4,6 +4,9 @@ import type { QcmBankItem, QcmSource } from "@/types/pedagogy";
 const SRS_KEY = "ats-major-srs-v1";
 const MISTAKES_KEY = "ats-major-mistakes-v1";
 const RESULTS_KEY = "ats-results-v1";
+const DS_KEY = "ats-ds-v1";
+const SESSIONS_KEY = "ats-sessions-v1";
+const LATER_KEY = "ats-later-v1";
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Une carte revue à 5 jours ou plus est considérée comme sue. */
@@ -43,6 +46,23 @@ export interface ChapterResult {
   best: number;
   last: number;
   date: number;
+}
+
+/** Note donnée par l'élève à son devoir, question par question. */
+export interface DsRecord {
+  score: number;
+  max: number;
+  date: number;
+  /** Questions qui n'ont pas eu tous les points. */
+  missed: string[];
+}
+
+export interface SessionRecord {
+  date: number;
+  minutes: number;
+  right: number;
+  questions: number;
+  cards: number;
 }
 
 function read<T>(key: string): Record<string, T> {
@@ -154,20 +174,55 @@ export function saveChapterResult(subjectId: string, chapterId: string, score: n
   write(RESULTS_KEY, results);
 }
 
-/** Niveau d'un chapitre de 0 à 100 : moitié cartes sues, moitié dernier score de QCM. */
+/**
+ * Réponse isolée (séance de l'agent) : le score du chapitre avance d'un quart vers 0 ou vers 1.
+ * Une seule réponse ne suffit donc ni à valider ni à effondrer un chapitre.
+ */
+export function recordAnswer(subjectId: string, chapterId: string, right: boolean) {
+  const results = getChapterResults();
+  const previous = results[chapterKey(subjectId, chapterId)]?.last ?? 0;
+  saveChapterResult(subjectId, chapterId, previous + 0.25 * ((right ? 1 : 0) - previous));
+}
+
+// ---------------------------------------------------------------- Devoirs et séances
+
+export const getDsRecords = () => read<DsRecord>(DS_KEY);
+
+export function saveDsRecord(key: string, record: DsRecord) {
+  write(DS_KEY, { ...getDsRecords(), [key]: record });
+}
+
+/** Chapitres pas encore vus en classe : l'agent ne les propose plus pendant deux semaines. */
+export const LATER_DAYS = 14;
+export const getLaterChapters = () => read<number>(LATER_KEY);
+export function markLater(subjectId: string, chapterId: string) {
+  write(LATER_KEY, { ...getLaterChapters(), [chapterKey(subjectId, chapterId)]: Date.now() });
+}
+
+/** Séances de l'agent, rangées par date. */
+export const getSessions = () => Object.values(read<SessionRecord>(SESSIONS_KEY)).sort((a, b) => a.date - b.date);
+
+export function saveSession(session: SessionRecord) {
+  write(SESSIONS_KEY, { ...read<SessionRecord>(SESSIONS_KEY), [session.date]: session });
+}
+
+/** Niveau d'un chapitre de 0 à 100 : moyenne des cartes sues, du score de QCM et du DS s'il est noté. */
 export function chapterLevel(
   subjectId: string,
   chapterId: string,
   cardCount: number,
   records: Record<string, SrsCardRecord>,
-  results: Record<string, ChapterResult>
+  results: Record<string, ChapterResult>,
+  ds: Record<string, DsRecord> = {}
 ): number {
   const known = Object.values(records).filter(
     (r) => r.subjectId === subjectId && r.chapterId === chapterId && r.intervalDays >= MASTERED_INTERVAL
   ).length;
   const cards = cardCount > 0 ? Math.min(1, known / cardCount) : 0;
   const qcm = results[chapterKey(subjectId, chapterId)]?.last ?? 0;
-  return Math.round(50 * cards + 50 * qcm);
+  const homework = ds[chapterKey(subjectId, chapterId)];
+  const parts = homework && homework.max > 0 ? [cards, qcm, homework.score / homework.max] : [cards, qcm];
+  return Math.round((100 * parts.reduce((sum, part) => sum + part, 0)) / parts.length);
 }
 
 // ---------------------------------------------------------------- Sauvegarde dans un fichier
@@ -181,6 +236,8 @@ export function exportProgress(): string {
       cards: getSrsRecords(),
       mistakes: getMistakesBook(),
       results: getChapterResults(),
+      ds: getDsRecords(),
+      sessions: read<SessionRecord>(SESSIONS_KEY),
     },
     null,
     1
@@ -225,6 +282,13 @@ export function importProgress(json: string): { cards: number; mistakes: number 
       results[key] = { ...result, best: Math.max(result.best ?? 0, results[key]?.best ?? 0) };
     }
   }
+
+  const ds = getDsRecords();
+  for (const [key, record] of Object.entries((data.ds ?? {}) as Record<string, DsRecord>)) {
+    if (typeof record?.score === "number" && (!ds[key] || record.date > ds[key].date)) ds[key] = record;
+  }
+  write(DS_KEY, ds);
+  write(SESSIONS_KEY, { ...(data.sessions ?? {}), ...read<SessionRecord>(SESSIONS_KEY) });
 
   write(SRS_KEY, cards);
   write(MISTAKES_KEY, mistakes);

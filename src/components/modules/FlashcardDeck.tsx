@@ -24,7 +24,7 @@ interface FlashcardDeckProps {
   startWithDue?: boolean;
 }
 
-const RATINGS: { rating: SrsRating; key: string; label: string; hint: string; style: string }[] = [
+export const RATINGS: { rating: SrsRating; key: string; label: string; hint: string; style: string }[] = [
   { rating: "again", key: "1", label: "À revoir", hint: "aujourd'hui", style: "bg-red-600 hover:bg-red-700" },
   { rating: "good", key: "2", label: "Correct", hint: "dans 2 j ou plus", style: "bg-blue-600 hover:bg-blue-700" },
   { rating: "easy", key: "3", label: "Facile", hint: "dans 5 j ou plus", style: "bg-emerald-600 hover:bg-emerald-700" },
@@ -168,50 +168,12 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
         </div>
       ) : (
         <>
-          <div
-            onClick={() => setFlipped(!flipped)}
-            className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-5 sm:p-8 min-h-[280px] flex flex-col cursor-pointer shadow-sm"
-          >
-            <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-              <span>
-                Carte {index + 1} / {queue.length} · {card.category}
-              </span>
-              <span className="text-blue-600 dark:text-sky-400">{flipped ? "Réponse" : "Question"}</span>
-            </div>
-
-            <div className="my-auto py-6">
-              {!flipped ? (
-                <div className="math-flow text-center text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
-                  <MathText text={card.front} />
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <div className="math-flow text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
-                    <MathText text={card.back} />
-                  </div>
-                  {card.formula && (
-                    <div className="rounded-xl border border-red-200 dark:border-red-900/60 border-l-4 border-l-red-600 bg-red-50/40 dark:bg-red-950/25 p-3 text-slate-900 dark:text-white">
-                      <MathText text={card.formula} displayMode />
-                    </div>
-                  )}
-                  {card.tip && (
-                    <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3 text-sm flex items-start gap-2.5 text-amber-900">
-                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                      <span className="math-flow min-w-0">
-                        <MathText text={card.tip} />
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {!flipped && (
-              <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-                Touche la carte<span className="hidden sm:inline"> (ou la barre d&apos;espace)</span> pour voir la réponse
-              </p>
-            )}
-          </div>
+          <FlashcardFace
+            card={card}
+            flipped={flipped}
+            label={`Carte ${index + 1} / ${queue.length}`}
+            onFlip={() => setFlipped(!flipped)}
+          />
 
           <div className="flex items-stretch gap-2">
             <button
@@ -256,6 +218,66 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
             </button>
           </div>
         </>
+      )}
+    </div>
+  );
+}
+
+/** Recto ou verso d'une carte. */
+export function FlashcardFace({
+  card,
+  flipped,
+  label,
+  onFlip,
+}: {
+  card: FlashcardItem;
+  flipped: boolean;
+  label: string;
+  onFlip: () => void;
+}) {
+  return (
+    <div
+      onClick={onFlip}
+      className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-5 sm:p-8 min-h-[280px] flex flex-col cursor-pointer shadow-sm"
+    >
+      <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+        <span>
+          {label} · {card.category}
+        </span>
+        <span className="text-blue-600 dark:text-sky-400">{flipped ? "Réponse" : "Question"}</span>
+      </div>
+
+      <div className="my-auto py-6">
+        {!flipped ? (
+          <div className="math-flow text-center text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+            <MathText text={card.front} />
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="math-flow text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
+              <MathText text={card.back} />
+            </div>
+            {card.formula && (
+              <div className="rounded-xl border border-red-200 dark:border-red-900/60 border-l-4 border-l-red-600 bg-red-50/40 dark:bg-red-950/25 p-3 text-slate-900 dark:text-white">
+                <MathText text={card.formula} displayMode />
+              </div>
+            )}
+            {card.tip && (
+              <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3 text-sm flex items-start gap-2.5 text-amber-900">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span className="math-flow min-w-0">
+                  <MathText text={card.tip} />
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {!flipped && (
+        <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+          Touche la carte<span className="hidden sm:inline"> (ou la barre d&apos;espace)</span> pour voir la réponse
+        </p>
       )}
     </div>
   );

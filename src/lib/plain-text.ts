@@ -11,3 +11,15 @@ export function toPlainText(mdx: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+/** Texte d'un cours ou d'un devoir pour une IA : les formules LaTeX et le code sont gardés. */
+export function toAiText(mdx: string): string {
+  return mdx
+    .replace(/<SchemaPlaceholder[\s\S]*?caption="([^"]*)"[\s\S]*?\/>/g, "[$1]")
+    .replace(/<DsSolution[^>]*?title="([^"]*)"[^>]*>/g, "CORRIGÉ. $1")
+    .replace(/<(?:CriticalFormula|WarningBox)[^>]*?title="([^"]*)"[^>]*>/g, "**$1**")
+    .replace(/<\/?(?:CriticalFormula|WarningBox|DsSolution|div|u|br)\b[^>]*>/g, "")
+    .replace(/^---$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}

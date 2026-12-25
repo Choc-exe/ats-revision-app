@@ -12,11 +12,12 @@ import {
   ClipboardList,
   FileText,
   Layers,
+  PenLine,
 } from "lucide-react";
 import { getSubjectById } from "@/lib/curriculum";
 import AiPromptAssistant from "@/components/pedagogy/AiPromptAssistant";
 
-export type ChapterTabId = "cours" | "synthese" | "flashcards" | "qcm" | "exercices";
+export type ChapterTabId = "cours" | "synthese" | "flashcards" | "qcm" | "exercices" | "ds";
 
 interface ChapterWorkspaceProps {
   subjectId: string;
@@ -34,7 +35,8 @@ const TABS: { id: ChapterTabId; label: string; Icon: typeof BookOpen }[] = [
   { id: "synthese", label: "Fiche", Icon: FileText },
   { id: "flashcards", label: "Cartes", Icon: Layers },
   { id: "qcm", label: "QCM", Icon: CheckSquare },
-  { id: "exercices", label: "Exercices", Icon: ClipboardList },
+  { id: "exercices", label: "Exos", Icon: ClipboardList },
+  { id: "ds", label: "DS", Icon: PenLine },
 ];
 
 export default function ChapterWorkspace({
@@ -48,11 +50,8 @@ export default function ChapterWorkspace({
   children,
 }: ChapterWorkspaceProps) {
   const pathname = usePathname();
-  const segment = pathname.split("/").pop() ?? "cours";
-  const activeTab = (segment === "ds" ? "exercices" : segment) as ChapterTabId;
-  const visibleTabs = TABS.filter((tab) => tab.id !== "exercices" || hasExercises || hasDs);
-  const tabHref = (tab: ChapterTabId) =>
-    `/${subjectId}/${chapterId}/${tab === "exercices" && !hasExercises ? "ds" : tab}`;
+  const activeTab = (pathname.split("/").pop() ?? "cours") as ChapterTabId;
+  const visibleTabs = TABS.filter((tab) => (tab.id !== "exercices" || hasExercises) && (tab.id !== "ds" || hasDs));
 
   const [progress, setProgress] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -78,7 +77,7 @@ export default function ChapterWorkspace({
     const index = chapters.findIndex((chapter) => chapter.id === chapterId);
     return { previous: chapters[index - 1], next: chapters[index + 1] };
   }, [subjectId, chapterId]);
-  const neighbourTab = activeTab === "exercices" ? "cours" : activeTab;
+  const neighbourTab = activeTab === "exercices" || activeTab === "ds" ? "cours" : activeTab;
 
   return (
     <div className="pb-16">
@@ -96,9 +95,9 @@ export default function ChapterWorkspace({
             <AiPromptAssistant
               subjectId={subjectId}
               subjectTitle={subjectTitle}
+              chapterId={chapterId}
               chapterNumber={chapterNumber}
               chapterTitle={chapterTitle}
-              activeTab={activeTab}
             />
           </div>
 
@@ -117,7 +116,7 @@ export default function ChapterWorkspace({
               return (
                 <Link
                   key={id}
-                  href={tabHref(id)}
+                  href={`/${subjectId}/${chapterId}/${id}`}
                   aria-current={isActive ? "page" : undefined}
                   className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-0.5 sm:px-4 py-2 sm:py-3 text-[11px] sm:text-sm font-bold border-b-2 transition-colors ${
                     isActive

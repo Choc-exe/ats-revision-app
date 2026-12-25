@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Brain, CalendarClock, Layers, Target } from "lucide-react";
+import { ArrowRight, Bot, Brain, CalendarClock, Layers, Target } from "lucide-react";
 import { getChapterById, getSubjectById } from "@/lib/curriculum";
 import { CONCOURS } from "@/lib/concours";
 import { chapterLevel, isDue } from "@/lib/srs-storage";
@@ -19,14 +19,14 @@ function daysUntil(date: string): number {
 
 /** Ce qu'il faut réviser en premier : échéance, cartes du jour, erreurs, chapitre le plus faible. */
 export default function Dashboard({ chapters }: { chapters: ChapterCount[] }) {
-  const { ready, records, mistakes, results } = useProgress();
+  const { ready, records, mistakes, results, ds } = useProgress();
 
   const due = Object.values(records).filter((record) => isDue(record)).length;
   const errors = Object.keys(mistakes).length;
   const started = chapters
     .map((chapter) => ({
       ...chapter,
-      level: chapterLevel(chapter.subjectId, chapter.chapterId, chapter.cards, records, results),
+      level: chapterLevel(chapter.subjectId, chapter.chapterId, chapter.cards, records, results, ds),
     }))
     .filter((chapter) => chapter.level > 0);
   const weakest = [...started].sort((a, b) => a.level - b.level)[0];
@@ -41,6 +41,20 @@ export default function Dashboard({ chapters }: { chapters: ChapterCount[] }) {
 
   return (
     <section aria-label="Aujourd'hui" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <Link
+        href="/agent"
+        className="col-span-2 lg:col-span-4 flex items-center gap-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white p-4 sm:p-5 transition-colors"
+      >
+        <Bot className="w-8 h-8 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-base sm:text-lg font-extrabold">Commencer ma séance</span>
+          <span className="block text-sm text-blue-50">
+            L&apos;agent choisit quoi réviser selon ton temps, tes oublis et tes erreurs.
+          </span>
+        </span>
+        <ArrowRight className="w-5 h-5 shrink-0" />
+      </Link>
+
       <div className={card}>
         <CalendarClock className="w-5 h-5 text-blue-600 dark:text-sky-400" />
         <span>

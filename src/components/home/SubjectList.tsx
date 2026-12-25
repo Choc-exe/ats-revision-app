@@ -8,7 +8,7 @@ import { useProgress, type ChapterCount } from "./useProgress";
 
 /** Toutes les matières, avec le niveau atteint dans chaque chapitre. */
 export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) {
-  const { records, results } = useProgress();
+  const { records, results, ds } = useProgress();
   const cardCount = new Map(chapters.map((c) => [`${c.subjectId}/${c.chapterId}`, c.cards]));
 
   return (
@@ -31,7 +31,8 @@ export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) 
                   chapter.id,
                   cardCount.get(`${subject.id}/${chapter.id}`) ?? 0,
                   records,
-                  results
+                  results,
+                  ds
                 );
                 return (
                   <li key={chapter.id}>
@@ -43,7 +44,7 @@ export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) 
                         {chapter.number}
                       </span>
                       <span className="min-w-0 flex-1">{chapter.title}</span>
-                      <span className="shrink-0 flex items-center gap-2" title="Moitié cartes sues, moitié dernier QCM">
+                      <span className="shrink-0 flex items-center gap-2" title="Moyenne : cartes sues, QCM et DS noté">
                         <span className="hidden sm:block w-16 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                           <span className="block h-full bg-emerald-600" style={{ width: `${level}%` }} />
                         </span>

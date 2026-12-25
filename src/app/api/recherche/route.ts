@@ -17,6 +17,8 @@ const FILES: { file: MdxFile; type: SearchEntry["type"]; path: string }[] = [
 
 export async function GET() {
   const entries: SearchEntry[] = [
+    { title: "Agent de révision", text: "séance du jour programme planning quoi réviser tuteur ia coach", href: "/agent" },
+    { title: "Devoirs surveillés", text: "ds devoir sujet corrigé note barème", href: "/devoirs" },
     { title: "Annales officielles", text: "sujets rapports de jury concours", href: "/annales" },
     { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
     { title: "Khôlles", text: "colle oral planche tirage", href: "/kholle" },

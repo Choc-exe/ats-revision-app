@@ -30,6 +30,8 @@ import {
   Landmark,
   Layers,
   Timer,
+  Bot,
+  PenLine,
 } from "lucide-react";
 
 const SUBJECT_ICONS: Record<string, React.ReactNode> = {
@@ -43,6 +45,8 @@ const SUBJECT_ICONS: Record<string, React.ReactNode> = {
 
 const TOOL_LINKS = [
   { href: "/", label: "Accueil", Icon: LayoutDashboard },
+  { href: "/agent", label: "Agent de révision", Icon: Bot },
+  { href: "/devoirs", label: "Devoirs surveillés", Icon: PenLine },
   { href: "/cartes-du-jour", label: "Cartes du jour", Icon: Layers },
   { href: "/carnet-erreurs", label: "Carnet d'erreurs", Icon: Brain },
   { href: "/examen", label: "Test chronométré", Icon: Timer },

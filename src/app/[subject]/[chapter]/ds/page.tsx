@@ -3,7 +3,7 @@ import { getMdxContent, hasMdx } from "@/lib/content-loader";
 import { getAllChapterParams, getSubjectById } from "@/lib/curriculum";
 import { chapterMetadata, MissingContent, type ChapterPageProps } from "@/lib/chapter-page";
 import DsExamViewer from "@/components/mdx/DsExamViewer";
-import ExerciseSwitch from "@/components/layout/ExerciseSwitch";
+import { durationMinutes, readDsScale } from "@/lib/ds";
 
 export const generateStaticParams = () =>
   getAllChapterParams().filter(({ subject, chapter }) => hasMdx(subject, chapter, "ds"));
@@ -15,8 +15,10 @@ export default async function DsPage({ params }: ChapterPageProps) {
   if (!data) return <MissingContent title="Pas encore de devoir pour ce chapitre" />;
   return (
     <div className="space-y-4">
-      <ExerciseSwitch base={`/${subject}/${chapter}`} active="ds" hasDs hasExercises={hasMdx(subject, chapter, "exercices")} />
       <DsExamViewer
+        chapter={{ subjectId: subject, chapterId: chapter }}
+        scale={readDsScale(data.content, `content/${subject}/${chapter}/ds.mdx`)}
+        minutes={durationMinutes(String(data.frontmatter.duration ?? "1h30"))}
         source={data.content}
         frontmatter={data.frontmatter}
         subjectTitle={getSubjectById(subject)?.shortTitle ?? ""}

@@ -10,6 +10,8 @@ const button =
 
 const TOOL_PAGES = [
   "/",
+  "/agent",
+  "/devoirs",
   "/examen",
   "/kholle",
   "/annales",

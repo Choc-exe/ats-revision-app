@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import {
   getChapterResults,
+  getDsRecords,
   getMistakesBook,
   getSrsRecords,
   type ChapterResult,
+  type DsRecord,
   type MistakeRecord,
   type SrsCardRecord,
 } from "@/lib/srs-storage";
@@ -26,6 +28,7 @@ export function useProgress() {
     records: {} as Record<string, SrsCardRecord>,
     mistakes: {} as Record<string, MistakeRecord>,
     results: {} as Record<string, ChapterResult>,
+    ds: {} as Record<string, DsRecord>,
   });
   const reload = () =>
     setProgress({
@@ -33,6 +36,7 @@ export function useProgress() {
       records: getSrsRecords(),
       mistakes: getMistakesBook(),
       results: getChapterResults(),
+      ds: getDsRecords(),
     });
   useEffect(reload, []);
   return { ...progress, reload };

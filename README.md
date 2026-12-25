@@ -20,6 +20,8 @@ npm run build      # vérifie et construit le site
 | Formulaires A4 | `content/formulaires/<matière>.mdx` |
 | Test d'anglais au format du concours | `content/anglais/concours.json` |
 | Dates et durées du concours, liens vers les annales | `src/lib/concours.ts` |
+| Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
+| Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |
 
 Chaque dossier de chapitre contient :
@@ -28,7 +30,8 @@ Chaque dossier de chapitre contient :
 - `summary.mdx` : la fiche d'une page ;
 - `flashcards.json` : les cartes ;
 - `qcm.json` : les questions ;
-- `exercices.mdx` et `ds.mdx` : les exercices et le devoir corrigés.
+- `exercices.mdx` : les exercices corrigés ;
+- `ds.mdx` : le devoir corrigé. Chaque question porte ses points, `1. **(2 pts)** ...`, et le total doit faire 20.
 
 ## Écrire du contenu
 
