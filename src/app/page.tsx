@@ -6,61 +6,141 @@ import { getContentCounts } from "@/lib/content-loader";
 import { KHOLLES } from "@/lib/kholles";
 import Dashboard from "@/components/home/Dashboard";
 import SubjectList from "@/components/home/SubjectList";
-import { Activity, FileDown, Landmark, PenLine, Presentation, Timer, Waves } from "lucide-react";
+import {
+  Activity,
+  Brain,
+  FileDown,
+  Landmark,
+  PenLine,
+  Presentation,
+  Timer,
+  Waves,
+} from "lucide-react";
 
 const TOOLS = [
-  { href: "/devoirs", title: "Devoirs surveillés", text: "Un DS noté sur 20 par chapitre, avec chrono", Icon: PenLine },
-  { href: "/annales", title: "Annales", text: "Sujets et rapports de jury officiels", Icon: Landmark },
-  { href: "/kholle", title: "Khôlles", text: "Tire un sujet d'oral, avec chronomètre", Icon: Presentation },
-  { href: "/examen", title: "Test chronométré", text: "QCM par thème ou anglais format concours", Icon: Timer },
-  { href: "/formulaires", title: "Formulaires", text: "Une page A4 par matière, à imprimer", Icon: FileDown },
-  { href: "/simulateur-bode", title: "Bode", text: "Diagrammes et réponse indicielle", Icon: Activity },
-  { href: "/simulateur-fourier", title: "Fourier et Newton", text: "Harmoniques et recherche de zéro", Icon: Waves },
+  {
+    href: "/devoirs",
+    title: "Devoirs surveillés",
+    text: "Sujets notés sur 20 avec chrono",
+    Icon: PenLine,
+    iconBox: "bg-blue-50 text-blue-600 dark:bg-sky-950/70 dark:text-sky-400",
+  },
+  {
+    href: "/annales",
+    title: "Annales",
+    text: "Sujets et rapports officiels",
+    Icon: Landmark,
+    iconBox: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400",
+  },
+  {
+    href: "/kholle",
+    title: "Khôlles",
+    text: "Oral 20 min + correction guidée",
+    Icon: Presentation,
+    iconBox: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400",
+  },
+  {
+    href: "/examen",
+    title: "Test chronométré",
+    text: "QCM ciblés & format concours",
+    Icon: Timer,
+    iconBox: "bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400",
+  },
+  {
+    href: "/formulaires",
+    title: "Formulaires A4",
+    text: "Fiches prêtes à imprimer",
+    Icon: FileDown,
+    iconBox: "bg-purple-50 text-purple-600 dark:bg-purple-950/70 dark:text-purple-400",
+  },
+  {
+    href: "/simulateur-bode",
+    title: "Simulateur Bode",
+    text: "Bode & réponse indicielle",
+    Icon: Activity,
+    iconBox: "bg-cyan-50 text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-400",
+  },
+  {
+    href: "/simulateur-fourier",
+    title: "Fourier & Newton",
+    text: "Harmoniques et zéros",
+    Icon: Waves,
+    iconBox: "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400",
+  },
+  {
+    href: "/carnet-erreurs",
+    title: "Carnet d'erreurs",
+    text: "Reprise ciblée de tes pièges",
+    Icon: Brain,
+    iconBox: "bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400",
+  },
 ];
 
 export default function HomePage() {
   const counts = getContentCounts();
-  const chapterCount = ATS_CURRICULUM.reduce((sum, subject) => sum + subject.chapters.length, 0);
+  const chapterCount = ATS_CURRICULUM.reduce(
+    (sum, subject) => sum + subject.chapters.length,
+    0
+  );
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Révisions prépa ATS
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Programme 2025 : {chapterCount} chapitres, {counts.qcm} QCM, {counts.cards} cartes, {counts.ds} devoirs et{" "}
-          {KHOLLES.length} khôlles corrigés.
-        </p>
-      </header>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+      <Dashboard
+        chapters={counts.chapters}
+        totals={{
+          chapterCount,
+          qcm: counts.qcm,
+          cards: counts.cards,
+          ds: counts.ds,
+          kholles: KHOLLES.length,
+        }}
+      />
 
-      <Dashboard chapters={counts.chapters} />
-
-      <section aria-label="Outils" className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-        {TOOLS.map(({ href, title, text, Icon }) => (
-          <Link
-            key={href}
-            href={href}
-            className="first:col-span-2 lg:first:col-span-3 min-w-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 p-4 transition-colors"
-          >
-            <Icon className="w-5 h-5 shrink-0 text-blue-600 dark:text-sky-400" />
-            <span className="min-w-0">
-              <span className="block text-sm font-bold text-slate-900 dark:text-white">{title}</span>
-              <span className="block text-xs text-slate-600 dark:text-slate-400">{text}</span>
-            </span>
-          </Link>
-        ))}
+      <section aria-label="Outils" className="space-y-3">
+        <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Outils &amp; simulateurs
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          {TOOLS.map(({ href, title, text, Icon, iconBox }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group min-w-0 flex items-center gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 p-4 shadow-xs transition-all"
+            >
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconBox}`}
+              >
+                <Icon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 truncate">
+                  {title}
+                </span>
+                <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
+                  {text}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <SubjectList chapters={counts.chapters} />
 
-      <p className="text-xs text-slate-500 dark:text-slate-400">
-        Durées, coefficients et dates :{" "}
-        <a href={CONCOURS.notice} target="_blank" rel="noreferrer" className="underline hover:text-blue-600">
-          notice officielle {CONCOURS.session}
-        </a>
-        .
-      </p>
+      <footer className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <span>Programme officiel CPGE ATS Ingénierie Industrielle</span>
+        <span>
+          Durées, coefficients et dates :{" "}
+          <a
+            href={CONCOURS.notice}
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-blue-600 dark:hover:text-sky-400"
+          >
+            notice officielle {CONCOURS.session}
+          </a>
+        </span>
+      </footer>
     </div>
   );
 }

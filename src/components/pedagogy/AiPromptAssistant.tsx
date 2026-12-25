@@ -9,6 +9,7 @@ import {
   ExternalLink,
   BookOpen,
   AlertTriangle,
+  Quote,
 } from "lucide-react";
 import {
   chapterLevel,
@@ -163,9 +164,101 @@ const AI_PROVIDERS = [
   { name: "Mistral", href: "https://chat.mistral.ai/chat" },
 ];
 
+const BLOCK_TAGS = new Set([
+  "P",
+  "DIV",
+  "LI",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "BLOCKQUOTE",
+  "PRE",
+  "TR",
+  "SECTION",
+  "ARTICLE",
+]);
+
 /**
- * Extrait uniquement la section ciblée du texte du cours lorsqu'un thème précis est sélectionné,
- * pour éviter d'injecter tout le chapitre quand ce n'est pas nécessaire.
+ * Extrait proprement la sélection DOM de l'utilisateur en reconstituant les formules KaTeX
+ * en LaTeX ($...$) au lieu de récupérer les dizaines de retours à la ligne MathML/spans.
+ */
+function extractCleanSelectionText(): string {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+    return "";
+  }
+
+  const rawText = selection.toString().trim();
+  if (!rawText) return "";
+
+  const container = document.createElement("div");
+  for (let i = 0; i < selection.rangeCount; i++) {
+    container.appendChild(selection.getRangeAt(i).cloneContents());
+  }
+
+  // Remplacer chaque rendu KaTeX par son source LaTeX propre
+  container.querySelectorAll(".katex").forEach((katexEl) => {
+    const ann = katexEl.querySelector('annotation[encoding="application/x-tex"]');
+    const tex = ann?.textContent?.trim();
+    if (tex) {
+      const isDisplay = Boolean(katexEl.closest(".katex-display"));
+      const replacement = document.createTextNode(
+        isDisplay ? ` $$${tex}$$ ` : `$${tex}$`
+      );
+      katexEl.replaceWith(replacement);
+    } else {
+      // S'il n'y a pas d'annotation, supprimer le MathML doublon
+      katexEl.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
+    }
+  });
+
+  // Au cas où la sélection ne commencerait qu'à l'intérieur d'un .katex-mathml / .katex-html
+  container.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
+
+  const parts: string[] = [];
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      // Collapse internal newlines from JSX/HTML formatting inside inline nodes
+      const text = (node.textContent ?? "").replace(/\s*\r?\n\s*/g, " ");
+      if (text) parts.push(text);
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    const el = node as Element;
+    if (el.tagName === "BR") {
+      parts.push("\n");
+      return;
+    }
+    const isBlock = BLOCK_TAGS.has(el.tagName);
+    if (isBlock && parts.length > 0 && !parts[parts.length - 1].endsWith("\n")) {
+      parts.push("\n");
+    }
+    el.childNodes.forEach(walk);
+    if (isBlock && parts.length > 0 && !parts[parts.length - 1].endsWith("\n")) {
+      parts.push("\n");
+    }
+  };
+
+  walk(container);
+
+  const cleaned = parts
+    .join("")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  if (cleaned) return cleaned;
+
+  // Fallback sûr si aucun nœud DOM n'a été capturé
+  return rawText.replace(/\s*\r?\n\s*/g, " ").replace(/[ \t]+/g, " ").trim();
+}
+
+/**
+ * Extrait uniquement la section ciblée du texte du cours lorsqu'un thème précis est sélectionné.
  */
 function extractSectionExcerpt(courseText: string, sectionTitle: string): string {
   if (!courseText) return "";
@@ -203,6 +296,9 @@ export default function AiPromptAssistant({
   const [selectedSection, setSelectedSection] = useState<string>("Tout le chapitre");
   const [helpMode, setHelpMode] = useState<HelpMode>("explain");
   const [depth, setDepth] = useState<DepthLevel>("ats");
+
+  // Passage surligné dans le cours (séparé de la question libre pour un prompt 100% clair)
+  const [selectedPassage, setSelectedPassage] = useState("");
   const [userNote, setUserNote] = useState("");
 
   const [courseText, setCourseText] = useState<string | null>(null);
@@ -216,13 +312,12 @@ export default function AiPromptAssistant({
 
   const handleOpen = () => {
     if (typeof window !== "undefined") {
-      const sel = window.getSelection()?.toString().trim() ?? "";
-      if (sel.length >= 4 && sel.length <= 1500) {
-        setUserNote(sel);
+      const cleanSel = extractCleanSelectionText();
+      if (cleanSel.length >= 3 && cleanSel.length <= 1600) {
+        setSelectedPassage(cleanSel);
         setHelpMode("explain");
       }
 
-      // Extraction des titres h2/h3 visibles de la page en cours
       const headings = Array.from(
         document.querySelectorAll("article h2, article h3, main h2, main h3")
       )
@@ -240,7 +335,6 @@ export default function AiPromptAssistant({
         setSelectedSection("Tout le chapitre");
       }
 
-      // Contexte personnel depuis localStorage (erreurs du chapitre + niveau estimé)
       const chapterMistakes = Object.values(getMistakesBook())
         .filter((m) => m.subjectId === subjectId && m.chapterId === chapterId)
         .sort((a, b) => b.lastFailedAt - a.lastFailedAt);
@@ -275,6 +369,7 @@ export default function AiPromptAssistant({
   useEffect(() => {
     setSelectedSection("Tout le chapitre");
     setCourseText(null);
+    setSelectedPassage("");
     setUserNote("");
     setIsOpen(false);
   }, [subjectId, chapterId]);
@@ -310,12 +405,24 @@ export default function AiPromptAssistant({
       lines.push(`Mon niveau estimé sur ce chapitre : ${level}/100.`);
     }
 
+    if (selectedPassage.trim()) {
+      lines.push(
+        "",
+        "Passage du cours que je veux comprendre :",
+        `« ${selectedPassage.trim()} »`
+      );
+    }
+
+    if (userNote.trim()) {
+      lines.push("", `Ma question : ${userNote.trim()}`);
+    } else if (!selectedPassage.trim()) {
+      lines.push(
+        "",
+        `Ma demande : Aide-moi à maîtriser « ${selectedSection} » dans ce chapitre.`
+      );
+    }
+
     lines.push(
-      `Demande : ${
-        userNote.trim()
-          ? userNote.trim()
-          : `Je bloque sur « ${selectedSection} » et j'aimerais bien le maîtriser.`
-      }`,
       "",
       "Consignes :",
       `- ${modeObj.instruction}`,
@@ -325,7 +432,9 @@ export default function AiPromptAssistant({
     );
 
     if (helpMode !== "quiz" && helpMode !== "hint") {
-      lines.push("- Termine par 1 question courte (avec correction à la fin) pour tester ma compréhension.");
+      lines.push(
+        "- Termine par 1 question courte (avec correction à la fin) pour tester ma compréhension."
+      );
     }
 
     if (includeMistakes && mistakes.length > 0) {
@@ -355,6 +464,7 @@ export default function AiPromptAssistant({
     selectedSection,
     helpMode,
     depth,
+    selectedPassage,
     userNote,
     level,
     includeMistakes,
@@ -377,7 +487,7 @@ export default function AiPromptAssistant({
   };
 
   const placeholder = {
-    explain: "Surligne un passage du cours avant d'ouvrir, ou écris ce qui te bloque...",
+    explain: "Précise ce qui te bloque sur ce passage ou cette notion...",
     derivation: "Quelle formule ou étape de démonstration veux-tu détailler ?",
     hint: "Colle l'énoncé de l'exercice et ce que tu as déjà essayé...",
     example: "Facultatif : précise le sous-thème sur lequel tu veux t'entraîner",
@@ -387,7 +497,6 @@ export default function AiPromptAssistant({
 
   return (
     <>
-      {/* Bouton dans l'en-tête du chapitre */}
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
@@ -399,7 +508,6 @@ export default function AiPromptAssistant({
         <span>Agent IA</span>
       </button>
 
-      {/* Bouton flottant discret accessible en cours de lecture */}
       {showFloating && (
         <button
           type="button"
@@ -413,7 +521,6 @@ export default function AiPromptAssistant({
         </button>
       )}
 
-      {/* Modale Agent IA */}
       {isOpen && (
         <div
           className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs sm:p-4"
@@ -524,11 +631,36 @@ export default function AiPromptAssistant({
               </div>
             </div>
 
-            {/* 4. Question / Passage + options contextuelles */}
+            {/* 4. Passage surligné (si capturé) + Question */}
             <div className="space-y-2">
+              {selectedPassage && (
+                <div className="rounded-xl border border-blue-200 dark:border-sky-800 bg-blue-50/60 dark:bg-sky-950/30 p-3 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 dark:text-sky-300">
+                      <Quote className="w-3.5 h-3.5" />
+                      <span>Passage sélectionné dans le cours</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedPassage("")}
+                      className="text-[11px] font-semibold text-slate-500 hover:text-red-600 cursor-pointer"
+                    >
+                      Retirer
+                    </button>
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={selectedPassage}
+                    onChange={(e) => setSelectedPassage(e.target.value)}
+                    aria-label="Passage sélectionné dans le cours"
+                    className="w-full rounded-lg border border-blue-200/80 dark:border-sky-900 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              )}
+
               <div className="flex items-center justify-between gap-2">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Ta question ou passage (optionnel)
+                  Ta question (optionnel)
                 </label>
                 {userNote && (
                   <button
@@ -548,7 +680,6 @@ export default function AiPromptAssistant({
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
 
-              {/* Options intelligentes d'enrichissement du prompt */}
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 <button
                   type="button"
@@ -589,7 +720,7 @@ export default function AiPromptAssistant({
               </div>
             </div>
 
-            {/* 5. Prompt généré + Actions Copier & Ouvrir IA */}
+            {/* 5. Prompt généré + Copier & Ouvrir */}
             <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -627,7 +758,6 @@ export default function AiPromptAssistant({
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 leading-relaxed focus:outline-none"
               />
 
-              {/* Raccourcis directs : copie le prompt et ouvre l'IA dans un nouvel onglet */}
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                   Copier &amp; ouvrir :
