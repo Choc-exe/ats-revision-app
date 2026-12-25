@@ -1,7 +1,12 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 /* 1. CRUCIAL : Force Tailwind à baser 'dark:' sur la classe html.dark (et non sur l'OS) */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Police du site (chargée dans src/app/font.ts) */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
 
 /* 2. Supprime le contour noir au clic souris, mais garde un anneau bleu propre au clavier (Tab) */
 *:focus:not(:focus-visible) {
@@ -157,17 +162,40 @@ html.dark .schema-canvas {
   word-spacing: normal !important;
 }
 
-/* Empêche une formule inline ($PV = nRT$) d'être coupée en deux en fin de ligne */
-span.katex {
+/* Une petite formule dans le texte ($PV = nRT$) n'est pas coupée en fin de ligne (une longue, si)... */
+@media (min-width: 640px) {
+  span.katex:not(:has(.katex-html > .base:nth-child(5))) {
+    white-space: nowrap;
+  }
+}
+
+/* ... sauf dans les questions et les réponses, qui doivent tenir dans leur cadre. */
+.math-flow span.katex {
+  white-space: normal;
+}
+
+/* Grande formule ($$...$$) : centrée, et défilable au doigt si elle est plus large que l'écran */
+.katex-display,
+.math-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.katex-display {
+  margin: 0.85em 0 !important;
+  padding: 0.35em 0 !important;
+}
+/* Garde la formule centrée quand elle tient, alignée à gauche quand elle déborde */
+.katex-display > .katex {
+  display: table !important;
+  width: auto;
+  margin: 0 auto;
   white-space: nowrap !important;
 }
 
-/* Centrage et aération des formules critiques en mode Display ($$...$$) */
-.katex-display {
-  margin: 0.85em 0 !important;
-  padding: 0.25em 0 !important;
-  overflow-x: auto;
-  overflow-y: hidden;
+/* Rien ne doit élargir la page sur téléphone */
+.print-article {
+  overflow-wrap: break-word;
 }
 /* =========================================================
    MODE IMPRESSION / EXPORT PDF A4 — PLEINE LARGEUR & ZÉRO URL
@@ -188,8 +216,8 @@ span.katex {
   main > div,
   main > div > div,
   .print-article,
-  [class*="ml-"],
-  [class*="pl-"],
+  [class*="ml-"]:not(ul, ol, li),
+  [class*="pl-"]:not(ul, ol, li),
   [class*="max-w-"],
   [class*="mx-auto"] {
     display: block !important;
@@ -236,9 +264,17 @@ span.katex {
   nav,
   header,
   .no-print,
-  button,
-  main > div > div:first-child:not(.print-article) {
+  button {
     display: none !important;
+  }
+
+  /* Titre du chapitre, invisible à l'écran, imprimé en haut du document */
+  .print-title {
+    display: block !important;
+  }
+
+  .katex-display > .katex {
+    margin: 0 auto !important;
   }
 
   /* 4. Typographie compacte pour tenir sur un minimum de pages (3 à 4 pages au lieu de 7) */
@@ -293,11 +329,8 @@ span.katex {
   }
 
   strong {
-    font-weight: 800 !important;
-    color: #991b1b !important;
-    background-color: #fef2f2 !important;
-    padding: 0 2px !important;
-    border-radius: 2px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
   }
 
   .katex,
@@ -415,38 +448,6 @@ span.katex {
   }
 }
 /* =========================================================
-   CURSEURS PROFESSIONNELS (ATS RANGE SLIDER)
-   ========================================================= */
-input[type="range"].ats-range-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: #dc2626;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
-  cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.12s ease;
-}
-
-input[type="range"].ats-range-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  background: #b91c1c;
-}
-
-input[type="range"].ats-range-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: #dc2626;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
-  cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.12s ease;
-}
-
-/* =========================================================
    VARIABLES DE SURFACE & INSTRUMENTATION (CLAIR / SOMBRE)
    ========================================================= */
 :root {
@@ -534,4 +535,78 @@ html.dark .ds-data-box {
 .ds-data-box ul {
   margin-top: 0.35rem;
   margin-bottom: 0;
+}
+/* =========================================================
+   FORMULAIRES (une page A4)
+   ========================================================= */
+.formula-sheet {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.formula-sheet h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+.formula-columns {
+  columns: 20rem 2;
+  column-gap: 1.75rem;
+}
+.formula-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin: 0.75rem 0 0.25rem;
+  padding-bottom: 0.1rem;
+  border-bottom: 2px solid #dc2626;
+  break-after: avoid;
+}
+.formula-columns > .formula-title:first-child {
+  margin-top: 0;
+}
+.formula-sheet p {
+  margin: 0 0 0.25rem;
+}
+.formula-sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.formula-sheet li {
+  break-inside: avoid;
+  margin-bottom: 0.2rem;
+}
+@media print {
+  /* Marges réduites pour les formulaires seulement */
+  @page formulaire {
+    margin: 10mm;
+  }
+  .formula-sheet {
+    page: formulaire;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .formula-sheet h1 {
+    font-size: 14pt !important;
+    margin: 0 0 5pt !important;
+    padding-bottom: 2pt !important;
+  }
+  .formula-columns {
+    columns: 2 !important;
+    column-gap: 8mm !important;
+  }
+  .formula-sheet .formula-title {
+    font-size: 11.5pt !important;
+    margin: 7pt 0 3pt !important;
+    border-bottom: 1px solid #dc2626 !important;
+  }
+  .formula-sheet p,
+  .formula-sheet li {
+    font-size: 10.2pt !important;
+    line-height: 1.42 !important;
+    margin: 0 0 3pt !important;
+  }
+  .formula-sheet ul {
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
 }

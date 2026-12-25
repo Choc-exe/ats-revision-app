@@ -1,0 +1,70 @@
+## Exercice 1 — Résistance mesurée au multimètre
+
+La notice d'un voltmètre indique une précision de $\pm(0{,}5\,\% + 2\ \text{digits})$, le digit valant $0{,}01\ \text{V}$. On lit $U = 6{,}00\ \text{V}$. L'ampèremètre donne $I = 0{,}200\ \text{A}$ avec $u(I) = 0{,}002\ \text{A}$.
+1. Calculer la demi-largeur de l'intervalle, puis l'incertitude-type $u(U)$ (loi uniforme, $\sqrt{3} \approx 1{,}73$).
+2. Calculer $R$ et $u(R)$.
+3. Le constructeur annonce $R = 30{,}5\ \Omega$. Est-ce compatible ?
+
+<DsSolution title="Corrigé">
+
+1. $a = 0{,}005 \times 6{,}00 + 2 \times 0{,}01 = 0{,}05\ \text{V}$. $u(U) = \frac{0{,}05}{1{,}73} \approx 0{,}029\ \text{V}$.
+2. $R = 30{,}0\ \Omega$. $\frac{u(U)}{U} \approx 0{,}48\,\%$ et $\frac{u(I)}{I} = 1{,}0\,\%$, donc $\frac{u(R)}{R} \approx 1{,}1\,\%$ et $u(R) \approx 0{,}3\ \Omega$.
+3. $z = \frac{0{,}5}{0{,}33} \approx 1{,}5 \le 2$ : les valeurs sont compatibles.
+
+</DsSolution>
+
+## Exercice 2 — Mesures répétées
+
+Cinq mesures d'une période donnent, en secondes : $1{,}40$ ; $1{,}44$ ; $1{,}42$ ; $1{,}38$ ; $1{,}46$.
+1. Calculer la moyenne et l'écart-type expérimental ($\sqrt{10} \approx 3{,}16$).
+2. En déduire l'incertitude-type sur la moyenne.
+3. Combien de mesures faudrait-il pour diviser cette incertitude par $2$ ?
+
+<DsSolution title="Corrigé">
+
+1. $\bar{T} = 1{,}42\ \text{s}$. Écarts : $-0{,}02$ ; $0{,}02$ ; $0$ ; $-0{,}04$ ; $0{,}04$. Somme des carrés : $0{,}0040$. $s = \sqrt{\frac{0{,}0040}{4}} = \sqrt{10^{-3}} \approx 0{,}032\ \text{s}$.
+2. $u(\bar{T}) = \frac{0{,}032}{\sqrt{5}} \approx 0{,}014\ \text{s}$.
+3. L'incertitude varie comme $\frac{1}{\sqrt{N}}$ : il faut $4$ fois plus de mesures, donc $20$.
+
+</DsSolution>
+
+## Exercice 3 — Linéarisation
+
+La vitesse limite d'une bille dans un liquide suit la loi $v = k\,r^n$. On a mesuré $v = 2{,}0\ \text{cm}\cdot\text{s}^{-1}$ pour $r = 1{,}0\ \text{mm}$ et $v = 8{,}0\ \text{cm}\cdot\text{s}^{-1}$ pour $r = 2{,}0\ \text{mm}$.
+1. Quelles grandeurs tracer pour obtenir une droite de pente $n$ ?
+2. Déterminer $n$ à partir des deux mesures.
+3. Pourquoi faut-il plus de deux points dans une vraie expérience ?
+
+<DsSolution title="Corrigé">
+
+1. $\ln v = \ln k + n\ln r$ : on trace $\ln v$ en fonction de $\ln r$.
+2. $n = \frac{\ln 8{,}0 - \ln 2{,}0}{\ln 2{,}0 - \ln 1{,}0} = \frac{\ln 4}{\ln 2} = 2$.
+3. Deux points donnent toujours une droite parfaite. Il en faut plus pour vérifier que la loi est bien une puissance (résidus sans forme) et pour estimer l'incertitude sur $n$.
+
+</DsSolution>
+
+## Exercice 4 — Monte-Carlo en Python
+
+On mesure les côtés d'un rectangle : $a = 20{,}0\ \text{cm}$ et $b = 10{,}0\ \text{cm}$, avec $u(a) = u(b) = 0{,}1\ \text{cm}$ (loi normale).
+1. Calculer l'aire et son incertitude-type par la formule de propagation ($\sqrt{5} \approx 2{,}24$).
+2. Écrire un programme de Monte-Carlo qui estime cette incertitude-type.
+
+<DsSolution title="Corrigé">
+
+1. $S = 200\ \text{cm}^2$. $u(S) = \sqrt{(b\,u(a))^2 + (a\,u(b))^2} = \sqrt{1 + 4} \approx 2{,}2\ \text{cm}^2$.
+2. On tire $a$ et $b$ au hasard, on calcule l'aire à chaque fois et on prend l'écart-type :
+
+```python
+import numpy as np
+
+rng = np.random.default_rng()
+N = 100000
+a = rng.normal(20.0, 0.1, N)
+b = rng.normal(10.0, 0.1, N)
+S = a * b
+
+print("S    =", round(np.mean(S), 1), "cm2")
+print("u(S) =", round(np.std(S, ddof=1), 1), "cm2")
+```
+
+</DsSolution>

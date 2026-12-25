@@ -1,0 +1,61 @@
+## Exercice 1 — Droites et cercle
+
+Dans le plan rapporté à un repère orthonormal, soit le cercle $\mathcal{C} : x^2 + y^2 - 6x - 2y + 5 = 0$ et la droite $\mathcal{D} : 2x - y = 0$.
+1. Donner le centre et le rayon de $\mathcal{C}$.
+2. La droite $\mathcal{D}$ est-elle tangente à $\mathcal{C}$ ?
+3. Trouver le point de contact.
+
+<DsSolution title="Corrigé">
+
+1. $(x-3)^2 + (y-1)^2 = 9 + 1 - 5 = 5$ : centre $\Omega(3, 1)$, rayon $\sqrt{5}$.
+
+2. $d(\Omega, \mathcal{D}) = \frac{|6 - 1|}{\sqrt{5}} = \sqrt{5}$. La distance est égale au rayon : $\mathcal{D}$ est tangente.
+
+3. On remplace $y = 2x$ : $x^2 + 4x^2 - 6x - 4x + 5 = 5(x-1)^2 = 0$. Le point de contact est $(1, 2)$.
+
+</DsSolution>
+
+## Exercice 2 — Plan défini par trois points
+
+Soit $A(1, 0, 1)$, $B(2, 1, 0)$ et $C(0, 2, 1)$.
+1. Calculer $\vec{AB} \wedge \vec{AC}$. Les points sont-ils alignés ?
+2. En déduire l'aire du triangle $ABC$ et une équation du plan $(ABC)$.
+3. Calculer la distance de $D(2, 2, 3)$ à ce plan, puis le volume du tétraèdre $ABCD$.
+
+<DsSolution title="Corrigé">
+
+1. $\vec{AB}(1, 1, -1)$ et $\vec{AC}(-1, 2, 0)$. $\vec{AB} \wedge \vec{AC} = (1 \times 0 + 1 \times 2,\ 1 - 0,\ 2 + 1) = (2, 1, 3)$. Ce vecteur n'est pas nul : les points ne sont pas alignés.
+
+2. Aire : $\frac{1}{2}\sqrt{4 + 1 + 9} = \frac{\sqrt{14}}{2}$. Plan : $2(x-1) + y + 3(z-1) = 0$, soit $2x + y + 3z - 5 = 0$.
+
+3. $d = \frac{|4 + 2 + 9 - 5|}{\sqrt{14}} = \frac{10}{\sqrt{14}}$. Volume : $\frac{1}{3} \times \frac{\sqrt{14}}{2} \times \frac{10}{\sqrt{14}} = \frac{5}{3}$.
+
+</DsSolution>
+
+## Exercice 3 — Intersection de deux plans
+
+Soit $\mathcal{P}_1 : x + y - z = 1$ et $\mathcal{P}_2 : x - y + 2z = 3$.
+1. Montrer que ces plans se coupent suivant une droite $\Delta$ et en donner une représentation paramétrique.
+2. Trouver l'équation du plan contenant $\Delta$ et le point $O(0, 0, 0)$.
+
+<DsSolution title="Corrigé">
+
+1. $\vec{n_1}(1, 1, -1)$ et $\vec{n_2}(1, -1, 2)$ ne sont pas colinéaires. $\vec{u} = \vec{n_1} \wedge \vec{n_2} = (1, -3, -2)$. Avec $z = 0$ : $x + y = 1$ et $x - y = 3$, donc le point $(2, -1, 0)$. D'où $x = 2 + t$, $y = -1 - 3t$, $z = -2t$.
+
+2. Un plan contenant $\Delta$ s'écrit $\lambda(x + y - z - 1) + \mu(x - y + 2z - 3) = 0$. Il contient $O$ si $-\lambda - 3\mu = 0$ : on prend $\mu = -1$ et $\lambda = 3$. On obtient $2x + 4y - 5z = 0$.
+
+</DsSolution>
+
+## Exercice 4 — Distance entre deux droites
+
+Soit $\mathcal{D}_1$ passant par $A(1, 0, 0)$, dirigée par $\vec{u}(0, 1, 1)$, et $\mathcal{D}_2$ passant par $B(0, 1, 2)$, dirigée par $\vec{v}(1, 0, 1)$.
+1. Montrer que les droites ne sont pas coplanaires.
+2. Calculer la distance entre elles.
+
+<DsSolution title="Corrigé">
+
+1. $\vec{AB}(-1, 1, 2)$ et $\vec{u} \wedge \vec{v} = (1, 1, -1)$. Le produit mixte vaut $[\vec{AB}, \vec{u}, \vec{v}] = -1 + 1 - 2 = -2 \neq 0$ : les droites ne sont pas coplanaires.
+
+2. $d = \dfrac{|[\vec{AB}, \vec{u}, \vec{v}]|}{\|\vec{u} \wedge \vec{v}\|} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$.
+
+</DsSolution>

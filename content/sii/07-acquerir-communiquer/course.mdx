@@ -1,0 +1,122 @@
+# Capteurs, filtres, codage et réseaux
+
+La chaîne d'information **acquiert** des grandeurs physiques, les **traite**, puis les **communique**. Ce chapitre suit le signal, du capteur jusqu'au réseau.
+
+---
+
+## 1. Caractéristiques d'un capteur
+
+Un **capteur** transforme une grandeur physique (le **mesurande**) en un signal exploitable, souvent électrique.
+
+* **Logique (tout ou rien)** : $0$ ou $1$. Exemple : fin de course.
+* **Analogique** : signal continu, proportionnel à la grandeur. Exemple : potentiomètre.
+* **Numérique** : nombre codé en binaire. Exemple : codeur, capteur sur bus.
+
+<CriticalFormula title="À connaître absolument — Lire une documentation de capteur">
+| Caractéristique | Définition |
+| :--- | :--- |
+| **Étendue de mesure** | Valeur maximale moins valeur minimale mesurables |
+| **Sensibilité** | $S = \frac{\Delta(\text{sortie})}{\Delta(\text{entrée})}$, pente de la caractéristique |
+| **Résolution** | Plus petite variation que l'on peut distinguer |
+| **Précision** | Écart maximal avec la vraie valeur, souvent en % de l'étendue |
+| **Linéarité** | Écart maximal avec une droite |
+| **Temps de réponse** | Durée pour suivre un changement brusque |
+</CriticalFormula>
+
+**Exemple.** Un capteur de pression délivre $0{,}5$ V à $0$ bar et $4{,}5$ V à $10$ bar. Sensibilité : $\frac{4{,}0}{10} = 0{,}40\ \text{V}\cdot\text{bar}^{-1}$. Loi : $u = 0{,}5 + 0{,}40\,P$.
+
+### Codeurs de position
+* **Codeur incrémental** de $N$ fentes : une voie donne $N$ impulsions par tour. Avec deux voies décalées d'un quart de période et tous les fronts comptés, on obtient $4N$ points par tour. La résolution est $\frac{360^\circ}{4N}$. Le décalage entre les voies donne le **sens** de rotation. Il faut une **prise d'origine** à la mise sous tension.
+* **Codeur absolu** de $n$ pistes : un mot binaire différent pour chacune des $2^n$ positions. La position est connue dès la mise sous tension.
+
+---
+
+## 2. Filtrer le signal
+
+Un signal de capteur contient du bruit. Un **filtre** garde les fréquences utiles et atténue les autres.
+
+<CriticalFormula title="À connaître absolument — Filtres et gabarit">
+* **Passe-bas** : garde les basses fréquences. **Passe-haut** : garde les hautes. **Passe-bande** : garde un intervalle. **Coupe-bande** : supprime un intervalle.
+* **Pulsation de coupure à $-3$ dB** : le gain vaut $\frac{H_{\max}}{\sqrt{2}}$.
+* Le **gabarit** fixe des limites : gain minimal $G_p$ dans la bande passante (jusqu'à $f_p$), gain maximal $G_a$ dans la bande atténuée (à partir de $f_a$). La courbe de gain doit passer entre les zones interdites.
+</CriticalFormula>
+
+Un filtre passe-bas d'**ordre $n$** a une pente de $-20n$ dB par décade. L'ordre nécessaire vient du gabarit.
+
+**Exemple.** On veut $-40$ dB à $10f_c$. Un filtre d'ordre 1 donne $-20$ dB : c'est insuffisant. Un filtre d'ordre 2 donne $-40$ dB : il convient.
+
+---
+
+## 3. Numériser : du signal au nombre
+
+<SchemaPlaceholder src="/images/sii/numerisation.svg" alt="Signal échantillonné et quantifié sur 3 bits, et exemple de repliement de spectre" caption="Figure 7.1 — À gauche, échantillonnage et quantification. À droite, un signal de 9 Hz échantillonné à 10 Hz semble être un signal de 1 Hz." />
+
+### Échantillonnage
+On mesure le signal toutes les $T_e$ secondes. La **fréquence d'échantillonnage** est $f_e = \frac{1}{T_e}$.
+
+<CriticalFormula title="À connaître absolument — Critère de Shannon">
+Pour ne pas perdre d'information, il faut $f_e > 2\,f_{\max}$, où $f_{\max}$ est la plus grande fréquence contenue dans le signal.
+
+Sinon, une fréquence $f$ apparaît à une fausse fréquence $|f - f_e|$ : c'est le **repliement**. On place un filtre passe-bas **anti-repliement** avant l'échantillonneur.
+</CriticalFormula>
+
+### Quantification : le convertisseur analogique-numérique (CAN)
+
+<CriticalFormula title="À connaître absolument — Quantum d'un CAN de n bits">
+Pour une plage de tension $\Delta U$, il y a $2^n$ valeurs, de $0$ à $2^n - 1$ :
+
+$$q = \frac{\Delta U}{2^n} \quad ; \quad N = \left\lfloor\frac{u - U_{\min}}{q}\right\rfloor$$
+
+Certains documents prennent $q = \frac{\Delta U}{2^n - 1}$ : on suit la définition de l'énoncé.
+</CriticalFormula>
+
+**Exemple.** CAN de $10$ bits sur $0$–$5$ V : $q = \frac{5}{1024} \approx 4{,}9$ mV. Avec le capteur de pression ci-dessus, la plus petite variation visible est $\frac{4{,}9}{400} \approx 0{,}012$ bar.
+
+### Conversion numérique-analogique (CNA)
+Le CNA fait l'opération inverse : $u = N \times q$. La sortie est un signal **en escalier**, que l'on lisse avec un filtre passe-bas. La **MLI** (modulation de largeur d'impulsion) est une autre solution : la valeur moyenne d'un créneau de rapport cyclique $\alpha$ est $\alpha E$.
+
+---
+
+## 4. Coder l'information
+
+### Bases 2, 10 et 16
+
+<CriticalFormula title="À connaître absolument — Changer de base">
+* **Binaire → décimal** : $1011_2 = 1 \times 2^3 + 0 \times 2^2 + 1 \times 2^1 + 1 \times 2^0 = 11$.
+* **Décimal → binaire** : divisions successives par $2$, puis lecture des restes de bas en haut.
+* **Binaire ↔ hexadécimal** : un chiffre hexadécimal vaut **4 bits**. $1010\,1111_2 = \text{AF}_{16}$.
+* Chiffres hexadécimaux : $0$ à $9$, puis A $= 10$, B $= 11$, C $= 12$, D $= 13$, E $= 14$, F $= 15$.
+</CriticalFormula>
+
+Avec $n$ bits, on code les entiers de $0$ à $2^n - 1$. Un **octet** est formé de $8$ bits : de $0$ à $255$.
+
+### Entiers négatifs : le complément à deux
+Sur $n$ bits, on code les entiers de $-2^{n-1}$ à $2^{n-1} - 1$. Le bit de poids fort vaut $-2^{n-1}$ : il est à $1$ pour un nombre négatif. Pour obtenir l'opposé d'un nombre, on inverse tous les bits et on ajoute $1$.
+
+**Exemple sur 8 bits.** $5 = 0000\,0101$. On inverse : $1111\,1010$. On ajoute $1$ : $1111\,1011 = -5$.
+
+---
+
+## 5. Communiquer
+
+### Liaison série asynchrone
+Les bits d'une trame sont envoyés l'un après l'autre : un bit de **start** (0), les bits de données (en commençant par le poids faible), un bit de **parité** facultatif, un ou deux bits de **stop** (1).
+
+<CriticalFormula title="À connaître absolument — Débit et durée d'une trame">
+Avec un débit binaire $D$ (en $\text{bit}\cdot\text{s}^{-1}$) et des trames de $N_{tot}$ bits dont $N_u$ utiles :
+
+$$T_{\text{trame}} = \frac{N_{tot}}{D} \quad ; \quad D_{\text{utile}} = D \times \frac{N_u}{N_{tot}}$$
+</CriticalFormula>
+
+**Parité paire** : le bit de parité rend pair le nombre total de $1$. Elle détecte **une** erreur, mais ne la corrige pas et ne détecte pas deux erreurs.
+
+### Réseaux
+* **Topologies** : point à point, bus (une ligne commune), étoile (autour d'un commutateur), anneau.
+* **Maître-esclave** : le maître interroge, les esclaves répondent. Pas de collision.
+* **Adresse IP (version 4)** : $4$ octets, comme `192.168.1.25`. Le **masque** sépare la partie réseau de la partie machine.
+
+<CriticalFormula title="Méthode — Deux machines sont-elles sur le même réseau ?">
+On fait un **ET logique** bit à bit entre l'adresse et le masque. Si les deux résultats sont égaux, les machines sont sur le même réseau.
+
+Avec le masque `255.255.255.0`, les trois premiers octets doivent être identiques. Il reste $8$ bits pour les machines, soit $2^8 - 2 = 254$ adresses (on retire l'adresse du réseau et celle de diffusion).
+</CriticalFormula>

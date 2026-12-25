@@ -14,7 +14,7 @@ Ce chapitre établit l'équation d'onde de d'Alembert à partir de la modélisat
 
 ## 1. Propagation unidimensionnelle d'un signal
 
-### Équation de d'Alembert dans un câble coaxial sans pertes (Seule démonstration exigible)
+### Équation de d'Alembert dans un câble coaxial sans pertes (démonstration à savoir refaire)
 Un câble coaxial sans pertes dirigé selon $(Ox)$ est modélisé comme un milieu continu caractérisé par une **inductance linéique $\Lambda$** (en $\text{H}\cdot\text{m}^{-1}$) et une **capacité linéique $\Gamma$** (en $\text{F}\cdot\text{m}^{-1}$). Sur un tronçon élémentaire $[x, x+\mathrm{d}x]$ contenant une bobine $\Lambda\,\mathrm{d}x$ en série et un condensateur $\Gamma\,\mathrm{d}x$ en dérivation :
 1. **Loi des mailles** : $u(x, t) - u(x+\mathrm{d}x, t) = \Lambda\,\mathrm{d}x\,\frac{\partial i}{\partial t} \implies \frac{\partial u}{\partial x} = -\Lambda\,\frac{\partial i}{\partial t}$.
 2. **Loi des nœuds** : $i(x, t) - i(x+\mathrm{d}x, t) = \Gamma\,\mathrm{d}x\,\frac{\partial u}{\partial t} \implies \frac{\partial i}{\partial x} = -\Gamma\,\frac{\partial u}{\partial t}$.
@@ -44,6 +44,8 @@ $$s(x, t) = A\cos(\omega t - kx) + A\cos(\omega t + kx) = 2A\cos(kx)\,\cos(\omeg
 
 ---
 
+<SchemaPlaceholder src="/images/physique-chimie/onde-stationnaire.svg" alt="Onde stationnaire du troisième mode, avec ses nœuds et ses ventres" caption="Figure 7.1 — Mode n = 3 d'une onde stationnaire entre deux extrémités fixes." />
+
 ## 2. Équations de Maxwell et Ondes électromagnétiques dans le vide
 
 ### Force de Lorentz et Équations locales de Maxwell
@@ -69,7 +71,7 @@ Dans une zone de l'espace vide de charge et de courant, le couplage entre les d�
 Considérons une **Onde Électromagnétique Plane Progressive Monochromatique (OPPM)** se propageant dans le vide selon la direction de son **vecteur d'onde** $\vec{k} = k\,\vec{u}_x$ (avec $k = \frac{2\pi}{\lambda} = \frac{\omega}{c}$), **polarisée rectilignement** selon $(Oy)$ (direction du champ électrique) :
 $$\vec{E}(x, t) = E_0\cos(\omega t - kx)\,\vec{u}_y$$
 
-<SchemaPlaceholder alt="Représentation spatiale d'une onde électromagnétique plane progressive polarisée rectilignement montrant le trièdre direct (k, E, B)" caption="Figure 7.1 : Structure transverse d'une OPPM polarisée rectilignement : le trièdre (k, E, B) est orthogonal et direct." src="/images/physique-chimie/structure-oppm-triedre.png"/>
+<SchemaPlaceholder alt="Représentation spatiale d'une onde électromagnétique plane progressive polarisée rectilignement montrant le trièdre direct (k, E, B)" caption="Figure 7.2 — Structure transverse d'une OPPM polarisée rectilignement : le trièdre (k, E, B) est orthogonal et direct." src="/images/physique-chimie/structure-oppm-triedre.png"/>
 
 <CriticalFormula title="Caractère transverse et Relation de structure d'une OPPM">
 1. **Caractère transverse des champs** : Pour une onde plane ne dépendant que de $x$ et $t$, les équations $\text{div}(\vec{E}) = \frac{\partial E_x}{\partial x} = 0$ et $\text{div}(\vec{B}) = \frac{\partial B_x}{\partial x} = 0$ imposent $E_x = 0$ et $B_x = 0$ (pour la partie variable) : **les champs $\vec{E}$ et $\vec{B}$ sont tous deux orthogonaux à la direction de propagation $\vec{k}$**.

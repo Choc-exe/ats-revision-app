@@ -28,7 +28,7 @@ Par principe de superposition, cette loi s'étend aux distributions continues de
 ### Potentiel électrostatique et Théorème de Gauss
 * **Circulation et potentiel** : La différence de potentiel s'exprime comme l'opposé de la circulation du champ électrostatique : $\mathrm{d}V = -\vec{E}\cdot\mathrm{d}\vec{\ell}$, soit localement **$\vec{E} = -\overrightarrow{\text{grad}}\,V$**. Les lignes de champ sont orthogonales aux surfaces équipotentielles et orientées vers les potentiels décroissants. Pour une charge ponctuelle $q$ en $O$ : $V(r) = \frac{q}{4\pi\varepsilon_0\,r}$ (en prenant $V(\infty) = 0$).
 
-<CriticalFormula title="Théorème de Gauss et Applications exigibles">
+<CriticalFormula title="Théorème de Gauss et applications">
 Le flux du champ électrostatique à travers toute surface fermée $\Sigma$ (orientée vers l'extérieur) est égal à la charge totale $Q_{\text{int}}$ contenue à l'intérieur de $\Sigma$ divisée par $\varepsilon_0$ :
 $$\Phi_E = \oiint_{\Sigma} \vec{E}\cdot\mathrm{d}\vec{S} = \frac{Q_{\text{int}}}{\varepsilon_0}$$
 * **Plan infini uniformément chargé ($\sigma > 0$ en $z=0$)** : En choisissant une surface de Gauss cylindrique symétrique de base $S$, $2\,E\,S = \frac{\sigma S}{\varepsilon_0} \implies$ **$\vec{E} = \frac{\sigma}{2\varepsilon_0}\text{sgn}(z)\,\vec{u}_z$**.
@@ -40,6 +40,29 @@ $$\Phi_E = \oiint_{\Sigma} \vec{E}\cdot\mathrm{d}\vec{S} = \frac{Q_{\text{int}}}
 Dans un condensateur plan (deux armatures de surface $S$ séparées d'une épaisseur $e \ll \sqrt{S}$ portant $+q$ et $-q$, en négligeant les effets de bords), le champ entre les armatures est uniforme et vaut $E = \frac{\sigma}{\varepsilon_0} = \frac{q}{\varepsilon_0 S}$. La tension vaut $u = E\,e = \frac{q\,e}{\varepsilon_0 S}$, d'où la capacité $C = \frac{q}{u}$ :
 $$C = \frac{\varepsilon_0\,S}{e} \quad (\text{ou } C = \frac{\varepsilon_0\,\varepsilon_r\,S}{e} \text{ en présence d'un diélectrique de permittivité relative } \varepsilon_r)$$
 La **densité volumique d'énergie électrostatique** stockée dans le champ électrique vaut **$w_e = \frac{1}{2}\varepsilon_0\,E^2$**.
+
+### Carte de champ avec Python
+Ce programme trace les lignes de champ de deux charges opposées (doublet).
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x, y = np.meshgrid(np.linspace(-3, 3, 120), np.linspace(-2, 2, 80))
+Ex, Ey = np.zeros(x.shape), np.zeros(x.shape)
+
+for q, xq in [(1, -1), (-1, 1)]:          # charge +q à gauche, -q à droite
+    r3 = ((x - xq)**2 + y**2 + 1e-3)**1.5
+    Ex += q * (x - xq) / r3               # E = q r / r^3 (unité arbitraire)
+    Ey += q * y / r3
+
+plt.streamplot(x, y, Ex, Ey, density=1.2, linewidth=0.8)
+plt.plot(-1, 0, "ro")
+plt.plot(1, 0, "bo")
+plt.axis("equal")
+plt.title("Lignes de champ : du + vers le -")
+plt.show()
+```
 
 ---
 
@@ -68,12 +91,21 @@ En **régime stationnaire** ($\frac{\partial \rho}{\partial t} = 0$), on a **$\t
 * **Conservation du flux magnétique** : Le flux de $\vec{B}$ à travers toute surface fermée est nul ($\oiint \vec{B}\cdot\mathrm{d}\vec{S} = 0$) ; par conséquent, **le flux magnétique se conserve le long de tout tube de champ**.
 * **Symétries de $\vec{B}$ (Pseudo-vecteur)** : Contrairement à $\vec{E}$, en tout point d'un plan de symétrie $\Pi^+$ des courants, **$\vec{B}$ est orthogonal à $\Pi^+$** ; en tout point d'un plan d'antisymétrie $\Pi^-$ des courants, **$\vec{B}$ est contenu dans $\Pi^-$**.
 
-<CriticalFormula title="Théorème d'Ampère et Champs classiques exigibles">
+<CriticalFormula title="Théorème d'Ampère et champs classiques">
 La circulation du champ magnétostatique le long d'un contour fermé orienté $\mathcal{C}$ est égale à $\mu_0$ ($\mu_0 = 4\pi \times 10^{-7}\text{ H}\cdot\text{m}^{-1}$) fois la somme algébrique des intensités $I_{\text{enlacé}}$ traversant une surface s'appuyant sur $\mathcal{C}$ (orientée par la règle du tire-bouchon) :
 $$\oint_{\mathcal{C}} \vec{B}\cdot\mathrm{d}\vec{\ell} = \mu_0\,I_{\text{enlacé}}$$
 * **Fil rectiligne infini d'axe $(Oz)$ parcouru par $I$** (contour circulaire de rayon $r$) : $2\pi r B(r) = \mu_0 I \implies$ **$\vec{B}(r) = \frac{\mu_0\,I}{2\pi\,r}\,\vec{u}_\theta$** (à l'extérieur du fil).
 * **Solénoïde infini d'axe $(Oz)$ comportant $n = N/\ell$ spires par mètre** : Le champ est nul à l'extérieur et uniforme à l'intérieur : **$\vec{B}_{\text{int}} = \mu_0\,n\,I\,\vec{u}_z$**.
 </CriticalFormula>
+
+### Application : la pince ampèremétrique
+Une pince ampèremétrique entoure un fil **sans ouvrir le circuit**. Pour un courant alternatif $i(t)$, elle utilise un tore de $N$ spires, de rayon moyen $R$ et de section $S$ :
+
+1. Théorème d'Ampère sur le cercle de rayon $R$ : $B(t) = \frac{\mu\,i(t)}{2\pi R}$, avec $\mu$ la perméabilité du tore.
+2. Flux dans les $N$ spires : $\Phi = N\,B\,S = \frac{\mu N S}{2\pi R}\,i(t) = M\,i(t)$.
+3. Loi de Faraday : $e(t) = -M\,\frac{\mathrm{d}i}{\mathrm{d}t}$.
+
+L'amplitude de $e$ est proportionnelle à celle de $i$ : $E_m = M\,\omega\,I_m$. Un courant **continu** ne donne aucune tension : il faut alors une pince à effet Hall. Si la pince entoure les deux fils d'un câble, les courants opposés s'annulent et elle affiche $0$.
 
 ---
 
@@ -94,7 +126,7 @@ $$e(t) = -\frac{\mathrm{d}\Phi}{\mathrm{d}t}$$
 ### Couplage électromécanique : Dispositif des rails de Laplace
 Considérons une barre conductrice mobile $MN$ de masse $m$, de longueur $\ell$ selon $(Oy)$ et de résistance totale du circuit $R$, glissant sans frottement avec la vitesse $\vec{v} = v(t)\,\vec{u}_x$ sur deux rails horizontaux parallèles plongés dans un champ magnétique stationnaire uniforme $\vec{B} = B\,\vec{u}_z$.
 
-<SchemaPlaceholder alt="Schéma des rails de Laplace suivant l'axe Ox avec barre mobile MN selon Oy dans un champ B vertical selon Oz" caption="Figure 6.1 : Dispositif des rails de Laplace et orientation du circuit pour le couplage électromécanique." src="/images/physique-chimie/rails-de-laplace.png"/>
+<SchemaPlaceholder alt="Schéma des rails de Laplace suivant l'axe Ox avec barre mobile MN selon Oy dans un champ B vertical selon Oz" caption="Figure 6.1 — Dispositif des rails de Laplace et orientation du circuit pour le couplage électromécanique." src="/images/physique-chimie/rails-de-laplace.png"/>
 
 <CriticalFormula title="Équations couplées et Bilan énergétique des rails de Laplace">
 En orientant le contour dans le sens trigonométrique autour de $\vec{u}_z$ (de $M$ vers $N$ selon $+\vec{u}_y$) :

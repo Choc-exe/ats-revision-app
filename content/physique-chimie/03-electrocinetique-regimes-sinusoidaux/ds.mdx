@@ -13,7 +13,7 @@ points: 20
 **Données :**
 - Partie I : $E = 12{,}0\,\text{V}$, $R_1 = 200\,\Omega$, $R_2 = 200\,\Omega$, $C = 50{,}0\,\mu\text{F}$.
 - Partie II : $R = 20{,}0\,\Omega$, $L = 100\,\text{mH}$, $C_0 = 10{,}0\,\mu\text{F}$, générateur sinusoïdal $e(t) = E_m \cos(\omega t)$ avec $E_m = 10{,}0\,\text{V}$.
-- Partie III : Réseau $U_{\text{eff}} = 230\,\text{V}$, fréquence $f = 50{,}0\,\text{Hz}$, moteur absorbant $P = 12{,}0\,\text{kW}$ sous un facteur de puissance $\cos\varphi_1 = 0{,}700$.
+- Partie III : Réseau $U_{\text{eff}} = 230\,\text{V}$, fréquence $f = 50{,}0\,\text{Hz}$, moteur absorbant $P = 12{,}0\,\text{kW}$ sous un facteur de puissance $\cos\varphi_1 = 0{,}60$. On donne $\tan\varphi_1 = \frac{4}{3}$ pour $\cos\varphi_1 = 0{,}60$, $\tan\varphi_2 \approx 0{,}40$ pour $\cos\varphi_2 = 0{,}93$ et $314 \times 230^2 \approx 1{,}66 \times 10^7$.
 
 </div>
 
@@ -79,7 +79,7 @@ On branche maintenant en série la résistance $R$, la bobine idéale d'inductan
 3. **Facteur de qualité et bande passante** (2 pts) :
    - $Q = \frac{L\omega_0}{R} = \frac{0{,}100 \times 1000}{20{,}0} = 5{,}00$.
    - Bande passante à $-3\,\text{dB}$ (définie par $I_m \ge \frac{I_{\max}}{\sqrt{2}}$) :
-     $$\Delta f = \frac{f_0}{Q} = \frac{159{,}15}{5{,}00} = 31{,}8\,\text{Hz}$$
+     $$\Delta f = \frac{f_0}{Q} = \frac{159}{5{,}00} \approx 32\,\text{Hz}$$
 
 4. **Déphasage et surtension à la résonance** (2 pts) :
    - À $\omega = \omega_0$, $\underline{Z}(\omega_0) = R \in \mathbb{R}^+$, donc $i(t)$ et $e(t)$ sont en phase ($\varphi = 0\,\text{rad}$).
@@ -92,30 +92,30 @@ On branche maintenant en série la résistance $R$, la bobine idéale d'inductan
 
 ## Partie III — Puissances en RSE et relèvement du facteur de puissance (6 points)
 
-Un atelier alimenté sous $U_{\text{eff}} = 230\,\text{V}$ ($f = 50{,}0\,\text{Hz}$) consomme une puissance active $P = 12{,}0\,\text{kW}$ avec un facteur de puissance inductif $\cos\varphi_1 = 0{,}700$.
+Un atelier alimenté sous $U_{\text{eff}} = 230\,\text{V}$ ($f = 50{,}0\,\text{Hz}$) consomme une puissance active $P = 12{,}0\,\text{kW}$ avec un facteur de puissance inductif $\cos\varphi_1 = 0{,}60$.
 
 1. **(2 pts)** Calculer la puissance apparente $S_1$, la puissance réactive $Q_1$ absorbée par l'atelier et le courant efficace $I_{1,\text{eff}}$ en ligne.
-2. **(2,5 pts)** On souhaite relever le facteur de puissance à $\cos\varphi_2 = 0{,}930$ (toujours inductif) en branchant un condensateur $C'$ en parallèle sur l'installation. Établir l'expression littérale de la capacité $C'$ en fonction de $P$, $U_{\text{eff}}$, $\omega = 2\pi f$, $\tan\varphi_1$ et $\tan\varphi_2$, puis calculer $C'$.
+2. **(2,5 pts)** On souhaite relever le facteur de puissance à $\cos\varphi_2 = 0{,}93$ (toujours inductif) en branchant un condensateur $C'$ en parallèle sur l'installation. Établir l'expression littérale de la capacité $C'$ en fonction de $P$, $U_{\text{eff}}$, $\omega = 2\pi f$, $\tan\varphi_1$ et $\tan\varphi_2$, puis calculer $C'$.
 3. **(1,5 pt)** Calculer le nouveau courant efficace $I_{2,\text{eff}}$ en ligne et l'intérêt énergétique de ce relèvement pour le transport de l'électricité (pertes Joule en ligne).
 
 <DsSolution title="Corrigé — Partie III : Relèvement du facteur de puissance" points="6 pts">
 
 1. **Bilan de puissances initial** (2 pts) :
-   - $S_1 = \frac{P}{\cos\varphi_1} = \frac{12{,}0 \times 10^3}{0{,}700} = 17{,}14\,\text{kVA}$.
-   - Atelier inductif $\implies \varphi_1 > 0$ : $\varphi_1 = \arccos(0{,}700) = 0{,}7954\,\text{rad}$ ($\tan\varphi_1 = 1{,}0202$).
-   - $Q_1 = P\tan\varphi_1 = 12{,}0 \times 1{,}0202 = +12{,}24\,\text{kvar}$.
-   - $I_{1,\text{eff}} = \frac{S_1}{U_{\text{eff}}} = \frac{17143}{230} = 74{,}5\,\text{A}$.
+   - $S_1 = \frac{P}{\cos\varphi_1} = \frac{12{,}0 \times 10^3}{0{,}60} = 20{,}0\,\text{kVA}$.
+   - Atelier inductif $\implies \varphi_1 > 0$ : $\sin\varphi_1 = \sqrt{1 - 0{,}60^2} = 0{,}80$, donc $\tan\varphi_1 = \frac{4}{3}$.
+   - $Q_1 = P\tan\varphi_1 = 12{,}0 \times \frac{4}{3} = +16{,}0\,\text{kvar}$.
+   - $I_{1,\text{eff}} = \frac{S_1}{U_{\text{eff}}} = \frac{20{,}0 \times 10^3}{230} \approx 87\,\text{A}$.
 
 2. **Dimensionnement du condensateur $C'$** (2,5 pts) :
    - Par le théorème de Boucherot, le condensateur idéal branché en parallèle consomme $P_{C'} = 0$ et fournit une puissance réactive $Q_{C'} = -C'\omega U_{\text{eff}}^2$.
    - La puissance active totale reste $P$, et la nouvelle puissance réactive vaut $Q_2 = Q_1 + Q_{C'} = P\tan\varphi_2$.
    - Donc $Q_1 - C'\omega U_{\text{eff}}^2 = P\tan\varphi_2$, soit :
      $$C' = \frac{P\left(\tan\varphi_1 - \tan\varphi_2\right)}{\omega U_{\text{eff}}^2}$$
-   - Numériquement : $\tan\varphi_2 = \tan(\arccos(0{,}930)) = 0{,}3952$, et $\omega = 2\pi \times 50{,}0 = 314{,}16\,\text{rad}\cdot\text{s}^{-1}$.
-     $$C' = \frac{12{,}0 \times 10^3 \times (1{,}0202 - 0{,}3952)}{314{,}16 \times 230^2} = 451\,\mu\text{F}$$
+   - Numériquement : $\tan\varphi_2 \approx 0{,}40$, et $\omega = 2\pi \times 50{,}0 \approx 314\,\text{rad}\cdot\text{s}^{-1}$.
+     $$C' = \frac{16{,}0 \times 10^3 - 4{,}8 \times 10^3}{1{,}66 \times 10^7} \approx 6{,}7 \times 10^{-4}\,\text{F} = 670\,\mu\text{F}$$
 
 3. **Nouveau courant en ligne et réduction des pertes** (1,5 pt) :
-   - $I_{2,\text{eff}} = \frac{P}{U_{\text{eff}}\cos\varphi_2} = \frac{12{,}0 \times 10^3}{230 \times 0{,}930} = 56{,}1\,\text{A}$.
-   - Les pertes par effet Joule dans la ligne d'alimentation de résistance $r_{\text{ligne}}$ valent $P_J = r_{\text{ligne}} I_{\text{eff}}^2$. Le rapport vaut $\left(\frac{56{,}1}{74{,}5}\right)^2 = 0{,}567$ : les pertes en ligne diminuent d'environ **$43\,\%$** à puissance utile identique.
+   - $I_{2,\text{eff}} = \frac{P}{U_{\text{eff}}\cos\varphi_2} = \frac{12{,}0 \times 10^3}{230 \times 0{,}93} \approx 56\,\text{A}$.
+   - Les pertes par effet Joule dans la ligne d'alimentation de résistance $r_{\text{ligne}}$ valent $P_J = r_{\text{ligne}} I_{\text{eff}}^2$. Le rapport vaut $\left(\frac{0{,}60}{0{,}93}\right)^2 \approx 0{,}42$ : les pertes en ligne diminuent d'environ **$58\,\%$** à puissance utile identique.
 
 </DsSolution>

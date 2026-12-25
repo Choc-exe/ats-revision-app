@@ -1,6 +1,7 @@
 [
   {
     "id": "math-11-qcm-01",
+    "difficulty": "Calculatoire",
     "question": "Soit la fonction $f(x, y) = x^2 - 2xy + 3y^2$ définie sur $\\mathbb{R}^2$. Quelle est la nature de son unique point critique $(0, 0)$ ?",
     "options": [
       "Un minimum local (et global) strict",
@@ -8,11 +9,14 @@
       "Un point col (point selle)",
       "Un cas douteux ($rt - s^2 = 0$)"
     ],
-    "correctIndex": 0,
-    "explanation": "On a $\\frac{\\partial f}{\\partial x} = 2x - 2y$ et $\\frac{\\partial f}{\\partial y} = -2x + 6y$, qui s'annulent uniquement en $(0, 0)$. Les dérivées secondes valent $r = 2$, $s = -2$ et $t = 6$. Ainsi $rt - s^2 = 2 \\times 6 - (-2)^2 = 12 - 4 = 8 > 0$ avec $r = 2 > 0$ : $(0, 0)$ est un minimum local strict (d'ailleurs $f(x, y) = (x - y)^2 + 2y^2 \\ge 0$)."
+    "correct": 0,
+    "steps": [
+      "On a $\\frac{\\partial f}{\\partial x} = 2x - 2y$ et $\\frac{\\partial f}{\\partial y} = -2x + 6y$, qui s'annulent uniquement en $(0, 0)$. Les dérivées secondes valent $r = 2$, $s = -2$ et $t = 6$. Ainsi $rt - s^2 = 2 \\times 6 - (-2)^2 = 12 - 4 = 8 > 0$ avec $r = 2 > 0$ : $(0, 0)$ est un minimum local strict (d'ailleurs $f(x, y) = (x - y)^2 + 2y^2 \\ge 0$)."
+    ]
   },
   {
     "id": "math-11-qcm-02",
+    "difficulty": "Calculatoire",
     "question": "Soit $f(x, y) = x^3 - 3xy + y^3$. Que valent les dérivées secondes $r, s, t$ au point critique $(1, 1)$ et quelle est la nature de ce point ?",
     "options": [
       "$r = 6, s = -3, t = 6$ ($rt - s^2 = 27 > 0, r > 0$) : minimum local",
@@ -20,11 +24,14 @@
       "$r = 6, s = 3, t = 6$ ($rt - s^2 = 27 > 0$) : maximum local",
       "$r = 3, s = -3, t = 3$ ($rt - s^2 = 0$) : cas douteux"
     ],
-    "correctIndex": 0,
-    "explanation": "On a $\\frac{\\partial f}{\\partial x} = 3x^2 - 3y$ et $\\frac{\\partial f}{\\partial y} = -3x + 3y^2$, qui s'annulent en $(0, 0)$ et en $(1, 1)$. En outre, $\\frac{\\partial^2 f}{\\partial x^2} = 6x$, $\\frac{\\partial^2 f}{\\partial x \\partial y} = -3$ et $\\frac{\\partial^2 f}{\\partial y^2} = 6y$. En $(1, 1)$, on trouve $r = 6, s = -3, t = 6$, d'où $rt - s^2 = 36 - 9 = 27 > 0$ et $r = 6 > 0$ : $(1, 1)$ est un minimum local (tandis que $(0, 0)$ est un point col car $rt - s^2 = -9 < 0$)."
+    "correct": 0,
+    "steps": [
+      "On a $\\frac{\\partial f}{\\partial x} = 3x^2 - 3y$ et $\\frac{\\partial f}{\\partial y} = -3x + 3y^2$, qui s'annulent en $(0, 0)$ et en $(1, 1)$. En outre, $\\frac{\\partial^2 f}{\\partial x^2} = 6x$, $\\frac{\\partial^2 f}{\\partial x \\partial y} = -3$ et $\\frac{\\partial^2 f}{\\partial y^2} = 6y$. En $(1, 1)$, on trouve $r = 6, s = -3, t = 6$, d'où $rt - s^2 = 36 - 9 = 27 > 0$ et $r = 6 > 0$ : $(1, 1)$ est un minimum local (tandis que $(0, 0)$ est un point col car $rt - s^2 = -9 < 0$)."
+    ]
   },
   {
     "id": "math-11-qcm-03",
+    "difficulty": "Calculatoire",
     "question": "Quelle est l'équation du plan tangent à la surface $z = f(x, y) = x^2 + y^2$ au point $(1, 2, 5)$ ?",
     "options": [
       "$z = 2x + 4y - 5$",
@@ -32,7 +39,151 @@
       "$z = x + 2y + 5$",
       "$z = 2(x - 1) + 2(y - 2) + 5$"
     ],
-    "correctIndex": 0,
-    "explanation": "En $(1, 2)$, on a $f(1, 2) = 5$, $\\frac{\\partial f}{\\partial x}(1, 2) = 2x\\big|_{x=1} = 2$ et $\\frac{\\partial f}{\\partial y}(1, 2) = 2y\\big|_{y=2} = 4$. L'équation du plan tangent est $z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5$."
+    "correct": 0,
+    "steps": [
+      "En $(1, 2)$, on a $f(1, 2) = 5$, $\\frac{\\partial f}{\\partial x}(1, 2) = 2x\\big|_{x=1} = 2$ et $\\frac{\\partial f}{\\partial y}(1, 2) = 2y\\big|_{y=2} = 4$. L'équation du plan tangent est $z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-04",
+    "difficulty": "Application directe",
+    "question": "Que vaut $\\dfrac{\\partial f}{\\partial x}$ pour $f(x, y) = x^2y^3 + 5y$ ?",
+    "options": [
+      "$2xy^3$",
+      "$3x^2y^2 + 5$",
+      "$2xy^3 + 5$",
+      "$6xy^2$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On dérive par rapport à $x$ en gardant $y$ constant : $2x \\times y^3 + 0$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-05",
+    "difficulty": "Application directe",
+    "question": "Quel est le gradient de $f(x, y) = x\\,e^{y}$ au point $(2, 0)$ ?",
+    "options": [
+      "$(1, 2)$",
+      "$(2, 1)$",
+      "$(1, 0)$",
+      "$(2, 2)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{\\partial f}{\\partial x} = e^y = 1$ et $\\frac{\\partial f}{\\partial y} = x\\,e^y = 2$ en $(2, 0)$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-06",
+    "difficulty": "Application directe",
+    "question": "Au point $M$, le gradient d'une fonction $f$ est orienté vers :",
+    "options": [
+      "les valeurs croissantes de $f$, perpendiculairement à la ligne de niveau",
+      "les valeurs croissantes de $f$, tangentiellement à la ligne de niveau",
+      "les valeurs décroissantes de $f$, perpendiculairement à la ligne de niveau",
+      "l'origine du repère"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le long de la ligne de niveau, $f$ ne varie pas : $\\mathrm{d}f = \\overrightarrow{\\text{grad}}\\,f\\cdot\\overrightarrow{\\mathrm{d}M} = 0$.",
+      "Dans la direction du gradient, $f$ augmente le plus vite."
+    ]
+  },
+  {
+    "id": "qcm-math-11-07",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le point critique de $f(x, y) = x^2 + y^2 - 4x + 2y$ ?",
+    "options": [
+      "$(2, -1)$",
+      "$(-2, 1)$",
+      "$(4, -2)$",
+      "$(2, 1)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{\\partial f}{\\partial x} = 2x - 4 = 0$ et $\\frac{\\partial f}{\\partial y} = 2y + 2 = 0$.",
+      "$x = 2$ et $y = -1$. C'est un minimum : $rt - s^2 = 4 > 0$ et $r = 2 > 0$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-08",
+    "difficulty": "Calculatoire",
+    "question": "En un point critique, $r = -2$, $s = 1$ et $t = -3$. Que peut-on dire ?",
+    "options": [
+      "C'est un maximum local",
+      "C'est un minimum local",
+      "C'est un point col",
+      "On ne peut pas conclure"
+    ],
+    "correct": 0,
+    "steps": [
+      "$rt - s^2 = 6 - 1 = 5 > 0$ : il y a un extremum.",
+      "$r = -2 < 0$ : c'est un maximum local."
+    ]
+  },
+  {
+    "id": "qcm-math-11-09",
+    "difficulty": "Calculatoire",
+    "question": "Avec $x = r\\cos\\theta$ et $y = r\\sin\\theta$, que vaut $\\dfrac{\\partial g}{\\partial \\theta}$ pour $g(r, \\theta) = f(x, y)$ et $f(x, y) = xy$ ?",
+    "options": [
+      "$r^2\\cos(2\\theta)$",
+      "$r^2\\sin(2\\theta)$",
+      "$r\\cos(2\\theta)$",
+      "$-r^2\\sin(2\\theta)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$g(r, \\theta) = r^2\\cos\\theta\\sin\\theta = \\frac{r^2}{2}\\sin(2\\theta)$.",
+      "On dérive par rapport à $\\theta$ : $r^2\\cos(2\\theta)$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-10",
+    "difficulty": "Type Concours",
+    "question": "La puissance dissipée est $P = \\dfrac{U^2}{R}$. Quelle est sa différentielle ?",
+    "options": [
+      "$\\mathrm{d}P = \\dfrac{2U}{R}\\,\\mathrm{d}U - \\dfrac{U^2}{R^2}\\,\\mathrm{d}R$",
+      "$\\mathrm{d}P = \\dfrac{2U}{R}\\,\\mathrm{d}U + \\dfrac{U^2}{R^2}\\,\\mathrm{d}R$",
+      "$\\mathrm{d}P = \\dfrac{2U}{R}\\,\\mathrm{d}U\\,\\mathrm{d}R$",
+      "$\\mathrm{d}P = \\dfrac{U}{R}\\,\\mathrm{d}U - \\dfrac{U^2}{R}\\,\\mathrm{d}R$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\mathrm{d}P = \\frac{\\partial P}{\\partial U}\\,\\mathrm{d}U + \\frac{\\partial P}{\\partial R}\\,\\mathrm{d}R$.",
+      "$\\frac{\\partial P}{\\partial U} = \\frac{2U}{R}$ et $\\frac{\\partial P}{\\partial R} = -\\frac{U^2}{R^2}$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-11",
+    "difficulty": "Type Concours",
+    "question": "Quel est le développement limité à l'ordre 2 en $(0, 0)$ de $f(x, y) = e^{x+y}$ ?",
+    "options": [
+      "$1 + x + y + \\dfrac{(x+y)^2}{2} + o(x^2+y^2)$",
+      "$1 + x + y + \\dfrac{x^2 + y^2}{2} + o(x^2+y^2)$",
+      "$1 + x + y + (x + y)^2 + o(x^2+y^2)$",
+      "$1 + xy + \\dfrac{x^2y^2}{2} + o(x^2+y^2)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$e^u = 1 + u + \\frac{u^2}{2} + o(u^2)$ avec $u = x + y$.",
+      "Le terme $xy$ apparaît : $\\frac{(x+y)^2}{2} = \\frac{x^2}{2} + xy + \\frac{y^2}{2}$, car $s = 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-12",
+    "difficulty": "Type Concours",
+    "question": "Le long de la trajectoire $x(t) = t$, $y(t) = t^2$, que vaut la dérivée de $g(t) = f(x(t), y(t))$ pour $f(x, y) = x + xy$ ?",
+    "options": [
+      "$1 + 3t^2$",
+      "$1 + t^2$",
+      "$1 + 2t^2$",
+      "$1 + 3t$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Règle de la chaîne : $g'(t) = (1 + y)\\,x'(t) + x\\,y'(t) = 1 + t^2 + t \\times 2t$.",
+      "Contrôle direct : $g(t) = t + t^3$, donc $g'(t) = 1 + 3t^2$."
+    ]
   }
 ]

@@ -40,8 +40,17 @@ $$\Delta U = U_2 - U_1 = W + Q$$
 </CriticalFormula>
 
 * **Travail des forces de pression** : Au cours d'une transformation mécaniquement réversible (où la pression du système reste à chaque instant égale à la pression extérieure $P_{\text{ext}}$), le travail élémentaire reçu s'exprime par $\delta W = -P_{\text{ext}}\,\mathrm{d}V$. Dans un **diagramme de Watt $(P,V)$**, le travail reçu lors d'un cycle ou d'une transformation correspond à l'opposé de l'aire sous la courbe.
-* **Capacités thermiques** : Pour un gaz parfait ou une phase condensée inconstante, la variation d'énergie interne élémentaire s'exprime à l'aide de la capacité thermique à volume constant $C_v$ :
+* **Capacités thermiques** : Pour un gaz parfait ou une phase condensée incompressible et indilatable, la variation d'énergie interne élémentaire s'exprime à l'aide de la capacité thermique à volume constant $C_v$ :
 $$\mathrm{d}U = C_v\,\mathrm{d}T$$
+
+<CriticalFormula title="Travail reçu dans une transformation réversible d'un gaz parfait">
+* **Isobare** : $W = -P\,(V_2 - V_1)$.
+* **Isochore** : $W = 0$.
+* **Isotherme réversible** à la température $T_0$ :
+$$W = -\int_{V_1}^{V_2} \frac{nRT_0}{V}\,\mathrm{d}V = -nRT_0\ln\left(\frac{V_2}{V_1}\right) = nRT_0\ln\left(\frac{P_2}{P_1}\right)$$
+Comme $\Delta U = 0$ pour un gaz parfait à température constante, $Q = -W$.
+* **Adiabatique réversible** : $Q = 0$ et $W = \Delta U = C_v\,(T_2 - T_1)$.
+</CriticalFormula>
 
 ---
 
@@ -62,7 +71,21 @@ Lors d'un changement d'état à pression constante (fusion, vaporisation, sublim
 $$Q = m\,\ell \quad \text{ou} \quad Q = n\,L$$
 où $\ell$ (resp. $L$) désigne l'enthalpie massique (resp. molaire) de changement d'état. 
 
-Dans le diagramme de Clapeyron $(P,v)$ d'un corps pur diphasé liquide-vapeur, la courbe délimitant la zone diphasée comprend la **courbe de liquide saturé (courbe de rosée/d'ébullition)** et le **point critique**. Le **théorème des moments** permet de déterminer la composition massique (titre en vapeur $x_v$) d'un mélange diphasé.
+Dans le diagramme de Clapeyron $(P,v)$ d'un corps pur diphasé liquide-vapeur, deux courbes délimitent la zone diphasée : la **courbe d'ébullition** (liquide saturé), à gauche, et la **courbe de rosée** (vapeur saturée), à droite. Elles se rejoignent au **point critique**. Le **théorème des moments** permet de déterminer la composition massique (titre en vapeur $x_v$) d'un mélange diphasé.
+
+### Isothermes d'Andrews et diagramme $(P, h)$
+<SchemaPlaceholder src="/images/physique-chimie/andrews-et-cycle-ph.svg" alt="Isothermes d'Andrews dans le diagramme (P, v) et cycle frigorifique dans le diagramme (P, h)" caption="Figure 2.1 — À gauche, isothermes d'Andrews. À droite, cycle d'une machine frigorifique lu sur un diagramme (P, h)." />
+
+**Isothermes d'Andrews** (diagramme $(P, v)$) :
+* si $T < T_C$ : l'isotherme a un **palier horizontal** entre la courbe d'ébullition et la courbe de rosée, à la pression de vapeur saturante $P_{\text{sat}}(T)$ ;
+* si $T = T_C$ : un point d'inflexion à tangente horizontale, le **point critique** ;
+* si $T > T_C$ : plus de palier, on ne distingue plus liquide et gaz (**fluide supercritique**).
+
+<CriticalFormula title="Titre en vapeur — Théorème des moments">
+Sur un palier, avec $L$ le point de liquide saturé, $V$ le point de vapeur saturée et $M$ l'état du mélange :
+
+$$x_v = \frac{m_v}{m} = \frac{v_M - v_L}{v_V - v_L} = \frac{h_M - h_L}{h_V - h_L}$$
+</CriticalFormula>
 
 ---
 
@@ -88,7 +111,7 @@ où $\gamma = \frac{C_p}{C_v}$ est le coefficient isentropique.
 
 Une machine cyclique ditherme évolue entre deux thermostats de températures extrêmes $T_C$ (chaud) et $T_F$ (froid), en échangeant des transferts thermiques $Q_C$ et $Q_F$ et un travail global $W$.
 
-<SchemaPlaceholder alt="Schéma de principe d'une machine ditherme échangeant QC avec la source chaude TC et QF avec la source froide TF tout en fournissant un travail W" caption="Figure 2.1 : Représentation schématique d'une machine cyclique ditherme (Moteur, Pompe à chaleur ou Réfrigérateur)." src="/images/physique-chimie/machine-ditherme.png"/>
+<SchemaPlaceholder alt="Schéma de principe d'une machine ditherme échangeant QC avec la source chaude TC et QF avec la source froide TF tout en fournissant un travail W" caption="Figure 2.2 — Représentation schématique d'une machine cyclique ditherme dans le cas d'un moteur." src="/images/physique-chimie/machine-ditherme.png"/>
 
 <CriticalFormula title="Rendement et Efficacités maximales (Théorème de Carnot)">
 D'après le premier et le second principe (inégalité de Clausius), les performances de ces machines sont bornées par les **cycles de Carnot réversibles** :
@@ -99,6 +122,56 @@ D'après le premier et le second principe (inégalité de Clausius), les perform
 * **Pompe à chaleur - PAC** (fournissant de la chaleur à la source chaude $-Q_C > 0$) : 
   $$\text{COP}_{\text{PAC}} = \frac{-Q_C}{W} \le \text{COP}_{\text{PAC, Carnot}} = \frac{T_C}{T_C - T_F}$$
 </CriticalFormula>
+
+<SchemaPlaceholder src="/images/physique-chimie/machine-receptrice.svg" alt="Machine réceptrice : elle reçoit du travail et transfère la chaleur de la source froide vers la source chaude" caption="Figure 2.3 — Réfrigérateur et pompe à chaleur : même machine, l'utilité change." />
+
+### Moteurs à pistons
+Un moteur à combustion interne est modélisé par un cycle **moteur** : parcouru dans le sens horaire dans le diagramme $(P, V)$, avec $W < 0$.
+
+<SchemaPlaceholder src="/images/physique-chimie/cycles-moteurs.svg" alt="Cycles de Beau de Rochas et Diesel dans le diagramme de Watt" caption="Figure 2.4 — Cycle de Beau de Rochas (essence) et cycle Diesel. L'aire du cycle est le travail fourni." />
+
+<CriticalFormula title="Rendement du cycle de Beau de Rochas (moteur à essence)">
+Compression $1 \to 2$ et détente $3 \to 4$ adiabatiques réversibles, combustion $2 \to 3$ et refroidissement $4 \to 1$ isochores. Avec le **taux de compression** $a = \frac{V_{\max}}{V_{\min}}$ :
+
+$$\eta = \frac{-W}{Q_{23}} = 1 - \frac{T_4 - T_1}{T_3 - T_2} = 1 - \frac{1}{a^{\gamma - 1}}$$
+</CriticalFormula>
+
+**Démonstration.** $Q_{23} = C_v(T_3 - T_2)$ et $Q_{41} = C_v(T_1 - T_4)$. Loi de Laplace sur les deux adiabatiques : $T_2 = T_1\,a^{\gamma-1}$ et $T_3 = T_4\,a^{\gamma-1}$. Donc $T_3 - T_2 = (T_4 - T_1)\,a^{\gamma-1}$.
+
+Avec $a = 9$ et $\gamma = 1{,}4$ : $\eta \approx 0{,}58$. Le rendement réel est plus faible, environ $0{,}35$ : frottements, pertes thermiques, combustion non instantanée. Dans le **cycle Diesel**, la combustion est modélisée par une isobare et le taux de compression est plus grand.
+
+### Un cycle moteur avec Python
+Ce programme trace le cycle de Beau de Rochas et calcule son rendement à partir de l'aire du cycle.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+gamma, a = 1.4, 9          # rapport des capacités, taux de compression
+P1, V1 = 1e5, 5e-4         # état 1 : 1 bar, 0,5 L
+V2 = V1 / a
+P2 = P1 * a**gamma
+P3 = 3 * P2                # combustion à volume constant
+
+V = np.linspace(V2, V1, 500)
+comp = P1 * (V1 / V)**gamma       # compression 1-2
+det = P3 * (V2 / V)**gamma        # détente 3-4
+
+# Travail fourni : aire entre les deux courbes (méthode des trapèzes)
+ecart = det - comp
+travail = np.sum((ecart[1:] + ecart[:-1]) / 2 * np.diff(V))
+chaleur = V2 * (P3 - P2) / (gamma - 1)      # Q23 = Cv (T3 - T2)
+
+print("Rendement du programme :", round(travail / chaleur, 3))
+print("Rendement théorique    :", round(1 - 1 / a**(gamma - 1), 3))
+
+plt.plot(V * 1e3, comp / 1e5, label="compression")
+plt.plot(V * 1e3, det / 1e5, label="détente")
+plt.xlabel("V (L)")
+plt.ylabel("P (bar)")
+plt.legend()
+plt.show()
+```
 
 ---
 
@@ -112,3 +185,12 @@ où $h$ est l'enthalpie massique et $w_{\text{indiqué}}$ le travail indiqué re
 * **Détendeur adiabatique** : $q_{\text{ext}} = 0$, $w_{\text{indiqué}} = 0$, et les variations cinétiques/potentielles sont négligeables $\implies \Delta h = 0$ : la détente est **isenthalpique**.
 * **Turbine / Compresseur** : l'analyse s'effectue à l'aide des diagrammes thermodynamiques d'état de l'eau ou des fluides frigorigènes ((T,s), (p,h)).
 </CriticalFormula>
+
+### Lire un cycle sur un diagramme $(P, h)$
+Pour une machine frigorifique, chaque étape se lit directement (figure 2.1, à droite) :
+* **$1 \to 2$, compresseur** (adiabatique) : $w_i = h_2 - h_1$ ;
+* **$2 \to 3$, condenseur** (isobare) : $q_C = h_3 - h_2 < 0$, chaleur cédée à la source chaude ;
+* **$3 \to 4$, détendeur** (isenthalpique) : $h_4 = h_3$, segment vertical ;
+* **$4 \to 1$, évaporateur** (isobare) : $q_F = h_1 - h_4 > 0$, chaleur prise à la source froide.
+
+$$e_{\text{réfrigérateur}} = \frac{h_1 - h_4}{h_2 - h_1} \quad ; \quad e_{\text{pompe à chaleur}} = \frac{h_2 - h_3}{h_2 - h_1}$$

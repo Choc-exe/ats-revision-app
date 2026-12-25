@@ -1,0 +1,51 @@
+---
+title: "Devoir — Robot de tri de déchets"
+duration: "1h"
+points: 20
+---
+
+Un robot trie des déchets sur un tapis roulant. Une caméra les photographie, un programme reconnaît la matière, puis un bras saisit l'objet et le dépose dans le bon bac.
+
+## Partie I — Analyse du système (8 points)
+
+1. **(2 pts)** Donner deux acteurs extérieurs et le service principal rendu par le système.
+2. **(3 pts)** Compléter les deux chaînes avec les composants : caméra, ordinateur, écran de supervision, réseau électrique, variateur, moteur synchrone, réducteur, pince.
+3. **(3 pts)** Rédiger deux exigences chiffrées pour ce robot, avec un critère, un niveau et une tolérance. Pour l'une d'elles, proposer un essai de vérification.
+
+<DsSolution title="Corrigé de la partie I" points="8 pts">
+
+1. Acteurs : l'opérateur du centre de tri, le tapis roulant (ou les déchets), le réseau électrique. Service : séparer les déchets par matière.
+2. Information : caméra (acquérir), ordinateur (traiter), écran (communiquer). Puissance : réseau électrique (alimenter), variateur (moduler), moteur (convertir), réducteur (transmettre), pince (agir).
+3. Exemples : « Le robot trie au moins $40$ objets par minute, à $5\,\%$ près » ; « le taux d'erreur de tri est inférieur à $3\,\%$ ». Essai pour la seconde : faire passer $1000$ objets de matière connue et compter les erreurs.
+
+</DsSolution>
+
+## Partie II — Bilan de puissance (6 points)
+
+Le bras soulève $2{,}0\ \text{kg}$ à $1{,}5\ \text{m}\cdot\text{s}^{-1}$ ($g = 10\ \text{m}\cdot\text{s}^{-2}$). Les rendements sont : variateur $0{,}95$, moteur $0{,}80$, réducteur $0{,}75$.
+
+1. **(2 pts)** Calculer la puissance utile et le rendement global.
+2. **(2 pts)** Calculer la puissance absorbée.
+3. **(2 pts)** On mesure $60\ \text{W}$. Calculer l'écart relatif avec le modèle et proposer une explication.
+
+<DsSolution title="Corrigé de la partie II" points="6 pts">
+
+1. $\mathcal{P}_u = mgv = 30\ \text{W}$. $\eta = 0{,}95 \times 0{,}80 \times 0{,}75 = 0{,}57$.
+2. $\frac{30}{0{,}57} \approx 53\ \text{W}$.
+3. $\frac{60 - 53}{60} \approx 12\,\%$ par rapport à la mesure. Le modèle oublie sans doute la masse du bras lui-même, l'électronique de commande ou des frottements.
+
+</DsSolution>
+
+## Partie III — Reconnaissance et environnement (6 points)
+
+1. **(2 pts)** Pour entraîner le programme, on dispose de $10\,000$ photos étiquetées. Comment les utiliser ? Pourquoi ne pas tout prendre pour l'entraînement ?
+2. **(2 pts)** Le programme confond souvent verre et plastique transparent. Proposer deux améliorations.
+3. **(2 pts)** Le robot émet $5{,}0$ tonnes de $\text{CO}_2$ à la fabrication et $0{,}5$ tonne par an. Il permet de recycler des déchets et évite $3{,}0$ tonnes par an. Au bout de combien de temps son bilan est-il positif ?
+
+<DsSolution title="Corrigé de la partie III" points="6 pts">
+
+1. On garde par exemple $8000$ photos pour l'entraînement et $2000$ pour le test. Le test sur des photos jamais vues mesure la vraie performance et révèle un surapprentissage.
+2. Ajouter des photos de ces deux matières sous des éclairages variés, ou ajouter une information (capteur infrarouge, masse de l'objet).
+3. Gain net par an : $3{,}0 - 0{,}5 = 2{,}5$ tonnes. $\frac{5{,}0}{2{,}5} = 2$ ans.
+
+</DsSolution>

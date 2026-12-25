@@ -1,1468 +1,489 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
-import { Sliders, Activity, TrendingUp, RotateCcw } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { RotateCcw } from "lucide-react";
 
-const svgLabelStyle: React.CSSProperties = {
-  paintOrder: "stroke",
-  stroke: "#f8fafc",
-  strokeWidth: "4px",
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-};
+const RED = "#dc2626";
+const GREEN = "#16a34a";
+const GREY = "#64748b";
 
-/**
- * Formatage numérique aux normes françaises (virgule décimale)
- */
-function fmtFr(val: number, decimals = 2): string {
-  return val
-    .toFixed(decimals)
-    .replace(/\.?0+$/, (m) => (decimals === 0 ? "" : m))
-    .replace(".", ",");
+/** Nombre à la française, sans zéros inutiles : 1000, 12,5, 0,35. */
+function fmt(value: number, decimals = 2): string {
+  return value.toLocaleString("fr-FR", { maximumFractionDigits: decimals }).replace("-", "−");
+}
+/** Trois chiffres significatifs, pour les pulsations et les durées. */
+function fmt3(value: number): string {
+  return value.toLocaleString("fr-FR", { maximumSignificantDigits: 3 }).replace("-", "−");
 }
 
-function fmtFrFixed(val: number, decimals = 2): string {
-  return val.toFixed(decimals).replace(".", ",");
+interface Curve {
+  color: string;
+  dashed?: boolean;
+  points: [number, number][];
 }
-
-/**
- * Champ de saisie numérique contrôlé acceptant la virgule française (ex: "0,707")
- */
-function FrenchNumberInput({
-  value,
-  min,
-  max,
-  decimals = 2,
-  onChange,
-  unit,
-  prefix,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  decimals?: number;
-  onChange: (v: number) => void;
-  unit?: string;
-  prefix?: string;
-}) {
-  const [raw, setRaw] = useState<string>(() => fmtFr(value, decimals));
-  const [focused, setFocused] = useState(false);
-
-  useEffect(() => {
-    if (!focused) {
-      setRaw(fmtFr(value, decimals));
-    }
-  }, [value, decimals, focused]);
-
-  const commitValue = (str: string) => {
-    const normalized = str.replace(",", ".").trim();
-    const parsed = parseFloat(normalized);
-    if (!Number.isNaN(parsed) && parsed > 0) {
-      const clamped = Math.min(max, Math.max(min, parsed));
-      onChange(clamped);
-      setRaw(fmtFr(clamped, decimals));
-    } else {
-      setRaw(fmtFr(value, decimals));
-    }
-  };
-
-  return (
-    <div
-      style={{
-        backgroundColor: "var(--sim-input)",
-        borderColor: "var(--sim-border-strong)",
-      }}
-      className="flex items-center justify-between gap-2 border rounded-lg px-2.5 py-1.5 min-w-0 focus-within:ring-2 focus-within:ring-sky-500/30 transition-all"
-    >
-      {prefix && (
-        <span
-          style={{ color: "var(--sim-text-muted)" }}
-          className="text-xs font-mono font-bold select-none shrink-0"
-        >
-          {prefix}
-        </span>
-      )}
-      <div className="flex items-center gap-1.5 ml-auto min-w-0">
-        <input
-          type="text"
-          inputMode="decimal"
-          value={raw}
-          onFocus={() => setFocused(true)}
-          onBlur={() => {
-            setFocused(false);
-            commitValue(raw);
-          }}
-          onChange={(e) => {
-            setRaw(e.target.value);
-            const normalized = e.target.value.replace(",", ".");
-            const parsed = parseFloat(normalized);
-            if (!Number.isNaN(parsed) && parsed >= min && parsed <= max) {
-              onChange(parsed);
-            }
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.currentTarget.blur();
-            }
-          }}
-          style={{ color: "var(--sim-accent)" }}
-          className="w-16 text-right font-mono text-sm font-extrabold bg-transparent focus:outline-none"
-        />
-        {unit && (
-          <span
-            style={{ color: "var(--sim-text-muted)" }}
-            className="text-xs font-mono font-semibold select-none shrink-0"
-          >
-            {unit}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-}
-
-interface ParameterControlProps {
+interface Tick {
+  at: number;
   label: string;
-  symbol: string;
-  unit?: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  decimals?: number;
-  onChange: (val: number) => void;
-  helperLeft?: string;
-  helperRight?: string;
-  presets?: Array<{ label: string; value: number }>;
+}
+interface Mark {
+  x: number;
+  y: number;
+  color: string;
+  label: string;
+  dropLine?: boolean;
 }
 
-function ParameterControl({
-  label,
-  symbol,
-  unit = "",
-  value,
-  min,
-  max,
-  step,
-  decimals = 2,
-  onChange,
-  helperLeft,
-  helperRight,
-  presets,
-}: ParameterControlProps) {
-  const pct = Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
+interface PlotProps {
+  title: string;
+  xRange: [number, number];
+  yRange: [number, number];
+  xTicks: Tick[];
+  yTicks: Tick[];
+  xLabel: string;
+  curves: Curve[];
+  marks?: Mark[];
+  band?: [number, number];
+  /** Masqué sur téléphone quand une autre courbe est choisie. */
+  hidden?: boolean;
+}
+
+/** Graphique dessiné à la largeur réelle de l'écran : les textes gardent la même taille sur téléphone. */
+function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, curves, marks = [], band, hidden }: PlotProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(560);
+  useEffect(() => {
+    if (!box.current) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(260, entry.contentRect.width)));
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const height = 210;
+  const [left, right, top, bottom] = [52, 14, 12, 40];
+  const toX = (x: number) => left + ((x - xRange[0]) / (xRange[1] - xRange[0])) * (width - left - right);
+  const toY = (y: number) => height - bottom - ((y - yRange[0]) / (yRange[1] - yRange[0])) * (height - top - bottom);
+  const path = (points: [number, number][]) =>
+    points.map(([x, y], i) => `${i ? "L" : "M"}${toX(x).toFixed(1)} ${toY(y).toFixed(1)}`).join("");
 
   return (
-    <div
-      style={{
-        backgroundColor: "var(--sim-card)",
-        borderColor: "var(--sim-border)",
-      }}
-      className="rounded-xl border p-4 flex flex-col justify-between space-y-3.5 shadow-2xs min-w-0"
-    >
-      {/* En-tête avec flex-wrap pour éviter toute collision ou troncature */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <span
-          style={{ color: "var(--sim-text)" }}
-          className="text-sm font-bold tracking-tight"
-        >
-          {label}
-        </span>
-        <span
-          style={{ color: "var(--sim-text-muted)" }}
-          className="text-xs font-mono font-medium"
-        >
-          {symbol}
-        </span>
-      </div>
-
-      <div className="space-y-2.5">
-        <FrenchNumberInput
-          prefix="Valeur :"
-          value={value}
-          min={min}
-          max={max * 10}
-          decimals={decimals}
-          unit={unit}
-          onChange={onChange}
-        />
-
-        <div className="space-y-1.5 pt-0.5">
-          <input
-            type="range"
-            min={min}
-            max={max}
-            step={step}
-            value={Math.min(max, Math.max(min, value))}
-            onChange={(e) => onChange(parseFloat(e.target.value))}
-            style={{
-              background: `linear-gradient(to right, var(--sim-accent) 0%, var(--sim-accent) ${pct}%, var(--sim-track) ${pct}%, var(--sim-track) 100%)`,
-            }}
-            className="ats-range-slider w-full h-2 rounded-lg appearance-none cursor-pointer"
-          />
-
-          {(helperLeft || helperRight) && (
-            <div
-              style={{ color: "var(--sim-text-muted)" }}
-              className="flex flex-wrap justify-between gap-2 text-xs font-mono"
-            >
-              <span>{helperLeft}</span>
-              <span>{helperRight}</span>
-            </div>
+    <figure className={`space-y-1 ${hidden ? "max-lg:hidden" : ""}`}>
+      <figcaption className="text-sm font-bold text-slate-900 dark:text-white">{title}</figcaption>
+      <div ref={box} className="schema-canvas rounded-xl bg-white border border-slate-200 overflow-hidden">
+        <svg width={width} height={height} role="img" aria-label={title} className="block">
+          {band && (
+            <rect
+              x={left}
+              y={toY(band[1])}
+              width={width - left - right}
+              height={toY(band[0]) - toY(band[1])}
+              fill="#dcfce7"
+            />
           )}
-        </div>
-      </div>
-
-      {presets && presets.length > 0 && (
-        <div
-          style={{ borderColor: "var(--sim-border)" }}
-          className="flex flex-wrap gap-1.5 pt-2.5 border-t"
-        >
-          {presets.map((p) => {
-            const active = Math.abs(value - p.value) < 1e-3;
+          {yTicks.map((tick) => (
+            <g key={tick.at}>
+              <line x1={left} x2={width - right} y1={toY(tick.at)} y2={toY(tick.at)} stroke="#e2e8f0" />
+              <text x={left - 6} y={toY(tick.at) + 4} textAnchor="end" fontSize="12" fill="#334155">
+                {tick.label}
+              </text>
+            </g>
+          ))}
+          {xTicks.map((tick) => (
+            <g key={tick.at}>
+              <line x1={toX(tick.at)} x2={toX(tick.at)} y1={top} y2={height - bottom} stroke="#e2e8f0" />
+              <text x={toX(tick.at)} y={height - bottom + 16} textAnchor="middle" fontSize="12" fill="#334155">
+                {tick.label}
+              </text>
+            </g>
+          ))}
+          <path
+            d={`M${left} ${top}V${height - bottom}H${width - right}`}
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1.5"
+          />
+          <text x={(left + width - right) / 2} y={height - 6} textAnchor="middle" fontSize="12" fill="#334155">
+            {xLabel}
+          </text>
+          {curves.map((curve, i) => (
+            <path
+              key={i}
+              d={path(curve.points)}
+              fill="none"
+              stroke={curve.color}
+              strokeWidth={curve.dashed ? 1.8 : 2.5}
+              strokeDasharray={curve.dashed ? "6 4" : undefined}
+            />
+          ))}
+          {marks.map((mark) => {
+            const x = toX(mark.x);
+            const onRight = x < width * 0.6;
             return (
-              <button
-                key={p.label}
-                type="button"
-                onClick={() => onChange(p.value)}
-                style={
-                  active
-                    ? {
-                        backgroundColor: "var(--sim-accent-soft)",
-                        borderColor: "var(--sim-accent)",
-                        color: "var(--sim-accent)",
-                      }
-                    : {
-                        backgroundColor: "var(--sim-input)",
-                        borderColor: "var(--sim-border)",
-                        color: "var(--sim-text-secondary)",
-                      }
-                }
-                className="px-2.5 py-1 text-[11px] font-mono font-bold rounded-md border transition-colors cursor-pointer hover:opacity-90"
-              >
-                {p.label}
-              </button>
+              <g key={mark.label}>
+                {mark.dropLine !== false && (
+                  <line x1={x} x2={x} y1={toY(mark.y)} y2={height - bottom} stroke={mark.color} strokeDasharray="3 3" />
+                )}
+                <circle cx={x} cy={toY(mark.y)} r="4" fill={mark.color} stroke="#fff" />
+                <text
+                  x={onRight ? x + 8 : x - 8}
+                  y={Math.max(top + 10, toY(mark.y) - 7)}
+                  textAnchor={onRight ? "start" : "end"}
+                  fontSize="12"
+                  fontWeight="700"
+                  fill={mark.color}
+                  stroke="#fff"
+                  strokeWidth="4"
+                  paintOrder="stroke"
+                >
+                  {mark.label}
+                </text>
+              </g>
             );
           })}
+        </svg>
+      </div>
+    </figure>
+  );
+}
+
+interface SliderProps {
+  id: string;
+  label: string;
+  unit?: string;
+  value: number;
+  min: number;
+  max: number;
+  /** Curseur logarithmique, pour les grandeurs qui couvrent plusieurs décades. */
+  log?: boolean;
+  onChange: (value: number) => void;
+  presets?: number[];
+}
+
+function Slider({ id, label, unit, value, min, max, log, onChange, presets = [] }: SliderProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const position = log ? Math.log(value / min) / Math.log(max / min) : (value - min) / (max - min);
+  const fromPosition = (p: number) => (log ? min * (max / min) ** p : min + p * (max - min));
+  const commit = () => {
+    const parsed = Number.parseFloat((draft ?? "").replace(",", "."));
+    if (Number.isFinite(parsed)) onChange(Math.min(max, Math.max(min, parsed)));
+    setDraft(null);
+  };
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={id} className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          {label}
+        </label>
+        <span className="inline-flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400">
+          <input
+            aria-label={`${label}, valeur exacte`}
+            inputMode="decimal"
+            value={draft ?? fmt3(value).replace(/\s/g, "")}
+            onChange={(event) => setDraft(event.target.value)}
+            onBlur={() => draft !== null && commit()}
+            onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()}
+            className="w-20 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 text-right text-base sm:text-sm font-bold text-slate-900 dark:text-white"
+          />
+          {unit}
+        </span>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={0}
+        max={1}
+        step={0.005}
+        value={Math.min(1, Math.max(0, position))}
+        onChange={(event) => onChange(Number(fromPosition(Number(event.target.value)).toPrecision(2)))}
+        className="w-full h-6 accent-blue-600 cursor-pointer"
+      />
+      {presets.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {presets.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => onChange(preset)}
+              className={`px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
+                Math.abs(value - preset) < 1e-3
+                  ? "border-blue-600 bg-blue-50 text-blue-800"
+                  : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+              }`}
+            >
+              {fmt(preset, 3)}
+            </button>
+          ))}
         </div>
       )}
     </div>
   );
+}
+
+const DEFAULTS = { K: 1, E0: 1, tau: 0.5, w0: 10, xi: 0.35 };
+
+/** Réponse indicielle d'un deuxième ordre, pour les trois régimes. */
+function secondOrderStep(t: number, w0: number, xi: number): number {
+  if (Math.abs(xi - 1) < 1e-3) return 1 - (1 + w0 * t) * Math.exp(-w0 * t);
+  if (xi < 1) {
+    const root = Math.sqrt(1 - xi * xi);
+    return 1 - Math.exp(-xi * w0 * t) * (Math.cos(w0 * root * t) + (xi / root) * Math.sin(w0 * root * t));
+  }
+  const root = Math.sqrt(xi * xi - 1);
+  const [r1, r2] = [-w0 * (xi - root), -w0 * (xi + root)];
+  return 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
 }
 
 export default function BodeStepSimulator() {
   const [order, setOrder] = useState<1 | 2>(2);
-  const [K, setK] = useState<number>(1.0);
-  const [tau, setTau] = useState<number>(0.5);
-  const [omega0, setOmega0] = useState<number>(10);
-  const [xi, setXi] = useState<number>(0.35);
-  const [E0, setE0] = useState<number>(1.0);
+  const [params, setParams] = useState(DEFAULTS);
+  /** Courbe affichée sur téléphone, où une seule tient avec les réglages. */
+  const [view, setView] = useState(0);
+  const { K, E0, tau, w0, xi } = params;
+  const set = (key: keyof typeof DEFAULTS) => (value: number) => setParams((p) => ({ ...p, [key]: value }));
 
-  const Q = useMemo(() => 1 / (2 * xi), [xi]);
-  const xiPct = Math.min(
-    100,
-    Math.max(0, ((Math.min(2, xi) - 0.08) / (2 - 0.08)) * 100)
-  );
+  const data = useMemo(() => {
+    const final = K * E0;
+    const root = xi < 1 ? Math.sqrt(1 - xi * xi) : 0;
+    const overshoot = order === 2 && xi < 0.999 ? Math.exp((-Math.PI * xi) / root) : 0;
+    const step = (t: number) => final * (order === 1 ? 1 - Math.exp(-t / tau) : secondOrderStep(t, w0, xi));
 
-  const handleResetDefaults = () => {
-    setK(1.0);
-    setE0(1.0);
-    setTau(0.5);
-    setOmega0(10);
-    setXi(0.35);
-  };
+    // Durée affichée : environ le temps d'établissement, arrondi à une graduation simple.
+    const slowest = order === 1 ? tau : xi < 1 ? 1 / (xi * w0) : 1 / (w0 * (xi - Math.sqrt(xi * xi - 1)));
+    const wanted = Math.max(5 * slowest, order === 2 ? 6 / w0 : 0);
+    const power = 10 ** Math.floor(Math.log10(wanted / 4));
+    const tick = [1, 2, 5, 10].map((m) => m * power).find((s) => wanted / s <= 5) ?? 10 * power;
+    const tMax = Math.ceil(wanted / tick - 1e-9) * tick;
+    const times = Array.from({ length: 401 }, (_, i) => (i / 400) * tMax);
+    const stepPoints = times.map((t) => [t, step(t)] as [number, number]);
 
-  // =========================================================================
-  // 1. CALCUL DE LA RÉPONSE INDICIELLE s(t) ET DES GRADUATIONS TEMPORELLES
-  // =========================================================================
-  const stepData = useMemo(() => {
-    const rawTMax =
-      order === 1 ? Math.max(5.5 * tau, 0.5) : Math.max(18 / omega0, 0.2);
-
-    const roughStep = rawTMax / 6;
-    const mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
-    const residual = roughStep / mag;
-    const niceMult = residual > 5 ? 10 : residual > 2 ? 5 : residual > 1 ? 2 : 1;
-    const tickStep = niceMult * mag;
-    const tMax = Math.ceil(rawTMax / tickStep) * tickStep;
-
-    const timeTicks: number[] = [];
-    for (let t = 0; t <= tMax + 1e-9; t += tickStep) {
-      timeTicks.push(Number(t.toFixed(6)));
+    // Temps de réponse à 5 % : dernier instant hors de la bande, sur un temps long et fin.
+    const horizon = 10 * slowest + 20 / (order === 1 ? 1 / tau : w0);
+    let tr = 0;
+    for (let i = 0; i <= 20000; i++) {
+      const t = (i / 20000) * horizon;
+      if (Math.abs(step(t) / final - 1) > 0.05) tr = t;
     }
 
-    const N = 260;
-    const points: Array<{ t: number; s: number }> = [];
-
-    for (let i = 0; i <= N; i++) {
-      const t = (i / N) * tMax;
-      let s = 0;
-
-      if (order === 1) {
-        s = K * E0 * (1 - Math.exp(-t / tau));
-      } else {
-        if (xi < 1) {
-          const sq = Math.sqrt(1 - xi * xi);
-          const wp = omega0 * sq;
-          s =
-            K *
-            E0 *
-            (1 -
-              (Math.exp(-xi * omega0 * t) / sq) *
-                (sq * Math.cos(wp * t) + xi * Math.sin(wp * t)));
-        } else if (Math.abs(xi - 1) < 1e-4) {
-          s = K * E0 * (1 - (1 + omega0 * t) * Math.exp(-omega0 * t));
-        } else {
-          const sq = Math.sqrt(xi * xi - 1);
-          const r1 = -omega0 * (xi - sq);
-          const r2 = -omega0 * (xi + sq);
-          s =
-            K *
-            E0 *
-            (1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1));
-        }
-      }
-      points.push({ t, s });
-    }
-
-    const sFinal = K * E0;
-    const overshootPct =
-      order === 2 && xi < 1
-        ? Math.exp((-Math.PI * xi) / Math.sqrt(1 - xi * xi)) * 100
-        : 0;
-    const tPeak =
-      order === 2 && xi < 1
-        ? Math.PI / (omega0 * Math.sqrt(1 - xi * xi))
+    const wc = order === 1 ? 1 / tau : w0;
+    const db = 20 * Math.log10(K);
+    const slope = order === 1 ? 20 : 40;
+    const logs = Array.from({ length: 401 }, (_, i) => -2 + i / 100);
+    const gain = (x: number) => {
+      const u = 10 ** x;
+      return order === 1
+        ? db - 10 * Math.log10(1 + u * u)
+        : db - 10 * Math.log10((1 - u * u) ** 2 + (2 * xi * u) ** 2);
+    };
+    const phase = (x: number) => {
+      const u = 10 ** x;
+      return (-(order === 1 ? Math.atan(u) : Math.atan2(2 * xi * u, 1 - u * u)) * 180) / Math.PI;
+    };
+    const resonance =
+      order === 2 && xi < Math.SQRT1_2
+        ? { w: w0 * Math.sqrt(1 - 2 * xi * xi), db: db - 20 * Math.log10(2 * xi * root) }
         : null;
+    return { final, overshoot, tPeak: overshoot ? Math.PI / (w0 * root) : 0, tick, tMax, stepPoints, tr, wc, db, slope, logs, gain, phase, resonance };
+  }, [order, K, E0, tau, w0, xi]);
 
-    return { points, tMax, tickStep, timeTicks, sFinal, overshootPct, tPeak };
-  }, [order, K, tau, omega0, xi, E0]);
+  const wcName = order === 1 ? "1/τ" : "ω₀";
+  const decades = [-2, -1, 0, 1, 2].map((d) => ({ at: d, label: fmt3(data.wc * 10 ** d) }));
+  const yTop = data.final * Math.max(1.3, (1 + data.overshoot) * 1.12);
+  const gainTop = Math.ceil((Math.max(data.db, data.resonance?.db ?? data.db) + 3) / 20) * 20;
+  const gainBottom = Math.floor((data.db - 2 * data.slope - 2) / 20) * 20;
+  const gainStep = gainTop - gainBottom > 100 ? 40 : 20;
+  const gainTicks: Tick[] = [];
+  for (let g = gainTop; g >= gainBottom; g -= gainStep) gainTicks.push({ at: g, label: fmt(g) });
+  const floor = order === 1 ? -90 : -180;
 
-  // =========================================================================
-  // 2. CALCUL DU DIAGRAMME DE BODE (Gain en dB & Phase en degrés)
-  // =========================================================================
-  const bodeData = useMemo(() => {
-    const wc = order === 1 ? 1 / tau : omega0;
-    const logCenter = Math.log10(wc);
-    const logMin = logCenter - 2;
-    const logMax = logCenter + 2;
-    const N = 240;
-
-    const points: Array<{
-      logW: number;
-      w: number;
-      gdb: number;
-      gdbAsymp: number;
-      phase: number;
-      phaseAsymp: number;
-    }> = [];
-
-    const kDb = 20 * Math.log10(Math.max(K, 1e-4));
-
-    for (let i = 0; i <= N; i++) {
-      const logW = logMin + (i / N) * (logMax - logMin);
-      const w = Math.pow(10, logW);
-      const u = w / wc;
-
-      let gdb = 0;
-      let gdbAsymp = 0;
-      let phase = 0;
-      let phaseAsymp = 0;
-
-      if (order === 1) {
-        gdb = kDb - 10 * Math.log10(1 + u * u);
-        gdbAsymp = u <= 1 ? kDb : kDb - 20 * Math.log10(u);
-        phase = (-Math.atan(u) * 180) / Math.PI;
-        phaseAsymp = u <= 1 ? 0 : -90;
-      } else {
-        const realPart = 1 - u * u;
-        const imagPart = 2 * xi * u;
-        gdb = kDb - 10 * Math.log10(realPart * realPart + imagPart * imagPart);
-        gdbAsymp = u <= 1 ? kDb : kDb - 40 * Math.log10(u);
-        phase = (-Math.atan2(imagPart, realPart) * 180) / Math.PI;
-        phaseAsymp = u <= 1 ? 0 : -180;
-      }
-
-      points.push({ logW, w, gdb, gdbAsymp, phase, phaseAsymp });
-    }
-
-    const hasResonance = order === 2 && xi < 1 / Math.sqrt(2);
-    const wr = hasResonance ? omega0 * Math.sqrt(1 - 2 * xi * xi) : null;
-    const mrDb = hasResonance
-      ? kDb - 20 * Math.log10(2 * xi * Math.sqrt(1 - xi * xi))
-      : null;
-
-    const decadeTicks = [-2, -1, 0, 1, 2].map((d) => ({
-      logW: logCenter + d,
-      w: wc * Math.pow(10, d),
-      multiplierLabel:
-        d === 0
-          ? order === 1
-            ? "ω_c"
-            : "ω₀"
-          : `10^${d}·${order === 1 ? "ω_c" : "ω₀"}`,
-    }));
-
-    return {
-      points,
-      logMin,
-      logMax,
-      wc,
-      kDb,
-      hasResonance,
-      wr,
-      mrDb,
-      decadeTicks,
-    };
-  }, [order, K, tau, omega0, xi]);
-
-  // Projection SVG pour la réponse indicielle (680 x 260) — Axe Y adaptatif au dépassement D1
-  const stepSvg = useMemo(() => {
-    const W = 680;
-    const H = 260;
-    const padL = 65;
-    const padR = 30;
-    const padT = 22;
-    const padB = 48;
-
-    const peakVal =
-      stepData.sFinal * (1 + (order === 2 ? stepData.overshootPct / 100 : 0));
-    const maxY = Math.max(peakVal * 1.18, stepData.sFinal * 1.35, 0.5);
-    const toX = (t: number) => padL + (t / stepData.tMax) * (W - padL - padR);
-    const toY = (s: number) => H - padB - (s / maxY) * (H - padT - padB);
-
-    const pathD = stepData.points
-      .map(
-        (p, i) =>
-          `${i === 0 ? "M" : "L"} ${toX(p.t).toFixed(1)} ${toY(p.s).toFixed(1)}`
-      )
-      .join(" ");
-
-    return { W, H, padL, padR, padT, padB, toX, toY, pathD, maxY };
-  }, [stepData, order]);
-
-  // Projection SVG pour le diagramme de Bode — Axe Y de Gain 100 % DYNAMIQUE (supporte K=10 et xi=0,08 sans déborder)
-  const bodeSvg = useMemo(() => {
-    const W = 680;
-    const H = 220;
-    const padL = 65;
-    const padR = 30;
-    const padT = 20;
-    const padB = 42;
-
-    // Calcul du sommet réel (soit le plateau BF kDb, soit le sommet du pic de résonance mrDb)
-    const highestGain = Math.max(
-      bodeData.kDb,
-      bodeData.mrDb ?? bodeData.kDb
-    );
-    const lowestGain =
-      order === 1 ? bodeData.kDb - 45 : bodeData.kDb - 85;
-
-    // Arrondi propre aux multiples de 20 dB au-dessus et en-dessous
-    const topTick = Math.ceil((highestGain + 6) / 20) * 20;
-    const bottomTick = Math.floor((lowestGain - 4) / 20) * 20;
-
-    const maxG = topTick + 4;
-    const minG = bottomTick - 4;
-
-    const gainTicks: number[] = [];
-    for (let g = topTick; g >= bottomTick; g -= 20) {
-      gainTicks.push(g);
-    }
-
-    const toX = (logW: number) =>
-      padL +
-      ((logW - bodeData.logMin) / (bodeData.logMax - bodeData.logMin)) *
-        (W - padL - padR);
-    const toYG = (g: number) =>
-      H - padB - ((g - minG) / (maxG - minG)) * (H - padT - padB);
-    const toYP = (ph: number) =>
-      H - padB - ((ph - -195) / (20 - -195)) * (H - padT - padB);
-
-    const gainRealD = bodeData.points
-      .map(
-        (p, i) =>
-          `${i === 0 ? "M" : "L"} ${toX(p.logW).toFixed(1)} ${toYG(p.gdb).toFixed(1)}`
-      )
-      .join(" ");
-    const gainAsympD = bodeData.points
-      .map(
-        (p, i) =>
-          `${i === 0 ? "M" : "L"} ${toX(p.logW).toFixed(1)} ${toYG(p.gdbAsymp).toFixed(1)}`
-      )
-      .join(" ");
-    const phaseRealD = bodeData.points
-      .map(
-        (p, i) =>
-          `${i === 0 ? "M" : "L"} ${toX(p.logW).toFixed(1)} ${toYP(p.phase).toFixed(1)}`
-      )
-      .join(" ");
-    const phaseAsympD = bodeData.points
-      .map(
-        (p, i) =>
-          `${i === 0 ? "M" : "L"} ${toX(p.logW).toFixed(1)} ${toYP(p.phaseAsymp).toFixed(1)}`
-      )
-      .join(" ");
-
-    return {
-      W,
-      H,
-      padL,
-      padR,
-      padT,
-      padB,
-      toX,
-      toYG,
-      toYP,
-      gainRealD,
-      gainAsympD,
-      phaseRealD,
-      phaseAsympD,
-      gainTicks,
-    };
-  }, [bodeData, order]);
+  const results: [string, string][] = [
+    [
+      "Régime",
+      order === 1 ? "premier ordre" : xi < 0.999 ? "pseudo-périodique" : xi < 1.001 ? "critique" : "apériodique",
+    ],
+    ["Valeur finale", fmt(data.final)],
+    ["Temps de réponse à 5 %", `${fmt3(data.tr)} s`],
+    ...(order === 2
+      ? ([
+          [
+            "Premier dépassement",
+            data.overshoot > 0.0005 ? `${fmt(100 * data.overshoot, 1)} % à t = ${fmt3(data.tPeak)} s` : "aucun",
+          ],
+          [
+            "Résonance",
+            data.resonance ? `${fmt3(data.resonance.w)} rad/s, ${fmt(data.resonance.db, 1)} dB` : "aucune",
+          ],
+          ["Gain à ω₀", `${fmt(data.db - 20 * Math.log10(2 * xi), 1)} dB, phase −90°`],
+        ] as [string, string][])
+      : ([["Gain à 1/τ", `${fmt(data.db - 3.01, 1)} dB, phase −45°`]] as [string, string][])),
+  ];
 
   return (
-    <div className="space-y-6">
-      {/* =====================================================================
-          1. PUPITRE D'INGÉNIERIE : SÉLECTION ET SAISIE EXACTE DES PARAMÈTRES
-         ===================================================================== */}
-      <div
-        style={{
-          backgroundColor: "var(--sim-surface)",
-          borderColor: "var(--sim-border)",
-        }}
-        className="rounded-2xl border p-6 shadow-sm space-y-6"
-      >
-        <div
-          style={{ borderColor: "var(--sim-border)" }}
-          className="flex flex-wrap items-center justify-between gap-4 border-b pb-4"
-        >
-          <div className="flex items-center gap-3">
-            <div
-              style={{
-                backgroundColor: "var(--sim-accent-soft)",
-                color: "var(--sim-accent)",
-              }}
-              className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-            >
-              <Sliders className="w-4 h-4" />
-            </div>
-            <div>
-              <h2
-                style={{ color: "var(--sim-text)" }}
-                className="text-base font-bold"
-              >
-                Pupitre de Commande — Paramètres Système H(p)
-              </h2>
-              <p
-                style={{ color: "var(--sim-text-muted)" }}
-                className="text-xs"
-              >
-                Ajustez les curseurs ou saisissez directement vos valeurs numériques (avec virgule).
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div
-              style={{
-                backgroundColor: "var(--sim-card)",
-                borderColor: "var(--sim-border)",
-              }}
-              className="inline-flex rounded-xl p-1 border"
-            >
-              <button
-                type="button"
-                onClick={() => setOrder(1)}
-                style={
-                  order === 1
-                    ? {
-                        backgroundColor: "var(--sim-accent)",
-                        color: "#0f172a",
-                      }
-                    : { color: "var(--sim-text-secondary)" }
-                }
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
-                  order === 1 ? "text-white dark:text-slate-950 shadow-2xs" : ""
-                }`}
-              >
-                1er Ordre (τ)
-              </button>
-              <button
-                type="button"
-                onClick={() => setOrder(2)}
-                style={
-                  order === 2
-                    ? {
-                        backgroundColor: "var(--sim-accent)",
-                        color: "#0f172a",
-                      }
-                    : { color: "var(--sim-text-secondary)" }
-                }
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
-                  order === 2 ? "text-white dark:text-slate-950 shadow-2xs" : ""
-                }`}
-              >
-                2nd Ordre (ξ, ω₀, Q)
-              </button>
-            </div>
-
+    <div className="grid lg:grid-cols-[20rem_minmax(0,1fr)] gap-5 items-start">
+      <section className="order-2 lg:order-1 lg:sticky lg:top-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
+        <div className="flex items-center gap-2">
+          {([1, 2] as const).map((n) => (
             <button
+              key={n}
               type="button"
-              onClick={handleResetDefaults}
-              style={{
-                backgroundColor: "var(--sim-card)",
-                borderColor: "var(--sim-border)",
-                color: "var(--sim-text-secondary)",
-              }}
-              className="p-2 rounded-xl border hover:opacity-80 transition-opacity cursor-pointer"
-              title="Réinitialiser les valeurs par défaut"
+              aria-pressed={order === n}
+              onClick={() => setOrder(n)}
+              className={`flex-1 px-3 py-2 rounded-xl text-sm font-bold border cursor-pointer ${
+                order === n
+                  ? "bg-blue-600 border-blue-600 text-white"
+                  : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+              }`}
             >
-              <RotateCcw className="w-4 h-4" />
+              {n === 1 ? "1er ordre" : "2e ordre"}
             </button>
-          </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => setParams(DEFAULTS)}
+            aria-label="Remettre les valeurs de départ"
+            title="Remettre les valeurs de départ"
+            className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
         </div>
-
-        {/* Grille 2 colonnes fluide et sans collision */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ParameterControl
-            label="Gain statique K"
-            symbol={`G₀ = ${fmtFrFixed(20 * Math.log10(Math.max(K, 1e-4)), 1)} dB`}
-            value={K}
-            min={0.1}
-            max={10.0}
-            step={0.1}
-            decimals={2}
-            onChange={setK}
-            helperLeft="0,1"
-            helperRight="10,0"
-            presets={[
-              { label: "K = 1 (0 dB)", value: 1 },
-              { label: "K = 2 (+6 dB)", value: 2 },
-              { label: "K = 10 (+20 dB)", value: 10 },
-            ]}
-          />
-
-          <ParameterControl
-            label="Échelon d'entrée E₀"
-            symbol={`Valeur finale s(∞) = ${fmtFrFixed(K * E0, 2)}`}
-            value={E0}
-            min={0.5}
-            max={10.0}
-            step={0.5}
-            decimals={2}
-            onChange={setE0}
-            helperLeft="0,5"
-            helperRight="10,0"
-            presets={[
-              { label: "Unitaire (E₀ = 1)", value: 1 },
-              { label: "E₀ = 5", value: 5 },
-              { label: "E₀ = 10", value: 10 },
-            ]}
-          />
-
-          {order === 1 ? (
-            <div className="md:col-span-2">
-              <ParameterControl
-                label="Constante de temps τ"
-                symbol={`ω_c = 1/τ = ${fmtFrFixed(1 / tau, 2)} rad/s`}
-                unit="s"
-                value={tau}
-                min={0.05}
-                max={5.0}
-                step={0.05}
-                decimals={2}
-                onChange={setTau}
-                helperLeft="Rapide (0,05 s)"
-                helperRight={`t_r5% ≈ 3τ = ${fmtFrFixed(3 * tau, 2)} s`}
-                presets={[
-                  { label: "τ = 0,1 s", value: 0.1 },
-                  { label: "τ = 0,5 s", value: 0.5 },
-                  { label: "τ = 1,0 s", value: 1.0 },
-                  { label: "τ = 2,0 s", value: 2.0 },
-                ]}
-              />
+        {order === 2 ? (
+          <>
+            <Slider id="xi" label="Amortissement ξ" value={xi} min={0.05} max={5} log onChange={set("xi")} presets={[0.25, 0.43, 0.7, 1, 2]} />
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Facteur de qualité Q = 1/(2ξ) = <strong>{fmt3(1 / (2 * xi))}</strong>
+            </p>
+            <Slider id="w0" label="Pulsation propre ω₀" unit="rad/s" value={w0} min={1} max={100} log onChange={set("w0")} presets={[1, 10, 100]} />
+          </>
+        ) : (
+          <Slider id="tau" label="Constante de temps τ" unit="s" value={tau} min={0.01} max={10} log onChange={set("tau")} presets={[0.1, 0.5, 1, 2]} />
+        )}
+        <Slider id="k" label="Gain statique K" value={K} min={0.1} max={10} log onChange={set("K")} presets={[0.5, 1, 2, 10]} />
+        <Slider id="e0" label="Échelon d'entrée E₀" value={E0} min={0.5} max={10} log onChange={set("E0")} presets={[1, 5, 10]} />
+        <dl className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-1.5 text-sm">
+          {results.map(([name, value]) => (
+            <div key={name} className="flex justify-between gap-3">
+              <dt className="text-slate-600 dark:text-slate-400">{name}</dt>
+              <dd className="font-semibold text-right text-slate-900 dark:text-white">{value}</dd>
             </div>
-          ) : (
-            <>
-              {/* Carte Amortissement ξ & Facteur de qualité Q */}
-              <div
-                style={{
-                  backgroundColor: "var(--sim-card)",
-                  borderColor: "var(--sim-border)",
-                }}
-                className="rounded-xl border p-4 flex flex-col justify-between space-y-3.5 shadow-2xs min-w-0"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <span
-                    style={{ color: "var(--sim-text)" }}
-                    className="text-sm font-bold tracking-tight"
-                  >
-                    Amortissement ξ & Qualité Q
-                  </span>
-                  <span
-                    style={{ color: "var(--sim-text-muted)" }}
-                    className="text-xs font-mono font-medium"
-                  >
-                    Q = 1 / (2ξ)
-                  </span>
-                </div>
+          ))}
+        </dl>
+      </section>
 
-                <div className="space-y-2.5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <FrenchNumberInput
-                      prefix="ξ (SII) :"
-                      value={xi}
-                      min={0.05}
-                      max={5.0}
-                      decimals={3}
-                      onChange={setXi}
-                    />
-                    <FrenchNumberInput
-                      prefix="Q (Phys.) :"
-                      value={Q}
-                      min={0.1}
-                      max={10.0}
-                      decimals={2}
-                      onChange={(qVal) => setXi(1 / (2 * qVal))}
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 pt-0.5">
-                    <input
-                      type="range"
-                      min={0.08}
-                      max={2.0}
-                      step={0.01}
-                      value={Math.min(2.0, Math.max(0.08, xi))}
-                      onChange={(e) => setXi(parseFloat(e.target.value))}
-                      style={{
-                        background: `linear-gradient(to right, var(--sim-accent) 0%, var(--sim-accent) ${xiPct}%, var(--sim-track) ${xiPct}%, var(--sim-track) 100%)`,
-                      }}
-                      className="ats-range-slider w-full h-2 rounded-lg appearance-none cursor-pointer"
-                    />
-                    <div
-                      style={{ color: "var(--sim-text-muted)" }}
-                      className="flex flex-wrap justify-between gap-2 text-xs font-mono"
-                    >
-                      <span>ξ = 0,08 (Q = 6,25)</span>
-                      <span>ξ = 2,0 (Q = 0,25)</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  style={{ borderColor: "var(--sim-border)" }}
-                  className="flex flex-wrap gap-1.5 pt-2.5 border-t"
-                >
-                  {[
-                    { label: "ξ = 0,25 (Q = 2)", val: 0.25 },
-                    { label: "ξ = 0,707 (Butterworth)", val: 0.707 },
-                    { label: "ξ = 1,0 (Critique)", val: 1.0 },
-                    { label: "ξ = 1,5 (Apériodique)", val: 1.5 },
-                  ].map((p) => {
-                    const active = Math.abs(xi - p.val) < 1e-2;
-                    return (
-                      <button
-                        key={p.label}
-                        type="button"
-                        onClick={() => setXi(p.val)}
-                        style={
-                          active
-                            ? {
-                                backgroundColor: "var(--sim-accent-soft)",
-                                borderColor: "var(--sim-accent)",
-                                color: "var(--sim-accent)",
-                              }
-                            : {
-                                backgroundColor: "var(--sim-input)",
-                                borderColor: "var(--sim-border)",
-                                color: "var(--sim-text-secondary)",
-                              }
-                        }
-                        className="px-2.5 py-1 text-[11px] font-mono font-bold rounded-md border transition-colors cursor-pointer hover:opacity-90"
-                      >
-                        {p.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <ParameterControl
-                label="Pulsation propre ω₀"
-                symbol={`f₀ = ${fmtFrFixed(omega0 / (2 * Math.PI), 2)} Hz`}
-                unit="rad/s"
-                value={omega0}
-                min={1}
-                max={100}
-                step={1}
-                decimals={1}
-                onChange={setOmega0}
-                helperLeft="1 rad/s"
-                helperRight="100 rad/s"
-                presets={[
-                  { label: "1 rad/s", value: 1 },
-                  { label: "10 rad/s", value: 10 },
-                  { label: "50 rad/s", value: 50 },
-                  { label: "100 rad/s", value: 100 },
-                ]}
-              />
-            </>
-          )}
+      <div className="order-1 lg:order-2 min-w-0 space-y-4 max-lg:sticky max-lg:top-14 max-lg:z-10 max-lg:bg-slate-50 max-lg:dark:bg-[#0b0f19] max-lg:pb-2">
+        <div className="lg:hidden flex rounded-xl border border-slate-300 dark:border-slate-700 overflow-hidden">
+          {["Échelon", "Gain", "Phase"].map((name, i) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={view === i}
+              onClick={() => setView(i)}
+              className={`flex-1 py-2 text-sm font-bold cursor-pointer ${
+                view === i ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900" : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
+              }`}
+            >
+              {name}
+            </button>
+          ))}
         </div>
-
-        {/* Cartes de synthèse avec virgules françaises et protection du symbole ξ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-          <div
-            style={{
-              backgroundColor: "var(--sim-card)",
-              borderColor: "var(--sim-border)",
-            }}
-            className="p-3.5 rounded-xl border space-y-1"
-          >
-            <div className="flex items-center gap-2">
-              <span
-                style={{ backgroundColor: "var(--sim-accent)" }}
-                className="w-2 h-2 rounded-full shrink-0"
-              />
-              <span
-                style={{ color: "var(--sim-text-muted)" }}
-                className="text-[11px] font-bold uppercase tracking-wider"
-              >
-                Régime Temporel
-              </span>
-            </div>
-            <span
-              style={{ color: "var(--sim-text)" }}
-              className="text-xs font-extrabold block"
-            >
-              {order === 1
-                ? "Exponentiel (sans D₁)"
-                : xi < 1
-                ? "Pseudopériodique (oscillant)"
-                : Math.abs(xi - 1) < 1e-3
-                ? "Critique (sans dépassement)"
-                : "Apériodique (amorti)"}
-            </span>
-          </div>
-
-          <div
-            style={{
-              backgroundColor: "var(--sim-card)",
-              borderColor: "var(--sim-border)",
-            }}
-            className="p-3.5 rounded-xl border space-y-1"
-          >
-            <span
-              style={{ color: "var(--sim-text-muted)" }}
-              className="text-[11px] font-bold block"
-            >
-              1ER DÉPASSEMENT D₁ (%)
-            </span>
-            <span
-              style={{ color: "var(--sim-text)" }}
-              className="text-xs font-extrabold font-mono block"
-            >
-              {order === 2 && xi < 1 && stepData.tPeak
-                ? `${fmtFrFixed(stepData.overshootPct, 1)} % (à t₁ = ${fmtFrFixed(stepData.tPeak, 2)} s)`
-                : "0 % (Aucun dépassement)"}
-            </span>
-          </div>
-
-          <div
-            style={{
-              backgroundColor: "var(--sim-card)",
-              borderColor: "var(--sim-border)",
-            }}
-            className="p-3.5 rounded-xl border space-y-1"
-          >
-            <span
-              style={{ color: "var(--sim-text-muted)" }}
-              className="text-[11px] font-bold block"
-            >
-              <span className="uppercase tracking-wider">Résonance en Gain</span>{" "}
-              <span className="font-mono">(ξ &lt; 0,707)</span>
-            </span>
-            <span
-              style={{ color: "var(--sim-text)" }}
-              className="text-xs font-extrabold font-mono block"
-            >
-              {order === 2 &&
-              bodeData.hasResonance &&
-              bodeData.wr !== null &&
-              bodeData.mrDb !== null
-                ? `ω_r = ${fmtFrFixed(bodeData.wr, 2)} rad/s (${fmtFrFixed(bodeData.mrDb, 1)} dB)`
-                : "Aucune résonance"}
-            </span>
-          </div>
-
-          <div
-            style={{
-              backgroundColor: "var(--sim-card)",
-              borderColor: "var(--sim-border)",
-            }}
-            className="p-3.5 rounded-xl border space-y-1"
-          >
-            <span
-              style={{ color: "var(--sim-text-muted)" }}
-              className="text-[11px] font-bold block"
-            >
-              <span className="uppercase tracking-wider">Gain & Phase en</span>{" "}
-              <span className="font-mono">
-                ω = {order === 1 ? "ω_c" : "ω₀"}
-              </span>
-            </span>
-            <span
-              style={{ color: "var(--sim-text)" }}
-              className="text-xs font-extrabold font-mono block"
-            >
-              {order === 1
-                ? `${fmtFrFixed(bodeData.kDb - 3.01, 1)} dB  |  φ = −45°`
-                : `${fmtFrFixed(bodeData.kDb - 20 * Math.log10(2 * xi), 1)} dB  |  φ = −90°`}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* =====================================================================
-          2. GRAPHIQUE TEMPOREL : RÉPONSE INDICIELLE s(t) AVEC GRADUATIONS
-         ===================================================================== */}
-      <div
-        style={{
-          backgroundColor: "var(--sim-surface)",
-          borderColor: "var(--sim-border)",
-        }}
-        className="rounded-2xl border p-6 shadow-sm space-y-4"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3
-            style={{ color: "var(--sim-text)" }}
-            className="text-sm font-bold flex items-center gap-2"
-          >
-            <Activity
-              style={{ color: "var(--sim-accent)" }}
-              className="w-4 h-4"
-            />
-            <span>Réponse Indicielle Temporelle s(t)</span>
-          </h3>
-          <div className="flex items-center gap-4 text-xs">
-            <span
-              style={{ color: "var(--sim-text-secondary)" }}
-              className="flex items-center gap-1.5 font-semibold"
-            >
-              <span className="w-3 h-0.5 bg-red-600 inline-block" /> Courbe s(t)
-            </span>
-            <span className="flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
-              <span className="w-3 h-2 bg-emerald-200 border border-emerald-500 inline-block rounded-xs" />{" "}
-              Bande à ±5 % de s(∞) = {fmtFrFixed(stepData.sFinal, 2)}
-            </span>
-          </div>
-        </div>
-
-        <div className="schema-canvas rounded-xl bg-slate-50 border border-slate-200 p-4 overflow-x-auto">
-          <svg
-            viewBox={`0 0 ${stepSvg.W} ${stepSvg.H}`}
-            className="w-full h-auto overflow-visible"
-          >
-            {stepData.timeTicks.map((tVal) => {
-              const xPos = stepSvg.toX(tVal);
-              return (
-                <g key={tVal}>
-                  <line
-                    x1={xPos}
-                    y1={stepSvg.padT}
-                    x2={xPos}
-                    y2={stepSvg.toY(0)}
-                    stroke="#e2e8f0"
-                    strokeWidth="1"
-                  />
-                  <line
-                    x1={xPos}
-                    y1={stepSvg.toY(0)}
-                    x2={xPos}
-                    y2={stepSvg.toY(0) + 5}
-                    stroke="#334155"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x={xPos}
-                    y={stepSvg.toY(0) + 18}
-                    textAnchor="middle"
-                    className="text-[11px] font-mono fill-slate-700 font-bold"
-                  >
-                    {fmtFr(tVal, 2)} s
-                  </text>
-                </g>
-              );
-            })}
-
-            <rect
-              x={stepSvg.padL}
-              y={stepSvg.toY(stepData.sFinal * 1.05)}
-              width={stepSvg.W - stepSvg.padL - stepSvg.padR}
-              height={
-                stepSvg.toY(stepData.sFinal * 0.95) -
-                stepSvg.toY(stepData.sFinal * 1.05)
-              }
-              fill="#dcfce7"
-              fillOpacity="0.75"
-            />
-
-            <line
-              x1={stepSvg.padL}
-              y1={stepSvg.toY(stepData.sFinal)}
-              x2={stepSvg.W - stepSvg.padR}
-              y2={stepSvg.toY(stepData.sFinal)}
-              stroke="#16a34a"
-              strokeWidth="1.5"
-              strokeDasharray="5 4"
-            />
-            <text
-              x={stepSvg.padL - 8}
-              y={stepSvg.toY(stepData.sFinal) + 4}
-              textAnchor="end"
-              className="text-[11px] font-mono fill-emerald-700 font-bold"
-            >
-              {fmtFrFixed(stepData.sFinal, 2)}
-            </text>
-            <text
-              x={stepSvg.padL - 8}
-              y={stepSvg.toY(0) + 4}
-              textAnchor="end"
-              className="text-[11px] font-mono fill-slate-700 font-bold"
-            >
-              0
-            </text>
-
-            {order === 1 && tau <= stepData.tMax && (
-              <>
-                <line
-                  x1={stepSvg.toX(0)}
-                  y1={stepSvg.toY(0)}
-                  x2={stepSvg.toX(tau)}
-                  y2={stepSvg.toY(stepData.sFinal)}
-                  stroke="#64748b"
-                  strokeWidth="1.3"
-                  strokeDasharray="4 3"
-                />
-                <line
-                  x1={stepSvg.toX(tau)}
-                  y1={stepSvg.toY(0.632 * stepData.sFinal)}
-                  x2={stepSvg.toX(tau)}
-                  y2={stepSvg.toY(0)}
-                  stroke="#dc2626"
-                  strokeWidth="1.3"
-                  strokeDasharray="3 3"
-                />
-                <circle
-                  cx={stepSvg.toX(tau)}
-                  cy={stepSvg.toY(0.632 * stepData.sFinal)}
-                  r="4"
-                  fill="#dc2626"
-                />
-                <text
-                  x={stepSvg.toX(tau) + 6}
-                  y={stepSvg.toY(0.632 * stepData.sFinal) + 12}
-                  style={svgLabelStyle}
-                  className="text-[11px] fill-red-600 font-bold"
-                >
-                  τ (63 %)
-                </text>
-
-                {3 * tau <= stepData.tMax && (
-                  <>
-                    <line
-                      x1={stepSvg.toX(3 * tau)}
-                      y1={stepSvg.toY(0.95 * stepData.sFinal)}
-                      x2={stepSvg.toX(3 * tau)}
-                      y2={stepSvg.toY(0)}
-                      stroke="#16a34a"
-                      strokeWidth="1.3"
-                      strokeDasharray="3 3"
-                    />
-                    <circle
-                      cx={stepSvg.toX(3 * tau)}
-                      cy={stepSvg.toY(0.95 * stepData.sFinal)}
-                      r="4"
-                      fill="#16a34a"
-                    />
-                    <text
-                      x={stepSvg.toX(3 * tau) + 6}
-                      y={stepSvg.toY(0.95 * stepData.sFinal) + 12}
-                      style={svgLabelStyle}
-                      className="text-[11px] fill-emerald-700 font-bold"
-                    >
-                      3τ (95 %)
-                    </text>
-                  </>
-                )}
-              </>
-            )}
-
-            <line
-              x1={stepSvg.padL}
-              y1={stepSvg.toY(0)}
-              x2={stepSvg.W - stepSvg.padR}
-              y2={stepSvg.toY(0)}
-              stroke="#334155"
-              strokeWidth="1.8"
-            />
-            <line
-              x1={stepSvg.padL}
-              y1={stepSvg.toY(0)}
-              x2={stepSvg.padL}
-              y2={stepSvg.padT}
-              stroke="#334155"
-              strokeWidth="1.8"
-            />
-
-            <path
-              d={stepSvg.pathD}
-              fill="none"
-              stroke="#dc2626"
-              strokeWidth="2.5"
-            />
-
-            {order === 2 && xi < 1 && stepData.tPeak && (
-              <>
-                <line
-                  x1={stepSvg.toX(stepData.tPeak)}
-                  y1={stepSvg.toY(
-                    stepData.sFinal * (1 + stepData.overshootPct / 100)
-                  )}
-                  x2={stepSvg.toX(stepData.tPeak)}
-                  y2={stepSvg.toY(0)}
-                  stroke="#dc2626"
-                  strokeWidth="1.3"
-                  strokeDasharray="3 3"
-                />
-                <circle
-                  cx={stepSvg.toX(stepData.tPeak)}
-                  cy={stepSvg.toY(
-                    stepData.sFinal * (1 + stepData.overshootPct / 100)
-                  )}
-                  r="4.5"
-                  fill="#dc2626"
-                  stroke="#fff"
-                  strokeWidth="1.2"
-                />
-                <text
-                  x={stepSvg.toX(stepData.tPeak) + 8}
-                  y={Math.max(
-                    stepSvg.padT + 12,
-                    stepSvg.toY(
-                      stepData.sFinal * (1 + stepData.overshootPct / 100)
-                    ) - 6
-                  )}
-                  style={svgLabelStyle}
-                  className="text-[11px] fill-red-600 font-bold"
-                >
-                  D₁ = {fmtFrFixed(stepData.overshootPct, 1)} % (t₁ ={" "}
-                  {fmtFrFixed(stepData.tPeak, 2)} s)
-                </text>
-              </>
-            )}
-
-            <text
-              x={(stepSvg.padL + stepSvg.W - stepSvg.padR) / 2}
-              y={stepSvg.H - 6}
-              textAnchor="middle"
-              className="text-xs fill-slate-700 font-bold"
-            >
-              Temps t (en secondes)
-            </text>
-          </svg>
-        </div>
-      </div>
-
-      {/* =====================================================================
-          3. DIAGRAMMES DE BODE (AXE Y DE GAIN ADAPTATIF & VIRGULES FRANÇAISES)
-         ===================================================================== */}
-      <div
-        style={{
-          backgroundColor: "var(--sim-surface)",
-          borderColor: "var(--sim-border)",
-        }}
-        className="rounded-2xl border p-6 shadow-sm space-y-5"
-      >
-        <div
-          style={{ borderColor: "var(--sim-border)" }}
-          className="flex flex-wrap items-center justify-between gap-2 border-b pb-3"
-        >
-          <h3
-            style={{ color: "var(--sim-text)" }}
-            className="text-sm font-bold flex items-center gap-2"
-          >
-            <TrendingUp
-              style={{ color: "var(--sim-accent)" }}
-              className="w-4 h-4"
-            />
-            <span>Diagrammes de Bode — Analyse Fréquentielle H(jω)</span>
-          </h3>
-          <div className="flex items-center gap-4 text-xs">
-            <span
-              style={{ color: "var(--sim-text-secondary)" }}
-              className="flex items-center gap-1.5 font-semibold"
-            >
-              <span className="w-3 h-0.5 bg-red-600 inline-block" /> Courbe réelle
-            </span>
-            <span
-              style={{ color: "var(--sim-text-muted)" }}
-              className="flex items-center gap-1.5 font-semibold"
-            >
-              <span className="w-3 h-0.5 border-b-2 border-dashed border-slate-500 inline-block" />{" "}
-              Asymptotes ({order === 1 ? "−20 dB/déc" : "−40 dB/déc"})
-            </span>
-          </div>
-        </div>
-
-        {/* SOUS-BLOC 3A : DIAGRAMME DE GAIN */}
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <span
-              style={{ color: "var(--sim-text)" }}
-              className="text-xs font-extrabold tracking-wide"
-            >
-              1. DIAGRAMME DE GAIN : G_dB(ω) = 20·log|H(jω)| (en dB)
-            </span>
-            <span
-              style={{ color: "var(--sim-text-muted)" }}
-              className="text-xs font-mono"
-            >
-              Asymptote BF = {fmtFrFixed(bodeData.kDb, 1)} dB | Pente HF ={" "}
-              {order === 1 ? "−20 dB/déc" : "−40 dB/déc"}
-            </span>
-          </div>
-
-          <div className="schema-canvas rounded-xl bg-slate-50 border border-slate-200 p-4 overflow-x-auto">
-            <svg
-              viewBox={`0 0 ${bodeSvg.W} ${bodeSvg.H}`}
-              className="w-full h-auto overflow-visible"
-            >
-              {bodeSvg.gainTicks.map((gVal) => (
-                <g key={gVal}>
-                  <line
-                    x1={bodeSvg.padL}
-                    y1={bodeSvg.toYG(gVal)}
-                    x2={bodeSvg.W - bodeSvg.padR}
-                    y2={bodeSvg.toYG(gVal)}
-                    stroke="#e2e8f0"
-                    strokeWidth="1"
-                  />
-                  <text
-                    x={bodeSvg.padL - 8}
-                    y={bodeSvg.toYG(gVal) + 4}
-                    textAnchor="end"
-                    className="text-[11px] font-mono fill-slate-700 font-bold"
-                  >
-                    {gVal > 0 ? `+${gVal}` : gVal} dB
-                  </text>
-                </g>
-              ))}
-
-              {bodeData.decadeTicks.map((dt, idx) => {
-                const xPos = bodeSvg.toX(dt.logW);
-                const isCenter = idx === 2;
-                return (
-                  <g key={dt.multiplierLabel}>
-                    <line
-                      x1={xPos}
-                      y1={bodeSvg.padT}
-                      x2={xPos}
-                      y2={bodeSvg.H - bodeSvg.padB}
-                      stroke={isCenter ? "#94a3b8" : "#e2e8f0"}
-                      strokeWidth={isCenter ? "1.5" : "1"}
-                      strokeDasharray={isCenter ? "4 3" : undefined}
-                    />
-                    <text
-                      x={xPos}
-                      y={bodeSvg.H - bodeSvg.padB + 16}
-                      textAnchor="middle"
-                      className={`text-[11px] font-mono ${
-                        isCenter
-                          ? "fill-blue-600 font-extrabold"
-                          : "fill-slate-600 font-semibold"
-                      }`}
-                    >
-                      {dt.w < 10 ? fmtFr(dt.w, 2) : fmtFr(dt.w, 0)} rad/s
-                    </text>
-                    <text
-                      x={xPos}
-                      y={bodeSvg.H - bodeSvg.padB + 30}
-                      textAnchor="middle"
-                      className="text-[10px] fill-slate-500 font-bold"
-                    >
-                      ({dt.multiplierLabel})
-                    </text>
-                  </g>
-                );
-              })}
-
-              <line
-                x1={bodeSvg.padL}
-                y1={bodeSvg.H - bodeSvg.padB}
-                x2={bodeSvg.W - bodeSvg.padR}
-                y2={bodeSvg.H - bodeSvg.padB}
-                stroke="#334155"
-                strokeWidth="1.8"
-              />
-              <line
-                x1={bodeSvg.padL}
-                y1={bodeSvg.H - bodeSvg.padB}
-                x2={bodeSvg.padL}
-                y2={bodeSvg.padT}
-                stroke="#334155"
-                strokeWidth="1.8"
-              />
-
-              <path
-                d={bodeSvg.gainAsympD}
-                fill="none"
-                stroke="#475569"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <path
-                d={bodeSvg.gainRealD}
-                fill="none"
-                stroke="#dc2626"
-                strokeWidth="2.5"
-              />
-            </svg>
-          </div>
-        </div>
-
-        {/* SOUS-BLOC 3B : DIAGRAMME DE PHASE */}
-        <div className="space-y-2 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <span
-              style={{ color: "var(--sim-text)" }}
-              className="text-xs font-extrabold tracking-wide"
-            >
-              2. DIAGRAMME DE PHASE : φ(ω) = arg(H(jω)) (en degrés)
-            </span>
-            <span
-              style={{ color: "var(--sim-text-muted)" }}
-              className="text-xs font-mono"
-            >
-              Déphasage en {order === 1 ? "ω_c : −45°" : "ω₀ : −90°"} (HF →{" "}
-              {order === 1 ? "−90°" : "−180°"})
-            </span>
-          </div>
-
-          <div className="schema-canvas rounded-xl bg-slate-50 border border-slate-200 p-4 overflow-x-auto">
-            <svg
-              viewBox={`0 0 ${bodeSvg.W} ${bodeSvg.H}`}
-              className="w-full h-auto overflow-visible"
-            >
-              {[0, -45, -90, -135, -180].map((deg) => (
-                <g key={deg}>
-                  <line
-                    x1={bodeSvg.padL}
-                    y1={bodeSvg.toYP(deg)}
-                    x2={bodeSvg.W - bodeSvg.padR}
-                    y2={bodeSvg.toYP(deg)}
-                    stroke={
-                      deg === 0 || deg === -90 || deg === -180
-                        ? "#cbd5e1"
-                        : "#e2e8f0"
-                    }
-                    strokeWidth="1"
-                    strokeDasharray="3 3"
-                  />
-                  <text
-                    x={bodeSvg.padL - 8}
-                    y={bodeSvg.toYP(deg) + 4}
-                    textAnchor="end"
-                    className="text-[11px] font-mono fill-slate-700 font-bold"
-                  >
-                    {deg}°
-                  </text>
-                </g>
-              ))}
-
-              {bodeData.decadeTicks.map((dt, idx) => {
-                const xPos = bodeSvg.toX(dt.logW);
-                const isCenter = idx === 2;
-                return (
-                  <g key={dt.multiplierLabel}>
-                    <line
-                      x1={xPos}
-                      y1={bodeSvg.padT}
-                      x2={xPos}
-                      y2={bodeSvg.H - bodeSvg.padB}
-                      stroke={isCenter ? "#94a3b8" : "#e2e8f0"}
-                      strokeWidth={isCenter ? "1.5" : "1"}
-                      strokeDasharray={isCenter ? "4 3" : undefined}
-                    />
-                    <text
-                      x={xPos}
-                      y={bodeSvg.H - bodeSvg.padB + 16}
-                      textAnchor="middle"
-                      className={`text-[11px] font-mono ${
-                        isCenter
-                          ? "fill-blue-600 font-extrabold"
-                          : "fill-slate-600 font-semibold"
-                      }`}
-                    >
-                      {dt.w < 10 ? fmtFr(dt.w, 2) : fmtFr(dt.w, 0)} rad/s
-                    </text>
-                    <text
-                      x={xPos}
-                      y={bodeSvg.H - bodeSvg.padB + 30}
-                      textAnchor="middle"
-                      className="text-[10px] fill-slate-500 font-bold"
-                    >
-                      ({dt.multiplierLabel})
-                    </text>
-                  </g>
-                );
-              })}
-
-              <line
-                x1={bodeSvg.padL}
-                y1={bodeSvg.H - bodeSvg.padB}
-                x2={bodeSvg.W - bodeSvg.padR}
-                y2={bodeSvg.H - bodeSvg.padB}
-                stroke="#334155"
-                strokeWidth="1.8"
-              />
-              <line
-                x1={bodeSvg.padL}
-                y1={bodeSvg.H - bodeSvg.padB}
-                x2={bodeSvg.padL}
-                y2={bodeSvg.padT}
-                stroke="#334155"
-                strokeWidth="1.8"
-              />
-
-              <path
-                d={bodeSvg.phaseAsympD}
-                fill="none"
-                stroke="#475569"
-                strokeWidth="2"
-                strokeDasharray="6 4"
-              />
-              <path
-                d={bodeSvg.phaseRealD}
-                fill="none"
-                stroke="#dc2626"
-                strokeWidth="2.5"
-              />
-
-              <circle
-                cx={bodeSvg.toX(Math.log10(bodeData.wc))}
-                cy={bodeSvg.toYP(order === 1 ? -45 : -90)}
-                r="4.5"
-                fill="#dc2626"
-                stroke="#fff"
-                strokeWidth="1.5"
-              />
-            </svg>
-          </div>
-        </div>
+        <Plot
+          hidden={view !== 0}
+          title="Réponse à un échelon s(t), avec la bande à ±5 %"
+          xRange={[0, data.tMax]}
+          yRange={[0, yTop]}
+          xTicks={Array.from({ length: Math.round(data.tMax / data.tick) + 1 }, (_, i) => ({
+            at: i * data.tick,
+            label: fmt3(i * data.tick),
+          }))}
+          yTicks={[
+            { at: 0, label: "0" },
+            { at: data.final / 2, label: fmt3(data.final / 2) },
+            { at: data.final, label: fmt3(data.final) },
+          ]}
+          xLabel="t (s)"
+          band={[0.95 * data.final, 1.05 * data.final]}
+          curves={[
+            ...(order === 1
+              ? [{ color: GREY, dashed: true, points: [[0, 0], [tau, data.final]] as [number, number][] }]
+              : []),
+            { color: RED, points: data.stepPoints },
+          ]}
+          marks={
+            order === 1
+              ? [
+                  { x: tau, y: 0.632 * data.final, color: RED, label: "τ : 63 %" },
+                  { x: 3 * tau, y: 0.95 * data.final, color: GREEN, label: "3τ : 95 %" },
+                ]
+              : data.overshoot > 0.0005
+                ? [
+                    {
+                      x: data.tPeak,
+                      y: data.final * (1 + data.overshoot),
+                      color: RED,
+                      label: `D₁ = ${fmt(100 * data.overshoot, 1)} %`,
+                    },
+                  ]
+                : []
+          }
+        />
+        <Plot
+          hidden={view !== 1}
+          title={`Gain (dB) et asymptotes : pente −${data.slope} dB par décade après ${wcName}`}
+          xRange={[-2, 2]}
+          yRange={[gainBottom, gainTop]}
+          xTicks={decades}
+          yTicks={gainTicks}
+          xLabel="ω (rad/s), échelle logarithmique"
+          curves={[
+            {
+              color: GREY,
+              dashed: true,
+              points: [
+                [-2, data.db],
+                [0, data.db],
+                [2, data.db - 2 * data.slope],
+              ],
+            },
+            { color: RED, points: data.logs.map((x) => [x, data.gain(x)]) },
+          ]}
+          marks={
+            data.resonance
+              ? [
+                  {
+                    x: Math.log10(data.resonance.w / data.wc),
+                    y: data.resonance.db,
+                    color: RED,
+                    label: "résonance",
+                    dropLine: false,
+                  },
+                ]
+              : []
+          }
+        />
+        <Plot
+          hidden={view !== 2}
+          title="Phase (degrés)"
+          xRange={[-2, 2]}
+          yRange={[floor - 10, 10]}
+          xTicks={decades}
+          yTicks={(order === 1 ? [0, -45, -90] : [0, -90, -180]).map((p) => ({ at: p, label: `${fmt(p)}°` }))}
+          xLabel="ω (rad/s), échelle logarithmique"
+          curves={[
+            {
+              color: GREY,
+              dashed: true,
+              points: [
+                [-2, 0],
+                [0, 0],
+                [0, floor],
+                [2, floor],
+              ],
+            },
+            { color: RED, points: data.logs.map((x) => [x, data.phase(x)]) },
+          ]}
+          marks={[{ x: 0, y: floor / 2, color: RED, label: `${wcName} : ${fmt(floor / 2)}°` }]}
+        />
+        <p className="max-lg:hidden text-xs text-slate-600 dark:text-slate-400">
+          Traits pleins rouges : courbes réelles. Tirets gris : asymptotes{order === 1 ? " et tangente à l'origine" : ""}.
+        </p>
       </div>
     </div>
   );

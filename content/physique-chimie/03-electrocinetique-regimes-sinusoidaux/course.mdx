@@ -57,7 +57,7 @@ $$\tau\frac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = E \quad \text{avec} \quad \tau =
 ### Circuit RL série (Premier ordre)
 Lors de l'établissement du courant ($i(0) = 0$) sous un échelon de tension $E$, la loi des mailles $R\,i + L\frac{\mathrm{d}i}{\mathrm{d}t} = E$ conduit à une constante de temps **$\tau = \frac{L}{R}$**, soit $i(t) = \frac{E}{R}\left(1 - e^{-\frac{t}{\tau}}\right)$ et une tension aux bornes de la bobine $u_L(t) = E\,e^{-\frac{t}{\tau}}$.
 
-<CriticalFormula title="Démonstrations exigibles : Énergie stockée dans un condensateur et une bobine">
+<CriticalFormula title="Démonstrations à savoir refaire : Énergie stockée dans un condensateur et une bobine">
 * **Condensateur** : La puissance reçue est $\mathcal{P}_C = u_C\,i = u_C\,C\frac{\mathrm{d}u_C}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}C\,u_C^2\right)$. Par intégration depuis l'état déchargé, l'énergie électrostatique stockée vaut :
 $$E_C = \frac{1}{2}C\,u_C^2 = \frac{1}{2}\frac{q^2}{C}$$
 * **Bobine** : La puissance reçue est $\mathcal{P}_L = u_L\,i = L\frac{\mathrm{d}i}{\mathrm{d}t}\,i = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}L\,i^2\right)$. L'énergie magnétique stockée vaut :
@@ -81,6 +81,8 @@ Comme en mécanique, trois régimes transitoires existent selon la valeur de $Q$
 | Masse $m$ (inertie cinétique) | Inductance $L$ (inertie magnétique) |
 | Raideur du ressort $k$ | Inverse de la capacité $\frac{1}{C}$ |
 | Coefficient de frottement visqueux $h$ | Résistance électrique $R$ |
+
+<SchemaPlaceholder src="/images/physique-chimie/regimes-transitoires.svg" alt="Charge et décharge d'un condensateur, réponse d'un circuit RLC selon Q" caption="Figure 3.1 — Régimes transitoires d'un circuit RC et d'un circuit RLC série." />
 
 ---
 
@@ -115,7 +117,7 @@ Pour minimiser ces pertes lors du transport d'une puissance $P$ fixée, il faut 
 ### Résonance de courant dans un circuit RLC série
 Dans un circuit RLC série alimenté par un générateur sinusoïdal de tension d'amplitude $E_m$, l'impédance complexe totale vaut $\underline{Z} = R + j\left(L\omega - \frac{1}{C\omega}\right) = R\left[1 + jQ\left(\frac{\omega}{\omega_0} - \frac{\omega_0}{\omega}\right)\right]$.
 
-<SchemaPlaceholder alt="Courbe en cloche de résonance en intensité Im(omega) ou d'amplitude URm(omega) d'un circuit RLC série avec bande passante à Im,max / racine de 2 autour de omega0" caption="Figure 3.1 : Phénomène de résonance de courant (et de tension aux bornes de R) dans un circuit RLC série pour deux facteurs de qualité Q." src="/images/physique-chimie/resonance-courant-rlc.png"/>
+<SchemaPlaceholder alt="Courbe en cloche de résonance en intensité Im(omega) ou d'amplitude URm(omega) d'un circuit RLC série avec bande passante à Im,max / racine de 2 autour de omega0" caption="Figure 3.2 — Phénomène de résonance de courant (et de tension aux bornes de R) dans un circuit RLC série pour deux facteurs de qualité Q." src="/images/physique-chimie/resonance-courant-rlc.png"/>
 
 <CriticalFormula title="Résonance de courant et Bande passante à -3 dB">
 L'amplitude du courant $I_m(\omega)$ (et celle de la tension aux bornes de la résistance $U_{Rm}(\omega) = R\,I_m(\omega)$) s'écrit :

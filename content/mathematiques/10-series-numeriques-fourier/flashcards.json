@@ -1,26 +1,99 @@
 [
   {
     "id": "math-10-fc-01",
-    "category": "Séries numériques",
-    "question": "Quelle est la nature de la série harmonique $\\sum_{n\\ge 1}\\frac{1}{n}$ et de la série harmonique alternée $\\sum_{n\\ge 1}\\frac{(-1)^{n-1}}{n}$ ?",
-    "answer": "- $\\sum_{n\\ge 1}\\frac{1}{n}$ diverge (série de Riemann avec $\\alpha = 1 \\le 1$).\n- $\\sum_{n\\ge 1}\\frac{(-1)^{n-1}}{n}$ converge d'après le critère spécial des séries alternées (car $1/n$ décroît vers $0$) et sa somme vaut $\\ln(2)$."
+    "category": "Théorème",
+    "front": "Quelle est la nature de la série harmonique $\\sum_{n\\ge 1}\\frac{1}{n}$ et de la série harmonique alternée $\\sum_{n\\ge 1}\\frac{(-1)^{n-1}}{n}$ ?",
+    "back": "- $\\sum_{n\\ge 1}\\frac{1}{n}$ diverge (série de Riemann avec $\\alpha = 1 \\le 1$).\n- $\\sum_{n\\ge 1}\\frac{(-1)^{n-1}}{n}$ converge d'après le critère spécial des séries alternées (car $1/n$ décroît vers $0$) et sa somme vaut $\\ln(2)$."
   },
   {
     "id": "math-10-fc-02",
-    "category": "Séries de Fourier",
-    "question": "Que vaut la somme de la série de Fourier d'une fonction $\\mathcal{C}^1$ par morceaux en un point de discontinuité $t_0$ (Théorème de Dirichlet) ?",
-    "answer": "D'après le théorème de Dirichlet, en un point de saut $t_0$, la série de Fourier converge vers la moyenne arithmétique des limites à droite et à gauche :\n$$S_f(t_0) = \\frac{f(t_0^+) + f(t_0^-)}{2}$$"
+    "category": "Formule Critique",
+    "front": "Que vaut la somme de la série de Fourier d'une fonction $\\mathcal{C}^1$ par morceaux en un point de discontinuité $t_0$ (Théorème de Dirichlet) ?",
+    "back": "D'après le théorème de Dirichlet, en un point de saut $t_0$, la série de Fourier converge vers la moyenne arithmétique des limites à droite et à gauche :\n$$S_f(t_0) = \\frac{f(t_0^+) + f(t_0^-)}{2}$$"
   },
   {
     "id": "math-10-fc-03",
-    "category": "Séries de Fourier",
-    "question": "Dans un sujet de concours, à quel moment utilise-t-on le théorème de Dirichlet et à quel moment utilise-t-on la formule de Parseval pour calculer la somme d'une série numérique ?",
-    "answer": "- Si les coefficients de Fourier sont en $1/n$ (ou $1/n^2$) et qu'on cherche la somme $\\sum \\frac{1}{n^2}$, on évalue la série en un point particulier $t_0$ via **Dirichlet** (si $a_n \\propto 1/n^2$) ou on élève au carré via **Parseval** (si $b_n \\propto 1/n$, alors $b_n^2 \\propto 1/n^2$)."
+    "category": "Formule Critique",
+    "front": "Dans un sujet de concours, à quel moment utilise-t-on le théorème de Dirichlet et à quel moment utilise-t-on la formule de Parseval pour calculer la somme d'une série numérique ?",
+    "back": "- Si les coefficients de Fourier sont en $1/n$ (ou $1/n^2$) et qu'on cherche la somme $\\sum \\frac{1}{n^2}$, on évalue la série en un point particulier $t_0$ via **Dirichlet** (si $a_n \\propto 1/n^2$) ou on élève au carré via **Parseval** (si $b_n \\propto 1/n$, alors $b_n^2 \\propto 1/n^2$)."
   },
   {
     "id": "math-10-fc-04",
-    "category": "Interprétation physique",
-    "question": "Que représentent physiquement $a_0$ et le membre de gauche $\\frac{1}{T}\\int_0^T f(t)^2\\,\\mathrm{d}t$ de l'égalité de Parseval pour une tension électrique périodique $u(t)$ ?",
-    "answer": "$a_0 = \\langle u \\rangle$ est la composante continue (valeur moyenne) du signal, et $\\sqrt{\\frac{1}{T}\\int_0^T u(t)^2\\,\\mathrm{d}t} = U_{\\text{eff}} = \\sqrt{a_0^2 + \\sum_{n=1}^{+\\infty} \\frac{a_n^2 + b_n^2}{2}}$ est la **valeur efficace (RMS)** de la tension."
+    "category": "Définition",
+    "front": "Que représentent physiquement $a_0$ et le membre de gauche $\\frac{1}{T}\\int_0^T f(t)^2\\,\\mathrm{d}t$ de l'égalité de Parseval pour une tension électrique périodique $u(t)$ ?",
+    "back": "$a_0 = \\langle u \\rangle$ est la composante continue (valeur moyenne) du signal, et $\\sqrt{\\frac{1}{T}\\int_0^T u(t)^2\\,\\mathrm{d}t} = U_{\\text{eff}} = \\sqrt{a_0^2 + \\sum_{n=1}^{+\\infty} \\frac{a_n^2 + b_n^2}{2}}$ est la **valeur efficace (RMS)** de la tension."
+  },
+  {
+    "id": "fc-math-10-05",
+    "category": "Définition",
+    "front": "Que veut dire « la série $\\sum u_n$ converge » ?",
+    "back": "La suite des sommes partielles $S_N = \\sum_{n=0}^{N}u_n$ a une limite finie.",
+    "formula": "$\\sum_{n=0}^{+\\infty}u_n = \\lim_{N \\to +\\infty}S_N$"
+  },
+  {
+    "id": "fc-math-10-06",
+    "category": "Piège Classique",
+    "front": "Si $u_n \\to 0$, la série $\\sum u_n$ converge-t-elle ?",
+    "back": "Pas forcément : $\\sum\\frac{1}{n}$ diverge. En revanche, si $u_n$ ne tend pas vers $0$, la série diverge."
+  },
+  {
+    "id": "fc-math-10-07",
+    "category": "Formule Critique",
+    "front": "Série de Riemann $\\sum\\frac{1}{n^\\alpha}$",
+    "back": "Condition de convergence.",
+    "formula": "Converge si et seulement si $\\alpha > 1$"
+  },
+  {
+    "id": "fc-math-10-08",
+    "category": "Méthode",
+    "front": "Règle de d'Alembert",
+    "back": "Pour $u_n > 0$, on calcule $\\ell = \\lim\\frac{u_{n+1}}{u_n}$. Si $\\ell < 1$, la série converge ; si $\\ell > 1$, elle diverge ; si $\\ell = 1$, on ne sait pas.",
+    "tip": "Utile avec des factorielles ou des puissances $a^n$."
+  },
+  {
+    "id": "fc-math-10-09",
+    "category": "Théorème",
+    "front": "Critère des équivalents pour les séries",
+    "back": "Si $u_n \\sim v_n$ et si les termes sont positifs, alors $\\sum u_n$ et $\\sum v_n$ sont de même nature."
+  },
+  {
+    "id": "fc-math-10-10",
+    "category": "Théorème",
+    "front": "Convergence absolue",
+    "back": "Si $\\sum|u_n|$ converge, alors $\\sum u_n$ converge. La réciproque est fausse."
+  },
+  {
+    "id": "fc-math-10-11",
+    "category": "Théorème",
+    "front": "Critère spécial des séries alternées",
+    "back": "$\\sum(-1)^n a_n$ converge si $(a_n)$ est décroissante et tend vers $0$.",
+    "tip": "Exemple : $\\sum\\frac{(-1)^n}{n}$ converge."
+  },
+  {
+    "id": "fc-math-10-12",
+    "category": "Formule Critique",
+    "front": "Série exponentielle",
+    "back": "Pour tout réel $x$.",
+    "formula": "$\\sum_{n=0}^{+\\infty}\\frac{x^n}{n!} = e^x$"
+  },
+  {
+    "id": "fc-math-10-13",
+    "category": "Formule Critique",
+    "front": "Coefficients de Fourier d'une fonction de période $T$",
+    "back": "Avec $\\omega = \\frac{2\\pi}{T}$ et $n \\ge 1$.",
+    "formula": "$a_0 = \\frac{1}{T}\\int_0^T f$, $a_n = \\frac{2}{T}\\int_0^T f(t)\\cos(n\\omega t)\\,\\mathrm{d}t$, $b_n = \\frac{2}{T}\\int_0^T f(t)\\sin(n\\omega t)\\,\\mathrm{d}t$"
+  },
+  {
+    "id": "fc-math-10-14",
+    "category": "Formule Critique",
+    "front": "Formule de Parseval",
+    "back": "Lien entre un signal et ses harmoniques.",
+    "formula": "$\\frac{1}{T}\\int_0^T f^2(t)\\,\\mathrm{d}t = a_0^2 + \\frac{1}{2}\\sum_{n=1}^{+\\infty}(a_n^2 + b_n^2)$"
+  },
+  {
+    "id": "fc-math-10-15",
+    "category": "Méthode",
+    "front": "Comment gagne-t-on du temps dans le calcul des coefficients de Fourier ?",
+    "back": "On cherche d'abord une parité : paire, $b_n = 0$ ; impaire, $a_n = 0$. Puis on intègre sur une demi-période en doublant."
   }
 ]

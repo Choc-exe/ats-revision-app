@@ -1,0 +1,55 @@
+## Exercice 1 — Base et coordonnées
+
+Soit $u = (1, 1, 0)$, $v = (0, 1, 1)$ et $w = (1, 0, 1)$ dans $\mathbb{R}^3$.
+1. Montrer que $(u, v, w)$ est une base de $\mathbb{R}^3$.
+2. Donner les coordonnées de $(2, 3, 5)$ dans cette base.
+
+<DsSolution title="Corrigé">
+
+1. $\det(u, v, w) = \begin{vmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{vmatrix} = 1(1 - 0) - 0 + 1(1 - 0) = 2 \neq 0$. La famille est libre et compte trois vecteurs en dimension $3$ : c'est une base.
+2. $a + c = 2$, $a + b = 3$ et $b + c = 5$. La somme donne $a + b + c = 5$, donc $b = 3$, $c = 2$ et $a = 0$. Les coordonnées sont $(0, 3, 2)$.
+
+</DsSolution>
+
+## Exercice 2 — Sous-espaces supplémentaires
+
+Soit $F = \{(x, y, z) \in \mathbb{R}^3,\ x + y + z = 0\}$ et $G = \mathrm{Vect}\big((1, 1, 1)\big)$.
+1. Donner une base de $F$.
+2. Montrer que $\mathbb{R}^3 = F \oplus G$.
+3. Déterminer la matrice du projecteur sur $F$ parallèlement à $G$.
+
+<DsSolution title="Corrigé">
+
+1. $z = -x - y$ : $(x, y, z) = x(1, 0, -1) + y(0, 1, -1)$. Une base est $\big((1, 0, -1), (0, 1, -1)\big)$, donc $\dim F = 2$.
+2. Si $(t, t, t) \in F$, alors $3t = 0$ : $F \cap G = \{0\}$. De plus, $\dim F + \dim G = 3$. Donc $\mathbb{R}^3 = F \oplus G$.
+3. On écrit $(x, y, z) = f + t(1, 1, 1)$ avec $f \in F$ : la somme des coordonnées donne $t = \frac{x+y+z}{3}$. Donc $p(x, y, z) = (x - t, y - t, z - t)$ et la matrice est $\frac{1}{3}\begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}$.
+
+</DsSolution>
+
+## Exercice 3 — Noyau et image
+
+Soit $f : \mathbb{R}^3 \to \mathbb{R}^3$ de matrice $A = \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$ dans la base canonique.
+1. Déterminer le noyau de $f$.
+2. En déduire son rang, puis une base et une équation de son image.
+
+<DsSolution title="Corrigé">
+
+1. $x + y + 2z = 0$, $y + z = 0$, $x + z = 0$ : $y = -z$ et $x = -z$ (la première équation est vérifiée). $\ker f = \mathrm{Vect}\big((1, 1, -1)\big)$.
+2. $\mathrm{rg}(f) = 3 - 1 = 2$. Une base de l'image est formée des deux premières colonnes : $(1, 0, 1)$ et $(1, 1, 0)$. Un vecteur normal est leur produit vectoriel : $(-1, 1, 1)$. Donc $\mathrm{Im} f : -x + y + z = 0$. Contrôle avec la troisième colonne : $-2 + 1 + 1 = 0$.
+
+</DsSolution>
+
+## Exercice 4 — Polynômes
+
+Dans $\mathbb{R}_2[X]$, soit $\varphi(P) = P - (X+1)P'$.
+1. Montrer que $\varphi$ est un endomorphisme de $\mathbb{R}_2[X]$.
+2. Écrire sa matrice dans la base $(1, X, X^2)$.
+3. Déterminer son noyau.
+
+<DsSolution title="Corrigé">
+
+1. La dérivation et la multiplication par $X+1$ sont linéaires, donc $\varphi$ aussi. Si $\deg P \le 2$, alors $\deg\big((X+1)P'\big) \le 2$, donc $\varphi(P) \in \mathbb{R}_2[X]$.
+2. $\varphi(1) = 1$, $\varphi(X) = X - (X+1) = -1$, $\varphi(X^2) = X^2 - 2X(X+1) = -X^2 - 2X$. Matrice : $\begin{pmatrix} 1 & -1 & 0 \\ 0 & 0 & -2 \\ 0 & 0 & -1 \end{pmatrix}$.
+3. Pour $P = a + bX + cX^2$ : $a - b = 0$ et $c = 0$. $\ker\varphi = \mathrm{Vect}(1 + X)$.
+
+</DsSolution>

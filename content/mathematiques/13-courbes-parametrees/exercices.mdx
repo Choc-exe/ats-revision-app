@@ -1,0 +1,58 @@
+## Exercice 1 — Lecture directe
+
+Soit $\Gamma : x(t) = 2t$, $y(t) = 4t - t^2$ avec $t \in [0, 4]$ (tir d'une balle).
+1. Donner l'équation cartésienne de $\Gamma$.
+2. En quel point la tangente est-elle horizontale ?
+3. Donner la norme du vecteur vitesse au départ.
+
+<DsSolution title="Corrigé">
+
+1. $t = \frac{x}{2}$, donc $y = 2x - \frac{x^2}{4}$ avec $x \in [0, 8]$ : c'est une parabole.
+2. $y'(t) = 4 - 2t = 0$ pour $t = 2$, et $x'(2) = 2 \neq 0$. Le point est $(4, 4)$, le sommet.
+3. $\vec{v}(0) = (2, 4)$, de norme $\sqrt{20} = 2\sqrt{5}$.
+
+</DsSolution>
+
+## Exercice 2 — Courbe à point double
+
+Étudier et tracer $\Gamma : x(t) = t^2 - 1$, $y(t) = t(t^2 - 3)$.
+
+<DsSolution title="Corrigé">
+
+$x$ est paire et $y$ est impaire : symétrie par rapport à $(Ox)$. On étudie pour $t \ge 0$.
+
+$x'(t) = 2t \ge 0$. $y'(t) = 3t^2 - 3$ : $y$ décroît sur $[0, 1]$ de $0$ à $-2$, puis croît vers $+\infty$.
+* $t = 0$ : point $(-1, 0)$, $x' = 0$ et $y' = -3$, tangente verticale.
+* $t = 1$ : point $(0, -2)$, tangente horizontale.
+* $t = \sqrt{3}$ : point $(2, 0)$, atteint aussi pour $t = -\sqrt{3}$ : point double. Pentes $\pm\frac{6}{2\sqrt{3}} = \pm\sqrt{3}$.
+* Quand $t \to +\infty$ : $\frac{y}{x} \sim t \to +\infty$, branche parabolique de direction $(Oy)$.
+
+La courbe forme une boucle entre $(-1, 0)$ et $(2, 0)$, puis deux branches qui montent et descendent.
+
+</DsSolution>
+
+## Exercice 3 — Point stationnaire
+
+Soit $\Gamma : x(t) = t^2$, $y(t) = t^2 + t^3$.
+1. Trouver le point stationnaire et la tangente en ce point.
+2. Préciser la position de la courbe par rapport à cette tangente.
+
+<DsSolution title="Corrigé">
+
+1. $x' = 2t$ et $y' = 2t + 3t^2$ s'annulent ensemble en $t = 0$ : c'est l'origine. $\vec{f}\,''(0) = (2, 2)$ : la tangente est la droite $y = x$.
+2. $y - x = t^3$ : la courbe est au-dessus de $y = x$ pour $t > 0$ et au-dessous pour $t < 0$. Comme $x \ge 0$ des deux côtés, elle revient en arrière à l'origine en traversant sa tangente : c'est un point de rebroussement.
+
+</DsSolution>
+
+## Exercice 4 — Mouvement en coordonnées polaires
+
+Un point se déplace suivant $r(t) = a\,e^{-t}$ et $\theta(t) = t$.
+1. Exprimer $\overrightarrow{OM}$, puis $\vec{v}$, dans la base $(\vec{u}_r, \vec{u}_\theta)$.
+2. Montrer que l'angle entre $\vec{v}$ et $\vec{u}_r$ est constant.
+
+<DsSolution title="Corrigé">
+
+1. $\overrightarrow{OM} = r\,\vec{u}_r$, donc $\vec{v} = r'\,\vec{u}_r + r\,\theta'\,\vec{u}_\theta = a\,e^{-t}(-\vec{u}_r + \vec{u}_\theta)$.
+2. Le vecteur $-\vec{u}_r + \vec{u}_\theta$ fait un angle de $\frac{3\pi}{4}$ avec $\vec{u}_r$, quel que soit $t$. La courbe est une spirale logarithmique.
+
+</DsSolution>

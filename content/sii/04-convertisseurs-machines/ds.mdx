@@ -1,0 +1,57 @@
+---
+title: "Devoir — Motorisation d'une trottinette électrique"
+duration: "1h15"
+points: 20
+---
+
+Une trottinette est entraînée par un moteur à courant continu à aimants permanents, alimenté par une batterie de tension $U_b = 36\ \text{V}$ à travers un hacheur quatre quadrants. $R = 0{,}20\ \Omega$ et $K = 0{,}10\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$.
+
+## Partie I — Moteur en régime établi (8 points)
+
+Sur le plat, la trottinette roule à vitesse constante. Le moteur tourne à $200\ \text{rad}\cdot\text{s}^{-1}$ et fournit un couple électromagnétique de $1{,}0\ \text{N}\cdot\text{m}$.
+
+1. **(2 pts)** Calculer le courant et la force électromotrice.
+2. **(2 pts)** Calculer la tension moyenne nécessaire et le rapport cyclique du hacheur, commandé de façon bipolaire.
+3. **(2 pts)** Faire le bilan des puissances du moteur et calculer son rendement, en négligeant les pertes mécaniques.
+4. **(2 pts)** Quelle est la vitesse maximale du moteur pour ce couple ?
+
+<DsSolution title="Corrigé de la partie I" points="8 pts">
+
+1. $I = \frac{C}{K} = 10\ \text{A}$ et $E = K\Omega = 20\ \text{V}$.
+2. $U = E + RI = 22\ \text{V}$. $(2\alpha - 1) \times 36 = 22$, donc $\alpha = \frac{1}{2}\left(1 + \frac{22}{36}\right) \approx 0{,}81$.
+3. Absorbée : $22 \times 10 = 220\ \text{W}$. Pertes Joule : $0{,}20 \times 100 = 20\ \text{W}$. Utile : $200\ \text{W}$. $\eta = \frac{200}{220} \approx 0{,}91$.
+4. La tension est au plus $36\ \text{V}$ : $E = 36 - 2 = 34\ \text{V}$, donc $\Omega_{\max} = 340\ \text{rad}\cdot\text{s}^{-1}$.
+
+</DsSolution>
+
+## Partie II — Freinage récupératif (6 points)
+
+Dans une descente, le moteur retient la trottinette : $\Omega = 200\ \text{rad}\cdot\text{s}^{-1}$ et $C_{em} = -1{,}5\ \text{N}\cdot\text{m}$.
+
+1. **(2 pts)** Dans quel quadrant travaille-t-on ? Calculer le courant.
+2. **(2 pts)** Calculer la tension moyenne et la puissance rendue à la batterie, hacheur supposé parfait.
+3. **(2 pts)** La descente dure $2{,}0\ \text{min}$. Quelle énergie est récupérée, en Wh ? Comparer à une batterie de $280\ \text{Wh}$.
+
+<DsSolution title="Corrigé de la partie II" points="6 pts">
+
+1. Vitesse positive, couple négatif : freinage (génératrice). $I = \frac{-1{,}5}{0{,}10} = -15\ \text{A}$.
+2. $U = 20 - 0{,}20 \times 15 = 17\ \text{V}$. $P = UI = -255\ \text{W}$ : le moteur rend $255\ \text{W}$.
+3. $255 \times \frac{2}{60} = 8{,}5\ \text{Wh}$, soit environ $3\,\%$ de la batterie.
+
+</DsSolution>
+
+## Partie III — Ondulation du courant (6 points)
+
+On remplace le hacheur par un hacheur série, à la fréquence $f = 20\ \text{kHz}$. L'inductance du moteur est $L = 0{,}15\ \text{mH}$.
+
+1. **(3 pts)** Tracer $u(t)$ et $i(t)$ en conduction continue. Établir $\Delta i = \frac{\alpha(1-\alpha)U_b}{Lf}$ en négligeant $R$.
+2. **(2 pts)** Calculer l'ondulation maximale.
+3. **(1 pt)** Citer deux moyens de la réduire.
+
+<DsSolution title="Corrigé de la partie III" points="6 pts">
+
+1. Sur $[0, \alpha T]$ : $u = U_b$, $L\frac{\mathrm{d}i}{\mathrm{d}t} = U_b - E$ avec $E = \langle u\rangle = \alpha U_b$. Le courant monte de $\Delta i = \frac{(1-\alpha)U_b}{L} \times \alpha T$. Sur $[\alpha T, T]$, $u = 0$ : il redescend de la même quantité.
+2. Pour $\alpha = \frac{1}{2}$ : $\Delta i_{\max} = \frac{36}{4 \times 0{,}15 \times 10^{-3} \times 20 \times 10^3} = \frac{36}{12} = 3{,}0\ \text{A}$.
+3. Augmenter la fréquence de découpage ou ajouter une bobine de lissage.
+
+</DsSolution>

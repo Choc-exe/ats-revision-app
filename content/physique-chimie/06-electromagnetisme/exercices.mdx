@@ -1,0 +1,59 @@
+## Exercice 1 — Condensateur plan
+
+Un condensateur plan a des armatures de surface $S = 0{,}020\ \text{m}^2$ séparées par un film plastique d'épaisseur $e = 20\ \mu\text{m}$, avec $\varepsilon = \varepsilon_0\varepsilon_r = 2{,}0 \times 10^{-11}\ \text{F}\cdot\text{m}^{-1}$.
+1. Calculer sa capacité.
+2. Le film supporte un champ de $1{,}0 \times 10^8\ \text{V}\cdot\text{m}^{-1}$. Quelle tension maximale peut-on appliquer ?
+3. Quelle énergie maximale peut-il stocker ?
+
+<DsSolution title="Corrigé">
+
+1. $C = \frac{\varepsilon S}{e} = \frac{2{,}0 \times 10^{-11} \times 0{,}020}{20 \times 10^{-6}} = 2{,}0 \times 10^{-8}\ \text{F} = 20\ \text{nF}$.
+2. $U_{\max} = E_{\max}e = 10^8 \times 20 \times 10^{-6} = 2{,}0\ \text{kV}$.
+3. $W = \frac{1}{2}CU^2 = \frac{1}{2} \times 2{,}0 \times 10^{-8} \times 4{,}0 \times 10^6 = 40\ \text{mJ}$.
+
+</DsSolution>
+
+## Exercice 2 — Solénoïde
+
+Un solénoïde long a $N = 1000$ spires sur $\ell = 50\ \text{cm}$, de section $s = 10\ \text{cm}^2$, parcourues par $I = 2{,}0\ \text{A}$.
+1. Montrer que le champ intérieur est $B = \mu_0nI$, en admettant qu'il est nul à l'extérieur. Le calculer.
+2. Calculer l'inductance propre du solénoïde.
+3. Calculer l'énergie magnétique stockée.
+
+<DsSolution title="Corrigé">
+
+1. Invariances et symétries : $\vec{B} = B(r)\vec{u}_z$. Contour d'Ampère rectangulaire, avec un côté de longueur $a$ à l'intérieur et l'autre à l'extérieur : $Ba = \mu_0(na)I$. Le champ est uniforme : $B = 4\pi \times 10^{-7} \times 2000 \times 2{,}0 \approx 5{,}0\ \text{mT}$.
+2. $\Phi = NBs = \mu_0\frac{N^2s}{\ell}I$, donc $L = \mu_0\frac{N^2s}{\ell} = 4\pi \times 10^{-7} \times \frac{10^6 \times 10^{-3}}{0{,}50} \approx 2{,}5\ \text{mH}$.
+3. $W = \frac{1}{2}LI^2 \approx 5{,}0\ \text{mJ}$.
+
+</DsSolution>
+
+## Exercice 3 — Alternateur
+
+Une bobine plate de $N = 100$ spires de surface $S = 100\ \text{cm}^2$ tourne à la vitesse angulaire $\omega$ autour d'un axe perpendiculaire à un champ uniforme $B = 0{,}20\ \text{T}$.
+1. Exprimer le flux à travers la bobine, puis la f.é.m. induite.
+2. Calculer l'amplitude de la f.é.m. à $3000$ tours par minute.
+3. La bobine alimente une résistance. Pourquoi faut-il fournir un couple pour maintenir la rotation ?
+
+<DsSolution title="Corrigé">
+
+1. $\Phi(t) = NBS\cos(\omega t)$, donc $e(t) = -\frac{\mathrm{d}\Phi}{\mathrm{d}t} = NBS\omega\sin(\omega t)$.
+2. $\omega = 2\pi \times 50 = 314\ \text{rad}\cdot\text{s}^{-1}$. $E_m = 100 \times 0{,}20 \times 10^{-2} \times 314 \approx 63\ \text{V}$.
+3. Le courant induit crée un couple de Laplace qui s'oppose à la rotation (loi de Lenz). La puissance mécanique fournie est convertie en puissance électrique.
+
+</DsSolution>
+
+## Exercice 4 — Freinage par induction
+
+Un cadre carré de côté $a = 10\ \text{cm}$, de masse $m = 20\ \text{g}$ et de résistance $R = 2{,}0\ \text{m}\Omega$ se déplace à la vitesse $v_0$ dans une zone sans champ. Il entre dans une zone où règne un champ uniforme $B = 0{,}20\ \text{T}$ perpendiculaire à son plan.
+1. Exprimer le courant induit pendant l'entrée, puis la force qui s'exerce sur le cadre.
+2. Établir l'équation du mouvement et la distance caractéristique de freinage.
+3. Que se passe-t-il quand le cadre est entièrement dans le champ ?
+
+<DsSolution title="Corrigé">
+
+1. $|\Phi| = Bax$, donc $|e| = Bav$ et $|i| = \frac{Bav}{R}$. La force de Laplace freine le cadre : $F = -\frac{B^2a^2}{R}v$.
+2. $m\frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{B^2a^2}{R}\frac{\mathrm{d}x}{\mathrm{d}t}$, donc $v = v_0 - \frac{B^2a^2}{mR}x$. Le cadre s'arrêterait après $d = \frac{mRv_0}{B^2a^2} = \frac{4{,}0 \times 10^{-5}}{4{,}0 \times 10^{-4}}v_0 = 0{,}10\,v_0$ (avec $d$ en mètres et $v_0$ en $\text{m}\cdot\text{s}^{-1}$).
+3. Si $v_0 > 1\ \text{m}\cdot\text{s}^{-1}$, il entre complètement. Le flux devient constant : plus de courant ni de freinage, sa vitesse reste $v_0 - 1$.
+
+</DsSolution>

@@ -16,7 +16,6 @@ import {
   ChevronRight,
   GraduationCap,
   LayoutDashboard,
-  Trophy,
   Activity,
   Menu,
   X,
@@ -27,6 +26,10 @@ import {
   Languages,
   Presentation,
   ChevronsUpDown,
+  FileDown,
+  Landmark,
+  Layers,
+  Timer,
 } from "lucide-react";
 
 const SUBJECT_ICONS: Record<string, React.ReactNode> = {
@@ -37,6 +40,18 @@ const SUBJECT_ICONS: Record<string, React.ReactNode> = {
   "francais-philosophie": <BookMarked className="w-4 h-4" />,
   anglais: <Languages className="w-4 h-4" />,
 };
+
+const TOOL_LINKS = [
+  { href: "/", label: "Accueil", Icon: LayoutDashboard },
+  { href: "/cartes-du-jour", label: "Cartes du jour", Icon: Layers },
+  { href: "/carnet-erreurs", label: "Carnet d'erreurs", Icon: Brain },
+  { href: "/examen", label: "Test chronométré", Icon: Timer },
+  { href: "/kholle", label: "Khôlles", Icon: Presentation },
+  { href: "/annales", label: "Annales", Icon: Landmark },
+  { href: "/formulaires", label: "Formulaires", Icon: FileDown },
+  { href: "/simulateur-bode", label: "Simulateur de Bode", Icon: Activity },
+  { href: "/simulateur-fourier", label: "Fourier et Newton", Icon: Waves },
+];
 
 const MIN_WIDTH = 240;
 const DEFAULT_WIDTH = 288; // w-72
@@ -394,209 +409,28 @@ export default function Sidebar() {
             <SearchModal />
           )}
 
-          <Link
-            href="/"
-            title="Tableau de bord"
-            className={`flex items-center rounded-lg text-xs transition-colors ${
-              isCollapsed && !mobileOpen
-                ? "justify-center p-2.5"
-                : "gap-2.5 px-3 py-2"
-            } ${
-              pathname === "/"
-                ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300 font-bold border border-blue-200/70 dark:border-sky-800/60"
-                : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
-            }`}
-          >
-            <LayoutDashboard
-              className={`w-4 h-4 shrink-0 ${
-                pathname === "/"
-                  ? "text-blue-600 dark:text-sky-400"
-                  : "text-blue-600/80 dark:text-sky-400/80"
-              }`}
-            />
-            {(!isCollapsed || mobileOpen) && (
-              <span className="truncate">Tableau de bord</span>
-            )}
-          </Link>
-
-          <Link
-            href="/examen"
-            title="Mode Examen Blanc / Colle"
-            className={`flex items-center rounded-lg text-xs transition-colors ${
-              isCollapsed && !mobileOpen
-                ? "justify-center p-2.5"
-                : "justify-between px-3 py-2"
-            } ${
-              pathname.startsWith("/examen")
-                ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300 font-bold border border-blue-200/70 dark:border-sky-800/60"
-                : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
-            }`}
-          >
-            <span className="flex items-center gap-2.5 min-w-0">
-              <Trophy
-                className={`w-4 h-4 shrink-0 ${
-                  pathname.startsWith("/examen")
-                    ? "text-blue-600 dark:text-sky-400"
-                    : "text-blue-600/80 dark:text-sky-400/80"
-                }`}
-              />
-              {(!isCollapsed || mobileOpen) && (
-                <span className="truncate">Mode Examen Blanc / Colle</span>
-              )}
-            </span>
-            {(!isCollapsed || mobileOpen) && (
-              <span
-                className={`px-1.5 py-0.5 text-[10px] font-bold rounded shrink-0 ${
-                  pathname.startsWith("/examen")
-                    ? "bg-blue-100 text-blue-800 dark:bg-sky-900/70 dark:text-sky-300"
-                    : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+          {TOOL_LINKS.map(({ href, label, Icon }) => {
+            const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            const isMini = isCollapsed && !mobileOpen;
+            return (
+              <Link
+                key={href}
+                href={href}
+                title={label}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center rounded-lg text-sm lg:text-xs transition-colors ${
+                  isMini ? "justify-center p-2.5" : "gap-2.5 px-3 py-1.5"
+                } ${
+                  isActive
+                    ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300 font-bold"
+                    : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
                 }`}
               >
-                Chrono
-              </span>
-            )}
-          </Link>
-
-          <Link
-         href="/kholle"
-         title="Planches de Khôlle & Problèmes Écrits"
-         className={`flex items-center rounded-lg text-xs transition-colors ${
-           isCollapsed && !mobileOpen
-             ? "justify-center p-2.5"
-             : "justify-between px-3 py-2"
-         } ${
-           pathname.startsWith("/kholle")
-             ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300 font-bold border border-blue-200/70 dark:border-sky-800/60"
-             : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
-         }`}
-       >
-         <span className="flex items-center gap-2.5 min-w-0">
-           <Presentation
-             className={`w-4 h-4 shrink-0 ${
-               pathname.startsWith("/kholle")
-                 ? "text-blue-600 dark:text-sky-400"
-                 : "text-blue-600/80 dark:text-sky-400/80"
-             }`}
-           />
-           {(!isCollapsed || mobileOpen) && (
-             <span className="truncate">Planches de Khôlle & Écrits</span>
-           )}
-         </span>
-         {(!isCollapsed || mobileOpen) && (
-           <span
-             className={`px-1.5 py-0.5 text-[10px] font-bold rounded shrink-0 ${
-               pathname.startsWith("/kholle")
-                 ? "bg-blue-100 text-blue-800 dark:bg-sky-900/70 dark:text-sky-300"
-                 : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-             }`}
-           >
-             Major
-           </span>
-         )}
-       </Link>
-
-          <Link
-            href="/simulateur-bode"
-            title="Traceur Bode & Indicielle"
-            className={`flex items-center rounded-lg text-xs transition-colors ${
-              isCollapsed && !mobileOpen
-                ? "justify-center p-2.5"
-                : "justify-between px-3 py-2"
-            } ${
-              pathname.startsWith("/simulateur-bode")
-                ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300 font-bold border border-blue-200/70 dark:border-sky-800/60"
-                : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
-            }`}
-          >
-            <span className="flex items-center gap-2.5 min-w-0">
-              <Activity
-                className={`w-4 h-4 shrink-0 ${
-                  pathname.startsWith("/simulateur-bode")
-                    ? "text-blue-600 dark:text-sky-400"
-                    : "text-blue-600/80 dark:text-sky-400/80"
-                }`}
-              />
-              {(!isCollapsed || mobileOpen) && (
-                <span className="truncate">Traceur Bode & Indicielle</span>
-              )}
-            </span>
-            {(!isCollapsed || mobileOpen) && (
-              <span
-                className={`px-1.5 py-0.5 text-[10px] font-bold rounded shrink-0 ${
-                  pathname.startsWith("/simulateur-bode")
-                    ? "bg-blue-100 text-blue-800 dark:bg-sky-900/70 dark:text-sky-300"
-                    : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                }`}
-              >
-                Labo
-              </span>
-            )}
-          </Link>
-
-          <Link
-            href="/simulateur-fourier"
-            title="Labo Fourier, Parseval & Newton"
-            className={`flex items-center rounded-lg text-xs transition-colors ${
-              isCollapsed && !mobileOpen
-                ? "justify-center p-2.5"
-                : "justify-between px-3 py-2"
-            } ${
-              pathname.startsWith("/simulateur-fourier")
-                ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300 font-bold border border-blue-200/70 dark:border-sky-800/60"
-                : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
-            }`}
-          >
-            <span className="flex items-center gap-2.5 min-w-0">
-              <Waves
-                className={`w-4 h-4 shrink-0 ${
-                  pathname.startsWith("/simulateur-fourier")
-                    ? "text-blue-600 dark:text-sky-400"
-                    : "text-blue-600/80 dark:text-sky-400/80"
-                }`}
-              />
-              {(!isCollapsed || mobileOpen) && (
-                <span className="truncate">Labo Fourier & Newton</span>
-              )}
-            </span>
-            {(!isCollapsed || mobileOpen) && (
-              <span className="px-1.5 py-0.5 text-[10px] font-bold rounded shrink-0 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                Maths/Py
-              </span>
-            )}
-          </Link>
-
-          <Link
-            href="/carnet-erreurs"
-            title="Carnet d'Erreurs & SRS Anki"
-            className={`flex items-center rounded-lg text-xs transition-colors ${
-              isCollapsed && !mobileOpen
-                ? "justify-center p-2.5"
-                : "justify-between px-3 py-2"
-            } ${
-              pathname.startsWith("/carnet-erreurs")
-                ? "bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300 font-bold border border-red-200/70 dark:border-red-800/60"
-                : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium"
-            }`}
-          >
-            <span className="flex items-center gap-2.5 min-w-0">
-              <Brain
-                className={`w-4 h-4 shrink-0 ${
-                  pathname.startsWith("/carnet-erreurs")
-                    ? "text-red-600 dark:text-red-400"
-                    : "text-red-600/80 dark:text-red-400/80"
-                }`}
-              />
-              {(!isCollapsed || mobileOpen) && (
-                <span className="truncate">Carnet d'Erreurs & SRS</span>
-              )}
-            </span>
-            {(!isCollapsed || mobileOpen) && (
-              <span className="px-1.5 py-0.5 text-[10px] font-bold rounded shrink-0 bg-red-100 text-red-800 dark:bg-red-950/80 dark:text-red-300">
-                Anki
-              </span>
-            )}
-          </Link>
-          
+                <Icon className="w-4 h-4 shrink-0 text-blue-600 dark:text-sky-400" />
+                {!isMini && <span className="truncate">{label}</span>}
+              </Link>
+            );
+          })}
         </div>
 
         {/* ARBORESCENCE DES MATIÈRES ET CHAPITRES (Avec Scrollbar personnalisée élégante) */}

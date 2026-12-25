@@ -1,0 +1,87 @@
+---
+title: "DS — Chute d'une bille dans l'air"
+duration: "1h30"
+points: 20
+---
+
+Une bille tombe sans vitesse initiale. Sa vitesse vérifie $\dfrac{\mathrm{d}v}{\mathrm{d}t} = g - k\,v^2$, avec $g = 10\ \mathrm{m \cdot s^{-2}}$ et $k = 0{,}1\ \mathrm{m^{-1}}$. L'axe est vertical, vers le bas.
+
+## Partie A — Méthode d'Euler (8 points)
+
+1. **(2 pts)** Calculer la vitesse limite.
+2. **(2 pts)** Écrire la relation de récurrence de la méthode d'Euler avec un pas $h$.
+3. **(2 pts)** Calculer $v_1$ et $v_2$ pour $h = 0{,}1\ \mathrm{s}$.
+4. **(2 pts)** Écrire `euler(h, n)`, qui renvoie les tableaux `T` et `V` après `n` pas.
+
+## Partie B — Distance parcourue (6 points)
+
+5. **(3 pts)** Écrire `distance(T, V)`, qui calcule la distance parcourue avec la méthode des trapèzes à partir des deux tableaux.
+6. **(3 pts)** Une étudiante obtient `T = [0, 1, 2, 3]` et `V = [0, 7.6, 9.6, 10.0]` avec un pas plus fin, en ne gardant que quelques points. Calculer la distance à la main avec ces quatre points.
+
+## Partie C — Temps pour atteindre 9 m/s (6 points)
+
+La solution exacte est $v(t) = 10\,\dfrac{1 - \mathrm{e}^{-2t}}{1 + \mathrm{e}^{-2t}}$.
+
+7. **(2 pts)** Montrer que $v(t) = 9$ équivaut à $\mathrm{e}^{-2t} = \dfrac{1}{19}$ et donner $t$ avec un logarithme.
+8. **(4 pts)** On veut retrouver ce temps par dichotomie. Quelle fonction utiliser ? Vérifier que l'intervalle $[1, 2]$ convient, puis écrire le programme pour une précision de $10^{-4}\ \mathrm{s}$. Combien d'étapes faut-il ?
+
+Données : $\mathrm{e}^{-2} \approx 0{,}135$ ; $\mathrm{e}^{-4} \approx 0{,}018$ ; $\ln 19 \approx 2{,}94$.
+
+<DsSolution title="Corrigé des parties A et B" points="14 pts">
+
+1. À la vitesse limite, $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$, donc $v_\ell = \sqrt{\dfrac{g}{k}} = \sqrt{100} = 10\ \mathrm{m \cdot s^{-1}}$.
+2. $v_{i+1} = v_i + h\,(g - k\,v_i^2)$, avec $v_0 = 0$.
+3. $v_1 = 0 + 0{,}1 \times 10 = 1\ \mathrm{m \cdot s^{-1}}$. $v_2 = 1 + 0{,}1 \times (10 - 0{,}1 \times 1) = 1{,}99\ \mathrm{m \cdot s^{-1}}$.
+4. et 5.
+
+```python
+def euler(h, n):
+    T = [0]
+    V = [0]
+    for i in range(0, n):
+        T.append(T[i] + h)
+        V.append(V[i] + h * (10 - 0.1 * V[i] ** 2))
+    return T, V
+
+def distance(T, V):
+    d = 0
+    for i in range(0, len(T) - 1):
+        d = d + (T[i + 1] - T[i]) * (V[i] + V[i + 1]) / 2
+    return d
+
+T, V = euler(0.01, 300)
+print(V[100], V[200], V[300], distance(T, V))
+```
+
+6. Le pas vaut $1\ \mathrm{s}$ : $d \approx \dfrac{0 + 10{,}0}{2} + 7{,}6 + 9{,}6 = 22{,}2\ \mathrm{m}$. Le calcul avec le pas fin donne environ $23{,}1\ \mathrm{m}$ : avec si peu de points, on perd la courbure du début.
+
+</DsSolution>
+
+<DsSolution title="Corrigé de la partie C" points="6 pts">
+
+7. On pose $u = \mathrm{e}^{-2t}$. $10\,\dfrac{1 - u}{1 + u} = 9$ donne $10 - 10u = 9 + 9u$, donc $u = \dfrac{1}{19}$. Alors $t = \dfrac{\ln 19}{2} \approx 1{,}47\ \mathrm{s}$.
+8. On utilise $f(t) = v(t) - 9$, continue. $v(1) \approx 10 \times \dfrac{0{,}865}{1{,}135} \approx 7{,}6 < 9$ et $v(2) \approx 10 \times \dfrac{0{,}982}{1{,}018} \approx 9{,}6 > 9$ : $f$ change de signe sur $[1, 2]$.
+
+```python
+import math
+
+def f(t):
+    u = math.exp(-2 * t)
+    return 10 * (1 - u) / (1 + u) - 9
+
+g = 1
+d = 2
+k = 0
+while d - g > 1e-4:
+    m = (g + d) / 2
+    if f(g) * f(m) <= 0:
+        d = m
+    else:
+        g = m
+    k = k + 1
+print((g + d) / 2, k)
+```
+
+La largeur vaut $\dfrac{1}{2^k}$. Comme $2^{13} = 8192$ et $2^{14} = 16384 > 10^4$, il faut **14 étapes**.
+
+</DsSolution>

@@ -1,20 +1,103 @@
 [
   {
     "id": "math-11-fc-01",
-    "category": "Gradient & Géométrie",
-    "question": "Quelle est la direction et quel est le sens géométrique du vecteur gradient $\\overrightarrow{\\text{grad}}\\,f(x_0, y_0)$ par rapport aux lignes de niveau de $f$ ?",
-    "answer": "En tout point où il est non nul, le vecteur gradient $\\overrightarrow{\\text{grad}}\\,f(x_0, y_0)$ est **normal (orthogonal) à la ligne de niveau** $f(x, y) = f(x_0, y_0)$ et il est orienté vers les **valeurs croissantes** de $f$ (direction de plus grande pente)."
+    "category": "Définition",
+    "front": "Quelle est la direction et quel est le sens géométrique du vecteur gradient $\\overrightarrow{\\text{grad}}\\,f(x_0, y_0)$ par rapport aux lignes de niveau de $f$ ?",
+    "back": "En tout point où il est non nul, le vecteur gradient $\\overrightarrow{\\text{grad}}\\,f(x_0, y_0)$ est **normal (orthogonal) à la ligne de niveau** $f(x, y) = f(x_0, y_0)$ et il est orienté vers les **valeurs croissantes** de $f$ (direction de plus grande pente)."
   },
   {
     "id": "math-11-fc-02",
-    "category": "Théorème de Schwarz",
-    "question": "Énoncer le théorème de Schwarz et son application pour vérifier qu'une forme différentielle $\\omega = P(x, y)\\,\\mathrm{d}x + Q(x, y)\\,\\mathrm{d}y$ est une différentielle totale exacte.",
-    "answer": "Théorème de Schwarz : si $f$ est de classe $\\mathcal{C}^2$, alors $\\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial^2 f}{\\partial y \\partial x}$.\nApplication : sur un ouvert simplement connexe, $\\omega = P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y$ est une différentielle exacte ($\\omega = \\mathrm{d}f$) si et seulement si $\\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x}$."
+    "category": "Théorème",
+    "front": "Énoncer le théorème de Schwarz.",
+    "back": "Si $f$ est de classe $\\mathcal{C}^2$ sur un ouvert, l'ordre des dérivations ne change pas le résultat :",
+    "formula": "$\\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial^2 f}{\\partial y \\partial x}$"
   },
   {
     "id": "math-11-fc-03",
-    "category": "Extremums locaux",
-    "question": "En un point critique $(x_0, y_0)$, que valent les notations de Monge $r, s, t$ et comment conclut-on selon le signe de $rt - s^2$ ?",
-    "answer": "$r = \\frac{\\partial^2 f}{\\partial x^2}(x_0, y_0)$, $s = \\frac{\\partial^2 f}{\\partial x \\partial y}(x_0, y_0)$, $t = \\frac{\\partial^2 f}{\\partial y^2}(x_0, y_0)$.\n- Si $rt - s^2 > 0$ : extremum local (minimum si $r > 0$, maximum si $r < 0$).\n- Si $rt - s^2 < 0$ : point col (ou point selle), ce n'est pas un extremum.\n- Si $rt - s^2 = 0$ : on ne peut pas conclure directement."
+    "category": "Méthode",
+    "front": "En un point critique $(x_0, y_0)$, que valent les notations de Monge $r, s, t$ et comment conclut-on selon le signe de $rt - s^2$ ?",
+    "back": "$r = \\frac{\\partial^2 f}{\\partial x^2}(x_0, y_0)$, $s = \\frac{\\partial^2 f}{\\partial x \\partial y}(x_0, y_0)$, $t = \\frac{\\partial^2 f}{\\partial y^2}(x_0, y_0)$.\n- Si $rt - s^2 > 0$ : extremum local (minimum si $r > 0$, maximum si $r < 0$).\n- Si $rt - s^2 < 0$ : point col (ou point selle), ce n'est pas un extremum.\n- Si $rt - s^2 = 0$ : on ne peut pas conclure directement."
+  },
+  {
+    "id": "fc-math-11-04",
+    "category": "Définition",
+    "front": "Dérivée partielle $\\frac{\\partial f}{\\partial x}$",
+    "back": "On dérive $f$ par rapport à $x$ en traitant $y$ comme une constante."
+  },
+  {
+    "id": "fc-math-11-05",
+    "category": "Formule Critique",
+    "front": "Différentielle de $f(x, y)$",
+    "back": "Petite variation de $f$ au premier ordre.",
+    "formula": "$\\mathrm{d}f = \\frac{\\partial f}{\\partial x}\\,\\mathrm{d}x + \\frac{\\partial f}{\\partial y}\\,\\mathrm{d}y$"
+  },
+  {
+    "id": "fc-math-11-06",
+    "category": "Formule Critique",
+    "front": "Règle de la chaîne pour $g(t) = f(x(t), y(t))$",
+    "back": "Dérivée le long d'une trajectoire.",
+    "formula": "$g'(t) = \\frac{\\partial f}{\\partial x}\\,x'(t) + \\frac{\\partial f}{\\partial y}\\,y'(t)$"
+  },
+  {
+    "id": "fc-math-11-07",
+    "category": "Formule Critique",
+    "front": "Plan tangent à la surface $z = f(x, y)$ en $(x_0, y_0)$",
+    "back": "Développement à l'ordre 1.",
+    "formula": "$z = f(x_0, y_0) + \\frac{\\partial f}{\\partial x}(x_0, y_0)(x - x_0) + \\frac{\\partial f}{\\partial y}(x_0, y_0)(y - y_0)$"
+  },
+  {
+    "id": "fc-math-11-08",
+    "category": "Formule Critique",
+    "front": "Gradient en coordonnées polaires",
+    "back": "Dans la base $(\\vec{u}_r, \\vec{u}_\\theta)$.",
+    "formula": "$\\overrightarrow{\\text{grad}}\\,f = \\frac{\\partial f}{\\partial r}\\,\\vec{u}_r + \\frac{1}{r}\\frac{\\partial f}{\\partial\\theta}\\,\\vec{u}_\\theta$",
+    "tip": "Le facteur $\\frac{1}{r}$ donne la bonne unité."
+  },
+  {
+    "id": "fc-math-11-09",
+    "category": "Formule Critique",
+    "front": "Dérivée $\\frac{\\partial g}{\\partial r}$ quand $g(r, \\theta) = f(r\\cos\\theta, r\\sin\\theta)$",
+    "back": "Règle de la chaîne.",
+    "formula": "$\\frac{\\partial g}{\\partial r} = \\cos\\theta\\,\\frac{\\partial f}{\\partial x} + \\sin\\theta\\,\\frac{\\partial f}{\\partial y}$"
+  },
+  {
+    "id": "fc-math-11-10",
+    "category": "Définition",
+    "front": "Point critique",
+    "back": "Point où toutes les dérivées partielles premières sont nulles.",
+    "formula": "$\\overrightarrow{\\text{grad}}\\,f(x_0, y_0) = \\vec{0}$",
+    "tip": "Sur un ouvert, un extremum est toujours un point critique."
+  },
+  {
+    "id": "fc-math-11-11",
+    "category": "Définition",
+    "front": "Point col",
+    "back": "Point critique qui n'est ni un maximum ni un minimum : $f$ augmente dans une direction et diminue dans une autre.",
+    "formula": "$rt - s^2 < 0$"
+  },
+  {
+    "id": "fc-math-11-12",
+    "category": "Formule Critique",
+    "front": "Développement limité d'ordre 2 de $f$ en $(x_0, y_0)$",
+    "back": "$p, q$ dérivées premières ; $r, s, t$ dérivées secondes.",
+    "formula": "$f(x_0 + h, y_0 + k) = f(x_0, y_0) + ph + qk + \\frac{1}{2}(rh^2 + 2shk + tk^2) + o(h^2 + k^2)$"
+  },
+  {
+    "id": "fc-math-11-13",
+    "category": "Méthode",
+    "front": "Que fait-on si $rt - s^2 = 0$ ?",
+    "back": "On étudie directement le signe de $f(x_0 + h, y_0 + k) - f(x_0, y_0)$, par exemple en choisissant $h = 0$, $k = 0$ ou $k = h$."
+  },
+  {
+    "id": "fc-math-11-14",
+    "category": "Méthode",
+    "front": "Comment trouve-t-on un extremum sur un domaine fermé et borné ?",
+    "back": "On cherche les points critiques à l'intérieur, puis on étudie $f$ sur le bord en se ramenant à une seule variable. On compare toutes les valeurs."
+  },
+  {
+    "id": "fc-math-11-15",
+    "category": "Piège Classique",
+    "front": "Un point critique est-il toujours un extremum ?",
+    "back": "Non. Exemple : $f(x, y) = xy$ en $(0, 0)$ est un point col."
   }
 ]

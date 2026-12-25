@@ -15,11 +15,11 @@ Toute suite convergente est **bornée** (la réciproque est fausse, par exemple 
 </CriticalFormula>
 
 ### Suites classiques et récurrentes $u_{n+1} = f(u_n)$
-* **Suite arithmético-géométrique ($u_{n+1} = a u_n + b$ avec $a \neq 1$) :** On cherche l'unique point fixe $\alpha = \frac{b}{1-a}$ vérifiant $\alpha = a\alpha + b$. La suite auxiliaire $v_n = u_n - \alpha$ est géométrique de raison $a$, d'où :
-
-$$u_n = \alpha + (u_0 - \alpha)\,a^n$$
+* **Suites arithmétiques et géométriques :** $u_n = u_0 + n\,r$ et $u_n = u_0\,q^n$. Une suite $u_{n+1} = a\,u_n + b$ se ramène à une suite géométrique : la méthode est guidée dans l'exercice 1.
 
 * **Suite récurrente $u_{n+1} = f(u_n)$ :** Si $f$ est continue sur un intervalle fermé stable $I$ ($f(I) \subset I$) et si $(u_n)$ converge vers $\ell \in I$, alors $\ell$ est nécessairement un **point fixe** de $f$, solution de l'équation $f(\ell) = \ell$. Si $f$ est croissante sur $I$, la suite $(u_n)$ est monotone (son sens de variation est donné par le signe de $u_1 - u_0$).
+
+<SchemaPlaceholder src="/images/mathematiques/suite-recurrente-escalier.svg" alt="Construction en escalier des termes de la suite u(n+1) = racine de 1 + u(n)" caption="Figure 7.1 — Termes d'une suite récurrente : on va de la courbe à la droite y = x, en escalier. La limite est le point fixe." />
 
 ---
 
@@ -33,12 +33,10 @@ Soient $(u_n)$ et $(v_n)$ deux suites ne s'annulant pas à partir d'un certain r
 On peut multiplier, diviser ou élever à une puissance constante des équivalents, mais **on ne doit jamais additionner ou soustraire des équivalents** sans vérifier qu'il n'y a pas simplification des termes dominants, ni **composer un équivalent par l'exponentielle** ($u_n \sim v_n \not\Rightarrow \mathrm{e}^{u_n} \sim \mathrm{e}^{v_n}$ : il faut que $\lim (u_n - v_n) = 0$).
 </WarningBox>
 
-<CriticalFormula title="À connaître absolument — Croissances comparées et Équivalent de Stirling">
+<CriticalFormula title="À connaître absolument — Croissances comparées">
 Pour tous réels $\alpha > 0$, $\beta > 0$ et $q > 1$ :
 
 $$\lim_{n\to+\infty} \frac{(\ln n)^\beta}{n^\alpha} = 0 \quad ; \quad \lim_{n\to+\infty} \frac{n^\alpha}{q^n} = 0 \quad ; \quad \lim_{n\to+\infty} \frac{q^n}{n!} = 0$$
-
-**Formule de Stirling :** $n! \underset{n\to+\infty}{\sim} \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$.
 </CriticalFormula>
 
 ---

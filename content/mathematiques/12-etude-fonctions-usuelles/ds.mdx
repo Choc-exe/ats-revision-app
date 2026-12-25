@@ -1,0 +1,43 @@
+---
+title: "Devoir — Étude de fonctions"
+duration: "1h15"
+points: 20
+---
+
+## Partie I — Une fonction trigonométrique réciproque (9 points)
+
+Soit $f(x) = \arcsin\left(\dfrac{2x}{1 + x^2}\right)$.
+
+1. **(2 pts)** Montrer que $\left|\frac{2x}{1+x^2}\right| \le 1$ pour tout réel $x$. En déduire le domaine de $f$.
+2. **(1 pt)** Étudier la parité de $f$.
+3. **(3 pts)** Calculer $f'(x)$ pour $0 \le x < 1$, puis pour $x > 1$.
+4. **(3 pts)** En déduire une expression simple de $f$ sur $[0, 1]$ et sur $[1, +\infty[$.
+
+<DsSolution title="Corrigé de la partie I" points="9 pts">
+
+1. $(1 - |x|)^2 \ge 0$ donne $2|x| \le 1 + x^2$. Donc $f$ est définie sur $\mathbb{R}$.
+2. $f(-x) = \arcsin\left(-\frac{2x}{1+x^2}\right) = -f(x)$ : $f$ est impaire.
+3. Avec $u = \frac{2x}{1+x^2}$ : $u' = \frac{2(1 - x^2)}{(1+x^2)^2}$ et $1 - u^2 = \frac{(1-x^2)^2}{(1+x^2)^2}$. Donc $f'(x) = \frac{2(1-x^2)}{(1+x^2)^2} \times \frac{1+x^2}{|1-x^2|}$ : $\frac{2}{1+x^2}$ pour $0 \le x < 1$ et $-\frac{2}{1+x^2}$ pour $x > 1$.
+4. Sur $[0, 1]$ : $f(x) = 2\arctan x + C$ avec $f(0) = 0$, donc $f(x) = 2\arctan x$. Sur $[1, +\infty[$ : $f(x) = -2\arctan x + C'$ avec $f(1) = \frac{\pi}{2}$, donc $C' = \pi$ et $f(x) = \pi - 2\arctan x$.
+
+</DsSolution>
+
+## Partie II — Une fonction avec exponentielle (11 points)
+
+Soit $g(x) = \dfrac{x}{e^x - 1}$ pour $x \neq 0$ et $g(0) = 1$.
+
+1. **(2 pts)** Montrer que $g$ est continue en $0$.
+2. **(2 pts)** Calculer $g(-x) - g(x)$. Que peut-on en déduire pour $h(x) = g(x) + \frac{x}{2}$ ?
+3. **(2 pts)** Déterminer les limites de $g$ en $+\infty$ et en $-\infty$, et une asymptote oblique.
+4. **(3 pts)** Montrer que $g$ est strictement décroissante sur $\mathbb{R}$. On étudiera $\varphi(x) = e^x - 1 - x\,e^x$.
+5. **(2 pts)** Montrer que $g$ réalise une bijection de $\mathbb{R}$ sur un intervalle à préciser.
+
+<DsSolution title="Corrigé de la partie II" points="11 pts">
+
+1. $e^x - 1 \sim x$ en $0$, donc $g(x) \to 1 = g(0)$.
+2. $g(-x) = \frac{-x}{e^{-x} - 1} = \frac{-x\,e^x}{1 - e^x} = \frac{x\,e^x}{e^x - 1}$, donc $g(-x) - g(x) = \frac{x(e^x - 1)}{e^x - 1} = x$. Alors $h(-x) = g(x) + x - \frac{x}{2} = h(x)$ : $h$ est paire.
+3. En $+\infty$ : $g(x) \sim x\,e^{-x} \to 0$. En $-\infty$ : $e^x \to 0$, donc $g(x) \sim -x \to +\infty$. De plus, $g(x) + x = \frac{x\,e^x}{e^x - 1} \to 0$ en $-\infty$ : la droite $y = -x$ est asymptote.
+4. Pour $x \neq 0$ : $g'(x) = \frac{\varphi(x)}{(e^x-1)^2}$. $\varphi'(x) = -x\,e^x$ : $\varphi$ croît sur $]-\infty, 0]$ et décroît ensuite, donc son maximum est $\varphi(0) = 0$. Pour $x \neq 0$, $\varphi(x) < 0$, donc $g'(x) < 0$. Comme $g$ est continue en $0$, elle est strictement décroissante sur $\mathbb{R}$.
+5. $g$ est continue et strictement décroissante, de limites $+\infty$ et $0$ : elle est bijective de $\mathbb{R}$ sur $]0, +\infty[$.
+
+</DsSolution>

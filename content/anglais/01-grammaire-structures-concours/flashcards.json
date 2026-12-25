@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ang-01-fc-01",
+    "category": "Piège Classique",
+    "front": "Pourquoi « Many researches have given useful informations » est-il faux ?",
+    "back": "« Research » et « information » sont indénombrables : jamais de « -s », verbe au singulier. On écrit : *Much research has provided useful information.*"
+  },
+  {
+    "id": "ang-01-fc-02",
+    "category": "Définition",
+    "front": "Que veulent dire *actually*, *eventually* et *sensible* ?",
+    "back": "*actually* : en réalité. *eventually* : finalement. *sensible* : raisonnable.",
+    "tip": "Actuellement = *currently*. Éventuellement = *possibly*. Sensible = *sensitive*."
+  },
+  {
+    "id": "ang-01-fc-03",
+    "category": "Méthode",
+    "front": "Comment construit-on une phrase qui commence par *Not only* ?",
+    "back": "On inverse le sujet et l'auxiliaire, comme dans une question : *Not only does it save energy, but it also cuts costs.*"
+  },
+  {
+    "id": "fc-ang-01-04",
+    "category": "Méthode",
+    "front": "*for*, *since*, *ago*",
+    "back": "*for* + durée : *for two years*. *since* + point de départ : *since 2020*. durée + *ago* : *two years ago*, avec le prétérit."
+  },
+  {
+    "id": "fc-ang-01-05",
+    "category": "Méthode",
+    "front": "Prétérit ou present perfect ?",
+    "back": "Prétérit : action terminée, moment précis. Present perfect : lien avec le présent, bilan, expérience, action qui continue."
+  },
+  {
+    "id": "fc-ang-01-06",
+    "category": "Formule Critique",
+    "front": "Les trois *if*",
+    "back": "Réel, hypothétique, regret.",
+    "formula": "$\\text{if + présent} \\to \\text{will}$, $\\text{if + prétérit} \\to \\text{would}$, $\\text{if + past perfect} \\to \\text{would have}$",
+    "tip": "Jamais *will* ni *would* juste après *if*."
+  },
+  {
+    "id": "fc-ang-01-07",
+    "category": "Méthode",
+    "front": "Former le passif",
+    "back": "*be* conjugué + participe passé : *is made*, *was made*, *has been made*, *can be made*."
+  },
+  {
+    "id": "fc-ang-01-08",
+    "category": "Définition",
+    "front": "*must*, *have to*, *should*, *may*, *can't*",
+    "back": "Obligation ressentie, obligation imposée, conseil, possibilité, certitude négative : *it can't be true*."
+  },
+  {
+    "id": "fc-ang-01-09",
+    "category": "Piège Classique",
+    "front": "*mustn't* ou *don't have to* ?",
+    "back": "*mustn't* : c'est interdit. *don't have to* : ce n'est pas obligatoire."
+  },
+  {
+    "id": "fc-ang-01-10",
+    "category": "Méthode",
+    "front": "Verbes suivis de *-ing*",
+    "back": "*enjoy, avoid, consider, suggest, finish, risk, keep, mind*. De même après toute préposition : *before leaving*, *by using*."
+  },
+  {
+    "id": "fc-ang-01-11",
+    "category": "Méthode",
+    "front": "Verbes suivis de *to* + base verbale",
+    "back": "*want, decide, hope, manage, fail, refuse, plan, tend, expect*."
+  },
+  {
+    "id": "fc-ang-01-12",
+    "category": "Formule Critique",
+    "front": "Comparatifs et superlatifs",
+    "back": "Adjectif court, puis adjectif long.",
+    "formula": "$\\text{cheap} \\to \\text{cheaper, the cheapest}$ ; $\\text{efficient} \\to \\text{more efficient, the most efficient}$",
+    "tip": "Irréguliers : *good, better, best* ; *bad, worse, worst* ; *far, further, furthest*."
+  },
+  {
+    "id": "fc-ang-01-13",
+    "category": "Piège Classique",
+    "front": "Noms indénombrables à connaître",
+    "back": "*information, advice, research, progress, equipment, evidence, knowledge, news, software, waste, damage*. Verbe au singulier, pas de *a*.",
+    "tip": "Une information : *a piece of information*."
+  },
+  {
+    "id": "fc-ang-01-14",
+    "category": "Définition",
+    "front": "*who*, *which*, *whose*, *what*",
+    "back": "*who* : personne. *which* : chose. *whose* : dont, possession. *what* : ce que, ce qui."
+  },
+  {
+    "id": "fc-ang-01-15",
+    "category": "Méthode",
+    "front": "*so*, *such*, *enough*, *too*",
+    "back": "*so* + adjectif. *such (a)* + nom. adjectif + *enough*. *too* + adjectif : *too expensive*."
+  }
+]

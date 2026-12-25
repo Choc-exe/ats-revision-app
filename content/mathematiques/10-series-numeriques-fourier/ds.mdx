@@ -1,0 +1,43 @@
+---
+title: "Devoir — Séries et séries de Fourier"
+duration: "1h15"
+points: 20
+---
+
+## Partie I — Séries numériques (7 points)
+
+1. **(3 pts)** Donner la nature des séries $\sum\dfrac{\ln n}{n^2}$, $\sum\dfrac{n!}{n^n}$ et $\sum\left(1 - \cos\dfrac{1}{n}\right)$.
+2. **(2 pts)** Montrer que $\displaystyle\sum_{n=1}^{+\infty}\ln\left(1 + \frac{1}{n(n+2)}\right)$ converge.
+3. **(2 pts)** Calculer sa somme, en remarquant que $1 + \dfrac{1}{n(n+2)} = \dfrac{(n+1)^2}{n(n+2)}$.
+
+<DsSolution title="Corrigé de la partie I" points="7 pts">
+
+1. * $n^{3/2} \times \frac{\ln n}{n^2} = \frac{\ln n}{\sqrt{n}} \to 0$, donc $\frac{\ln n}{n^2} \le \frac{1}{n^{3/2}}$ à partir d'un certain rang : la série converge.
+   * $\frac{u_{n+1}}{u_n} = \left(\frac{n}{n+1}\right)^n \to \frac{1}{e} < 1$ : elle converge.
+   * $1 - \cos\frac{1}{n} \sim \frac{1}{2n^2}$ : elle converge.
+2. Le terme général est positif et équivalent à $\frac{1}{n^2}$ : la série converge.
+3. $\ln\frac{(n+1)^2}{n(n+2)} = \ln\frac{n+1}{n} - \ln\frac{n+2}{n+1}$. La somme est télescopique : $\ln 2 - \ln\frac{N+2}{N+1} \to \ln 2$.
+
+</DsSolution>
+
+## Partie II — Signal triangulaire (13 points)
+
+Soit $f$ de période $2\pi$, paire, avec $f(t) = \pi - t$ sur $[0, \pi]$.
+
+1. **(2 pts)** Tracer $f$ sur $[-2\pi, 2\pi]$. Est-elle continue ?
+2. **(4 pts)** Calculer $a_0$ et $a_n$. Montrer que $a_n = \dfrac{4}{\pi n^2}$ si $n$ est impair et $0$ si $n$ est pair, $n \ge 1$.
+3. **(2 pts)** Écrire la série de Fourier de $f$ et dire en quels points elle converge vers $f$.
+4. **(2 pts)** En déduire $\displaystyle\sum_{k=0}^{+\infty}\frac{1}{(2k+1)^2}$.
+5. **(3 pts)** Avec la formule de Parseval, calculer $\displaystyle\sum_{k=0}^{+\infty}\frac{1}{(2k+1)^4}$.
+
+<DsSolution title="Corrigé de la partie II" points="13 pts">
+
+1. Triangles de sommet $\pi$ en $0$ et $2\pi$, nuls en $\pi$ et $-\pi$. $f$ est continue sur $\mathbb{R}$.
+2. $a_0 = \frac{1}{\pi}\int_0^\pi(\pi - t)\,\mathrm{d}t = \frac{\pi}{2}$. $f$ est paire, donc $b_n = 0$ et :
+   $$a_n = \frac{2}{\pi}\int_0^\pi(\pi - t)\cos(nt)\,\mathrm{d}t = \frac{2}{\pi}\left(\left[\frac{(\pi-t)\sin(nt)}{n}\right]_0^\pi + \frac{1}{n}\int_0^\pi\sin(nt)\,\mathrm{d}t\right) = \frac{2}{\pi n^2}\big(1 - (-1)^n\big)$$
+   Ce terme vaut $\frac{4}{\pi n^2}$ si $n$ est impair et $0$ si $n$ est pair.
+3. $S(t) = \frac{\pi}{2} + \frac{4}{\pi}\sum_{k=0}^{+\infty}\frac{\cos((2k+1)t)}{(2k+1)^2}$. $f$ est continue et $\mathcal{C}^1$ par morceaux : la série converge vers $f(t)$ pour tout $t$.
+4. En $t = 0$ : $\pi = \frac{\pi}{2} + \frac{4}{\pi}\sum\frac{1}{(2k+1)^2}$, donc la somme vaut $\frac{\pi^2}{8}$.
+5. $\langle f^2\rangle = \frac{1}{\pi}\int_0^\pi(\pi - t)^2\,\mathrm{d}t = \frac{\pi^2}{3}$. Parseval : $\frac{\pi^2}{3} = \frac{\pi^2}{4} + \frac{1}{2}\times\frac{16}{\pi^2}\sum\frac{1}{(2k+1)^4}$. Donc $\sum\frac{1}{(2k+1)^4} = \frac{\pi^2}{12}\times\frac{\pi^2}{8} = \frac{\pi^4}{96}$.
+
+</DsSolution>

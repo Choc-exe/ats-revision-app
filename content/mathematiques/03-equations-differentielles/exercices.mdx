@@ -1,0 +1,58 @@
+## Exercice 1 — Premier ordre
+
+Résoudre sur l'intervalle indiqué :
+1. $y' - 2y = 4x$ sur $\mathbb{R}$, avec $y(0) = 0$ ;
+2. $x\,y' - y = x^2$ sur $]0, +\infty[$ ;
+3. $y' + y\tan x = \cos x$ sur $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$.
+
+<DsSolution title="Corrigé">
+
+1. $y_h = C\,e^{2x}$. On cherche $y_p = ax + b$ : $a - 2ax - 2b = 4x$, donc $a = -2$ et $b = -1$. $y = C\,e^{2x} - 2x - 1$ et $y(0) = 0$ donne $C = 1$. Donc $y(x) = e^{2x} - 2x - 1$.
+
+2. Pour $x > 0$ : $y' - \frac{1}{x}y = x$, donc $y_h = C\,x$. Variation de la constante : $C'(x)\,x = x$, soit $C(x) = x$. Donc $y(x) = C\,x + x^2$.
+
+3. Une primitive de $\tan x$ est $-\ln(\cos x)$, donc $y_h = C\cos x$. Variation de la constante : $C'(x)\cos x = \cos x$, soit $C(x) = x$. Donc $y(x) = (C + x)\cos x$.
+
+</DsSolution>
+
+## Exercice 2 — Second ordre
+
+1. Résoudre $y'' + 2y' + y = x$ avec $y(0) = 0$ et $y'(0) = 0$.
+2. Résoudre $y'' - y' - 2y = e^{-x}$.
+
+<DsSolution title="Corrigé">
+
+1. $r^2 + 2r + 1 = (r+1)^2$ : $y_h = (A + Bx)\,e^{-x}$. Avec $y_p = ax + b$ : $2a + ax + b = x$, donc $a = 1$ et $b = -2$. $y(0) = A - 2 = 0$ et $y'(0) = B - A + 1 = 0$ donnent $A = 2$, $B = 1$. Donc $y(x) = (2 + x)\,e^{-x} + x - 2$.
+
+2. $r^2 - r - 2 = (r-2)(r+1)$ : $y_h = A\,e^{2x} + B\,e^{-x}$. $-1$ est racine simple, on cherche $y_p = \lambda x\,e^{-x}$. $y_p' = \lambda(1-x)e^{-x}$ et $y_p'' = \lambda(x-2)e^{-x}$ : $\lambda(x - 2 - 1 + x - 2x) = -3\lambda = 1$. Donc $y(x) = A\,e^{2x} + B\,e^{-x} - \frac{x}{3}\,e^{-x}$.
+
+</DsSolution>
+
+## Exercice 3 — Charge d'un condensateur
+
+La tension $u(t)$ vérifie $\tau u' + u = E$ avec $u(0) = 0$.
+1. Donner $u(t)$.
+2. À quel instant $u = \frac{9E}{10}$ ?
+3. Écrire la tangente à l'origine et trouver son intersection avec $u = E$.
+
+<DsSolution title="Corrigé">
+
+1. $u(t) = E\left(1 - e^{-t/\tau}\right)$.
+2. $e^{-t/\tau} = \frac{1}{10}$, donc $t = \tau\ln 10 \approx 2{,}3\,\tau$.
+3. $u'(0) = \frac{E}{\tau}$ : la tangente est $y = \frac{E}{\tau}\,t$. Elle coupe $y = E$ à $t = \tau$.
+
+</DsSolution>
+
+## Exercice 4 — Système différentiel
+
+Résoudre $\begin{cases} x' = 2x + y \\ y' = x + 2y \end{cases}$ avec $x(0) = 2$ et $y(0) = 0$.
+
+<DsSolution title="Corrigé">
+
+$A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ est symétrique réelle. Ses valeurs propres sont $3$, de vecteur propre $(1, 1)$, et $1$, de vecteur propre $(1, -1)$. Donc :
+
+$$\begin{pmatrix} x \\ y \end{pmatrix} = \alpha\,e^{3t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + \beta\,e^{t}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$$
+
+À $t = 0$ : $\alpha + \beta = 2$ et $\alpha - \beta = 0$, donc $\alpha = \beta = 1$. On obtient $x(t) = e^{3t} + e^{t}$ et $y(t) = e^{3t} - e^{t}$.
+
+</DsSolution>

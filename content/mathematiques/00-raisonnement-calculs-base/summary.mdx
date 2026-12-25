@@ -1,0 +1,27 @@
+# Fiche — Raisonnement et calculs de base
+
+<CriticalFormula title="1. Raisonner">
+* Contraposée de $P \Rightarrow Q$ : $(\text{non } Q) \Rightarrow (\text{non } P)$, équivalente. Négation : $P$ et non $Q$.
+* Négation de $\forall x,\ P(x)$ : $\exists x,\ \text{non } P(x)$.
+* Récurrence : initialisation, hérédité ($P(n) \Rightarrow P(n+1)$), conclusion.
+* Morgan : $\overline{A \cup B} = \overline{A} \cap \overline{B}$ et $\overline{A \cap B} = \overline{A} \cup \overline{B}$.
+</CriticalFormula>
+
+<CriticalFormula title="2. Sommes">
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2} \quad ; \quad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6} \quad ; \quad \sum_{k=0}^{n} q^k = \frac{1-q^{n+1}}{1-q}$$
+
+$$(a+b)^n = \sum_{k=0}^{n} \binom{n}{k}\,a^{n-k}\,b^k \quad ; \quad \sum_{k=p}^{n}(a_{k+1} - a_k) = a_{n+1} - a_p$$
+</CriticalFormula>
+
+<CriticalFormula title="3. Trigonométrie">
+$$\cos(a+b) = \cos a\cos b - \sin a\sin b \quad ; \quad \sin(a+b) = \sin a\cos b + \cos a\sin b$$
+
+$$\cos(2a) = 2\cos^2 a - 1 = 1 - 2\sin^2 a \quad ; \quad \sin(2a) = 2\sin a\cos a$$
+</CriticalFormula>
+
+| Situation | Réflexe |
+| :--- | :--- |
+| Inéquation avec quotient | Tout d'un côté, puis tableau de signes |
+| $\lvert x - a\rvert \le r$ | $a - r \le x \le a + r$ |
+| Montrer $A = B$ | $A \subset B$, puis $B \subset A$ |
+| Réfuter un « pour tout » | Un contre-exemple suffit |

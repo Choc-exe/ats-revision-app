@@ -18,3 +18,6 @@ yarn-error.log*
 
 # Variables d'environnement locales (si vous en utilisez)
 .env*.local
+
+# Sauvegardes
+/sauvegarde-*.zip

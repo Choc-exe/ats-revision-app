@@ -1,0 +1,58 @@
+---
+title: "Devoir — Raisonnement, sommes et trigonométrie"
+duration: "1h"
+points: 20
+---
+
+## Partie I — Raisonnement (6 points)
+
+1. **(2 pts)** Écrire avec des quantificateurs : « la fonction $f$ est majorée sur $\mathbb{R}$ », puis la négation de cette phrase.
+2. **(2 pts)** Montrer par contraposée : si $n^2$ n'est pas divisible par $3$, alors $n$ n'est pas divisible par $3$. La réciproque est-elle vraie ?
+3. **(2 pts)** Montrer par récurrence que, pour tout $n \in \mathbb{N}$, $4^n - 1$ est divisible par $3$.
+
+<DsSolution title="Corrigé de la partie I" points="6 pts">
+
+1. $f$ majorée : $\exists M \in \mathbb{R},\ \forall x \in \mathbb{R},\ f(x) \le M$. Négation : $\forall M \in \mathbb{R},\ \exists x \in \mathbb{R},\ f(x) > M$.
+
+2. Contraposée : si $n = 3k$, alors $n^2 = 9k^2 = 3(3k^2)$ est divisible par $3$. L'énoncé est donc vrai.
+   Réciproque : si $n$ n'est pas divisible par $3$, alors $n = 3k+1$ ou $n = 3k+2$, et $n^2 = 3(3k^2+2k)+1$ ou $n^2 = 3(3k^2+4k+1)+1$. Le reste vaut $1$ : $n^2$ n'est pas divisible par $3$. La réciproque est vraie aussi.
+
+3. Au rang $0$ : $4^0 - 1 = 0 = 3 \times 0$, vrai. Si $4^n - 1 = 3a$ avec $a$ entier, alors $4^{n+1} - 1 = 4(3a+1) - 1 = 12a + 3 = 3(4a+1)$. La propriété est vraie au rang $n+1$, donc pour tout $n$.
+
+</DsSolution>
+
+## Partie II — Sommes (7 points)
+
+1. **(2 pts)** Déterminer $a$ et $b$ tels que, pour tout $k \ge 1$ : $\dfrac{1}{(2k-1)(2k+1)} = \dfrac{a}{2k-1} + \dfrac{b}{2k+1}$.
+2. **(2 pts)** En déduire $S_n = \displaystyle\sum_{k=1}^{n} \frac{1}{4k^2-1}$, puis sa limite.
+3. **(3 pts)** Calculer $T_n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} 2^k$ et $U_n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} (-1)^k$ pour $n \ge 1$.
+
+<DsSolution title="Corrigé de la partie II" points="7 pts">
+
+1. En multipliant par $2k-1$ puis en prenant $2k = 1$ : $a = \frac{1}{2}$. De même avec $2k = -1$ : $b = -\frac{1}{2}$.
+
+2. $S_n = \frac{1}{2}\sum_{k=1}^{n}\left(\frac{1}{2k-1} - \frac{1}{2k+1}\right)$. La somme est télescopique : $S_n = \frac{1}{2}\left(1 - \frac{1}{2n+1}\right) = \frac{n}{2n+1}$. La limite est $\frac{1}{2}$.
+
+3. Binôme de Newton avec $a = 1$ et $b = 2$ : $T_n = (1+2)^n = 3^n$. Avec $b = -1$ : $U_n = (1-1)^n = 0$ pour $n \ge 1$.
+
+</DsSolution>
+
+## Partie III — Trigonométrie (7 points)
+
+1. **(2 pts)** Montrer que $\cos^2\left(\frac{\pi}{8}\right) = \frac{2+\sqrt{2}}{4}$, puis donner $\cos\left(\frac{\pi}{8}\right)$.
+2. **(2 pts)** Résoudre dans $[0, 2\pi[$ : $\sin(2x) = \sin(x)$.
+3. **(3 pts)** Résoudre dans $[0, 2\pi[$ : $2\sin^2 x - 3\sin x + 1 \ge 0$.
+
+<DsSolution title="Corrigé de la partie III" points="7 pts">
+
+1. $\cos^2 a = \frac{1+\cos 2a}{2}$ avec $a = \frac{\pi}{8}$ : $\frac{1 + \sqrt{2}/2}{2} = \frac{2+\sqrt{2}}{4}$. Comme $\frac{\pi}{8} \in \left]0, \frac{\pi}{2}\right[$, le cosinus est positif : $\cos\frac{\pi}{8} = \frac{\sqrt{2+\sqrt{2}}}{2}$.
+
+2. $2\sin x\cos x = \sin x \iff \sin x\,(2\cos x - 1) = 0$. Donc $\sin x = 0$ ou $\cos x = \frac{1}{2}$ : $S = \left\{0,\ \frac{\pi}{3},\ \pi,\ \frac{5\pi}{3}\right\}$. Il ne faut pas simplifier par $\sin x$, on perdrait $0$ et $\pi$.
+
+3. Avec $s = \sin x$ : $2s^2 - 3s + 1 = (2s-1)(s-1)$. Comme $s \le 1$, on a $s - 1 \le 0$. Le produit est positif ou nul si et seulement si $2s - 1 \le 0$ ou $s = 1$.
+   * $\sin x \le \frac{1}{2}$ : $x \in \left[0, \frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}, 2\pi\right[$.
+   * $\sin x = 1$ : $x = \frac{\pi}{2}$.
+
+   $S = \left[0, \frac{\pi}{6}\right] \cup \left\{\frac{\pi}{2}\right\} \cup \left[\frac{5\pi}{6}, 2\pi\right[$.
+
+</DsSolution>

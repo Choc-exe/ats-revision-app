@@ -1,6 +1,7 @@
 [
   {
     "id": "math-08-qcm-01",
+    "difficulty": "Calculatoire",
     "question": "Quel est le développement limité à l'ordre 2 en $0$ de la fonction $f(x) = \\ln(\\cos x)$ ?",
     "options": [
       "$-\\frac{x^2}{2} + o(x^2)$",
@@ -8,11 +9,14 @@
       "$\\frac{x^2}{2} + o(x^2)$",
       "$-x - \\frac{x^2}{2} + o(x^2)$"
     ],
-    "correctIndex": 0,
-    "explanation": "On sait que $\\cos x = 1 - \\frac{x^2}{2} + o(x^2) = 1 + u$ avec $u = -\\frac{x^2}{2} + o(x^2) \\to 0$. Comme $\\ln(1+u) = u + o(u)$, on obtient $\\ln(\\cos x) = -\\frac{x^2}{2} + o(x^2)$."
+    "correct": 0,
+    "steps": [
+      "On sait que $\\cos x = 1 - \\frac{x^2}{2} + o(x^2) = 1 + u$ avec $u = -\\frac{x^2}{2} + o(x^2) \\to 0$. Comme $\\ln(1+u) = u + o(u)$, on obtient $\\ln(\\cos x) = -\\frac{x^2}{2} + o(x^2)$."
+    ]
   },
   {
     "id": "math-08-qcm-02",
+    "difficulty": "Calculatoire",
     "question": "Que vaut la limite $\\lim_{x\\to 0} \\frac{\\mathrm{e}^x - 1 - \\sin x}{x^2}$ ?",
     "options": [
       "$0$",
@@ -20,11 +24,14 @@
       "$1$",
       "$\\frac{1}{6}$"
     ],
-    "correctIndex": 1,
-    "explanation": "Effectuons un $\\text{DL}_2(0)$ du numérateur : $\\mathrm{e}^x - 1 - \\sin x = \\left(1 + x + \\frac{x^2}{2} + o(x^2)\\right) - 1 - \\left(x + o(x^2)\\right) = \\frac{x^2}{2} + o(x^2)$. En divisant par $x^2$, la limite vaut $\\frac{1}{2}$."
+    "correct": 1,
+    "steps": [
+      "Effectuons un $\\text{DL}_2(0)$ du numérateur : $\\mathrm{e}^x - 1 - \\sin x = \\left(1 + x + \\frac{x^2}{2} + o(x^2)\\right) - 1 - \\left(x + o(x^2)\\right) = \\frac{x^2}{2} + o(x^2)$. En divisant par $x^2$, la limite vaut $\\frac{1}{2}$."
+    ]
   },
   {
     "id": "math-08-qcm-03",
+    "difficulty": "Calculatoire",
     "question": "Pour tout $x > 0$, en appliquant le Théorème des Accroissements Finis à la fonction $t \\mapsto \\ln(t)$ sur le segment $[x, x+1]$, quel encadrement obtient-on ?",
     "options": [
       "$\\frac{1}{x+1} \\le \\ln(x+1) - \\ln(x) \\le \\frac{1}{x}$",
@@ -32,7 +39,152 @@
       "$x \\le \\ln(x+1) - \\ln(x) \\le x+1$",
       "$0 \\le \\ln(x+1) - \\ln(x) \\le \\frac{1}{x^2}$"
     ],
-    "correctIndex": 0,
-    "explanation": "La fonction $t \\mapsto \\ln(t)$ est continue sur $[x, x+1]$ et dérivable sur $]x, x+1[$ de dérivée $t \\mapsto \\frac{1}{t}$. Pour tout $t \\in [x, x+1]$, on a $\\frac{1}{x+1} \\le \\frac{1}{t} \\le \\frac{1}{x}$. L'Inégalité des Accroissements Finis sur un intervalle de longueur $(x+1)-x = 1$ donne immédiatement $\\frac{1}{x+1} \\le \\ln(x+1) - \\ln(x) \\le \\frac{1}{x}$."
+    "correct": 0,
+    "steps": [
+      "La fonction $t \\mapsto \\ln(t)$ est continue sur $[x, x+1]$ et dérivable sur $]x, x+1[$ de dérivée $t \\mapsto \\frac{1}{t}$. Pour tout $t \\in [x, x+1]$, on a $\\frac{1}{x+1} \\le \\frac{1}{t} \\le \\frac{1}{x}$. L'Inégalité des Accroissements Finis sur un intervalle de longueur $(x+1)-x = 1$ donne immédiatement $\\frac{1}{x+1} \\le \\ln(x+1) - \\ln(x) \\le \\frac{1}{x}$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-04",
+    "difficulty": "Application directe",
+    "question": "Quelle est la dérivée de $f(x) = \\ln(1 + x^2)$ ?",
+    "options": [
+      "$\\dfrac{2x}{1+x^2}$",
+      "$\\dfrac{1}{1+x^2}$",
+      "$\\dfrac{2x}{(1+x^2)^2}$",
+      "$2x\\ln(1+x^2)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$(\\ln u)' = \\frac{u'}{u}$ avec $u = 1 + x^2$ et $u' = 2x$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-05",
+    "difficulty": "Application directe",
+    "question": "Quelle est l'équation de la tangente à la courbe de $f(x) = e^{2x}$ au point d'abscisse $0$ ?",
+    "options": [
+      "$y = 2x + 1$",
+      "$y = x + 1$",
+      "$y = 2x$",
+      "$y = e^2x + 1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$y = f'(0)\\,x + f(0)$ avec $f(0) = 1$ et $f'(x) = 2e^{2x}$, donc $f'(0) = 2$."
+    ],
+    "keyFormula": "y = f'(a)(x - a) + f(a)"
+  },
+  {
+    "id": "qcm-math-08-06",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la limite de $\\dfrac{1 - \\cos x}{x^2}$ quand $x \\to 0$ ?",
+    "options": [
+      "$\\dfrac{1}{2}$",
+      "$0$",
+      "$1$",
+      "$-\\dfrac{1}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\cos x = 1 - \\frac{x^2}{2} + o(x^2)$, donc $1 - \\cos x \\sim \\frac{x^2}{2}$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-07",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le développement limité à l'ordre 2 en $0$ de $\\dfrac{1}{1 + 2x}$ ?",
+    "options": [
+      "$1 - 2x + 4x^2 + o(x^2)$",
+      "$1 + 2x + 4x^2 + o(x^2)$",
+      "$1 - 2x + 2x^2 + o(x^2)$",
+      "$1 - 2x - 4x^2 + o(x^2)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{1}{1+u} = 1 - u + u^2 + o(u^2)$ avec $u = 2x$, qui tend bien vers $0$.",
+      "$u^2 = 4x^2$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-08",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la limite de $\\dfrac{\\ln(1+x) - x}{x^2}$ quand $x \\to 0$ ?",
+    "options": [
+      "$-\\dfrac{1}{2}$",
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$-1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\ln(1+x) = x - \\frac{x^2}{2} + o(x^2)$, donc le numérateur est équivalent à $-\\frac{x^2}{2}$."
+    ],
+    "trap": "Écrire $\\ln(1+x) \\sim x$ puis soustraire $x$ donne $0$ : c'est faux."
+  },
+  {
+    "id": "qcm-math-08-09",
+    "difficulty": "Type Concours",
+    "question": "Quelle est l'asymptote en $+\\infty$ de $f(x) = \\sqrt{x^2 + 2x}$ ?",
+    "options": [
+      "$y = x + 1$",
+      "$y = x$",
+      "$y = x + 2$",
+      "$y = 2x$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$f(x) = x\\sqrt{1 + \\frac{2}{x}} = x\\left(1 + \\frac{1}{x} - \\frac{1}{2x^2} + o\\left(\\frac{1}{x^2}\\right)\\right)$.",
+      "$f(x) = x + 1 - \\frac{1}{2x} + o\\left(\\frac{1}{x}\\right)$ : la courbe est sous l'asymptote."
+    ]
+  },
+  {
+    "id": "qcm-math-08-10",
+    "difficulty": "Type Concours",
+    "question": "Quel est le développement limité à l'ordre 3 en $0$ de $e^x\\sin x$ ?",
+    "options": [
+      "$x + x^2 + \\dfrac{x^3}{3} + o(x^3)$",
+      "$x + x^2 + \\dfrac{x^3}{2} + o(x^3)$",
+      "$x + x^2 + \\dfrac{2x^3}{3} + o(x^3)$",
+      "$x - \\dfrac{x^3}{6} + o(x^3)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\left(1 + x + \\frac{x^2}{2}\\right)\\left(x - \\frac{x^3}{6}\\right)$, en gardant les termes de degré au plus $3$.",
+      "Terme en $x^3$ : $\\frac{1}{2} - \\frac{1}{6} = \\frac{1}{3}$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-11",
+    "difficulty": "Type Concours",
+    "question": "Soit $f(x) = x^3 - 3x$ sur $[-2, 3]$. Quel est son maximum ?",
+    "options": [
+      "$18$",
+      "$2$",
+      "$-2$",
+      "$9$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$f'(x) = 3(x^2 - 1)$ s'annule en $-1$ et $1$ : $f(-1) = 2$ et $f(1) = -2$.",
+      "On compare avec les bornes : $f(-2) = -2$ et $f(3) = 18$."
+    ],
+    "trap": "Sur un segment, il faut toujours calculer les valeurs aux bornes."
+  },
+  {
+    "id": "qcm-math-08-12",
+    "difficulty": "Application directe",
+    "question": "Quelle fonction n'est pas dérivable en $0$ ?",
+    "options": [
+      "$f(x) = |x|$",
+      "$f(x) = x|x|$",
+      "$f(x) = x^3$",
+      "$f(x) = \\cos x$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le taux d'accroissement de $|x|$ en $0$ vaut $1$ à droite et $-1$ à gauche : pas de limite.",
+      "Pour $x|x|$, le taux vaut $|x|$ et tend vers $0$ : la fonction est dérivable."
+    ]
   }
 ]

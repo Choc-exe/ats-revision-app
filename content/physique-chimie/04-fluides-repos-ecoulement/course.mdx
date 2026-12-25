@@ -21,7 +21,7 @@ L'étude macroscopique des fluides repose sur la définition d'une **échelle m�
 
 ### Forces de pression surfaciques et volumiques
 * **Force pressante sur une paroi plane** : Sur une surface plane d'aire $S$ où la pression $P$ est uniforme, le fluide exerce une force normale à la paroi, dirigée du fluide vers la paroi : **$\vec{F} = P\,S\,\vec{n}_{\text{ext}}$**.
-* **Équivalent volumique des forces de pression (Démonstration 1D exigible)** : Considérons un parallélépipède élémentaire de fluide de volume $\mathrm{d}\tau = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ dans un champ de pression ne dépendant que de $x$, soit $P(x)$. La résultante des forces de pression selon $(Ox)$ s'exerçant sur les faces d'abscisses $x$ et $x + \mathrm{d}x$ (d'aire $\mathrm{d}S = \mathrm{d}y\,\mathrm{d}z$) vaut :
+* **Équivalent volumique des forces de pression (démonstration à une dimension à savoir refaire)** : Considérons un parallélépipède élémentaire de fluide de volume $\mathrm{d}\tau = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ dans un champ de pression ne dépendant que de $x$, soit $P(x)$. La résultante des forces de pression selon $(Ox)$ s'exerçant sur les faces d'abscisses $x$ et $x + \mathrm{d}x$ (d'aire $\mathrm{d}S = \mathrm{d}y\,\mathrm{d}z$) vaut :
 $$\mathrm{d}F_x = P(x)\,\mathrm{d}S - P(x + \mathrm{d}x)\,\mathrm{d}S = -\frac{\mathrm{d}P}{\mathrm{d}x}\,\mathrm{d}x\,\mathrm{d}S = -\frac{\mathrm{d}P}{\mathrm{d}x}\,\mathrm{d}\tau$$
 
 <CriticalFormula title="Force volumique de pression et Relation fondamentale de la statique des fluides">
@@ -40,6 +40,39 @@ $$\frac{\mathrm{d}P}{\mathrm{d}z} = -\frac{M\,g}{R\,T_0}P \implies P(z) = P_0\,\
 où $H = \frac{R\,T_0}{M\,g} \approx 8\text{ km}$ est la hauteur caractéristique d'échelle de l'atmosphère. *(Si l'atmosphère n'est pas isotherme, c'est-à-dire si $T(z)$ varie avec l'altitude, on intègre numériquement $\frac{\mathrm{d}P}{\mathrm{d}z} = -\frac{M g}{R T(z)}P$ en Python par la **méthode d'Euler**)*.
 3. **Poussée d'Archimède** : Elle a pour origine la résultante des forces de pression exercées par le fluide statique sur la surface fermée d'un corps immergé (la pression étant plus forte sur la partie inférieure que sur la partie supérieure). Tout corps totalement ou partiellement immergé dans un fluide au repos subit une force verticale ascendante opposée au poids du volume $V_{\text{imm}}$ de fluide déplacé :
 $$\vec{\Pi}_A = -\rho_{\text{fluide}}\,V_{\text{imm}}\,\vec{g}$$
+
+### Pression dans l'atmosphère avec Python
+Dans une atmosphère **isotherme** de gaz parfait, $\rho = \frac{MP}{RT}$ et $\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g$ donnent $P(z) = P_0\,e^{-z/H}$ avec $H = \frac{RT}{Mg}$. Si la température baisse avec l'altitude, la **méthode d'Euler** donne la réponse sans calcul de primitive.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+R, M, g = 8.314, 0.029, 9.81
+P0, T0 = 101325, 288       # au niveau de la mer
+k = 6.5e-3                 # la température perd 6,5 K par km
+dz = 10                    # pas en mètres
+
+z = np.arange(0, 10001, dz)
+P = np.zeros(len(z))
+P[0] = P0
+for i in range(len(z) - 1):
+    T = T0 - k * z[i]
+    rho = M * P[i] / (R * T)
+    P[i + 1] = P[i] - rho * g * dz      # dP = -rho g dz
+
+isotherme = P0 * np.exp(-M * g * z / (R * T0))
+print("Pression à 5 km  :", round(P[500] / 100), "hPa")
+print("Pression à 10 km :", round(P[-1] / 100), "hPa")
+print("Modèle isotherme :", round(isotherme[-1] / 100), "hPa à 10 km")
+
+plt.plot(z / 1000, P / 100, label="Euler, T variable")
+plt.plot(z / 1000, isotherme / 100, "--", label="isotherme")
+plt.xlabel("z (km)")
+plt.ylabel("P (hPa)")
+plt.legend()
+plt.show()
+```
 
 ---
 
@@ -65,9 +98,9 @@ $$D_m = \iint_S \vec{j}_m\cdot\vec{n}\,\mathrm{d}S = \rho\,D_v = \rho\,v\,S$$
 $$D_{v1} = D_{v2} \iff S_1\,v_1 = S_2\,v_2$$
   *Conséquence topographique* : Pour un fluide incompressible, là où les lignes de courant se resserrent ($S$ diminue), la norme de la vitesse $v$ augmente (effet Venturi).
 
-<SchemaPlaceholder alt="Tube de courant présentant un rétrécissement de section S1 vers S2 avec resserrement des lignes de courant et augmentation de la vitesse v2 > v1" caption="Figure 4.1 : Conservation du débit volumique le long d'un tube de courant et resserrement des lignes de courant." src="/images/physique-chimie/tube-de-courant-venturi.png"/>
+<SchemaPlaceholder alt="Tube de courant présentant un rétrécissement de section S1 vers S2 avec resserrement des lignes de courant et augmentation de la vitesse v2 > v1" caption="Figure 4.1 — Conservation du débit volumique le long d'un tube de courant et resserrement des lignes de courant." src="/images/physique-chimie/tube-de-courant-venturi.png"/>
 
-* **Équation locale de conservation de la masse (Démonstration 1D exigible)** : Considérons une tranche de fluide comprise entre $x$ et $x + \mathrm{d}x$ de section $S$ dans un écoulement unidirectionnel selon $(Ox)$. Pendant $\mathrm{d}t$, la variation de la masse $\mathrm{d}m = \rho(x,t)\,S\,\mathrm{d}x$ contenue dans la tranche est égale à la masse entrante en $x$ moins la masse sortante en $x + \mathrm{d}x$ :
+* **Équation locale de conservation de la masse (démonstration à une dimension à savoir refaire)** : Considérons une tranche de fluide comprise entre $x$ et $x + \mathrm{d}x$ de section $S$ dans un écoulement unidirectionnel selon $(Ox)$. Pendant $\mathrm{d}t$, la variation de la masse $\mathrm{d}m = \rho(x,t)\,S\,\mathrm{d}x$ contenue dans la tranche est égale à la masse entrante en $x$ moins la masse sortante en $x + \mathrm{d}x$ :
 $$\frac{\partial (\rho\,S\,\mathrm{d}x)}{\partial t}\mathrm{d}t = \big[j_{mx}(x,t)\,S - j_{mx}(x+\mathrm{d}x,t)\,S\big]\mathrm{d}t \implies \frac{\partial \rho}{\partial t} + \frac{\partial (\rho\,v_x)}{\partial x} = 0$$
 
 <CriticalFormula title="Équation de continuité 3D et Opérateur Divergence">
@@ -93,7 +126,7 @@ $$\frac{1}{2}\rho\,v_A^2 + \rho\,g\,z_A + P_A = \frac{1}{2}\rho\,v_B^2 + \rho\,g
 
 <WarningBox title="Homogénéité et applications de la relation de Bernoulli">
 * Chaque terme de la relation de Bernoulli sous la forme $\frac{1}{2}\rho v^2 + \rho g z + P$ est homogène à une **pression** (en Pascals $\text{Pa}$) ou à une **densité volumique d'énergie** ($\text{J}\cdot\text{m}^{-3}$).
-* Applications classiques exigibles : **formule de Torricelli** (vidange d'un réservoir : $v = \sqrt{2gh}$), **tube de Venturi** (mesure de débit par dépression dans un étranglement) et **sonde de Pitot** (mesure d'une vitesse d'écoulement via le point d'arrêt où $v_A = 0 \implies P_A - P_B = \frac{1}{2}\rho v_\infty^2$).
+* Applications classiques : **formule de Torricelli** (vidange d'un réservoir : $v = \sqrt{2gh}$), **tube de Venturi** (mesure de débit par dépression dans un étranglement) et **sonde de Pitot** (mesure d'une vitesse d'écoulement via le point d'arrêt où $v_A = 0 \implies P_A - P_B = \frac{1}{2}\rho v_\infty^2$).
 </WarningBox>
 
 ### Écoulements réels : Pertes de charge et Machines hydrauliques

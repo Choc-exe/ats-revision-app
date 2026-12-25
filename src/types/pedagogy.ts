@@ -1,4 +1,3 @@
-﻿// Définition des matières officielles de la CPGE ATS Ingénierie Industrielle
 export type SubjectId =
   | "physique-chimie"
   | "mathematiques"
@@ -6,7 +5,7 @@ export type SubjectId =
   | "informatique"
   | "francais-philosophie"
   | "anglais";
-// Structure d'un chapitre dans le menu de navigation
+
 export interface ChapterMeta {
   id: string;
   number: string;
@@ -21,49 +20,71 @@ export interface SubjectMeta {
   chapters: ChapterMeta[];
 }
 
-// Schéma TypeScript pour le module Flashcards (flashcards.json)
+export type FlashcardCategory =
+  | "Formule Critique"
+  | "Théorème"
+  | "Définition"
+  | "Méthode"
+  | "Piège Classique";
+
+/** Une carte de flashcards.json. Textes en Markdown simple avec formules entre $...$ */
 export interface FlashcardItem {
   id: string;
-  category: "Formule Critique" | "Théorème" | "Définition" | "Méthode" | "Piège Classique";
-  difficulty: 1 | 2 | 3;
+  category: FlashcardCategory;
   front: string;
-  back: {
-    mainAnswer: string;
-    criticalFormula?: string;
-    mnemonicOrTip?: string;
-  };
+  back: string;
+  /** Formule à encadrer (LaTeX, avec ou sans $). */
+  formula?: string;
+  tip?: string;
+  /** Remplis seulement quand le paquet mélange plusieurs chapitres. */
+  subjectId?: string;
+  chapterId?: string;
 }
 
-export interface FlashcardDeckData {
-  chapterId: string;
-  subject: SubjectId;
-  title: string;
-  cards: FlashcardItem[];
-}
+export type QcmDifficulty = "Application directe" | "Calculatoire" | "Intermédiaire" | "Type Concours";
 
-// Schéma TypeScript pour le module QCM (qcm.json)
-export interface QcmOption {
-  id: "A" | "B" | "C" | "D";
-  text: string;
-}
-
-export interface QcmQuestion {
+/** Une question de qcm.json. « correct » est la position de la bonne réponse, à partir de 0. */
+export interface QcmSource {
   id: string;
-  difficulty: "Application directe" | "Calculatoire" | "Type Concours";
-  questionText: string;
-  schemaRef?: string;
-  options: QcmOption[];
-  correctOptionId: "A" | "B" | "C" | "D";
-  explanation: {
-    steps: string[];
-    keyFormula: string;
-    commonTrap?: string;
-  };
+  difficulty: QcmDifficulty;
+  question: string;
+  options: string[];
+  correct: number;
+  /** Corrigé. [[A]] désigne le premier choix du fichier : le site affiche la lettre après mélange. */
+  steps: string[];
+  keyFormula?: string;
+  trap?: string;
+  /** Texte à lire avant de répondre (articles d'anglais). */
+  context?: { title: string; text: string };
 }
 
-export interface QcmModuleData {
+export interface QcmOption {
+  letter: string;
+  text: string;
+  isCorrect: boolean;
+}
+
+/** Question prête à afficher : choix mélangés, lettres du corrigé mises à jour. */
+export interface QcmQuestion extends Omit<QcmSource, "options" | "correct"> {
+  options: QcmOption[];
+  source: QcmSource;
+}
+
+/** Question accompagnée de son chapitre (test chronométré, carnet d'erreurs). */
+export interface QcmBankItem {
+  subjectId: string;
+  subjectTitle: string;
   chapterId: string;
-  subject: SubjectId;
+  chapterTitle: string;
+  question: QcmSource;
+}
+
+export interface SearchEntry {
+  id: string;
+  type: "Cours" | "Fiche" | "Exercices" | "DS" | "Flashcard" | "QCM" | "Page";
+  subjectTitle: string;
+  chapterTitle: string;
   title: string;
-  questions: QcmQuestion[];
+  text: string;
+  href: string;
 }

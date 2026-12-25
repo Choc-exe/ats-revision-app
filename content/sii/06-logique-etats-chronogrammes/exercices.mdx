@@ -1,0 +1,74 @@
+## Exercice 1 — Distributeur de boissons
+
+Une vanne $V$ s'ouvre si une pièce est détectée ($p = 1$), si un gobelet est présent ($g = 1$) et si au moins un des deux réservoirs $r_1$ ou $r_2$ n'est pas vide ($r_i = 1$ si le réservoir $i$ contient du liquide).
+1. Écrire l'équation de $V$.
+2. Un voyant $D$ signale un défaut quand $V$ ne peut pas s'ouvrir alors qu'une pièce est détectée. Écrire et simplifier son équation.
+
+<DsSolution title="Corrigé">
+
+1. $V = p \cdot g \cdot (r_1 + r_2)$.
+2. $D = p \cdot \overline{g(r_1 + r_2)} = p\,(\overline{g} + \overline{r_1 + r_2}) = p\,(\overline{g} + \overline{r_1} \cdot \overline{r_2})$.
+
+</DsSolution>
+
+## Exercice 2 — Va-et-vient
+
+Une lampe $L$ est commandée par deux interrupteurs $a$ et $b$. Elle est éteinte quand $a = b = 0$ et change d'état à chaque manœuvre d'un interrupteur.
+1. Dresser la table de vérité.
+2. En déduire l'équation de $L$.
+3. Le système est-il combinatoire ou séquentiel ?
+
+<DsSolution title="Corrigé">
+
+1. | $a$ | $b$ | $L$ |
+   | :---: | :---: | :---: |
+   | 0 | 0 | 0 |
+   | 0 | 1 | 1 |
+   | 1 | 0 | 1 |
+   | 1 | 1 | 0 |
+
+2. $L = \overline{a}b + a\overline{b} = a \oplus b$.
+3. Combinatoire : l'état de la lampe ne dépend que de la position des deux interrupteurs.
+
+</DsSolution>
+
+## Exercice 3 — Portail automatique
+
+Un portail a deux capteurs, `ouvert` et `ferme`, et une télécommande. À l'état initial, il est fermé. Un appui l'ouvre. Il reste ouvert $30\ \text{s}$, puis se referme. Si un obstacle est détecté pendant la fermeture, il se rouvre.
+1. Donner la liste des états et la commande du moteur dans chacun.
+2. Écrire toutes les transitions.
+3. Que se passe-t-il si l'on appuie pendant l'ouverture ?
+
+<DsSolution title="Corrigé">
+
+1. **Fermé** (moteur arrêté), **Ouverture** (moteur sens 1), **Ouvert** (moteur arrêté), **Fermeture** (moteur sens 2).
+2. * Fermé → Ouverture : `appui`
+   * Ouverture → Ouvert : `ouvert`
+   * Ouvert → Fermeture : `after(30 s)`
+   * Fermeture → Fermé : `ferme`
+   * Fermeture → Ouverture : `obstacle`
+3. Rien : aucune transition partant de l'état Ouverture n'a `appui` pour événement.
+
+</DsSolution>
+
+## Exercice 4 — Chronogramme
+
+Une pompe suit la mémoire $X = \overline{h}\,(b + X)$, où $b = 1$ quand le niveau est **sous** le seuil bas et $h = 1$ quand il est **au-dessus** du seuil haut. À $t = 0$, la pompe est arrêtée et le niveau est entre les deux seuils. Le niveau passe sous le seuil bas à $t = 2\ \text{min}$, repasse au-dessus à $t = 3\ \text{min}$, atteint le seuil haut à $t = 8\ \text{min}$ et repasse dessous à $t = 9\ \text{min}$.
+1. Donner les valeurs de $b$, $h$ et $X$ sur chaque intervalle.
+2. Combien de temps la pompe fonctionne-t-elle ?
+3. Quel est l'intérêt de deux seuils au lieu d'un seul ?
+
+<DsSolution title="Corrigé">
+
+1. | Intervalle (min) | $b$ | $h$ | $X$ |
+   | :---: | :---: | :---: | :---: |
+   | 0 à 2 | 0 | 0 | 0 |
+   | 2 à 3 | 1 | 0 | 1 |
+   | 3 à 8 | 0 | 0 | 1 (mémoire) |
+   | 8 à 9 | 0 | 1 | 0 |
+   | après 9 | 0 | 0 | 0 (mémoire) |
+
+2. De $t = 2$ à $t = 8$ : $6$ minutes.
+3. Avec un seul seuil, la pompe s'arrêterait et redémarrerait sans cesse autour de ce niveau. L'écart entre les deux seuils (hystérésis) limite le nombre de démarrages.
+
+</DsSolution>

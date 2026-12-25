@@ -8,9 +8,22 @@ Toute fonction $f$ continue sur un intervalle $I$ admet des **primitives** sur $
 * **Linéarité et Relation de Chasles :** $\int_a^b (\lambda f + \mu g) = \lambda\int_a^b f + \mu\int_a^b g$ et $\int_a^b f = \int_a^c f + \int_c^b f$.
 * **Positivité stricte :** Si $f$ est **continue**, **positive** ($f \ge 0$) sur $[a, b]$ et si $\int_a^b f(t)\,\mathrm{d}t = 0$, alors **$f$ est identiquement nulle** sur $[a, b]$ ($\forall t \in [a, b],\; f(t) = 0$).
 * **Inégalité triangulaire :** $\left|\int_a^b f(t)\,\mathrm{d}t\right| \le \int_a^b |f(t)|\,\mathrm{d}t \le (b - a)\,\sup_{t\in[a,b]} |f(t)|$.
-* **Sommes de Riemann :** Si $f$ est continue sur $[a, b]$, alors $\lim_{n\to+\infty} \frac{b-a}{n}\sum_{k=0}^{n-1} f\left(a + k\frac{b-a}{n}\right) = \int_a^b f(t)\,\mathrm{d}t$. En particulier sur $[0, 1]$ :
+* **Sommes de Riemann :** Si $f$ est continue sur $[a, b]$, alors la somme $\frac{b-a}{n}\sum_{k=0}^{n-1} f\left(a + k\frac{b-a}{n}\right)$ tend vers $\int_a^b f(t)\,\mathrm{d}t$ quand $n \to +\infty$. En particulier sur $[0, 1]$ :
 
 $$\lim_{n\to+\infty} \frac{1}{n}\sum_{k=1}^n f\left(\frac{k}{n}\right) = \int_0^1 f(t)\,\mathrm{d}t$$
+
+---
+
+### Valeur moyenne et valeur efficace
+<CriticalFormula title="À connaître absolument — Valeur moyenne">
+Pour $f$ continue sur $[a, b]$ avec $a < b$ :
+
+$$\langle f \rangle = \frac{1}{b-a}\int_a^b f(t)\,\mathrm{d}t$$
+
+Il existe $c \in [a, b]$ tel que $f(c) = \langle f \rangle$.
+</CriticalFormula>
+
+En physique et en SII, on prend une période : $\langle u \rangle = \frac{1}{T}\int_0^T u(t)\,\mathrm{d}t$ et $U_{\text{eff}} = \sqrt{\langle u^2 \rangle}$. Pour $u(t) = U_m\cos(\omega t)$, la moyenne est nulle et $U_{\text{eff}} = \frac{U_m}{\sqrt{2}}$.
 
 ---
 
@@ -49,3 +62,5 @@ Si $f$ et $g$ sont continues et **positives** sur $[a, +\infty[$ :
 * **Majoration :** Si $0 \le f(t) \le g(t)$ au voisinage de $+\infty$, alors la convergence de $\int_a^{+\infty} g(t)\,\mathrm{d}t$ entraîne celle de $\int_a^{+\infty} f(t)\,\mathrm{d}t$.
 * **Équivalence :** Si $f(t) \underset{t\to+\infty}{\sim} g(t)$ avec $g(t) > 0$, alors $\int_a^{+\infty} f(t)\,\mathrm{d}t$ et $\int_a^{+\infty} g(t)\,\mathrm{d}t$ sont de **même nature**.
 * **Convergence absolue :** Si $\int_a^{+\infty} |f(t)|\,\mathrm{d}t$ converge, alors $\int_a^{+\infty} f(t)\,\mathrm{d}t$ converge (on dit qu'elle est absolument convergente).
+
+<SchemaPlaceholder src="/images/mathematiques/integrales-comparaison.svg" alt="Rectangles sous la courbe de 1/x et aires sous 1/x² et 1/√x" caption="Figure 9.1 — À gauche, l'encadrement d'une somme par une intégrale. À droite, une aire finie et une aire infinie." />

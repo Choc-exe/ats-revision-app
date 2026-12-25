@@ -1,0 +1,59 @@
+## Exercice 1 — Batterie d'un vélo électrique
+
+Une batterie de vélo a pour caractéristiques $36\ \text{V}$ et $14\ \text{Ah}$.
+1. Calculer l'énergie stockée, en Wh puis en joules.
+2. Le vélo consomme en moyenne $126\ \text{W}$ à $21\ \text{km}\cdot\text{h}^{-1}$. Quelle est son autonomie ?
+3. Quelle capacité un supercondensateur chargé à $36\ \text{V}$ devrait-il avoir pour stocker la même énergie ? Conclure.
+
+<DsSolution title="Corrigé">
+
+1. $W = 36 \times 14 = 504\ \text{Wh} \approx 1{,}8\ \text{MJ}$.
+2. $\frac{504}{126} = 4{,}0\ \text{h}$, soit $84\ \text{km}$.
+3. $\frac{1}{2}CU^2 = W$, donc $C = \frac{2 \times 1{,}8 \times 10^6}{36^2} \approx 2800\ \text{F}$. C'est énorme : un supercondensateur sert à fournir de la puissance pendant quelques secondes, pas à donner de l'autonomie.
+
+</DsSolution>
+
+## Exercice 2 — Hacheur et moteur
+
+Un hacheur série alimente un moteur à courant continu ($R = 0{,}50\ \Omega$, $K = 0{,}20\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$) à partir de $U_e = 60\ \text{V}$. La fréquence est $f = 10\ \text{kHz}$. Le courant moyen est de $8{,}0\ \text{A}$ et la vitesse de $130\ \text{rad}\cdot\text{s}^{-1}$.
+1. Calculer la tension moyenne aux bornes du moteur, puis le rapport cyclique.
+2. Calculer le couple électromagnétique.
+3. On veut une ondulation de courant d'au plus $0{,}50\ \text{A}$ quel que soit $\alpha$. Quelle inductance faut-il ?
+
+<DsSolution title="Corrigé">
+
+1. $\langle u\rangle = K\Omega + RI = 26 + 4{,}0 = 30\ \text{V}$ (la tension moyenne de la bobine est nulle). $\alpha = \frac{30}{60} = 0{,}50$.
+2. $C = KI = 1{,}6\ \text{N}\cdot\text{m}$.
+3. $\Delta i_{\max} = \frac{U_e}{4Lf} \le 0{,}50$, donc $L \ge \frac{60}{4 \times 10^4 \times 0{,}50} = 3{,}0\ \text{mH}$.
+
+</DsSolution>
+
+## Exercice 3 — Moteur asynchrone
+
+Un moteur asynchrone triphasé a pour plaque : $400\ \text{V}$, $50\ \text{Hz}$, $1455\ \text{tr}\cdot\text{min}^{-1}$, $4{,}0\ \text{kW}$ (puissance utile), rendement $0{,}84$, $\cos\varphi = 0{,}80$.
+1. Trouver le nombre de paires de pôles et le glissement.
+2. Calculer la puissance absorbée et le courant en ligne ($\sqrt{3} \approx 1{,}73$).
+3. Calculer le couple utile ($1455\ \text{tr}\cdot\text{min}^{-1} \approx 152\ \text{rad}\cdot\text{s}^{-1}$).
+
+<DsSolution title="Corrigé">
+
+1. La vitesse de synchronisme juste au-dessus de $1455$ est $1500\ \text{tr}\cdot\text{min}^{-1}$, donc $p = 2$. $g = \frac{45}{1500} = 3{,}0\,\%$.
+2. $P_a = \frac{4{,}0}{0{,}84} \approx 4{,}76\ \text{kW}$. $I = \frac{P_a}{\sqrt{3}\,U\cos\varphi} = \frac{4760}{1{,}73 \times 400 \times 0{,}80} \approx 8{,}6\ \text{A}$.
+3. $C_u = \frac{4000}{152} \approx 26\ \text{N}\cdot\text{m}$.
+
+</DsSolution>
+
+## Exercice 4 — Point de fonctionnement et cycle
+
+Un moteur a pour caractéristique $C_m = 12 - 0{,}08\,\Omega$ (en N·m). Il entraîne un ventilateur de couple $C_r = 5{,}0 \times 10^{-4}\,\Omega^2$.
+1. Trouver la vitesse d'équilibre.
+2. Montrer que ce point est stable.
+3. Dans un autre usage, le moteur fournit $12\ \text{N}\cdot\text{m}$ pendant $1\ \text{s}$, puis $4\ \text{N}\cdot\text{m}$ pendant $3\ \text{s}$. Son couple nominal est de $7{,}5\ \text{N}\cdot\text{m}$. Le cycle convient-il ($\sqrt{48} \approx 6{,}9$) ?
+
+<DsSolution title="Corrigé">
+
+1. $5 \times 10^{-4}\,\Omega^2 + 0{,}08\,\Omega - 12 = 0$. $\Delta = 0{,}0064 + 0{,}024 = 0{,}0304$, $\sqrt{\Delta} \approx 0{,}174$, donc $\Omega = \frac{-0{,}08 + 0{,}174}{10^{-3}} \approx 94\ \text{rad}\cdot\text{s}^{-1}$.
+2. $\frac{\mathrm{d}C_r}{\mathrm{d}\Omega} = 10^{-3}\,\Omega > 0$ et $\frac{\mathrm{d}C_m}{\mathrm{d}\Omega} = -0{,}08 < 0$ : si la vitesse augmente, le couple résistant l'emporte. Le point est stable.
+3. $C_{th} = \sqrt{\frac{12^2 \times 1 + 4^2 \times 3}{4}} = \sqrt{48} \approx 6{,}9\ \text{N}\cdot\text{m} < 7{,}5\ \text{N}\cdot\text{m}$ : le cycle convient.
+
+</DsSolution>

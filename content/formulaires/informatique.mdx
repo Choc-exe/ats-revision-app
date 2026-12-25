@@ -1,0 +1,54 @@
+## Python de base
+
+* `a // b` quotient, `a % b` reste, `a ** b` puissance
+* `range(a, b)` : de `a` à `b - 1`
+* `len(tab)`, indices de `0` à `len(tab) - 1`
+* `M[i][j]` : ligne `i`, colonne `j`
+* `import math` : `math.sqrt`, `math.cos`, `math.pi`
+
+## Parcours
+
+* Somme : `s = 0`, puis `s = s + val`
+* Compteur : `c = 0`, puis `if ... : c = c + 1`
+* Maximum : `m = tab[0]`, puis `if val > m : m = val`
+* Recherche : `return i` dans la boucle, `return -1` après
+* Échange : `temp = a`, `a = b`, `b = temp`
+
+## Tableau 2D
+
+* Une ligne vide par tour de la première boucle, remplie avec `append`
+* Négatif d'une image : `255 - img[i][j]`
+* Miroir : échanger `img[i][j]` et `img[i][p - 1 - j]` pour `j < p // 2`
+
+## Tris
+
+* Sélection : le minimum du reste passe devant
+* Insertion : on glisse l'élément parmi les précédents
+* $\dfrac{n(n-1)}{2}$ comparaisons : $n$ double, durée $\times\,4$
+
+## Dérivée et intégrale
+
+* $f'(x) \approx \dfrac{f(x+h) - f(x)}{h}$ ; tableau de $n$ points : $n - 1$ pentes
+* Rectangles : $h\sum_{i=0}^{n-1}f(a + ih)$, $h = \dfrac{b-a}{n}$
+* Trapèzes : $h\left(\dfrac{f(a) + f(b)}{2} + \sum_{i=1}^{n-1}f(a + ih)\right)$
+
+## Zéros d'une fonction
+
+* Dichotomie : $f(a)f(b) \le 0$, largeur $\dfrac{b-a}{2^k}$ après $k$ étapes
+* Newton : $x_{k+1} = x_k - \dfrac{f(x_k)}{f'(x_k)}$
+
+## Euler
+
+* $y_{i+1} = y_i + h\,F(t_i, y_i)$
+* Ordre 2 : $x_{i+1} = x_i + h\,v_i$ et $v_{i+1} = v_i + h\,a_i$
+
+## Pièges
+
+* `==` entre flottants : utiliser `abs(a - b) < eps`
+* `b = a` ne copie pas un tableau
+* `=` range une valeur, `==` compare
+* `print` affiche, `return` renvoie
+
+## Hors programme
+
+* Récursivité, `numpy`, `import *`, compréhensions, `[0] * n`, tranches, `.pop()`

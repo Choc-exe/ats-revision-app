@@ -19,10 +19,12 @@ Toute action mécanique exercée par un système $1$ sur un système $2$ est mod
 $$\mathcal{T}(1 \to 2) = \left\{ \begin{array}{c} \vec{R}(1 \to 2) \\ \vec{M}_A(1 \to 2) \end{array} \right\}_A \quad \text{avec} \quad \vec{M}_B(1 \to 2) = \vec{M}_A(1 \to 2) + \vec{BA} \wedge \vec{R}(1 \to 2)$$
 * **Torseur glisseur** : Torseur dont le moment est nul le long d'une droite appelée axe central (ex: force ponctuelle $\vec{F}$ appliquée en $A$ ou poids $\vec{P} = -mg\vec{z}$ appliqué au centre de gravité $G$, où $\vec{M}_G(\text{pesanteur} \to S) = \vec{0}$).
 * **Torseur couple** : Torseur dont la résultante est nulle ($\vec{R} = \vec{0}$) et le moment $\vec{C} \neq \vec{0}$ est **uniforme** (identique en tout point de l'espace : $\vec{M}_B = \vec{M}_A = \vec{C}$).
-* **Liaisons parfaites** : Dans une liaison parfaite (sans jeu ni frottement), la puissance dissipée par les inter-efforts est nulle : **à chaque degré de liberté (vitesse autorisée non nulle) correspond une composante d'effort ou de moment nulle** au centre de la liaison (ex: une liaison pivot parfaite d'axe $(A, \vec{z})$ a un moment nul suivant l'axe de rotation : $\vec{M}_A(1 \to 2) \cdot \vec{z} = L_{12} \dots = 0 \implies N_{12} = 0$).
+* **Liaisons parfaites** : Dans une liaison parfaite (sans jeu ni frottement), la puissance dissipée par les inter-efforts est nulle : **à chaque degré de liberté (vitesse autorisée non nulle) correspond une composante d'effort ou de moment nulle** au centre de la liaison (ex: une liaison pivot parfaite d'axe $(A, \vec{z})$ a un moment nul suivant l'axe de rotation : $\vec{M}_A(1 \to 2) \cdot \vec{z} = N_{12} = 0$).
 * **Lois de Coulomb du frottement sec** : Au contact entre deux solides de normale $\vec{n}$ avec $\vec{R}(1 \to 2) = \vec{T} + N\,\vec{n}$ ($N > 0$ effort normal et $\vec{T}$ effort tangentiel) et de coefficient de frottement $f = \tan\varphi$ :
   * **Adhérence ($\vec{V}_g = \vec{0}$)** : **$\|\vec{T}\| \le f\,N$** (le vecteur réaction reste à l'intérieur du cône de frottement de demi-angle $\varphi$).
   * **Glissement ($\vec{V}_g \neq \vec{0}$)** : **$\|\vec{T}\| = f\,N$** et $\vec{T}$ est directement opposé à la vitesse de glissement $\vec{V}_g$.
+
+* **Frottement visqueux** : dans un palier lubrifié ou un amortisseur, l'effort s'oppose au mouvement et est **proportionnel à la vitesse**. En translation, $\vec{F} = -\lambda\,\vec{v}$ avec $\lambda$ en $\text{N}\cdot\text{s}\cdot\text{m}^{-1}$. En rotation, $C_f = -f_v\,\omega$ avec $f_v$ en $\text{N}\cdot\text{m}\cdot\text{s}\cdot\text{rad}^{-1}$. La puissance dissipée est $f_v\,\omega^2$. Sur un arbre, l'équation du mouvement devient $J\frac{\mathrm{d}\omega}{\mathrm{d}t} + f_v\,\omega = C_m - C_r$ : un premier ordre de constante de temps $\tau = \frac{J}{f_v}$.
 
 ### Principe Fondamental de la Statique (PFS) et Stratégie d'isolement
 <CriticalFormula title="Principe Fondamental de la Statique (PFS) et Actions réciproques">
@@ -63,7 +65,7 @@ $$\mathcal{P}(\text{ext} \to S/\mathcal{R}_0) = \mathcal{T}(\text{ext} \to S) \o
 * **Puissance des inter-efforts** entre deux solides $S_1$ et $S_2$ : $\mathcal{P}_{\text{int}}(1 \leftrightarrow 2) = \mathcal{T}(1 \to 2) \otimes \mathcal{V}(S_2/S_1)$ (indépendante du référentiel d'observation ; elle est **nulle si la liaison entre $S_1$ et $S_2$ est parfaite**, et vaut $\mathcal{P}_{\text{int}} = (\eta - 1)\mathcal{P}_{\text{entrante}} \le 0$ dans un réducteur réel de rendement $\eta$).
 
 <CriticalFormula title="Énergie cinétique, Masse/Inertie équivalente et Théorème de l'Énergie Cinétique (TEC)">
-En ATS, seuls les calculs d'énergie cinétique pour les **mouvements élémentaires** sont exigibles (pour les mouvements combinés, l'expression est fournie) :
+En ATS, seuls les calculs d'énergie cinétique pour les **mouvements élémentaires** sont à connaître (pour les mouvements combinés, l'expression est fournie) :
 * **Solide en translation de vitesse $v$** : **$E_c(S/\mathcal{R}_0) = \frac{1}{2}\,m\,v^2$**.
 * **Solide en rotation autour d'un axe fixe $(O, \vec{z}_0)$ de moment d'inertie $J$ et de vitesse angulaire $\omega$** : **$E_c(S/\mathcal{R}_0) = \frac{1}{2}\,J\,\omega^2$**.
 * **Inertie équivalente $J_{\text{eq}}$ ramenée sur l'arbre moteur ($\omega_m$)** : Pour une chaîne cinématique à 1 degré de liberté comprenant des solides en rotation ($J_i, \omega_i$) et des solides en translation ($m_k, v_k$), la somme des énergies cinétiques s'écrit :
@@ -81,7 +83,7 @@ Une **poutre** droite d'axe $(Ox)$ est un solide déformable engendré par une *
 ### Méthode des coupures et Torseur de cohésion
 Pour déterminer les efforts internes en un point $G(x)$ d'abscisse $x$ le long de la poutre, on effectue une **coupure** fictive par le plan de la section droite d'abscisse $x$, qui sépare la poutre en deux tronçons : $E_1 = [0, x]$ (à gauche) et $E_2 = [x, L]$ (à droite).
 
-<SchemaPlaceholder alt="Poutre sur appuis coupée en l'abscisse x montrant les tronçons E1 et E2 ainsi que l'effort normal N, l'effort tranchant Ty et le moment fléchissant Mfz au centre de surface G" caption="Figure 3.1 : Méthode des coupures sur une poutre et éléments de réduction du torseur de cohésion en G(x)." src="/images/sii/rdm-coupure-torseur-cohesion.png"/>
+<SchemaPlaceholder alt="Poutre sur appuis coupée en l'abscisse x montrant les tronçons E1 et E2 ainsi que l'effort normal N, l'effort tranchant Ty et le moment fléchissant Mfz au centre de surface G" caption="Figure 3.1 — Méthode des coupures sur une poutre et éléments de réduction du torseur de cohésion en G(x)." src="/images/sii/rdm-coupure-torseur-cohesion.png"/>
 
 <CriticalFormula title="Torseur de cohésion, Traction simple et Flexion plane simple">
 Le **torseur de cohésion** $\mathcal{T}_{\text{coh}}(x)$ est le torseur des actions internes exercées par le tronçon de droite $E_2$ sur le tronçon de gauche $E_1$ au centre de surface $G(x)$, obtenu en appliquant le PFS à l'un des deux tronçons :
@@ -95,3 +97,5 @@ En ATS, le programme se limite aux deux sollicitations simples non combinées su
    * **Équation de la déformée (flèche $y(x)$)** : **$E\,I_{Gz}\,y''(x) = M_{fz}(x)$** (que l'on intègre deux fois en utilisant les conditions aux limites : $y = 0$ sur un appui simple ; $y = 0$ et $y' = 0$ sur un encastrement).
 * **Condition de résistance mécanique** (avec $R_e$ la limite d'élasticité du matériau et $s \ge 1$ le coefficient de sécurité) : **$\sigma_{\max} \le R_{pe} = \frac{R_e}{s}$**.
 </CriticalFormula>
+
+<SchemaPlaceholder src="/images/sii/poutre-flexion.svg" alt="Poutre sur deux appuis chargée au milieu, effort tranchant et moment fléchissant" caption="Figure 3.2 — Poutre sur deux appuis, charge F au milieu : effort tranchant et moment fléchissant." />

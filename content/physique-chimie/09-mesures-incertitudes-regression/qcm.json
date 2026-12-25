@@ -1,6 +1,7 @@
 [
   {
     "id": "pc-09-qcm-01",
+    "difficulty": "Calculatoire",
     "question": "Un étudiant mesure l'accélération de la pesanteur et obtient $g_{\\text{exp}} = 9{,}72\\text{ m}\\cdot\\text{s}^{-2}$ avec une incertitude-type $u(g_{\\text{exp}}) = 0{,}06\\text{ m}\\cdot\\text{s}^{-2}$. La valeur de référence du laboratoire est $g_{\\text{réf}} = 9{,}81\\text{ m}\\cdot\\text{s}^{-2}$ (supposée exacte). Que vaut l'écart normalisé $z$ et que conclure ?",
     "options": [
       "$z = 0{,}92 \\le 2$ : la mesure est compatible avec la référence",
@@ -8,11 +9,14 @@
       "$z = 2{,}25 > 2$ : la mesure est incompatible avec la référence",
       "$z = 0{,}09 \\le 2$ : la mesure est compatible avec la référence"
     ],
-    "correctIndex": 1,
-    "explanation": "L'écart normalisé vaut $z = \\frac{|9{,}72 - 9{,}81|}{0{,}06} = \\frac{0{,}09}{0{,}06} = 1{,}50$. Comme $z = 1{,}50 \\le 2$, l'écart entre la mesure et la référence s'explique par l'incertitude expérimentale : le résultat est validé."
+    "correct": 1,
+    "steps": [
+      "L'écart normalisé vaut $z = \\frac{|9{,}72 - 9{,}81|}{0{,}06} = \\frac{0{,}09}{0{,}06} = 1{,}50$. Comme $z = 1{,}50 \\le 2$, l'écart entre la mesure et la référence s'explique par l'incertitude expérimentale : le résultat est validé."
+    ]
   },
   {
     "id": "pc-09-qcm-02",
+    "difficulty": "Calculatoire",
     "question": "Un calcul numérique donne une capacité $C = 4{,}7183 \\times 10^{-6}\\text{ F}$ et une incertitude-type $u(C) = 0{,}184 \\times 10^{-6}\\text{ F}$. Quelle est l'écriture finale normalisée correcte (en conservant 2 chiffres significatifs sur l'incertitude) ?",
     "options": [
       "$C = (4{,}72 \\pm 0{,}18)\\,\\mu\\text{F}$",
@@ -20,11 +24,14 @@
       "$C = (4{,}7 \\pm 0{,}18)\\,\\mu\\text{F}$",
       "$C = (4{,}7183 \\pm 0{,}2)\\,\\mu\\text{F}$"
     ],
-    "correctIndex": 0,
-    "explanation": "En gardant deux chiffres significatifs sur l'incertitude-type, on obtient $u(C) = 0{,}18\\,\\mu\\text{F}$ (au centième de $\\mu\\text{F}$). La valeur mesurée doit impérativement être arrondie à la même décimale (au centième), soit $4{,}72\\,\\mu\\text{F}$."
+    "correct": 0,
+    "steps": [
+      "En gardant deux chiffres significatifs sur l'incertitude-type, on obtient $u(C) = 0{,}18\\,\\mu\\text{F}$ (au centième de $\\mu\\text{F}$). La valeur mesurée doit être arrondie à la même décimale (au centième), soit $4{,}72\\,\\mu\\text{F}$."
+    ]
   },
   {
     "id": "pc-09-qcm-03",
+    "difficulty": "Calculatoire",
     "question": "Lors d'une régression linéaire $Y = a X + b$, le coefficient de détermination vaut $R^2 = 0{,}985$, mais le graphique des résidus $e_i = Y_i - (a X_i + b)$ en fonction de $X_i$ présente une forme parabolique très nette en « U ». Que doit-on en conclure ?",
     "options": [
       "Le modèle affine est parfaitement validé car $R^2 > 0{,}98$",
@@ -32,7 +39,147 @@
       "Les incertitudes de Type A ont été surestimées",
       "Il suffit d'imposer $b = 0$ pour corriger la courbure des résidus"
     ],
-    "correctIndex": 1,
-    "explanation": "Un $R^2$ proche de $1$ ne suffit jamais à lui seul pour valider une loi affine. Une structure systématique (en « U » ou en « S ») sur le graphe des résidus prouve que la loi réelle n'est pas affine sur l'intervalle étudié."
+    "correct": 1,
+    "steps": [
+      "Un $R^2$ proche de $1$ ne suffit jamais à lui seul pour valider une loi affine. Une structure systématique (en « U » ou en « S ») sur le graphe des résidus prouve que la loi réelle n'est pas affine sur l'intervalle étudié."
+    ]
+  },
+  {
+    "id": "qcm-phys-09-04",
+    "difficulty": "Application directe",
+    "question": "On mesure une longueur avec une règle graduée au millimètre. La valeur vraie est uniformément répartie sur $\\pm 0{,}5\\ \\text{mm}$. Quelle est l'incertitude-type ?",
+    "options": [
+      "$\\dfrac{0{,}5}{\\sqrt{3}} \\approx 0{,}29\\ \\text{mm}$",
+      "$0{,}5\\ \\text{mm}$",
+      "$\\dfrac{0{,}5}{\\sqrt{2}} \\approx 0{,}35\\ \\text{mm}$",
+      "$1\\ \\text{mm}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Loi uniforme sur $[x - a, x + a]$ : $u = \\frac{a}{\\sqrt{3}}$ avec $a = 0{,}5\\ \\text{mm}$."
+    ],
+    "keyFormula": "u = \\frac{a}{\\sqrt{3}}"
+  },
+  {
+    "id": "qcm-phys-09-05",
+    "difficulty": "Application directe",
+    "question": "Quelle écriture du résultat est correcte ?",
+    "options": [
+      "$R = 47{,}3\\ \\Omega$, $u(R) = 0{,}4\\ \\Omega$",
+      "$R = 47{,}318\\ \\Omega$, $u(R) = 0{,}4\\ \\Omega$",
+      "$R = 47\\ \\Omega$, $u(R) = 0{,}412\\ \\Omega$",
+      "$R = 47{,}3$, $u(R) = 0{,}4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On garde un ou deux chiffres significatifs pour l'incertitude, puis on arrondit la valeur au même rang décimal. On n'oublie pas l'unité."
+    ]
+  },
+  {
+    "id": "qcm-phys-09-06",
+    "difficulty": "Calculatoire",
+    "question": "Neuf mesures ont un écart-type expérimental de $0{,}6\\ \\text{s}$. Quelle est l'incertitude-type sur la moyenne ?",
+    "options": [
+      "$0{,}2\\ \\text{s}$",
+      "$0{,}6\\ \\text{s}$",
+      "$0{,}07\\ \\text{s}$",
+      "$1{,}8\\ \\text{s}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$u(\\bar{x}) = \\frac{s}{\\sqrt{N}} = \\frac{0{,}6}{\\sqrt{9}} = 0{,}2\\ \\text{s}$."
+    ],
+    "keyFormula": "u(\\bar{x}) = \\frac{s}{\\sqrt{N}}"
+  },
+  {
+    "id": "qcm-phys-09-07",
+    "difficulty": "Calculatoire",
+    "question": "$P = UI$ avec $\\dfrac{u(U)}{U} = 3\\,\\%$ et $\\dfrac{u(I)}{I} = 4\\,\\%$. Quelle est l'incertitude relative sur $P$ ?",
+    "options": [
+      "$5\\,\\%$",
+      "$7\\,\\%$",
+      "$12\\,\\%$",
+      "$1\\,\\%$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Pour un produit, les incertitudes relatives se composent en carré : $\\sqrt{3^2 + 4^2} = 5$."
+    ],
+    "trap": "On n'additionne pas directement les pourcentages."
+  },
+  {
+    "id": "qcm-phys-09-08",
+    "difficulty": "Calculatoire",
+    "question": "Le volume d'une sphère est mesuré à partir de son diamètre, connu à $1\\,\\%$ près. Quelle est l'incertitude relative sur le volume ?",
+    "options": [
+      "$3\\,\\%$",
+      "$1\\,\\%$",
+      "$0{,}33\\,\\%$",
+      "$9\\,\\%$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$V = \\frac{\\pi D^3}{6}$ : l'exposant $3$ multiplie l'incertitude relative. $\\frac{u(V)}{V} = 3\\,\\frac{u(D)}{D}$."
+    ]
+  },
+  {
+    "id": "qcm-phys-09-09",
+    "difficulty": "Type Concours",
+    "question": "Deux groupes trouvent $g_1 = 9{,}75$ et $g_2 = 9{,}95\\ \\text{m}\\cdot\\text{s}^{-2}$, avec la même incertitude-type $0{,}05\\ \\text{m}\\cdot\\text{s}^{-2}$. Ces résultats sont-ils compatibles ?",
+    "options": [
+      "Non, l'écart normalisé vaut environ $2{,}8$",
+      "Oui, l'écart normalisé vaut environ $1{,}4$",
+      "Oui, car l'écart est inférieur à $3\\,\\%$",
+      "Non, car les valeurs sont différentes"
+    ],
+    "correct": 0,
+    "steps": [
+      "$z = \\frac{|g_1 - g_2|}{\\sqrt{u_1^2 + u_2^2}} = \\frac{0{,}20}{0{,}05\\sqrt{2}} \\approx 2{,}8 > 2$."
+    ]
+  },
+  {
+    "id": "qcm-phys-09-10",
+    "difficulty": "Type Concours",
+    "question": "Les résidus d'une régression linéaire ont une forme de parabole. Qu'en conclut-on ?",
+    "options": [
+      "Le modèle affine n'est pas adapté",
+      "Le modèle affine est validé",
+      "Il faut supprimer les points extrêmes",
+      "Les incertitudes sont trop grandes"
+    ],
+    "correct": 0,
+    "steps": [
+      "Si le modèle est bon, les résidus sont répartis au hasard autour de $0$. Une forme régulière montre que le modèle oublie quelque chose."
+    ]
+  },
+  {
+    "id": "qcm-phys-09-11",
+    "difficulty": "Type Concours",
+    "question": "Que fait-on dans une simulation de Monte-Carlo pour estimer $u(g)$ avec $g = \\dfrac{4\\pi^2L}{T^2}$ ?",
+    "options": [
+      "On tire au hasard des couples $(L, T)$ et on étudie les valeurs de $g$",
+      "On mesure $L$ et $T$ un très grand nombre de fois en laboratoire",
+      "On additionne les incertitudes de $L$ et de $T$",
+      "On trace $g$ en fonction de $T$ et on lit la pente"
+    ],
+    "correct": 0,
+    "steps": [
+      "Chaque tirage respecte la loi de probabilité de $L$ et de $T$. L'écart-type des résultats est l'incertitude-type cherchée."
+    ]
+  },
+  {
+    "id": "qcm-phys-09-12",
+    "difficulty": "Calculatoire",
+    "question": "Pour vérifier $u_C(t) = E\\,e^{-t/\\tau}$ avec une droite, que faut-il tracer ?",
+    "options": [
+      "$\\ln(u_C)$ en fonction de $t$",
+      "$u_C$ en fonction de $\\ln t$",
+      "$u_C$ en fonction de $e^{t}$",
+      "$\\dfrac{1}{u_C}$ en fonction de $t$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\ln(u_C) = \\ln E - \\frac{t}{\\tau}$ : une droite de pente $-\\frac{1}{\\tau}$."
+    ]
   }
 ]

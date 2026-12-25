@@ -1,0 +1,182 @@
+[
+  {
+    "id": "qcm-fr-03-01",
+    "difficulty": "Application directe",
+    "question": "Quel est le métier d'Ion ?",
+    "options": [
+      "Rhapsode : il récite Homère en public",
+      "Poète : il compose des épopées",
+      "Peintre : il travaille à Athènes",
+      "Général : il commande une armée"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un rhapsode récite et commente les poèmes des autres. Ion est spécialiste d'Homère."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-02",
+    "difficulty": "Application directe",
+    "question": "Quelle image Socrate utilise-t-il dans *Ion* pour expliquer la transmission de l'inspiration ?",
+    "options": [
+      "L'aimant et sa chaîne d'anneaux",
+      "Le miroir que l'on promène",
+      "Les trois lits",
+      "Le bâton brisé dans l'eau"
+    ],
+    "correct": 0,
+    "steps": [
+      "La force passe de la Muse au poète, au rhapsode, puis au public. Les trois autres images viennent du livre X de *La République*."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-03",
+    "difficulty": "Application directe",
+    "question": "Dans *La République* X, qui fabrique le lit au troisième rang à partir de la vérité ?",
+    "options": [
+      "Le peintre",
+      "L'artisan",
+      "Le dieu",
+      "Le joueur de flûte"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le dieu fait la forme, l'artisan fait le meuble, le peintre fait l'image de l'apparence du meuble."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-04",
+    "difficulty": "Intermédiaire",
+    "question": "Pourquoi Socrate dit-il qu'Ion n'a pas un véritable art ?",
+    "options": [
+      "Parce qu'il ne sait parler que d'un seul poète",
+      "Parce qu'il gagne de l'argent en récitant",
+      "Parce qu'il ne connaît pas Homère par cœur",
+      "Parce qu'il refuse de répondre aux questions"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un art donne un savoir général. Celui qui maîtrise un art peut juger tous ceux qui traitent les mêmes sujets."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-05",
+    "difficulty": "Intermédiaire",
+    "question": "Que propose Socrate au sujet de la poésie à la fin de l'extrait de *La République* ?",
+    "options": [
+      "L'écarter, sauf si l'on prouve qu'elle est utile",
+      "L'enseigner à tous les gardiens de la cité",
+      "La réserver aux seuls philosophes",
+      "La remplacer par la peinture"
+    ],
+    "correct": 0,
+    "steps": [
+      "Il garde les hymnes aux dieux et les éloges des gens de bien. Il invite aussi les amis de la poésie à la défendre."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-06",
+    "difficulty": "Application directe",
+    "question": "Comment s'appelle le tableau de Claude dont le public se moque au Salon des Refusés ?",
+    "options": [
+      "*Plein air*",
+      "*L'Enfant mort*",
+      "*La Baigneuse*",
+      "*L'Île de la Cité*"
+    ],
+    "correct": 0,
+    "steps": [
+      "*L'Enfant mort* est accepté plus tard au Salon, dans l'indifférence. La baigneuse est une statue de Mahoudeau."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-07",
+    "difficulty": "Application directe",
+    "question": "Quel personnage de *L'Œuvre* représente la création par le travail régulier ?",
+    "options": [
+      "Sandoz",
+      "Fagerolles",
+      "Dubuche",
+      "Jory"
+    ],
+    "correct": 0,
+    "steps": [
+      "Sandoz est romancier et ressemble à Zola. Il écrit chaque jour, sans attendre l'inspiration."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-08",
+    "difficulty": "Intermédiaire",
+    "question": "Pourquoi Christine est-elle jalouse du tableau de Claude ?",
+    "options": [
+      "Il aime la femme peinte plus que la femme réelle",
+      "Il a pris une autre femme comme modèle",
+      "Il refuse de vendre le tableau pour nourrir la famille",
+      "Il a signé le tableau d'un autre nom"
+    ],
+    "correct": 0,
+    "steps": [
+      "Christine pose elle-même pour cette figure. L'œuvre prend la place de la vie."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-09",
+    "difficulty": "Intermédiaire",
+    "question": "Que montre le personnage de Bongrand ?",
+    "options": [
+      "La gloire n'enlève pas la peur de créer",
+      "Le succès vient toujours après la mort",
+      "Les vieux maîtres refusent toute nouveauté",
+      "Le talent se transmet de père en fils"
+    ],
+    "correct": 0,
+    "steps": [
+      "Bongrand est admiré, mais il vit dans l'angoisse de ne plus égaler son œuvre célèbre."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-10",
+    "difficulty": "Type Concours",
+    "question": "Quel rapprochement entre les deux œuvres est le plus solide ?",
+    "options": [
+      "Le créateur ne maîtrise pas entièrement ce qu'il fait",
+      "La création rend toujours heureux",
+      "L'artiste doit obéir aux lois de la cité",
+      "L'œuvre est supérieure à la nature"
+    ],
+    "correct": 0,
+    "steps": [
+      "Chez Platon, le poète est possédé. Chez Zola, Claude est emporté par une force qu'il ne contrôle pas. On peut ensuite nuancer avec Sandoz."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-11",
+    "difficulty": "Type Concours",
+    "question": "Que répondrait le Socrate de *La République* X à Claude, qui veut mettre la vie sur la toile ?",
+    "options": [
+      "La toile ne donne que l'apparence des choses",
+      "La toile est plus vraie que la nature",
+      "Seul un dieu peut inspirer un peintre",
+      "Le peintre doit d'abord devenir artisan"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'image est au troisième rang à partir de la vérité. On peut répondre avec Zola : la peinture de Claude apprend à voir autrement."
+    ]
+  },
+  {
+    "id": "qcm-fr-03-12",
+    "difficulty": "Type Concours",
+    "question": "Pour le sujet « Toute création est une destruction », quel exemple convient le mieux à la première partie ?",
+    "options": [
+      "Claude sacrifie sa famille et sa santé à sa toile",
+      "Ion remporte un concours de récitation",
+      "Fagerolles vend ses tableaux très cher",
+      "L'artisan fabrique un lit d'après son modèle"
+    ],
+    "correct": 0,
+    "steps": [
+      "Il illustre directement la thèse. Les autres exemples parlent du succès ou de la fabrication."
+    ]
+  }
+]

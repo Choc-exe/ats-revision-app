@@ -1,0 +1,52 @@
+## Exercice 1 — Valeurs et simplifications
+
+1. Calculer $\arcsin\left(-\frac{\sqrt{3}}{2}\right)$, $\arccos\left(\cos\frac{4\pi}{3}\right)$ et $\arctan(1) + \arctan(2) + \arctan(3)$.
+2. Simplifier $\sin(2\arctan x)$.
+
+<DsSolution title="Corrigé">
+
+1. * $\arcsin\left(-\frac{\sqrt{3}}{2}\right) = -\frac{\pi}{3}$.
+   * $\cos\frac{4\pi}{3} = -\frac{1}{2}$, donc $\arccos\left(-\frac{1}{2}\right) = \frac{2\pi}{3}$.
+   * $\tan(\arctan 2 + \arctan 3) = \frac{2 + 3}{1 - 6} = -1$. Cette somme est dans $\left]\frac{\pi}{2}, \pi\right[$, donc elle vaut $\frac{3\pi}{4}$. Total : $\frac{\pi}{4} + \frac{3\pi}{4} = \pi$.
+2. Avec $\theta = \arctan x$ : $\sin(2\theta) = 2\sin\theta\cos\theta = 2\tan\theta\cos^2\theta = \frac{2x}{1 + x^2}$.
+
+</DsSolution>
+
+## Exercice 2 — Étude avec logarithme
+
+Étudier $f(x) = x - \ln(1 + x)$ sur $]-1, +\infty[$ et en déduire que $\ln(1+x) \le x$.
+
+<DsSolution title="Corrigé">
+
+$f'(x) = 1 - \frac{1}{1+x} = \frac{x}{1+x}$ : $f$ décroît sur $]-1, 0]$ et croît sur $[0, +\infty[$. $f(0) = 0$ est son minimum. Limites : $+\infty$ en $-1^+$ et en $+\infty$ (car $\frac{\ln(1+x)}{x} \to 0$).
+
+Donc $f(x) \ge 0$ pour tout $x > -1$, soit $\ln(1+x) \le x$. En $+\infty$, $\frac{f(x)}{x} \to 1$ mais $f(x) - x \to -\infty$ : il n'y a pas d'asymptote oblique.
+
+</DsSolution>
+
+## Exercice 3 — Réciproque du sinus hyperbolique
+
+1. Montrer que $\mathrm{sh}$ est bijective de $\mathbb{R}$ sur $\mathbb{R}$.
+2. Résoudre $\mathrm{sh}(x) = y$ et en déduire l'expression de sa réciproque.
+3. Calculer la dérivée de cette réciproque.
+
+<DsSolution title="Corrigé">
+
+1. $\mathrm{sh}' = \mathrm{ch} > 0$ : $\mathrm{sh}$ est continue et strictement croissante, de limites $-\infty$ et $+\infty$.
+2. Avec $X = e^x$ : $X - \frac{1}{X} = 2y$, soit $X^2 - 2yX - 1 = 0$. La racine positive est $X = y + \sqrt{y^2+1}$. Donc $x = \ln\left(y + \sqrt{y^2+1}\right)$.
+3. $\frac{1}{\mathrm{ch}(x)}$ avec $\mathrm{sh}(x) = y$ : $\mathrm{ch}(x) = \sqrt{1 + y^2}$, donc la dérivée est $\frac{1}{\sqrt{1+y^2}}$.
+
+</DsSolution>
+
+## Exercice 4 — Fonction trigonométrique
+
+Soit $f(x) = \dfrac{\sin x}{2 + \cos x}$.
+1. Donner le domaine, la période et la parité de $f$. Sur quel intervalle l'étudier ?
+2. Étudier ses variations et donner son maximum.
+
+<DsSolution title="Corrigé">
+
+1. $2 + \cos x \ge 1$ : $f$ est définie sur $\mathbb{R}$, de période $2\pi$, impaire. On l'étudie sur $[0, \pi]$.
+2. $f'(x) = \frac{\cos x(2 + \cos x) + \sin^2 x}{(2+\cos x)^2} = \frac{2\cos x + 1}{(2 + \cos x)^2}$. Elle s'annule en $\frac{2\pi}{3}$, en passant du positif au négatif. Le maximum est $f\left(\frac{2\pi}{3}\right) = \frac{\sqrt{3}/2}{3/2} = \frac{\sqrt{3}}{3}$.
+
+</DsSolution>

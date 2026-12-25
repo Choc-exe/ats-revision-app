@@ -1,26 +1,105 @@
 [
   {
     "id": "math-08-fc-01",
-    "category": "Théorèmes fondamentaux",
-    "question": "Énoncer précisément le théorème de Rolle avec ses trois hypothèses.",
-    "answer": "Soit $f : [a, b] \\to \\mathbb{R}$ telle que :\n1. $f$ est continue sur le segment fermé $[a, b]$,\n2. $f$ est dérivable sur l'intervalle ouvert $]a, b[$,\n3. $f(a) = f(b)$.\nAlors il existe au moins un réel $c \\in ]a, b[$ tel que $f'(c) = 0$."
+    "category": "Théorème",
+    "front": "Énoncer précisément le théorème de Rolle avec ses trois hypothèses.",
+    "back": "Soit $f : [a, b] \\to \\mathbb{R}$ telle que :\n1. $f$ est continue sur le segment fermé $[a, b]$,\n2. $f$ est dérivable sur l'intervalle ouvert $]a, b[$,\n3. $f(a) = f(b)$.\nAlors il existe au moins un réel $c \\in ]a, b[$ tel que $f'(c) = 0$."
   },
   {
     "id": "math-08-fc-02",
-    "category": "Développements limités",
-    "question": "Quel est le développement limité à l'ordre 3 en $0$ de $\\sqrt{1+x}$ et de $\\frac{1}{1+x}$ ?",
-    "answer": "$$\\sqrt{1+x} = 1 + \\frac{1}{2}x - \\frac{1}{8}x^2 + \\frac{1}{16}x^3 + o(x^3)$$\n$$\\frac{1}{1+x} = 1 - x + x^2 - x^3 + o(x^3)$$"
+    "category": "Formule Critique",
+    "front": "Quel est le développement limité à l'ordre 3 en $0$ de $\\sqrt{1+x}$ et de $\\frac{1}{1+x}$ ?",
+    "back": "$$\\sqrt{1+x} = 1 + \\frac{1}{2}x - \\frac{1}{8}x^2 + \\frac{1}{16}x^3 + o(x^3)$$\n$$\\frac{1}{1+x} = 1 - x + x^2 - x^3 + o(x^3)$$"
   },
   {
     "id": "math-08-fc-03",
-    "category": "Géométrie des courbes",
-    "question": "Une fonction vérifie au voisinage de $0$ : $f(x) = 2 - 3x + 5x^3 + o(x^3)$. Quelle est l'équation de la tangente en $0$ et quelle est la position relative de $\\mathcal{C}_f$ par rapport à cette tangente ?",
-    "answer": "L'équation de la tangente en $0$ est $y = 2 - 3x$.\nL'écart vaut $f(x) - (2 - 3x) = 5x^3 + o(x^3) \\sim 5x^3$, qui change de signe en $0$ (positif pour $x>0$, négatif pour $x<0$) : la courbe traverse sa tangente, le point $(0, 2)$ est un point d'inflexion."
+    "category": "Méthode",
+    "front": "Une fonction vérifie au voisinage de $0$ : $f(x) = 2 - 3x + 5x^3 + o(x^3)$. Quelle est l'équation de la tangente en $0$ et quelle est la position relative de $\\mathcal{C}_f$ par rapport à cette tangente ?",
+    "back": "L'équation de la tangente en $0$ est $y = 2 - 3x$.\nL'écart vaut $f(x) - (2 - 3x) = 5x^3 + o(x^3) \\sim 5x^3$, qui change de signe en $0$ (positif pour $x>0$, négatif pour $x<0$) : la courbe traverse sa tangente, le point $(0, 2)$ est un point d'inflexion."
   },
   {
     "id": "math-08-fc-04",
-    "category": "Dérivation",
-    "question": "Retrouver la dérivée de $\\arctan(x)$ sur $\\mathbb{R}$ et de $\\arcsin(x)$ sur $]-1, 1[$ à l'aide de la formule de dérivation d'une bijection réciproque.",
-    "answer": "$$(\\arctan)'(x) = \\frac{1}{1 + x^2} \\quad \\text{et} \\quad (\\arcsin)'(x) = \\frac{1}{\\sqrt{1 - x^2}}$$"
+    "category": "Formule Critique",
+    "front": "Retrouver la dérivée de $\\arctan(x)$ sur $\\mathbb{R}$ et de $\\arcsin(x)$ sur $]-1, 1[$ à l'aide de la formule de dérivation d'une bijection réciproque.",
+    "back": "On utilise $(f^{-1})'(x) = \\dfrac{1}{f'\\big(f^{-1}(x)\\big)}$.\n- Pour $\\arctan$ : $\\tan'(y) = 1 + \\tan^2 y$. Avec $y = \\arctan x$, on a $\\tan y = x$, donc $\\arctan'(x) = \\dfrac{1}{1 + x^2}$.\n- Pour $\\arcsin$ : $\\sin'(y) = \\cos y$. Avec $y = \\arcsin x \\in \\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$, on a $\\cos y > 0$, donc $\\cos y = \\sqrt{1 - \\sin^2 y} = \\sqrt{1 - x^2}$ et $\\arcsin'(x) = \\dfrac{1}{\\sqrt{1 - x^2}}$.",
+    "formula": "\\arctan'(x) = \\frac{1}{1 + x^2} \\qquad \\arcsin'(x) = \\frac{1}{\\sqrt{1 - x^2}}"
+  },
+  {
+    "id": "fc-math-08-05",
+    "category": "Définition",
+    "front": "Nombre dérivé de $f$ en $a$",
+    "back": "Limite du taux d'accroissement, si elle existe et est finie.",
+    "formula": "$f'(a) = \\lim_{h \\to 0}\\frac{f(a+h) - f(a)}{h}$"
+  },
+  {
+    "id": "fc-math-08-06",
+    "category": "Formule Critique",
+    "front": "Dérivées de $uv$, $\\frac{u}{v}$ et $u \\circ v$",
+    "back": "Trois règles de calcul.",
+    "formula": "$(uv)' = u'v + uv'$, $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$, $(u \\circ v)' = v' \\times (u' \\circ v)$"
+  },
+  {
+    "id": "fc-math-08-07",
+    "category": "Formule Critique",
+    "front": "Dérivée de la fonction réciproque",
+    "back": "Si $f$ est bijective et si $f'(f^{-1}(x)) \\neq 0$.",
+    "formula": "$(f^{-1})'(x) = \\frac{1}{f'(f^{-1}(x))}$"
+  },
+  {
+    "id": "fc-math-08-08",
+    "category": "Formule Critique",
+    "front": "Développement limité de $e^x$ en $0$",
+    "back": "À l'ordre $n$.",
+    "formula": "$e^x = 1 + x + \\frac{x^2}{2!} + \\dots + \\frac{x^n}{n!} + o(x^n)$"
+  },
+  {
+    "id": "fc-math-08-09",
+    "category": "Formule Critique",
+    "front": "Développements limités de $\\sin x$ et $\\cos x$ en $0$",
+    "back": "Le sinus est impair, le cosinus est pair.",
+    "formula": "$\\sin x = x - \\frac{x^3}{6} + o(x^3)$ et $\\cos x = 1 - \\frac{x^2}{2} + \\frac{x^4}{24} + o(x^4)$"
+  },
+  {
+    "id": "fc-math-08-10",
+    "category": "Formule Critique",
+    "front": "Développements limités de $\\ln(1+x)$ et $\\frac{1}{1-x}$ en $0$",
+    "back": "Le premier s'obtient en intégrant celui de $\\frac{1}{1+x}$.",
+    "formula": "$\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$ et $\\frac{1}{1-x} = 1 + x + x^2 + x^3 + o(x^3)$"
+  },
+  {
+    "id": "fc-math-08-11",
+    "category": "Formule Critique",
+    "front": "Développement limité de $(1+x)^\\alpha$ en $0$",
+    "back": "À l'ordre 2.",
+    "formula": "$(1+x)^\\alpha = 1 + \\alpha x + \\frac{\\alpha(\\alpha-1)}{2}x^2 + o(x^2)$",
+    "tip": "$\\alpha = \\frac{1}{2}$ donne la racine carrée, $\\alpha = -1$ l'inverse."
+  },
+  {
+    "id": "fc-math-08-12",
+    "category": "Théorème",
+    "front": "Théorème des accroissements finis",
+    "back": "$f$ continue sur $[a, b]$ et dérivable sur $]a, b[$.",
+    "formula": "Il existe $c \\in ]a, b[$ tel que $f(b) - f(a) = f'(c)(b - a)$"
+  },
+  {
+    "id": "fc-math-08-13",
+    "category": "Théorème",
+    "front": "Formule de Taylor-Young",
+    "back": "$f$ de classe $\\mathcal{C}^n$ au voisinage de $a$.",
+    "formula": "$f(a+h) = \\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}h^k + o(h^n)$"
+  },
+  {
+    "id": "fc-math-08-14",
+    "category": "Méthode",
+    "front": "Comment trouve-t-on l'asymptote d'une courbe en $+\\infty$ avec un développement limité ?",
+    "back": "On écrit $f(x) = x\\,g\\left(\\frac{1}{x}\\right)$, on pose $h = \\frac{1}{x}$ et on développe $g(h)$ en $0$.",
+    "formula": "$f(x) = ax + b + \\frac{c}{x} + o\\left(\\frac{1}{x}\\right)$",
+    "tip": "Le signe de $c$ donne la position de la courbe."
+  },
+  {
+    "id": "fc-math-08-15",
+    "category": "Piège Classique",
+    "front": "$f'(a) = 0$ suffit-il pour avoir un extremum en $a$ ?",
+    "back": "Non. Exemple : $f(x) = x^3$ en $0$. Il faut que $f'$ change de signe."
   }
 ]

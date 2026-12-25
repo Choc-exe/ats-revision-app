@@ -1,0 +1,1530 @@
+{
+  "language": [
+    {
+      "id": "ang-exam-l01",
+      "difficulty": "Application directe",
+      "question": "By the end of next year, the company …… three new sites.",
+      "options": [
+        "will have opened",
+        "will open",
+        "has opened",
+        "opens"
+      ],
+      "correct": 0,
+      "steps": [
+        "« By + date future » : action terminée avant ce moment, donc futur antérieur (*will have* + participe passé)."
+      ]
+    },
+    {
+      "id": "ang-exam-l02",
+      "difficulty": "Application directe",
+      "question": "She …… in this laboratory for ten years, and she still loves it.",
+      "options": [
+        "has worked",
+        "works",
+        "worked",
+        "is working"
+      ],
+      "correct": 0,
+      "steps": [
+        "« For » + action qui continue : present perfect."
+      ]
+    },
+    {
+      "id": "ang-exam-l03",
+      "difficulty": "Application directe",
+      "question": "When the alarm rang, the technicians …… lunch.",
+      "options": [
+        "were having",
+        "had",
+        "have had",
+        "are having"
+      ],
+      "correct": 0,
+      "steps": [
+        "Action en cours au moment où une autre se produit : prétérit en *be + -ing*."
+      ]
+    },
+    {
+      "id": "ang-exam-l04",
+      "difficulty": "Application directe",
+      "question": "I …… him yesterday at the workshop.",
+      "options": [
+        "saw",
+        "have seen",
+        "had seen",
+        "was seeing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Yesterday » impose le prétérit."
+      ]
+    },
+    {
+      "id": "ang-exam-l05",
+      "difficulty": "Intermédiaire",
+      "question": "It is high time we …… this old machine.",
+      "options": [
+        "replaced",
+        "replace",
+        "will replace",
+        "have replaced"
+      ],
+      "correct": 0,
+      "steps": [
+        "« It is (high) time » + sujet + prétérit, au sens de « il est temps que »."
+      ]
+    },
+    {
+      "id": "ang-exam-l06",
+      "difficulty": "Intermédiaire",
+      "question": "I wish we …… more engineers in the team right now.",
+      "options": [
+        "had",
+        "have",
+        "will have",
+        "have had"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Wish » + prétérit : regret sur le présent."
+      ]
+    },
+    {
+      "id": "ang-exam-l07",
+      "difficulty": "Intermédiaire",
+      "question": "I'd rather you …… this file to anyone.",
+      "options": [
+        "didn't show",
+        "don't show",
+        "won't show",
+        "not show"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Would rather » + autre sujet + prétérit."
+      ]
+    },
+    {
+      "id": "ang-exam-l08",
+      "difficulty": "Intermédiaire",
+      "question": "If I …… you, I would check the figures again.",
+      "options": [
+        "were",
+        "am",
+        "will be",
+        "would be"
+      ],
+      "correct": 0,
+      "steps": [
+        "« If I were you » : si j'étais toi. Jamais « would » après « if »."
+      ]
+    },
+    {
+      "id": "ang-exam-l09",
+      "difficulty": "Application directe",
+      "question": "The new line can …… 200 parts per hour.",
+      "options": [
+        "produce",
+        "to produce",
+        "producing",
+        "produces"
+      ],
+      "correct": 0,
+      "steps": [
+        "Un modal est suivi de la base verbale sans « to »."
+      ]
+    },
+    {
+      "id": "ang-exam-l10",
+      "difficulty": "Application directe",
+      "question": "You …… wear a helmet here: it is compulsory.",
+      "options": [
+        "must",
+        "might",
+        "needn't",
+        "could"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Compulsory » : obligatoire, donc « must »."
+      ]
+    },
+    {
+      "id": "ang-exam-l11",
+      "difficulty": "Intermédiaire",
+      "question": "The lights are off: they …… have left already.",
+      "options": [
+        "must",
+        "can't",
+        "should",
+        "would"
+      ],
+      "correct": 0,
+      "steps": [
+        "Déduction presque sûre sur le passé : « must have » + participe passé."
+      ]
+    },
+    {
+      "id": "ang-exam-l12",
+      "difficulty": "Intermédiaire",
+      "question": "You …… have called me: I already knew the answer.",
+      "options": [
+        "needn't",
+        "mustn't",
+        "can't",
+        "may not"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Needn't have » + participe passé : ce n'était pas la peine."
+      ]
+    },
+    {
+      "id": "ang-exam-l13",
+      "difficulty": "Application directe",
+      "question": "These parts …… in Germany every day.",
+      "options": [
+        "are made",
+        "make",
+        "are making",
+        "have made"
+      ],
+      "correct": 0,
+      "steps": [
+        "Les pièces subissent l'action : passif au présent."
+      ]
+    },
+    {
+      "id": "ang-exam-l14",
+      "difficulty": "Intermédiaire",
+      "question": "The bridge …… at the moment, so traffic is diverted.",
+      "options": [
+        "is being repaired",
+        "is repaired",
+        "has repaired",
+        "is repairing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« At the moment » : passif en cours, *is being* + participe passé."
+      ]
+    },
+    {
+      "id": "ang-exam-l15",
+      "difficulty": "Intermédiaire",
+      "question": "He had his car …… last week.",
+      "options": [
+        "repaired",
+        "repair",
+        "to repair",
+        "repairing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Have something done » : faire faire quelque chose. On emploie le participe passé."
+      ]
+    },
+    {
+      "id": "ang-exam-l16",
+      "difficulty": "Intermédiaire",
+      "question": "The manager made everyone …… the safety video.",
+      "options": [
+        "watch",
+        "to watch",
+        "watching",
+        "watched"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Make somebody do » : base verbale sans « to »."
+      ]
+    },
+    {
+      "id": "ang-exam-l17",
+      "difficulty": "Intermédiaire",
+      "question": "They let us …… the control room.",
+      "options": [
+        "visit",
+        "to visit",
+        "visiting",
+        "visited"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Let somebody do » : base verbale sans « to »."
+      ]
+    },
+    {
+      "id": "ang-exam-l18",
+      "difficulty": "Application directe",
+      "question": "He apologised for …… late.",
+      "options": [
+        "being",
+        "be",
+        "to be",
+        "been"
+      ],
+      "correct": 0,
+      "steps": [
+        "Après une préposition, le verbe est en *-ing*."
+      ]
+    },
+    {
+      "id": "ang-exam-l19",
+      "difficulty": "Application directe",
+      "question": "We decided …… the launch.",
+      "options": [
+        "to postpone",
+        "postponing",
+        "postpone",
+        "to postponing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Decide » + *to* + base verbale."
+      ]
+    },
+    {
+      "id": "ang-exam-l20",
+      "difficulty": "Application directe",
+      "question": "She suggested …… the software first.",
+      "options": [
+        "updating",
+        "to update",
+        "update",
+        "updated"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Suggest » + *-ing*."
+      ]
+    },
+    {
+      "id": "ang-exam-l21",
+      "difficulty": "Intermédiaire",
+      "question": "He stopped …… because of his health.",
+      "options": [
+        "smoking",
+        "to smoke",
+        "smoke",
+        "smoked"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Stop doing » : cesser de faire. « Stop to do » : s'arrêter pour faire."
+      ]
+    },
+    {
+      "id": "ang-exam-l22",
+      "difficulty": "Intermédiaire",
+      "question": "I'm not used to …… so early.",
+      "options": [
+        "getting up",
+        "get up",
+        "got up",
+        "have got up"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Be used to » + *-ing* : être habitué à."
+      ]
+    },
+    {
+      "id": "ang-exam-l23",
+      "difficulty": "Intermédiaire",
+      "question": "There …… to be a station here, but it closed in 1970.",
+      "options": [
+        "used",
+        "was used",
+        "is used",
+        "uses"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Used to » : habitude ou état passé qui n'existe plus."
+      ]
+    },
+    {
+      "id": "ang-exam-l24",
+      "difficulty": "Application directe",
+      "question": "How …… water does the plant need each day?",
+      "options": [
+        "much",
+        "many",
+        "long",
+        "few"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Water » est indénombrable : « how much »."
+      ]
+    },
+    {
+      "id": "ang-exam-l25",
+      "difficulty": "Application directe",
+      "question": "There are too …… cars in the city centre.",
+      "options": [
+        "many",
+        "much",
+        "little",
+        "lot"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Cars » est dénombrable au pluriel : « many »."
+      ]
+    },
+    {
+      "id": "ang-exam-l26",
+      "difficulty": "Intermédiaire",
+      "question": "We have …… time left, so we must hurry.",
+      "options": [
+        "little",
+        "a little",
+        "few",
+        "a few"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Little » + indénombrable : pas assez. « A little » : un peu."
+      ]
+    },
+    {
+      "id": "ang-exam-l27",
+      "difficulty": "Application directe",
+      "question": "Each of the machines …… a serial number.",
+      "options": [
+        "has",
+        "have",
+        "are having",
+        "having"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Each » est suivi d'un verbe au singulier."
+      ]
+    },
+    {
+      "id": "ang-exam-l28",
+      "difficulty": "Intermédiaire",
+      "question": "The police …… looking for witnesses.",
+      "options": [
+        "are",
+        "is",
+        "has",
+        "was"
+      ],
+      "correct": 0,
+      "steps": [
+        "« The police » prend un verbe au pluriel."
+      ]
+    },
+    {
+      "id": "ang-exam-l29",
+      "difficulty": "Intermédiaire",
+      "question": "The news …… worse than expected.",
+      "options": [
+        "was",
+        "were",
+        "are",
+        "have been"
+      ],
+      "correct": 0,
+      "steps": [
+        "« News » a un *-s* mais s'accorde au singulier."
+      ]
+    },
+    {
+      "id": "ang-exam-l30",
+      "difficulty": "Application directe",
+      "question": "This battery is …… than the old one.",
+      "options": [
+        "more reliable",
+        "reliabler",
+        "most reliable",
+        "as reliable"
+      ],
+      "correct": 0,
+      "steps": [
+        "Adjectif long : « more + adjectif + than »."
+      ]
+    },
+    {
+      "id": "ang-exam-l31",
+      "difficulty": "Application directe",
+      "question": "It is the …… dam in the country.",
+      "options": [
+        "highest",
+        "higher",
+        "most high",
+        "more high"
+      ],
+      "correct": 0,
+      "steps": [
+        "Superlatif d'un adjectif court : « the + adjectif-est »."
+      ]
+    },
+    {
+      "id": "ang-exam-l32",
+      "difficulty": "Intermédiaire",
+      "question": "The new engine is twice …… the old one.",
+      "options": [
+        "as powerful as",
+        "more powerful than",
+        "powerful as",
+        "so powerful than"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Twice as + adjectif + as » : deux fois plus."
+      ]
+    },
+    {
+      "id": "ang-exam-l33",
+      "difficulty": "Intermédiaire",
+      "question": "Prices are getting …….",
+      "options": [
+        "higher and higher",
+        "more and more high",
+        "high and high",
+        "the highest and highest"
+      ],
+      "correct": 0,
+      "steps": [
+        "« De plus en plus » : comparatif répété, relié par « and »."
+      ]
+    },
+    {
+      "id": "ang-exam-l34",
+      "difficulty": "Application directe",
+      "question": "…… it was raining, they finished the test.",
+      "options": [
+        "Although",
+        "Despite",
+        "Because of",
+        "However"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Although » + sujet + verbe : bien que."
+      ]
+    },
+    {
+      "id": "ang-exam-l35",
+      "difficulty": "Application directe",
+      "question": "The flight was cancelled …… the storm.",
+      "options": [
+        "because of",
+        "because",
+        "although",
+        "so that"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Because of » + nom."
+      ]
+    },
+    {
+      "id": "ang-exam-l36",
+      "difficulty": "Intermédiaire",
+      "question": "Take a spare battery …… the first one fails.",
+      "options": [
+        "in case",
+        "unless",
+        "so that",
+        "whereas"
+      ],
+      "correct": 0,
+      "steps": [
+        "« In case » : au cas où."
+      ]
+    },
+    {
+      "id": "ang-exam-l37",
+      "difficulty": "Intermédiaire",
+      "question": "We will be late …… we leave now.",
+      "options": [
+        "unless",
+        "if",
+        "provided",
+        "whether"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Unless » : sauf si."
+      ]
+    },
+    {
+      "id": "ang-exam-l38",
+      "difficulty": "Intermédiaire",
+      "question": "He explained it slowly …… everyone could understand.",
+      "options": [
+        "so that",
+        "in order to",
+        "because of",
+        "as if"
+      ],
+      "correct": 0,
+      "steps": [
+        "« So that » + sujet + verbe : pour que."
+      ]
+    },
+    {
+      "id": "ang-exam-l39",
+      "difficulty": "Intermédiaire",
+      "question": "Some countries use nuclear power, …… others have abandoned it.",
+      "options": [
+        "whereas",
+        "despite",
+        "therefore",
+        "unless"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Whereas » : tandis que, oppose deux faits."
+      ]
+    },
+    {
+      "id": "ang-exam-l40",
+      "difficulty": "Application directe",
+      "question": "The factory, …… was built in 1960, will close.",
+      "options": [
+        "which",
+        "who",
+        "what",
+        "whose"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Which » : pour une chose, après une virgule (« that » est impossible)."
+      ]
+    },
+    {
+      "id": "ang-exam-l41",
+      "difficulty": "Intermédiaire",
+      "question": "…… surprised me was the price.",
+      "options": [
+        "What",
+        "That",
+        "Which",
+        "Who"
+      ],
+      "correct": 0,
+      "steps": [
+        "« What » : ce qui, sans nom devant."
+      ]
+    },
+    {
+      "id": "ang-exam-l42",
+      "difficulty": "Type Concours",
+      "question": "Not until 1969 …… on the Moon.",
+      "options": [
+        "did humans walk",
+        "humans walked",
+        "humans did walk",
+        "have humans walked"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Not until » en tête entraîne l'inversion auxiliaire + sujet."
+      ]
+    },
+    {
+      "id": "ang-exam-l43",
+      "difficulty": "Type Concours",
+      "question": "Under no circumstances …… this door.",
+      "options": [
+        "should you open",
+        "you should open",
+        "you open",
+        "you must open"
+      ],
+      "correct": 0,
+      "steps": [
+        "Expression négative en tête : inversion auxiliaire + sujet."
+      ]
+    },
+    {
+      "id": "ang-exam-l44",
+      "difficulty": "Type Concours",
+      "question": "…… I known about the leak, I would have warned you.",
+      "options": [
+        "Had",
+        "If",
+        "Have",
+        "Should"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Had I known » = « If I had known » : inversion sans « if »."
+      ]
+    },
+    {
+      "id": "ang-exam-l45",
+      "difficulty": "Application directe",
+      "question": "She is responsible …… quality.",
+      "options": [
+        "for",
+        "of",
+        "to",
+        "with"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Responsible for » : responsable de."
+      ]
+    },
+    {
+      "id": "ang-exam-l46",
+      "difficulty": "Application directe",
+      "question": "The cost depends …… the material.",
+      "options": [
+        "on",
+        "of",
+        "from",
+        "in"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Depend on » : dépendre de."
+      ]
+    },
+    {
+      "id": "ang-exam-l47",
+      "difficulty": "Application directe",
+      "question": "He is good …… solving problems.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "for"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Good at » + *-ing* : doué pour."
+      ]
+    },
+    {
+      "id": "ang-exam-l48",
+      "difficulty": "Intermédiaire",
+      "question": "The report focuses …… water use.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "over"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Focus on » : se concentrer sur."
+      ]
+    },
+    {
+      "id": "ang-exam-l49",
+      "difficulty": "Intermédiaire",
+      "question": "Output rose …… 15%, from 200 to 230 units.",
+      "options": [
+        "by",
+        "of",
+        "to",
+        "at"
+      ],
+      "correct": 0,
+      "steps": [
+        "« By » donne l'écart : de 200 à 230, soit 15 %. « To » donnerait la valeur finale."
+      ]
+    },
+    {
+      "id": "ang-exam-l50",
+      "difficulty": "Intermédiaire",
+      "question": "The company is about to …… a new product.",
+      "options": [
+        "launch",
+        "throw",
+        "lunch",
+        "land"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To launch » : lancer (un produit, une fusée). « Lunch » : déjeuner."
+      ]
+    },
+    {
+      "id": "ang-exam-l51",
+      "difficulty": "Application directe",
+      "question": "Which word is closest in meaning to *reliable*?",
+      "options": [
+        "dependable",
+        "expensive",
+        "fragile",
+        "flexible"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Reliable, dependable » : fiable."
+      ]
+    },
+    {
+      "id": "ang-exam-l52",
+      "difficulty": "Application directe",
+      "question": "Which word is the opposite of *to increase*?",
+      "options": [
+        "to decrease",
+        "to improve",
+        "to extend",
+        "to grow"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To increase » : augmenter. « To decrease » : diminuer."
+      ]
+    },
+    {
+      "id": "ang-exam-l53",
+      "difficulty": "Intermédiaire",
+      "question": "*He turned down the offer.* What did he do?",
+      "options": [
+        "He refused it",
+        "He accepted it",
+        "He reduced it",
+        "He forgot it"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To turn down » : refuser."
+      ]
+    },
+    {
+      "id": "ang-exam-l54",
+      "difficulty": "Intermédiaire",
+      "question": "*The project was put off.* This means that it was:",
+      "options": [
+        "postponed",
+        "cancelled",
+        "completed",
+        "praised"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To put off » : reporter à plus tard. « To call off » : annuler."
+      ]
+    },
+    {
+      "id": "ang-exam-l55",
+      "difficulty": "Intermédiaire",
+      "question": "We have run …… of spare parts.",
+      "options": [
+        "out",
+        "off",
+        "down",
+        "over"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To run out of » : ne plus avoir de."
+      ]
+    },
+    {
+      "id": "ang-exam-l56",
+      "difficulty": "Intermédiaire",
+      "question": "Engineers must …… into account the weight of the cables.",
+      "options": [
+        "take",
+        "make",
+        "have",
+        "put"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To take into account » : tenir compte de."
+      ]
+    },
+    {
+      "id": "ang-exam-l57",
+      "difficulty": "Intermédiaire",
+      "question": "*Cutting-edge technology* is:",
+      "options": [
+        "very advanced",
+        "used to cut metal",
+        "dangerous",
+        "out of date"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Cutting-edge, state-of-the-art » : de pointe."
+      ]
+    },
+    {
+      "id": "ang-exam-l58",
+      "difficulty": "Type Concours",
+      "question": "*The figures do not add up.* The speaker thinks that the figures are:",
+      "options": [
+        "inconsistent",
+        "too small",
+        "very clear",
+        "confidential"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Not to add up » : ne pas tenir debout, être incohérent."
+      ]
+    },
+    {
+      "id": "ang-exam-l59",
+      "difficulty": "Type Concours",
+      "question": "*The benefits outweigh the risks.* This means that:",
+      "options": [
+        "the benefits are greater than the risks",
+        "the risks are greater than the benefits",
+        "the benefits and risks are equal",
+        "the benefits create new risks"
+      ],
+      "correct": 0,
+      "steps": [
+        "« To outweigh » : peser plus lourd que, l'emporter sur."
+      ]
+    },
+    {
+      "id": "ang-exam-l60",
+      "difficulty": "Type Concours",
+      "question": "*He took the results with a pinch of salt.* He:",
+      "options": [
+        "did not fully believe them",
+        "was delighted with them",
+        "kept them secret",
+        "had to pay for them"
+      ],
+      "correct": 0,
+      "steps": [
+        "Expression : prendre avec des pincettes, ne pas tout croire."
+      ]
+    },
+    {
+      "id": "ang-exam-l61",
+      "difficulty": "Application directe",
+      "question": "…… people are not aware of the problem.",
+      "options": [
+        "Most",
+        "The most",
+        "Most of",
+        "The most of"
+      ],
+      "correct": 0,
+      "steps": [
+        "« La plupart des gens » en général : « most people », sans article."
+      ]
+    },
+    {
+      "id": "ang-exam-l62",
+      "difficulty": "Application directe",
+      "question": "She asked me where …….",
+      "options": [
+        "the meeting was",
+        "was the meeting",
+        "is the meeting",
+        "did the meeting take place"
+      ],
+      "correct": 0,
+      "steps": [
+        "Question indirecte : ordre normal sujet + verbe."
+      ]
+    },
+    {
+      "id": "ang-exam-l63",
+      "difficulty": "Intermédiaire",
+      "question": "He told us that he …… the results the day before.",
+      "options": [
+        "had checked",
+        "has checked",
+        "checks",
+        "will check"
+      ],
+      "correct": 0,
+      "steps": [
+        "Discours rapporté au passé : l'action antérieure passe au past perfect."
+      ]
+    },
+    {
+      "id": "ang-exam-l64",
+      "difficulty": "Intermédiaire",
+      "question": "Neither the pump …… the valve is working.",
+      "options": [
+        "nor",
+        "or",
+        "and",
+        "neither"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Neither… nor… » : ni… ni…"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "title": "The town that shares its heat",
+      "text": "On winter mornings, the swimming pool in Harwick used to be the coldest place in town. Two years ago the council nearly closed it, because heating the water cost more than the entrance fees brought in. Today the pool is open seven days a week, and its bill has fallen by almost two thirds. The reason is humming behind a wall: a data centre the size of a washing machine.\n\nComputers turn nearly all the electricity they use into heat. In a large data centre, that heat is a nuisance, and a great deal of energy is spent getting rid of it. The start-up behind the Harwick scheme asked a simple question: what if the machines were placed where heat is actually needed? The company pays for the electricity its servers consume, sells computing power to its customers, and gives the warmth to the pool for free.\n\nThe idea sounds almost too good to be true, and some engineers are cautious. Heat travels badly: it is lost in pipes, so the user must be close to the source. Demand also changes with the seasons. A pool needs warmth all year round, but homes do not. \"Nobody wants free radiators in July,\" says Lena Orford, who advises local councils on energy. In her view, such schemes will remain useful niches rather than a national solution.\n\nSupporters reply that niches add up. There are thousands of public pools, laundries and greenhouses that need low-temperature heat every single day. They also point out that the alternative is worse. The number of servers is rising quickly, and their heat will be produced anyway. The only question is whether it will be wasted.\n\nFor the people of Harwick, the debate is less abstract. Margaret Dunn, 78, has been swimming there since she was a child. She admits that she does not understand what the machine does. \"They tell me it is thinking,\" she says, climbing out of the water. \"As long as it keeps thinking, I'm happy.\"",
+      "questions": [
+        {
+          "id": "ang-exam-a1-1",
+          "difficulty": "Application directe",
+          "question": "Why did the council nearly close the pool?",
+          "options": [
+            "Heating it was too expensive",
+            "There were too few swimmers",
+            "The building was unsafe",
+            "The entrance fee was too high"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Heating the water cost more than the entrance fees brought in » : le chauffage coûtait plus que les entrées ne rapportaient."
+          ]
+        },
+        {
+          "id": "ang-exam-a1-2",
+          "difficulty": "Application directe",
+          "question": "How much has the pool's bill changed?",
+          "options": [
+            "It has dropped by nearly two thirds",
+            "It has dropped to two thirds of its old level",
+            "It has risen by two thirds",
+            "It has not changed"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Has fallen **by** almost two thirds » : baisse de près de deux tiers. « To two thirds » voudrait dire une baisse d'un tiers."
+          ]
+        },
+        {
+          "id": "ang-exam-a1-3",
+          "difficulty": "Intermédiaire",
+          "question": "In the text, *a nuisance* means:",
+          "options": [
+            "a problem",
+            "a source of income",
+            "a noise",
+            "an advantage"
+          ],
+          "correct": 0,
+          "steps": [
+            "Une grande quantité d'énergie sert à évacuer cette chaleur : c'est donc une gêne."
+          ]
+        },
+        {
+          "id": "ang-exam-a1-4",
+          "difficulty": "Application directe",
+          "question": "Who pays for the electricity used by the servers?",
+          "options": [
+            "The company",
+            "The council",
+            "The swimmers",
+            "The company's customers, directly"
+          ],
+          "correct": 0,
+          "steps": [
+            "« The company pays for the electricity its servers consume. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a1-5",
+          "difficulty": "Intermédiaire",
+          "question": "Why must the user be close to the source of heat?",
+          "options": [
+            "Heat is lost during transport",
+            "Pipes are dangerous",
+            "Servers cannot be moved",
+            "Heat is needed all year round"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Heat travels badly: it is lost in pipes. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a1-6",
+          "difficulty": "Intermédiaire",
+          "question": "What does Lena Orford mean by *Nobody wants free radiators in July*?",
+          "options": [
+            "Heat is not always needed",
+            "Radiators should not be free",
+            "People do not like the scheme",
+            "Servers stop working in summer"
+          ],
+          "correct": 0,
+          "steps": [
+            "Elle illustre l'idée que la demande change avec les saisons."
+          ]
+        },
+        {
+          "id": "ang-exam-a1-7",
+          "difficulty": "Type Concours",
+          "question": "What is Lena Orford's opinion?",
+          "options": [
+            "The schemes are useful but limited",
+            "The schemes should replace power plants",
+            "The schemes are a waste of money",
+            "The schemes will soon cover the country"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Useful niches rather than a national solution » : utiles, mais pas une solution nationale."
+          ]
+        },
+        {
+          "id": "ang-exam-a1-8",
+          "difficulty": "Type Concours",
+          "question": "*Niches add up* means that:",
+          "options": [
+            "many small solutions make a difference together",
+            "small solutions cost more and more",
+            "small solutions are difficult to count",
+            "niches should be avoided"
+          ],
+          "correct": 0,
+          "steps": [
+            "« To add up » : s'additionner jusqu'à compter vraiment."
+          ]
+        },
+        {
+          "id": "ang-exam-a1-9",
+          "difficulty": "Type Concours",
+          "question": "What is the supporters' last argument?",
+          "options": [
+            "The heat will exist anyway, so it should be used",
+            "The number of servers will soon fall",
+            "Servers should be banned in cities",
+            "The heat of servers is dangerous"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Their heat will be produced anyway. The only question is whether it will be wasted. »"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Learning to repair again",
+      "text": "When the coffee machine at Tom Alder's office stopped working, his colleagues did what most of us would do: they looked up the price of a new one. Alder, a retired mechanic who now works part-time at the reception desk, took out a screwdriver instead. The fault was a rubber ring worth a few pence. The machine is still running three years later, and Alder now runs a repair café in the church hall on the first Saturday of every month.\n\nRepair cafés are a modest idea. Visitors bring a broken lamp, toaster or bicycle; volunteers help them mend it, and tea is served while they work. The rule is that owners must take part. \"We are not a free workshop,\" Alder insists. \"If you go home with a working toaster but no idea why it broke, we have failed.\"\n\nThe obstacle is rarely a lack of skill. More and more products are glued rather than screwed together, and spare parts are hard to find or cost almost as much as the product itself. Several governments have responded with laws that force manufacturers to supply parts for a number of years. Industry groups warn that such rules could raise prices and discourage innovation. Campaigners answer that a product which lasts twice as long can cost a little more and still be a bargain.\n\nHow much good do repair cafés actually do? In environmental terms, the direct effect is tiny: a few hundred objects a year in a town that throws away tonnes. Researchers who have studied the movement argue that this is the wrong way to measure it. Visitors, they found, tend to change what they buy. Having once seen the inside of a machine, they start asking shops whether it can be opened.\n\nAlder puts it more simply. For decades, he says, we have been told that things are too complicated for us. \"Then someone hands you a screwdriver, and you discover that you had been afraid of a rubber ring.\"",
+      "questions": [
+        {
+          "id": "ang-exam-a2-1",
+          "difficulty": "Application directe",
+          "question": "What was wrong with the coffee machine?",
+          "options": [
+            "A small, cheap part had failed",
+            "It was too old to be repaired",
+            "The electricity had been cut",
+            "Someone had broken it on purpose"
+          ],
+          "correct": 0,
+          "steps": [
+            "« The fault was a rubber ring worth a few pence. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a2-2",
+          "difficulty": "Application directe",
+          "question": "What is the main rule of the repair café?",
+          "options": [
+            "Owners must help with the repair",
+            "Owners must pay for the parts",
+            "Only small objects are accepted",
+            "Visitors must bring their own tools"
+          ],
+          "correct": 0,
+          "steps": [
+            "« The rule is that owners must take part. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a2-3",
+          "difficulty": "Intermédiaire",
+          "question": "According to Alder, when has the café failed?",
+          "options": [
+            "When the owner has learnt nothing",
+            "When the toaster still does not work",
+            "When nobody drinks the tea",
+            "When there are too many visitors"
+          ],
+          "correct": 0,
+          "steps": [
+            "Même si l'appareil marche, c'est un échec si la personne ne sait pas pourquoi il était en panne."
+          ]
+        },
+        {
+          "id": "ang-exam-a2-4",
+          "difficulty": "Intermédiaire",
+          "question": "What often makes repairs difficult?",
+          "options": [
+            "The way products are designed",
+            "The volunteers' lack of skill",
+            "The price of screwdrivers",
+            "The laws on spare parts"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Glued rather than screwed », pièces rares ou chères : c'est la conception, pas le savoir-faire."
+          ]
+        },
+        {
+          "id": "ang-exam-a2-5",
+          "difficulty": "Intermédiaire",
+          "question": "What do industry groups fear?",
+          "options": [
+            "Higher prices and less innovation",
+            "Shorter product lives",
+            "A shortage of mechanics",
+            "More competition from volunteers"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Such rules could raise prices and discourage innovation. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a2-6",
+          "difficulty": "Application directe",
+          "question": "In the text, *a bargain* is:",
+          "options": [
+            "good value for money",
+            "a legal agreement",
+            "a broken object",
+            "a heavy tax"
+          ],
+          "correct": 0,
+          "steps": [
+            "Un produit un peu plus cher mais deux fois plus durable reste une bonne affaire."
+          ]
+        },
+        {
+          "id": "ang-exam-a2-7",
+          "difficulty": "Type Concours",
+          "question": "What do the researchers think?",
+          "options": [
+            "The number of repaired objects is not the best measure",
+            "Repair cafés have no effect at all",
+            "Repair cafés save tonnes of waste directly",
+            "People should stop buying machines"
+          ],
+          "correct": 0,
+          "steps": [
+            "« This is the wrong way to measure it » : l'effet principal est le changement des habitudes d'achat."
+          ]
+        },
+        {
+          "id": "ang-exam-a2-8",
+          "difficulty": "Intermédiaire",
+          "question": "How do visitors change after a repair café?",
+          "options": [
+            "They pay attention to whether products can be opened",
+            "They stop going to shops",
+            "They only buy second-hand machines",
+            "They become professional mechanics"
+          ],
+          "correct": 0,
+          "steps": [
+            "« They start asking shops whether it can be opened. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a2-9",
+          "difficulty": "Type Concours",
+          "question": "What does the rubber ring stand for in the last sentence?",
+          "options": [
+            "A small problem that seemed frightening",
+            "A dangerous part of the machine",
+            "The rising cost of spare parts",
+            "The end of Alder's career"
+          ],
+          "correct": 0,
+          "steps": [
+            "L'anneau à quelques centimes montre que l'on avait peur d'une chose simple."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who drives the empty bus?",
+      "text": "At 5.40 on a Tuesday morning, bus 14 leaves the depot in Selby Cross with nobody at the wheel. A safety operator, Nadia Rahman, sits behind the empty seat with her hands on her knees. In eleven months she has had to take control nineteen times. \"Usually for pigeons,\" she says. \"The bus is extremely polite to pigeons.\"\n\nThe trial was launched to solve a problem that has little to do with technology. Rural bus companies cannot find drivers. Last year the local operator cancelled one service in eight, and villages were left without transport for days. Self-driving buses, the council hoped, would fill the gaps. The first results are mixed. The vehicle is punctual and has not caused a single accident, but it runs at no more than 30 km/h, and it stops completely in heavy rain, because water confuses its sensors.\n\nPassengers seem less worried than expected. In a survey, seven out of ten said they felt as safe as on an ordinary bus. What they missed was not the driver's skill but his presence. Elderly people in particular mentioned help with a suitcase, a word about the next stop, or simply someone who notices when a regular passenger is absent.\n\nUnions make a different point. They argue that the shortage of drivers comes from low wages and split shifts, and that the money spent on the trial would have paid for forty drivers for a year. The council does not dispute the figure, but replies that it could not have found the forty drivers.\n\nWhat will happen next is unclear. The government has promised a law that would say who is responsible when a vehicle without a driver has an accident. Until it is passed, Rahman must stay on board, which means that the driverless bus needs exactly as many employees as the old one. She sees nothing absurd in that. \"Every machine starts with somebody watching it,\" she says. \"The question is when you dare to look away.\"",
+      "questions": [
+        {
+          "id": "ang-exam-a3-1",
+          "difficulty": "Application directe",
+          "question": "What is Nadia Rahman's job?",
+          "options": [
+            "She watches the bus and can take control",
+            "She drives the bus every morning",
+            "She sells tickets to passengers",
+            "She designs the bus's sensors"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Safety operator » : elle a repris la main dix-neuf fois en onze mois."
+          ]
+        },
+        {
+          "id": "ang-exam-a3-2",
+          "difficulty": "Application directe",
+          "question": "Why does she usually have to take control?",
+          "options": [
+            "Because of birds on the road",
+            "Because of heavy traffic",
+            "Because of angry passengers",
+            "Because of engine failures"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Usually for pigeons » : à cause des pigeons."
+          ]
+        },
+        {
+          "id": "ang-exam-a3-3",
+          "difficulty": "Intermédiaire",
+          "question": "What problem was the trial meant to solve?",
+          "options": [
+            "A shortage of drivers",
+            "A lack of passengers",
+            "Too many accidents",
+            "The price of fuel"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Rural bus companies cannot find drivers. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a3-4",
+          "difficulty": "Intermédiaire",
+          "question": "What proportion of services was cancelled last year?",
+          "options": [
+            "12.5%",
+            "8%",
+            "18%",
+            "80%"
+          ],
+          "correct": 0,
+          "steps": [
+            "« One service in eight » : $\\frac{1}{8} = 12{,}5\\,\\%$."
+          ]
+        },
+        {
+          "id": "ang-exam-a3-5",
+          "difficulty": "Application directe",
+          "question": "What happens in heavy rain?",
+          "options": [
+            "The bus stops",
+            "The bus slows down to 30 km/h",
+            "The operator drives faster",
+            "The bus changes route"
+          ],
+          "correct": 0,
+          "steps": [
+            "« It stops completely in heavy rain. » Les 30 km/h sont la vitesse maximale habituelle."
+          ]
+        },
+        {
+          "id": "ang-exam-a3-6",
+          "difficulty": "Type Concours",
+          "question": "What do elderly passengers miss most?",
+          "options": [
+            "Human contact and help",
+            "The driver's technical skill",
+            "A faster service",
+            "Lower fares"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Not the driver's skill but his presence. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a3-7",
+          "difficulty": "Intermédiaire",
+          "question": "What do the unions say about the shortage?",
+          "options": [
+            "It is caused by poor working conditions",
+            "It does not exist",
+            "It will be solved by technology",
+            "It is caused by the trial"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Low wages and split shifts » : bas salaires et journées coupées."
+          ]
+        },
+        {
+          "id": "ang-exam-a3-8",
+          "difficulty": "Type Concours",
+          "question": "How does the council answer the unions?",
+          "options": [
+            "It accepts the figure but says drivers could not be found",
+            "It says that the figure is wrong",
+            "It promises to hire forty drivers",
+            "It decides to stop the trial"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Does not dispute the figure » : ne conteste pas le chiffre."
+          ]
+        },
+        {
+          "id": "ang-exam-a3-9",
+          "difficulty": "Type Concours",
+          "question": "Why does the driverless bus not save any staff yet?",
+          "options": [
+            "The law still requires someone on board",
+            "The bus needs two operators",
+            "Passengers refuse to travel alone",
+            "The sensors must be cleaned every hour"
+          ],
+          "correct": 0,
+          "steps": [
+            "Tant que la loi n'est pas votée, l'opératrice doit rester à bord."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The sand we are running out of",
+      "text": "It covers deserts and beaches, and children carry it home in their shoes. It is hard to believe that anyone could be short of sand. Yet the world uses about fifty billion tonnes of sand and gravel every year, more than any other solid material, and suitable deposits are disappearing faster than rivers can replace them.\n\nThe key word is *suitable*. Desert sand is useless for most concrete: grains shaped by the wind are too round and too smooth to hold together. Builders need the angular grains found in rivers, lakes and on the seabed. Removing them has consequences. Riverbeds sink, banks collapse, bridges are weakened, and salt water travels inland, where it ruins fields.\n\nBecause sand is heavy and cheap, it was long considered a local matter, and many countries do not even record how much they extract. That lack of data suits illegal traders. In some regions, whole beaches have vanished overnight, loaded onto lorries by gangs who know that no one is counting.\n\nSolutions exist, but none is sufficient on its own. Crushed rock can replace natural sand, although producing it takes more energy. Old concrete can be recycled, provided that buildings are taken apart carefully instead of being knocked down. Some researchers are testing ash or even ground plastic as partial substitutes. The most effective measure is also the least spectacular: using less concrete. Engineers know that many floors are thicker than they need to be, simply because pouring extra concrete is cheaper than paying for a precise calculation.\n\nThat may be about to change. As computing time becomes cheaper and materials more expensive, the balance is shifting. \"For a century we saved thinking and spent sand,\" says structural engineer Ines Calder. \"Our students will have to do the opposite.\"",
+      "questions": [
+        {
+          "id": "ang-exam-a4-1",
+          "difficulty": "Application directe",
+          "question": "What makes the sand shortage hard to believe?",
+          "options": [
+            "Sand seems to be everywhere",
+            "Sand is very expensive",
+            "Sand is not used any more",
+            "Children play with it less"
+          ],
+          "correct": 0,
+          "steps": [
+            "Le premier paragraphe rappelle qu'il y en a dans les déserts et sur les plages."
+          ]
+        },
+        {
+          "id": "ang-exam-a4-2",
+          "difficulty": "Application directe",
+          "question": "Why is desert sand not used in most concrete?",
+          "options": [
+            "Its grains are too round",
+            "It is too far away",
+            "It contains salt",
+            "It is too heavy"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Too round and too smooth to hold together. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a4-3",
+          "difficulty": "Intermédiaire",
+          "question": "Which consequence is NOT mentioned?",
+          "options": [
+            "Air pollution in cities",
+            "Damage to bridges",
+            "Collapsing river banks",
+            "Salt water in fields"
+          ],
+          "correct": 0,
+          "steps": [
+            "Le texte cite les berges, les ponts et l'eau salée, mais pas la pollution de l'air."
+          ]
+        },
+        {
+          "id": "ang-exam-a4-4",
+          "difficulty": "Intermédiaire",
+          "question": "Why does the lack of data help illegal traders?",
+          "options": [
+            "Nobody notices what is taken",
+            "Prices are kept secret",
+            "They can sell the data",
+            "The police use old maps"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Gangs who know that no one is counting. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a4-5",
+          "difficulty": "Intermédiaire",
+          "question": "*Provided that buildings are taken apart carefully* means:",
+          "options": [
+            "on condition that they are taken apart carefully",
+            "because they are taken apart carefully",
+            "although they are taken apart carefully",
+            "before they are taken apart carefully"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Provided that » : à condition que."
+          ]
+        },
+        {
+          "id": "ang-exam-a4-6",
+          "difficulty": "Application directe",
+          "question": "What is the drawback of crushed rock?",
+          "options": [
+            "It needs more energy",
+            "It is too smooth",
+            "It cannot be transported",
+            "It pollutes rivers"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Producing it takes more energy. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a4-7",
+          "difficulty": "Type Concours",
+          "question": "Why are many floors too thick?",
+          "options": [
+            "Extra concrete costs less than detailed calculations",
+            "Engineers do not know how to calculate",
+            "The law requires thick floors",
+            "Thin floors are always dangerous"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Pouring extra concrete is cheaper than paying for a precise calculation. »"
+          ]
+        },
+        {
+          "id": "ang-exam-a4-8",
+          "difficulty": "Type Concours",
+          "question": "What does Ines Calder mean?",
+          "options": [
+            "Engineers should think more and use less material",
+            "Students should work with sand more often",
+            "Engineers have been thinking too much",
+            "Sand should be cheaper for students"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Do the opposite » : dépenser de la réflexion et économiser le sable."
+          ]
+        },
+        {
+          "id": "ang-exam-a4-9",
+          "difficulty": "Type Concours",
+          "question": "What is the author's main point?",
+          "options": [
+            "Sand is a limited resource that must be used better",
+            "Concrete should be banned",
+            "Desert sand will solve the problem",
+            "Illegal traders are the only cause of the shortage"
+          ],
+          "correct": 0,
+          "steps": [
+            "Le texte montre la rareté, les dégâts et les solutions, dont la principale est d'utiliser moins de béton."
+          ]
+        }
+      ]
+    }
+  ]
+}

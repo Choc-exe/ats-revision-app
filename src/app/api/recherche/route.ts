@@ -1,0 +1,83 @@
+import { NextResponse } from "next/server";
+import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { getFlashcardsData, getMdxContent, getQcmData, getSections, type MdxFile } from "@/lib/content-loader";
+import { createSlugger } from "@/components/mdx/heading-ids";
+import { toPlainText } from "@/lib/plain-text";
+import type { SearchEntry } from "@/types/pedagogy";
+
+// Fabriqué une seule fois, à la construction du site.
+export const dynamic = "force-static";
+
+const FILES: { file: MdxFile; type: SearchEntry["type"]; path: string }[] = [
+  { file: "course", type: "Cours", path: "cours" },
+  { file: "summary", type: "Fiche", path: "synthese" },
+  { file: "exercices", type: "Exercices", path: "exercices" },
+  { file: "ds", type: "DS", path: "ds" },
+];
+
+export async function GET() {
+  const entries: SearchEntry[] = [
+    { title: "Annales officielles", text: "sujets rapports de jury concours", href: "/annales" },
+    { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
+    { title: "Khôlles", text: "colle oral planche tirage", href: "/kholle" },
+    { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },
+    { title: "Simulateur de Bode", text: "gain phase filtre réponse indicielle asservissement", href: "/simulateur-bode" },
+    { title: "Simulateur de Fourier et de Newton", text: "harmoniques spectre gibbs parseval", href: "/simulateur-fourier" },
+    { title: "Carnet d'erreurs", text: "sauvegarde progression exporter importer", href: "/carnet-erreurs" },
+  ].map((page) => ({ ...page, id: page.href, type: "Page", subjectTitle: "Outils", chapterTitle: "" }));
+
+  for (const subject of ATS_CURRICULUM) {
+    for (const chapter of subject.chapters) {
+      const base = `/${subject.id}/${chapter.id}`;
+      const common = {
+        subjectTitle: subject.shortTitle,
+        chapterTitle: `${chapter.number}. ${chapter.title}`,
+      };
+      for (const { file, type, path } of FILES) {
+        const data = getMdxContent(subject.id, chapter.id, file);
+        if (!data) continue;
+        const slug = createSlugger();
+        entries.push({
+          ...common,
+          id: `${base}/${path}`,
+          type,
+          title: file === "ds" ? String(data.frontmatter.title ?? chapter.title) : chapter.title,
+          text: "",
+          href: `${base}/${path}`,
+        });
+        for (const section of getSections(data.content)) {
+          const id = slug(`## ${section.title}`);
+          entries.push({
+            ...common,
+            id: `${base}/${path}#${id}`,
+            type,
+            title: section.title.replace(/\*\*/g, ""),
+            text: toPlainText(section.text),
+            href: `${base}/${path}#${id}`,
+          });
+        }
+      }
+      for (const card of getFlashcardsData(subject.id, chapter.id)) {
+        entries.push({
+          ...common,
+          id: card.id,
+          type: "Flashcard",
+          title: card.front,
+          text: toPlainText(card.back),
+          href: `${base}/flashcards?carte=${card.id}`,
+        });
+      }
+      for (const question of getQcmData(subject.id, chapter.id)) {
+        entries.push({
+          ...common,
+          id: question.id,
+          type: "QCM",
+          title: question.question,
+          text: "",
+          href: `${base}/qcm?question=${question.id}`,
+        });
+      }
+    }
+  }
+  return NextResponse.json(entries);
+}

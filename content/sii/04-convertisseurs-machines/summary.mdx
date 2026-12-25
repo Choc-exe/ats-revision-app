@@ -4,19 +4,18 @@ subject: "sii"
 chapterId: "04-convertisseurs-machines"
 ---
 
-## L'Essentiel du Bulletin Officiel ATS
+## L'essentiel
 
-* **Chaîne d'information (CAN, Shannon & Réseaux)** :
-  * **Condition de Shannon** : **$f_e > 2\,f_{\max}$** (filtre passe-bas anti-repliement en amont du CAN).
-  * **CAN ($n$ bits, plage $\Delta U$)** : $2^n$ valeurs codées, résolution (quantum) **$q = \frac{\Delta U}{2^n}$**.
-  * **Trame série** : Débit utile $D_{\text{utile}} = D_b \times \frac{N_{\text{bits utiles}}}{N_{\text{bits total trame}}}$.
+* **Stocker l'énergie** : $\frac{1}{2}Cu^2$, $\frac{1}{2}Li^2$, $\frac{1}{2}J\omega^2$. Batterie : $U \times Q$ (Wh si $Q$ en Ah).
 * **Modulateurs statiques d'énergie (Électronique de puissance)** :
   * Règles : Ne jamais court-circuiter une source de tension ; ne jamais ouvrir une source de courant ; commandes complémentaires sur une cellule de commutation.
   * **Hacheur série** : **$\langle u_s \rangle = \alpha\,U_e$** ; **Hacheur 4 quadrants** (bipolaire) : **$\langle u_s \rangle = (2\alpha - 1)\,U_e$**.
   * **Pont redresseur PD2** : $u_s(t) = |v_e(t)|$ et **$\langle u_s \rangle = \frac{2}{\pi}V_{\max} = \frac{2\sqrt{2}}{\pi}V_{\text{eff}}$**.
+  * **Ondulation du courant** (hacheur série) : $\Delta i = \frac{\alpha(1-\alpha)U_e}{Lf}$, maximale pour $\alpha = \frac{1}{2}$.
 * **Machines électriques & Commande** :
   * **MCC à flux constant** : $u = E + R i + L\frac{\mathrm{d}i}{\mathrm{d}t}$, **$E = K_\Phi\,\Omega$**, **$C_{\text{em}} = K_\Phi\,I$** et $J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_{\text{em}} - C_r$.
   * **4 Quadrants $(\Omega, C_{\text{em}})$** : Q1 et Q3 ($\mathcal{P}_{\text{em}} > 0$) = Moteur ; Q2 et Q4 ($\mathcal{P}_{\text{em}} < 0$) = Génératrice / Freinage.
   * **Triphasé équilibré** : $U = \sqrt{3}\,V$, **$P = \sqrt{3}\,U\,I\cos\varphi$**, $Q = \sqrt{3}\,U\,I\sin\varphi$, $S = \sqrt{3}\,U\,I = \sqrt{P^2 + Q^2}$.
-  * **Machines alternatives ($p$ paires de pôles)** : Synchronisme **$\Omega_s = \frac{2\pi f}{p}$** ($N_s = \frac{60 f}{p}$) ; glissement MAS **$g = \frac{\Omega_s - \Omega}{\Omega_s}$** (commande scalaire $V/f = \text{cte}$).
+  * **Machines alternatives ($p$ paires de pôles)** : Synchronisme **$\Omega_s = \frac{2\pi f}{p}$** ($N_s = \frac{60 f}{p}$) ; glissement MAS **$g = \frac{\Omega_s - \Omega}{\Omega_s}$** (commande scalaire $V/f = \text{cte}$) ; pertes rotor $P_{Jr} = g\,P_{tr}$.
+  * **Point de fonctionnement stable** si $\frac{\mathrm{d}C_{\text{charge}}}{\mathrm{d}\Omega} > \frac{\mathrm{d}C_{\text{moteur}}}{\mathrm{d}\Omega}$.
   * **Dimensionnement thermique** : Couple quadratique moyen **$C_{\text{th, eq}} = \sqrt{\frac{1}{T}\sum C_k^2 \Delta t_k} \le C_{\text{nom}}$**.

@@ -1,0 +1,148 @@
+# Raisonnement, ensembles et calculs de base
+
+Ce chapitre rassemble ce qui sert dans tous les autres : rédiger une démonstration, manipuler des ensembles, calculer sans calculatrice.
+
+---
+
+## 1. Logique et raisonnement
+
+### Quantificateurs et négation
+* $\forall x \in E,\ P(x)$ : la propriété est vraie **pour tout** élément de $E$.
+* $\exists x \in E,\ P(x)$ : elle est vraie pour **au moins un** élément de $E$.
+
+<CriticalFormula title="À connaître absolument — Négations">
+* La négation de $\forall x \in E,\ P(x)$ est $\exists x \in E,\ \text{non } P(x)$.
+* La négation de $\exists x \in E,\ P(x)$ est $\forall x \in E,\ \text{non } P(x)$.
+* La négation de « $P$ et $Q$ » est « non $P$ ou non $Q$ ».
+* La négation de $P \Rightarrow Q$ est « $P$ et non $Q$ ».
+</CriticalFormula>
+
+L'ordre des quantificateurs compte. $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y > x$ est vrai, alors que $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y > x$ est faux.
+
+### Implication, réciproque, contraposée
+Pour l'implication $P \Rightarrow Q$ :
+* la **réciproque** est $Q \Rightarrow P$. Elle peut être fausse ;
+* la **contraposée** est $(\text{non } Q) \Rightarrow (\text{non } P)$. Elle est équivalente à $P \Rightarrow Q$.
+
+On dit que $Q$ est une **condition nécessaire** de $P$, et que $P$ est une **condition suffisante** de $Q$. L'équivalence $P \Leftrightarrow Q$ demande les deux sens.
+
+### Les raisonnements à savoir rédiger
+
+| Raisonnement | Ce que l'on écrit |
+| :--- | :--- |
+| Direct | On suppose $P$ et l'on arrive à $Q$. |
+| Contraposée | On suppose non $Q$ et l'on arrive à non $P$. |
+| Absurde | On suppose l'énoncé faux et l'on arrive à une contradiction. |
+| Contre-exemple | Un seul cas suffit à réfuter un énoncé « pour tout ». |
+| Récurrence | Initialisation, hérédité, conclusion. |
+| Analyse-synthèse | On cherche les solutions possibles, puis on vérifie qu'elles conviennent. |
+
+**Exemple par l'absurde.** Montrons que $\sqrt{2}$ est irrationnel. Supposons $\sqrt{2} = \frac{p}{q}$ avec une fraction irréductible. Alors $p^2 = 2q^2$, donc $p^2$ est pair et $p$ est pair : $p = 2p'$. On obtient $q^2 = 2p'^2$, donc $q$ est pair aussi. La fraction n'était pas irréductible : contradiction.
+
+<CriticalFormula title="Méthode — Rédiger une récurrence">
+Pour montrer que $P(n)$ est vraie pour tout $n \ge n_0$ :
+1. **Initialisation** : vérifier $P(n_0)$.
+2. **Hérédité** : soit $n \ge n_0$. Supposer $P(n)$ vraie, puis montrer $P(n+1)$.
+3. **Conclusion** : $P(n)$ est vraie pour tout $n \ge n_0$.
+
+**Récurrence double** : on initialise à deux rangs, puis on suppose $P(n)$ et $P(n+1)$ pour montrer $P(n+2)$.
+</CriticalFormula>
+
+**Exemple.** Montrons que $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$ pour $n \ge 1$.
+* Pour $n = 1$ : $1 = \frac{1 \times 2}{2}$, vrai.
+* Si la formule est vraie au rang $n$, alors $\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}$ : elle est vraie au rang $n+1$.
+
+---
+
+## 2. Ensembles
+
+Soient $A$ et $B$ deux parties d'un ensemble $E$.
+* **Inclusion** : $A \subset B$ signifie $\forall x \in A,\ x \in B$. Pour montrer $A = B$, on montre $A \subset B$ et $B \subset A$.
+* **Union** : $A \cup B$, les éléments de $A$ **ou** de $B$ (ou des deux).
+* **Intersection** : $A \cap B$, les éléments de $A$ **et** de $B$.
+* **Complémentaire** : $\overline{A}$, les éléments de $E$ qui ne sont pas dans $A$.
+* **Produit cartésien** : $A \times B$, l'ensemble des couples $(a, b)$ avec $a \in A$ et $b \in B$.
+
+<SchemaPlaceholder src="/images/mathematiques/ensembles.svg" alt="Deux ensembles A et B dans E, avec leur intersection" caption="Figure 0.1 — Union, intersection et loi de Morgan." />
+
+<CriticalFormula title="À connaître absolument — Lois de Morgan et distributivité">
+$$\overline{A \cup B} = \overline{A} \cap \overline{B} \quad ; \quad \overline{A \cap B} = \overline{A} \cup \overline{B}$$
+
+$$A \cap (B \cup C) = (A \cap B) \cup (A \cap C) \quad ; \quad A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$$
+</CriticalFormula>
+
+**Applications.** Soit $f : E \to F$.
+* $f$ est **injective** si $f(x) = f(x') \Rightarrow x = x'$ : chaque élément de $F$ a **au plus** un antécédent.
+* $f$ est **surjective** si $\forall y \in F,\ \exists x \in E,\ y = f(x)$ : **au moins** un antécédent.
+* $f$ est **bijective** si elle est les deux : **exactement** un antécédent. La réciproque $f^{-1}$ existe alors.
+
+---
+
+## 3. Inégalités et valeur absolue
+
+<CriticalFormula title="À connaître absolument — Règles sur les inégalités">
+* On peut additionner deux inégalités de même sens, pas les soustraire.
+* Multiplier par un nombre **négatif** change le sens.
+* On peut multiplier deux inégalités de même sens entre nombres **positifs**.
+* Si $0 < a \le b$, alors $\frac{1}{b} \le \frac{1}{a}$.
+* Appliquer une fonction croissante garde le sens, une fonction décroissante le change.
+</CriticalFormula>
+
+**Valeur absolue.** $|x|$ est la distance de $x$ à $0$ et $|x - a|$ la distance de $x$ à $a$. Pour $r \ge 0$ :
+
+$$|x - a| \le r \iff a - r \le x \le a + r$$
+
+**Inégalité triangulaire** : $|x + y| \le |x| + |y|$.
+
+<WarningBox title="Piège classique — Inéquation avec un quotient">
+On ne multiplie jamais par un dénominateur de signe inconnu. On met tout d'un seul côté, on réduit au même dénominateur, puis on fait un tableau de signes.
+</WarningBox>
+
+---
+
+## 4. Trigonométrie
+
+| $x$ | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| $\cos x$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ | $0$ |
+| $\sin x$ | $0$ | $\frac{1}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$ |
+| $\tan x$ | $0$ | $\frac{\sqrt{3}}{3}$ | $1$ | $\sqrt{3}$ | non définie |
+
+<CriticalFormula title="À connaître absolument — Formules de trigonométrie">
+$$\cos^2 x + \sin^2 x = 1 \quad ; \quad 1 + \tan^2 x = \frac{1}{\cos^2 x}$$
+
+$$\cos(a+b) = \cos a\cos b - \sin a\sin b \quad ; \quad \sin(a+b) = \sin a\cos b + \cos a\sin b$$
+
+$$\tan(a+b) = \frac{\tan a + \tan b}{1 - \tan a\tan b}$$
+
+$$\cos(2a) = 2\cos^2 a - 1 = 1 - 2\sin^2 a \quad ; \quad \sin(2a) = 2\sin a\cos a$$
+
+$$\cos a\cos b = \frac{1}{2}\big(\cos(a+b) + \cos(a-b)\big)$$
+</CriticalFormula>
+
+**Équations.** Avec $k \in \mathbb{Z}$ :
+* $\cos x = \cos a \iff x = a + 2k\pi$ ou $x = -a + 2k\pi$ ;
+* $\sin x = \sin a \iff x = a + 2k\pi$ ou $x = \pi - a + 2k\pi$ ;
+* $\tan x = \tan a \iff x = a + k\pi$.
+
+---
+
+## 5. Sommes et produits
+
+Le symbole $\sum_{k=p}^{n} a_k$ désigne $a_p + a_{p+1} + \dots + a_n$ : il y a $n - p + 1$ termes. La lettre $k$ est muette.
+
+<CriticalFormula title="À connaître absolument — Sommes usuelles">
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2} \quad ; \quad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$
+
+$$\sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q} \quad (q \neq 1) \quad ; \quad (a+b)^n = \sum_{k=0}^{n} \binom{n}{k}\,a^{n-k}\,b^k$$
+
+$$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k}\,b^k$$
+</CriticalFormula>
+
+**Changement d'indice.** Avec $j = k + 1$ : $\sum_{k=0}^{n} a_{k+1} = \sum_{j=1}^{n+1} a_j$.
+
+**Somme télescopique.** $\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$ : tous les termes intermédiaires s'annulent.
+
+**Coefficients binomiaux.** $\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$, avec $\binom{n}{k} = \binom{n}{n-k}$ et la relation de Pascal $\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}$.
+
+**Puissances et logarithmes.** Pour $a, b > 0$ : $\ln(ab) = \ln a + \ln b$, $\ln(a^p) = p\ln a$ et $a^x = e^{x\ln a}$.

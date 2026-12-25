@@ -1,0 +1,20 @@
+# Fiche — Capteurs, filtres, codage et réseaux
+
+<CriticalFormula title="1. Capteur et CAN">
+$$S = \frac{\Delta(\text{sortie})}{\Delta(\text{entrée})} \quad ; \quad q = \frac{\Delta U}{2^n} \quad ; \quad N = \left\lfloor\frac{u - U_{\min}}{q}\right\rfloor$$
+
+Codeur incrémental de $N$ fentes, deux voies, tous les fronts : $4N$ points par tour.
+</CriticalFormula>
+
+<CriticalFormula title="2. Échantillonner et filtrer">
+Shannon : $f_e > 2f_{\max}$, avec un filtre passe-bas **avant** l'échantillonneur. Sinon, repliement à $|f - f_e|$.
+
+Passe-bas d'ordre $n$ : pente de $-20n$ dB par décade. Coupure à $-3$ dB : $\frac{H_{\max}}{\sqrt{2}}$.
+</CriticalFormula>
+
+<CriticalFormula title="3. Coder et communiquer">
+* $n$ bits non signés : de $0$ à $2^n - 1$. Complément à deux : de $-2^{n-1}$ à $2^{n-1} - 1$.
+* Un chiffre hexadécimal = 4 bits.
+* $T_{\text{trame}} = \frac{N_{tot}}{D}$ et $D_{\text{utile}} = D\,\frac{N_u}{N_{tot}}$.
+* Même réseau : (adresse ET masque) identiques.
+</CriticalFormula>

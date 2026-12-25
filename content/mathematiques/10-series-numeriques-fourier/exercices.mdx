@@ -1,0 +1,56 @@
+## Exercice 1 — Nature de séries
+
+Donner la nature des séries :
+1. $\displaystyle\sum \frac{n + 1}{n^3 + 2}$
+2. $\displaystyle\sum \frac{3^n}{n!}$
+3. $\displaystyle\sum \sin\left(\frac{1}{n}\right)$
+4. $\displaystyle\sum \frac{(-1)^n}{\sqrt{n}}$
+
+<DsSolution title="Corrigé">
+
+1. Termes positifs, équivalents à $\frac{1}{n^2}$ : la série converge.
+2. $\frac{u_{n+1}}{u_n} = \frac{3}{n+1} \to 0 < 1$ : elle converge (sa somme vaut $e^3$).
+3. $\sin\frac{1}{n} \sim \frac{1}{n} > 0$ : elle diverge.
+4. $\frac{1}{\sqrt{n}}$ est décroissante et tend vers $0$ : elle converge d'après le critère des séries alternées. Elle ne converge pas absolument.
+
+</DsSolution>
+
+## Exercice 2 — Calcul de sommes
+
+1. Calculer $\displaystyle\sum_{n=1}^{+\infty} \frac{1}{4^n}$.
+2. Calculer $\displaystyle\sum_{n=2}^{+\infty} \frac{1}{n^2 - 1}$.
+3. Calculer $\displaystyle\sum_{n=0}^{+\infty} \frac{n + 1}{n!}$.
+
+<DsSolution title="Corrigé">
+
+1. La somme commence à $n = 1$ : $\frac{1/4}{1 - 1/4} = \frac{1}{3}$.
+2. $\frac{1}{n^2-1} = \frac{1}{2}\left(\frac{1}{n-1} - \frac{1}{n+1}\right)$. Il reste les deux premiers termes positifs : $\frac{1}{2}\left(1 + \frac{1}{2}\right) = \frac{3}{4}$.
+3. $\sum\frac{n}{n!} = \sum_{n \ge 1}\frac{1}{(n-1)!} = e$ et $\sum\frac{1}{n!} = e$ : la somme vaut $2e$.
+
+</DsSolution>
+
+## Exercice 3 — Dent de scie
+
+Soit $f$ de période $2\pi$ avec $f(t) = t$ sur $]-\pi, \pi]$.
+1. Calculer les coefficients de Fourier de $f$.
+2. En déduire $\displaystyle\sum_{k=0}^{+\infty} \frac{(-1)^k}{2k+1}$ en prenant $t = \frac{\pi}{2}$.
+
+<DsSolution title="Corrigé">
+
+1. $f$ est impaire (sauf en $\pi$, ce qui ne change pas les intégrales) : $a_n = 0$. Une intégration par parties donne $b_n = \frac{2}{\pi}\int_0^\pi t\sin(nt)\,\mathrm{d}t = \frac{2}{\pi}\left[-\frac{t\cos(nt)}{n}\right]_0^\pi + 0 = \frac{2(-1)^{n+1}}{n}$.
+2. $f$ est $\mathcal{C}^1$ par morceaux et continue en $\frac{\pi}{2}$ : $\frac{\pi}{2} = \sum_{n \ge 1}\frac{2(-1)^{n+1}}{n}\sin\frac{n\pi}{2}$. Les termes pairs sont nuls. Pour $n = 2k+1$, $(-1)^{n+1} = 1$ et $\sin\frac{n\pi}{2} = (-1)^k$. Donc $\sum_{k=0}^{+\infty}\frac{(-1)^k}{2k+1} = \frac{\pi}{4}$.
+
+</DsSolution>
+
+## Exercice 4 — Spectre et puissance
+
+Un signal impair de période $T$ vaut $E$ sur $\left]0, \frac{T}{2}\right[$ et $-E$ sur $\left]\frac{T}{2}, T\right[$.
+1. Donner l'amplitude du fondamental et de l'harmonique 3.
+2. Quelle part de la puissance totale le fondamental porte-t-il ?
+
+<DsSolution title="Corrigé">
+
+1. $b_n = \frac{4E}{n\pi}$ pour $n$ impair, $0$ sinon : $b_1 = \frac{4E}{\pi}$ et $b_3 = \frac{4E}{3\pi}$.
+2. La puissance totale est $\langle f^2\rangle = E^2$ et le fondamental porte $\frac{b_1^2}{2} = \frac{8E^2}{\pi^2}$, soit $\frac{8}{\pi^2} \approx 81\,\%$.
+
+</DsSolution>

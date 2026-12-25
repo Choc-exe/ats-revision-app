@@ -1,0 +1,60 @@
+## Exercice 1 — Suite $u_{n+1} = au_n + b$ (méthode guidée)
+
+Soit $u_0 = 10$ et $u_{n+1} = \frac{1}{2}u_n + 3$.
+1. Trouver le réel $\alpha$ tel que $\alpha = \frac{1}{2}\alpha + 3$.
+2. On pose $v_n = u_n - \alpha$. Montrer que $(v_n)$ est géométrique.
+3. En déduire $u_n$ en fonction de $n$, puis sa limite.
+4. À partir de quel rang a-t-on $|u_n - \alpha| \le 0{,}01$ ?
+
+<DsSolution title="Corrigé">
+
+1. $\frac{1}{2}\alpha = 3$, donc $\alpha = 6$.
+2. $v_{n+1} = u_{n+1} - 6 = \frac{1}{2}u_n + 3 - 6 = \frac{1}{2}(u_n - 6) = \frac{1}{2}v_n$. La raison est $\frac{1}{2}$ et $v_0 = 4$.
+3. $u_n = 6 + 4\left(\frac{1}{2}\right)^n$, qui tend vers $6$.
+4. $\frac{4}{2^n} \le 0{,}01 \iff 2^n \ge 400$. Comme $2^8 = 256$ et $2^9 = 512$, il faut $n \ge 9$.
+
+</DsSolution>
+
+## Exercice 2 — Limites
+
+Calculer les limites :
+1. $\dfrac{2^n + 3^n}{3^{n+1} + 1}$
+2. $n\sin\left(\dfrac{\pi}{n}\right)$
+3. $\left(\dfrac{n+1}{n-1}\right)^n$
+4. $\sqrt{x^2 + x + 1} - x$ quand $x \to +\infty$
+
+<DsSolution title="Corrigé">
+
+1. On divise par $3^n$ : $\frac{(2/3)^n + 1}{3 + 3^{-n}} \to \frac{1}{3}$.
+2. $\sin\frac{\pi}{n} \sim \frac{\pi}{n}$, donc la limite est $\pi$.
+3. $\frac{n+1}{n-1} = 1 + \frac{2}{n-1}$. $n\ln\left(1 + \frac{2}{n-1}\right) \sim \frac{2n}{n-1} \to 2$. La limite est $e^2$.
+4. Quantité conjuguée : $\frac{x + 1}{\sqrt{x^2+x+1} + x} \to \frac{1}{2}$.
+
+</DsSolution>
+
+## Exercice 3 — Suite récurrente
+
+Soit $f(x) = \sqrt{1 + x}$, $u_0 = 0$ et $u_{n+1} = f(u_n)$.
+1. Montrer que $f$ a un seul point fixe positif $\varphi$ et le calculer.
+2. Montrer par récurrence que $0 \le u_n \le u_{n+1} \le \varphi$.
+3. En déduire que $(u_n)$ converge vers $\varphi$.
+
+<DsSolution title="Corrigé">
+
+1. Pour $x \ge 0$ : $x = \sqrt{1+x} \iff x^2 - x - 1 = 0$. La racine positive est $\varphi = \frac{1+\sqrt{5}}{2}$.
+2. $u_0 = 0$ et $u_1 = 1$ : $0 \le u_0 \le u_1 \le \varphi$. Si $0 \le u_n \le u_{n+1} \le \varphi$, comme $f$ est croissante : $f(0) \le f(u_n) \le f(u_{n+1}) \le f(\varphi)$, soit $1 \le u_{n+1} \le u_{n+2} \le \varphi$.
+3. La suite est croissante et majorée par $\varphi$ : elle converge vers $\ell \in [0, \varphi]$. $f$ est continue, donc $\ell = f(\ell)$ et $\ell = \varphi$.
+
+</DsSolution>
+
+## Exercice 4 — Continuité et équation
+
+1. Montrer que l'équation $\cos x = x$ a une seule solution dans $\left[0, \frac{\pi}{2}\right]$.
+2. Combien d'étapes de dichotomie faut-il pour la connaître à $10^{-3}$ près, en partant de $[0, 1]$ ?
+
+<DsSolution title="Corrigé">
+
+1. $g(x) = x - \cos x$ est continue, et $g'(x) = 1 + \sin x > 0$ sur cet intervalle : $g$ est strictement croissante. $g(0) = -1 < 0$ et $g\left(\frac{\pi}{2}\right) = \frac{\pi}{2} > 0$. D'après le théorème de la bijection, il y a une solution et une seule.
+2. Après $n$ étapes, l'intervalle mesure $\frac{1}{2^n}$. Il faut $2^n \ge 1000$, donc $n = 10$, car $2^{10} = 1024$.
+
+</DsSolution>

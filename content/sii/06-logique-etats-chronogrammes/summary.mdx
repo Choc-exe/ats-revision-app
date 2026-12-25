@@ -1,0 +1,20 @@
+# Fiche — Logique, diagrammes d'états, chronogrammes
+
+<CriticalFormula title="1. Algèbre de Boole">
+$$\overline{a \cdot b} = \overline{a} + \overline{b} \quad ; \quad \overline{a + b} = \overline{a} \cdot \overline{b} \quad ; \quad a \oplus b = \overline{a}b + a\overline{b}$$
+
+$$a + ab = a \quad ; \quad a + \overline{a}b = a + b \quad ; \quad a + bc = (a+b)(a+c)$$
+</CriticalFormula>
+
+<CriticalFormula title="2. Diagramme d'états">
+* Transition : `événement [garde] / effet`. Franchie si l'état est actif, si l'événement arrive et si la garde est vraie **à cet instant**.
+* Dans un état : `entry /`, `do /`, `exit /`. Durée : `after(3 s)`. Condition : `when(T > 60)`.
+* Un seul état actif par région. Rond noir : état initial.
+</CriticalFormula>
+
+| Question | Réflexe |
+| :--- | :--- |
+| Combinatoire ou séquentiel ? | Séquentiel si une même entrée peut donner deux sorties |
+| Table de vérité → équation | Une somme de produits, une ligne à 1 = un produit |
+| Chronogramme | On avance de front en front, en notant l'état actif |
+| Mémoire, arrêt prioritaire | $X = \overline{a}\,(m + X)$ |

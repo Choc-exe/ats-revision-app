@@ -67,6 +67,8 @@ Une application $u : E \to F$ est **linéaire** ($u \in \mathcal{L}(E, F)$, ou u
 * **Image** : $\text{Im}(u) = \{u(x) \mid x \in E\}$ est un SEV de $F$. Si $(e_1, \dots, e_n)$ engendre $E$, alors $(u(e_1), \dots, u(e_n))$ engendre $\text{Im}(u)$. **$u$ est surjective $\iff \text{Im}(u) = F$**.
 * **Projecteurs et Symétries** : Si $E = F \oplus G$, tout $x \in E$ s'écrit de façon unique $x = x_F + x_G$. Le **projecteur $p$ sur $F$ parallèlement à $G$** est défini par $p(x) = x_F$ (caractérisé par $p \circ p = p$, avec $\text{Im}(p) = F = \text{Ker}(p - \text{Id}_E)$ et $\text{Ker}(p) = G$), et la **symétrie $s$ par rapport à $F$ parallèlement à $G$** par $s(x) = x_F - x_G = 2p(x) - x$ (caractérisée par $s \circ s = \text{Id}_E$).
 
+<SchemaPlaceholder src="/images/mathematiques/projection-symetrie.svg" alt="Projeté et symétrique d'un vecteur u par rapport à F parallèlement à G" caption="Figure 5.1 — Projeté p(u) et symétrique s(u) d'un vecteur u, sur F parallèlement à G." />
+
 <CriticalFormula title="Théorème du Rang et Caractérisation des Isomorphismes">
 Si $E$ est de dimension finie et $u \in \mathcal{L}(E, F)$, on appelle **rang de $u$** l'entier $\text{rg}(u) = \dim(\text{Im}(u))$. Le **théorème du rang** relie la dimension de l'espace de départ à celles du noyau et de l'image :
 $$\dim(E) = \dim(\text{Ker}(u)) + \text{rg}(u)$$

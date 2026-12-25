@@ -1,0 +1,112 @@
+[
+  {
+    "id": "fc-math-00-01",
+    "category": "Méthode",
+    "front": "Comment démontre-t-on une propriété $P(n)$ par récurrence ?",
+    "back": "Trois étapes : l'initialisation au premier rang $n_0$ ; l'hérédité, où l'on suppose $P(n)$ vraie pour un $n \\ge n_0$ et l'on montre $P(n+1)$ ; la conclusion.",
+    "tip": "Une hérédité sans initialisation ne prouve rien."
+  },
+  {
+    "id": "fc-math-00-02",
+    "category": "Définition",
+    "front": "Quelle est la contraposée de $P \\Rightarrow Q$ ?",
+    "back": "L'implication $(\\text{non } Q) \\Rightarrow (\\text{non } P)$. Elle est équivalente à $P \\Rightarrow Q$.",
+    "tip": "À ne pas confondre avec la réciproque $Q \\Rightarrow P$."
+  },
+  {
+    "id": "fc-math-00-03",
+    "category": "Méthode",
+    "front": "En quoi consiste un raisonnement par l'absurde ?",
+    "back": "On suppose que l'énoncé à prouver est faux et l'on arrive à une contradiction. Exemple classique : $\\sqrt{2}$ est irrationnel."
+  },
+  {
+    "id": "fc-math-00-04",
+    "category": "Définition",
+    "front": "Quelle est la négation de $P \\Rightarrow Q$ ?",
+    "back": "« $P$ est vraie et $Q$ est fausse ».",
+    "formula": "$P \\text{ et } (\\text{non } Q)$",
+    "tip": "Ce n'est pas une implication."
+  },
+  {
+    "id": "fc-math-00-05",
+    "category": "Formule Critique",
+    "front": "Que valent $\\overline{A \\cup B}$ et $\\overline{A \\cap B}$ (lois de Morgan) ?",
+    "back": "Le complémentaire échange union et intersection.",
+    "formula": "$\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ et $\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$"
+  },
+  {
+    "id": "fc-math-00-06",
+    "category": "Formule Critique",
+    "front": "Que vaut $\\sum_{k=1}^{n} k$ ?",
+    "back": "La somme des entiers de $1$ à $n$.",
+    "formula": "$\\frac{n(n+1)}{2}$"
+  },
+  {
+    "id": "fc-math-00-07",
+    "category": "Formule Critique",
+    "front": "Que vaut $\\sum_{k=1}^{n} k^2$ ?",
+    "back": "La somme des carrés de $1$ à $n$.",
+    "formula": "$\\frac{n(n+1)(2n+1)}{6}$",
+    "tip": "Contrôle avec $n = 2$ : $\\frac{2 \\times 3 \\times 5}{6} = 5 = 1 + 4$."
+  },
+  {
+    "id": "fc-math-00-08",
+    "category": "Formule Critique",
+    "front": "Que vaut $\\sum_{k=0}^{n} q^k$ pour $q \\neq 1$ ?",
+    "back": "Somme de $n+1$ termes d'une suite géométrique.",
+    "formula": "$\\frac{1 - q^{n+1}}{1 - q}$",
+    "tip": "L'exposant est le nombre de termes."
+  },
+  {
+    "id": "fc-math-00-09",
+    "category": "Formule Critique",
+    "front": "Formule du binôme de Newton",
+    "back": "Développement de $(a+b)^n$.",
+    "formula": "$(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k$",
+    "tip": "$\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$"
+  },
+  {
+    "id": "fc-math-00-10",
+    "category": "Formule Critique",
+    "front": "Comment factoriser $a^n - b^n$ ?",
+    "back": "On met $a - b$ en facteur.",
+    "formula": "$a^n - b^n = (a-b)\\sum_{k=0}^{n-1} a^{n-1-k}\\,b^k$",
+    "tip": "Pour $n = 3$ : $(a-b)(a^2+ab+b^2)$."
+  },
+  {
+    "id": "fc-math-00-11",
+    "category": "Formule Critique",
+    "front": "$\\cos(a+b)$ et $\\sin(a+b)$",
+    "back": "Formules d'addition.",
+    "formula": "$\\cos(a+b) = \\cos a\\cos b - \\sin a\\sin b$ et $\\sin(a+b) = \\sin a\\cos b + \\cos a\\sin b$"
+  },
+  {
+    "id": "fc-math-00-12",
+    "category": "Formule Critique",
+    "front": "$\\cos(2a)$, trois écritures",
+    "back": "Formules de duplication du cosinus.",
+    "formula": "$\\cos(2a) = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$",
+    "tip": "On en tire $\\cos^2 a = \\frac{1+\\cos 2a}{2}$."
+  },
+  {
+    "id": "fc-math-00-13",
+    "category": "Piège Classique",
+    "front": "Peut-on passer au carré une inégalité $a \\le b$ ?",
+    "back": "Seulement si $0 \\le a \\le b$ : alors $a^2 \\le b^2$. Contre-exemple sinon : $-3 \\le 1$ mais $9 > 1$."
+  },
+  {
+    "id": "fc-math-00-14",
+    "category": "Piège Classique",
+    "front": "Que se passe-t-il quand on multiplie une inégalité par un nombre négatif ?",
+    "back": "Le sens de l'inégalité change. Passer à l'inverse change aussi le sens, si les deux nombres sont strictement de même signe.",
+    "formula": "$0 < a \\le b \\Rightarrow \\frac{1}{a} \\ge \\frac{1}{b}$"
+  },
+  {
+    "id": "fc-math-00-15",
+    "category": "Formule Critique",
+    "front": "Énoncer l'inégalité triangulaire dans $\\mathbb{R}$.",
+    "back": "Pour tous réels $x$ et $y$.",
+    "formula": "$|x + y| \\le |x| + |y|$",
+    "tip": "On en déduit $\\left| |x| - |y| \\right| \\le |x - y|$."
+  }
+]

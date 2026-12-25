@@ -1,0 +1,57 @@
+On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$ et $\rho_{\text{eau}} = 1000\ \text{kg}\cdot\text{m}^{-3}$.
+
+## Exercice 1 — Presse hydraulique
+
+Une presse a deux pistons de sections $S_1 = 5{,}0\ \text{cm}^2$ et $S_2 = 200\ \text{cm}^2$, au même niveau. On appuie sur le petit piston avec $F_1 = 100\ \text{N}$.
+1. Quelle force le grand piston exerce-t-il ?
+2. De combien monte-t-il quand le petit descend de $20\ \text{cm}$ ? Vérifier que le travail se conserve.
+
+<DsSolution title="Corrigé">
+
+1. La pression est la même au même niveau : $\frac{F_1}{S_1} = \frac{F_2}{S_2}$, donc $F_2 = 100 \times \frac{200}{5{,}0} = 4{,}0\ \text{kN}$.
+2. Le liquide est incompressible : $S_1d_1 = S_2d_2$, donc $d_2 = 0{,}50\ \text{cm}$. $F_1d_1 = 100 \times 0{,}20 = 20\ \text{J}$ et $F_2d_2 = 4000 \times 0{,}0050 = 20\ \text{J}$.
+
+</DsSolution>
+
+## Exercice 2 — Force sur un barrage
+
+Un barrage vertical de largeur $L = 50\ \text{m}$ retient de l'eau sur une hauteur $h = 10\ \text{m}$. L'air est à la pression $P_0$ des deux côtés.
+1. Exprimer la pression à la profondeur $z$.
+2. Calculer la force totale exercée par l'eau, en tenant compte de l'air de l'autre côté.
+3. À quelle profondeur s'applique-t-elle ?
+
+<DsSolution title="Corrigé">
+
+1. $P(z) = P_0 + \rho gz$.
+2. $F = \int_0^h \rho gzL\,\mathrm{d}z = \frac{\rho gLh^2}{2} = \frac{10^4 \times 50 \times 100}{2} = 2{,}5 \times 10^7\ \text{N}$.
+3. Moment par rapport à la surface : $\int_0^h z\,\rho gzL\,\mathrm{d}z = \frac{\rho gLh^3}{3} = z_CF$. Donc $z_C = \frac{2h}{3} \approx 6{,}7\ \text{m}$.
+
+</DsSolution>
+
+## Exercice 3 — Tube de Pitot
+
+Un tube de Pitot est placé sur l'aile d'un avion, dans l'air de masse volumique $\rho = 1{,}0\ \text{kg}\cdot\text{m}^{-3}$. Il mesure la différence entre la pression au point d'arrêt $A$ et la pression statique $P_s$.
+1. Relier $\Delta P = P_A - P_s$ à la vitesse $v$ de l'avion.
+2. Calculer $v$ pour $\Delta P = 5{,}0\ \text{kPa}$.
+
+<DsSolution title="Corrigé">
+
+1. Dans le référentiel de l'avion, l'air arrive à la vitesse $v$ et s'arrête en $A$. Relation de Bernoulli à altitude constante : $P_s + \frac{1}{2}\rho v^2 = P_A$, donc $\Delta P = \frac{1}{2}\rho v^2$.
+2. $v = \sqrt{\frac{2\Delta P}{\rho}} = \sqrt{10^4} = 100\ \text{m}\cdot\text{s}^{-1}$, soit $360\ \text{km}\cdot\text{h}^{-1}$.
+
+</DsSolution>
+
+## Exercice 4 — Vidange d'un réservoir
+
+Un réservoir cylindrique de section $S = 1{,}0\ \text{m}^2$ contient de l'eau sur une hauteur $h_0 = 1{,}8\ \text{m}$. On ouvre un orifice de section $s = 10\ \text{cm}^2$ au fond.
+1. Donner la vitesse de sortie en fonction de la hauteur $h(t)$. Justifier l'approximation.
+2. Établir l'équation différentielle vérifiée par $h(t)$.
+3. Calculer la durée de vidange.
+
+<DsSolution title="Corrigé">
+
+1. Comme $s \ll S$, la surface libre descend très lentement : l'écoulement est quasi stationnaire et $v = \sqrt{2gh}$.
+2. Conservation du volume : $-S\frac{\mathrm{d}h}{\mathrm{d}t} = s\sqrt{2gh}$.
+3. On sépare les variables : $\int_{h_0}^{0}\frac{\mathrm{d}h}{\sqrt{h}} = -\frac{s}{S}\sqrt{2g}\,T$, soit $2\sqrt{h_0} = \frac{s}{S}\sqrt{2g}\,T$. Donc $T = \frac{S}{s}\sqrt{\frac{2h_0}{g}} = 1000 \times \sqrt{0{,}36} = 600\ \text{s} = 10\ \text{min}$.
+
+</DsSolution>

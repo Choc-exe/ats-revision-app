@@ -1,0 +1,71 @@
+## Exercice 1 — Rectangles et trapèzes à la main
+
+On cherche une valeur approchée de $I = \int_0^2 (x^2 + 1)\,\mathrm{d}x$ avec $n = 4$ intervalles.
+1. Donner le pas et les valeurs de $f$ aux points de la subdivision.
+2. Calculer la valeur approchée par les rectangles à gauche, puis par les trapèzes.
+3. Comparer à la valeur exacte.
+
+<DsSolution title="Corrigé">
+
+1. $h = 0{,}5$. $f(0) = 1$ ; $f(0{,}5) = 1{,}25$ ; $f(1) = 2$ ; $f(1{,}5) = 3{,}25$ ; $f(2) = 5$.
+2. Rectangles : $0{,}5 \times (1 + 1{,}25 + 2 + 3{,}25) = 3{,}75$.
+   Trapèzes : $0{,}5 \times \left(\dfrac{1 + 5}{2} + 1{,}25 + 2 + 3{,}25\right) = 0{,}5 \times 9{,}5 = 4{,}75$.
+3. $I = \left[\dfrac{x^3}{3} + x\right]_0^2 = \dfrac{8}{3} + 2 = \dfrac{14}{3} \approx 4{,}67$. Les rectangles se trompent de $0{,}92$, les trapèzes de $0{,}08$. La fonction est croissante : les rectangles à gauche donnent une valeur trop petite. Elle est convexe : les trapèzes donnent une valeur trop grande.
+
+</DsSolution>
+
+## Exercice 2 — Dichotomie
+
+On veut résoudre $x^3 + x - 1 = 0$ sur $[0, 1]$.
+1. Montrer qu'il y a une solution unique.
+2. Faire trois étapes à la main.
+3. Combien d'étapes faut-il pour un intervalle de largeur inférieure à $10^{-6}$ ?
+
+<DsSolution title="Corrigé">
+
+1. $f(x) = x^3 + x - 1$ est continue et strictement croissante, car $f'(x) = 3x^2 + 1 > 0$. $f(0) = -1$ et $f(1) = 1$ : par le théorème de la bijection, une solution et une seule.
+2. $f(0{,}5) = -0{,}375 < 0$ : solution dans $[0{,}5\,;\,1]$. $f(0{,}75) \approx 0{,}17 > 0$ : $[0{,}5\,;\,0{,}75]$. $f(0{,}625) \approx -0{,}13 < 0$ : $[0{,}625\,;\,0{,}75]$.
+3. Il faut $\dfrac{1}{2^k} < 10^{-6}$. Comme $2^{10} \approx 10^3$, on a $2^{20} \approx 10^6$ : **20 étapes**.
+
+```python
+def f(x):
+    return x ** 3 + x - 1
+
+g = 0
+d = 1
+k = 0
+while d - g > 1e-6:
+    m = (g + d) / 2
+    if f(g) * f(m) <= 0:
+        d = m
+    else:
+        g = m
+    k = k + 1
+print(k, (g + d) / 2)
+```
+
+</DsSolution>
+
+## Exercice 3 — Newton
+
+1. Écrire la récurrence de Newton pour $f(x) = x^2 - a$, avec $a > 0$, et montrer que $x_{k+1} = \dfrac{1}{2}\left(x_k + \dfrac{a}{x_k}\right)$.
+2. Calculer deux termes pour $a = 3$ et $x_0 = 2$.
+
+<DsSolution title="Corrigé">
+
+1. $x_{k+1} = x_k - \dfrac{x_k^2 - a}{2x_k} = \dfrac{2x_k^2 - x_k^2 + a}{2x_k} = \dfrac{1}{2}\left(x_k + \dfrac{a}{x_k}\right)$.
+2. $x_1 = \dfrac{1}{2}\left(2 + \dfrac{3}{2}\right) = 1{,}75$. $x_2 = \dfrac{1}{2}\left(1{,}75 + \dfrac{3}{1{,}75}\right) \approx 1{,}7321$. La valeur exacte est $\sqrt{3} \approx 1{,}73205$ : deux étapes suffisent pour trois décimales.
+
+</DsSolution>
+
+## Exercice 4 — Vitesse à partir de positions
+
+Un mobile a été repéré toutes les $0{,}1\ \mathrm{s}$ : $x = 0 ; 0{,}05 ; 0{,}20 ; 0{,}45 ; 0{,}80$ (en m). Calculer les vitesses par différence avant, puis l'accélération. Quel est le mouvement ?
+
+<DsSolution title="Corrigé">
+
+$v_i = \dfrac{x_{i+1} - x_i}{0{,}1}$ : $0{,}5 ; 1{,}5 ; 2{,}5 ; 3{,}5\ \mathrm{m \cdot s^{-1}}$ (quatre valeurs pour cinq points).
+
+$a_i = \dfrac{v_{i+1} - v_i}{0{,}1} = 10\ \mathrm{m \cdot s^{-2}}$ à chaque fois : le mouvement est uniformément accéléré, comme une chute libre.
+
+</DsSolution>

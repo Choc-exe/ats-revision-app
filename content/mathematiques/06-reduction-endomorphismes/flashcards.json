@@ -1,62 +1,110 @@
-{
-  "chapterId": "06-reduction-endomorphismes",
-  "subject": "mathematiques",
-  "title": "Déterminants, Réduction et Espaces euclidiens",
-  "cards": [
-    {
-      "id": "fc-math-06-01",
-      "category": "Piège Classique",
-      "difficulty": 1,
-      "front": "Soit $A \\in \\mathcal{M}_n(\\mathbb{K})$ une matrice carrée de taille $n$ et $\\lambda \\in \\mathbb{K}$ un scalaire. Que vaut $\\det(\\lambda\\,A)$ en fonction de $\\det(A)$ ?",
-      "back": {
-        "mainAnswer": "Multiplier la matrice $A$ par $\\lambda$ revient à multiplier chacune de ses $n$ colonnes par $\\lambda$. Par multilinéarité du déterminant par rapport à chacune des $n$ colonnes, le scalaire $\\lambda$ sort à la puissance $n$.",
-        "criticalFormula": "$$\\det(\\lambda\\,A) = \\lambda^n\\,\\det(A) \\quad \\text{(et en particulier } \\det(-A) = (-1)^n\\,\\det(A)\\text{)}$$",
-        "mnemonicOrTip": "Attention : $\\text{Tr}(\\lambda A) = \\lambda\\,\\text{Tr}(A)$ (linéaire), mais $\\det(\\lambda A) = \\lambda^n\\,\\det(A)$ ($n$-linéaire) !"
-      }
-    },
-    {
-      "id": "fc-math-06-02",
-      "category": "Théorème",
-      "difficulty": 2,
-      "front": "Quelles sont les conditions nécessaires et suffisantes pour qu'une matrice $A \\in \\mathcal{M}_n(\\mathbb{K})$ soit **diagonalisable** sur $\\mathbb{K}$, et quelle est la condition suffisante rapide ?",
-      "back": {
-        "mainAnswer": "Une matrice est diagonalisable si et seulement si son polynôme caractéristique est scindé sur $\\mathbb{K}$ et que pour chaque valeur propre $\\lambda$, la dimension du sous-espace propre $E_\\lambda(A) = \\text{Ker}(A - \\lambda I_n)$ est égale à sa multiplicité $m_\\lambda$.",
-        "criticalFormula": "$$A \\text{ diagonalisable} \\iff \\begin{cases} \\chi_A \\text{ est scindé sur } \\mathbb{K} \\\\ \\forall \\lambda \\in \\text{Sp}(A),\\; \\dim(E_\\lambda(A)) = m_\\lambda \\end{cases}$$",
-        "mnemonicOrTip": "Condition suffisante immédiate : si $\\chi_A$ possède $n$ racines simples dans $\\mathbb{K}$, alors comme $1 \\le \\dim(E_\\lambda) \\le m_\\lambda = 1$, on a forcément $\\dim(E_\\lambda) = 1$ partout et $A$ est diagonalisable sans aucun calcul de sous-espace propre !"
-      }
-    },
-    {
-      "id": "fc-math-06-03",
-      "category": "Formule Critique",
-      "difficulty": 1,
-      "front": "Quelles relations relient les valeurs propres $\\lambda_1, \\dots, \\lambda_n$ (comptées avec leur multiplicité) d'une matrice trigonalisable $A$ à sa **trace** et à son **déterminant** ?",
-      "back": {
-        "mainAnswer": "Deux matrices semblables ont même trace et même déterminant. En trigonalisant $A$, les valeurs propres apparaissent sur la diagonale.",
-        "criticalFormula": "$$\\text{Tr}(A) = \\sum_{k=1}^n \\lambda_k \\quad \\text{et} \\quad \\det(A) = \\prod_{k=1}^n \\lambda_k$$",
-        "mnemonicOrTip": "Astuce de concours ultra-rapide : si vous connaissez déjà $n - 1$ valeurs propres d'une matrice $n \\times n$, inutile de factoriser $\\chi_A$ pour trouver la dernière : utilisez simplement $\\lambda_n = \\text{Tr}(A) - (\\lambda_1 + \\dots + \\lambda_{n-1})$ !"
-      }
-    },
-    {
-      "id": "fc-math-06-04",
-      "category": "Définition",
-      "difficulty": 1,
-      "front": "Comment définit-on une **matrice orthogonale** $P \\in O_n(\\mathbb{R})$, comment la caractérise-t-on à l'aide de ses colonnes, et que peut valoir son déterminant ?",
-      "back": {
-        "mainAnswer": "Une matrice réelle est orthogonale si sa transposée est égale à son inverse ($P^\\top P = I_n$). Cela équivaut à dire que ses vecteurs colonnes forment une base orthonormale (BON) de $\\mathbb{R}^n$.",
-        "criticalFormula": "$$P \\in O_n(\\mathbb{R}) \\iff P^\\top\\,P = I_n \\iff P^{-1} = P^\\top \\implies \\det(P) \\in \\{-1, +1\\}$$",
-        "mnemonicOrTip": "Comme $\\det(P^\\top P) = \\det(P^\\top)\\det(P) = (\\det P)^2 = \\det(I_n) = 1$, le déterminant d'une matrice orthogonale ne peut valoir que $+1$ (rotation / isométrie directe) ou $-1$ (isométrie indirecte)."
-      }
-    },
-    {
-      "id": "fc-math-06-05",
-      "category": "Théorème",
-      "difficulty": 2,
-      "front": "Énoncer le **théorème spectral** pour les matrices symétriques réelles.",
-      "back": {
-        "mainAnswer": "Toute matrice carrée symétrique à coefficients réels ($A^\\top = A$) est diagonalisable dans $\\mathbb{R}$, et il existe une base orthonormale de vecteurs propres (la matrice de passage $P$ peut être choisie orthogonale).",
-        "criticalFormula": "$$\\forall A \\in \\mathcal{M}_n(\\mathbb{R}), \\quad A^\\top = A \\implies \\exists P \\in O_n(\\mathbb{R}),\\; \\exists D \\text{ diagonale réelle},\\; D = P^{-1}\\,A\\,P = P^\\top\\,A\\,P$$",
-        "mnemonicOrTip": "Dès que vous voyez dans un sujet une matrice carrée réelle symétrique par rapport à sa diagonale principale, vous pouvez affirmer sans calcul qu'elle est diagonalisable dans $\\mathbb{R}$ par le théorème spectral !"
-      }
-    }
-  ]
-}
+[
+  {
+    "id": "fc-math-06-01",
+    "category": "Piège Classique",
+    "front": "Soit $A \\in \\mathcal{M}_n(\\mathbb{K})$ une matrice carrée de taille $n$ et $\\lambda \\in \\mathbb{K}$ un scalaire. Que vaut $\\det(\\lambda\\,A)$ en fonction de $\\det(A)$ ?",
+    "back": "Multiplier la matrice $A$ par $\\lambda$ revient à multiplier chacune de ses $n$ colonnes par $\\lambda$. Par multilinéarité du déterminant par rapport à chacune des $n$ colonnes, le scalaire $\\lambda$ sort à la puissance $n$.",
+    "formula": "$$\\det(\\lambda\\,A) = \\lambda^n\\,\\det(A) \\quad \\text{(et en particulier } \\det(-A) = (-1)^n\\,\\det(A)\\text{)}$$",
+    "tip": "Attention : $\\text{Tr}(\\lambda A) = \\lambda\\,\\text{Tr}(A)$ (linéaire), mais $\\det(\\lambda A) = \\lambda^n\\,\\det(A)$ ($n$-linéaire) !"
+  },
+  {
+    "id": "fc-math-06-02",
+    "category": "Théorème",
+    "front": "Quelles sont les conditions nécessaires et suffisantes pour qu'une matrice $A \\in \\mathcal{M}_n(\\mathbb{K})$ soit **diagonalisable** sur $\\mathbb{K}$, et quelle est la condition suffisante rapide ?",
+    "back": "Une matrice est diagonalisable si et seulement si son polynôme caractéristique est scindé sur $\\mathbb{K}$ et que pour chaque valeur propre $\\lambda$, la dimension du sous-espace propre $E_\\lambda(A) = \\text{Ker}(A - \\lambda I_n)$ est égale à sa multiplicité $m_\\lambda$.",
+    "formula": "$$A \\text{ diagonalisable} \\iff \\begin{cases} \\chi_A \\text{ est scindé sur } \\mathbb{K} \\\\ \\forall \\lambda \\in \\text{Sp}(A),\\; \\dim(E_\\lambda(A)) = m_\\lambda \\end{cases}$$",
+    "tip": "Condition suffisante immédiate : si $\\chi_A$ possède $n$ racines simples dans $\\mathbb{K}$, alors comme $1 \\le \\dim(E_\\lambda) \\le m_\\lambda = 1$, on a forcément $\\dim(E_\\lambda) = 1$ partout et $A$ est diagonalisable sans aucun calcul de sous-espace propre !"
+  },
+  {
+    "id": "fc-math-06-03",
+    "category": "Formule Critique",
+    "front": "Quelles relations relient les valeurs propres $\\lambda_1, \\dots, \\lambda_n$ (comptées avec leur multiplicité) d'une matrice trigonalisable $A$ à sa **trace** et à son **déterminant** ?",
+    "back": "Deux matrices semblables ont même trace et même déterminant. En trigonalisant $A$, les valeurs propres apparaissent sur la diagonale.",
+    "formula": "$$\\text{Tr}(A) = \\sum_{k=1}^n \\lambda_k \\quad \\text{et} \\quad \\det(A) = \\prod_{k=1}^n \\lambda_k$$",
+    "tip": "Astuce de concours ultra-rapide : si vous connaissez déjà $n - 1$ valeurs propres d'une matrice $n \\times n$, inutile de factoriser $\\chi_A$ pour trouver la dernière : utilisez simplement $\\lambda_n = \\text{Tr}(A) - (\\lambda_1 + \\dots + \\lambda_{n-1})$ !"
+  },
+  {
+    "id": "fc-math-06-04",
+    "category": "Définition",
+    "front": "Comment définit-on une **matrice orthogonale** $P \\in O_n(\\mathbb{R})$, comment la caractérise-t-on à l'aide de ses colonnes, et que peut valoir son déterminant ?",
+    "back": "Une matrice réelle est orthogonale si sa transposée est égale à son inverse ($P^\\top P = I_n$). Cela équivaut à dire que ses vecteurs colonnes forment une base orthonormale (BON) de $\\mathbb{R}^n$.",
+    "formula": "$$P \\in O_n(\\mathbb{R}) \\iff P^\\top\\,P = I_n \\iff P^{-1} = P^\\top \\implies \\det(P) \\in \\{-1, +1\\}$$",
+    "tip": "Comme $\\det(P^\\top P) = \\det(P^\\top)\\det(P) = (\\det P)^2 = \\det(I_n) = 1$, le déterminant d'une matrice orthogonale ne peut valoir que $+1$ (rotation / isométrie directe) ou $-1$ (isométrie indirecte)."
+  },
+  {
+    "id": "fc-math-06-05",
+    "category": "Théorème",
+    "front": "Énoncer le **théorème spectral** pour les matrices symétriques réelles.",
+    "back": "Toute matrice carrée symétrique à coefficients réels ($A^\\top = A$) est diagonalisable dans $\\mathbb{R}$, et il existe une base orthonormale de vecteurs propres (la matrice de passage $P$ peut être choisie orthogonale).",
+    "formula": "$$\\forall A \\in \\mathcal{M}_n(\\mathbb{R}), \\quad A^\\top = A \\implies \\exists P \\in O_n(\\mathbb{R}),\\; \\exists D \\text{ diagonale réelle},\\; D = P^{-1}\\,A\\,P = P^\\top\\,A\\,P$$",
+    "tip": "Dès que vous voyez dans un sujet une matrice carrée réelle symétrique par rapport à sa diagonale principale, vous pouvez affirmer sans calcul qu'elle est diagonalisable dans $\\mathbb{R}$ par le théorème spectral !"
+  },
+  {
+    "id": "fc-math-06-06",
+    "category": "Formule Critique",
+    "front": "Déterminant d'un produit, d'une inverse, d'une transposée",
+    "back": "Trois règles de calcul.",
+    "formula": "$\\det(AB) = \\det A\\det B$, $\\det(A^{-1}) = \\frac{1}{\\det A}$, $\\det({}^tA) = \\det A$",
+    "tip": "Il n'y a pas de règle pour $\\det(A + B)$."
+  },
+  {
+    "id": "fc-math-06-07",
+    "category": "Méthode",
+    "front": "Comment calcule-t-on un déterminant $3 \\times 3$ sans erreur ?",
+    "back": "On crée des zéros par opérations sur les lignes ou les colonnes, puis on développe suivant la ligne ou la colonne qui en contient le plus."
+  },
+  {
+    "id": "fc-math-06-08",
+    "category": "Formule Critique",
+    "front": "Polynôme caractéristique d'une matrice $2 \\times 2$",
+    "back": "Avec la trace et le déterminant.",
+    "formula": "$\\chi_A(\\lambda) = \\lambda^2 - \\mathrm{tr}(A)\\,\\lambda + \\det A$"
+  },
+  {
+    "id": "fc-math-06-09",
+    "category": "Définition",
+    "front": "Vecteur propre et valeur propre",
+    "back": "$X \\neq 0$ est vecteur propre de $A$ associé à $\\lambda$.",
+    "formula": "$AX = \\lambda X$",
+    "tip": "Le vecteur nul n'est jamais un vecteur propre."
+  },
+  {
+    "id": "fc-math-06-10",
+    "category": "Théorème",
+    "front": "Condition suffisante simple de diagonalisabilité",
+    "back": "Si $A$ de taille $n$ a $n$ valeurs propres distinctes, elle est diagonalisable. La réciproque est fausse : $I_n$ est diagonale."
+  },
+  {
+    "id": "fc-math-06-11",
+    "category": "Formule Critique",
+    "front": "$X_{n+1} = AX_n$ avec $X_0 = \\sum c_iV_i$ sur une base de vecteurs propres",
+    "back": "On obtient $X_n$ sans calculer $P^{-1}$.",
+    "formula": "$X_n = \\sum_i c_i\\,\\lambda_i^n\\,V_i$"
+  },
+  {
+    "id": "fc-math-06-12",
+    "category": "Méthode",
+    "front": "Comment calcule-t-on $A^n$ quand $A$ est diagonalisable ?",
+    "back": "$A = PDP^{-1}$ donne $A^n = PD^nP^{-1}$, et $D^n$ s'obtient en élevant les termes diagonaux à la puissance $n$."
+  },
+  {
+    "id": "fc-math-06-13",
+    "category": "Méthode",
+    "front": "Procédé de Gram-Schmidt pour deux vecteurs $u$ et $v$",
+    "back": "On garde $e_1 = \\frac{u}{\\|u\\|}$, puis on retire à $v$ son projeté : $v' = v - \\langle v, e_1\\rangle e_1$. Enfin $e_2 = \\frac{v'}{\\|v'\\|}$."
+  },
+  {
+    "id": "fc-math-06-14",
+    "category": "Formule Critique",
+    "front": "Inégalité de Cauchy-Schwarz",
+    "back": "Pour deux vecteurs d'un espace euclidien.",
+    "formula": "$|\\langle x, y\\rangle| \\le \\|x\\|\\,\\|y\\|$",
+    "tip": "Il y a égalité si et seulement si $x$ et $y$ sont colinéaires."
+  },
+  {
+    "id": "fc-math-06-15",
+    "category": "Piège Classique",
+    "front": "Une matrice peut-elle avoir $0$ pour valeur propre ?",
+    "back": "Oui, et cela veut dire exactement qu'elle n'est pas inversible, car $\\det A = 0$."
+  }
+]

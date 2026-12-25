@@ -1,0 +1,55 @@
+---
+title: "Devoir — Espaces vectoriels et applications linéaires"
+duration: "1h15"
+points: 20
+---
+
+Soit $f$ l'endomorphisme de $\mathbb{R}^3$ de matrice $A = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}$ dans la base canonique $\mathcal{B}$.
+
+## Partie I — Noyau et image (8 points)
+
+1. **(2 pts)** Déterminer $\ker f$ et sa dimension.
+2. **(2 pts)** En déduire le rang de $f$. $f$ est-il bijectif ?
+3. **(2 pts)** Montrer que $\mathrm{Im} f$ est le plan d'équation $x + y + z = 0$.
+4. **(2 pts)** Montrer que $\mathbb{R}^3 = \ker f \oplus \mathrm{Im} f$.
+
+<DsSolution title="Corrigé de la partie I" points="8 pts">
+
+1. $2x - y - z = 0$ et $-x + 2y - z = 0$ donnent par différence $3x - 3y = 0$, donc $x = y$, puis $z = x$. La troisième équation est vérifiée. $\ker f = \mathrm{Vect}\big((1, 1, 1)\big)$, de dimension $1$.
+2. $\mathrm{rg}(f) = 3 - 1 = 2$. Le noyau n'est pas nul : $f$ n'est pas bijectif.
+3. La somme des coordonnées de chaque colonne vaut $0$, donc $\mathrm{Im} f$ est inclus dans le plan $x + y + z = 0$. Les deux ont pour dimension $2$ : ils sont égaux.
+4. $(1, 1, 1)$ ne vérifie pas $x + y + z = 0$, donc $\ker f \cap \mathrm{Im} f = \{0\}$. Les dimensions ont pour somme $3$ : les deux sous-espaces sont supplémentaires.
+
+</DsSolution>
+
+## Partie II — Changement de base (7 points)
+
+On pose $e_1 = (1, 1, 1)$, $e_2 = (1, -1, 0)$ et $e_3 = (0, 1, -1)$.
+
+1. **(2 pts)** Montrer que $\mathcal{B}' = (e_1, e_2, e_3)$ est une base de $\mathbb{R}^3$.
+2. **(3 pts)** Calculer $f(e_1)$, $f(e_2)$ et $f(e_3)$. En déduire la matrice $D$ de $f$ dans $\mathcal{B}'$.
+3. **(2 pts)** Écrire la relation entre $A$, $D$ et la matrice de passage $P$. En déduire $A^n$ en fonction de $A$ pour $n \ge 1$.
+
+<DsSolution title="Corrigé de la partie II" points="7 pts">
+
+1. $e_1 \in \ker f$ et $(e_2, e_3)$ est une base du plan $\mathrm{Im} f$ (deux vecteurs non colinéaires). Comme $\mathbb{R}^3 = \ker f \oplus \mathrm{Im} f$, leur réunion est une base.
+2. $f(e_1) = 0$, $f(e_2) = (3, -3, 0) = 3e_2$, $f(e_3) = (0, 3, -3) = 3e_3$. Donc $D = \mathrm{diag}(0, 3, 3)$.
+3. $A = PDP^{-1}$. $D^n = \mathrm{diag}(0, 3^n, 3^n) = 3^{n-1}D$, donc $A^n = 3^{n-1}A$.
+
+</DsSolution>
+
+## Partie III — Projecteur (5 points)
+
+On pose $p = \frac{1}{3}f$.
+
+1. **(2 pts)** Montrer que $p$ est un projecteur.
+2. **(2 pts)** Préciser sur quel sous-espace et parallèlement à quel sous-espace il projette.
+3. **(1 pt)** Écrire la matrice de la symétrie associée $s = 2p - \mathrm{Id}$.
+
+<DsSolution title="Corrigé de la partie III" points="5 pts">
+
+1. $A^2 = 3A$, donc $\left(\frac{1}{3}A\right)^2 = \frac{1}{9} \times 3A = \frac{1}{3}A$ : $p \circ p = p$.
+2. $p$ projette sur $\mathrm{Im}\,p = \mathrm{Im} f$, le plan $x + y + z = 0$, parallèlement à $\ker p = \mathrm{Vect}\big((1, 1, 1)\big)$.
+3. $\frac{2}{3}A - I = \frac{1}{3}\begin{pmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{pmatrix}$.
+
+</DsSolution>

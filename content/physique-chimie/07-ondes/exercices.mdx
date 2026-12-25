@@ -1,0 +1,55 @@
+## Exercice 1 — Corde de guitare
+
+Une corde de longueur $L = 65\ \text{cm}$, de masse linéique $\mu = 5{,}0 \times 10^{-3}\ \text{kg}\cdot\text{m}^{-1}$, est tendue. La célérité des ondes est $c = \sqrt{\frac{T}{\mu}}$, avec $T$ la tension. La corde doit donner un fondamental de $100\ \text{Hz}$.
+1. Établir l'expression des fréquences propres.
+2. Calculer la célérité, puis la tension nécessaire.
+3. On appuie au milieu de la corde. Quelle fréquence obtient-on ?
+
+<DsSolution title="Corrigé">
+
+1. Les deux extrémités sont des nœuds : $L = n\frac{\lambda}{2}$, donc $f_n = \frac{nc}{2L}$.
+2. $c = 2Lf_1 = 1{,}30 \times 100 = 130\ \text{m}\cdot\text{s}^{-1}$. $T = \mu c^2 = 5{,}0 \times 10^{-3} \times 16\,900 \approx 85\ \text{N}$.
+3. La longueur est divisée par $2$, la fréquence est doublée : $200\ \text{Hz}$, soit une octave au-dessus.
+
+</DsSolution>
+
+## Exercice 2 — Superposition de deux ondes
+
+Deux ondes $s_1 = A\cos(\omega t - kx)$ et $s_2 = -A\cos(\omega t + kx)$ se superposent.
+1. Mettre la somme sous la forme d'un produit.
+2. Trouver la position des nœuds.
+
+<DsSolution title="Corrigé">
+
+1. $\cos p - \cos q = -2\sin\frac{p+q}{2}\sin\frac{p-q}{2}$ avec $p = \omega t - kx$ et $q = \omega t + kx$ : $s = 2A\sin(\omega t)\sin(kx)$. C'est une onde stationnaire.
+2. $\sin(kx) = 0$ : $x = \frac{n\pi}{k} = n\frac{\lambda}{2}$, avec $n$ entier. $x = 0$ est un nœud.
+
+</DsSolution>
+
+## Exercice 3 — Mesure de la longueur d'un câble
+
+On envoie une impulsion dans un câble coaxial de célérité $2{,}0 \times 10^8\ \text{m}\cdot\text{s}^{-1}$. L'impulsion réfléchie à l'autre bout revient après $600\ \text{ns}$.
+1. Quelle est la longueur du câble ?
+2. La capacité linéique est $\Gamma = 100\ \text{pF}\cdot\text{m}^{-1}$. Calculer l'inductance linéique et l'impédance caractéristique.
+
+<DsSolution title="Corrigé">
+
+1. L'impulsion fait un aller-retour : $2L = ct$, donc $L = \frac{2{,}0 \times 10^8 \times 6{,}0 \times 10^{-7}}{2} = 60\ \text{m}$.
+2. $\Lambda = \frac{1}{\Gamma c^2} = \frac{1}{10^{-10} \times 4{,}0 \times 10^{16}} = 2{,}5 \times 10^{-7}\ \text{H}\cdot\text{m}^{-1}$. $Z_c = \sqrt{\frac{\Lambda}{\Gamma}} = \sqrt{2500} = 50\ \Omega$.
+
+</DsSolution>
+
+## Exercice 4 — Pointeur laser
+
+Un laser de puissance $\mathcal{P} = 1{,}0\ \text{mW}$ émet un faisceau cylindrique de section $s = 1{,}0\ \text{mm}^2$, de longueur d'onde $630\ \text{nm}$. On donne $\mu_0c \approx 377\ \Omega$.
+1. Calculer la fréquence de l'onde.
+2. Calculer la puissance surfacique moyenne, et la comparer à celle du Soleil au sol, environ $1\ \text{kW}\cdot\text{m}^{-2}$.
+3. En déduire l'amplitude du champ électrique ($\sqrt{75} \approx 8{,}7$).
+
+<DsSolution title="Corrigé">
+
+1. $f = \frac{c}{\lambda} = \frac{3{,}0 \times 10^8}{630 \times 10^{-9}} \approx 4{,}8 \times 10^{14}\ \text{Hz}$.
+2. $\langle\Pi\rangle = \frac{10^{-3}}{10^{-6}} = 1{,}0\ \text{kW}\cdot\text{m}^{-2}$ : autant que le Soleil. Il ne faut jamais regarder un faisceau laser.
+3. $E_0 = \sqrt{2\mu_0c\langle\Pi\rangle} = \sqrt{2 \times 377 \times 1000} = \sqrt{7{,}5 \times 10^5} \approx 8{,}7 \times 10^2\ \text{V}\cdot\text{m}^{-1}$.
+
+</DsSolution>

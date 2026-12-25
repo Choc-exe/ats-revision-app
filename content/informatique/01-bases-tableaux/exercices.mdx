@@ -1,0 +1,109 @@
+## Exercice 1 — Lire un programme
+
+Sans ordinateur, dis ce que renvoie `mystere([4, 9, 2, 7])`, puis explique en une phrase ce que fait cette fonction.
+
+```python
+def mystere(tab):
+    c = 0
+    for i in range(1, len(tab)):
+        if tab[i] > tab[i - 1]:
+            c = c + 1
+    return c
+
+print(mystere([4, 9, 2, 7]))
+```
+
+<DsSolution title="Corrigé">
+
+`i` prend les valeurs $1$, $2$ et $3$. On compare $9 > 4$ (vrai), $2 > 9$ (faux), $7 > 2$ (vrai) : la fonction renvoie **2**.
+
+Elle compte le nombre de fois où une valeur est plus grande que la précédente.
+
+</DsSolution>
+
+## Exercice 2 — Moyenne et écart
+
+1. Écrire `moyenne(tab)`, qui renvoie la moyenne d'un tableau non vide.
+2. Écrire `nb_au_dessus(tab)`, qui renvoie le nombre de valeurs strictement supérieures à la moyenne.
+
+<DsSolution title="Corrigé">
+
+```python
+def moyenne(tab):
+    assert len(tab) > 0
+    s = 0
+    for val in tab:
+        s = s + val
+    return s / len(tab)
+
+def nb_au_dessus(tab):
+    m = moyenne(tab)
+    c = 0
+    for val in tab:
+        if val > m:
+            c = c + 1
+    return c
+
+print(moyenne([12, 8, 15, 5]), nb_au_dessus([12, 8, 15, 5]))
+```
+
+On calcule `m` une seule fois, avant la boucle. Écrire `if val > moyenne(tab)` donnerait le même résultat, mais referait toute la somme à chaque tour. Ici, la moyenne vaut $10$ et deux valeurs la dépassent.
+
+</DsSolution>
+
+## Exercice 3 — Deuxième plus grande valeur
+
+Écrire `deuxieme(tab)`, qui renvoie la deuxième plus grande valeur d'un tableau d'au moins deux nombres tous différents, avec un seul parcours et sans trier.
+
+<DsSolution title="Corrigé">
+
+```python
+def deuxieme(tab):
+    assert len(tab) >= 2
+    if tab[0] > tab[1]:
+        m1 = tab[0]
+        m2 = tab[1]
+    else:
+        m1 = tab[1]
+        m2 = tab[0]
+    for i in range(2, len(tab)):
+        if tab[i] > m1:
+            m2 = m1
+            m1 = tab[i]
+        elif tab[i] > m2:
+            m2 = tab[i]
+    return m2
+
+print(deuxieme([3, 11, 7, 9]))
+```
+
+`m1` est le maximum, `m2` le suivant. Quand un nouveau maximum arrive, l'ancien devient le deuxième : l'ordre des deux affectations est important. Le programme affiche $9$.
+
+</DsSolution>
+
+## Exercice 4 — Contraste d'une image
+
+Une image est un tableau 2D de pixels entre $0$ (noir) et $255$ (blanc). Écrire `seuil(img, s)`, qui renvoie une **nouvelle** image : $255$ si le pixel est supérieur ou égal à `s`, $0$ sinon.
+
+<DsSolution title="Corrigé">
+
+```python
+def seuil(img, s):
+    res = []
+    for i in range(0, len(img)):
+        ligne = []
+        for j in range(0, len(img[0])):
+            if img[i][j] >= s:
+                ligne.append(255)
+            else:
+                ligne.append(0)
+        res.append(ligne)
+    return res
+
+photo = [[10, 200, 130], [127, 128, 0]]
+print(seuil(photo, 128))
+```
+
+La ligne est recréée à chaque tour de la première boucle. L'image de départ n'est pas modifiée.
+
+</DsSolution>

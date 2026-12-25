@@ -1,0 +1,59 @@
+## Exercice 1 — Batterie et démarreur
+
+Une batterie de voiture a une force électromotrice $E = 12{,}6\ \text{V}$ et une résistance interne $r = 0{,}020\ \Omega$.
+1. Quelle est la tension à ses bornes quand elle fournit $130\ \text{A}$ au démarreur ?
+2. Quelle puissance le démarreur reçoit-il ? Quelle puissance est perdue dans la batterie ?
+3. Pour quelle résistance de charge la puissance transmise est-elle maximale ?
+
+<DsSolution title="Corrigé">
+
+1. $U = E - rI = 12{,}6 - 0{,}020 \times 130 = 10{,}0\ \text{V}$.
+2. Démarreur : $UI = 1{,}30\ \text{kW}$. Pertes : $rI^2 = 0{,}020 \times 130^2 = 338\ \text{W}$.
+3. $P = R\frac{E^2}{(R+r)^2}$ est maximale quand $\frac{\mathrm{d}P}{\mathrm{d}R} = 0$, soit $R = r$. Le rendement n'est alors que de $50\,\%$.
+
+</DsSolution>
+
+## Exercice 2 — Établissement du courant dans une bobine
+
+Un relais a pour modèle une bobine $L = 0{,}20\ \text{H}$ en série avec $R = 100\ \Omega$, alimentée sous $E = 24\ \text{V}$. Il se ferme quand le courant atteint $120\ \text{mA}$.
+1. Établir $i(t)$ après la mise sous tension à $t = 0$.
+2. Calculer le retard à la fermeture ($\ln 2 \approx 0{,}69$).
+3. Pourquoi place-t-on une diode en parallèle avec la bobine ?
+
+<DsSolution title="Corrigé">
+
+1. $L\frac{\mathrm{d}i}{\mathrm{d}t} + Ri = E$ et $i(0) = 0$ : $i(t) = \frac{E}{R}\left(1 - e^{-t/\tau}\right)$ avec $\frac{E}{R} = 240\ \text{mA}$ et $\tau = \frac{L}{R} = 2{,}0\ \text{ms}$.
+2. $i = 120\ \text{mA}$ quand $e^{-t/\tau} = \frac{1}{2}$ : $t = \tau\ln 2 \approx 1{,}4\ \text{ms}$.
+3. Le courant dans une bobine est continu. Si l'on ouvre le circuit, il doit pouvoir circuler : la diode de roue libre lui offre un chemin et évite une surtension.
+
+</DsSolution>
+
+## Exercice 3 — Filtre passe-bas
+
+Un filtre RC ($R = 1{,}6\ \text{k}\Omega$, $C = 100\ \text{nF}$) a sa sortie aux bornes du condensateur.
+1. Établir la fonction de transfert $\underline{H}(j\omega)$.
+2. Calculer la fréquence de coupure.
+3. L'entrée est $u_e(t) = 5 + 2\cos(2\pi f t)$ avec $f = 100\ \text{kHz}$. Que vaut environ la sortie ?
+
+<DsSolution title="Corrigé">
+
+1. Diviseur de tension : $\underline{H} = \frac{1/(jC\omega)}{R + 1/(jC\omega)} = \frac{1}{1 + jRC\omega}$.
+2. $f_c = \frac{1}{2\pi RC} = \frac{1}{2\pi \times 1{,}6 \times 10^{-4}} \approx 1{,}0\ \text{kHz}$.
+3. La composante continue passe ($H = 1$). À $100\ \text{kHz} = 100f_c$, le gain vaut environ $\frac{f_c}{f} = 0{,}01$ : l'amplitude devient $0{,}02\ \text{V}$ avec un déphasage de $-90^\circ$. La sortie est pratiquement $5\ \text{V}$ : le filtre lisse le signal.
+
+</DsSolution>
+
+## Exercice 4 — Moteur monophasé
+
+Un moteur alimenté en $230\ \text{V}$, $50\ \text{Hz}$ absorbe $P = 1{,}15\ \text{kW}$ avec $\cos\varphi = 0{,}50$ (inductif).
+1. Calculer le courant efficace et la puissance réactive ($\tan\varphi = \sqrt{3} \approx 1{,}73$).
+2. Quelle capacité faut-il ajouter en parallèle pour avoir $\cos\varphi = 1$ ? On donne $314 \times 230^2 \approx 1{,}66 \times 10^7$.
+3. Que devient le courant en ligne ?
+
+<DsSolution title="Corrigé">
+
+1. $I = \frac{P}{U\cos\varphi} = \frac{1150}{115} = 10\ \text{A}$. $Q = P\tan\varphi \approx 2{,}0\ \text{kvar}$.
+2. Le condensateur fournit $C\omega U^2 = Q$ : $C = \frac{1990}{1{,}66 \times 10^7} \approx 120\ \mu\text{F}$.
+3. $I' = \frac{P}{U} = 5{,}0\ \text{A}$ : le courant est divisé par $2$ et les pertes en ligne par $4$.
+
+</DsSolution>

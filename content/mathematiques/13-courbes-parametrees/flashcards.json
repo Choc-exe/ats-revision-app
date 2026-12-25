@@ -1,0 +1,102 @@
+[
+  {
+    "id": "fc-math-13-01",
+    "category": "Définition",
+    "front": "Fonction vectorielle",
+    "back": "Fonction qui à un réel $t$ associe un vecteur du plan ou de l'espace.",
+    "formula": "$\\vec{f}(t) = x(t)\\,\\vec{i} + y(t)\\,\\vec{j}$"
+  },
+  {
+    "id": "fc-math-13-02",
+    "category": "Formule Critique",
+    "front": "Dérivée d'une fonction vectorielle dans une base fixe",
+    "back": "On dérive chaque coordonnée.",
+    "formula": "$\\vec{f}\\,'(t) = x'(t)\\,\\vec{i} + y'(t)\\,\\vec{j}$",
+    "tip": "Si la base tourne, il faut aussi dériver les vecteurs de base."
+  },
+  {
+    "id": "fc-math-13-03",
+    "category": "Formule Critique",
+    "front": "Dérivée d'un produit scalaire",
+    "back": "Même règle que pour un produit.",
+    "formula": "$(\\vec{u}\\cdot\\vec{v})' = \\vec{u}\\,'\\cdot\\vec{v} + \\vec{u}\\cdot\\vec{v}\\,'$"
+  },
+  {
+    "id": "fc-math-13-04",
+    "category": "Formule Critique",
+    "front": "Dérivée d'un produit vectoriel",
+    "back": "L'ordre des facteurs compte.",
+    "formula": "$(\\vec{u}\\wedge\\vec{v})' = \\vec{u}\\,'\\wedge\\vec{v} + \\vec{u}\\wedge\\vec{v}\\,'$"
+  },
+  {
+    "id": "fc-math-13-05",
+    "category": "Formule Critique",
+    "front": "Dérivée de la norme $\\|\\vec{u}(t)\\|$",
+    "back": "Pour $\\vec{u}(t) \\neq \\vec{0}$.",
+    "formula": "$\\|\\vec{u}\\|' = \\frac{\\vec{u}\\cdot\\vec{u}\\,'}{\\|\\vec{u}\\|}$"
+  },
+  {
+    "id": "fc-math-13-06",
+    "category": "Théorème",
+    "front": "Si $\\|\\vec{u}(t)\\|$ est constante, que peut-on dire de $\\vec{u}\\,'$ ?",
+    "back": "Il est orthogonal à $\\vec{u}$.",
+    "formula": "$\\vec{u}\\cdot\\vec{u}\\,' = 0$",
+    "tip": "Exemple : les vecteurs de la base polaire."
+  },
+  {
+    "id": "fc-math-13-07",
+    "category": "Définition",
+    "front": "Point régulier, point stationnaire",
+    "back": "$M(t_0)$ est régulier si $\\vec{f}\\,'(t_0) \\neq \\vec{0}$ et stationnaire si $\\vec{f}\\,'(t_0) = \\vec{0}$."
+  },
+  {
+    "id": "fc-math-13-08",
+    "category": "Formule Critique",
+    "front": "Équation de la tangente en un point régulier $M(t_0)$",
+    "back": "Droite passant par $M(t_0)$, dirigée par $\\vec{f}\\,'(t_0)$.",
+    "formula": "$y'(t_0)\\big(x - x(t_0)\\big) - x'(t_0)\\big(y - y(t_0)\\big) = 0$"
+  },
+  {
+    "id": "fc-math-13-09",
+    "category": "Méthode",
+    "front": "À quel moment la tangente est-elle horizontale ? Verticale ?",
+    "back": "Horizontale : $y'(t_0) = 0$ et $x'(t_0) \\neq 0$. Verticale : $x'(t_0) = 0$ et $y'(t_0) \\neq 0$."
+  },
+  {
+    "id": "fc-math-13-10",
+    "category": "Méthode",
+    "front": "Quel est le plan d'étude d'une courbe paramétrée ?",
+    "back": "Domaine, période et symétries, tableau commun des variations de $x$ et de $y$, points à tangente horizontale ou verticale, points stationnaires, branches infinies, tracé."
+  },
+  {
+    "id": "fc-math-13-11",
+    "category": "Méthode",
+    "front": "Comment réduit-on l'intervalle d'étude ?",
+    "back": "On compare $M(-t)$, $M(\\pi - t)$ ou $M(t + T)$ à $M(t)$. Chaque relation donne une symétrie de la courbe.",
+    "tip": "$(x, y) \\to (-x, -y)$ est la symétrie par rapport à $O$."
+  },
+  {
+    "id": "fc-math-13-12",
+    "category": "Méthode",
+    "front": "Comment trouve-t-on la tangente en un point stationnaire ?",
+    "back": "On calcule $\\vec{f}\\,''(t_0)$ : s'il n'est pas nul, il dirige la tangente. Sinon, on continue avec les dérivées suivantes."
+  },
+  {
+    "id": "fc-math-13-13",
+    "category": "Méthode",
+    "front": "Comment étudie-t-on une branche infinie quand $x$ et $y$ tendent vers l'infini ?",
+    "back": "On cherche $a = \\lim\\frac{y}{x}$, puis $b = \\lim(y - ax)$. Si $a$ et $b$ sont finis, la droite $y = ax + b$ est asymptote."
+  },
+  {
+    "id": "fc-math-13-14",
+    "category": "Méthode",
+    "front": "Comment trouve-t-on un point double ?",
+    "back": "On résout $x(t_1) = x(t_2)$ et $y(t_1) = y(t_2)$ avec $t_1 \\neq t_2$, en posant $s = t_1 + t_2$ et $p = t_1t_2$ si besoin."
+  },
+  {
+    "id": "fc-math-13-15",
+    "category": "Piège Classique",
+    "front": "Deux paramétrages différents donnent-ils des courbes différentes ?",
+    "back": "Pas forcément. $(\\cos t, \\sin t)$ et $(\\cos 2t, \\sin 2t)$ décrivent le même cercle, à des vitesses différentes."
+  }
+]

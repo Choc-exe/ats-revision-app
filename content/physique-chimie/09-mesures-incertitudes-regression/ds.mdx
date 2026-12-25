@@ -12,6 +12,7 @@ points: 20
 
 **Données :**
 - Valeur théorique locale de l'accélération de la pesanteur : $g_{\text{réf}} = 9{,}81\,\text{m}\cdot\text{s}^{-2}$.
+- Valeurs numériques : $\sqrt{3} \approx 1{,}73$ ; $\sqrt{6} \approx 2{,}45$ ; $\sqrt{0{,}00084} \approx 0{,}029$ ; $\pi^2 \approx 9{,}87$ ; $\sqrt{148} \approx 12{,}2$.
 - On étudie un pendule simple de longueur $L$ oscillant avec de faibles amplitudes ($\theta_{\max} < 10^\circ$), dont la période théorique est :
   $$T = 2\pi\sqrt{\frac{L}{g}}$$
 
@@ -40,9 +41,9 @@ Par ailleurs, la longueur du fil mesurée au réglet vaut $L = 1{,}000\,\text{m}
    - Écarts à la moyenne $(T_i - \bar{T})$ : $-0{,}02$ ; $+0{,}02$ ; $-0{,}01$ ; $+0{,}04$ ; $+0{,}01$ ; $-0{,}04$.
    - Somme des carrés : $\sum (T_i - \bar{T})^2 = 0{,}0004 + 0{,}0004 + 0{,}0001 + 0{,}0016 + 0{,}0001 + 0{,}0016 = 0{,}0042\,\text{s}^2$.
    - Écart-type expérimental :
-     $$s_{n-1}(T) = \sqrt{\frac{0{,}0042}{6 - 1}} = \sqrt{0{,}00084} = 0{,}0290\,\text{s}$$
+     $$s_{n-1}(T) = \sqrt{\frac{0{,}0042}{6 - 1}} = \sqrt{0{,}00084} \approx 0{,}029\,\text{s}$$
    - Incertitude-type sur la moyenne :
-     $$u_A(\bar{T}) = \frac{s_{n-1}(T)}{\sqrt{6}} = \frac{0{,}0290}{\sqrt{6}} = 0{,}0118\,\text{s}$$
+     $$u_A(\bar{T}) = \frac{s_{n-1}(T)}{\sqrt{6}} = \frac{0{,}029}{2{,}45} \approx 0{,}012\,\text{s}$$
 
 2. **Évaluation de type B sur la longueur** (1,5 pt) :
    - Loi uniforme sur $[-\Delta L, +\Delta L]$ : $u_B(L) = \frac{\Delta L}{\sqrt{3}} = \frac{3{,}5 \times 10^{-3}}{\sqrt{3}} = 2{,}02 \times 10^{-3}\,\text{m}$.
@@ -75,7 +76,7 @@ $$g_{\text{exp}} = \frac{4\pi^2 L}{\bar{T}^2}$$
    - $g_{\text{exp}} = \frac{4\pi^2 \times 1{,}0000}{2{,}000^2} = \pi^2 = 9{,}870\,\text{m}\cdot\text{s}^{-2}$.
    - Termes relatifs : $\frac{u(L)}{L} = 0{,}0020 = 0{,}20\,\%$ ; $2\,\frac{u(\bar{T})}{\bar{T}} = 2 \times \frac{0{,}012}{2{,}000} = 0{,}012 = 1{,}20\,\%$.
    - La mesure du temps $\bar{T}$ est très largement dominante (facteur 6 en amplitude, facteur 36 en variance) à cause du facteur 2 lié à l'exposant $-2$.
-   - $\frac{u(g_{\text{exp}})}{g_{\text{exp}}} = \sqrt{0{,}0020^2 + 0{,}012^2} = 0{,}01217 \implies u(g_{\text{exp}}) = 9{,}870 \times 0{,}01217 = 0{,}120\,\text{m}\cdot\text{s}^{-2}$.
+   - $\frac{u(g_{\text{exp}})}{g_{\text{exp}}} = \sqrt{0{,}0020^2 + 0{,}012^2} = 10^{-3}\sqrt{148} \approx 0{,}0122 \implies u(g_{\text{exp}}) = 9{,}87 \times 0{,}0122 \approx 0{,}12\,\text{m}\cdot\text{s}^{-2}$.
    - Écriture normalisée (2 CS sur $u$) : $g_{\text{exp}} = (9{,}87 \pm 0{,}12)\,\text{m}\cdot\text{s}^{-2}$.
 
 3. **Écart normalisé (Score $z$)** (2 pts) :
@@ -114,7 +115,7 @@ Afin d'affiner la mesure sans hypothèse a priori sur d'éventuels décalages sy
    - Ordonnée à l'origine : $b = \bar{y} - a\bar{x} = 3{,}220 - 4{,}015 \times 0{,}800 = 0{,}008\,\text{s}^2 \approx 0$.
 
 3. **Détermination de $g$** (1,5 pt) :
-   - $g = \frac{4\pi^2}{a} = \frac{39{,}478}{4{,}015} = 9{,}83\,\text{m}\cdot\text{s}^{-2}$ (en très bon accord avec $9{,}81\,\text{m}\cdot\text{s}^{-2}$).
+   - $g = \frac{4\pi^2}{a} = \frac{39{,}48}{4{,}015} \approx 9{,}83\,\text{m}\cdot\text{s}^{-2}$ (en très bon accord avec $9{,}81\,\text{m}\cdot\text{s}^{-2}$).
 
 4. **Résidus et validation du modèle** (1,5 pt) :
    - Pour $L_1 = 0{,}400\,\text{m}$ : modèle $= 4{,}015 \times 0{,}400 + 0{,}008 = 1{,}614 \implies r_1 = 1{,}62 - 1{,}614 = +0{,}006\,\text{s}^2$.

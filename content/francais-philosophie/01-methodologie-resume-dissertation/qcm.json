@@ -1,60 +1,187 @@
 [
   {
     "id": "fr-01-qcm-01",
-    "difficulty": "Concours ATS",
-    "questionText": "Dans un résumé de texte au concours ATS, combien de mots compte exactement la phrase suivante : « L'homme n'agit peut-être qu'aujourd'hui, c'est-à-dire tardivement. » ?",
+    "difficulty": "Type Concours",
+    "question": "Avec l'usage courant en CPGE, combien de mots compte exactement la phrase suivante : « L'homme n'agit peut-être qu'aujourd'hui, c'est-à-dire tardivement. » ?",
     "options": [
-      { "id": "a", "text": "13 mots", "isCorrect": true },
-      { "id": "b", "text": "7 mots", "isCorrect": false },
-      { "id": "c", "text": "11 mots", "isCorrect": false },
-      { "id": "d", "text": "14 mots", "isCorrect": false }
+      "13 mots",
+      "7 mots",
+      "11 mots",
+      "14 mots"
     ],
-    "correctOptionId": "a",
-    "explanation": {
-      "steps": [
-        "Décomposons chaque unité : L' (1) + homme (2) + n' (3) + agit (4) + peut (5) + être (6) + qu' (7) + aujourd'hui (8, un seul mot !) + c' (9) + est (10) + à (11) + dire (12) + tardivement (13).",
-        "On obtient exactement 13 mots."
-      ],
-      "keyFormula": "N_{\\text{mots}} = 100 \\pm 10\\% \\iff 90 \\le N_{\\text{mots}} \\le 110",
-      "commonTrap": "Compter « aujourd'hui » pour 2 mots ou « c'est-à-dire » pour 1 seul mot fausse tout le décompte final."
-    }
+    "correct": 0,
+    "steps": [
+      "Décomposons chaque unité : L' (1) + homme (2) + n' (3) + agit (4) + peut (5) + être (6) + qu' (7) + aujourd'hui (8, un seul mot !) + c' (9) + est (10) + à (11) + dire (12) + tardivement (13).",
+      "On obtient exactement 13 mots."
+    ],
+    "keyFormula": "108 \\le N_{\\text{mots}} \\le 132 \\quad \\text{pour } 120 \\text{ mots à } \\pm 10\\,\\%",
+    "trap": "Compter « aujourd'hui » pour 2 mots ou « c'est-à-dire » pour 1 seul mot fausse tout le décompte final."
   },
   {
     "id": "fr-01-qcm-02",
-    "difficulty": "Concours ATS",
-    "questionText": "Laquelle de ces formulations est strictement proscrite dans une copie de résumé (contraction de texte) au concours ATS ?",
+    "difficulty": "Type Concours",
+    "question": "Laquelle de ces formulations ne doit pas apparaître dans un résumé ?",
     "options": [
-      { "id": "a", "text": "« Dans ce second paragraphe, l'auteur réfute la thèse mécaniste en montrant que... »", "isCorrect": true },
-      { "id": "b", "text": "« Or, réduire le vivant à un simple mécanisme occulte sa finalité propre. »", "isCorrect": false },
-      { "id": "c", "text": "« Nous ne pouvons donc pas dissocier la technique de la responsabilité morale. »", "isCorrect": false },
-      { "id": "d", "text": "« Certes, le calcul offre une prévisibilité inédite ; toutefois, il ne remplace pas le jugement. »", "isCorrect": false }
+      "« Dans ce second paragraphe, l'auteur réfute la thèse mécaniste en montrant que... »",
+      "« Or, réduire le vivant à un simple mécanisme occulte sa finalité propre. »",
+      "« Nous ne pouvons donc pas dissocier la technique de la responsabilité morale. »",
+      "« Certes, le calcul offre une prévisibilité inédite ; toutefois, il ne remplace pas le jugement. »"
     ],
-    "correctOptionId": "a",
-    "explanation": {
-      "steps": [
-        "Dans un résumé, le candidat doit adopter le système d'énonciation du texte source et parler à la place de l'auteur.",
-        "Toute distance métalinguistique (« Dans ce paragraphe », « L'auteur montre que ») transforme le résumé en analyse externe et est lourdement pénalisée."
-      ],
-      "keyFormula": "\\text{Énonciation du résumé} = \\text{Énonciation directe du texte source}"
-    }
+    "correct": 0,
+    "steps": [
+      "Dans un résumé, le candidat doit adopter le système d'énonciation du texte source et parler à la place de l'auteur.",
+      "« Dans ce paragraphe » ou « l'auteur montre que » transforme le résumé en commentaire."
+    ]
   },
   {
     "id": "fr-01-qcm-03",
-    "difficulty": "Concours ATS",
-    "questionText": "Quelle est la différence fondamentale entre la troisième partie (III) d'une dissertation et la seconde partie (II) dans un plan dialectique réussi ?",
+    "difficulty": "Type Concours",
+    "question": "À quoi sert la troisième partie d'une dissertation dans un plan dialectique réussi ?",
     "options": [
-      { "id": "a", "text": "La partie III ne dit pas « cela dépend » : elle dépasse l'opposition I / II en redéfinissant les concepts du sujet à un niveau supérieur", "isCorrect": true },
-      { "id": "b", "text": "La partie III résume la troisième œuvre du programme qui n'a pas encore été citée", "isCorrect": false },
-      { "id": "c", "text": "La partie III répète la partie I en nuançant légèrement avec son avis personnel", "isCorrect": false },
-      { "id": "d", "text": "La partie III sert uniquement à faire la conclusion", "isCorrect": false }
+      "Elle dépasse l'opposition en redéfinissant les termes du sujet",
+      "Elle présente l'œuvre que l'on n'a pas encore citée jusque-là",
+      "Elle répète la première partie en ajoutant un avis personnel",
+      "Elle sert de conclusion et annonce une ouverture"
     ],
-    "correctOptionId": "a",
-    "explanation": {
-      "steps": [
-        "Une synthèse philosophique (partie III) n'est jamais un compromis tiède (« un peu oui, un peu non »).",
-        "Elle montre que la contradiction entre la thèse (I) et l'antithèse (II) reposait sur un présupposé commun qu'il faut lever en reformulant le problème."
-      ],
-      "keyFormula": "\\text{I (Thèse immédiate)} \\to \\text{II (Objection critique)} \\to \\text{III (Dépassement conceptuel)}"
-    }
+    "correct": 0,
+    "steps": [
+      "Une synthèse philosophique (partie III) n'est jamais un compromis tiède (« un peu oui, un peu non »).",
+      "Elle montre que la contradiction entre la thèse (I) et l'antithèse (II) reposait sur un présupposé commun qu'il faut lever en reformulant le problème."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-04",
+    "difficulty": "Application directe",
+    "question": "Quelle est la durée de l'écrit de français au concours ATS 2027 ?",
+    "options": [
+      "$4$ heures",
+      "$3$ heures",
+      "$2$ heures",
+      "$5$ heures"
+    ],
+    "correct": 0,
+    "steps": [
+      "La notice 2027 indique $4$ h, coefficient $2$, pour le résumé et la dissertation."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-05",
+    "difficulty": "Application directe",
+    "question": "Combien de mots le résumé peut-il compter pour une consigne de $120$ mots à $\\pm 10\\,\\%$ ?",
+    "options": [
+      "Entre $108$ et $132$",
+      "Entre $110$ et $130$",
+      "Entre $90$ et $110$",
+      "Entre $100$ et $140$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$10\\,\\%$ de $120$ font $12$ : $120 - 12 = 108$ et $120 + 12 = 132$."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-06",
+    "difficulty": "Application directe",
+    "question": "Sur quoi la dissertation porte-t-elle au concours ATS ?",
+    "options": [
+      "Une citation tirée du texte résumé",
+      "Une question de cours sur les auteurs",
+      "Un sujet au choix parmi trois",
+      "Une image à commenter"
+    ],
+    "correct": 0,
+    "steps": [
+      "Il faut la discuter avec les deux œuvres du programme. Bien comprendre le texte sert donc deux fois."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-07",
+    "difficulty": "Application directe",
+    "question": "Dans un résumé, que fait-on des exemples du texte ?",
+    "options": [
+      "On les supprime ou on garde l'idée qu'ils illustrent",
+      "On les recopie, car ils sont concrets",
+      "On les remplace par des exemples tirés des œuvres",
+      "On les met entre parenthèses"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'exemple prend beaucoup de place pour peu d'idées. Exception : un exemple qui porte à lui seul un argument."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-08",
+    "difficulty": "Intermédiaire",
+    "question": "Le texte dit : « Je crois que nous confondons vitesse et progrès. » Quelle phrase convient dans un résumé ?",
+    "options": [
+      "À mon avis, aller plus vite ne veut pas dire avancer.",
+      "L'auteur pense que la vitesse n'est pas le progrès.",
+      "Je crois que nous confondons vitesse et progrès.",
+      "La vitesse, c'est comme le TGV : ce n'est pas le progrès."
+    ],
+    "correct": 0,
+    "steps": [
+      "On garde la première personne, on reformule, on n'ajoute rien. La deuxième phrase commente, la troisième recopie, la quatrième ajoute un exemple."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-09",
+    "difficulty": "Intermédiaire",
+    "question": "Où place-t-on la citation du sujet dans l'introduction ?",
+    "options": [
+      "Après l'accroche, avant le problème",
+      "Dès le premier mot de la copie",
+      "Dans l'annonce du plan",
+      "Seulement en conclusion"
+    ],
+    "correct": 0,
+    "steps": [
+      "On amène la citation, on l'explique, puis on montre le problème qu'elle pose."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-10",
+    "difficulty": "Type Concours",
+    "question": "Quelle question est un bon problème pour « Créer, c'est se perdre » ?",
+    "options": [
+      "Comment peut-on se perdre en créant et rester l'auteur de son œuvre ?",
+      "Quels artistes se sont perdus au dix-neuvième siècle ?",
+      "Est-ce que créer est difficile ?",
+      "Pourquoi Zola a-t-il écrit *L'Œuvre* ?"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un problème montre une tension dans le sujet. Les autres questions appellent une liste ou une réponse évidente."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-11",
+    "difficulty": "Type Concours",
+    "question": "Il reste $20$ minutes et la troisième partie n'est pas rédigée. Que faire ?",
+    "options": [
+      "Rédiger l'idée et un exemple par sous-partie, puis la conclusion",
+      "Laisser la copie sans conclusion pour finir la troisième partie",
+      "Écrire le plan de la troisième partie avec des tirets",
+      "Supprimer la troisième partie sans changer l'annonce du plan"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une copie doit être complète et rédigée. Une conclusion déjà écrite au brouillon fait gagner un temps précieux."
+    ]
+  },
+  {
+    "id": "qcm-fr-01-12",
+    "difficulty": "Intermédiaire",
+    "question": "Quel connecteur convient pour introduire une objection ?",
+    "options": [
+      "Or",
+      "En effet",
+      "Ainsi",
+      "De plus"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Or » ou « cependant » introduisent une objection. « En effet » explique, « ainsi » conclut, « de plus » ajoute."
+    ]
   }
 ]

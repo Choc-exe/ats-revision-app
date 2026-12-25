@@ -1,0 +1,108 @@
+[
+  {
+    "id": "fc-math-12-01",
+    "category": "Méthode",
+    "front": "Quel est le plan d'étude d'une fonction ?",
+    "back": "Domaine, parité et période pour réduire l'intervalle, limites aux bornes, dérivée et variations, tableau, asymptotes et tangentes, puis tracé."
+  },
+  {
+    "id": "fc-math-12-02",
+    "category": "Définition",
+    "front": "Fonction paire, fonction impaire",
+    "back": "Le domaine doit être symétrique par rapport à $0$.",
+    "formula": "Paire : $f(-x) = f(x)$. Impaire : $f(-x) = -f(x)$",
+    "tip": "Paire : symétrie par rapport à $(Oy)$. Impaire : symétrie par rapport à $O$."
+  },
+  {
+    "id": "fc-math-12-03",
+    "category": "Théorème",
+    "front": "Théorème de la bijection",
+    "back": "Si $f$ est continue et strictement monotone sur un intervalle $I$, elle est bijective de $I$ sur $f(I)$. Sa réciproque est continue, de même sens de variation."
+  },
+  {
+    "id": "fc-math-12-04",
+    "category": "Méthode",
+    "front": "Comment obtient-on la courbe de $f^{-1}$ ?",
+    "back": "C'est la symétrique de la courbe de $f$ par rapport à la droite $y = x$."
+  },
+  {
+    "id": "fc-math-12-05",
+    "category": "Définition",
+    "front": "Arcsinus",
+    "back": "Réciproque du sinus restreint à $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$.",
+    "formula": "$\\arcsin : [-1, 1] \\to \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$",
+    "tip": "Elle est impaire."
+  },
+  {
+    "id": "fc-math-12-06",
+    "category": "Définition",
+    "front": "Arccosinus",
+    "back": "Réciproque du cosinus restreint à $[0, \\pi]$.",
+    "formula": "$\\arccos : [-1, 1] \\to [0, \\pi]$",
+    "tip": "Elle n'est ni paire ni impaire."
+  },
+  {
+    "id": "fc-math-12-07",
+    "category": "Définition",
+    "front": "Arctangente",
+    "back": "Réciproque de la tangente restreinte à $\\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$.",
+    "formula": "$\\arctan : \\mathbb{R} \\to \\left]-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right[$",
+    "tip": "Ses limites sont $\\pm\\frac{\\pi}{2}$."
+  },
+  {
+    "id": "fc-math-12-08",
+    "category": "Formule Critique",
+    "front": "Dérivées de $\\arcsin$, $\\arccos$ et $\\arctan$",
+    "back": "Sur $]-1, 1[$ pour les deux premières.",
+    "formula": "$\\frac{1}{\\sqrt{1-x^2}}$, $-\\frac{1}{\\sqrt{1-x^2}}$ et $\\frac{1}{1+x^2}$"
+  },
+  {
+    "id": "fc-math-12-09",
+    "category": "Formule Critique",
+    "front": "$\\arcsin x + \\arccos x$",
+    "back": "Pour $x \\in [-1, 1]$.",
+    "formula": "$\\arcsin x + \\arccos x = \\frac{\\pi}{2}$"
+  },
+  {
+    "id": "fc-math-12-10",
+    "category": "Formule Critique",
+    "front": "$\\arctan x + \\arctan\\frac{1}{x}$",
+    "back": "Le résultat dépend du signe de $x$.",
+    "formula": "$\\frac{\\pi}{2}$ si $x > 0$ et $-\\frac{\\pi}{2}$ si $x < 0$"
+  },
+  {
+    "id": "fc-math-12-11",
+    "category": "Définition",
+    "front": "Partie entière $\\lfloor x\\rfloor$",
+    "back": "Le seul entier $n$ tel que $n \\le x < n + 1$.",
+    "formula": "$x - 1 < \\lfloor x\\rfloor \\le x$",
+    "tip": "Elle est discontinue en chaque entier."
+  },
+  {
+    "id": "fc-math-12-12",
+    "category": "Formule Critique",
+    "front": "Cosinus et sinus hyperboliques",
+    "back": "Parties paire et impaire de l'exponentielle.",
+    "formula": "$\\mathrm{ch}\\,x = \\frac{e^x + e^{-x}}{2}$ et $\\mathrm{sh}\\,x = \\frac{e^x - e^{-x}}{2}$",
+    "tip": "$\\mathrm{ch}' = \\mathrm{sh}$ et $\\mathrm{sh}' = \\mathrm{ch}$."
+  },
+  {
+    "id": "fc-math-12-13",
+    "category": "Méthode",
+    "front": "Comment étudie-t-on une branche infinie en $+\\infty$ ?",
+    "back": "On calcule $a = \\lim\\frac{f(x)}{x}$. Si $a$ est fini, on calcule $b = \\lim(f(x) - ax)$. Si $b$ est fini, la droite $y = ax + b$ est asymptote."
+  },
+  {
+    "id": "fc-math-12-14",
+    "category": "Formule Critique",
+    "front": "Puissance quelconque",
+    "back": "Pour $x > 0$ et $\\alpha \\in \\mathbb{R}$.",
+    "formula": "$x^\\alpha = e^{\\alpha\\ln x}$ et $(x^\\alpha)' = \\alpha x^{\\alpha - 1}$"
+  },
+  {
+    "id": "fc-math-12-15",
+    "category": "Piège Classique",
+    "front": "A-t-on toujours $\\arccos(\\cos x) = x$ ?",
+    "back": "Non, seulement si $x \\in [0, \\pi]$. Exemple : $\\arccos(\\cos(-1)) = 1$."
+  }
+]

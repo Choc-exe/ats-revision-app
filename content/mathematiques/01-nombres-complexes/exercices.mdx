@@ -1,0 +1,59 @@
+## Exercice 1 — Forme algébrique et forme exponentielle
+
+Soit $z_1 = 1 + i\sqrt{3}$ et $z_2 = 1 - i$.
+1. Écrire $z_1$ et $z_2$ sous forme exponentielle.
+2. Écrire $\dfrac{z_1}{z_2}$ sous forme algébrique, puis sous forme exponentielle.
+3. En déduire $\cos\left(\dfrac{7\pi}{12}\right)$.
+
+<DsSolution title="Corrigé">
+
+1. $|z_1| = 2$ et $\arg z_1 = \frac{\pi}{3}$ : $z_1 = 2e^{i\pi/3}$. $|z_2| = \sqrt{2}$ et $\arg z_2 = -\frac{\pi}{4}$ : $z_2 = \sqrt{2}\,e^{-i\pi/4}$.
+
+2. $\frac{z_1}{z_2} = \frac{(1+i\sqrt{3})(1+i)}{2} = \frac{(1-\sqrt{3}) + i(1+\sqrt{3})}{2}$ et $\frac{z_1}{z_2} = \sqrt{2}\,e^{7i\pi/12}$.
+
+3. On compare les parties réelles : $\sqrt{2}\cos\frac{7\pi}{12} = \frac{1-\sqrt{3}}{2}$, donc $\cos\frac{7\pi}{12} = \frac{\sqrt{2}-\sqrt{6}}{4}$.
+
+</DsSolution>
+
+## Exercice 2 — Linéarisation
+
+1. Linéariser $\sin^4 x$.
+2. En déduire $\displaystyle\int_0^{\pi} \sin^4 x\,\mathrm{d}x$.
+
+<DsSolution title="Corrigé">
+
+1. $\sin^4 x = \left(\frac{e^{ix}-e^{-ix}}{2i}\right)^4 = \frac{1}{16}\left(e^{4ix} - 4e^{2ix} + 6 - 4e^{-2ix} + e^{-4ix}\right) = \frac{\cos(4x) - 4\cos(2x) + 3}{8}$.
+
+2. Les termes en cosinus ont une intégrale nulle sur $[0, \pi]$. Il reste $\frac{3\pi}{8}$.
+
+</DsSolution>
+
+## Exercice 3 — Somme trigonométrique
+
+Pour $x \in ]0, 2\pi[$, calculer $S = \displaystyle\sum_{k=0}^{n} \cos(kx)$.
+
+<DsSolution title="Corrigé">
+
+$S = \mathrm{Re}\left(\sum_{k=0}^{n} e^{ikx}\right)$ et $e^{ix} \neq 1$. La somme géométrique donne :
+
+$$\sum_{k=0}^{n} e^{ikx} = \frac{1 - e^{i(n+1)x}}{1 - e^{ix}} = \frac{e^{i(n+1)x/2}\,\left(-2i\sin\frac{(n+1)x}{2}\right)}{e^{ix/2}\,\left(-2i\sin\frac{x}{2}\right)} = e^{inx/2}\,\frac{\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}$$
+
+Donc $S = \cos\left(\dfrac{nx}{2}\right)\dfrac{\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}$.
+
+</DsSolution>
+
+## Exercice 4 — Racines n-ièmes et géométrie
+
+1. Résoudre $z^3 = 8i$. Donner les solutions sous forme algébrique.
+2. Montrer que les points images forment un triangle équilatéral.
+
+<DsSolution title="Corrigé">
+
+1. $8i = 8e^{i\pi/2}$. Donc $z_k = 2e^{i\left(\frac{\pi}{6} + \frac{2k\pi}{3}\right)}$, $k \in \{0, 1, 2\}$ :
+   * $z_0 = 2e^{i\pi/6} = \sqrt{3} + i$ ;
+   * $z_1 = 2e^{5i\pi/6} = -\sqrt{3} + i$ ;
+   * $z_2 = 2e^{3i\pi/2} = -2i$.
+
+2. On passe d'un point au suivant en multipliant par $e^{2i\pi/3}$, donc par la rotation de centre $O$ et d'angle $\frac{2\pi}{3}$. Les trois côtés ont la même longueur : le triangle est équilatéral.
+
+</DsSolution>

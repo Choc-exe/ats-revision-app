@@ -1,0 +1,183 @@
+[
+  {
+    "id": "ang-02-qcm-01",
+    "difficulty": "Application directe",
+    "question": "Which sentence is correct?",
+    "options": [
+      "Despite investing billions in the grid, power outages remain frequent.",
+      "Despite of investing billions in the grid, power outages remain frequent.",
+      "Although the massive investment in the grid, power outages remain frequent.",
+      "In spite the fact that billions were invested, power outages remain frequent."
+    ],
+    "correct": 0,
+    "steps": [
+      "« Despite » se construit sans « of », avec un nom ou un verbe en -ing.",
+      "« Although » est suivi d'un sujet et d'un verbe conjugué."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-02",
+    "difficulty": "Application directe",
+    "question": "Quel est le format de l'écrit d'anglais au concours ATS 2027 ?",
+    "options": [
+      "Un QCM de 2 heures",
+      "Une synthèse et un essai en 3 heures",
+      "Une version et un thème en 2 heures",
+      "Un résumé en français en 4 heures"
+    ],
+    "correct": 0,
+    "steps": [
+      "La notice décrit un QCM d'environ $100$ questions : grammaire et vocabulaire, puis compréhension de $3$ ou $4$ articles."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-03",
+    "difficulty": "Application directe",
+    "question": "Combien de temps as-tu en moyenne par question pour $100$ questions en 2 heures ?",
+    "options": [
+      "$72$ secondes",
+      "$30$ secondes",
+      "$2$ minutes",
+      "$60$ secondes"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{120 \\times 60}{100} = 72$ secondes. Comme il faut lire les articles, vise $40$ secondes en grammaire."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-04",
+    "difficulty": "Application directe",
+    "question": "Que fais-tu quand tu hésites entre deux réponses au QCM ?",
+    "options": [
+      "J'élimine, je choisis, je marque la question et j'avance",
+      "Je reste dessus jusqu'à trouver la bonne réponse",
+      "Je laisse la question vide et je n'y reviens pas",
+      "Je relis tout l'article depuis le début"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une question ne doit pas voler le temps de trois autres. Vérifie sur le sujet si les réponses fausses font perdre des points."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-05",
+    "difficulty": "Application directe",
+    "question": "Quelle est la meilleure première étape devant un article ?",
+    "options": [
+      "Lire le titre, le début et la première phrase de chaque paragraphe",
+      "Traduire chaque phrase dans l'ordre",
+      "Lire les réponses avant les questions",
+      "Compter les mots inconnus"
+    ],
+    "correct": 0,
+    "steps": [
+      "On cherche d'abord le sujet et le plan. On relit ensuite le passage utile pour chaque question."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-06",
+    "difficulty": "Intermédiaire",
+    "question": "Dans un article, on lit : « The plan was shelved. » Le contexte parle d'un projet trop cher. Que veut dire « shelved » ?",
+    "options": [
+      "Mis de côté",
+      "Rangé en bibliothèque",
+      "Accepté",
+      "Présenté au public"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Shelf » : étagère. Un projet mis sur l'étagère est abandonné, au moins pour un temps. Le contexte (trop cher) confirme."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-07",
+    "difficulty": "Application directe",
+    "question": "Sur quoi l'oral d'anglais du concours ATS porte-t-il ?",
+    "options": [
+      "Un article de presse d'environ $500$ mots",
+      "Un enregistrement audio de $3$ minutes",
+      "Un extrait de roman",
+      "Un exposé préparé chez soi"
+    ],
+    "correct": 0,
+    "steps": [
+      "On le prépare pendant $25$ minutes, puis on le résume et on le commente avant un entretien."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-08",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle phrase convient le mieux pour commencer l'oral ?",
+    "options": [
+      "This article, published in *The Guardian* in 2026, deals with water shortages.",
+      "I am going to speak about my text, it is on the water.",
+      "The text is talking about that there is no more water.",
+      "In this document we can see that the water."
+    ],
+    "correct": 0,
+    "steps": [
+      "Source, date, sujet, avec un verbe précis : *deals with*, *focuses on*, *reports on*."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-09",
+    "difficulty": "Type Concours",
+    "question": "Pendant l'entretien, tu ne comprends pas une question. Quelle réponse est la meilleure ?",
+    "options": [
+      "I'm sorry, could you rephrase the question, please?",
+      "What?",
+      "I don't know.",
+      "Repeat it, please, I didn't understood."
+    ],
+    "correct": 0,
+    "steps": [
+      "On montre qu'on sait gérer l'échange. La dernière phrase contient une faute : « didn't understand »."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-10",
+    "difficulty": "Type Concours",
+    "question": "Quelle phrase introduit un commentaire et non le résumé ?",
+    "options": [
+      "To my mind, the article overlooks the role of consumers.",
+      "The journalist explains that prices have doubled.",
+      "According to the author, the law has failed.",
+      "The article then turns to the situation in Spain."
+    ],
+    "correct": 0,
+    "steps": [
+      "« To my mind » annonce ton avis. Les autres phrases rapportent le contenu de l'article."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-11",
+    "difficulty": "Intermédiaire",
+    "question": "*« Officials played down the risk. »* Quelle est l'attitude des responsables ?",
+    "options": [
+      "Ils ont minimisé le risque",
+      "Ils ont supprimé le risque",
+      "Ils ont exagéré le risque",
+      "Ils ont joué avec le risque"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To play down* : minimiser. Le contraire est *to play up* ou *to exaggerate*."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-12",
+    "difficulty": "Type Concours",
+    "question": "Les réponses proposées contiennent « always », « never », « some » et « all ». Laquelle est la plus prudente quand le texte dit « many experts agree » ?",
+    "options": [
+      "Celle avec « some » ou « many »",
+      "Celle avec « all »",
+      "Celle avec « always »",
+      "Celle avec « never »"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les mots absolus sont souvent des pièges : « many » ne veut pas dire « all ». On vérifie toujours dans le texte."
+    ]
+  }
+]

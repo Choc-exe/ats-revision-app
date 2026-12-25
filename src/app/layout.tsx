@@ -1,18 +1,24 @@
-﻿import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "katex/dist/katex.min.css"; // Indispensable pour le rendu mathématique KaTeX
 import Sidebar from "@/components/layout/Sidebar";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+import OfflineSupport from "@/components/layout/OfflineSupport";
+import { inter } from "./font";
 
 export const metadata: Metadata = {
-  title: "Prépa ATS — Plateforme de Révision Locale",
-  description: "Application locale de révision du programme officiel CPGE ATS Ingénierie Industrielle",
+  title: { default: "Prépa ATS – Révisions", template: "%s | Prépa ATS" },
+  description:
+    "Cours, fiches, cartes, QCM, exercices et devoirs corrigés pour la prépa ATS ingénierie industrielle, programme 2025.",
+  appleWebApp: { capable: true, title: "Prépa ATS", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f19" },
+  ],
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ats-theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(!t&&d)){document.documentElement.classList.add("dark");}}catch(e){}})();`;
@@ -30,9 +36,10 @@ export default function RootLayout({
       <body className="bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased min-h-screen">
         <Sidebar />
         {/* 0px de marge à gauche sur mobile/tablette + 56px en haut pour la barre mobile ; 288px à gauche sur Desktop (lg:) */}
-        <main className="lg:pl-72 pt-14 lg:pt-0 min-h-screen">
+        <main className="lg:pl-72 pt-14 lg:pt-0 min-h-screen min-w-0">
           {children}
         </main>
+        <OfflineSupport />
       </body>
     </html>
   );

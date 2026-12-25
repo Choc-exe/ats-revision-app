@@ -1,4 +1,4 @@
-# Structure de la matière, réactions chimiques, combustions et nucléaire
+# Structure de la matière et combustions
 
 ## 1. Constitution de l'atome, Noyau et Isotopes
 
@@ -15,7 +15,7 @@ $$^A_Z\text{X}$$
 Deux noyaux sont dits **isotopes** s'ils possèdent le même numéro atomique $Z$ (ils appartiennent au même élément chimique et ont les mêmes propriétés chimiques) mais des nombres de masse $A$ différents (nombre de neutrons $N$ différent). Par exemple, le carbone possède trois isotopes naturels principaux : $^{12}_6\text{C}$ (stable, $98{,}9\,\%$), $^{13}_6\text{C}$ (stable, $1{,}1\,\%$) et $^{14}_6\text{C}$ (radioactif $\beta^-$).
 
 <CriticalFormula title="À connaître absolument — Quantité de matière et Relations fondamentales">
-La **mole** ($\text{mol}$) est l'unité de quantité de matière du Système International. Une mole contient exactement $N_A = 6{,}022 \times 10^{23}\text{ mol}^{-1}$ entités élémentaires (**constante d'Avogadro**). Selon l'état physique de l'espèce étudiée, la quantité de matière $n$ se calcule par :
+La **mole** ($\text{mol}$) est l'unité de quantité de matière du Système International. Une mole contient exactement $6{,}022\,140\,76 \times 10^{23}$ entités. La **constante d'Avogadro** vaut donc $N_A \approx 6{,}022 \times 10^{23}\text{ mol}^{-1}$. Selon l'état physique de l'espèce étudiée, la quantité de matière $n$ se calcule par :
 
 $$\begin{aligned} n &= \frac{N_{\text{entités}}}{N_A} = \frac{m}{M} \quad &\text{(solide, liquide ou gaz de masse } m \text{ et de masse molaire } M\text{)} \\ n &= \frac{\rho \cdot V}{M} \quad &\text{(fluide ou solide homogène de masse volumique } \rho \text{ et de volume } V\text{)} \\ n &= C \cdot V_{\text{sol}} \quad &\text{(soluté de concentration molaire } C \text{ dans un volume } V_{\text{sol}}\text{)} \\ n &= \frac{V_{\text{gaz}}}{V_m} = \frac{P \cdot V_{\text{gaz}}}{R \cdot T} \quad &\text{(gaz parfait de volume molaire } V_m = \frac{RT}{P}\text{)} \end{aligned}$$
 </CriticalFormula>
@@ -42,8 +42,8 @@ Le réactif qui impose cette valeur minimale est appelé **réactif limitant** ;
 $$\frac{n_{A,0}}{\nu_A} = \frac{n_{B,0}}{\nu_B}$$
 </CriticalFormula>
 
-<WarningBox title="Piège classique en concours — Taux d'avancement final et Rendement">
-Si la réaction est limitée par un équilibre chimique, l'avancement final mesuré expérimentalement $x_f$ reste inférieur à $x_{\max}$. Le **taux d'avancement final** (ou rendement de conversion) se définit par $\tau = \frac{x_f}{x_{\max}} \in [0, 1]$. Une transformation est totale si et seulement si $\tau = 1$.
+<WarningBox title="Piège classique — Trouver le réactif limitant">
+Le réactif limitant n'est pas celui qui a la plus petite quantité de matière. On compare les quotients $\frac{n_0}{\nu}$, pas les $n_0$.
 </WarningBox>
 
 ---
@@ -68,25 +68,28 @@ $$Q_{\text{libérée}} = \vert{}\Delta H_{\text{comb}}\vert{} = m_{\text{carb}} 
 
 ---
 
-## 4. Transformations nucléaires, Lois de Soddy et Relation d'Einstein
+### PCI et PCS
+* Le **pouvoir calorifique inférieur (PCI)** suppose que l'eau produite reste à l'état de **vapeur**.
+* Le **pouvoir calorifique supérieur (PCS)** compte en plus l'énergie rendue par la vapeur d'eau quand elle devient **liquide**.
 
-Une réaction nucléaire affecte le cœur des noyaux atomiques. Contrairement aux réactions chimiques, les éléments chimiques ne sont pas conservés, mais la transformation obéit aux **lois de conservation de Soddy** :
+<CriticalFormula title="À connaître absolument — Du PCI au PCS">
+Pour une même masse de combustible, avec $m_{\text{eau}}$ la masse d'eau produite et $\ell_v$ l'enthalpie massique de vaporisation de l'eau :
 
-$$\sum_{\text{réactifs}} A_i = \sum_{\text{produits}} A_j \quad \text{(conservation du nombre de nucléons)} \quad \text{et} \quad \sum_{\text{réactifs}} Z_i = \sum_{\text{produits}} Z_j \quad \text{(conservation de la charge)}$$
-
-On distingue quatre types de désintégrations radioactives spontanées (aléatoires, suivant la loi de décroissance exponentielle $N(t) = N_0\,\mathrm{e}^{-\lambda t}$ avec $t_{1/2} = \frac{\ln 2}{\lambda}$) et deux réactions provoquées :
-* **Radioactivité $\alpha$** (noyaux lourds $A > 200$) : émission d'un noyau d'hélium $^4_2\text{He}$ selon $^A_Z\text{X} \rightarrow \,^{A-4}_{Z-2}\text{Y} + \,^4_2\text{He}$.
-* **Radioactivité $\beta^-$** (excès de neutrons) : un neutron se transforme en proton avec émission d'un électron $^0_{-1}\text{e}$ selon $^A_Z\text{X} \rightarrow \,^A_{Z+1}\text{Y} + \,^0_{-1}\text{e} + \bar{\nu}_e$.
-* **Radioactivité $\beta^+$** (excès de protons) : émission d'un positon $^0_{+1}\text{e}$ selon $^A_Z\text{X} \rightarrow \,^A_{Z-1}\text{Y} + \,^0_{+1}\text{e} + \nu_e$.
-* **Désexcitation $\gamma$** : émission d'un photon de haute énergie par un noyau fils laissé dans un état excité $^A_Z\text{Y}^* \rightarrow \,^A_Z\text{Y} + \gamma$.
-* **Fission nucléaire** : un noyau lourd fissile (ex. $^{235}_{92}\text{U}$) percuté par un neutron thermique se scinde en deux noyaux plus légers en libérant 2 ou 3 neutrons (réaction en chaîne).
-* **Fusion nucléaire** : deux noyaux légers (ex. deutérium $^2_1\text{H}$ et tritium $^3_1\text{H}$) s'assemblent à très haute température pour former un noyau plus lourd ($^4_2\text{He} + \,^1_0\text{n}$).
-
-<CriticalFormula title="À connaître absolument — Défaut de masse et Énergie libérée (Relation d'Einstein)">
-La masse d'un noyau $^A_Z\text{X}$ est toujours strictement inférieure à la somme des masses de ses nucléons séparés : c'est le **défaut de masse** $\Delta m_{\text{noyau}} = Z\,m_p + (A-Z)\,m_n - m(^A_Z\text{X}) > 0$.
-Lors d'une réaction nucléaire exoénergétique ($\text{Réactifs} \rightarrow \text{Produits}$), la perte de masse $\Delta m = \sum m_{\text{réactifs}} - \sum m_{\text{produits}} > 0$ est convertie en énergie libérée $E_{\text{lib}}$ selon l'équivalence masse-énergie d'Einstein :
-
-$$E_{\text{lib}} = \vert{}\Delta E\vert{} = \Delta m \cdot c^2$$
-
-Avec $c = 2{,}998 \times 10^8\text{ m}\cdot\text{s}^{-1}$, $1\text{ eV} = 1{,}602 \times 10^{-19}\text{ J}$, $1\text{ MeV} = 1{,}602 \times 10^{-13}\text{ J}$ et l'équivalent énergétique de l'unité de masse atomique $1\text{ u} = 1{,}6605 \times 10^{-27}\text{ kg} \leftrightarrow 931{,}5\text{ MeV}/c^2$.
+$$m_{\text{carb}} \cdot \text{PCS} = m_{\text{carb}} \cdot \text{PCI} + m_{\text{eau}} \cdot \ell_v$$
 </CriticalFormula>
+
+Une chaudière à condensation récupère cette énergie. C'est pourquoi son rendement, calculé avec le PCI, peut dépasser $100\,\%$. Pour le méthane, le PCI vaut environ $50\text{ MJ}\cdot\text{kg}^{-1}$ et le PCS environ $55\text{ MJ}\cdot\text{kg}^{-1}$.
+
+---
+
+## 4. Physique, chimique ou nucléaire ?
+
+À partir d'un bilan fourni, il faut savoir reconnaître le type de transformation :
+
+| Transformation | Ce qui est conservé | Ce qui change | Exemple |
+| :--- | :--- | :--- | :--- |
+| **Physique** | Les entités chimiques | L'état physique | $\text{H}_2\text{O}_{(\ell)} \rightarrow \text{H}_2\text{O}_{(g)}$ |
+| **Chimique** | Les éléments et la charge | Les entités (molécules, ions) | $\text{CH}_4 + 2\,\text{O}_2 \rightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$ |
+| **Nucléaire** | Le nombre de nucléons et la charge | Les noyaux, donc les éléments | $^{2}_{1}\text{H} + \,^{3}_{1}\text{H} \rightarrow \,^{4}_{2}\text{He} + \,^{1}_{0}\text{n}$ |
+
+**Méthode.** On cherche si de nouveaux éléments apparaissent. Si oui, la transformation est nucléaire. Sinon, on regarde si les formules changent : si oui, elle est chimique ; sinon, elle est physique.

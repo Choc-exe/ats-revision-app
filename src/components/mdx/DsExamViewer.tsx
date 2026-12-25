@@ -1,29 +1,14 @@
 import React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import CriticalFormula from "./CriticalFormula";
-import WarningBox from "./WarningBox";
-import SchemaPlaceholder from "./SchemaPlaceholder";
-import PythonSandbox from "./PythonSandbox";
-import DsSolution from "./DsSolution";
+import DsToolbar from "./DsToolbar";
+import { extractText, mdxComponents, mdxOptions } from "./MdxViewer";
 
 interface DsExamViewerProps {
   source: string;
   frontmatter: Record<string, unknown>;
-}
-
-function extractTextFromChildren(node: React.ReactNode): string {
-  if (typeof node === "string") return node;
-  if (typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(extractTextFromChildren).join("");
-  if (React.isValidElement(node)) {
-    return extractTextFromChildren(
-      (node.props as { children?: React.ReactNode }).children
-    );
-  }
-  return "";
+  subjectTitle: string;
+  /** Français et anglais : pas de calcul ni d'unités dans la consigne. */
+  literary?: boolean;
 }
 
 /**
@@ -34,7 +19,7 @@ function splitTrailingPoints(children: React.ReactNode): {
   content: React.ReactNode;
   points: string | null;
 } {
-  const fullText = extractTextFromChildren(children).trim();
+  const fullText = extractText(children).trim();
   const match = fullText.match(/^(.*?)\s*\((\d+(?:[.,]\d+)?)\s*(points?|pts?)\)\s*$/i);
   if (!match) {
     return { content: children, points: null };
@@ -72,7 +57,7 @@ function extractQuestionPoints(children: React.ReactNode): {
       typeof node.type === "string" &&
       node.type === "strong"
     ) {
-      const txt = extractTextFromChildren(
+      const txt = extractText(
         (node.props as { children?: React.ReactNode }).children
       );
       const m = txt.match(ptsRegexExact);
@@ -130,11 +115,7 @@ function extractQuestionPoints(children: React.ReactNode): {
 }
 
 const dsComponents = {
-  CriticalFormula,
-  WarningBox,
-  SchemaPlaceholder,
-  DsSolution,
-  h1: () => null,
+  ...mdxComponents,
 
   // Titre de Partie style sujet officiel avec filet et barème aligné à droite
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
@@ -207,126 +188,38 @@ const dsComponents = {
       </li>
     );
   },
-
-  hr: () => (
-    <hr className="my-7 border-slate-300 dark:border-slate-700 border-dashed" />
-  ),
-
-  blockquote: (props: React.BlockquoteHTMLAttributes<HTMLQuoteElement>) => (
-    <blockquote
-      className="my-4 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 px-4 py-3 text-sm text-slate-800 dark:text-slate-200 [&>p:last-child]:mb-0"
-      {...props}
-    />
-  ),
-
-  table: (props: React.TableHTMLAttributes<HTMLTableElement>) => (
-    <div className="my-5 overflow-x-auto border border-slate-300 dark:border-slate-700">
-      <table
-        className="w-full border-collapse text-left text-xs sm:text-sm"
-        {...props}
-      />
-    </div>
-  ),
-  thead: (props: React.HTMLAttributes<HTMLTableSectionElement>) => (
-    <thead
-      className="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold border-b border-slate-300 dark:border-slate-700"
-      {...props}
-    />
-  ),
-  tr: (props: React.HTMLAttributes<HTMLTableRowElement>) => (
-    <tr
-      className="border-b border-slate-200 dark:border-slate-800 last:border-b-0"
-      {...props}
-    />
-  ),
-  th: (props: React.ThHTMLAttributes<HTMLTableCellElement>) => (
-    <th
-      className="px-3.5 py-2 font-bold border-r border-slate-200 dark:border-slate-700 last:border-r-0"
-      {...props}
-    />
-  ),
-  td: (props: React.TdHTMLAttributes<HTMLTableCellElement>) => (
-    <td
-      className="px-3.5 py-2 text-slate-800 dark:text-slate-200 border-r border-slate-200 dark:border-slate-800 last:border-r-0"
-      {...props}
-    />
-  ),
-
-  pre: (props: React.HTMLAttributes<HTMLPreElement>) => {
-    const child = React.Children.toArray(props.children)[0];
-    const isPython =
-      React.isValidElement(child) &&
-      typeof (child.props as any)?.className === "string" &&
-      ((child.props as any).className as string).includes("language-python");
-    if (isPython) {
-      return <PythonSandbox initialCode={extractTextFromChildren(props.children)} />;
-    }
-    return (
-      <pre
-        className="rounded-lg bg-slate-900 text-emerald-300 font-mono text-sm p-4 overflow-x-auto my-5 border border-slate-700"
-        {...props}
-      />
-    );
-  },
-
-  code: (props: React.HTMLAttributes<HTMLElement>) => (
-    <code
-      className="inline-code font-mono text-[13px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 font-semibold"
-      {...props}
-    />
-  ),
 };
 
-export default function DsExamViewer({
-  source,
-  frontmatter,
-}: DsExamViewerProps) {
-  const title =
-    typeof frontmatter?.title === "string"
-      ? frontmatter.title
-      : "Épreuve Écrite de Physique-Chimie";
-  const duration =
-    typeof frontmatter?.duration === "string" ? frontmatter.duration : "1h30";
-  const totalPoints =
-    typeof frontmatter?.points === "number" ||
-    typeof frontmatter?.points === "string"
-      ? String(frontmatter.points)
-      : "20";
+export default function DsExamViewer({ source, frontmatter, subjectTitle, literary = false }: DsExamViewerProps) {
+  const text = (key: string, fallback: string) =>
+    typeof frontmatter[key] === "string" || typeof frontmatter[key] === "number"
+      ? String(frontmatter[key])
+      : fallback;
 
   return (
-    <article className="print-article bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm p-5 sm:p-8 md:p-12">
-      {/* Cartouche officiel d'en-tête type Concours ATS */}
+    <article className="print-article min-w-0 bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm p-4 sm:p-8 md:p-12">
       <div className="mb-8 border-2 border-slate-800 dark:border-slate-300">
-        <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-slate-800 dark:border-slate-300 bg-slate-50 dark:bg-slate-800/70 text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-          <div className="px-4 py-2.5 sm:col-span-2 border-b sm:border-b-0 sm:border-r border-slate-800 dark:border-slate-300">
-            Concours ATS • Épreuve Écrite de Physique-Chimie
-          </div>
-          <div className="px-4 py-2.5 flex items-center justify-between sm:justify-end gap-4 font-mono">
-            <span>Durée : {duration}</span>
-            <span>Barème : / {totalPoints}</span>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 border-b border-slate-800 dark:border-slate-300 bg-slate-50 dark:bg-slate-800/70 text-xs font-bold text-slate-800 dark:text-slate-200">
+          <span>Devoir d&apos;entraînement – {subjectTitle}</span>
+          <span className="flex gap-4">
+            <span>Durée : {text("duration", "1h30")}</span>
+            <span>Sur {text("points", "20")} points</span>
+          </span>
         </div>
-
-        <div className="px-5 py-5 text-center space-y-2">
-          <h1 className="font-serif text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">
-            {title}
-          </h1>
-          <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
-            Calculatrice autorisée • Documents interdits • Rédaction exigée : système, référentiel, bilans et résultats en unités SI.
+        <div className="px-4 py-5 text-center space-y-2">
+          <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">
+            {text("title", "Devoir surveillé")}
+          </h2>
+          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
+            {literary
+              ? "Sans document, comme au concours. Garde dix minutes pour te relire."
+              : "Sans calculatrice ni document, comme au concours. Rédige chaque étape et donne les unités."}
           </p>
         </div>
       </div>
 
-      <MDXRemote
-        source={source}
-        components={dsComponents}
-        options={{
-          mdxOptions: {
-            remarkPlugins: [remarkGfm, remarkMath],
-            rehypePlugins: [rehypeKatex],
-          },
-        }}
-      />
+      <DsToolbar />
+      <MDXRemote source={source} components={dsComponents} options={mdxOptions} />
     </article>
   );
 }

@@ -1,0 +1,53 @@
+---
+title: "Devoir — Polynômes, systèmes et matrices"
+duration: "1h15"
+points: 20
+---
+
+## Partie I — Polynôme (7 points)
+
+Soit $P(X) = X^4 - 2X^3 + 2X^2 - 2X + 1$.
+
+1. **(2 pts)** Montrer que $1$ est racine de $P$ et donner son ordre de multiplicité.
+2. **(2 pts)** Factoriser $P$ sur $\mathbb{R}$, puis sur $\mathbb{C}$.
+3. **(3 pts)** Décomposer en éléments simples sur $\mathbb{R}$ la fraction $\dfrac{2}{(X-1)(X^2+1)}$.
+
+<DsSolution title="Corrigé de la partie I" points="7 pts">
+
+1. $P(1) = 1 - 2 + 2 - 2 + 1 = 0$. $P'(X) = 4X^3 - 6X^2 + 4X - 2$ et $P'(1) = 0$. $P''(X) = 12X^2 - 12X + 4$ et $P''(1) = 4 \neq 0$. L'ordre est $2$.
+2. $P = (X-1)^2(X^2+1)$ sur $\mathbb{R}$ (le terme constant et le terme dominant conviennent). Sur $\mathbb{C}$ : $P = (X-1)^2(X-i)(X+i)$.
+3. $\frac{2}{(X-1)(X^2+1)} = \frac{a}{X-1} + \frac{bX+c}{X^2+1}$. $a = \frac{2}{2} = 1$. En $X = 0$ : $-2 = -1 + c$, donc $c = -1$. À l'infini, après multiplication par $X$ : $0 = a + b$, donc $b = -1$. Résultat : $\frac{1}{X-1} - \frac{X+1}{X^2+1}$.
+
+</DsSolution>
+
+## Partie II — Réseau électrique (6 points)
+
+Les courants d'un circuit vérifient $\begin{cases} I_1 - I_2 - I_3 = 0 \\ 2I_1 + 4I_2 = 14 \\ 4I_2 - 2I_3 = 2 \end{cases}$
+
+1. **(1 pt)** Écrire le système sous la forme $AX = B$.
+2. **(3 pts)** Le résoudre par la méthode du pivot.
+3. **(2 pts)** Donner le rang de $A$. Que peut-on dire de $A$ ?
+
+<DsSolution title="Corrigé de la partie II" points="6 pts">
+
+1. $A = \begin{pmatrix} 1 & -1 & -1 \\ 2 & 4 & 0 \\ 0 & 4 & -2 \end{pmatrix}$, $X = \begin{pmatrix} I_1 \\ I_2 \\ I_3 \end{pmatrix}$, $B = \begin{pmatrix} 0 \\ 14 \\ 2 \end{pmatrix}$.
+2. $L_2 \leftarrow L_2 - 2L_1$ : $6I_2 + 2I_3 = 14$. $L_3 \leftarrow L_3 + L_2$ : $10I_2 = 16$, donc $I_2 = 1{,}6$. Puis $I_3 = \frac{14 - 9{,}6}{2} = 2{,}2$ et $I_1 = I_2 + I_3 = 3{,}8$.
+3. Il y a trois pivots non nuls : le rang vaut $3$ et $A$ est inversible.
+
+</DsSolution>
+
+## Partie III — Puissances d'une matrice (7 points)
+
+Soit $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}$ et $N = A - 2I$.
+
+1. **(2 pts)** Calculer $N^2$ et $N^3$.
+2. **(3 pts)** En déduire $A^n$ pour $n \ge 2$.
+3. **(2 pts)** Vérifier que la formule donne $A^{-1}$ pour $n = -1$.
+
+<DsSolution title="Corrigé de la partie III" points="7 pts">
+
+1. $N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$, $N^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et $N^3 = 0$.
+2. $2I$ et $N$ commutent : $A^n = 2^nI + n\,2^{n-1}N + \frac{n(n-1)}{2}\,2^{n-2}N^2$, soit $A^n = \begin{pmatrix} 2^n & n2^{n-1} & n(n-1)2^{n-3} \\ 0 & 2^n & n2^{n-1} \\ 0 & 0 & 2^n \end{pmatrix}$.
+3. Pour $n = -1$ : $B = \begin{pmatrix} 1/2 & -1/4 & 1/8 \\ 0 & 1/2 & -1/4 \\ 0 & 0 & 1/2 \end{pmatrix}$. On calcule $AB$ : la première ligne donne $1$, $-\frac{1}{2} + \frac{1}{2} = 0$ et $\frac{1}{4} - \frac{1}{4} = 0$ ; la deuxième $0$, $1$, $-\frac{1}{2} + \frac{1}{2} = 0$ ; la troisième $0$, $0$, $1$. Donc $AB = I$ et $B = A^{-1}$.
+
+</DsSolution>

@@ -1,0 +1,51 @@
+---
+title: "Devoir — Dérivabilité et développements limités"
+duration: "1h15"
+points: 20
+---
+
+## Partie I — Étude locale (8 points)
+
+Soit $f(x) = \dfrac{\ln(1+x)}{x}$ pour $x \in ]-1, +\infty[$, $x \neq 0$, et $f(0) = 1$.
+
+1. **(2 pts)** Donner le développement limité de $f$ à l'ordre 2 en $0$.
+2. **(2 pts)** En déduire que $f$ est continue et dérivable en $0$. Donner $f'(0)$.
+3. **(2 pts)** Donner l'équation de la tangente au point d'abscisse $0$ et la position de la courbe.
+4. **(2 pts)** Donner une valeur approchée de $\ln(1{,}1)$ à l'aide de la question 1.
+
+<DsSolution title="Corrigé de la partie I" points="8 pts">
+
+1. $\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3)$, donc $f(x) = 1 - \frac{x}{2} + \frac{x^2}{3} + o(x^2)$.
+2. $f(x) \to 1 = f(0)$ : $f$ est continue. Un développement limité à l'ordre 1 équivaut à la dérivabilité : $f'(0) = -\frac{1}{2}$.
+3. Tangente : $y = 1 - \frac{x}{2}$. L'écart est équivalent à $\frac{x^2}{3} > 0$ : la courbe est au-dessus de sa tangente près de $0$.
+4. $\ln(1{,}1) = 0{,}1 \times f(0{,}1) \approx 0{,}1\left(1 - 0{,}05 + 0{,}00333\right) \approx 0{,}0953$.
+
+</DsSolution>
+
+## Partie II — Étude complète (8 points)
+
+Soit $g(x) = (x + 1)\,e^{1/x}$ sur $]0, +\infty[$.
+
+1. **(2 pts)** Calculer les limites de $g$ en $0^+$ et en $+\infty$.
+2. **(3 pts)** Montrer que $g'(x) = \dfrac{x^2 - x - 1}{x^2}\,e^{1/x}$ et dresser le tableau de variations.
+3. **(3 pts)** Avec un développement limité en $\frac{1}{x}$, montrer que la droite $y = x + 2$ est asymptote en $+\infty$. Préciser la position de la courbe.
+
+<DsSolution title="Corrigé de la partie II" points="8 pts">
+
+1. En $0^+$ : $e^{1/x} \to +\infty$ et $x + 1 \to 1$, donc $g \to +\infty$. En $+\infty$ : $e^{1/x} \to 1$, donc $g \to +\infty$.
+2. $g'(x) = e^{1/x} + (x+1)\left(-\frac{1}{x^2}\right)e^{1/x} = \frac{x^2 - x - 1}{x^2}\,e^{1/x}$. Le numérateur s'annule en $\varphi = \frac{1+\sqrt{5}}{2}$ : $g$ décroît sur $]0, \varphi]$ et croît sur $[\varphi, +\infty[$.
+3. $e^{1/x} = 1 + \frac{1}{x} + \frac{1}{2x^2} + o\left(\frac{1}{x^2}\right)$. $g(x) = x + 1 + \frac{1}{2x} + 1 + \frac{1}{x} + o\left(\frac{1}{x}\right) = x + 2 + \frac{3}{2x} + o\left(\frac{1}{x}\right)$. La droite $y = x + 2$ est asymptote et la courbe est au-dessus, car $\frac{3}{2x} > 0$.
+
+</DsSolution>
+
+## Partie III — Accroissements finis (4 points)
+
+1. **(2 pts)** Montrer que, pour tous réels $a$ et $b$ : $|\sin a - \sin b| \le |a - b|$.
+2. **(2 pts)** Soit $u_{n+1} = \frac{1}{2}\sin(u_n)$ avec $u_0 = 1$. Montrer que $|u_n| \le \frac{1}{2^n}$ et conclure.
+
+<DsSolution title="Corrigé de la partie III" points="4 pts">
+
+1. Si $a \neq b$, il existe $c$ entre $a$ et $b$ tel que $\sin a - \sin b = \cos(c)(a - b)$, et $|\cos c| \le 1$. Si $a = b$, c'est évident.
+2. Avec $b = 0$ : $|\sin u_n| \le |u_n|$, donc $|u_{n+1}| \le \frac{1}{2}|u_n|$. Par récurrence, $|u_n| \le \frac{1}{2^n}|u_0| = \frac{1}{2^n}$. La suite tend vers $0$.
+
+</DsSolution>

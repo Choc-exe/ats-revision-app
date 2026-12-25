@@ -43,7 +43,7 @@ $$\vec{j}_{\text{th}} = -\lambda\frac{\mathrm{d}T}{\mathrm{d}x}\,\vec{u}_x \quad
 
 ## 2. Régime stationnaire, Résistance thermique et Analogie électrique
 
-### Profil de température et Résistance thermique de conduction (Démonstration exigible)
+### Profil de température et Résistance thermique de conduction (démonstration à savoir refaire)
 Considérons un mur plan homogène d'épaisseur $e$ (entre $x = 0$ à la température $T_1$ et $x = e$ à la température $T_2$), de section droite $S$ et de conductivité $\lambda$, siège d'un transfert thermique unidirectionnel selon $(Ox)$ en **régime stationnaire** sans terme source interne.
 1. En régime stationnaire, il n'y a pas d'accumulation d'énergie dans une tranche comprise entre $x$ et $x + \mathrm{d}x$ : le flux thermique est conservatif tout au long du conducteur, soit **$\Phi(x) = \Phi_0 = \text{cte}$**.
 2. D'après la loi de Fourier, $-\lambda\,S\frac{\mathrm{d}T}{\mathrm{d}x} = \Phi_0 \implies \frac{\mathrm{d}T}{\mathrm{d}x} = -\frac{\Phi_0}{\lambda\,S} = \text{cte}$. Le **profil de température $T(x)$ est donc affine** :
@@ -56,7 +56,7 @@ $$T_1 - T_2 = R_{\text{th}}\,\Phi \quad \text{avec} \quad R_{\text{th}} = \frac{
 </CriticalFormula>
 
 ### Analogie électrique et Associations de résistances thermiques
-En régime stationnaire (ou quasi stationnaire), la loi de Fourier intégrée est formellement analogue à la loi d'Ohm $U_1 - U_2 = R_{\text{élec}}\,I$ :
+En régime stationnaire (ou quasi stationnaire), la loi de Fourier intégrée est analogue à la loi d'Ohm $U_1 - U_2 = R_{\text{élec}}\,I$ :
 
 | Conduction Thermique | Conduction Électrique |
 | :--- | :--- |
@@ -69,7 +69,7 @@ En régime stationnaire (ou quasi stationnaire), la loi de Fourier intégrée es
 * **Association en série** (couches superposées traversées par le **même flux thermique $\Phi$**, ex: double vitrage ou mur isolé) : **$R_{\text{th, eq}} = \sum_i R_{\text{th}, i}$**.
 * **Association en parallèle** (parois juxtaposées soumises au **même écart de température $T_1 - T_2$**, ex: mur contenant une fenêtre) : les flux s'ajoutent et **$\frac{1}{R_{\text{th, eq}}} = \sum_i \frac{1}{R_{\text{th}, i}}$**.
 
-<SchemaPlaceholder alt="Schéma d'une paroi multicouche (brique, isolant, plâtre) et son schéma électrique équivalent de résistances thermiques en série" caption="Figure 5.1 : Paroi composite en régime stationnaire et schéma électrique équivalent de résistances thermiques en série." src="/images/physique-chimie/resistances-thermiques-serie.png"/>
+<SchemaPlaceholder alt="Schéma d'une paroi multicouche (brique, isolant, plâtre) et son schéma électrique équivalent de résistances thermiques en série" caption="Figure 5.1 — Paroi composite en régime stationnaire et schéma électrique équivalent de résistances thermiques en série." src="/images/physique-chimie/resistances-thermiques-serie.png"/>
 
 ---
 
@@ -112,6 +112,6 @@ $$\varphi = \sigma\,T^4 \quad \implies \quad \Phi_{\text{émis}} = S\,\sigma\,T^
   * La Terre de rayon $R_T$ intercepte le flux solaire $\varphi_S \approx 1\,360\text{ W}\cdot\text{m}^{-2}$ sur sa section droite apparente (disque d'aire $\pi R_T^2$) mais réémet par toute sa surface sphérique ($4\pi R_T^2$). La puissance solaire moyenne absorbée par unité de surface terrestre vaut donc **$\varphi_{\text{abs}} = \frac{\pi R_T^2(1 - A)\varphi_S}{4\pi R_T^2} = \frac{1 - A}{4}\varphi_S \approx 238\text{ W}\cdot\text{m}^{-2}$**.
   * **Sans atmosphère** : Le bilan radiatif à l'équilibre ($\sigma T_e^4 = \frac{1 - A}{4}\varphi_S$) donnerait une température de surface glaciale $T_e \approx 255\text{ K} = -18^\circ\text{C}$.
 * **Modèle d'effet de serre à une couche** : L'atmosphère est transparente au rayonnement solaire visible mais opaque (absorbante) au rayonnement infrarouge thermique émis par le sol terrestre. Dans le modèle idéal où une couche atmosphérique unique à la température $T_a$ absorbe la totalité du flux infrarouge $\sigma T_s^4$ du sol et réémet $\sigma T_a^4$ à la fois vers le haut (espace) et vers le bas (sol) :
-  1. Bilan du système global {Terre + Atmosphère} : $\sigma T_a^4 = \frac{1 - A}{4}\varphi_S$.
+  1. Bilan du système global (Terre + atmosphère) : $\sigma T_a^4 = \frac{1 - A}{4}\varphi_S$.
   2. Bilan de la couche atmosphérique seule : $\sigma T_s^4 = 2\,\sigma T_a^4 \implies$ **$T_s = 2^{1/4}\,T_a \approx 303\text{ K}$** ($+30^\circ\text{C}$).
-* **Influence climatique** : L'augmentation de la concentration des gaz à effet de serre ($CO_2$, $CH_4$, vapeur d'eau) accroît l'absorption infrarouge de l'atmosphère et augmente la température de surface $T_s$ ; par ailleurs, la fonte des glaces diminue l'albédo $A$, ce qui augmente la fraction absorbée $(1 - A)$ et amplifie le réchauffement climatique (rétroaction positive).
+* **Influence climatique** : L'augmentation de la concentration des gaz à effet de serre ($\text{CO}_2$, $\text{CH}_4$, vapeur d'eau) accroît l'absorption infrarouge de l'atmosphère et augmente la température de surface $T_s$ ; par ailleurs, la fonte des glaces diminue l'albédo $A$, ce qui augmente la fraction absorbée $(1 - A)$ et amplifie le réchauffement climatique (rétroaction positive).

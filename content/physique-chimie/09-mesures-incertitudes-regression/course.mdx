@@ -44,6 +44,29 @@ $$\frac{u(G)}{|G|} = \sqrt{\alpha^2\left(\frac{u(X)}{X}\right)^2 + \beta^2\left(
 $$u(G) = \sqrt{\left(\frac{\partial f}{\partial X}\right)^2 u(X)^2 + \left(\frac{\partial f}{\partial Y}\right)^2 u(Y)^2}$$
 </CriticalFormula>
 
+### Méthode de Monte-Carlo
+Quand la formule est compliquée, on **simule** la mesure : on tire au hasard un grand nombre de valeurs de chaque grandeur, on calcule le résultat à chaque tirage, puis on prend la moyenne et l'écart-type.
+
+```python
+import numpy as np
+
+N = 100000
+rng = np.random.default_rng()
+
+# L : tolérance de 3,5 mm, loi uniforme. T : incertitude-type de 0,012 s, loi normale.
+L = 1.000 + rng.uniform(-0.0035, 0.0035, N)
+T = rng.normal(2.000, 0.012, N)
+
+g = 4 * np.pi**2 * L / T**2
+
+print("g    =", round(np.mean(g), 2), "m/s2")
+print("u(g) =", round(np.std(g, ddof=1), 2), "m/s2")
+```
+
+On retrouve $g = 9{,}87\ \text{m}\cdot\text{s}^{-2}$ et $u(g) = 0{,}12\ \text{m}\cdot\text{s}^{-2}$, comme avec la formule de propagation.
+
+<SchemaPlaceholder src="/images/physique-chimie/loi-normale.svg" alt="Loi normale avec les intervalles à 68 % et 95 %" caption="Figure 9.1 — Loi normale : environ 68 % des mesures à moins de u de la moyenne, 95 % à moins de 2u." />
+
 ---
 
 ## 3. Validation d'un résultat expérimental : Écart normalisé (Score $z$)
@@ -71,3 +94,5 @@ Pour vérifier expérimentalement une loi physique non linéaire, la méthode co
 1. **Alignement aux incertitudes près :** La droite modèle doit passer par les rectangles (ou barres) d'incertitude de la majorité des points expérimentaux.
 2. **Analyse des résidus $e_i = Y_i - (a X_i + b)$ :** Les écarts verticaux entre les points mesurés et la droite doivent être **répartis aléatoirement de part et d'autre de zéro**. Si les résidus dessinent une courbe en « U » ou en « S », le modèle affine est invalidé.
 3. **Ordonnée à l'origine $b$ :** Si la théorie prévoit une loi de proportionnalité pure ($Y = aX$), il faut vérifier que $|b| \le 2\,u(b)$ (l'ordonnée à l'origine est compatible avec $0$).
+
+<SchemaPlaceholder src="/images/physique-chimie/regression-residus.svg" alt="Régression linéaire avec barres d'incertitude et graphe des résidus" caption="Figure 9.2 — Valider une droite : elle passe dans les barres d'incertitude et les résidus n'ont pas de forme particulière." />

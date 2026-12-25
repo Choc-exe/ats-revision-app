@@ -1,32 +1,99 @@
 [
   {
     "id": "pc-08-fc-01",
-    "category": "Structure de la matière",
-    "question": "Que représentent les nombres $A$, $Z$ et $N = A - Z$ dans la notation d'un noyau $^A_Z\\text{X}$, et comment définit-on deux isotopes ?",
-    "answer": "$Z$ est le numéro atomique (nombre de protons, qui définit l'élément chimique). $A$ est le nombre de masse (nombre total de nucléons : protons + neutrons). $N = A - Z$ est le nombre de neutrons. Deux isotopes ont le même numéro atomique $Z$ mais un nombre de masse $A$ différent."
+    "category": "Définition",
+    "front": "Que représentent les nombres $A$, $Z$ et $N = A - Z$ dans la notation d'un noyau $^A_Z\\text{X}$, et comment définit-on deux isotopes ?",
+    "back": "$Z$ est le numéro atomique (nombre de protons, qui définit l'élément chimique). $A$ est le nombre de masse (nombre total de nucléons : protons + neutrons). $N = A - Z$ est le nombre de neutrons. Deux isotopes ont le même numéro atomique $Z$ mais un nombre de masse $A$ différent."
   },
   {
     "id": "pc-08-fc-02",
-    "category": "Stœchiométrie",
-    "question": "Comment détermine-t-on l'avancement maximal $x_{\\max}$ et la condition de mélange stœchiométrique pour $\\nu_A\\text{A} + \\nu_B\\text{B} \\rightarrow \\text{Produits}$ ?",
-    "answer": "L'avancement maximal vaut $x_{\\max} = \\min\\left(\\frac{n_{A,0}}{\\nu_A}, \\frac{n_{B,0}}{\\nu_B}\\right)$. Le réactif donnant ce minimum est le réactif limitant. Le mélange initial est stœchiométrique si $\\frac{n_{A,0}}{\\nu_A} = \\frac{n_{B,0}}{\\nu_B}$."
+    "category": "Méthode",
+    "front": "Comment détermine-t-on l'avancement maximal $x_{\\max}$ et la condition de mélange stœchiométrique pour $\\nu_A\\text{A} + \\nu_B\\text{B} \\rightarrow \\text{Produits}$ ?",
+    "back": "L'avancement maximal vaut $x_{\\max} = \\min\\left(\\frac{n_{A,0}}{\\nu_A}, \\frac{n_{B,0}}{\\nu_B}\\right)$. Le réactif donnant ce minimum est le réactif limitant. Le mélange initial est stœchiométrique si $\\frac{n_{A,0}}{\\nu_A} = \\frac{n_{B,0}}{\\nu_B}$."
   },
   {
     "id": "pc-08-fc-03",
-    "category": "Combustions & Carbone",
-    "question": "Écrire l'équation générale de combustion complète d'un alcane $\\text{C}_n\\text{H}_{2n+2}$ dans le dioxygène.",
-    "answer": "$$\\text{C}_n\\text{H}_{2n+2} + \\left(\\frac{3n+1}{2}\\right)\\text{O}_2 \\longrightarrow n\\,\\text{CO}_2 + (n+1)\\,\\text{H}_2\\text{O}$$"
+    "category": "Formule Critique",
+    "front": "Écrire l'équation générale de combustion complète d'un alcane $\\text{C}_n\\text{H}_{2n+2}$ dans le dioxygène.",
+    "back": "$$\\text{C}_n\\text{H}_{2n+2} + \\left(\\frac{3n+1}{2}\\right)\\text{O}_2 \\longrightarrow n\\,\\text{CO}_2 + (n+1)\\,\\text{H}_2\\text{O}$$"
   },
   {
     "id": "pc-08-fc-04",
-    "category": "Combustions & Carbone",
-    "question": "Quelle masse de $\\text{CO}_2$ ($M = 44\\text{ g}\\cdot\\text{mol}^{-1}$) est rejetée par la combustion complète de $m_{\\text{carb}} = 1{,}00\\text{ kg}$ d'octane $\\text{C}_8\\text{H}_{18}$ ($M = 114\\text{ g}\\cdot\\text{mol}^{-1}$) ?",
-    "answer": "Chaque mole d'octane $\\text{C}_8\\text{H}_{18}$ libère $8$ moles de $\\text{CO}_2$. On a donc $m(\\text{CO}_2) = 8 \\times \\frac{44}{114} \\times 1{,}00\\text{ kg} \\approx 3{,}09\\text{ kg}$ de $\\text{CO}_2$ par kilogramme d'essence brûlé."
+    "category": "Formule Critique",
+    "front": "Quelle masse de $\\text{CO}_2$ ($M = 44\\text{ g}\\cdot\\text{mol}^{-1}$) est rejetée par la combustion complète de $m_{\\text{carb}} = 1{,}00\\text{ kg}$ d'octane $\\text{C}_8\\text{H}_{18}$ ($M = 114\\text{ g}\\cdot\\text{mol}^{-1}$) ?",
+    "back": "Chaque mole d'octane $\\text{C}_8\\text{H}_{18}$ libère $8$ moles de $\\text{CO}_2$. On a donc $m(\\text{CO}_2) = 8 \\times \\frac{44}{114} \\times 1{,}00\\text{ kg} \\approx 3{,}09\\text{ kg}$ de $\\text{CO}_2$ par kilogramme d'essence brûlé."
   },
   {
-    "id": "pc-08-fc-05",
-    "category": "Physique nucléaire",
-    "question": "Énoncer les lois de conservation de Soddy et la relation d'Einstein donnant l'énergie libérée par une réaction nucléaire.",
-    "answer": "Lois de Soddy : conservation du nombre total de nucléons ($\\sum A_{\\text{réactifs}} = \\sum A_{\\text{produits}}$) et conservation de la charge électrique ($\\sum Z_{\\text{réactifs}} = \\sum Z_{\\text{produits}}$). Énergie libérée : $E_{\\text{lib}} = \\Delta m \\cdot c^2$ avec $\\Delta m = \\sum m_{\\text{réactifs}} - \\sum m_{\\text{produits}} > 0$."
+    "id": "fc-phys-08-05",
+    "category": "Définition",
+    "front": "Atome, ion, molécule",
+    "back": "Atome : noyau et électrons, neutre. Cation : atome ou groupe qui a perdu des électrons. Anion : il en a gagné. Molécule : assemblage neutre d'atomes."
+  },
+  {
+    "id": "fc-phys-08-06",
+    "category": "Formule Critique",
+    "front": "Quantité de matière, quatre formules",
+    "back": "Selon les données.",
+    "formula": "$n = \\frac{m}{M}$, $n = \\frac{N}{N_A}$, $n = CV$, $n = \\frac{PV}{RT}$"
+  },
+  {
+    "id": "fc-phys-08-07",
+    "category": "Définition",
+    "front": "Constante d'Avogadro",
+    "back": "Nombre d'entités dans une mole.",
+    "formula": "$N_A \\approx 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$"
+  },
+  {
+    "id": "fc-phys-08-08",
+    "category": "Définition",
+    "front": "Système fermé, système ouvert",
+    "back": "Un système fermé n'échange pas de matière avec l'extérieur, mais peut échanger de l'énergie. Un système ouvert échange les deux."
+  },
+  {
+    "id": "fc-phys-08-09",
+    "category": "Définition",
+    "front": "Grandeur extensive, grandeur intensive",
+    "back": "Extensive : proportionnelle à la quantité de matière (masse, volume, énergie). Intensive : définie en un point (température, pression, masse volumique)."
+  },
+  {
+    "id": "fc-phys-08-10",
+    "category": "Méthode",
+    "front": "Comment ajuste-t-on l'équation d'une combustion ?",
+    "back": "Dans l'ordre : le carbone avec $\\text{CO}_2$, l'hydrogène avec $\\text{H}_2\\text{O}$, puis l'oxygène avec $\\text{O}_2$."
+  },
+  {
+    "id": "fc-phys-08-11",
+    "category": "Définition",
+    "front": "Réactif limitant",
+    "back": "Celui qui est épuisé le premier : il a la plus petite valeur de $\\frac{n_0}{\\nu}$."
+  },
+  {
+    "id": "fc-phys-08-12",
+    "category": "Définition",
+    "front": "PCI et PCS",
+    "back": "PCI : énergie libérée par la combustion d'un kilogramme de combustible, l'eau restant vapeur. PCS : l'eau est condensée.",
+    "formula": "$\\text{PCS} > \\text{PCI}$"
+  },
+  {
+    "id": "fc-phys-08-13",
+    "category": "Formule Critique",
+    "front": "Énergie libérée par une combustion",
+    "back": "$m$ est la masse de combustible.",
+    "formula": "$Q = m \\times \\text{PCI}$",
+    "tip": "Ordres de grandeur : $50\\ \\text{MJ}\\cdot\\text{kg}^{-1}$ pour le méthane, $43$ pour l'essence."
+  },
+  {
+    "id": "fc-phys-08-14",
+    "category": "Méthode",
+    "front": "Comment distingue-t-on une transformation physique, chimique ou nucléaire ?",
+    "back": "Nouveaux éléments : nucléaire. Mêmes éléments mais nouvelles molécules : chimique. Mêmes molécules, autre état : physique."
+  },
+  {
+    "id": "fc-phys-08-15",
+    "category": "Définition",
+    "front": "Composition de l'air sec",
+    "back": "Environ $20\\,\\%$ de dioxygène et $80\\,\\%$ de diazote, en volume ou en quantité de matière.",
+    "formula": "$n(\\text{air}) \\approx 5\\,n(\\text{O}_2)$",
+    "tip": "Le diazote ne réagit pas dans la combustion étudiée."
   }
 ]

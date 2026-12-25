@@ -1,0 +1,53 @@
+## Exercice 1 — Double vitrage
+
+Une vitre de $1{,}0\ \text{m}^2$ a une épaisseur de $4{,}0\ \text{mm}$ ($\lambda_v = 1{,}0\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$). Un double vitrage comporte deux vitres identiques séparées par $10\ \text{mm}$ d'air immobile ($\lambda_a = 0{,}025\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$). L'écart de température entre les faces extérieures du vitrage est de $20\ \text{K}$.
+1. Calculer le flux à travers une vitre simple.
+2. Calculer le flux à travers le double vitrage.
+3. Pourquoi le flux réel d'une vitre simple est-il beaucoup plus petit que celui de la question 1 ?
+
+<DsSolution title="Corrigé">
+
+1. $R_v = \frac{4{,}0 \times 10^{-3}}{1{,}0} = 4{,}0 \times 10^{-3}\ \text{K}\cdot\text{W}^{-1}$, $\Phi = \frac{20}{0{,}0040} = 5{,}0\ \text{kW}$.
+2. $R_a = \frac{0{,}010}{0{,}025} = 0{,}40\ \text{K}\cdot\text{W}^{-1}$. $R = 0{,}40 + 2 \times 0{,}0040 = 0{,}408\ \text{K}\cdot\text{W}^{-1}$, $\Phi \approx 49\ \text{W}$. C'est la lame d'air qui isole.
+3. Il faut ajouter les résistances de convection de chaque côté, environ $\frac{1}{10} + \frac{1}{20} = 0{,}15\ \text{K}\cdot\text{W}^{-1}$. Elles limitent le flux à environ $130\ \text{W}$ : les faces de la vitre ne sont pas aux températures de l'air.
+
+</DsSolution>
+
+## Exercice 2 — Isolation d'un tuyau
+
+Un fluide à $T_1$ circule dans un tuyau de longueur $L$, de rayon intérieur $a$ et de rayon extérieur $b$. La surface extérieure est à $T_2$. Le régime est stationnaire et le transfert radial.
+1. Montrer que $r\,j(r)$ est constant, puis établir $T(r)$.
+2. En déduire la résistance thermique du tuyau.
+
+<DsSolution title="Corrigé">
+
+1. Le même flux traverse tous les cylindres : $\Phi = 2\pi rL\,j(r)$, donc $r\,j(r)$ est constant. Avec $j = -\lambda\frac{\mathrm{d}T}{\mathrm{d}r}$ : $\frac{\mathrm{d}T}{\mathrm{d}r} = -\frac{\Phi}{2\pi\lambda L}\,\frac{1}{r}$, d'où $T(r) = T_1 - \frac{\Phi}{2\pi\lambda L}\ln\frac{r}{a}$.
+2. En $r = b$ : $T_1 - T_2 = \frac{\Phi}{2\pi\lambda L}\ln\frac{b}{a}$, donc $R_{th} = \frac{\ln(b/a)}{2\pi\lambda L}$.
+
+</DsSolution>
+
+## Exercice 3 — Radiateur d'un transistor
+
+Un transistor dissipe $\mathcal{P} = 20\ \text{W}$. Sa jonction ne doit pas dépasser $150\ ^\circ\text{C}$ dans un air à $30\ ^\circ\text{C}$. La résistance thermique entre la jonction et le boîtier est $R_{jb} = 1{,}5\ \text{K}\cdot\text{W}^{-1}$, celle entre le boîtier et le radiateur est $R_{br} = 0{,}5\ \text{K}\cdot\text{W}^{-1}$.
+1. Quelle résistance thermique maximale $R_{ra}$ le radiateur doit-il avoir ?
+2. Avec $h = 10\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$, quelle surface d'échange cela représente-t-il ?
+
+<DsSolution title="Corrigé">
+
+1. $T_j - T_a = (R_{jb} + R_{br} + R_{ra})\mathcal{P}$, donc $R_{tot} \le \frac{120}{20} = 6{,}0\ \text{K}\cdot\text{W}^{-1}$ et $R_{ra} \le 4{,}0\ \text{K}\cdot\text{W}^{-1}$.
+2. $S = \frac{1}{hR_{ra}} = \frac{1}{40} = 0{,}025\ \text{m}^2 = 250\ \text{cm}^2$. On l'obtient avec des ailettes.
+
+</DsSolution>
+
+## Exercice 4 — Température d'un panneau
+
+Un panneau noir de $1{,}0\ \text{m}^2$, isolé sur sa face arrière, reçoit $900\ \text{W}$ du Soleil. L'air est à $27\ ^\circ\text{C}$ et $h = 15\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$.
+1. En négligeant le rayonnement du panneau, trouver sa température d'équilibre.
+2. En réalité, cette température est surestimée. Pourquoi ?
+
+<DsSolution title="Corrigé">
+
+1. Équilibre : $900 = hS(T - T_a)$, donc $T - T_a = 60\ \text{K}$ et $T = 87\ ^\circ\text{C}$.
+2. Le panneau rayonne $\sigma T^4S$ et ne reçoit de l'environnement que $\sigma T_a^4S$ : il perd donc encore de l'énergie. Le bilan complet est $900 = h(T - T_a) + \sigma(T^4 - T_a^4)$, ce qui donne une température plus basse, d'environ $67\ ^\circ\text{C}$.
+
+</DsSolution>

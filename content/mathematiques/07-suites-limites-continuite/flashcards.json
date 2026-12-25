@@ -1,26 +1,102 @@
 [
   {
     "id": "math-07-fc-01",
-    "category": "Suites réelles",
-    "question": "Quelles sont les trois conditions exactes pour que deux suites $(u_n)$ et $(v_n)$ soient dites adjacentes, et que peut-on en conclure ?",
-    "answer": "1. $(u_n)$ est croissante.\n2. $(v_n)$ est décroissante.\n3. $\\lim_{n\\to+\\infty}(v_n - u_n) = 0$.\nConclusion : elles convergent vers la même limite finie $\\ell \\in \\mathbb{R}$ et encadrent cette limite à tout rang ($u_n \\le \\ell \\le v_n$)."
+    "category": "Théorème",
+    "front": "Quelles sont les trois conditions exactes pour que deux suites $(u_n)$ et $(v_n)$ soient dites adjacentes, et que peut-on en conclure ?",
+    "back": "1. $(u_n)$ est croissante.\n2. $(v_n)$ est décroissante.\n3. $\\lim_{n\\to+\\infty}(v_n - u_n) = 0$.\nConclusion : elles convergent vers la même limite finie $\\ell \\in \\mathbb{R}$ et encadrent cette limite à tout rang ($u_n \\le \\ell \\le v_n$)."
   },
   {
     "id": "math-07-fc-02",
-    "category": "Suites récurrentes",
-    "question": "Si $u_{n+1} = f(u_n)$ avec $f$ continue sur un intervalle fermé stable $I$, comment détermine-t-on le sens de variation de $(u_n)$ et ses limites éventuelles ?",
-    "answer": "- Si $f$ est croissante sur $I$, alors $(u_n)$ est monotone (croissante si $u_1 - u_0 \\ge 0$, décroissante sinon). Ou bien le signe de $f(x) - x$ donne directement le signe de $u_{n+1} - u_n$.\n- Si $(u_n)$ converge vers $\\ell \\in I$, la continuité de $f$ impose $f(\\ell) = \\ell$ (point fixe)."
+    "category": "Méthode",
+    "front": "Si $u_{n+1} = f(u_n)$ avec $f$ continue sur un intervalle fermé stable $I$, comment détermine-t-on le sens de variation de $(u_n)$ et ses limites éventuelles ?",
+    "back": "- Si $f$ est croissante sur $I$, alors $(u_n)$ est monotone (croissante si $u_1 - u_0 \\ge 0$, décroissante sinon). Ou bien le signe de $f(x) - x$ donne directement le signe de $u_{n+1} - u_n$.\n- Si $(u_n)$ converge vers $\\ell \\in I$, la continuité de $f$ impose $f(\\ell) = \\ell$ (point fixe)."
   },
   {
     "id": "math-07-fc-03",
-    "category": "Équivalents",
-    "question": "Donner les équivalents usuels lorsque $x \\to 0$ de $\\ln(1+x)$, $\\mathrm{e}^x - 1$, $1 - \\cos(x)$ et $(1+x)^\\alpha - 1$.",
-    "answer": "Lorsque $x \\to 0$ :\n$$\\ln(1+x) \\sim x \\quad ; \\quad \\mathrm{e}^x - 1 \\sim x \\quad ; \\quad 1 - \\cos(x) \\sim \\frac{x^2}{2} \\quad ; \\quad (1+x)^\\alpha - 1 \\sim \\alpha x$$"
+    "category": "Formule Critique",
+    "front": "Donner les équivalents usuels lorsque $x \\to 0$ de $\\ln(1+x)$, $\\mathrm{e}^x - 1$, $1 - \\cos(x)$ et $(1+x)^\\alpha - 1$.",
+    "back": "Lorsque $x \\to 0$ :\n$$\\ln(1+x) \\sim x \\quad ; \\quad \\mathrm{e}^x - 1 \\sim x \\quad ; \\quad 1 - \\cos(x) \\sim \\frac{x^2}{2} \\quad ; \\quad (1+x)^\\alpha - 1 \\sim \\alpha x$$"
   },
   {
     "id": "math-07-fc-04",
-    "category": "Continuité",
-    "question": "Énoncer le théorème des bornes atteintes (Weierstrass) et préciser pourquoi l'hypothèse d'un segment fermé borné $[a, b]$ est indispensable.",
-    "answer": "Toute fonction continue sur un segment fermé borné $[a, b]$ est bornée et atteint ses bornes. Sur un intervalle ouvert comme $]0, 1]$, la fonction continue $f(x) = 1/x$ n'est pas majorée ; sur $[0, +\\infty[$, $g(x) = \\arctan(x)$ est bornée mais n'atteint jamais sa borne supérieure $\\pi/2$."
+    "category": "Théorème",
+    "front": "Énoncer le théorème des bornes atteintes (Weierstrass) et préciser pourquoi l'hypothèse d'un segment fermé borné $[a, b]$ est indispensable.",
+    "back": "Toute fonction continue sur un segment fermé borné $[a, b]$ est bornée et atteint ses bornes. Sur un intervalle semi-ouvert comme $]0, 1]$, la fonction continue $f(x) = 1/x$ n'est pas majorée ; sur $[0, +\\infty[$, $g(x) = \\arctan(x)$ est bornée mais n'atteint jamais sa borne supérieure $\\pi/2$."
+  },
+  {
+    "id": "fc-math-07-05",
+    "category": "Définition",
+    "front": "Définition de $\\lim u_n = \\ell$",
+    "back": "Pour toute précision $\\varepsilon$, tous les termes finissent par être à moins de $\\varepsilon$ de $\\ell$.",
+    "formula": "$\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb{N},\\ \\forall n \\ge N,\\ |u_n - \\ell| \\le \\varepsilon$"
+  },
+  {
+    "id": "fc-math-07-06",
+    "category": "Théorème",
+    "front": "Théorème de la limite monotone",
+    "back": "Une suite croissante et majorée converge. Une suite croissante non majorée tend vers $+\\infty$.",
+    "tip": "Le théorème ne donne pas la valeur de la limite."
+  },
+  {
+    "id": "fc-math-07-07",
+    "category": "Méthode",
+    "front": "Comment étudie-t-on $u_{n+1} = au_n + b$ avec $a \\neq 1$ ?",
+    "back": "On cherche le point fixe $\\alpha = a\\alpha + b$. La suite $v_n = u_n - \\alpha$ est géométrique de raison $a$.",
+    "formula": "$u_n = \\alpha + (u_0 - \\alpha)\\,a^n$"
+  },
+  {
+    "id": "fc-math-07-08",
+    "category": "Formule Critique",
+    "front": "Limites de $q^n$ selon $q$",
+    "back": "Suite géométrique.",
+    "formula": "$q^n \\to 0$ si $|q| < 1$, $q^n \\to +\\infty$ si $q > 1$",
+    "tip": "Si $q \\le -1$, la suite n'a pas de limite."
+  },
+  {
+    "id": "fc-math-07-09",
+    "category": "Formule Critique",
+    "front": "Croissances comparées en $+\\infty$",
+    "back": "Du plus lent au plus rapide.",
+    "formula": "$\\ln n \\ll n^\\alpha \\ll q^n \\ll n!$ pour $\\alpha > 0$ et $q > 1$"
+  },
+  {
+    "id": "fc-math-07-10",
+    "category": "Théorème",
+    "front": "Théorème des valeurs intermédiaires",
+    "back": "Si $f$ est continue sur $[a, b]$ et si $k$ est entre $f(a)$ et $f(b)$, il existe $c \\in [a, b]$ tel que $f(c) = k$.",
+    "tip": "Pour l'unicité, il faut la stricte monotonie."
+  },
+  {
+    "id": "fc-math-07-11",
+    "category": "Méthode",
+    "front": "Comment montre-t-on qu'une suite diverge ?",
+    "back": "On trouve deux suites extraites qui ont des limites différentes, ou une suite extraite non bornée.",
+    "tip": "Exemple : $u_{2n}$ et $u_{2n+1}$ pour $(-1)^n$."
+  },
+  {
+    "id": "fc-math-07-12",
+    "category": "Définition",
+    "front": "$f$ continue en $a$",
+    "back": "La limite de $f$ en $a$ existe et vaut $f(a)$.",
+    "formula": "$\\lim_{x \\to a} f(x) = f(a)$"
+  },
+  {
+    "id": "fc-math-07-13",
+    "category": "Définition",
+    "front": "Prolongement par continuité en $a$",
+    "back": "Si $f$ n'est pas définie en $a$ mais a une limite finie $\\ell$, on pose $f(a) = \\ell$. La fonction obtenue est continue en $a$."
+  },
+  {
+    "id": "fc-math-07-14",
+    "category": "Piège Classique",
+    "front": "Peut-on additionner des équivalents ?",
+    "back": "Non. Exemple : $n + 1 \\sim n$ et $-n \\sim -n$, mais $1$ n'est pas équivalent à $0$.",
+    "tip": "On passe par un développement limité ou par la quantité conjuguée."
+  },
+  {
+    "id": "fc-math-07-15",
+    "category": "Piège Classique",
+    "front": "Peut-on passer à la limite dans une inégalité stricte ?",
+    "back": "Elle devient large : si $u_n < v_n$, alors $\\lim u_n \\le \\lim v_n$. Exemple : $0 < \\frac{1}{n}$ mais la limite vaut $0$."
   }
 ]

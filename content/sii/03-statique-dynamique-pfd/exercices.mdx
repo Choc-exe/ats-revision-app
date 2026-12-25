@@ -1,0 +1,61 @@
+On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
+
+## Exercice 1 — Potence
+
+Une potence est formée d'une barre horizontale $OA$ de longueur $2{,}0\ \text{m}$, articulée en $O$ sur un mur, et d'un câble accroché en $A$ et fixé au mur au-dessus de $O$, à $30^\circ$ de la barre. Une charge de $100\ \text{kg}$ est suspendue en $A$. On néglige le poids de la barre.
+1. Calculer la tension du câble.
+2. Calculer l'action du mur sur la barre en $O$ ($\cos 30^\circ \approx 0{,}87$).
+
+<DsSolution title="Corrigé">
+
+1. Moment en $O$ de la barre : $T\sin 30^\circ \times 2{,}0 - 1000 \times 2{,}0 = 0$, donc $T = 2000\ \text{N}$.
+2. Résultante : horizontalement, $X_O = T\cos 30^\circ \approx 1{,}7\ \text{kN}$, dirigée vers l'extérieur du mur. Verticalement, $Y_O + 1000 - 1000 = 0$, donc $Y_O = 0$. La barre n'a que deux forces utiles : elle est comprimée.
+
+</DsSolution>
+
+## Exercice 2 — Frein à disque
+
+Deux plaquettes serrent un disque avec un effort $F = 4{,}0\ \text{kN}$ chacune, à un rayon moyen $r = 0{,}12\ \text{m}$. Le coefficient de frottement est $f = 0{,}40$. L'arbre a une inertie équivalente $J = 1{,}92\ \text{kg}\cdot\text{m}^2$ et tourne à $100\ \text{rad}\cdot\text{s}^{-1}$.
+1. Calculer le couple de freinage.
+2. Calculer la durée d'arrêt.
+3. Quelle énergie est dissipée ?
+
+<DsSolution title="Corrigé">
+
+1. Il y a deux faces de frottement : $C_f = 2fFr = 2 \times 0{,}40 \times 4000 \times 0{,}12 = 384\ \text{N}\cdot\text{m}$.
+2. $J\frac{\mathrm{d}\omega}{\mathrm{d}t} = -C_f$ : décélération $\frac{384}{1{,}92} = 200\ \text{rad}\cdot\text{s}^{-2}$, donc $t = \frac{100}{200} = 0{,}50\ \text{s}$.
+3. $\frac{1}{2}J\omega^2 = \frac{1}{2} \times 1{,}92 \times 10^4 = 9{,}6\ \text{kJ}$, transformés en chaleur dans le disque.
+
+</DsSolution>
+
+## Exercice 3 — Dimensionner un moteur de levage
+
+Un treuil soulève $m = 500\ \text{kg}$ à $v = 0{,}50\ \text{m}\cdot\text{s}^{-1}$. Le tambour a un rayon $R = 0{,}10\ \text{m}$. Le réducteur a un rapport $\frac{1}{30}$ et un rendement de $0{,}80$. L'inertie de l'arbre moteur est $J_m = 0{,}020\ \text{kg}\cdot\text{m}^2$.
+1. Calculer la vitesse du moteur.
+2. Calculer la puissance et le couple du moteur en régime établi.
+3. Calculer l'inertie équivalente ramenée au moteur.
+4. Quel couple supplémentaire faut-il pour atteindre la vitesse en $0{,}50\ \text{s}$ (rendement négligé pour cette question) ?
+
+<DsSolution title="Corrigé">
+
+1. Tambour : $\frac{0{,}50}{0{,}10} = 5{,}0\ \text{rad}\cdot\text{s}^{-1}$. Moteur : $\omega_m = 150\ \text{rad}\cdot\text{s}^{-1}$.
+2. Puissance utile : $mgv = 5000 \times 0{,}50 = 2{,}5\ \text{kW}$. Moteur : $\frac{2500}{0{,}80} = 3125\ \text{W}$ et $C_m = \frac{3125}{150} \approx 21\ \text{N}\cdot\text{m}$.
+3. $J_{eq} = J_m + m\left(\frac{v}{\omega_m}\right)^2 = 0{,}020 + 500 \times \left(\frac{1}{300}\right)^2 \approx 0{,}026\ \text{kg}\cdot\text{m}^2$.
+4. $\frac{\mathrm{d}\omega_m}{\mathrm{d}t} = 300\ \text{rad}\cdot\text{s}^{-2}$, donc $\Delta C = 0{,}026 \times 300 \approx 7{,}7\ \text{N}\cdot\text{m}$.
+
+</DsSolution>
+
+## Exercice 4 — Poutre console
+
+Une poutre en acier de longueur $L = 1{,}0\ \text{m}$, encastrée en $x = 0$, porte une charge $F = 600\ \text{N}$ vers le bas à son extrémité. Sa section est un rectangle de largeur $b = 20\ \text{mm}$ et de hauteur $h = 60\ \text{mm}$. $E = 200\ \text{GPa}$ et $R_e = 240\ \text{MPa}$.
+1. Exprimer le moment fléchissant $M_{fz}(x)$. Où est-il maximal en valeur absolue ?
+2. Calculer la contrainte maximale et le coefficient de sécurité.
+3. Établir l'expression de la flèche au bout et la calculer.
+
+<DsSolution title="Corrigé">
+
+1. On isole le tronçon de droite : $M_{fz}(x) = -F(L - x)$. $|M_{fz}|$ est maximal à l'encastrement : $FL = 600\ \text{N}\cdot\text{m}$.
+2. $I = \frac{bh^3}{12} = \frac{20 \times 60^3}{12} = 3{,}6 \times 10^5\ \text{mm}^4$. $\sigma_{\max} = \frac{6{,}0 \times 10^5 \times 30}{3{,}6 \times 10^5} = 50\ \text{MPa}$. Coefficient de sécurité : $\frac{240}{50} = 4{,}8$.
+3. $EIy'' = -F(L - x)$. Avec $y'(0) = 0$ et $y(0) = 0$ : $EIy = -F\left(\frac{Lx^2}{2} - \frac{x^3}{6}\right)$, donc $y(L) = -\frac{FL^3}{3EI}$. $EI = 200 \times 10^9 \times 3{,}6 \times 10^{-7} = 7{,}2 \times 10^4\ \text{N}\cdot\text{m}^2$ : la flèche vaut $\frac{600}{2{,}16 \times 10^5} \approx 2{,}8\ \text{mm}$.
+
+</DsSolution>

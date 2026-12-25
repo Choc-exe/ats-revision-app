@@ -1,0 +1,24 @@
+import { NextResponse } from "next/server";
+import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { getFormulaSheet, hasMdx } from "@/lib/content-loader";
+
+export const dynamic = "force-static";
+
+/** Adresses de toutes les pages de contenu, pour le téléchargement hors ligne. */
+export async function GET() {
+  const pages = ATS_CURRICULUM.flatMap((subject) =>
+    subject.chapters.flatMap((chapter) => {
+      const base = `/${subject.id}/${chapter.id}`;
+      return [
+        `${base}/cours`,
+        `${base}/synthese`,
+        `${base}/flashcards`,
+        `${base}/qcm`,
+        ...(hasMdx(subject.id, chapter.id, "exercices") ? [`${base}/exercices`] : []),
+        ...(hasMdx(subject.id, chapter.id, "ds") ? [`${base}/ds`] : []),
+      ];
+    })
+  );
+  const sheets = ATS_CURRICULUM.filter((s) => getFormulaSheet(s.id)).map((s) => `/formulaires/${s.id}`);
+  return NextResponse.json([...pages, ...sheets]);
+}

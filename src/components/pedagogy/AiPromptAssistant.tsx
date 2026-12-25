@@ -35,17 +35,17 @@ const SUBJECT_PROFILES: Record<
   }
 > = {
   "physique-chimie": {
-    role: "Professeur Agrégé de Physique-Chimie en prépa ATS",
+    role: "Professeur de Physique-Chimie en prépa ATS",
     guidelines:
       "Conventions françaises (récepteur/générateur), unités SI, homogénéité et bilans explicites.",
   },
   mathematiques: {
-    role: "Professeur Agrégé de Mathématiques en prépa ATS",
+    role: "Professeur de Mathématiques en prépa ATS",
     guidelines:
       "Hypothèses des théorèmes explicites, étapes de calcul détaillées, rigueur de rédaction.",
   },
   sii: {
-    role: "Professeur Agrégé de SII en prépa ATS",
+    role: "Professeur de SII en prépa ATS",
     guidelines:
       "Notations ATS (SLCI, Laplace p, torseurs avec point et base, chaînes fonctionnelles).",
   },
@@ -127,10 +127,10 @@ const DEPTH_LEVELS: Array<{
 
 const TAB_LABELS: Record<ChapterTabId, string> = {
   cours: "Cours",
-  synthese: "Synthèse",
-  flashcards: "Flashcards",
+  synthese: "Fiche",
+  flashcards: "Cartes",
   qcm: "QCM",
-  ds: "DS Concours",
+  exercices: "Exercices et DS",
 };
 
 export default function AiPromptAssistant({
@@ -247,11 +247,11 @@ export default function AiPromptAssistant({
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={handleOpen}
-        className="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 dark:bg-blue-600 text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-lg hover:bg-slate-800 dark:hover:bg-blue-500 transition-all cursor-pointer border border-slate-700 dark:border-blue-400"
-        title="Agent IA : générer un prompt adapté au thème"
+        className="no-print shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors cursor-pointer"
+        title="Prépare une question sur ce chapitre, à copier dans l'IA de ton choix"
       >
-        <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-        <span>Agent IA</span>
+        <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400 shrink-0" />
+        <span>Question pour une IA</span>
       </button>
 
       {isOpen && (
@@ -268,7 +268,7 @@ export default function AiPromptAssistant({
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
                   <Wand2 className="w-3.5 h-3.5" />
-                  <span>Agent IA</span>
+                  <span>Question à copier pour une IA</span>
                 </div>
                 <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
                   {chapterNumber}. {chapterTitle}

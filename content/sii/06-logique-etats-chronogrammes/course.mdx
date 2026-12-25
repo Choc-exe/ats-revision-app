@@ -1,0 +1,121 @@
+# Logique, diagrammes d'états et chronogrammes
+
+La partie commande d'un système prend des décisions à partir d'informations « tout ou rien ». Ce chapitre donne les outils pour décrire et vérifier ces décisions.
+
+---
+
+## 1. Logique combinatoire
+
+Un système est **combinatoire** si ses sorties dépendent seulement de l'état **présent** des entrées. Une variable logique vaut $0$ ou $1$.
+
+<CriticalFormula title="À connaître absolument — Les fonctions de base">
+| Fonction | Écriture | Vaut 1 quand… |
+| :--- | :---: | :--- |
+| NON | $\overline{a}$ | $a = 0$ |
+| ET | $a \cdot b$ | les deux valent $1$ |
+| OU | $a + b$ | au moins une vaut $1$ |
+| NON-ET (NAND) | $\overline{a \cdot b}$ | au moins une vaut $0$ |
+| NON-OU (NOR) | $\overline{a + b}$ | les deux valent $0$ |
+| OU exclusif (XOR) | $a \oplus b = \overline{a}\,b + a\,\overline{b}$ | elles sont différentes |
+</CriticalFormula>
+
+### Algèbre de Boole
+* $a + 0 = a$, $a + 1 = 1$, $a + a = a$, $a + \overline{a} = 1$.
+* $a \cdot 0 = 0$, $a \cdot 1 = a$, $a \cdot a = a$, $a \cdot \overline{a} = 0$.
+* Distributivité : $a(b + c) = ab + ac$ et $a + bc = (a+b)(a+c)$.
+* Absorption : $a + ab = a$ et $a + \overline{a}\,b = a + b$.
+
+<CriticalFormula title="À connaître absolument — Théorèmes de De Morgan">
+$$\overline{a \cdot b} = \overline{a} + \overline{b} \quad ; \quad \overline{a + b} = \overline{a} \cdot \overline{b}$$
+</CriticalFormula>
+
+### De la table de vérité à l'équation
+**Méthode.** Pour chaque ligne où la sortie vaut $1$, on écrit le produit des entrées (avec une barre si l'entrée vaut $0$). On additionne ces produits, puis on simplifie.
+
+**Exemple.** Un voyant $V$ s'allume si au moins deux des trois capteurs $a$, $b$, $c$ sont actifs :
+
+$$V = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc = ab + bc + ac$$
+
+En Python : `V = (a and b) or (b and c) or (a and c)`.
+
+---
+
+## 2. Logique séquentielle et mémoire
+
+Un système est **séquentiel** si ses sorties dépendent aussi du **passé** : il a une mémoire. La même combinaison d'entrées peut donner des sorties différentes.
+
+**Mémoire marche/arrêt.** Avec $m$ (marche), $a$ (arrêt) et $X$ (état), la mémoire à **arrêt prioritaire** vérifie :
+
+$$X = \overline{a}\,(m + X)$$
+
+$X$ apparaît des deux côtés : à droite, c'est sa valeur précédente. C'est le principe de l'auto-maintien d'un contacteur.
+
+---
+
+## 3. Diagramme d'états
+
+Le **diagramme d'états** décrit les états possibles d'un système et les conditions pour passer de l'un à l'autre.
+
+<SchemaPlaceholder src="/images/sii/diagramme-etats.svg" alt="Diagramme d'états à deux états, attente et montée, avec leurs transitions" caption="Figure 6.1 — Deux états et leurs transitions." />
+
+<CriticalFormula title="À connaître absolument — Lire un diagramme d'états">
+* **Un seul état est actif** à la fois dans une même région.
+* Le **rond noir plein** indique l'état initial. Le rond noir cerclé indique la fin.
+* Une **transition** s'écrit `événement [condition de garde] / effet`. Elle est franchie si l'état de départ est actif, si l'événement se produit **et** si la garde est vraie à cet instant.
+* Dans un état : `entry /` action à l'entrée, `do /` activité pendant l'état, `exit /` action à la sortie.
+</CriticalFormula>
+
+**Événements usuels** : changement d'un signal, fin de l'activité `do` (transition sans événement), durée écoulée `after(3 s)`, date `at(8 h)`, condition qui devient vraie `when(T > 60)`.
+
+**État composite.** Un état peut contenir un sous-diagramme. Une transition qui part du bord de l'état composite est franchie quel que soit le sous-état actif : pratique pour un arrêt d'urgence.
+
+**Régions orthogonales.** Deux sous-diagrammes séparés par un trait pointillé évoluent en parallèle.
+
+<WarningBox title="Piège classique — La garde n'est pas un événement">
+Dans `appui [porte fermée]`, la porte peut se fermer après l'appui : rien ne se passe, car la garde est évaluée **au moment de l'événement**. Il faut appuyer de nouveau.
+</WarningBox>
+
+---
+
+## 4. Chronogrammes
+
+Un **chronogramme** montre l'évolution des signaux dans le temps. On place les entrées en haut, les états et les sorties en dessous, avec la **même échelle de temps**.
+
+<SchemaPlaceholder src="/images/sii/chronogramme-memoire.svg" alt="Chronogramme de deux entrées, de leur produit et d'une mémoire" caption="Figure 6.2 — Le produit a·b suit les entrées. La sortie S, elle, garde sa valeur : elle est mémorisée." />
+
+<CriticalFormula title="Méthode — Compléter un chronogramme">
+1. Repérer tous les instants où une entrée change (**fronts**).
+2. Entre deux fronts, rien ne change pour un système combinatoire.
+3. À chaque front, regarder l'état actif, puis chercher si une transition est franchissable.
+4. Tracer le nouvel état et les sorties associées, puis passer au front suivant.
+</CriticalFormula>
+
+* **Front montant** $\uparrow a$ : passage de $0$ à $1$. **Front descendant** $\downarrow a$ : passage de $1$ à $0$.
+* Une **temporisation** démarre à l'entrée dans l'état. Si l'état est quitté avant la fin, elle est annulée.
+
+---
+
+## 5. Programmer un diagramme d'états en Python
+
+On garde l'état dans une variable et on teste seulement les transitions qui partent de cet état.
+
+```python
+def etape(etat, bouton, haut):
+    """Renvoie le nouvel état d'un monte-charge simplifié."""
+    if etat == "attente" and bouton:
+        return "montee"
+    if etat == "montee" and haut:
+        return "attente"
+    return etat
+
+# (bouton, capteur haut) à chaque instant
+entrees = [(0, 0), (1, 0), (0, 0), (0, 0), (0, 1), (0, 1), (1, 0)]
+
+etat = "attente"
+for bouton, haut in entrees:
+    etat = etape(etat, bouton, haut)
+    moteur = int(etat == "montee")
+    print("bouton", bouton, "haut", haut, "->", etat, "moteur", moteur)
+```
+
+Le moteur reste à $1$ quand on relâche le bouton : l'état mémorise la demande.

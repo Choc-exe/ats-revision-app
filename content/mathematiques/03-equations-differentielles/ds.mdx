@@ -1,0 +1,55 @@
+---
+title: "Devoir — Équations différentielles"
+duration: "1h15"
+points: 20
+---
+
+## Partie I — Équation du premier ordre (6 points)
+
+On considère $(E) : (1 + x^2)\,y' + 2x\,y = 1$ sur $\mathbb{R}$.
+
+1. **(2 pts)** Résoudre l'équation homogène.
+2. **(2 pts)** Montrer que $(E)$ s'écrit $\big((1+x^2)\,y\big)' = 1$ et en déduire toutes les solutions.
+3. **(2 pts)** Trouver la solution $f$ telle que $f(0) = 0$, puis son maximum sur $\mathbb{R}$.
+
+<DsSolution title="Corrigé de la partie I" points="6 pts">
+
+1. $y' = -\frac{2x}{1+x^2}\,y$ : $y_h = C\,e^{-\ln(1+x^2)} = \frac{C}{1+x^2}$.
+2. $(1+x^2)' = 2x$, donc $\big((1+x^2)\,y\big)' = (1+x^2)\,y' + 2x\,y$. L'équation devient $(1+x^2)\,y = x + C$, soit $y = \frac{x + C}{1+x^2}$.
+3. $f(x) = \frac{x}{1+x^2}$. $f'(x) = \frac{1 - x^2}{(1+x^2)^2}$ : $f$ croît sur $[-1, 1]$ et décroît ailleurs. Son maximum est $f(1) = \frac{1}{2}$ (et $f(x) < 0$ pour $x < 0$).
+
+</DsSolution>
+
+## Partie II — Oscillateur amorti (8 points)
+
+Une masse vérifie $y'' + 2\lambda\,y' + 9y = 0$ avec $\lambda \ge 0$, $y(0) = 1$ et $y'(0) = 0$.
+
+1. **(2 pts)** Pour quelle valeur de $\lambda$ a-t-on une racine double ?
+2. **(3 pts)** Donner $y(t)$ pour $\lambda = 0$, puis pour $\lambda = 3$.
+3. **(3 pts)** On prend $\lambda = 5$. Donner $y(t)$ et dire si la masse passe par $y = 0$ pour $t > 0$.
+
+<DsSolution title="Corrigé de la partie II" points="8 pts">
+
+1. $\Delta = 4\lambda^2 - 36 = 0$ pour $\lambda = 3$.
+2. $\lambda = 0$ : $y(t) = \cos(3t)$. $\lambda = 3$ : $y = (A + Bt)\,e^{-3t}$, $A = 1$ et $B - 3A = 0$, donc $y(t) = (1 + 3t)\,e^{-3t}$.
+3. $r^2 + 10r + 9 = (r+1)(r+9)$ : $y = A\,e^{-t} + B\,e^{-9t}$, $A + B = 1$ et $-A - 9B = 0$. Donc $B = -\frac{1}{8}$, $A = \frac{9}{8}$ et $y(t) = \frac{1}{8}\left(9\,e^{-t} - e^{-9t}\right)$. Pour $t > 0$, $e^{-9t} < e^{-t}$, donc $y(t) > e^{-t} > 0$ : la masse ne repasse pas par $0$.
+
+</DsSolution>
+
+## Partie III — Système à matrice trigonalisable (6 points)
+
+Soit $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$ et le système $X' = AX$.
+
+1. **(2 pts)** Montrer que $2$ est la seule valeur propre de $A$ et que $A$ n'est pas diagonalisable.
+2. **(2 pts)** Soit $P = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$. Vérifier que $AP = PT$ avec $T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$.
+3. **(2 pts)** Résoudre le système.
+
+<DsSolution title="Corrigé de la partie III" points="6 pts">
+
+1. $\chi_A(\lambda) = \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2$. Si $A$ était diagonalisable, elle serait égale à $2I_2$, ce qui est faux.
+2. $AP = \begin{pmatrix} 2 & 3 \\ -2 & -1 \end{pmatrix}$ et $PT = \begin{pmatrix} 2 & 1 + 2 \\ -2 & -1 \end{pmatrix}$ : c'est la même matrice.
+3. $Y = P^{-1}X$ vérifie $Y' = TY$ : $y_2 = C_2\,e^{2t}$, puis $y_1' = 2y_1 + C_2\,e^{2t}$, donc $y_1 = (C_1 + C_2 t)\,e^{2t}$. Alors $X = PY$ :
+
+$$x(t) = (C_1 + C_2 + C_2 t)\,e^{2t} \quad ; \quad y(t) = -(C_1 + C_2 t)\,e^{2t}$$
+
+</DsSolution>

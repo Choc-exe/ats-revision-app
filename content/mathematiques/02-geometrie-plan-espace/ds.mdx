@@ -1,0 +1,50 @@
+---
+title: "Devoir — Géométrie du plan et de l'espace"
+duration: "1h"
+points: 20
+---
+
+L'espace est rapporté à un repère orthonormal direct $(O, \vec{i}, \vec{j}, \vec{k})$.
+
+## Partie I — Un toit plan (10 points)
+
+Un panneau solaire est posé sur le plan $\mathcal{P}$ passant par $A(4, 0, 0)$, $B(0, 4, 0)$ et $C(0, 0, 2)$, en mètres. Le sol est le plan $z = 0$.
+
+1. **(2 pts)** Montrer qu'une équation de $\mathcal{P}$ est $x + y + 2z = 4$.
+2. **(2 pts)** Donner un vecteur normal unitaire de $\mathcal{P}$ dirigé vers le haut.
+3. **(3 pts)** Les rayons du soleil ont pour direction $\vec{s}(-1, -1, -2)$. Montrer qu'ils arrivent perpendiculairement au panneau, puis trouver l'ombre au sol du sommet $C$.
+4. **(3 pts)** Calculer l'aire du triangle $ABC$ de deux façons : avec un produit vectoriel, puis avec le volume du tétraèdre $OABC$ et la distance de $O$ à $\mathcal{P}$.
+
+<DsSolution title="Corrigé de la partie I" points="10 pts">
+
+1. $A$ : $4 = 4$. $B$ : $4 = 4$. $C$ : $2 \times 2 = 4$. Les trois points ne sont pas alignés, donc le plan est bien celui-là.
+
+2. $\vec{n}(1, 1, 2)$, de norme $\sqrt{6}$ : $\vec{N} = \frac{1}{\sqrt{6}}(1, 1, 2)$. Sa composante verticale est positive.
+
+3. $\vec{s} = -\vec{n}$ : les rayons sont colinéaires à la normale, donc perpendiculaires au panneau. L'ombre de $C$ est sur la droite $C + t\,\vec{s}$ : $(-t, -t, 2 - 2t)$. Elle touche le sol pour $t = 1$ : l'ombre est le point $(-1, -1, 0)$.
+
+4. $\vec{AB}(-4, 4, 0)$, $\vec{AC}(-4, 0, 2)$, $\vec{AB} \wedge \vec{AC} = (8, 8, 16)$, de norme $8\sqrt{6}$ : l'aire vaut $4\sqrt{6}\ \text{m}^2$.
+   Autre méthode : le volume de $OABC$ vaut $\frac{1}{3} \times \frac{4 \times 4}{2} \times 2 = \frac{16}{3}$ et $d(O, \mathcal{P}) = \frac{4}{\sqrt{6}}$. L'aire vaut $\frac{3V}{d} = \frac{16\sqrt{6}}{4} = 4\sqrt{6}\ \text{m}^2$. Les deux résultats sont égaux.
+
+</DsSolution>
+
+## Partie II — Sphère et plan (10 points)
+
+Soit $\mathcal{S} : x^2 + y^2 + z^2 - 2x - 4y - 6z + 5 = 0$ et $\mathcal{Q} : 2x - y + 2z = 0$.
+
+1. **(2 pts)** Donner le centre $\Omega$ et le rayon $R$ de $\mathcal{S}$.
+2. **(3 pts)** Montrer que $\mathcal{Q}$ coupe $\mathcal{S}$ suivant un cercle. Donner le rayon et le centre de ce cercle.
+3. **(3 pts)** Trouver les équations des plans parallèles à $\mathcal{Q}$ et tangents à $\mathcal{S}$.
+4. **(2 pts)** Vérifier que $M(1, 2, 0)$ appartient à $\mathcal{S}$ et donner le plan tangent à $\mathcal{S}$ en $M$.
+
+<DsSolution title="Corrigé de la partie II" points="10 pts">
+
+1. $(x-1)^2 + (y-2)^2 + (z-3)^2 = 1 + 4 + 9 - 5 = 9$ : $\Omega(1, 2, 3)$ et $R = 3$.
+
+2. $d(\Omega, \mathcal{Q}) = \frac{|2 - 2 + 6|}{3} = 2 < 3$ : l'intersection est un cercle de rayon $\sqrt{9 - 4} = \sqrt{5}$. Son centre est le projeté de $\Omega$ : $H(1+2t, 2-t, 3+2t)$ avec $6 + 9t = 0$, donc $t = -\frac{2}{3}$ et $H\left(-\frac{1}{3}, \frac{8}{3}, \frac{5}{3}\right)$.
+
+3. $2x - y + 2z + d = 0$ est tangent si $\frac{|6 + d|}{3} = 3$, soit $d = 3$ ou $d = -15$. Les plans sont $2x - y + 2z + 3 = 0$ et $2x - y + 2z - 15 = 0$.
+
+4. $1 + 4 + 0 - 2 - 8 - 0 + 5 = 0$ : $M \in \mathcal{S}$. Le plan tangent est orthogonal à $\vec{\Omega M}(0, 0, -3)$ et passe par $M$ : c'est $z = 0$.
+
+</DsSolution>

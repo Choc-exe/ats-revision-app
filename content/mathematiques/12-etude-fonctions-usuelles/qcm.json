@@ -1,0 +1,195 @@
+[
+  {
+    "id": "qcm-math-12-01",
+    "difficulty": "Application directe",
+    "question": "Quelle est la parité de $f(x) = \\dfrac{x^3}{1 + x^2}$ ?",
+    "options": [
+      "Impaire",
+      "Paire",
+      "Ni paire ni impaire",
+      "Périodique"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le domaine $\\mathbb{R}$ est symétrique par rapport à $0$.",
+      "$f(-x) = \\frac{-x^3}{1+x^2} = -f(x)$ : $f$ est impaire."
+    ]
+  },
+  {
+    "id": "qcm-math-12-02",
+    "difficulty": "Application directe",
+    "question": "Que vaut $\\arccos\\left(-\\dfrac{1}{2}\\right)$ ?",
+    "options": [
+      "$\\dfrac{2\\pi}{3}$",
+      "$-\\dfrac{\\pi}{3}$",
+      "$\\dfrac{4\\pi}{3}$",
+      "$\\dfrac{5\\pi}{6}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\arccos$ prend ses valeurs dans $[0, \\pi]$.",
+      "$\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$ et $\\frac{2\\pi}{3} \\in [0, \\pi]$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-03",
+    "difficulty": "Application directe",
+    "question": "Que vaut $\\lfloor -2{,}3 \\rfloor$, la partie entière de $-2{,}3$ ?",
+    "options": [
+      "$-3$",
+      "$-2$",
+      "$2$",
+      "$0{,}7$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La partie entière est le plus grand entier inférieur ou égal à $x$ : $-3 \\le -2{,}3 < -2$."
+    ],
+    "trap": "Pour un nombre négatif, ce n'est pas la partie avant la virgule."
+  },
+  {
+    "id": "qcm-math-12-04",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\arcsin\\left(\\sin\\dfrac{5\\pi}{6}\\right)$ ?",
+    "options": [
+      "$\\dfrac{\\pi}{6}$",
+      "$\\dfrac{5\\pi}{6}$",
+      "$-\\dfrac{\\pi}{6}$",
+      "$\\dfrac{\\pi}{3}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\sin\\frac{5\\pi}{6} = \\frac{1}{2}$ et $\\arcsin$ prend ses valeurs dans $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$.",
+      "$\\arcsin\\frac{1}{2} = \\frac{\\pi}{6}$."
+    ],
+    "trap": "$\\arcsin(\\sin x) = x$ seulement si $x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$."
+  },
+  {
+    "id": "qcm-math-12-05",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la dérivée de $f(x) = \\arctan\\left(\\dfrac{1}{x}\\right)$ sur $]0, +\\infty[$ ?",
+    "options": [
+      "$-\\dfrac{1}{1 + x^2}$",
+      "$\\dfrac{1}{1 + x^2}$",
+      "$\\dfrac{x^2}{1 + x^2}$",
+      "$-\\dfrac{1}{x^2(1 + x^2)}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$(\\arctan u)' = \\frac{u'}{1 + u^2}$ avec $u = \\frac{1}{x}$ : $\\frac{-1/x^2}{1 + 1/x^2} = -\\frac{1}{x^2+1}$.",
+      "C'est l'opposé de $(\\arctan x)'$ : on en déduit $\\arctan x + \\arctan\\frac{1}{x} = \\frac{\\pi}{2}$ pour $x > 0$."
+    ],
+    "keyFormula": "(\\arctan u)' = \\frac{u'}{1+u^2}"
+  },
+  {
+    "id": "qcm-math-12-06",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la réciproque de $f(x) = \\dfrac{2x + 1}{x - 1}$, définie sur $]1, +\\infty[$ ?",
+    "options": [
+      "$f^{-1}(y) = \\dfrac{y + 1}{y - 2}$",
+      "$f^{-1}(y) = \\dfrac{y - 1}{2y + 1}$",
+      "$f^{-1}(y) = \\dfrac{y - 1}{y + 2}$",
+      "$f^{-1}(y) = \\dfrac{y - 2}{y + 1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$y(x - 1) = 2x + 1 \\iff x(y - 2) = y + 1$.",
+      "$x = \\frac{y+1}{y-2}$, pour $y \\neq 2$. Contrôle : $f(2) = 5$ et $f^{-1}(5) = \\frac{6}{3} = 2$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-07",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\mathrm{ch}^2 x - \\mathrm{sh}^2 x$ ?",
+    "options": [
+      "$1$",
+      "$\\mathrm{ch}(2x)$",
+      "$-1$",
+      "$0$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\mathrm{ch}\\,x + \\mathrm{sh}\\,x = e^x$ et $\\mathrm{ch}\\,x - \\mathrm{sh}\\,x = e^{-x}$.",
+      "Le produit vaut $e^x \\times e^{-x} = 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-08",
+    "difficulty": "Type Concours",
+    "question": "Sur quel intervalle suffit-il d'étudier $f(x) = \\cos(2x) + \\cos(x)$ ?",
+    "options": [
+      "$[0, \\pi]$",
+      "$\\left[0, \\dfrac{\\pi}{2}\\right]$",
+      "$[0, 2\\pi]$",
+      "$\\mathbb{R}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$f$ est périodique de période $2\\pi$ : on étudie sur $[-\\pi, \\pi]$.",
+      "$f$ est paire : on garde $[0, \\pi]$, puis on complète par symétrie par rapport à $(Oy)$. $f(x + \\pi) \\neq f(x)$ : on ne peut pas réduire davantage."
+    ]
+  },
+  {
+    "id": "qcm-math-12-09",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la limite de $x\\left(\\dfrac{\\pi}{2} - \\arctan x\\right)$ quand $x \\to +\\infty$ ?",
+    "options": [
+      "$1$",
+      "$0$",
+      "$+\\infty$",
+      "$\\dfrac{\\pi}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Pour $x > 0$ : $\\frac{\\pi}{2} - \\arctan x = \\arctan\\frac{1}{x}$.",
+      "$\\arctan\\frac{1}{x} \\sim \\frac{1}{x}$, donc le produit tend vers $1$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-10",
+    "difficulty": "Type Concours",
+    "question": "Combien l'équation $\\ln x = \\dfrac{x}{3}$ a-t-elle de solutions ?",
+    "options": [
+      "$2$",
+      "$1$",
+      "$0$",
+      "$3$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$g(x) = \\ln x - \\frac{x}{3}$ croît sur $]0, 3]$ et décroît sur $[3, +\\infty[$, car $g'(x) = \\frac{1}{x} - \\frac{1}{3}$.",
+      "$g(3) = \\ln 3 - 1 > 0$, et $g \\to -\\infty$ en $0$ et en $+\\infty$ : deux solutions."
+    ]
+  },
+  {
+    "id": "qcm-math-12-11",
+    "difficulty": "Application directe",
+    "question": "Quel est le domaine de définition de $f(x) = \\arcsin(2x - 1)$ ?",
+    "options": [
+      "$[0, 1]$",
+      "$[-1, 1]$",
+      "$\\left[-\\dfrac{1}{2}, \\dfrac{1}{2}\\right]$",
+      "$\\mathbb{R}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\arcsin$ est définie sur $[-1, 1]$ : $-1 \\le 2x - 1 \\le 1 \\iff 0 \\le x \\le 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-12",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\cos(\\arcsin x)$ pour $x \\in [-1, 1]$ ?",
+    "options": [
+      "$\\sqrt{1 - x^2}$",
+      "$-\\sqrt{1 - x^2}$",
+      "$\\dfrac{1}{\\sqrt{1 - x^2}}$",
+      "$1 - x$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\cos^2(\\arcsin x) = 1 - \\sin^2(\\arcsin x) = 1 - x^2$.",
+      "$\\arcsin x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, donc le cosinus est positif."
+    ]
+  }
+]

@@ -26,7 +26,7 @@ Un système asservi standard s'organise autour des constituants suivants :
 <SchemaPlaceholder 
   src="/images/sii/structure-systeme-asservi.png" 
   alt="Schéma-blocs canonique d'un système asservi avec consigne, comparateur, correcteur, actionneur, perturbation en entrée de processus, sortie et capteur en chaîne de retour"
-  caption="Figure 1.1 : Architecture fonctionnelle d'un système asservi avec chaîne directe et chaîne de retour."
+  caption="Figure 1.1 — Architecture fonctionnelle d'un système asservi avec chaîne directe et chaîne de retour."
 />
 
 <WarningBox title="Homogénéité et modes de fonctionnement (Poursuite vs Régulation)">
@@ -40,7 +40,7 @@ Un système asservi standard s'organise autour des constituants suivants :
 ## 2. Modélisation des SLCI et Transformée de Laplace
 
 ### Hypothèses SLCI et formalisme de Laplace
-Un système est dit **SLCI** s'il vérifie trois propriétés :
+Un système est dit **SLCI** s'il vérifie quatre propriétés :
 1. **Linéarité** : Il obéit au principe de superposition et de proportionnalité (modélisable par une équation différentielle linéaire).
 2. **Continuité** : Les signaux d'entrée et de sortie sont des fonctions continues du temps (par opposition aux systèmes échantillonnés).
 3. **Invariance** : Les paramètres physiques du modèle ne vieillissent pas et restent constants au cours du temps (équation différentielle à coefficients constants).
@@ -48,7 +48,7 @@ Un système est dit **SLCI** s'il vérifie trois propriétés :
 
 En supposant les **conditions initiales nulles** ($f(0^-) = 0, \dot{f}(0^-) = 0, \dots$), la transformée de Laplace associe à tout signal temporel causal $f(t)$ une fonction $F(p)$ de la variable complexe $p$.
 
-<CriticalFormula title="Propriétés du calcul symbolique et Signaux canoniques exigibles">
+<CriticalFormula title="Propriétés du calcul symbolique et signaux de référence">
 Le programme ATS limite strictement l'usage de la transformée de Laplace aux opérateurs de dérivation et d'intégration (conditions initiales nulles) ainsi qu'aux signaux canoniques d'entrée :
 * **Dérivation temporelle** : $\mathcal{L}\left[\frac{\mathrm{d}f(t)}{\mathrm{d}t}\right] = p\,F(p)$ et $\mathcal{L}\left[\frac{\mathrm{d}^2f(t)}{\mathrm{d}t^2}\right] = p^2\,F(p)$.
 * **Intégration temporelle** : $\mathcal{L}\left[\int_0^t f(\tau)\,\mathrm{d}\tau\right] = \frac{1}{p}\,F(p)$.
@@ -96,7 +96,7 @@ Le calcul explicite des transformées de Laplace inverses est **hors programme**
 Modélisé par l'équation différentielle $\tau \frac{\mathrm{d}s(t)}{\mathrm{d}t} + s(t) = K\,e(t)$ (avec $\tau > 0$ la **constante de temps** en secondes et $K$ le **gain statique**), sa fonction de transfert canonique est :
 $$H(p) = \frac{K}{1 + \tau\,p}$$
 
-<CriticalFormula title="Réponse indicielle d'un système du 1er ordre (Exigible)">
+<CriticalFormula title="Réponse indicielle d'un système du 1er ordre">
 Soumis à un échelon d'amplitude $E_0$, la réponse temporelle $s(t)$ (pour $t \ge 0$) s'écrit :
 $$s(t) = K\,E_0\left(1 - e^{-\frac{t}{\tau}}\right)$$
 * Valeur finale asymptotique : $s_\infty = K\,E_0$.
@@ -118,7 +118,7 @@ Pour une entrée échelon, la tangente à l'origine est toujours horizontale ($\
 <SchemaPlaceholder 
   src="/images/sii/reponses-indicielles-ordre-1-2.png" 
   alt="Courbes comparées des réponses indicielles : ordre 1 (tangente non nulle à l'origine) et ordre 2 selon xi < 1 (oscillations et dépassement D1) et xi >= 1 (apériodique à tangente horizontale)"
-  caption="Figure 1.2 : Allures des réponses indicielles d'un système d'ordre 1 et d'ordre 2 selon le facteur d'amortissement."
+  caption="Figure 1.2 — Allures des réponses indicielles d'un système d'ordre 1 et d'ordre 2 selon le facteur d'amortissement."
 />
 
 ---
@@ -142,7 +142,74 @@ Pour un système à retour unitaire dont la $\text{FTBO}(p)$ a pour gain $K_{\te
 * Si **$\alpha \ge 1$** (au moins un intégrateur $\frac{1}{p}$ dans la chaîne directe) : **$\varepsilon_\infty = 0$** (le système est parfaitement précis pour une entrée en échelon).
 </CriticalFormula>
 
-> **Sensibilité aux perturbations :** Pour annuler l'effet en régime permanent d'une perturbation constante (en échelon), l'intégrateur $\frac{1}{p}$ (apporté par exemple par un **correcteur Proportionnel-Intégral PI** de fonction $C(p) = K_p\left(1 + \frac{1}{T_i p}\right)$) doit impérativement être placé **en amont** du point d'injection de la perturbation dans la chaîne directe.
+> **Sensibilité aux perturbations :** Pour annuler l'effet en régime permanent d'une perturbation constante (en échelon), l'intégrateur $\frac{1}{p}$ (apporté par exemple par un **correcteur Proportionnel-Intégral PI** de fonction $C(p) = K_p\left(1 + \frac{1}{T_i p}\right)$) doit être placé **en amont** du point d'injection de la perturbation dans la chaîne directe.
 
 ### C. La Rapidité
 La rapidité est évaluée dans le domaine temporel par le **temps de réponse à $5\,\%$ ($t_{r5\%}$)**, défini comme la durée nécessaire pour que la réponse indicielle entre et reste définitivement dans la bande de $\pm 5\,\%$ autour de sa valeur finale $s_\infty$ ($0{,}95\,s_\infty \le s(t) \le 1{,}05\,s_\infty$). Dans le domaine fréquentiel, la rapidité est liée à la largeur de la **bande passante** : plus la pulsation de coupure est élevée, plus le système est rapide.
+
+<SchemaPlaceholder src="/images/sii/correction-p-pi.svg" alt="Réponses à un échelon avec correcteurs P et PI" caption="Figure 1.3 — Un gain plus grand réduit l'erreur statique sans l'annuler. L'action intégrale l'annule." />
+
+---
+
+## 6. Réponse fréquentielle et diagrammes de Bode
+
+En régime sinusoïdal, on remplace $p$ par $j\omega$. Si $e(t) = E_0\sin(\omega t)$, la sortie en régime permanent est $s(t) = S_0\sin(\omega t + \varphi)$ avec :
+
+$$G_{\text{dB}}(\omega) = 20\log|H(j\omega)| = 20\log\frac{S_0}{E_0} \quad ; \quad \varphi(\omega) = \arg H(j\omega)$$
+
+Le **diagramme de Bode** est formé de deux courbes, le gain (dB) et la phase (degrés), avec $\omega$ en échelle logarithmique.
+
+<CriticalFormula title="À connaître absolument — Tracés asymptotiques">
+| Fonction | Gain asymptotique | Phase asymptotique |
+| :--- | :--- | :--- |
+| $K$ | droite horizontale à $20\log K$ | $0^\circ$ |
+| $\frac{K}{p}$ | pente $-20$ dB/décade, coupe $0$ dB en $\omega = K$ | $-90^\circ$ |
+| $\frac{K}{1+\tau p}$ | $20\log K$, puis $-20$ dB/décade après $\frac{1}{\tau}$ | $0^\circ$, puis $-90^\circ$ |
+| Ordre 2 | $20\log K$, puis $-40$ dB/décade après $\omega_0$ | $0^\circ$, puis $-180^\circ$ |
+</CriticalFormula>
+
+* Ordre 1, en $\omega = \frac{1}{\tau}$ : le gain réel est $3$ dB sous l'asymptote et la phase vaut $-45^\circ$.
+* Ordre 2, en $\omega_0$ : la phase vaut $-90^\circ$. Il y a une résonance si $\xi < \frac{\sqrt{2}}{2} \approx 0{,}7$.
+* Pour un **produit** de fonctions, les gains en dB **s'ajoutent** et les phases aussi.
+
+Repères : $\times 10$ donne $+20$ dB, $\times 2$ donne environ $+6$ dB, $\div\sqrt{2}$ donne $-3$ dB.
+
+**À essayer :** le [simulateur de Bode](/simulateur-bode) trace les courbes réelles et les asymptotes pour les ordres 1 et 2.
+
+### Retard pur
+Un retard $T_r$ (transport, calcul, communication) a pour fonction de transfert $e^{-T_rp}$. Son gain vaut $1$ ($0$ dB) et sa phase $-\omega T_r$ (en radians), soit $-57{,}3\,\omega T_r$ en degrés. Il ne change pas le gain, mais fait **chuter la phase** : il réduit la marge de phase et peut rendre le système instable.
+
+---
+
+## 7. Marges de stabilité et réglage d'un correcteur
+
+<SchemaPlaceholder src="/images/sii/marges-de-stabilite.svg" alt="Diagramme de Bode de la boucle ouverte avec les marges de gain et de phase" caption="Figure 1.4 — Lire les marges sur le diagramme de Bode de la boucle ouverte." />
+
+<CriticalFormula title="Méthode — Lire les marges sur le Bode de la FTBO">
+* **Marge de phase** : on cherche $\omega_{0\text{dB}}$, où le gain vaut $0$ dB. $M_\varphi = 180^\circ + \varphi(\omega_{0\text{dB}})$.
+* **Marge de gain** : on cherche $\omega_{-180}$, où la phase vaut $-180^\circ$. $M_G = -G_{\text{dB}}(\omega_{-180})$.
+
+Le système est stable en boucle fermée si les deux marges sont positives (cas usuels, critère du revers). On demande souvent $M_\varphi \ge 45^\circ$ et $M_G \ge 10$ dB.
+</CriticalFormula>
+
+### Correcteur proportionnel (P)
+$C(p) = K_p$ : la courbe de gain monte de $20\log K_p$, la phase ne change pas.
+
+**Réglage pour une marge de phase imposée :**
+1. sur la courbe de phase, on lit la pulsation $\omega_1$ où $\varphi = -180^\circ + M_\varphi$ ;
+2. on lit le gain non corrigé $G_1 = G_{\text{dB}}(\omega_1)$ ;
+3. on choisit $20\log K_p = -G_1$, soit $K_p = 10^{-G_1/20}$.
+
+Augmenter $K_p$ améliore la rapidité et la précision, mais réduit les marges.
+
+### Correcteur proportionnel intégral (PI)
+
+$$C(p) = K_p\left(1 + \frac{1}{T_i\,p}\right) = K_p\,\frac{1 + T_i\,p}{T_i\,p}$$
+
+Il ajoute un intégrateur : l'erreur statique est **nulle** pour un échelon. En contrepartie, il ajoute jusqu'à $-90^\circ$ de phase aux basses pulsations.
+
+**Réglage usuel :**
+1. on choisit $T_i$ égal à la constante de temps dominante du processus : le numérateur $1 + T_ip$ se simplifie avec le dénominateur (compensation de pôle) ;
+2. on règle ensuite $K_p$ pour obtenir la marge de phase ou la rapidité demandée.
+
+**Exemple.** Processus $H(p) = \frac{2}{1 + 0{,}5p}$, retour unitaire. Avec $T_i = 0{,}5$ s : $\text{FTBO} = \frac{2K_p}{0{,}5\,p} = \frac{4K_p}{p}$ et $\text{FTBF} = \frac{1}{1 + \frac{p}{4K_p}}$. C'est un premier ordre de gain $1$ (erreur statique nulle) et de constante de temps $\frac{1}{4K_p}$. Pour $t_{r5\%} = 0{,}3$ s, il faut $\frac{3}{4K_p} = 0{,}3$, donc $K_p = 2{,}5$.

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "fc-sii-06-01",
+    "category": "Formule Critique",
+    "front": "Théorèmes de De Morgan",
+    "back": "La barre change le ET en OU, et le OU en ET.",
+    "formula": "$\\overline{a \\cdot b} = \\overline{a} + \\overline{b}$ et $\\overline{a + b} = \\overline{a} \\cdot \\overline{b}$"
+  },
+  {
+    "id": "fc-sii-06-02",
+    "category": "Formule Critique",
+    "front": "OU exclusif",
+    "back": "Vaut $1$ si les deux entrées sont différentes.",
+    "formula": "$a \\oplus b = \\overline{a}b + a\\overline{b}$"
+  },
+  {
+    "id": "fc-sii-06-03",
+    "category": "Formule Critique",
+    "front": "Règles d'absorption",
+    "back": "Elles servent à simplifier.",
+    "formula": "$a + ab = a$ et $a + \\overline{a}b = a + b$"
+  },
+  {
+    "id": "fc-sii-06-04",
+    "category": "Définition",
+    "front": "Système combinatoire et système séquentiel",
+    "back": "Combinatoire : les sorties ne dépendent que des entrées présentes. Séquentiel : elles dépendent aussi de l'état passé."
+  },
+  {
+    "id": "fc-sii-06-05",
+    "category": "Méthode",
+    "front": "Comment passe-t-on d'une table de vérité à une équation ?",
+    "back": "Pour chaque ligne où la sortie vaut $1$, on écrit le produit des entrées, barrées si elles valent $0$. On additionne, puis on simplifie."
+  },
+  {
+    "id": "fc-sii-06-06",
+    "category": "Formule Critique",
+    "front": "Mémoire à arrêt prioritaire",
+    "back": "$m$ marche, $a$ arrêt, $X$ état.",
+    "formula": "$X = \\overline{a}\\,(m + X)$",
+    "tip": "Marche prioritaire : $X = m + \\overline{a}X$."
+  },
+  {
+    "id": "fc-sii-06-07",
+    "category": "Définition",
+    "front": "Que contient une transition d'un diagramme d'états ?",
+    "back": "Un événement, une condition de garde entre crochets et un effet après la barre oblique. Les trois sont facultatifs.",
+    "tip": "`événement [garde] / effet`"
+  },
+  {
+    "id": "fc-sii-06-08",
+    "category": "Définition",
+    "front": "`entry`, `do`, `exit`",
+    "back": "`entry` : action faite à l'entrée dans l'état. `do` : activité pendant l'état, qui s'arrête si l'on en sort. `exit` : action faite à la sortie."
+  },
+  {
+    "id": "fc-sii-06-09",
+    "category": "Définition",
+    "front": "`after(d)` et `when(c)`",
+    "back": "`after(d)` : événement produit quand l'état est actif depuis la durée $d$. `when(c)` : événement produit quand la condition $c$ devient vraie."
+  },
+  {
+    "id": "fc-sii-06-10",
+    "category": "Piège Classique",
+    "front": "À quel moment la garde est-elle évaluée ?",
+    "back": "Au moment où l'événement se produit. Si elle est fausse à cet instant, l'événement est perdu."
+  },
+  {
+    "id": "fc-sii-06-11",
+    "category": "Définition",
+    "front": "État composite",
+    "back": "État qui contient un sous-diagramme. Une transition partant de son bord est franchie quel que soit le sous-état actif.",
+    "tip": "Utile pour un arrêt d'urgence."
+  },
+  {
+    "id": "fc-sii-06-12",
+    "category": "Définition",
+    "front": "Front montant et front descendant",
+    "back": "Front montant $\\uparrow a$ : passage de $0$ à $1$. Front descendant $\\downarrow a$ : passage de $1$ à $0$."
+  },
+  {
+    "id": "fc-sii-06-13",
+    "category": "Méthode",
+    "front": "Comment complète-t-on un chronogramme ?",
+    "back": "On avance de front en front. À chaque front, on note l'état actif, on cherche la transition franchissable, puis on trace les sorties du nouvel état."
+  },
+  {
+    "id": "fc-sii-06-14",
+    "category": "Méthode",
+    "front": "Comment programme-t-on un diagramme d'états ?",
+    "back": "Une variable garde l'état. À chaque passage dans la boucle, on teste seulement les transitions qui partent de cet état."
+  },
+  {
+    "id": "fc-sii-06-15",
+    "category": "Définition",
+    "front": "Portes NAND et NOR",
+    "back": "NAND : $\\overline{a \\cdot b}$. NOR : $\\overline{a + b}$. Chacune suffit à fabriquer toutes les autres.",
+    "tip": "Exemple : $\\overline{a} = \\overline{a \\cdot a}$."
+  }
+]

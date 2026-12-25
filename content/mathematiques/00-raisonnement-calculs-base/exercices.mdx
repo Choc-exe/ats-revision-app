@@ -1,0 +1,71 @@
+## Exercice 1 — Récurrence
+
+Montrer que pour tout $n \ge 1$ : $\displaystyle\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$.
+
+<DsSolution title="Corrigé">
+
+**Initialisation.** Pour $n = 1$ : $1^2 = 1$ et $\frac{1 \times 2 \times 3}{6} = 1$. La formule est vraie.
+
+**Hérédité.** Soit $n \ge 1$. On suppose la formule vraie au rang $n$. Alors :
+
+$$\sum_{k=1}^{n+1} k^2 = \frac{n(n+1)(2n+1)}{6} + (n+1)^2 = \frac{(n+1)\big(n(2n+1) + 6(n+1)\big)}{6} = \frac{(n+1)(2n^2+7n+6)}{6}$$
+
+Or $2n^2 + 7n + 6 = (n+2)(2n+3)$. On obtient $\frac{(n+1)(n+2)(2n+3)}{6}$ : la formule est vraie au rang $n+1$.
+
+**Conclusion.** La formule est vraie pour tout $n \ge 1$.
+
+</DsSolution>
+
+## Exercice 2 — Inéquations
+
+Résoudre dans $\mathbb{R}$ :
+1. $|x + 2| > 3$
+2. $\dfrac{2x - 1}{x + 3} \le 1$
+3. $\sqrt{x + 6} \ge x$
+
+<DsSolution title="Corrigé">
+
+1. $|x+2| > 3 \iff x + 2 < -3$ ou $x + 2 > 3$. Donc $S = ]-\infty, -5[ \cup ]1, +\infty[$.
+
+2. Pour $x \neq -3$ : $\frac{2x-1}{x+3} - 1 = \frac{x - 4}{x + 3}$. Ce quotient est négatif ou nul pour $-3 < x \le 4$. Donc $S = ]-3, 4]$.
+
+3. Il faut $x \ge -6$.
+   * Si $-6 \le x \le 0$, la racine est positive et $x$ négatif ou nul : l'inégalité est vraie.
+   * Si $x > 0$, les deux membres sont positifs, on élève au carré : $x + 6 \ge x^2 \iff x^2 - x - 6 \le 0 \iff -2 \le x \le 3$.
+
+   Donc $S = [-6, 3]$.
+
+</DsSolution>
+
+## Exercice 3 — Sommes
+
+Calculer, en fonction de $n \in \mathbb{N}^*$ :
+1. $\displaystyle\sum_{k=1}^{n} (4k - 1)$
+2. $\displaystyle\sum_{k=0}^{n} \frac{3^k}{2^{k}}$
+3. $\displaystyle\sum_{k=1}^{n} \ln\left(1 + \frac{1}{k}\right)$
+
+<DsSolution title="Corrigé">
+
+1. Par linéarité : $4 \times \frac{n(n+1)}{2} - n = 2n^2 + n = n(2n+1)$.
+
+2. Somme géométrique de raison $\frac{3}{2}$ : $\dfrac{1 - (3/2)^{n+1}}{1 - 3/2} = 2\left(\left(\frac{3}{2}\right)^{n+1} - 1\right)$.
+
+3. $\ln\left(1 + \frac{1}{k}\right) = \ln(k+1) - \ln(k)$. La somme est télescopique : elle vaut $\ln(n+1) - \ln(1) = \ln(n+1)$.
+
+</DsSolution>
+
+## Exercice 4 — Équation trigonométrique
+
+Résoudre dans $\mathbb{R}$ l'équation $\cos(2x) + \cos(x) = 0$, puis donner les solutions dans $[0, 2\pi[$.
+
+<DsSolution title="Corrigé">
+
+**Première méthode.** $\cos(2x) = -\cos(x) = \cos(\pi - x)$. Donc, avec $k \in \mathbb{Z}$ :
+* $2x = \pi - x + 2k\pi$, soit $x = \frac{\pi}{3} + \frac{2k\pi}{3}$ ;
+* ou $2x = -\pi + x + 2k\pi$, soit $x = -\pi + 2k\pi$, déjà obtenu dans le premier cas avec $k = 1$ modulo 3.
+
+**Vérification.** Avec $c = \cos x$ : $2c^2 + c - 1 = 0$, donc $c = \frac{1}{2}$ ou $c = -1$.
+
+Dans $[0, 2\pi[$ : $x \in \left\{\frac{\pi}{3},\ \pi,\ \frac{5\pi}{3}\right\}$.
+
+</DsSolution>

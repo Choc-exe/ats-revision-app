@@ -8,7 +8,7 @@ description: "Nombres flottants, dérivation discrète par différence avant, in
 
 # Algorithmique numérique
 
-Ce chapitre applique les structures de la programmation impérative aux méthodes numériques utilisées en mathématiques, en physique-chimie et en sciences industrielles de l'ingénieur. Toute utilisation de la bibliothèque `numpy` est strictement hors programme : seules les listes standards de taille fixe construites avec `append` sont autorisées.
+Ce chapitre applique les structures de la programmation impérative aux méthodes numériques utilisées en mathématiques, en physique-chimie et en sciences industrielles de l'ingénieur. La bibliothèque `numpy` est hors programme : on utilise des listes construites avec `append`.
 
 ---
 
@@ -19,8 +19,8 @@ En machine, les nombres réels sont représentés par le type `float` (nombres e
 
 Ainsi, l'évaluation de `0.1 + 0.2` en Python donne `0.30000000000000004` et non `0.3`.
 
-<WarningBox title="Règle d'or : Ne jamais utiliser == entre deux flottants">
-À cause des erreurs d'arrondi en virgule flottante, le test d'égalité directe `a == b` entre deux variables de type `float` est proscrit. Pour comparer deux flottants $a$ et $b$ à une précision $\varepsilon > 0$ donnée (par exemple $\varepsilon = 10^{-9}$), on teste systématiquement si l'écart absolu $\vert{}a - b\vert{}$ est inférieur à $\varepsilon$ :
+<WarningBox title="Piège classique — Ne pas utiliser == entre deux flottants">
+À cause des erreurs d'arrondi en virgule flottante, le test d'égalité directe `a == b` entre deux variables de type `float` donne souvent un mauvais résultat. Pour comparer deux flottants $a$ et $b$ à une précision $\varepsilon > 0$ donnée (par exemple $\varepsilon = 10^{-9}$), on teste si l'écart absolu $\vert{}a - b\vert{}$ est inférieur à $\varepsilon$ :
 </WarningBox>
 
 ```python
@@ -56,8 +56,8 @@ def tabuler_fonction(f, a, b, n):
 ```
 
 ### Calcul de la dérivée discrète (Convention par différence avant)
-<CriticalFormula title="Convention officielle ATS : Dérivée discrète par différence avant">
-Par convention stricte du programme officiel, le calcul de la dérivée discrète s'effectue **par différence avant** (taux d'accroissement à droite) :
+<CriticalFormula title="À connaître absolument — Dérivée discrète">
+Le programme utilise la **différence avant** (taux d'accroissement vers la droite) :
 * **Pour une fonction Python `f` avec un pas $h > 0$** :
 $$f'(x) \approx \frac{f(x + h) - f(x)}{h}$$
 * **Pour une fonction tabulée `(X, Y)` de taille $n$** : le tableau des dérivées `dY` possède une taille **$n - 1$** (car le dernier point d'indice $n-1$ n'a pas de successeur) :
@@ -86,7 +86,7 @@ def derivee_tabulee(X, Y):
 
 Pour approcher numériquement l'intégrale $I = \int_a^b f(x)\,\mathrm{d}x$ (interprétée géométriquement comme l'aire algébrique sous la courbe), on subdivise le segment $[a, b]$ en $n$ sous-intervalles de largeur constante $h = \frac{b - a}{n}$.
 
-<SchemaPlaceholder alt="Comparaison géométrique de l'approximation de l'aire sous une courbe par des rectangles à gauche et par des trapèzes reliant deux points successifs" caption="Figure 2.1 : Approximation d'une intégrale sur [a, b] par la méthode des rectangles et la méthode des trapèzes." src="/images/informatique/integration-rectangles-trapezes.png"/>
+<SchemaPlaceholder alt="Comparaison géométrique de l'approximation de l'aire sous une courbe par des rectangles à gauche et par des trapèzes reliant deux points successifs" caption="Figure 2.1 — Approximation d'une intégrale sur [a, b] par la méthode des rectangles et la méthode des trapèzes." src="/images/informatique/integration-rectangles-trapezes.png"/>
 
 <CriticalFormula title="Méthode des Rectangles et Méthode des Trapèzes">
 Sur une subdivision régulière de $n$ sous-intervalles de pas $h = \frac{b - a}{n}$ avec $x_i = a + i\,h$ :
@@ -187,7 +187,7 @@ def newton(f, df, x0, eps):
 
 ---
 
-## 5. Complément transversal : Méthode d'Euler explicite
+## 5. Méthode d'Euler
 
 En Physique-Chimie (statique des fluides, mécanique avec frottement non linéaire) et en Mathématiques (équations différentielles), la **méthode d'Euler** utilise l'approximation de la dérivée par différence avant $\frac{y(t+h) - y(t)}{h} \approx F(t, y(t))$ pour résoudre numériquement le problème de Cauchy $y'(t) = F(t, y(t))$ avec $y(t_0) = y_0$ :
 

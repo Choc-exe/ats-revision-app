@@ -80,7 +80,7 @@ Une matrice carrée $A \in \mathcal{M}_n(\mathbb{K})$ est dite **inversible** s'
   2. Pour toute colonne $B \in \mathcal{M}_{n,1}(\mathbb{K})$, le système $A\,X = B$ admet une unique solution ($X = A^{-1}B$).
   3. Le nombre de pivots de $A$ après échelonnement est égal à $n$.
 * **Inverse d'un produit** : Si $A, B \in GL_n(\mathbb{K})$, alors $A\,B$ est inversible et **$(A\,B)^{-1} = B^{-1}\,A^{-1}$** (inversion de l'ordre).
-* **Méthode pratique de calcul de $A^{-1}$** : On résout le système $A\,X = Y$ (en exprimant $X$ en fonction de $Y$ pour lire $X = A^{-1}Y$) ou l'on applique l'algorithme de Gauss-Jordan sur la matrice augmentée $(A \mid I_n)$ jusqu'à obtenir $(I_n \mid A^{-1})$ (la notion de comatrice est non exigible).
+* **Méthode pratique de calcul de $A^{-1}$** : On résout le système $A\,X = Y$ (en exprimant $X$ en fonction de $Y$ pour lire $X = A^{-1}Y$) ou l'on applique l'algorithme de Gauss-Jordan sur la matrice augmentée $(A \mid I_n)$ jusqu'à obtenir $(I_n \mid A^{-1})$ (la comatrice est hors programme).
 </CriticalFormula>
 
 ### Application linéaire canoniquement associée : Noyau et Image d'une matrice

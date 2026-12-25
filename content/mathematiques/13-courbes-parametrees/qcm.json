@@ -1,0 +1,194 @@
+[
+  {
+    "id": "qcm-math-13-01",
+    "difficulty": "Application directe",
+    "question": "Soit $\\vec{f}(t) = (t^2, e^{3t})$. Que vaut $\\vec{f}\\,'(t)$ ?",
+    "options": [
+      "$(2t, 3e^{3t})$",
+      "$(2t, e^{3t})$",
+      "$(t, 3e^{3t})$",
+      "$2t + 3e^{3t}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On dérive coordonnée par coordonnée : $(t^2)' = 2t$ et $(e^{3t})' = 3e^{3t}$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-02",
+    "difficulty": "Application directe",
+    "question": "Que représente $\\vec{f}\\,'(t_0)$, s'il n'est pas nul ?",
+    "options": [
+      "Un vecteur directeur de la tangente en $M(t_0)$",
+      "Un vecteur normal à la courbe en $M(t_0)$",
+      "La distance de $M(t_0)$ à l'origine",
+      "Le rayon de courbure en $M(t_0)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La tangente est la limite des droites $(M(t_0)M(t))$, dirigées par $\\frac{\\vec{f}(t) - \\vec{f}(t_0)}{t - t_0}$.",
+      "En cinématique, c'est le vecteur vitesse."
+    ]
+  },
+  {
+    "id": "qcm-math-13-03",
+    "difficulty": "Calculatoire",
+    "question": "Pour $x(t) = t^2 - 1$, $y(t) = t^3 - 3t$, en quels points la tangente est-elle horizontale ?",
+    "options": [
+      "Aux points de paramètres $t = 1$ et $t = -1$",
+      "Au point de paramètre $t = 0$",
+      "Aux points de paramètres $t = 0$ et $t = \\sqrt{3}$",
+      "En aucun point"
+    ],
+    "correct": 0,
+    "steps": [
+      "Tangente horizontale : $y'(t) = 0$ et $x'(t) \\neq 0$.",
+      "$y'(t) = 3t^2 - 3 = 0$ pour $t = \\pm 1$, et $x'(\\pm 1) = \\pm 2 \\neq 0$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-04",
+    "difficulty": "Calculatoire",
+    "question": "Pour la même courbe $x(t) = t^2 - 1$, $y(t) = t^3 - 3t$, quel est le point double ?",
+    "options": [
+      "$(2, 0)$, pour $t = \\sqrt{3}$ et $t = -\\sqrt{3}$",
+      "$(-1, 0)$, pour $t = 0$",
+      "$(0, -2)$, pour $t = 1$ et $t = -1$",
+      "La courbe n'a pas de point double"
+    ],
+    "correct": 0,
+    "steps": [
+      "On cherche $t_1 \\neq t_2$ avec $x(t_1) = x(t_2)$ : $t_1^2 = t_2^2$, donc $t_2 = -t_1$.",
+      "$y(t_1) = y(-t_1) = -y(t_1)$ donne $y(t_1) = 0$ : $t_1 = \\pm\\sqrt{3}$ (la valeur $0$ donne $t_1 = t_2$). Le point est $(2, 0)$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-05",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la pente de la tangente à $x(t) = \\cos t$, $y(t) = \\sin t$ en $t = \\dfrac{\\pi}{4}$ ?",
+    "options": [
+      "$-1$",
+      "$1$",
+      "$0$",
+      "$\\sqrt{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Pente : $\\frac{y'(t)}{x'(t)} = \\frac{\\cos t}{-\\sin t}$.",
+      "En $\\frac{\\pi}{4}$ : $-1$. La tangente au cercle est perpendiculaire au rayon."
+    ],
+    "keyFormula": "m = \\frac{y'(t_0)}{x'(t_0)}"
+  },
+  {
+    "id": "qcm-math-13-06",
+    "difficulty": "Application directe",
+    "question": "Quelle courbe est décrite par $x(t) = 3\\cos t$, $y(t) = 2\\sin t$ avec $t \\in [0, 2\\pi]$ ?",
+    "options": [
+      "Une ellipse de demi-axes $3$ et $2$",
+      "Un cercle de rayon $3$",
+      "Une parabole",
+      "Une ellipse de demi-axes $\\sqrt{3}$ et $\\sqrt{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{x^2}{9} + \\frac{y^2}{4} = \\cos^2 t + \\sin^2 t = 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-07",
+    "difficulty": "Type Concours",
+    "question": "Si $x(-t) = x(t)$ et $y(-t) = -y(t)$, la courbe est symétrique par rapport :",
+    "options": [
+      "à l'axe $(Ox)$",
+      "à l'axe $(Oy)$",
+      "à l'origine $O$",
+      "à la droite $y = x$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$M(t)$ a pour coordonnées $(x, y)$ et $M(-t)$ a pour coordonnées $(x, -y)$ : on passe de l'un à l'autre par symétrie par rapport à $(Ox)$.",
+      "On étudie donc la courbe pour $t \\ge 0$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-08",
+    "difficulty": "Type Concours",
+    "question": "Un point a une vitesse de norme constante. Que peut-on dire de son accélération ?",
+    "options": [
+      "Elle est nulle ou perpendiculaire à la vitesse",
+      "Elle est toujours nulle",
+      "Elle est colinéaire à la vitesse",
+      "Elle est constante"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\|\\vec{v}\\|^2 = \\vec{v}\\cdot\\vec{v}$ est constant. On dérive : $2\\,\\vec{v}\\cdot\\vec{a} = 0$.",
+      "Exemple : le mouvement circulaire uniforme, où $\\vec{a}$ est dirigée vers le centre."
+    ],
+    "keyFormula": "(\\vec{f}\\cdot\\vec{g})' = \\vec{f}\\,'\\cdot\\vec{g} + \\vec{f}\\cdot\\vec{g}\\,'"
+  },
+  {
+    "id": "qcm-math-13-09",
+    "difficulty": "Type Concours",
+    "question": "En un point stationnaire $M(t_0)$, comment trouve-t-on la tangente ?",
+    "options": [
+      "On prend le premier vecteur dérivé non nul en $t_0$",
+      "Il n'y a jamais de tangente en un tel point",
+      "On prend la droite passant par $O$ et $M(t_0)$",
+      "On prend un vecteur normal à $\\vec{f}\\,'(t_0)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\vec{f}\\,'(t_0) = \\vec{0}$, mais la formule de Taylor-Young montre que le premier vecteur dérivé non nul dirige la tangente.",
+      "On peut aussi calculer la limite de $\\frac{y(t) - y(t_0)}{x(t) - x(t_0)}$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-10",
+    "difficulty": "Calculatoire",
+    "question": "Pour $x(t) = t^2$, $y(t) = t^3$, quelle est la tangente en $t = 0$ ?",
+    "options": [
+      "L'axe $(Ox)$",
+      "L'axe $(Oy)$",
+      "La droite $y = x$",
+      "Il n'y en a pas"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\vec{f}\\,'(0) = (0, 0)$ : point stationnaire. $\\vec{f}\\,''(0) = (2, 0) \\neq \\vec{0}$ dirige la tangente : c'est $(Ox)$.",
+      "$x \\ge 0$ et $y$ change de signe : la courbe forme un point de rebroussement."
+    ]
+  },
+  {
+    "id": "qcm-math-13-11",
+    "difficulty": "Calculatoire",
+    "question": "Sur quel intervalle suffit-il d'étudier $x(t) = \\cos^3 t$, $y(t) = \\sin^3 t$ pour obtenir toute la courbe par symétries ?",
+    "options": [
+      "$\\left[0, \\dfrac{\\pi}{4}\\right]$",
+      "$[0, \\pi]$",
+      "$[0, 2\\pi]$",
+      "$\\left[0, \\dfrac{\\pi}{2}\\right]$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Période $2\\pi$, puis $t \\to -t$ (symétrie par rapport à $(Ox)$), puis $t \\to \\pi - t$ (symétrie par rapport à $(Oy)$) : il reste $\\left[0, \\frac{\\pi}{2}\\right]$.",
+      "$t \\to \\frac{\\pi}{2} - t$ échange $x$ et $y$ (symétrie par rapport à $y = x$) : il reste $\\left[0, \\frac{\\pi}{4}\\right]$."
+    ]
+  },
+  {
+    "id": "qcm-math-13-12",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la longueur du vecteur vitesse de $x(t) = 2\\cos(3t)$, $y(t) = 2\\sin(3t)$ ?",
+    "options": [
+      "$6$",
+      "$2$",
+      "$3$",
+      "$6t$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\vec{v} = (-6\\sin 3t,\\ 6\\cos 3t)$.",
+      "$\\|\\vec{v}\\| = 6\\sqrt{\\sin^2 3t + \\cos^2 3t} = 6$ : c'est $R\\,\\omega = 2 \\times 3$."
+    ]
+  }
+]

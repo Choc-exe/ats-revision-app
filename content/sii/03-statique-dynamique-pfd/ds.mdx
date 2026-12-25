@@ -1,0 +1,49 @@
+---
+title: "Devoir — Monte-charge"
+duration: "1h30"
+points: 20
+---
+
+Une cabine de masse $M = 400\ \text{kg}$ est reliée par un câble à un contrepoids de masse $M_c = 300\ \text{kg}$. Le câble passe sans glisser sur une poulie motrice de rayon $R = 0{,}20\ \text{m}$. On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$ et on néglige la masse du câble.
+
+## Partie I — Statique (6 points)
+
+1. **(2 pts)** À l'arrêt, calculer la tension du câble de chaque côté de la poulie.
+2. **(2 pts)** Quel couple le frein doit-il exercer sur la poulie pour maintenir la cabine ?
+3. **(2 pts)** Quel est l'intérêt du contrepoids ?
+
+<DsSolution title="Corrigé de la partie I" points="6 pts">
+
+1. Cabine isolée : $T_1 = Mg = 4000\ \text{N}$. Contrepoids isolé : $T_2 = M_cg = 3000\ \text{N}$.
+2. Équilibre de la poulie : $C = (T_1 - T_2)R = 1000 \times 0{,}20 = 200\ \text{N}\cdot\text{m}$.
+3. Sans contrepoids, il faudrait $800\ \text{N}\cdot\text{m}$ : le contrepoids divise le couple par $4$ ici, donc la puissance du moteur en régime établi aussi.
+
+</DsSolution>
+
+## Partie II — Dynamique (8 points)
+
+La cabine monte. L'inertie de la poulie et du moteur ramenée à l'axe de la poulie est $J = 12\ \text{kg}\cdot\text{m}^2$. Le moteur exerce un couple $C_p$ sur la poulie. On néglige les frottements.
+
+1. **(3 pts)** Exprimer l'énergie cinétique de l'ensemble en fonction de la vitesse angulaire $\omega$ de la poulie. En déduire l'inertie équivalente et la calculer.
+2. **(3 pts)** Avec le théorème de l'énergie cinétique, établir l'équation du mouvement.
+3. **(2 pts)** On veut une accélération de la cabine de $1{,}0\ \text{m}\cdot\text{s}^{-2}$. Calculer $C_p$.
+
+<DsSolution title="Corrigé de la partie II" points="8 pts">
+
+1. $E_c = \frac{1}{2}J\omega^2 + \frac{1}{2}(M + M_c)R^2\omega^2$, donc $J_{eq} = J + (M + M_c)R^2 = 12 + 700 \times 0{,}04 = 40\ \text{kg}\cdot\text{m}^2$.
+2. Puissances extérieures : $C_p\omega$ (moteur), $-MgR\omega$ (cabine qui monte), $+M_cgR\omega$ (contrepoids qui descend). $\frac{\mathrm{d}E_c}{\mathrm{d}t} = J_{eq}\omega\frac{\mathrm{d}\omega}{\mathrm{d}t}$, donc $J_{eq}\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_p - (M - M_c)gR$.
+3. $\frac{\mathrm{d}\omega}{\mathrm{d}t} = \frac{1{,}0}{0{,}20} = 5{,}0\ \text{rad}\cdot\text{s}^{-2}$. $C_p = 200 + 40 \times 5{,}0 = 400\ \text{N}\cdot\text{m}$.
+
+</DsSolution>
+
+## Partie III — Résistance du câble et de la poutre (6 points)
+
+1. **(3 pts)** Pendant l'accélération, calculer la tension maximale du câble. Sa section utile est de $80\ \text{mm}^2$. Calculer la contrainte et le coefficient de sécurité ($R_e = 1100\ \text{MPa}$).
+2. **(3 pts)** La poulie est portée par le milieu d'une poutre de longueur $1{,}2\ \text{m}$ sur deux appuis. L'ensemble exerce $10\ \text{kN}$ vers le bas. Le module de flexion de la poutre est $\frac{I}{v} = 60\ \text{cm}^3$. Calculer la contrainte maximale.
+
+<DsSolution title="Corrigé de la partie III" points="6 pts">
+
+1. Cabine : $T_1 = M(g + a) = 400 \times 11 = 4400\ \text{N}$. $\sigma = \frac{4400}{80} = 55\ \text{MPa}$. Coefficient de sécurité : $\frac{1100}{55} = 20$. Une valeur élevée est normale pour un appareil de levage.
+2. $M_{\max} = \frac{FL}{4} = \frac{10\,000 \times 1{,}2}{4} = 3000\ \text{N}\cdot\text{m}$. $\sigma = \frac{M}{I/v} = \frac{3000}{60 \times 10^{-6}} = 50\ \text{MPa}$.
+
+</DsSolution>

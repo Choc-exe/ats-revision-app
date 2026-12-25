@@ -1,20 +1,10 @@
-"use client";
+import React from "react";
 
-import React, { useState } from "react";
-import { Image as ImageIcon } from "lucide-react";
-
-interface SchemaPlaceholderProps {
-  src: string;
-  alt: string;
-  caption?: string;
-}
-
-// Style appliqué aux textes SVG : crée un contour clair fin autour des lettres
-// pour qu'un trait passant dessous ne gêne jamais la lecture.
+/** Contour clair autour des lettres : un trait qui passe dessous ne gêne pas la lecture. */
 const labelStyle: React.CSSProperties = {
   paintOrder: "stroke",
   stroke: "#f8fafc",
-  strokeWidth: "4px",
+  strokeWidth: "3px",
   strokeLinecap: "round",
   strokeLinejoin: "round",
 };
@@ -24,7 +14,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 1. Physique Chap 1 : Base polaire / cylindrique
   // =========================================================================
   "/images/physique-chimie/base-polaire-cylindrique.png": (
-    <svg viewBox="0 0 620 260" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 260" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m1-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -85,7 +75,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 2. Physique Chap 1 : Puits d'énergie potentielle
   // =========================================================================
   "/images/physique-chimie/puits-energie-potentielle.png": (
-    <svg viewBox="0 0 650 285" className="w-full max-w-2xl h-auto overflow-visible">
+    <svg viewBox="0 0 650 285" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m2-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -196,7 +186,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 3. Maths Chap 1 : Racines n-ièmes de l'unité
   // =========================================================================
   "/images/mathematiques/racines-unite-cercle.png": (
-    <svg viewBox="0 0 600 260" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 600 260" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m3-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -247,7 +237,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 4. SII Chap 1 : Schéma-blocs d'un système asservi
   // =========================================================================
   "/images/sii/structure-systeme-asservi.png": (
-    <svg viewBox="0 0 640 220" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 640 220" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m4-sii" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -281,6 +271,10 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       <rect x="370" y="45" width="120" height="50" rx="6" fill="#f8fafc" stroke="#334155" strokeWidth="2" />
       <text x="430" y="70" textAnchor="middle" dominantBaseline="central" className="text-xs fill-slate-800 font-bold">Processus H(p)</text>
 
+      {/* Perturbation, ajoutée à l'entrée du processus */}
+      <line x1="430" y1="12" x2="430" y2="42" stroke="#334155" strokeWidth="2" markerEnd="url(#m4-sii)" />
+      <text x="440" y="20" style={labelStyle} className="text-xs fill-slate-800 font-bold">Perturbation</text>
+
       {/* Sortie S(p) */}
       <line x1="490" y1="70" x2="605" y2="70" stroke="#334155" strokeWidth="2" markerEnd="url(#m4-sii)" />
       <text x="575" y="56" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-800 font-bold">Sortie S(p)</text>
@@ -306,7 +300,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 5. SII Chap 1 : Réponses indicielles d'ordre 1 et 2
   // =========================================================================
   "/images/sii/reponses-indicielles-ordre-1-2.png": (
-    <svg viewBox="0 0 620 260" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 260" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m5-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -344,7 +338,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
         strokeWidth="2.5"
       />
       <circle cx="180" cy="140.5" r="3.5" fill="#334155" stroke="#fff" strokeWidth="1.2" />
-      <text x="360" y="138" style={labelStyle} className="text-xs fill-slate-800 font-bold">1er ordre (pente initiale 1/τ)</text>
+      <text x="360" y="138" style={labelStyle} className="text-xs fill-slate-800 font-bold">1er ordre (pente à l’origine s_∞/τ)</text>
 
       {/* Courbe 2nd ordre sous-amorti (oscille au-dessus et en dessous de s_∞, tangente horizontale en 0) */}
       <path
@@ -370,7 +364,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 6. Informatique Chap 2 : Intégration par rectangles et trapèzes
   // =========================================================================
   "/images/informatique/integration-rectangles-trapezes.png": (
-    <svg viewBox="0 0 680 265" className="w-full max-w-2xl h-auto overflow-visible">
+    <svg viewBox="0 0 680 265" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m6-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -453,7 +447,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 7. Physique Chap 2 : Machine cyclique ditherme
   // =========================================================================
   "/images/physique-chimie/machine-ditherme.png": (
-    <svg viewBox="0 0 620 250" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 250" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m7-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -493,7 +487,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       {/* Bandeau de synthèse bilan d'énergie */}
       <rect x="110" y="8" width="400" height="20" rx="4" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
       <text x="310" y="22" textAnchor="middle" className="text-[10px] fill-slate-700 font-bold">
-        1er Principe : W + Q_C + Q_F = 0   |   Carnot : η ≤ 1 − T_F / T_C
+        Moteur : W + Q_C + Q_F = 0   et   η = |W| / Q_C ≤ 1 − T_F / T_C
       </text>
     </svg>
   ),
@@ -502,7 +496,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 8. Physique Chap 3 : Résonance de courant RLC série
   // =========================================================================
   "/images/physique-chimie/resonance-courant-rlc.png": (
-    <svg viewBox="0 0 640 265" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 640 265" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m8-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -570,7 +564,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 9. Physique Chap 4 : Tube de courant / Effet Venturi
   // =========================================================================
   "/images/physique-chimie/tube-de-courant-venturi.png": (
-    <svg viewBox="0 0 640 240" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 640 240" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m9-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -619,7 +613,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 10. Physique Chap 5 : Paroi multicouche et résistances thermiques
   // =========================================================================
   "/images/physique-chimie/resistances-thermiques-serie.png": (
-    <svg viewBox="0 0 640 240" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 640 240" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m10-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -684,7 +678,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 11. Physique Chap 6 : Rails de Laplace
   // =========================================================================
   "/images/physique-chimie/rails-de-laplace.png": (
-    <svg viewBox="0 0 620 240" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 240" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m11-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -742,7 +736,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
 
       {/* Loi fondamentale */}
       <text x="340" y="232" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-800 font-bold">
-        f.é.m. induite : e = −dΦ/dt = −B · L · v(t)
+        Avec i compté de M vers N : e = −B·L·v, donc i &lt; 0. Les flèches bleues montrent le sens réel.
       </text>
     </svg>
   ),
@@ -751,7 +745,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 12. Physique Chap 7 : Trièdre direct OPPM (k, E, B)
   // =========================================================================
   "/images/physique-chimie/structure-oppm-triedre.png": (
-    <svg viewBox="0 0 620 250" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 250" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m12-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -796,11 +790,11 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       <text x="135" y="190" style={labelStyle} className="text-xs fill-slate-700 font-bold">B(x, t)</text>
 
       {/* Synthèse relation de structure */}
-      <rect x="250" y="20" width="310" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.2" />
-      <text x="405" y="36" textAnchor="middle" className="text-xs fill-red-600 font-bold">
+      <rect x="285" y="206" width="310" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.2" />
+      <text x="440" y="222" textAnchor="middle" className="text-xs fill-red-600 font-bold">
         Trièdre direct orthogonal (k, E, B)
       </text>
-      <text x="405" y="50" textAnchor="middle" className="text-[11px] fill-slate-700 font-semibold">
+      <text x="440" y="236" textAnchor="middle" className="text-[11px] fill-slate-700 font-semibold">
         B = (1/c) · u_x ∧ E   avec   E = c · B
       </text>
     </svg>
@@ -810,7 +804,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 13. Maths Chap 2 : Géométrie dans l'espace
   // =========================================================================
   "/images/mathematiques/geometrie-espace-plan-droite.png": (
-    <svg viewBox="0 0 620 250" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 250" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m13-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -849,7 +843,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       <circle cx="480" cy="157" r="4" fill="#2563eb" stroke="#fff" strokeWidth="1.5" />
       <text x="466" y="152" style={labelStyle} className="text-xs fill-slate-900 font-bold">A</text>
       <text x="535" y="114" style={labelStyle} className="text-xs fill-blue-600 font-bold">u</text>
-      <text x="570" y="68" style={labelStyle} className="text-xs fill-slate-800 font-bold">Droite D(A, u)</text>
+      <text x="560" y="62" textAnchor="end" style={labelStyle} className="text-xs fill-slate-800 font-bold">Droite D(A, u)</text>
 
       {/* Formule distance point-plan */}
       <rect x="70" y="215" width="480" height="26" rx="4" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
@@ -863,7 +857,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 14. SII Chap 2 : Fermeture géométrique Bielle-Manivelle
   // =========================================================================
   "/images/sii/fermeture-geometrique-bielle-manivelle.png": (
-    <svg viewBox="0 0 620 250" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 250" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m14-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -897,7 +891,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       {/* Labels des sommets */}
       <text x="105" y="145" style={labelStyle} className="text-xs fill-slate-900 font-extrabold">O</text>
       <text x="195" y="42" style={labelStyle} className="text-xs fill-red-600 font-extrabold">A (Manivelle R)</text>
-      <text x="435" y="138" style={labelStyle} className="text-xs fill-slate-900 font-extrabold">B (Piston x(t))</text>
+      <text x="455" y="138" style={labelStyle} className="text-xs fill-slate-900 font-extrabold">B (Piston, x(t))</text>
 
       {/* Angle theta à l'origine avec flèche */}
       <path d="M 160 150 A 40 40 0 0 0 150 118" fill="none" stroke="#dc2626" strokeWidth="1.5" markerEnd="url(#m14-red)" />
@@ -923,7 +917,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 15. SII Chap 3 : Coupure RDM et Torseur de cohésion
   // =========================================================================
   "/images/sii/rdm-coupure-torseur-cohesion.png": (
-    <svg viewBox="0 0 620 240" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 240" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m15-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -980,7 +974,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   // 16. SII Chap 4 : Modèle MCC (R-L-E) et 4 Quadrants
   // =========================================================================
   "/images/sii/modele-mcc-4-quadrants.png": (
-    <svg viewBox="0 0 620 240" className="w-full max-w-xl h-auto overflow-visible">
+    <svg viewBox="0 0 620 240" className="w-full h-auto overflow-visible">
       <defs>
         <marker id="m16-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
@@ -1015,7 +1009,7 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       {/* Flèche f.é.m. e(t) et relation (dégagés à droite du rotor pour éviter le fil vertical) */}
       <line x1="242" y1="135" x2="242" y2="92" stroke="#dc2626" strokeWidth="2" markerEnd="url(#m16-red)" />
       <text x="252" y="108" style={labelStyle} className="text-xs fill-red-600 font-bold">e(t)</text>
-      <text x="252" y="125" style={labelStyle} className="text-[11px] fill-red-700 font-bold">e = K_Φ · Ω</text>
+      
 
       {/* Connexions verticales du rotor */}
       <line x1="205" y1="45" x2="205" y2="87" stroke="#334155" strokeWidth="2" />
@@ -1033,21 +1027,21 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
       <text x="435" y="12" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-800 font-bold">Ω</text>
 
       {/* Labels des 4 Quadrants bien dégagés */}
-      <text x="495" y="70" textAnchor="middle" style={labelStyle} className="text-xs fill-red-600 font-extrabold">Q1 : Moteur (sens 1)</text>
-      <text x="495" y="86" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P = C·Ω &gt; 0</text>
+      <text x="502" y="70" textAnchor="middle" style={labelStyle} className="text-xs fill-red-600 font-extrabold">Q1 : Moteur (sens 1)</text>
+      <text x="502" y="86" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P = C·Ω &gt; 0</text>
 
-      <text x="370" y="70" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-700 font-bold">Q2 : Frein (génératrice)</text>
-      <text x="370" y="86" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P &lt; 0</text>
+      <text x="367" y="70" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-700 font-bold">Q2 : Frein (sens 1)</text>
+      <text x="367" y="86" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P &lt; 0</text>
 
-      <text x="370" y="155" textAnchor="middle" style={labelStyle} className="text-xs fill-red-600 font-extrabold">Q3 : Moteur (sens 2)</text>
-      <text x="370" y="171" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P &gt; 0</text>
+      <text x="367" y="155" textAnchor="middle" style={labelStyle} className="text-xs fill-red-600 font-extrabold">Q3 : Moteur (sens 2)</text>
+      <text x="367" y="171" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P &gt; 0</text>
 
-      <text x="495" y="155" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-700 font-bold">Q4 : Frein (sens 2)</text>
-      <text x="495" y="171" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P &lt; 0</text>
+      <text x="502" y="155" textAnchor="middle" style={labelStyle} className="text-xs fill-slate-700 font-bold">Q4 : Frein (sens 2)</text>
+      <text x="502" y="171" textAnchor="middle" className="text-[10px] fill-slate-500 font-mono">P &lt; 0</text>
 
       {/* Équation mécanique */}
       <text x="120" y="225" textAnchor="middle" style={labelStyle} className="text-[11px] fill-slate-700 font-bold">
-        u = e + Ri + L(di/dt)
+        u = e + Ri + L·di/dt   et   e = K_Φ · Ω
       </text>
       <text x="435" y="225" textAnchor="middle" style={labelStyle} className="text-[11px] fill-red-600 font-bold">
         C_em = K_Φ · i   et   J(dΩ/dt) = C_em − C_r
@@ -1056,42 +1050,59 @@ const BUILTIN_SCHEMAS: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function SchemaPlaceholder({
-  src,
-  alt,
-  caption,
-}: SchemaPlaceholderProps) {
-  const [imageError, setImageError] = useState(false);
-  const builtInSvg = BUILTIN_SCHEMAS[src];
+/** Écrit « u_θ » ou « x_éq,1 » avec un vrai indice. */
+function withSubscripts(text: string): React.ReactNode {
+  const parts = text.split(/_([\p{L}\p{N}∞Φ]+(?:,\d)?)/u);
+  if (parts.length === 1) return text;
+  return parts.map((part, index) =>
+    index % 2 === 1 ? (
+      <tspan key={index} dx="0.12em" dy="0.25em" fontSize="75%">
+        {part}
+      </tspan>
+    ) : (
+      <tspan key={index} dy={index > 0 ? "-0.19em" : undefined}>
+        {part}
+      </tspan>
+    )
+  );
+}
 
+function formatLabels(node: React.ReactNode): React.ReactNode {
+  return React.Children.map(node, (child) => {
+    if (typeof child === "string") return child;
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return child;
+    if (child.type === "text") {
+      const text = React.Children.toArray(child.props.children).join("");
+      return React.cloneElement(child, {}, withSubscripts(text.trim()));
+    }
+    return child.props.children ? React.cloneElement(child, {}, formatLabels(child.props.children)) : child;
+  });
+}
+
+interface SchemaPlaceholderProps {
+  /** Schéma dessiné ici, ou image du dossier public/. */
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+/** Schéma du cours, sur fond clair même en mode sombre. */
+export default function SchemaPlaceholder({ src, alt, caption }: SchemaPlaceholderProps) {
+  const drawing = BUILTIN_SCHEMAS[src];
   return (
-    <figure className="my-8 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      {builtInSvg ? (
-        /* La classe 'schema-canvas' garde un fond papier technique clair même en mode sombre */
-        <div className="schema-canvas flex justify-center bg-slate-50 rounded-xl p-5 border border-slate-200 overflow-x-auto">
-          {builtInSvg}
-        </div>
-      ) : !imageError ? (
-        <div className="schema-canvas flex justify-center bg-slate-50 rounded-xl p-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={src}
-            alt={alt}
-            onError={() => setImageError(true)}
-            className="max-h-80 w-auto object-contain rounded"
-          />
-        </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center py-8 px-6 bg-slate-50 rounded-lg border-2 border-dashed border-slate-200 text-center">
-          <ImageIcon className="w-6 h-6 text-slate-400 mb-2" />
-          <p className="text-sm text-slate-600 max-w-lg">{alt}</p>
-        </div>
-      )}
-
+    <figure className="my-6 break-inside-avoid">
+      <div className="schema-canvas flex sm:justify-center bg-white rounded-xl p-2 sm:p-4 border border-slate-200 overflow-x-auto">
+        {drawing ? (
+          <div role="img" aria-label={alt} className="w-full min-w-[31rem] max-w-2xl">
+            {formatLabels(drawing)}
+          </div>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt={alt} loading="lazy" className="w-full max-w-2xl h-auto" />
+        )}
+      </div>
       {caption && (
-        <figcaption className="mt-3 text-center text-xs font-medium text-slate-500">
-          {caption}
-        </figcaption>
+        <figcaption className="mt-2 text-center text-xs font-medium text-slate-600 dark:text-slate-400">{caption}</figcaption>
       )}
     </figure>
   );

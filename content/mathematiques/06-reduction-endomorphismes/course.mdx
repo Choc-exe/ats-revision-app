@@ -70,12 +70,27 @@ $$\text{Tr}(A) = \sum_{k=1}^n \lambda_k \quad \text{et} \quad \det(A) = \prod_{k
 
 ---
 
+### Suites récurrentes $X_{n+1} = A\,X_n$
+Par récurrence, $X_n = A^n X_0$. Si $A = PDP^{-1}$ est diagonalisable, alors $A^n = P D^n P^{-1}$.
+
+En pratique, on évite le calcul de $P^{-1}$ : on décompose $X_0$ sur une base $(V_1, \dots, V_p)$ de vecteurs propres, associés à $\lambda_1, \dots, \lambda_p$ :
+
+$$X_0 = c_1 V_1 + \dots + c_p V_p \implies X_n = c_1\,\lambda_1^n\,V_1 + \dots + c_p\,\lambda_p^n\,V_p$$
+
+**Suite d'ordre 2.** La relation $u_{n+2} = a\,u_{n+1} + b\,u_n$ s'écrit $X_{n+1} = AX_n$ avec $X_n = \begin{pmatrix} u_n \\ u_{n+1} \end{pmatrix}$ et $A = \begin{pmatrix} 0 & 1 \\ b & a \end{pmatrix}$. Les valeurs propres sont les racines de $\lambda^2 - a\lambda - b = 0$. Si elles sont distinctes, $u_n = \alpha\,\lambda_1^n + \beta\,\lambda_2^n$.
+
+**Exemple.** $u_{n+2} = 5u_{n+1} - 6u_n$, $u_0 = 0$, $u_1 = 1$ : racines $2$ et $3$, d'où $u_n = 3^n - 2^n$.
+
+---
+
 ## 4. Espaces euclidiens $\mathbb{R}^n$, Matrices orthogonales et Théorème spectral
 
 ### Produit scalaire canonique, Norme et Bases orthonormales de $\mathbb{R}^n$
 Dans l'espace euclidien $\mathbb{R}^n$, le produit scalaire canonique de deux vecteurs colonnes $X = (x_1, \dots, x_n)^\top$ et $Y = (y_1, \dots, y_n)^\top$ s'écrit :
 $$\langle X, Y \rangle = (X \mid Y) = X^\top\,Y = \sum_{k=1}^n x_k\,y_k \quad \text{et} \quad \|X\| = \sqrt{X^\top\,X} = \sqrt{\sum_{k=1}^n x_k^2}$$
 Une famille $(e_1, \dots, e_n)$ de $\mathbb{R}^n$ est une **base orthonormale (BON)** si ses vecteurs sont unitaires ($\|e_i\| = 1$) et deux à deux orthogonaux ($\langle e_i, e_j \rangle = 0$ pour $i \neq j$). Dans toute BON $\mathcal{B}$, les coordonnées d'un vecteur $x \in \mathbb{R}^n$ s'obtiennent directement par produit scalaire : **$x = \sum_{i=1}^n \langle x, e_i \rangle\,e_i$**.
+
+<SchemaPlaceholder src="/images/mathematiques/projection-orthogonale.svg" alt="Projection orthogonale d'un vecteur x sur une droite F" caption="Figure 6.1 — Projection orthogonale : la différence entre x et son projeté est orthogonale à F. C'est l'étape de base du procédé de Gram-Schmidt." />
 
 ### Matrices orthogonales, Isométries et Théorème spectral
 * **Matrice orthogonale et Groupe orthogonal $O_n(\mathbb{R})$** : Une matrice $P \in \mathcal{M}_n(\mathbb{R})$ est dite **orthogonale** si elle vérifie **$P^\top\,P = I_n$** (c'est-à-dire si elle est inversible et **$P^{-1} = P^\top$**), ce qui équivaut à dire que ses colonnes (ainsi que ses lignes) forment une **base orthonormale de $\mathbb{R}^n$**.

@@ -1,0 +1,56 @@
+## Exercice 1 — Dérivées partielles
+
+Soit $f(x, y) = \ln(x^2 + y^2)$ pour $(x, y) \neq (0, 0)$.
+1. Calculer les dérivées partielles d'ordre 1.
+2. Montrer que $\dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2} = 0$.
+3. Donner le plan tangent à la surface $z = f(x, y)$ au point $(1, 0)$.
+
+<DsSolution title="Corrigé">
+
+1. $\frac{\partial f}{\partial x} = \frac{2x}{x^2+y^2}$ et $\frac{\partial f}{\partial y} = \frac{2y}{x^2+y^2}$.
+2. $\frac{\partial^2 f}{\partial x^2} = \frac{2(x^2+y^2) - 4x^2}{(x^2+y^2)^2} = \frac{2(y^2-x^2)}{(x^2+y^2)^2}$. Par symétrie, $\frac{\partial^2 f}{\partial y^2} = \frac{2(x^2-y^2)}{(x^2+y^2)^2}$. La somme est nulle.
+3. $f(1, 0) = 0$, dérivées partielles $2$ et $0$ : $z = 2(x - 1)$.
+
+</DsSolution>
+
+## Exercice 2 — Points critiques
+
+Trouver les points critiques de $f(x, y) = x^3 + y^3 - 3xy$ et donner leur nature.
+
+<DsSolution title="Corrigé">
+
+$\frac{\partial f}{\partial x} = 3x^2 - 3y = 0$ et $\frac{\partial f}{\partial y} = 3y^2 - 3x = 0$ : $y = x^2$ et $x = y^2 = x^4$. Donc $x = 0$ ou $x = 1$ : les points critiques sont $(0, 0)$ et $(1, 1)$.
+
+$r = 6x$, $s = -3$, $t = 6y$.
+* En $(0, 0)$ : $rt - s^2 = -9 < 0$, c'est un point col.
+* En $(1, 1)$ : $rt - s^2 = 36 - 9 = 27 > 0$ et $r = 6 > 0$, c'est un minimum local, de valeur $-1$.
+
+</DsSolution>
+
+## Exercice 3 — Coordonnées polaires
+
+Trouver les fonctions $f$ de classe $\mathcal{C}^1$ sur le demi-plan $x > 0$ qui vérifient $x\dfrac{\partial f}{\partial x} + y\dfrac{\partial f}{\partial y} = 0$.
+
+<DsSolution title="Corrigé">
+
+On pose $g(r, \theta) = f(r\cos\theta, r\sin\theta)$ avec $r > 0$ et $\theta \in \left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$.
+
+$$r\,\frac{\partial g}{\partial r} = r\cos\theta\,\frac{\partial f}{\partial x} + r\sin\theta\,\frac{\partial f}{\partial y} = x\,\frac{\partial f}{\partial x} + y\,\frac{\partial f}{\partial y} = 0$$
+
+Donc $g$ ne dépend que de $\theta$. Comme $\tan\theta = \frac{y}{x}$, les solutions sont $f(x, y) = \varphi\left(\frac{y}{x}\right)$ avec $\varphi$ de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+
+</DsSolution>
+
+## Exercice 4 — Caisse la moins chère
+
+Une caisse sans couvercle a un volume de $4\ \text{m}^3$. On note $x$ et $y$ les côtés de la base, $z$ la hauteur.
+1. Exprimer la surface de bois $S(x, y)$.
+2. Trouver les dimensions qui rendent $S$ minimale.
+
+<DsSolution title="Corrigé">
+
+1. $z = \frac{4}{xy}$ et $S = xy + 2xz + 2yz = xy + \frac{8}{y} + \frac{8}{x}$, pour $x, y > 0$.
+2. $\frac{\partial S}{\partial x} = y - \frac{8}{x^2} = 0$ et $\frac{\partial S}{\partial y} = x - \frac{8}{y^2} = 0$. Donc $x^2y = xy^2 = 8$, d'où $x = y = 2$ et $z = 1$.
+   $r = \frac{16}{x^3} = 2$, $s = 1$, $t = 2$ : $rt - s^2 = 3 > 0$ et $r > 0$, c'est un minimum. $S = 4 + 4 + 4 = 12\ \text{m}^2$.
+
+</DsSolution>

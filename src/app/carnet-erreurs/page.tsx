@@ -1,223 +1,225 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, CheckCircle2, Play, Trash2 } from "lucide-react";
+import type { QcmBankItem, QcmQuestion } from "@/types/pedagogy";
+import { getChapterById, getSubjectById } from "@/lib/curriculum";
+import { correctLetter, prepareQuestion } from "@/lib/qcm";
 import {
-  getMistakesBook,
-  resolveQcmMistake,
-  getSrsRecords,
-  MistakeRecord,
-  SrsCardRecord,
+  isDue,
+  recordQcmMistake,
+  recordQcmSuccess,
+  removeMistake,
+  SUCCESSES_TO_CLEAR,
+  type MistakeRecord,
 } from "@/lib/srs-storage";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Brain,
-  BookOpen,
-  Trash2,
-  Sparkles,
-  Layers,
-  ArrowRight,
-} from "lucide-react";
+import { useProgress } from "@/components/home/useProgress";
 import MathText from "@/components/mdx/MathText";
-import "katex/dist/katex.min.css";
+import QuestionCard, { QuestionCorrection, useQuestionShortcuts } from "@/components/modules/QuestionCard";
+import ProgressBackup from "@/components/modules/ProgressBackup";
 
-export default function CarnetErreursPage() {
-  const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
-  const [dueCards, setDueCards] = useState<SrsCardRecord[]>([]);
+function chapterName(record: { subjectId: string; chapterId: string }): string {
+  const chapter = getChapterById(record.subjectId, record.chapterId);
+  const subject = getSubjectById(record.subjectId)?.shortTitle ?? record.subjectId;
+  return chapter ? `${subject}, ${chapter.number}. ${chapter.title}` : subject;
+}
 
-  useEffect(() => {
-    const book = getMistakesBook();
-    const sortedMistakes = Object.values(book).sort(
-      (a, b) => b.wrongCount - a.wrongCount || b.lastFailedAt - a.lastFailedAt
+interface RedoItem {
+  record: MistakeRecord;
+  question: QcmQuestion;
+}
+
+/** Repose les questions du carnet, une par une, sans montrer la réponse. */
+function Redo({ items, onQuit }: { items: RedoItem[]; onQuit: () => void }) {
+  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [cleared, setCleared] = useState(0);
+  const [right, setRight] = useState(0);
+  const current = items[index];
+
+  const select = (letter: string) => {
+    if (!current || selected) return;
+    setSelected(letter);
+    if (letter === correctLetter(current.question)) {
+      setRight((n) => n + 1);
+      if (recordQcmSuccess(current.record.questionId) === "removed") setCleared((n) => n + 1);
+    } else {
+      recordQcmMistake({ ...current.record, question: current.question.source });
+    }
+  };
+  const next = () => {
+    setSelected(null);
+    setIndex((i) => i + 1);
+    window.scrollTo({ top: 0 });
+  };
+  useQuestionShortcuts({ question: current?.question, revealed: selected !== null, onSelect: select, onNext: next });
+
+  if (!current) {
+    return (
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center space-y-3">
+        <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
+        <p className="text-lg font-bold text-slate-900 dark:text-white">
+          {right} bonne{right > 1 ? "s" : ""} réponse{right > 1 ? "s" : ""} sur {items.length}
+        </p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          {cleared > 0
+            ? `${cleared} question${cleared > 1 ? "s sont sorties" : " est sortie"} du carnet.`
+            : `Une question sort du carnet après ${SUCCESSES_TO_CLEAR} bonnes réponses de suite.`}
+        </p>
+        <button type="button" onClick={onQuit} className="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white cursor-pointer">
+          Retour au carnet
+        </button>
+      </div>
     );
-    setMistakes(sortedMistakes);
+  }
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-400">
+        <span>
+          Question <strong className="text-slate-900 dark:text-white">{index + 1}</strong> sur {items.length}
+        </span>
+        <button type="button" onClick={onQuit} className="font-semibold hover:underline cursor-pointer">
+          Quitter
+        </button>
+      </div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{chapterName(current.record)}</p>
+      <QuestionCard question={current.question} selected={selected} onSelect={select} revealed={selected !== null} />
+      {selected && (
+        <>
+          <QuestionCorrection question={current.question} selected={selected} />
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={next}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 cursor-pointer"
+            >
+              Continuer <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
-    const srs = getSrsRecords();
-    const now = Date.now();
-    const due = Object.values(srs).filter((r) => r.dueTimestamp <= now);
-    setDueCards(due);
+export default function MistakesPage() {
+  const { ready, mistakes, records, reload } = useProgress();
+  const [bank, setBank] = useState<Map<string, QcmBankItem>>(new Map());
+  const [redo, setRedo] = useState<RedoItem[] | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+
+  // Les erreurs enregistrées avant la mise à jour n'ont pas la question complète : on la retrouve ici.
+  useEffect(() => {
+    fetch("/api/questions")
+      .then((response) => response.json())
+      .then((items: QcmBankItem[]) => setBank(new Map(items.map((item) => [item.question.id, item]))))
+      .catch(() => {});
   }, []);
 
-  const handleResolve = (questionId: string) => {
-    resolveQcmMistake(questionId);
-    setMistakes((prev) => prev.filter((m) => m.questionId !== questionId));
-  };
+  const list = useMemo(
+    () => Object.values(mistakes).sort((a, b) => b.wrongCount - a.wrongCount || b.lastFailedAt - a.lastFailedAt),
+    [mistakes]
+  );
+  const playable = list.flatMap((record) => {
+    const source = record.question ?? bank.get(record.questionId)?.question;
+    return source ? [{ record, source }] : [];
+  });
+  const due = Object.values(records).filter((record) => isDue(record)).length;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
-      {/* EN-T�`TE */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
-            <Brain className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-              Révision Active
-            </span>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              Carnet d&apos;Erreurs &amp; SRS
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Reprenez vos erreurs de QCM et vos flashcards arrivées à échéance.
-            </p>
-          </div>
-        </div>
+    <div className="max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+      <header>
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Carnet d&apos;erreurs</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Tes erreurs de QCM. Chacune sort du carnet après {SUCCESSES_TO_CLEAR} bonnes réponses de suite.
+        </p>
+      </header>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-center">
-            <span className="block text-[10px] font-bold uppercase text-red-600 dark:text-red-400">
-              Erreurs à corriger
-            </span>
-            <span className="font-mono text-xl font-extrabold text-red-900 dark:text-white">
-              {mistakes.length}
-            </span>
+      {redo ? (
+        <Redo
+          items={redo}
+          onQuit={() => {
+            setRedo(null);
+            reload();
+          }}
+        />
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-2">
+            {playable.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setRedo(playable.map(({ record, source }) => ({ record, question: prepareQuestion(source) })))
+                }
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer"
+              >
+                <Play className="w-4 h-4" /> Refaire mes erreurs ({playable.length})
+              </button>
+            )}
+            {due > 0 && (
+              <Link
+                href="/cartes-du-jour"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+              >
+                Cartes du jour ({due})
+              </Link>
+            )}
           </div>
-          <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-center">
-            <span className="block text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400">
-              Flashcards dues
-            </span>
-            <span className="font-mono text-xl font-extrabold text-amber-900 dark:text-white">
-              {dueCards.length}
-            </span>
-          </div>
-        </div>
-      </div>
 
-      {/* BLOC 1 : FLASHCARDS ì REVOIR AUJOURD'HUI */}
-      {dueCards.length > 0 && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-amber-600" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-                Chapitres ayant des Flashcards arrivées à échéance ({dueCards.length})
-              </h2>
+          {ready && list.length === 0 && (
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-center text-sm text-slate-600 dark:text-slate-400">
+              Aucune erreur pour l&apos;instant. Les questions ratées dans les QCM et les tests arrivent ici.
             </div>
-          </div>
+          )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {Array.from(
-              new Set(dueCards.map((d) => `${d.subjectId}/${d.chapterId}`))
-            ).map((key) => {
-              const [subjectId, chapterId] = key.split("/");
-              const count = dueCards.filter(
-                (d) => d.subjectId === subjectId && d.chapterId === chapterId
-              ).length;
-
-              return (
-                <Link
-                  key={key}
-                  href={`/${subjectId}/${chapterId}/flashcards`}
-                  className="p-3.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-100/50 transition-colors flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-400 block">
-                      {subjectId}
-                    </span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white truncate block">
-                      Chapitre {chapterId}
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-amber-600 text-white shrink-0">
-                    {count} carte{count > 1 ? "s" : ""}
-                    <ArrowRight className="w-3 h-3" />
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* BLOC 2 : LISTE DES ERREURS DE QCM ENREGISTR�0ES */}
-      <div className="space-y-4">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-red-600" />
-          Questions de QCM & Examens Blancs à retravailler ({mistakes.length})
-        </h2>
-
-        {mistakes.length === 0 ? (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
-            <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Votre carnet d'erreurs est vierge !
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-              Dès que vous ferez une erreur en mode Examen Blanc, la question et sa formule critique s'ajouteront automatiquement ici pour que vous ne refassiez jamais deux fois la même faute le jour du concours.
-            </p>
-            <Link
-              href="/examen"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700"
-            >
-              <span>Lancer un Examen Blanc</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        ) : (
-          mistakes.map((item) => (
-            <div
-              key={item.questionId}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">
-                    �0chouée {item.wrongCount} fois
-                  </span>
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                    {item.subjectTitle} ⬢ {item.chapterTitle}
-                  </span>
+          <ul className="space-y-2">
+            {list.map((record) => (
+              <li
+                key={record.questionId}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2"
+              >
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {chapterName(record)} · ratée {record.wrongCount} fois
+                  {record.successes ? `, réussie ${record.successes} fois` : ""}
+                </p>
+                <div className="math-flow text-sm font-semibold text-slate-900 dark:text-white leading-relaxed">
+                  <MathText text={record.questionText} />
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={`/${item.subjectId}/${item.chapterId}/cours`}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                {open === record.questionId && (
+                  <div className="math-flow rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950">
+                    <MathText text={record.correctAnswerText} />
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-4 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(open === record.questionId ? null : record.questionId)}
+                    className="text-blue-700 dark:text-sky-300 hover:underline cursor-pointer"
                   >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>Revoir le cours</span>
+                    {open === record.questionId ? "Cacher la réponse" : "Voir la réponse"}
+                  </button>
+                  <Link href={`/${record.subjectId}/${record.chapterId}/synthese`} className="text-blue-700 dark:text-sky-300 hover:underline">
+                    Revoir la fiche
                   </Link>
                   <button
                     type="button"
-                    onClick={() => handleResolve(item.questionId)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                    onClick={() => {
+                      removeMistake(record.questionId);
+                      reload();
+                    }}
+                    className="inline-flex items-center gap-1 text-slate-500 hover:text-red-600 cursor-pointer"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Compris & Résolu</span>
+                    <Trash2 className="w-3.5 h-3.5" /> Retirer
                   </button>
                 </div>
-              </div>
-
-              <div className="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">
-                <MathText content={item.questionText} />
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs">
-                <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 mb-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Réponse exacte à maîtriser :
-                </span>
-                <div className="text-slate-900 dark:text-white font-medium">
-                  <MathText content={item.correctAnswerText} />
-                </div>
-              </div>
-
-              {item.keyFormula && (
-                <div className="rounded-xl border border-red-200 dark:border-red-900/60 border-l-4 border-l-red-600 bg-red-50/40 dark:bg-red-950/25 p-3.5 text-xs">
-                  <span className="font-bold text-red-800 dark:text-red-300 block mb-1">
-                    Formule / Règle critique :
-                  </span>
-                  <div className="text-slate-900 dark:text-white overflow-x-auto">
-                    <MathText content={item.keyFormula} displayMode />
-                  </div>
-                </div>
-              )}
-            </div>
-          ))
-        )}
-      </div>
+              </li>
+            ))}
+          </ul>
+          <ProgressBackup onImported={reload} />
+        </>
+      )}
     </div>
   );
 }

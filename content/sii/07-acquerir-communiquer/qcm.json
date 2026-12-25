@@ -1,0 +1,196 @@
+[
+  {
+    "id": "qcm-sii-04-05",
+    "difficulty": "Application directe",
+    "question": "Dans la chaîne d'acquisition d'un capteur de pression délivrant une tension comprise entre $0\\text{ V}$ et $10\\text{ V}$ ($\\Delta U = 10\\text{ V}$), on souhaite que la résolution analogique (quantum $q$) du Convertisseur Analogique-Numérique (CAN) soit inférieure ou égale à $3{,}0\\text{ mV}$. Quel est le nombre minimal de bits $n$ que doit posséder ce CAN ?",
+    "options": [
+      "$n = 8\\text{ bits}$ ($q \\approx 39\\text{ mV}$)",
+      "$n = 10\\text{ bits}$ ($q \\approx 9{,}8\\text{ mV}$)",
+      "$n = 12\\text{ bits}$ ($q \\approx 2{,}44\\text{ mV}$)",
+      "$n = 4\\text{ bits}$ ($q = 625\\text{ mV}$)"
+    ],
+    "correct": 2,
+    "steps": [
+      "1. La résolution (quantum) d'un CAN de $n$ bits sur une plage pleine échelle $\\Delta U = 10\\text{ V}$ vaut $q = \\frac{\\Delta U}{2^n}$.",
+      "2. On cherche le plus petit entier $n$ tel que $\\frac{10}{2^n} \\le 3{,}0 \\times 10^{-3}\\text{ V} \\iff 2^n \\ge \\frac{10}{0{,}003} \\approx 3\\,333{,}3$.",
+      "3. Or $2^{10} = 1\\,024$, $2^{11} = 2\\,048 < 3\\,333$ et $2^{12} = 4\\,096 \\ge 3\\,333$. Il faut donc un CAN d'au moins $n = 12\\text{ bits}$ (qui offre un quantum $q = \\frac{10}{4\\,096} \\approx 2{,}44\\text{ mV} \\le 3{,}0\\text{ mV}$)."
+    ],
+    "keyFormula": "$$q = \\frac{\\Delta U}{2^n} \\le q_{\\max} \\iff 2^n \\ge \\frac{\\Delta U}{q_{\\max}}$$",
+    "trap": "Ne pas confondre le nombre de bits $n$ avec le nombre de niveaux de quantification $2^n$."
+  },
+  {
+    "id": "sii-05-qcm-01",
+    "difficulty": "Type Concours",
+    "question": "Un capteur de température délivre une tension variant de $0\\text{ V}$ à $5\\text{ V}$ pour une plage de $0\\,^\\circ\\text{C}$ à $100\\,^\\circ\\text{C}$. Il est relié à un CAN de $10\\text{ bits}$ ($U_{\\text{PE}} = 5\\text{ V}$). Quelle est la résolution en tension $q$ du CAN et la résolution correspondante $\\Delta T$ en température ?",
+    "options": [
+      "$q \\approx 4{,}88\\text{ mV}$ et $\\Delta T \\approx 0{,}098\\,^\\circ\\text{C}$",
+      "$q = 5{,}00\\text{ mV}$ et $\\Delta T = 0{,}50\\,^\\circ\\text{C}$",
+      "$q \\approx 1{,}22\\text{ mV}$ et $\\Delta T \\approx 0{,}024\\,^\\circ\\text{C}$",
+      "$q = 0{,}50\\text{ V}$ et $\\Delta T = 10\\,^\\circ\\text{C}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Sur $N = 10\\text{ bits}$, on dispose de $2^{10} = 1024$ niveaux de quantification.",
+      "Le quantum en tension vaut $q = \\frac{U_{\\text{PE}}}{2^{10}} = \\frac{5}{1024} \\approx 4{,}88\\text{ mV}$.",
+      "La sensibilité du capteur étant de $\\frac{5\\text{ V}}{100\\,^\\circ\\text{C}} = 50\\text{ mV}/^\\circ\\text{C}$, la résolution thermique vaut $\\Delta T = \\frac{100}{1024} \\approx 0{,}098\\,^\\circ\\text{C}$."
+    ],
+    "keyFormula": "q = \\frac{U_{\\text{PE}}}{2^N} \\quad \\text{avec} \\quad 2^{10} = 1024"
+  },
+  {
+    "id": "sii-05-qcm-02",
+    "difficulty": "Type Concours",
+    "question": "Un codeur optique incrémental de $P = 500$ fentes par tour est monté directement sur l'arbre d'un moteur électrique accouplé à un réducteur de rapport $r = \\frac{\\omega_s}{\\omega_m} = \\frac{1}{25}$. L'électronique exploite les voies A et B en quadrature ($4$ fronts par fente). Quelle est la résolution angulaire $\\Delta \\theta_s$ obtenue sur l'arbre de sortie du réducteur ?",
+    "options": [
+      "$\\Delta \\theta_s = 0{,}0072^\\circ$",
+      "$\\Delta \\theta_s = 0{,}18^\\circ$",
+      "$\\Delta \\theta_s = 0{,}0288^\\circ$",
+      "$\\Delta \\theta_s = 0{,}72^\\circ$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Sur l'arbre moteur, le nombre d'impulsions par tour en quadrature vaut $N_m = 4 \\times P = 4 \\times 500 = 2000\\text{ pts/tr}$, soit $\\Delta \\theta_m = \\frac{360^\\circ}{2000} = 0{,}18^\\circ$.",
+      "Pour 1 tour de l'arbre de sortie lent, le moteur effectue $25$ tours : on compte donc $N_s = 25 \\times 2000 = 50\\,000$ impulsions par tour de sortie.",
+      "La résolution angulaire en sortie vaut $\\Delta \\theta_s = \\frac{360^\\circ}{50\\,000} = 0{,}0072^\\circ$."
+    ],
+    "keyFormula": "\\Delta \\theta_s = r \\cdot \\frac{360^\\circ}{4\\,P}",
+    "trap": "Placer le codeur côté moteur (arbre rapide) améliore la résolution de mesure d'un facteur $1/r$ par rapport à un codeur placé en sortie."
+  },
+  {
+    "id": "qcm-sii-07-04",
+    "difficulty": "Application directe",
+    "question": "Un capteur délivre $0$ V à $0\\ ^\\circ\\text{C}$ et $5$ V à $100\\ ^\\circ\\text{C}$, de façon linéaire. Quelle est sa sensibilité ?",
+    "options": [
+      "$50\\ \\text{mV}\\cdot{}^\\circ\\text{C}^{-1}$",
+      "$20\\ \\text{mV}\\cdot{}^\\circ\\text{C}^{-1}$",
+      "$5\\ \\text{V}\\cdot{}^\\circ\\text{C}^{-1}$",
+      "$500\\ \\text{mV}\\cdot{}^\\circ\\text{C}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$S = \\frac{\\Delta u}{\\Delta\\theta} = \\frac{5}{100} = 0{,}050\\ \\text{V}\\cdot{}^\\circ\\text{C}^{-1}$."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-05",
+    "difficulty": "Application directe",
+    "question": "Combien de valeurs différentes un mot de $12$ bits peut-il coder ?",
+    "options": [
+      "$4096$",
+      "$1024$",
+      "$4095$",
+      "$144$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$2^{12} = 4096$ valeurs, de $0$ à $4095$."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-06",
+    "difficulty": "Application directe",
+    "question": "Que vaut $1101_2$ en décimal ?",
+    "options": [
+      "$13$",
+      "$11$",
+      "$14$",
+      "$26$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$8 + 4 + 0 + 1 = 13$."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-07",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $2\\text{F}_{16}$ en décimal ?",
+    "options": [
+      "$47$",
+      "$215$",
+      "$37$",
+      "$31$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$2 \\times 16 + 15 = 47$. En binaire : $0010\\,1111$."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-08",
+    "difficulty": "Calculatoire",
+    "question": "Comment s'écrit $-3$ sur $8$ bits en complément à deux ?",
+    "options": [
+      "$1111\\,1101$",
+      "$1000\\,0011$",
+      "$1111\\,1100$",
+      "$0000\\,0011$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$3 = 0000\\,0011$. On inverse : $1111\\,1100$. On ajoute $1$ : $1111\\,1101$.",
+      "Contrôle : $256 - 3 = 253 = 1111\\,1101_2$."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-09",
+    "difficulty": "Calculatoire",
+    "question": "Un signal contient des fréquences jusqu'à $4\\ \\text{kHz}$. Quelle fréquence d'échantillonnage convient ?",
+    "options": [
+      "$10\\ \\text{kHz}$",
+      "$4\\ \\text{kHz}$",
+      "$6\\ \\text{kHz}$",
+      "$2\\ \\text{kHz}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Critère de Shannon : $f_e > 2 \\times 4 = 8\\ \\text{kHz}$."
+    ],
+    "keyFormula": "f_e > 2\\,f_{\\max}"
+  },
+  {
+    "id": "qcm-sii-07-10",
+    "difficulty": "Type Concours",
+    "question": "Une liaison à $9600\\ \\text{bit}\\cdot\\text{s}^{-1}$ envoie des trames de $1$ start, $8$ données et $1$ stop. Combien d'octets par seconde passent au maximum ?",
+    "options": [
+      "$960$",
+      "$1200$",
+      "$9600$",
+      "$768$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une trame compte $10$ bits pour un octet utile.",
+      "$\\frac{9600}{10} = 960$ octets par seconde."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-11",
+    "difficulty": "Type Concours",
+    "question": "Les machines `192.168.1.10` et `192.168.2.10` ont le masque `255.255.255.0`. Sont-elles sur le même réseau ?",
+    "options": [
+      "Non, leurs parties réseau sont différentes",
+      "Oui, car elles commencent par `192.168`",
+      "Oui, car leur dernier octet est identique",
+      "Cela dépend de leur débit"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le ET logique donne `192.168.1.0` et `192.168.2.0` : ce sont deux réseaux différents."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-12",
+    "difficulty": "Type Concours",
+    "question": "Un filtre doit atténuer d'au moins $40$ dB à $10$ fois sa fréquence de coupure. Quel ordre minimal faut-il ?",
+    "options": [
+      "$2$",
+      "$1$",
+      "$4$",
+      "$40$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un filtre d'ordre $n$ perd $20n$ dB par décade. $20n \\ge 40$ donne $n = 2$."
+    ]
+  }
+]

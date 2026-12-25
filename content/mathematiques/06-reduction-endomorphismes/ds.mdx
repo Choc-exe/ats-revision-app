@@ -1,0 +1,59 @@
+---
+title: "Devoir — Réduction et espaces euclidiens"
+duration: "1h30"
+points: 20
+---
+
+## Partie I — Diagonalisation (9 points)
+
+Soit $A = \begin{pmatrix} 3 & -1 & 1 \\ 0 & 2 & 0 \\ 1 & -1 & 3 \end{pmatrix}$.
+
+1. **(2 pts)** Montrer que $\chi_A(\lambda) = (\lambda - 2)^2(\lambda - 4)$.
+2. **(3 pts)** Déterminer les sous-espaces propres. $A$ est-elle diagonalisable ?
+3. **(2 pts)** Donner $P$ et $D$ telles que $A = PDP^{-1}$.
+4. **(2 pts)** Résoudre $X' = AX$.
+
+<DsSolution title="Corrigé de la partie I" points="9 pts">
+
+1. On développe $\det(\lambda I - A)$ suivant la deuxième ligne : $(\lambda - 2)\begin{vmatrix} \lambda - 3 & -1 \\ -1 & \lambda - 3 \end{vmatrix} = (\lambda - 2)\big((\lambda - 3)^2 - 1\big) = (\lambda - 2)(\lambda - 2)(\lambda - 4)$.
+
+2. Pour $2$ : $x - y + z = 0$, un plan de base $(1, 1, 0)$ et $(1, 0, -1)$. Pour $4$ : $-x - y + z = 0$ et $-2y = 0$, donc $y = 0$ et $z = x$, vecteur $(1, 0, 1)$. La somme des dimensions vaut $2 + 1 = 3$ : $A$ est diagonalisable.
+
+3. $P = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 0 & 0 \\ 0 & -1 & 1 \end{pmatrix}$ et $D = \mathrm{diag}(2, 2, 4)$.
+
+4. $X(t) = e^{2t}\left(\alpha\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + \beta\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}\right) + \gamma\,e^{4t}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ avec $\alpha, \beta, \gamma \in \mathbb{R}$.
+
+</DsSolution>
+
+## Partie II — Matrice orthogonale (6 points)
+
+Soit $R = \frac{1}{3}\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$.
+
+1. **(2 pts)** Montrer que $R$ est orthogonale. En déduire $R^{-1}$.
+2. **(2 pts)** Calculer $\det R$.
+3. **(2 pts)** Trouver les vecteurs invariants par $R$.
+
+<DsSolution title="Corrigé de la partie II" points="6 pts">
+
+1. Chaque colonne a pour norme $\frac{1}{3}\sqrt{4+4+1} = 1$. Produits scalaires des colonnes, au facteur $\frac{1}{9}$ près : $-2 + 4 - 2 = 0$, $4 - 2 - 2 = 0$ et $-2 - 2 + 4 = 0$. Donc ${}^tRR = I$ et $R^{-1} = {}^tR$.
+
+2. $\det R = \frac{1}{27}\big(2(4+2) + 1(4-1) + 2(4+2)\big) = \frac{12 + 3 + 12}{27} = 1$. C'est une rotation.
+
+3. $RX = X$ : $-x - y + 2z = 0$, $2x - y - z = 0$ et $-x + 2y - z = 0$. On trouve $x = y = z$. Les vecteurs invariants sont ceux de la droite dirigée par $(1, 1, 1)$, l'axe de la rotation.
+
+</DsSolution>
+
+## Partie III — Distance à un plan (5 points)
+
+Dans $\mathbb{R}^3$ euclidien, soit $F = \mathrm{Vect}(u, v)$ avec $u = (1, 1, 0)$ et $v = (1, 0, 1)$.
+
+1. **(3 pts)** Construire une base orthonormale de $F$ par le procédé de Gram-Schmidt.
+2. **(2 pts)** Calculer la distance de $x = (1, 1, 1)$ à $F$.
+
+<DsSolution title="Corrigé de la partie III" points="5 pts">
+
+1. $e_1 = \frac{1}{\sqrt{2}}(1, 1, 0)$. $\langle v, e_1\rangle = \frac{1}{\sqrt{2}}$, donc $v' = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \frac{1}{2}(1, -1, 2)$, de norme $\frac{\sqrt{6}}{2}$. Donc $e_2 = \frac{1}{\sqrt{6}}(1, -1, 2)$.
+
+2. Un vecteur normal à $F$ est $n = u \wedge v = (1, -1, -1)$. La distance vaut $\frac{|\langle x, n\rangle|}{\|n\|} = \frac{|1 - 1 - 1|}{\sqrt{3}} = \frac{\sqrt{3}}{3}$.
+
+</DsSolution>

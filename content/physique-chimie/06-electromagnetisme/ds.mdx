@@ -11,7 +11,7 @@ points: 20
 <div className="ds-data-box">
 
 **Données :**
-- Permittivité du vide : $\varepsilon_0 = 8{,}854 \times 10^{-12}\,\text{F}\cdot\text{m}^{-1}$
+- Permittivité du vide : $\varepsilon_0 = 8{,}85 \times 10^{-12}\,\text{F}\cdot\text{m}^{-1}$, soit $\frac{1}{2\pi\varepsilon_0} = 1{,}80 \times 10^{10}\,\text{m}\cdot\text{F}^{-1}$ ; $\ln 2 \approx 0{,}693$
 - Perméabilité du vide : $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$
 - Câble coaxial : rayon du conducteur interne $a = 2{,}00\,\text{mm}$, rayon interne de la gaine externe $b = 8{,}00\,\text{mm}$.
 - Rails de Laplace : écartement $L = 0{,}250\,\text{m}$, masse de la barre $m = 0{,}100\,\text{kg}$, résistance totale $R = 0{,}400\,\Omega$, champ magnétique uniforme et stationnaire $\vec{B} = B\vec{u}_z$ avec $B = 0{,}800\,\text{T}$, force de traction constante $\vec{F}_{\text{ext}} = F_{\text{ext}}\vec{u}_x$ avec $F_{\text{ext}} = 0{,}500\,\text{N}$.
@@ -46,7 +46,7 @@ On modélise un câble coaxial très long de longueur $\ell \gg b$ par un cylind
    - $\mathrm{d}V = -\vec{E}\cdot\mathrm{d}\vec{r} = -E(r)\,\mathrm{d}r$, d'où :
      $$U = V(a) - V(b) = \int_a^b E(r)\,\mathrm{d}r = \frac{\lambda}{2\pi\varepsilon_0}\ln\left(\frac{b}{a}\right)$$
    - Capacité linéique :
-     $$C_{\text{lin}} = \frac{\lambda}{U} = \frac{2\pi\varepsilon_0}{\ln(b/a)} = \frac{2\pi \times 8{,}854 \times 10^{-12}}{\ln(4)} = 40{,}1\,\text{pF}\cdot\text{m}^{-1}$$
+     $$C_{\text{lin}} = \frac{\lambda}{U} = \frac{2\pi\varepsilon_0}{\ln(b/a)} = \frac{1}{1{,}80 \times 10^{10} \times 1{,}39} \approx 40\,\text{pF}\cdot\text{m}^{-1}$$
 
 </DsSolution>
 
@@ -70,13 +70,13 @@ Dans le même câble coaxial, le conducteur central est parcouru par un courant 
    - On choisit un cercle d'Ampère de rayon $r$ centré sur $(Oz)$, orienté selon $+\vec{u}_\theta$ (cohérent avec $+\vec{u}_z$ par la règle de la main droite).
    - Circulation : $\oint \vec{B}\cdot\mathrm{d}\vec{\ell} = 2\pi r B(r) = \mu_0 I_{\text{enlacé}}$.
    - Pour $a < r < b$ : $I_{\text{enlacé}} = +I \implies \vec{B}(r) = \frac{\mu_0 I}{2\pi r}\vec{u}_\theta$.
-   - Pour $r > b$ : $I_{\text{enlacé}} = I - I = 0 \implies \vec{B}(r) = \vec{0}$ (absence de rayonnement magnétique extérieur).
+   - Pour $r > b$ : $I_{\text{enlacé}} = I - I = 0 \implies \vec{B}(r) = \vec{0}$ (pas de champ magnétique à l'extérieur du câble).
 
 3. **Énergie magnétique et inductance linéique** (2 pts) :
    - Dans une couronne cylindrique de rayon $r$, d'épaisseur $\mathrm{d}r$ et de hauteur $h$, $\mathrm{d}\tau = 2\pi r h\,\mathrm{d}r$ :
      $$E_m = \int_a^b \frac{1}{2\mu_0}\left(\frac{\mu_0 I}{2\pi r}\right)^2 2\pi r h\,\mathrm{d}r = \frac{\mu_0 h I^2}{4\pi}\int_a^b \frac{\mathrm{d}r}{r} = \frac{1}{2}\left[\frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) h\right] I^2$$
    - Par identification avec $\frac{1}{2}(L_{\text{lin}} h)I^2$, on obtient :
-     $$L_{\text{lin}} = \frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) = 2 \times 10^{-7}\ln(4) = 277\,\text{nH}\cdot\text{m}^{-1}$$
+     $$L_{\text{lin}} = \frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) = 2 \times 10^{-7} \times 1{,}39 \approx 278\,\text{nH}\cdot\text{m}^{-1}$$
 
 </DsSolution>
 

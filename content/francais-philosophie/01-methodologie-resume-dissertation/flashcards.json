@@ -2,37 +2,94 @@
   {
     "id": "fr-01-fc-01",
     "category": "Méthode",
-    "front": "Quelles sont les 4 règles formelles impératives du résumé de texte (contraction) au concours ATS ?",
-    "back": {
-      "mainAnswer": "1. Respecter strictement la fourchette de ± 10 % du nombre de mots (ex. 90 à 110 mots) et indiquer le total exact.\n2. Adopter l'énonciation de l'auteur (ne jamais écrire « L'auteur dit que... »).\n3. Reformuler intégralement avec son propre vocabulaire (zéro citation, suppression des exemples).\n4. Respecter l'ordre et les proportions des mouvements du texte.",
-      "criticalFormula": "90 \\le N_{\\text{mots}} \\le 110 \\quad (\\text{pour une consigne à } 100 \\text{ mots})"
-    }
+    "front": "Quelles sont les quatre règles du résumé ?",
+    "back": "1. Respecter la longueur : 120 mots à ± 10 %, donc entre 108 et 132 mots, avec le total écrit à la fin.\n2. Garder l'énonciation de l'auteur, sans écrire « l'auteur dit que ».\n3. Reformuler avec ses propres mots, sans citation ni exemple.\n4. Suivre l'ordre et les proportions du texte."
   },
   {
     "id": "fr-01-fc-02",
     "category": "Piège Classique",
-    "front": "Combien de mots comptent respectivement les expressions : « c'est-à-dire », « l'être humain », « aujourd'hui » et « peut-être » dans un résumé de concours ?",
-    "back": {
-      "mainAnswer": "- « c'est-à-dire » = 4 mots (ce + est + à + dire)\n- « l'être humain » = 3 mots (l' + être + humain)\n- « aujourd'hui » = 1 seul mot (unité lexicale figée)\n- « peut-être » = 2 mots",
-      "commonTrap": "L'apostrophe sépare toujours deux mots (sauf dans « aujourd'hui »)."
-    }
+    "front": "Avec l'usage courant, combien de mots comptent « c'est-à-dire », « l'être humain », « aujourd'hui » et « peut-être » ?",
+    "back": "- « c'est-à-dire » = 4 mots (ce + est + à + dire)\n- « l'être humain » = 3 mots (l' + être + humain)\n- « aujourd'hui » = 1 seul mot (unité lexicale figée)\n- « peut-être » = 2 mots",
+    "tip": "La notice du concours ne donne pas la règle : si le sujet en donne une, suis-la."
   },
   {
     "id": "fr-01-fc-03",
     "category": "Méthode",
-    "front": "Quelles sont les 4 étapes obligatoires d'une introduction de dissertation en un seul paragraphe ?",
-    "back": {
-      "mainAnswer": "1. L'accroche (amorce culturelle ou paradoxe).\n2. L'analyse des termes du sujet et la mise en tension (formulation du paradoxe).\n3. La problématique (question centrale dégageant l'enjeu).\n4. L'annonce fluide du plan en trois parties.",
-      "criticalFormula": "\\text{Accroche} \\longrightarrow \\text{Définition \\& Paradoxe} \\longrightarrow \\text{Problématique} \\longrightarrow \\text{Annonce du plan}"
-    }
+    "front": "Quelles sont les quatre étapes de l'introduction ?",
+    "back": "1. L'accroche.\n2. La citation, reformulée et expliquée, avec la tension qu'elle contient.\n3. Le problème, sous forme de question.\n4. L'annonce du plan."
   },
   {
     "id": "fr-01-fc-04",
     "category": "Méthode",
     "front": "Quelle est la structure interne (« I-A-E-B ») d'une sous-partie de développement en dissertation ?",
-    "back": {
-      "mainAnswer": "- I (Idée directrice) : connecteur logique + affirmation de la thèse du paragraphe.\n- A (Argumentation) : explication conceptuelle et philosophique.\n- E (Exemple analysé) : confrontation précise des œuvres au programme.\n- B (Bilan) : retour aux termes exacts du sujet.",
-      "commonTrap": "Ne jamais terminer un paragraphe par une citation brute non commentée."
-    }
+    "back": "- I (Idée directrice) : connecteur logique + affirmation de la thèse du paragraphe.\n- A (Argumentation) : explication conceptuelle et philosophique.\n- E (Exemple analysé) : confrontation précise des œuvres au programme.\n- B (Bilan) : retour aux termes exacts du sujet.",
+    "tip": "Ne jamais terminer un paragraphe par une citation brute non commentée."
+  },
+  {
+    "id": "fc-fr-01-05",
+    "category": "Définition",
+    "front": "Format de l'épreuve de français au concours ATS",
+    "back": "$4$ h, coefficient $2$ : un résumé de $120$ mots à $\\pm 10\\,\\%$, puis une dissertation sur une citation du texte, avec les deux œuvres. Pas d'oral."
+  },
+  {
+    "id": "fc-fr-01-06",
+    "category": "Méthode",
+    "front": "Comment lire le texte à résumer ?",
+    "back": "Trois lectures. La première pour la thèse générale. La deuxième pour le découpage en parties. La troisième pour les connecteurs et les idées de chaque paragraphe."
+  },
+  {
+    "id": "fc-fr-01-07",
+    "category": "Méthode",
+    "front": "Comment répartir les mots dans un résumé ?",
+    "back": "On donne à chaque partie une place proche de celle qu'elle a dans le texte. Trois parties égales : environ $40$ mots chacune."
+  },
+  {
+    "id": "fc-fr-01-08",
+    "category": "Piège Classique",
+    "front": "Quelles expressions trahissent un commentaire dans un résumé ?",
+    "back": "« L'auteur », « ce texte », « dans le second paragraphe », « il critique ». On parle à la place de l'auteur."
+  },
+  {
+    "id": "fc-fr-01-09",
+    "category": "Méthode",
+    "front": "Comment raccourcir un résumé trop long ?",
+    "back": "On supprime les adverbes et les doublets, on remplace une subordonnée par un adjectif ou un nom, on fusionne deux phrases avec un connecteur."
+  },
+  {
+    "id": "fc-fr-01-10",
+    "category": "Méthode",
+    "front": "Comment analyser une citation en cinq minutes ?",
+    "back": "Définir chaque mot important, chercher les contraires, repérer les mots absolus (« toujours », « ne… que »), demander ce que la phrase suppose."
+  },
+  {
+    "id": "fc-fr-01-11",
+    "category": "Définition",
+    "front": "Thèse, antithèse, synthèse",
+    "back": "I : pourquoi l'affirmation est juste. II : ses limites. III : une réponse nouvelle, qui redéfinit un terme du sujet.",
+    "tip": "La troisième partie n'est pas « un peu des deux »."
+  },
+  {
+    "id": "fc-fr-01-12",
+    "category": "Méthode",
+    "front": "Que contient une bonne conclusion ?",
+    "back": "Le chemin parcouru en deux ou trois phrases, puis une réponse claire au problème. L'ouverture est facultative : mieux vaut aucune ouverture qu'une ouverture sans rapport."
+  },
+  {
+    "id": "fc-fr-01-13",
+    "category": "Méthode",
+    "front": "Que vérifie-t-on dans les dernières minutes ?",
+    "back": "Le nombre de mots du résumé, les accords, les titres soulignés, les mots oubliés, la présence d'une conclusion."
+  },
+  {
+    "id": "fc-fr-01-14",
+    "category": "Piège Classique",
+    "front": "Peut-on donner son avis dans le résumé ?",
+    "back": "Non, ni accord ni critique. On discute la pensée de l'auteur seulement dans la dissertation."
+  },
+  {
+    "id": "fc-fr-01-15",
+    "category": "Méthode",
+    "front": "Quels connecteurs garder sous la main ?",
+    "back": "Cause : car, en effet. Conséquence : donc, ainsi. Opposition : or, mais, pourtant. Concession : certes… mais. Ajout : de plus, enfin."
   }
 ]

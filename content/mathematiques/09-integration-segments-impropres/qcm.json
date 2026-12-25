@@ -1,6 +1,7 @@
 [
   {
     "id": "math-09-qcm-01",
+    "difficulty": "Calculatoire",
     "question": "Que vaut l'intégrale $I = \\int_1^{\\mathrm{e}} x \\ln(x)\\,\\mathrm{d}x$ ?",
     "options": [
       "$\\frac{\\mathrm{e}^2 + 1}{4}$",
@@ -8,11 +9,14 @@
       "$\\frac{\\mathrm{e}^2 + 1}{2}$",
       "$1$"
     ],
-    "correctIndex": 0,
-    "explanation": "Par intégration par parties en posant $u(x) = \\ln(x)$ ($u'(x) = 1/x$) et $v'(x) = x$ ($v(x) = x^2/2$) : $I = \\left[\\frac{x^2}{2}\\ln x\\right]_1^{\\mathrm{e}} - \\int_1^{\\mathrm{e}} \\frac{x}{2}\\,\\mathrm{d}x = \\frac{\\mathrm{e}^2}{2} - \\left[\\frac{x^2}{4}\\right]_1^{\\mathrm{e}} = \\frac{\\mathrm{e}^2}{2} - \\frac{\\mathrm{e}^2 - 1}{4} = \\frac{\\mathrm{e}^2 + 1}{4}$."
+    "correct": 0,
+    "steps": [
+      "Par intégration par parties en posant $u(x) = \\ln(x)$ ($u'(x) = 1/x$) et $v'(x) = x$ ($v(x) = x^2/2$) : $I = \\left[\\frac{x^2}{2}\\ln x\\right]_1^{\\mathrm{e}} - \\int_1^{\\mathrm{e}} \\frac{x}{2}\\,\\mathrm{d}x = \\frac{\\mathrm{e}^2}{2} - \\left[\\frac{x^2}{4}\\right]_1^{\\mathrm{e}} = \\frac{\\mathrm{e}^2}{2} - \\frac{\\mathrm{e}^2 - 1}{4} = \\frac{\\mathrm{e}^2 + 1}{4}$."
+    ]
   },
   {
     "id": "math-09-qcm-02",
+    "difficulty": "Calculatoire",
     "question": "Quelle est la nature de l'intégrale impropre $J = \\int_0^{+\\infty} \\frac{\\ln(1 + t)}{t^{3/2}}\\,\\mathrm{d}t$ ?",
     "options": [
       "Elle diverge en $0^+$ et converge en $+\\infty$",
@@ -20,11 +24,14 @@
       "Elle converge (en $0^+$ comme en $+\\infty$)",
       "Elle diverge en $0^+$ et en $+\\infty$"
     ],
-    "correctIndex": 2,
-    "explanation": "La fonction est continue et positive sur $]0, +\\infty[$. En $0^+$, $\\frac{\\ln(1+t)}{t^{3/2}} \\sim \\frac{t}{t^{3/2}} = \\frac{1}{t^{1/2}}$, intégrable en $0^+$ par Riemann car $\\frac{1}{2} < 1$. En $+\\infty$, par croissance comparée $\\ln(1+t) = o(t^{1/4})$, donc $f(t) = o\\left(\\frac{1}{t^{5/4}}\\right)$, intégrable en $+\\infty$ car $\\frac{5}{4} > 1$. L'intégrale $J$ converge donc."
+    "correct": 2,
+    "steps": [
+      "La fonction est continue et positive sur $]0, +\\infty[$. En $0^+$, $\\frac{\\ln(1+t)}{t^{3/2}} \\sim \\frac{t}{t^{3/2}} = \\frac{1}{t^{1/2}}$, intégrable en $0^+$ par Riemann car $\\frac{1}{2} < 1$. En $+\\infty$, par croissance comparée $\\ln(1+t) = o(t^{1/4})$, donc $f(t) = o\\left(\\frac{1}{t^{5/4}}\\right)$, intégrable en $+\\infty$ car $\\frac{5}{4} > 1$. L'intégrale $J$ converge donc."
+    ]
   },
   {
     "id": "math-09-qcm-03",
+    "difficulty": "Calculatoire",
     "question": "En effectuant le changement de variable $t = \\sqrt{x}$ dans l'intégrale $K = \\int_1^4 \\frac{\\mathrm{d}x}{x + \\sqrt{x}}$, quelle expression obtient-on ?",
     "options": [
       "$K = 2\\ln\\left(\\frac{3}{2}\\right)$",
@@ -32,7 +39,154 @@
       "$K = 2\\ln(2)$",
       "$K = \\ln\\left(\\frac{5}{2}\\right)$"
     ],
-    "correctIndex": 0,
-    "explanation": "On pose $t = \\sqrt{x} \\iff x = t^2$, d'où $\\mathrm{d}x = 2t\\,\\mathrm{d}t$. Pour $x=1, t=1$ ; pour $x=4, t=2$. Ainsi $K = \\int_1^2 \\frac{2t\\,\\mathrm{d}t}{t^2 + t} = 2\\int_1^2 \\frac{\\mathrm{d}t}{t+1} = 2\\big[\\ln(t+1)\\big]_1^2 = 2(\\ln 3 - \\ln 2) = 2\\ln\\left(\\frac{3}{2}\\right)$."
+    "correct": 0,
+    "steps": [
+      "On pose $t = \\sqrt{x} \\iff x = t^2$, d'où $\\mathrm{d}x = 2t\\,\\mathrm{d}t$. Pour $x=1, t=1$ ; pour $x=4, t=2$. Ainsi $K = \\int_1^2 \\frac{2t\\,\\mathrm{d}t}{t^2 + t} = 2\\int_1^2 \\frac{\\mathrm{d}t}{t+1} = 2\\big[\\ln(t+1)\\big]_1^2 = 2(\\ln 3 - \\ln 2) = 2\\ln\\left(\\frac{3}{2}\\right)$."
+    ]
+  },
+  {
+    "id": "qcm-math-09-04",
+    "difficulty": "Application directe",
+    "question": "Quelle est une primitive de $f(x) = \\dfrac{x}{x^2 + 1}$ sur $\\mathbb{R}$ ?",
+    "options": [
+      "$\\dfrac{1}{2}\\ln(x^2 + 1)$",
+      "$\\ln(x^2 + 1)$",
+      "$\\arctan(x)$",
+      "$\\dfrac{x^2}{2}\\arctan(x)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$f = \\frac{1}{2}\\frac{u'}{u}$ avec $u = x^2 + 1$ et $u' = 2x$."
+    ]
+  },
+  {
+    "id": "qcm-math-09-05",
+    "difficulty": "Application directe",
+    "question": "Quelle est la valeur moyenne de $f(t) = t^2$ sur $[0, 3]$ ?",
+    "options": [
+      "$3$",
+      "$9$",
+      "$\\dfrac{9}{2}$",
+      "$1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\int_0^3 t^2\\,\\mathrm{d}t = 9$.",
+      "On divise par la longueur de l'intervalle : $\\frac{9}{3} = 3$."
+    ],
+    "keyFormula": "\\langle f\\rangle = \\frac{1}{b-a}\\int_a^b f(t)\\,\\mathrm{d}t"
+  },
+  {
+    "id": "qcm-math-09-06",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{1} x\\,e^{x}\\,\\mathrm{d}x$ ?",
+    "options": [
+      "$1$",
+      "$e$",
+      "$e - 1$",
+      "$0$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Intégration par parties avec $u = x$ et $v' = e^x$ : $\\big[x e^x\\big]_0^1 - \\int_0^1 e^x\\,\\mathrm{d}x$.",
+      "$e - (e - 1) = 1$."
+    ],
+    "keyFormula": "\\int_a^b u\\,v' = \\big[u\\,v\\big]_a^b - \\int_a^b u'\\,v"
+  },
+  {
+    "id": "qcm-math-09-07",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{\\pi/2} \\sin^2(t)\\,\\mathrm{d}t$ ?",
+    "options": [
+      "$\\dfrac{\\pi}{4}$",
+      "$\\dfrac{\\pi}{2}$",
+      "$\\dfrac{1}{2}$",
+      "$1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\sin^2 t = \\frac{1 - \\cos(2t)}{2}$.",
+      "$\\left[\\frac{t}{2} - \\frac{\\sin(2t)}{4}\\right]_0^{\\pi/2} = \\frac{\\pi}{4}$."
+    ]
+  },
+  {
+    "id": "qcm-math-09-08",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{+\\infty} \\frac{\\mathrm{d}t}{1 + t^2}$ ?",
+    "options": [
+      "$\\dfrac{\\pi}{2}$",
+      "$\\pi$",
+      "$+\\infty$",
+      "$1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une primitive est $\\arctan$ : $\\lim_{X \\to +\\infty}\\arctan X - \\arctan 0 = \\frac{\\pi}{2}$."
+    ]
+  },
+  {
+    "id": "qcm-math-09-09",
+    "difficulty": "Type Concours",
+    "question": "Quelle intégrale converge ?",
+    "options": [
+      "$\\displaystyle\\int_1^{+\\infty} \\frac{\\mathrm{d}t}{t\\sqrt{t}}$",
+      "$\\displaystyle\\int_1^{+\\infty} \\frac{\\mathrm{d}t}{\\sqrt{t}}$",
+      "$\\displaystyle\\int_0^{1} \\frac{\\mathrm{d}t}{t^2}$",
+      "$\\displaystyle\\int_1^{+\\infty} \\frac{\\mathrm{d}t}{t}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$t\\sqrt{t} = t^{3/2}$ et $\\frac{3}{2} > 1$ : l'intégrale converge en $+\\infty$.",
+      "En $0$, il faut au contraire $\\alpha < 1$ : $\\frac{1}{t^2}$ diverge."
+    ]
+  },
+  {
+    "id": "qcm-math-09-10",
+    "difficulty": "Type Concours",
+    "question": "Pour $a > 0$, que vaut $\\displaystyle\\int_0^{+\\infty} t\\,e^{-at}\\,\\mathrm{d}t$ ?",
+    "options": [
+      "$\\dfrac{1}{a^2}$",
+      "$\\dfrac{1}{a}$",
+      "$\\dfrac{2}{a^3}$",
+      "$-\\dfrac{1}{a^2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Intégration par parties : $\\left[-\\frac{t}{a}e^{-at}\\right]_0^{+\\infty} + \\frac{1}{a}\\int_0^{+\\infty}e^{-at}\\,\\mathrm{d}t$.",
+      "Le crochet est nul et la dernière intégrale vaut $\\frac{1}{a}$ : on obtient $\\frac{1}{a^2}$."
+    ]
+  },
+  {
+    "id": "qcm-math-09-11",
+    "difficulty": "Type Concours",
+    "question": "Un courant triangulaire passe de $0$ à $I_m$ en ligne droite pendant une période. Quelle est sa valeur efficace ?",
+    "options": [
+      "$\\dfrac{I_m}{\\sqrt{3}}$",
+      "$\\dfrac{I_m}{\\sqrt{2}}$",
+      "$\\dfrac{I_m}{2}$",
+      "$\\dfrac{I_m}{3}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$i(t) = I_m\\frac{t}{T}$ et $\\langle i^2\\rangle = \\frac{1}{T}\\int_0^T I_m^2\\frac{t^2}{T^2}\\,\\mathrm{d}t = \\frac{I_m^2}{3}$.",
+      "$I_{\\text{eff}} = \\sqrt{\\langle i^2\\rangle} = \\frac{I_m}{\\sqrt{3}}$."
+    ],
+    "trap": "$\\frac{I_m}{\\sqrt{2}}$ ne vaut que pour un signal sinusoïdal."
+  },
+  {
+    "id": "qcm-math-09-12",
+    "difficulty": "Calculatoire",
+    "question": "Avec $x = \\sin t$, l'intégrale $\\displaystyle\\int_0^{1} \\sqrt{1 - x^2}\\,\\mathrm{d}x$ devient :",
+    "options": [
+      "$\\displaystyle\\int_0^{\\pi/2} \\cos^2 t\\,\\mathrm{d}t$",
+      "$\\displaystyle\\int_0^{\\pi/2} \\cos t\\,\\mathrm{d}t$",
+      "$\\displaystyle\\int_0^{1} \\cos^2 t\\,\\mathrm{d}t$",
+      "$\\displaystyle\\int_0^{\\pi} \\cos^2 t\\,\\mathrm{d}t$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\mathrm{d}x = \\cos t\\,\\mathrm{d}t$ et $\\sqrt{1 - \\sin^2 t} = \\cos t$ sur $\\left[0, \\frac{\\pi}{2}\\right]$.",
+      "Les bornes changent : $x = 0 \\to t = 0$ et $x = 1 \\to t = \\frac{\\pi}{2}$. Le résultat est $\\frac{\\pi}{4}$, l'aire d'un quart de disque."
+    ]
   }
 ]

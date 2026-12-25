@@ -11,11 +11,11 @@ points: 20
 <div className="ds-data-box">
 
 **Données numériques :**
-- Accélération de la pesanteur : $g = 9{,}81\,\text{m}\cdot\text{s}^{-2}$
+- Accélération de la pesanteur : $g = 10\,\text{m}\cdot\text{s}^{-2}$
 - Chariot de masse $m = 0{,}500\,\text{kg}$
 - Angle d'inclinaison du rail : $\alpha = 30{,}0^\circ$ ($\sin 30^\circ = 0{,}500$ ; $\cos 30^\circ = 0{,}866$)
-- Coefficient de frottement fluide (Partie I) : $\lambda = 1{,}50\,\text{kg}\cdot\text{s}^{-1}$
-- Raideur du ressort de butée (Parties II et III) : $k = 20{,}0\,\text{N}\cdot\text{m}^{-1}$, longueur à vide $\ell_0 = 0{,}300\,\text{m}$
+- Coefficient de frottement fluide (Partie I) : $\lambda = 1{,}25\,\text{kg}\cdot\text{s}^{-1}$ ; $\ln 20 \approx 3{,}0$
+- Raideur du ressort de butée (Parties II et III) : $k = 50\,\text{N}\cdot\text{m}^{-1}$, longueur à vide $\ell_0 = 1{,}20\,\text{m}$
 
 </div>
 
@@ -38,13 +38,13 @@ Un frein électromagnétique exerce sur le chariot une force de frottement fluid
    - **Système** : point matériel $M$ de masse $m$. **Référentiel** : terrestre supposé galiléen.
    - **Forces** : poids $\vec{P} = m g \sin\alpha\,\vec{u}_x - m g \cos\alpha\,\vec{u}_y$, réaction normale $\vec{R}_N = R_N\,\vec{u}_y$, frottement fluide $\vec{f} = -\lambda v\,\vec{u}_x$.
    - Le mouvement ayant lieu selon $(Ox)$, $y(t) = 0 \implies a_y = 0$. La projection du PFD $m\vec{a} = \vec{P} + \vec{R}_N + \vec{f}$ donne :
-     - Sur $\vec{u}_y$ : $0 = R_N - mg\cos\alpha \implies R_N = mg\cos\alpha \approx 4{,}25\,\text{N}$.
+     - Sur $\vec{u}_y$ : $0 = R_N - mg\cos\alpha \implies R_N = mg\cos\alpha \approx 4{,}33\,\text{N}$.
      - Sur $\vec{u}_x$ : $m\frac{\mathrm{d}v}{\mathrm{d}t} = mg\sin\alpha - \lambda v$, soit :
      $$\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{\lambda}{m}v = g\sin\alpha$$
 
 2. **Constante de temps et vitesse limite** (2 pts) :
-   - $\tau = \frac{m}{\lambda} = \frac{0{,}500}{1{,}50} = 0{,}333\,\text{s}$.
-   - En régime permanent ($\frac{\mathrm{d}v}{\mathrm{d}t} = 0$), $v_{\text{lim}} = \frac{mg\sin\alpha}{\lambda} = g\tau\sin\alpha = \frac{0{,}500 \times 9{,}81 \times 0{,}500}{1{,}50} = 1{,}64\,\text{m}\cdot\text{s}^{-1}$.
+   - $\tau = \frac{m}{\lambda} = \frac{0{,}500}{1{,}25} = 0{,}400\,\text{s}$.
+   - En régime permanent ($\frac{\mathrm{d}v}{\mathrm{d}t} = 0$), $v_{\text{lim}} = \frac{mg\sin\alpha}{\lambda} = g\tau\sin\alpha = 10 \times 0{,}400 \times 0{,}500 = 2{,}00\,\text{m}\cdot\text{s}^{-1}$.
 
 3. **Résolution $v(t)$ et $x(t)$** (2 pts) :
    - Solution générale de $\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{v}{\tau} = \frac{v_{\text{lim}}}{\tau}$ : $v(t) = A e^{-t/\tau} + v_{\text{lim}}$.
@@ -54,7 +54,7 @@ Un frein électromagnétique exerce sur le chariot une force de frottement fluid
      $$x(t) = \int_0^t v(t')\,\mathrm{d}t' = v_{\text{lim}}\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$$
 
 4. **Temps de réponse à 95 %** (1 pt) :
-   - $1 - e^{-t_{95}/\tau} = 0{,}95 \implies e^{-t_{95}/\tau} = 0{,}05 \implies t_{95} = \tau \ln(20) \approx 3{,}00\,\tau \approx 1{,}00\,\text{s}$.
+   - $1 - e^{-t_{95}/\tau} = 0{,}95 \implies e^{-t_{95}/\tau} = 0{,}05 \implies t_{95} = \tau \ln(20) \approx 3{,}0\,\tau \approx 1{,}2\,\text{s}$.
 
 </DsSolution>
 
@@ -66,7 +66,7 @@ On supprime désormais le frein électromagnétique ($\lambda = 0$). En bas du r
 
 1. **(2 pts)** Exprimer l'énergie potentielle totale $E_p(x)$ du chariot en fonction de $m, g, \alpha, k, L, \ell_0$ et de son abscisse $x$.
 2. **(2 pts)** Déterminer la position d'équilibre $x_{\text{éq}}$ du chariot et vérifier qu'elle correspond bien à un équilibre **stable**. Calculer numériquement $x_{\text{éq}}$ et la compression (ou l'allongement) du ressort à l'équilibre.
-3. **(2 pts)** Le chariot est lancé depuis $x = 0$ vers le bas avec une vitesse initiale $v_0 = 2{,}00\,\text{m}\cdot\text{s}^{-1}$. En utilisant la conservation de l'énergie mécanique $E_m$, déterminer l'abscisse maximale $x_{\max}$ atteinte par le chariot au cours de son mouvement.
+3. **(2 pts)** Le chariot est lancé depuis $x = 0$ vers le bas avec une vitesse initiale $v_0 = 1{,}20\,\text{m}\cdot\text{s}^{-1}$ (on donne $0{,}37^2 = 0{,}1369$). En utilisant la conservation de l'énergie mécanique $E_m$, déterminer l'abscisse maximale $x_{\max}$ atteinte par le chariot au cours de son mouvement.
 4. **(1 pt)** Décrire qualitativement la nature du mouvement (état lié ou état de diffusion) et en justifier l'allure à l'aide du graphe d'énergie potentielle $E_p(x)$.
 
 <DsSolution title="Corrigé — Partie II : Énergie potentielle et stabilité" points="7 pts">
@@ -81,20 +81,20 @@ On supprime désormais le frein électromagnétique ($\lambda = 0$). En bas du r
    - Condition d'équilibre : $\frac{\mathrm{d}E_p}{\mathrm{d}x}(x_{\text{éq}}) = 0 \implies -mg\sin\alpha - k(L - \ell_0 - x_{\text{éq}}) = 0$.
    - On en déduit :
      $$x_{\text{éq}} = L - \ell_0 + \frac{mg\sin\alpha}{k}$$
-   - Application numérique : $L - \ell_0 = 1{,}50 - 0{,}300 = 1{,}20\,\text{m}$, et $\frac{mg\sin\alpha}{k} = \frac{0{,}500 \times 9{,}81 \times 0{,}500}{20{,}0} = 0{,}123\,\text{m}$.
-     Donc $x_{\text{éq}} = 1{,}323\,\text{m}$ (le ressort est comprimé de $\Delta\ell_{\text{éq}} = 0{,}123\,\text{m}$ par rapport à $\ell_0$).
+   - Application numérique : $L - \ell_0 = 1{,}50 - 1{,}20 = 0{,}300\,\text{m}$, et $\frac{mg\sin\alpha}{k} = \frac{0{,}500 \times 10 \times 0{,}500}{50} = 0{,}050\,\text{m}$.
+     Donc $x_{\text{éq}} = 0{,}350\,\text{m}$ (le ressort est comprimé de $0{,}050\,\text{m}$ par rapport à $\ell_0$).
    - Stabilité : $\frac{\mathrm{d}^2 E_p}{\mathrm{d}x^2}(x_{\text{éq}}) = k > 0$, il s'agit bien d'un minimum d'énergie potentielle, donc d'un **équilibre stable**.
 
 3. **Abscisse maximale $x_{\max}$** (2 pts) :
    - Toutes les forces travaillant étant conservatives ($\vec{R}_N \perp \vec{v}$ ne travaille pas), $E_m = E_c + E_p$ se conserve.
-   - En $x = 0$ : $E_m = \frac{1}{2}m v_0^2 + \frac{1}{2}k(L - \ell_0)^2 = \frac{1}{2}(0{,}500)(2{,}00)^2 + \frac{1}{2}(20{,}0)(1{,}20)^2 = 1{,}00 + 14{,}40 = 15{,}40\,\text{J}$.
+   - En $x = 0$ : $E_m = \frac{1}{2}m v_0^2 + \frac{1}{2}k(L - \ell_0)^2 = \frac{1}{2}(0{,}500)(1{,}20)^2 + \frac{1}{2}(50)(0{,}300)^2 = 0{,}360 + 2{,}250 = 2{,}610\,\text{J}$.
    - En posant $u = x - x_{\text{éq}}$, on peut réécrire $E_p(x) = E_p(x_{\text{éq}}) + \frac{1}{2}k(x - x_{\text{éq}})^2$ (par développement exact d'un polynôme de degré 2 autour de son minimum).
-   - Calculons $E_p(x_{\text{éq}}) = -0{,}500 \times 9{,}81 \times 0{,}500 \times 1{,}3226 + \frac{1}{2}(20{,}0)(-0{,}1226)^2 = -3{,}244 + 0{,}150 = -3{,}094\,\text{J}$.
-   - Au point de rebroussement $x_{\max}$, $v = 0 \implies E_p(x_{\max}) = E_m \implies \frac{1}{2}k(x_{\max} - x_{\text{éq}})^2 = E_m - E_p(x_{\text{éq}}) = 15{,}40 - (-3{,}094) = 18{,}49\,\text{J}$.
-   - Ainsi $|x_{\max} - x_{\text{éq}}| = \sqrt{\frac{2 \times 18{,}49}{20{,}0}} = 1{,}360\,\text{m}$. Comme on cherche l'abscisse maximale vers le bas ($x_{\max} > x_{\text{éq}}$), $x_{\max} = 1{,}323 + 1{,}360 = 2{,}68\,\text{m}$ (en supposant le rail assez long et la compression purement linéaire).
+   - Calculons $E_p(x_{\text{éq}}) = -0{,}500 \times 10 \times 0{,}500 \times 0{,}350 + \frac{1}{2}(50)(0{,}050)^2 = -0{,}8750 + 0{,}0625 = -0{,}8125\,\text{J}$.
+   - Au point de rebroussement $x_{\max}$, $v = 0 \implies E_p(x_{\max}) = E_m \implies \frac{1}{2}k(x_{\max} - x_{\text{éq}})^2 = E_m - E_p(x_{\text{éq}}) = 2{,}610 - (-0{,}8125) = 3{,}4225\,\text{J}$.
+   - Ainsi $|x_{\max} - x_{\text{éq}}| = \sqrt{\frac{2 \times 3{,}4225}{50}} = \sqrt{0{,}1369} = 0{,}370\,\text{m}$. Comme on cherche l'abscisse maximale vers le bas ($x_{\max} > x_{\text{éq}}$), $x_{\max} = 0{,}350 + 0{,}370 = 0{,}720\,\text{m}$. Le chariot reste loin du point $B$, situé à $1{,}50\,\text{m}$ : le ressort mesure encore $0{,}780\,\text{m}$.
 
 4. **Nature du mouvement** (1 pt) :
-   - $E_p(x)$ est une parabole tournée vers le haut qui tend vers $+\infty$ lorsque $x \to \pm\infty$. La droite horizontale $E_m = \text{cte}$ coupe la courbe en deux points de rebroussement : il s'agit d'un **état lié**, donnant lieu à des oscillations périodiques entre $x_{\min} = x_{\text{éq}} - 1{,}360\,\text{m}$ et $x_{\max}$.
+   - $E_p(x)$ est une parabole tournée vers le haut qui tend vers $+\infty$ lorsque $x \to \pm\infty$. La droite horizontale $E_m = \text{cte}$ coupe la courbe en deux points de rebroussement : il s'agit d'un **état lié**, donnant lieu à des oscillations périodiques entre $x_{\min} = 0{,}350 - 0{,}370 = -0{,}020\,\text{m}$ et $x_{\max}$.
 
 </DsSolution>
 
@@ -117,16 +117,16 @@ On réintroduit un faible amortisseur visqueux de coefficient $c = 0{,}250\,\tex
    - Avec $\omega_0 = \sqrt{\frac{k}{m}}$ et $Q = \frac{m\omega_0}{c} = \frac{\sqrt{km}}{c}$.
 
 2. **Grandeurs numériques et régime** (2 pts) :
-   - $\omega_0 = \sqrt{\frac{20{,}0}{0{,}500}} = \sqrt{40} = 6{,}32\,\text{rad}\cdot\text{s}^{-1}$.
-   - $T_0 = \frac{2\pi}{\omega_0} = 0{,}993\,\text{s}$.
-   - $Q = \frac{0{,}500 \times 6{,}325}{0{,}250} = 12{,}65$.
+   - $\omega_0 = \sqrt{\frac{50}{0{,}500}} = \sqrt{100} = 10\,\text{rad}\cdot\text{s}^{-1}$.
+   - $T_0 = \frac{2\pi}{\omega_0} \approx 0{,}63\,\text{s}$.
+   - $Q = \frac{0{,}500 \times 10}{0{,}250} = 20$.
    - Comme $Q > \frac{1}{2}$, le régime est **pseudo-périodique** (faiblement amorti).
 
 3. **Pseudo-période et décroissance exponentielle** (2 pts) :
    - La pulsation pseudo-périodique vaut $\omega_d = \omega_0\sqrt{1 - \frac{1}{4Q^2}}$, donc :
-     $$T_d = \frac{T_0}{\sqrt{1 - \frac{1}{4Q^2}}} = \frac{0{,}9935}{\sqrt{1 - \frac{1}{4 \times 12{,}65^2}}} = 0{,}994\,\text{s}$$
-     L'écart relatif entre $T_d$ et $T_0$ est inférieur à $0{,}1\,\%$ ($T_d \approx T_0$).
+     $$T_d = \frac{T_0}{\sqrt{1 - \frac{1}{4Q^2}}} \approx T_0\left(1 + \frac{1}{8Q^2}\right)$$
+     Avec $Q = 20$, $\frac{1}{8Q^2} \approx 0{,}0003$ : l'écart relatif est d'environ $0{,}03\,\%$, donc $T_d \approx T_0$.
    - L'enveloppe des oscillations décroît en $e^{-t/\tau_{\text{env}}}$ avec $\tau_{\text{env}} = \frac{2m}{c} = \frac{2Q}{\omega_0} = \frac{Q}{\pi}T_0$.
-   - L'amplitude est divisée par $e$ au bout de $t = \tau_{\text{env}}$, soit environ $N = \frac{\tau_{\text{env}}}{T_d} \approx \frac{Q}{\pi} = \frac{12{,}65}{\pi} \approx 4{,}0$ pseudo-périodes.
+   - L'amplitude est divisée par $e$ au bout de $t = \tau_{\text{env}}$, soit environ $N = \frac{\tau_{\text{env}}}{T_d} \approx \frac{Q}{\pi} = \frac{20}{\pi} \approx 6{,}4$ pseudo-périodes.
 
 </DsSolution>

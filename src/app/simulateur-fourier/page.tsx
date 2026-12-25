@@ -195,7 +195,7 @@ export default function SimulateurFourierPage() {
     .join(" ");
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
       {/* EN-TÊTE DU LABO */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
@@ -204,13 +204,13 @@ export default function SimulateurFourierPage() {
           </div>
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
-              Labo Maths &amp; Python
+              Maths et Python
             </span>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              Séries de Fourier &amp; Newton
+              Séries de Fourier et méthode de Newton
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Synthèse harmonique, Parseval et convergence de Newton-Raphson.
+              Somme de Fourier, égalité de Parseval et méthode de Newton.
             </p>
           </div>
         </div>
@@ -226,7 +226,7 @@ export default function SimulateurFourierPage() {
                 : "text-slate-600 dark:text-slate-300"
             }`}
           >
-            1. Synthèse de Fourier
+            1. Somme de Fourier
           </button>
           <button
             type="button"
@@ -237,7 +237,7 @@ export default function SimulateurFourierPage() {
                 : "text-slate-600 dark:text-slate-300"
             }`}
           >
-            2. Newton-Raphson (Python)
+            2. Méthode de Newton
           </button>
         </div>
       </div>
@@ -262,16 +262,16 @@ export default function SimulateurFourierPage() {
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white"
               >
                 <option value="square">
-                  Créneau impair (Discontinu → Phénomène de Gibbs en 1/n)
+                  Créneau impair (coefficients en 1/n)
                 </option>
                 <option value="triangle">
-                  Triangle pair (Continu C⁰ → Convergence rapide en 1/n²)
+                  Triangle pair (coefficients en 1/n²)
                 </option>
                 <option value="sawtooth">
-                  Dent de scie impaire (Discontinu → Harmoniques pairs & impairs)
+                  Dent de scie impaire (coefficients en 1/n)
                 </option>
                 <option value="rectified">
-                  Sinus redressé double alternance |sin(t)| (Électronique de puissance)
+                  Sinus redressé |sin t| (coefficients en 1/n²)
                 </option>
               </select>
             </div>
@@ -293,7 +293,7 @@ export default function SimulateurFourierPage() {
                 onChange={(e) => setHarmonicsCount(Number(e.target.value))}
                 className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] font-mono text-slate-400">
+              <div className="flex justify-between text-xs font-mono text-slate-400">
                 <span>N = 1 (Fondamental)</span>
                 <span>N = 13</span>
                 <span>N = 25</span>
@@ -302,15 +302,15 @@ export default function SimulateurFourierPage() {
 
             {/* Jauge de Parseval */}
             <div className="md:col-span-3 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-center">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block">
-                Énergie captée (Parseval)
+              <span className="text-xs font-bold tracking-wider text-emerald-700 dark:text-emerald-400 block">
+                Part de la puissance (Parseval)
               </span>
               <span className="font-mono text-xl font-extrabold text-emerald-900 dark:text-white">
-                {fourierData.energyRatioPct.toFixed(2)} %
+                {fourierData.energyRatioPct.toFixed(2).replace(".", ",")} %
               </span>
-              <span className="block text-[10px] font-mono text-slate-500 mt-0.5">
-                P_N = {fourierData.partialParseval.toFixed(4)} /{" "}
-                {fourierData.exactParsevalPower.toFixed(4)}
+              <span className="block text-xs font-mono text-slate-500 mt-0.5">
+                P_N = {fourierData.partialParseval.toFixed(4).replace(".", ",")} /{" "}
+                {fourierData.exactParsevalPower.toFixed(4).replace(".", ",")}
               </span>
             </div>
           </div>
@@ -321,7 +321,7 @@ export default function SimulateurFourierPage() {
               <div className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
                 <Activity className="w-4 h-4 text-blue-600" />
                 <span>
-                  Superposition temporelle sur <MathText text="$[-\pi, \pi]$" />
+                  Signal et somme de Fourier sur <MathText text="$[-\pi, \pi]$" />
                 </span>
               </div>
               <div className="flex items-center gap-4 text-xs font-semibold">
@@ -396,7 +396,7 @@ export default function SimulateurFourierPage() {
               {(signalType === "square" || signalType === "sawtooth") && (
                 <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200 max-w-xs shrink-0 flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <span className="text-[11px] leading-snug">
+                  <span className="text-xs leading-snug">
                     <strong>Phénomène de Gibbs :</strong> Aux points de saut, la
                     série converge vers la demi-somme{" "}
                     <MathText text={"$\\frac{f(t^+) + f(t^-)}{2}$"} />{" "}
@@ -428,17 +428,17 @@ export default function SimulateurFourierPage() {
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white"
               >
                 <option value="sqrt2">
-                  f(x) = x² - 2 = 0 (Calcul de √2 ≈ 1,41421356)
+                  f(x) = x² − 2 = 0 (racine √2 ≈ 1,41421356)
                 </option>
                 <option value="cosx">
-                  f(x) = cos(x) - x = 0 (Point fixe de Dottie ≈ 0,73908513)
+                  f(x) = cos(x) − x = 0 (racine ≈ 0,73908513)
                 </option>
               </select>
             </div>
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                Point de départ <MathText text={`$x_0 = ${x0.toFixed(1)}$`} />
+                Point de départ <MathText text={`$x_0 = ${x0.toFixed(1).replace(".", "{,}")}$`} />
               </label>
               <input
                 type="range"
@@ -471,7 +471,7 @@ export default function SimulateurFourierPage() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-blue-600" />
-              Trace d'exécution pas-à-pas (Convergence quadratique : le nombre de décimales exactes double à chaque pas)
+              Pas à pas : le nombre de décimales exactes double environ à chaque étape
             </h3>
 
             <div className="overflow-x-auto">
@@ -495,16 +495,16 @@ export default function SimulateurFourierPage() {
                         k = {st.k}
                       </td>
                       <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">
-                        {st.xk.toFixed(10)}
+                        {st.xk.toFixed(10).replace(".", ",")}
                       </td>
                       <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400">
-                        {st.fxk.toExponential(3)}
+                        {st.fxk.toExponential(3).replace(".", ",")}
                       </td>
                       <td className="py-2.5 px-3 text-emerald-700 dark:text-emerald-400 font-bold">
-                        {st.xk1.toFixed(10)}
+                        {st.xk1.toFixed(10).replace(".", ",")}
                       </td>
                       <td className="py-2.5 px-3 text-red-600 dark:text-red-400">
-                        {st.error.toExponential(2)}
+                        {st.error.toExponential(2).replace(".", ",")}
                       </td>
                     </tr>
                   ))}
@@ -515,15 +515,15 @@ export default function SimulateurFourierPage() {
             <div className="rounded-xl bg-slate-950 text-slate-100 p-4 font-mono text-xs space-y-1.5 overflow-x-auto">
               <div className="text-sky-400 font-bold flex items-center gap-1.5 mb-2">
                 <Terminal className="w-3.5 h-3.5" />
-                Implémentation Python exigible au Concours ATS :
+                La méthode en Python
               </div>
-              <pre>{`def newton(f, df, x0: float, eps: float = 1e-10, n_max: int = 100) -> float:
+              <pre>{`def newton(f, df, x0, eps=1e-10, n_max=100):
     x = x0
     for _ in range(n_max):
         fx = f(x)
         if abs(fx) < eps:
             return x
-        x = x - fx / df(x)  # Récurrence de la tangente
+        x = x - fx / df(x)  # intersection de la tangente avec (Ox)
     return x`}</pre>
             </div>
           </div>

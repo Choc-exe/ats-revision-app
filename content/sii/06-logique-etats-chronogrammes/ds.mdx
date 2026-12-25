@@ -1,0 +1,65 @@
+---
+title: "Devoir — Barrière de parking"
+duration: "1h"
+points: 20
+---
+
+Une barrière de parking est commandée par un automate. Entrées : `t` (ticket valide), `p` (présence d'un véhicule sous la barrière), `h` (barrière en haut), `b` (barrière en bas), `u` (arrêt d'urgence). Sorties : `KM` (moteur, montée), `KD` (moteur, descente), `F` (feu vert).
+
+## Partie I — Logique combinatoire (7 points)
+
+1. **(2 pts)** Le feu est vert si la barrière est en haut et si l'arrêt d'urgence n'est pas enclenché. Écrire $F$.
+2. **(2 pts)** Une alarme $A$ se déclenche si les capteurs $h$ et $b$ valent $1$ en même temps, ou si un véhicule est présent alors que la barrière est en bas. Écrire et factoriser $A$.
+3. **(3 pts)** Le moteur ne doit jamais recevoir $K_M$ et $K_D$ ensemble. À partir de deux demandes $d_M$ et $d_D$, écrire $K_M$ et $K_D$ pour que la montée soit prioritaire. Vérifier avec une table de vérité.
+
+<DsSolution title="Corrigé de la partie I" points="7 pts">
+
+1. $F = h \cdot \overline{u}$.
+2. $A = h\,b + p\,b = b\,(h + p)$.
+3. $K_M = d_M$ et $K_D = d_D \cdot \overline{d_M}$.
+
+   | $d_M$ | $d_D$ | $K_M$ | $K_D$ |
+   | :---: | :---: | :---: | :---: |
+   | 0 | 0 | 0 | 0 |
+   | 0 | 1 | 0 | 1 |
+   | 1 | 0 | 1 | 0 |
+   | 1 | 1 | 1 | 0 |
+
+   $K_M$ et $K_D$ ne valent jamais $1$ ensemble.
+
+</DsSolution>
+
+## Partie II — Diagramme d'états (8 points)
+
+Fonctionnement : la barrière est en bas. Un ticket valide la fait monter. Une fois en haut, elle attend que le véhicule soit passé (front descendant de $p$), puis encore $2\ \text{s}$, et descend. Si un véhicule est détecté pendant la descente, elle remonte. L'arrêt d'urgence stoppe tout, quel que soit l'état ; le retour à la normale se fait en position basse après une remise à zéro `r`.
+
+1. **(2 pts)** Donner les états nécessaires et les sorties actives dans chacun.
+2. **(4 pts)** Écrire les transitions sous la forme `événement [garde] / effet`.
+3. **(2 pts)** Comment traiter l'arrêt d'urgence sans dessiner une transition depuis chaque état ?
+
+<DsSolution title="Corrigé de la partie II" points="8 pts">
+
+1. **Bas** (aucune sortie), **Montée** ($K_M$), **Haut** ($F$), **Temporisation** ($F$), **Descente** ($K_D$), **Arrêt d'urgence** (aucune sortie).
+2. * Bas → Montée : `t`
+   * Montée → Haut : `h`
+   * Haut → Temporisation : front descendant de `p`
+   * Temporisation → Descente : `after(2 s) [p = 0]`
+   * Descente → Bas : `b`
+   * Descente → Montée : `p`
+3. On regroupe les cinq premiers états dans un **état composite** « Marche normale ». Une seule transition `u` part de son bord vers « Arrêt d'urgence ». Le retour se fait par `r [b = 1]` vers l'état Bas.
+
+</DsSolution>
+
+## Partie III — Chronogramme et programme (5 points)
+
+À $t = 0$, un ticket valide est présenté. La montée dure $3\ \text{s}$. Le véhicule est présent de $t = 4\ \text{s}$ à $t = 7\ \text{s}$. La descente dure $3\ \text{s}$.
+
+1. **(3 pts)** Donner les intervalles pendant lesquels $K_M$, $F$ et $K_D$ valent $1$.
+2. **(2 pts)** Un second véhicule arrive à $t = 10\ \text{s}$ sans ticket. Que fait la barrière ?
+
+<DsSolution title="Corrigé de la partie III" points="5 pts">
+
+1. $K_M = 1$ de $0$ à $3\ \text{s}$. $F = 1$ de $3$ à $9\ \text{s}$ (en haut jusqu'à $7\ \text{s}$, puis temporisation de $2\ \text{s}$). $K_D = 1$ de $9$ à $12\ \text{s}$.
+2. À $t = 10\ \text{s}$, la barrière descend et $p$ passe à $1$ : elle remonte. La sécurité est prioritaire, mais le véhicule passe sans payer. On peut l'éviter en plaçant un capteur de présence **avant** la barrière, différent de celui placé dessous.
+
+</DsSolution>

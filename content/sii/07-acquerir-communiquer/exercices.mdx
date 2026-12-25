@@ -1,0 +1,59 @@
+## Exercice 1 — Chaîne de mesure de température
+
+Un capteur délivre $u = 0{,}010\,\theta$ (en volts, $\theta$ en °C) de $0$ à $100\ ^\circ\text{C}$. Un amplificateur multiplie cette tension par $5$. Un CAN de $8$ bits a une plage de $0$ à $5{,}12\ \text{V}$.
+1. Calculer le quantum du CAN.
+2. Quel nombre obtient-on pour $\theta = 40\ ^\circ\text{C}$ ? L'écrire en binaire, puis en hexadécimal.
+3. Quelle est la résolution de la chaîne en degrés ?
+
+<DsSolution title="Corrigé">
+
+1. $q = \frac{5{,}12}{256} = 0{,}020\ \text{V} = 20\ \text{mV}$.
+2. $u = 0{,}010 \times 40 \times 5 = 2{,}0\ \text{V}$ et $N = \frac{2{,}0}{0{,}020} = 100$. $100 = 64 + 32 + 4 = 0110\,0100_2 = 64_{16}$.
+3. La sensibilité totale est $0{,}050\ \text{V}\cdot{}^\circ\text{C}^{-1}$ : $\frac{0{,}020}{0{,}050} = 0{,}4\ ^\circ\text{C}$.
+
+</DsSolution>
+
+## Exercice 2 — Codeur sur un axe
+
+Un codeur incrémental de $500$ fentes à deux voies est monté sur l'arbre d'un moteur. On compte tous les fronts. Le moteur entraîne une vis de pas $5\ \text{mm}$.
+1. Combien de points compte-t-on par tour ?
+2. Quelle est la résolution en position du chariot ?
+3. Le moteur tourne à $3000$ tours par minute. Quelle est la fréquence des fronts à compter ?
+
+<DsSolution title="Corrigé">
+
+1. $4 \times 500 = 2000$ points par tour.
+2. $\frac{5}{2000} = 0{,}0025\ \text{mm} = 2{,}5\ \mu\text{m}$.
+3. $50$ tours par seconde, donc $50 \times 2000 = 100\ \text{kHz}$.
+
+</DsSolution>
+
+## Exercice 3 — Liaison série
+
+Une centrale envoie $6$ mesures de $16$ bits, $50$ fois par seconde. Chaque octet est transmis dans une trame avec $1$ start, $1$ bit de parité paire et $1$ stop.
+1. Combien de bits faut-il envoyer par seconde ?
+2. Parmi $9600$, $57\,600$ et $115\,200\ \text{bit}\cdot\text{s}^{-1}$, quel débit choisir ?
+3. Donner le bit de parité de l'octet $0101\,1000$.
+
+<DsSolution title="Corrigé">
+
+1. $6 \times 2 = 12$ octets, $50$ fois par seconde, donc $600$ octets par seconde. Une trame compte $1 + 8 + 1 + 1 = 11$ bits : $6600\ \text{bit}\cdot\text{s}^{-1}$.
+2. $9600\ \text{bit}\cdot\text{s}^{-1}$ suffit, avec un taux d'occupation d'environ $69\,\%$.
+3. Il y a trois $1$ dans l'octet : le bit de parité paire vaut $1$, pour arriver à quatre.
+
+</DsSolution>
+
+## Exercice 4 — Filtre anti-repliement
+
+Un accéléromètre mesure des vibrations utiles jusqu'à $100\ \text{Hz}$. Un parasite existe à $950\ \text{Hz}$. On échantillonne à $f_e = 1000\ \text{Hz}$.
+1. Le critère de Shannon est-il vérifié pour le signal utile ?
+2. À quelle fréquence le parasite apparaît-il après échantillonnage ? Pourquoi est-ce gênant ?
+3. On ajoute un filtre passe-bas d'ordre 2, de fréquence de coupure $95\ \text{Hz}$. Quelle atténuation subit le parasite, avec les asymptotes ? Quel défaut ce choix a-t-il ?
+
+<DsSolution title="Corrigé">
+
+1. Oui : $1000 > 2 \times 100$.
+2. $|950 - 1000| = 50\ \text{Hz}$ : il tombe dans la bande utile, on ne peut plus le distinguer d'une vraie vibration.
+3. $\frac{950}{95} = 10$ : une décade, soit $-40$ dB (amplitude divisée par $100$). Mais la coupure est dans la bande utile : le signal est déjà atténué vers $100\ \text{Hz}$. Il vaut mieux augmenter $f_e$ et choisir une coupure plus haute, par exemple $200\ \text{Hz}$.
+
+</DsSolution>

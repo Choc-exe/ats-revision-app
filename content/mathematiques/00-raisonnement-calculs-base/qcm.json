@@ -1,0 +1,206 @@
+[
+  {
+    "id": "qcm-math-00-01",
+    "difficulty": "Application directe",
+    "question": "Quelle est la négation de « $\\forall x \\in \\mathbb{R},\\ f(x) \\le 3$ » ?",
+    "options": [
+      "$\\exists x \\in \\mathbb{R},\\ f(x) > 3$",
+      "$\\forall x \\in \\mathbb{R},\\ f(x) > 3$",
+      "$\\exists x \\in \\mathbb{R},\\ f(x) \\ge 3$",
+      "$\\exists x \\in \\mathbb{R},\\ f(x) \\le 3$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La négation change $\\forall$ en $\\exists$, puis nie la propriété.",
+      "Le contraire de $f(x) \\le 3$ est $f(x) > 3$."
+    ],
+    "trap": "Le contraire de « toujours » n'est pas « jamais » : il suffit d'un seul contre-exemple."
+  },
+  {
+    "id": "qcm-math-00-02",
+    "difficulty": "Application directe",
+    "question": "Quelle est la contraposée de « si $n^2$ est pair, alors $n$ est pair » ?",
+    "options": [
+      "Si $n$ est impair, alors $n^2$ est impair",
+      "Si $n$ est pair, alors $n^2$ est pair",
+      "Si $n^2$ est impair, alors $n$ est impair",
+      "$n^2$ est pair et $n$ est impair"
+    ],
+    "correct": 0,
+    "steps": [
+      "La contraposée de $P \\Rightarrow Q$ est $(\\text{non } Q) \\Rightarrow (\\text{non } P)$.",
+      "Elle a la même valeur de vérité que l'implication de départ. Ici, si $n = 2k+1$, alors $n^2 = 2(2k^2+2k)+1$ est impair."
+    ],
+    "trap": "La réciproque « si $n$ est pair, alors $n^2$ est pair » est un autre énoncé."
+  },
+  {
+    "id": "qcm-math-00-03",
+    "difficulty": "Application directe",
+    "question": "Combien vaut $\\displaystyle\\sum_{k=1}^{20} k$ ?",
+    "options": [
+      "$210$",
+      "$200$",
+      "$190$",
+      "$420$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$.",
+      "Avec $n = 20$ : $\\frac{20 \\times 21}{2} = 210$."
+    ],
+    "keyFormula": "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}"
+  },
+  {
+    "id": "qcm-math-00-04",
+    "difficulty": "Calculatoire",
+    "question": "Combien vaut $\\displaystyle\\sum_{k=0}^{5} 2^k$ ?",
+    "options": [
+      "$63$",
+      "$64$",
+      "$31$",
+      "$62$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Somme géométrique : $\\sum_{k=0}^{n} q^k = \\frac{1-q^{n+1}}{1-q}$ pour $q \\neq 1$.",
+      "Il y a $6$ termes : $\\frac{2^6-1}{2-1} = 63$."
+    ],
+    "keyFormula": "\\sum_{k=0}^{n} q^k = \\frac{1-q^{n+1}}{1-q}\\quad (q\\neq 1)",
+    "trap": "De $0$ à $n$, il y a $n+1$ termes et non $n$."
+  },
+  {
+    "id": "qcm-math-00-05",
+    "difficulty": "Calculatoire",
+    "question": "Quel est l'ensemble des solutions réelles de $|2x - 3| \\le 5$ ?",
+    "options": [
+      "$[-1, 4]$",
+      "$[-4, 1]$",
+      "$]-\\infty, 4]$",
+      "$]-\\infty, -1] \\cup [4, +\\infty[$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$|X| \\le 5 \\iff -5 \\le X \\le 5$.",
+      "$-5 \\le 2x - 3 \\le 5 \\iff -2 \\le 2x \\le 8 \\iff -1 \\le x \\le 4$."
+    ]
+  },
+  {
+    "id": "qcm-math-00-06",
+    "difficulty": "Calculatoire",
+    "question": "Quel est l'ensemble des solutions de $\\dfrac{x+1}{x-2} \\ge 0$ ?",
+    "options": [
+      "$]-\\infty, -1] \\cup ]2, +\\infty[$",
+      "$[-1, 2[$",
+      "$]-\\infty, -1] \\cup [2, +\\infty[$",
+      "$[-1, +\\infty[$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On dresse le tableau de signes de $x+1$ et de $x-2$, sans multiplier par $x-2$ dont le signe change.",
+      "Le quotient est positif ou nul pour $x \\le -1$ et pour $x > 2$. La valeur $2$ est interdite."
+    ],
+    "trap": "Multiplier une inégalité par $x-2$ sans connaître son signe donne un résultat faux."
+  },
+  {
+    "id": "qcm-math-00-07",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\cos\\left(\\dfrac{\\pi}{12}\\right)$ ?",
+    "options": [
+      "$\\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      "$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      "$\\dfrac{\\sqrt{3}+\\sqrt{2}}{4}$",
+      "$\\dfrac{\\sqrt{3}-1}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{\\pi}{12} = \\frac{\\pi}{3} - \\frac{\\pi}{4}$ et $\\cos(a-b) = \\cos a\\cos b + \\sin a\\sin b$.",
+      "$\\frac{1}{2}\\cdot\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{3}}{2}\\cdot\\frac{\\sqrt{2}}{2} = \\frac{\\sqrt{2}+\\sqrt{6}}{4}$."
+    ],
+    "keyFormula": "\\cos(a-b) = \\cos a\\cos b + \\sin a\\sin b"
+  },
+  {
+    "id": "qcm-math-00-08",
+    "difficulty": "Calculatoire",
+    "question": "Quelles sont les solutions réelles de $\\cos x = \\dfrac{1}{2}$, avec $k \\in \\mathbb{Z}$ ?",
+    "options": [
+      "$x = \\dfrac{\\pi}{3} + 2k\\pi$ ou $x = -\\dfrac{\\pi}{3} + 2k\\pi$",
+      "$x = \\dfrac{\\pi}{3} + k\\pi$ ou $x = -\\dfrac{\\pi}{3} + k\\pi$",
+      "$x = \\dfrac{\\pi}{3} + 2k\\pi$ ou $x = \\dfrac{2\\pi}{3} + 2k\\pi$",
+      "$x = \\dfrac{\\pi}{6} + 2k\\pi$ ou $x = -\\dfrac{\\pi}{6} + 2k\\pi$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\cos x = \\cos a \\iff x = a + 2k\\pi$ ou $x = -a + 2k\\pi$.",
+      "Ici $\\frac{1}{2} = \\cos\\frac{\\pi}{3}$."
+    ],
+    "trap": "Les solutions $\\frac{\\pi}{3}$ et $\\frac{2\\pi}{3}$ sont celles de $\\sin x = \\frac{\\sqrt{3}}{2}$."
+  },
+  {
+    "id": "qcm-math-00-09",
+    "difficulty": "Type Concours",
+    "question": "Combien vaut $\\displaystyle\\sum_{k=1}^{n} \\frac{1}{k(k+1)}$ ?",
+    "options": [
+      "$\\dfrac{n}{n+1}$",
+      "$\\dfrac{n-1}{n}$",
+      "$\\dfrac{1}{n+1}$",
+      "$\\dfrac{n+1}{n}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{1}{k(k+1)} = \\frac{1}{k} - \\frac{1}{k+1}$ : la somme est télescopique.",
+      "Il reste $1 - \\frac{1}{n+1} = \\frac{n}{n+1}$."
+    ],
+    "keyFormula": "\\sum_{k=1}^{n}(a_k - a_{k+1}) = a_1 - a_{n+1}"
+  },
+  {
+    "id": "qcm-math-00-10",
+    "difficulty": "Type Concours",
+    "question": "On veut montrer par récurrence que $2^n \\ge n+1$ pour tout $n \\in \\mathbb{N}$. Si $2^n \\ge n+1$, comment conclut-on au rang $n+1$ ?",
+    "options": [
+      "$2^{n+1} \\ge 2(n+1) = 2n+2 \\ge n+2$",
+      "$2^{n+1} = 2^n + 1 \\ge n+2$",
+      "$2^{n+1} \\ge (n+1)^2 \\ge n+2$",
+      "$2^{n+1} \\ge n+2$ d'après l'initialisation"
+    ],
+    "correct": 0,
+    "steps": [
+      "On multiplie l'hypothèse de récurrence par $2 > 0$ : $2^{n+1} \\ge 2n+2$.",
+      "Comme $n \\ge 0$, $2n+2 \\ge n+2$ : la propriété est vraie au rang $n+1$."
+    ],
+    "trap": "$2^{n+1} = 2 \\times 2^n$, pas $2^n + 1$."
+  },
+  {
+    "id": "qcm-math-00-11",
+    "difficulty": "Type Concours",
+    "question": "Soit $A = [0, 3]$ et $B = ]2, 5]$ dans $E = \\mathbb{R}$. Que vaut $\\overline{A} \\cap B$ ?",
+    "options": [
+      "$]3, 5]$",
+      "$[3, 5]$",
+      "$]2, 3]$",
+      "$]-\\infty, 0[ \\cup ]2, 5]$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\overline{A} = ]-\\infty, 0[ \\cup ]3, +\\infty[$.",
+      "L'intersection avec $]2, 5]$ est $]3, 5]$. Le nombre $3$ appartient à $A$, donc pas à $\\overline{A}$."
+    ]
+  },
+  {
+    "id": "qcm-math-00-12",
+    "difficulty": "Type Concours",
+    "question": "Que vaut le coefficient de $x^3$ dans le développement de $(1 + 2x)^5$ ?",
+    "options": [
+      "$80$",
+      "$10$",
+      "$40$",
+      "$20$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le terme en $x^3$ est $\\binom{5}{3} \\times 1^2 \\times (2x)^3$.",
+      "$\\binom{5}{3} = 10$ et $2^3 = 8$, donc le coefficient vaut $80$."
+    ],
+    "keyFormula": "(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k",
+    "trap": "Il faut élever le $2$ à la puissance $3$ aussi."
+  }
+]

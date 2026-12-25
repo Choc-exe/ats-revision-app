@@ -12,14 +12,14 @@ points: 20
 
 **Données :**
 - Câble coaxial sans pertes : capacité linéique $C_{\text{lin}} = 100\,\text{pF}\cdot\text{m}^{-1}$, inductance linéique $L_{\text{lin}} = 250\,\text{nH}\cdot\text{m}^{-1}$, longueur $D = 1{,}50\,\text{m}$.
-- OPPM dans le vide : $c = 3{,}00 \times 10^8\,\text{m}\cdot\text{s}^{-1}$, $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$, amplitude du champ électrique $E_0 = 600\,\text{V}\cdot\text{m}^{-1}$, fréquence $f = 5{,}00 \times 10^{14}\,\text{Hz}$.
+- OPPM dans le vide : $c = 3{,}00 \times 10^8\,\text{m}\cdot\text{s}^{-1}$, $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$, soit $\mu_0c \approx 377\,\Omega$, amplitude du champ électrique $E_0 = 600\,\text{V}\cdot\text{m}^{-1}$, fréquence $f = 5{,}00 \times 10^{14}\,\text{Hz}$.
 - Panneau photovoltaïque : surface utile $S = 0{,}200\,\text{m}^2$, rendement de conversion $\eta = 18{,}0\,\%$.
 
 </div>
 
 ---
 
-## Partie I — Équation de d'Alembert dans un câble coaxial (Démonstration exigible) (7 points)
+## Partie I — Équation de d'Alembert dans un câble coaxial (démonstration à savoir refaire) (7 points)
 
 On modélise une tranche infinitésimale $[x, x + \mathrm{d}x]$ d'un câble coaxial sans pertes par une inductance série $L_{\text{lin}}\,\mathrm{d}x$ et une capacité parallèle $C_{\text{lin}}\,\mathrm{d}x$. On note $u(x, t)$ la tension et $i(x, t)$ l'intensité à l'abscisse $x$ et à l'instant $t$.
 
@@ -110,9 +110,9 @@ $$\vec{E}(x, t) = E_0 \cos(\omega t - k x)\,\vec{u}_y$$
      $$\langle \vec{\Pi} \rangle = \frac{E_0^2}{2\mu_0 c}\,\vec{u}_x$$
 
 3. **Éclairement moyen** (1,5 pt) :
-   - $\mathcal{E} = \frac{600^2}{2 \times 4\pi \times 10^{-7} \times 3{,}00 \times 10^8} = \frac{3{,}60 \times 10^5}{753{,}98} = 477\,\text{W}\cdot\text{m}^{-2}$.
+   - $\mathcal{E} = \frac{600^2}{2 \times 377} = \frac{3{,}60 \times 10^5}{754} \approx 4{,}8 \times 10^2\,\text{W}\cdot\text{m}^{-2}$.
 
 4. **Puissance photovoltaïque** (1,5 pt) :
-   - $\mathcal{P}_{\text{élec}} = \eta \cdot \mathcal{E} \cdot S = 0{,}180 \times 477{,}5 \times 0{,}200 = 17{,}2\,\text{W}$.
+   - $\mathcal{P}_{\text{élec}} = \eta \cdot \mathcal{E} \cdot S = 0{,}180 \times 480 \times 0{,}200 \approx 17\,\text{W}$.
 
 </DsSolution>

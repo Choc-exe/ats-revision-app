@@ -1,0 +1,56 @@
+## Exercice 1 — Pivot de Gauss
+
+Résoudre le système $\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}$
+
+<DsSolution title="Corrigé">
+
+$L_2 \leftarrow L_2 - 2L_1$ et $L_3 \leftarrow L_3 - L_1$ :
+
+$$\begin{cases} x + y + z = 6 \\ -3y - z = -9 \\ y - 2z = -4 \end{cases}$$
+
+Avec $y = 2z - 4$ dans la deuxième ligne : $-6z + 12 - z = -9$, donc $z = 3$, puis $y = 2$ et $x = 1$. La solution est $(1, 2, 3)$.
+
+</DsSolution>
+
+## Exercice 2 — Système à paramètre
+
+Discuter selon $m \in \mathbb{R}$ les solutions de $\begin{cases} mx + y = 1 \\ x + my = 1 \end{cases}$
+
+<DsSolution title="Corrigé">
+
+Le déterminant est $m^2 - 1$.
+* Si $m \neq 1$ et $m \neq -1$ : solution unique. Par symétrie, $x = y$ et $(m+1)x = 1$, donc $x = y = \frac{1}{m+1}$.
+* Si $m = 1$ : les deux équations donnent $x + y = 1$. Une infinité de solutions $(x, 1-x)$.
+* Si $m = -1$ : $-x + y = 1$ et $x - y = 1$. En additionnant : $0 = 2$. Aucune solution.
+
+</DsSolution>
+
+## Exercice 3 — Décomposition en éléments simples
+
+1. Décomposer $F(X) = \dfrac{5X - 1}{(X-1)(X+1)}$.
+2. Décomposer $G(X) = \dfrac{1}{X^2(X+1)}$.
+
+<DsSolution title="Corrigé">
+
+1. $F = \frac{a}{X-1} + \frac{b}{X+1}$. $a = \frac{5-1}{2} = 2$ et $b = \frac{-5-1}{-2} = 3$. Donc $F = \frac{2}{X-1} + \frac{3}{X+1}$.
+
+2. $G = \frac{a}{X} + \frac{b}{X^2} + \frac{c}{X+1}$. $b = \frac{1}{0+1} = 1$ et $c = \frac{1}{(-1)^2} = 1$. En multipliant par $X$ et en faisant tendre $X$ vers l'infini : $0 = a + c$, donc $a = -1$. $G = -\frac{1}{X} + \frac{1}{X^2} + \frac{1}{X+1}$.
+
+</DsSolution>
+
+## Exercice 4 — Inverse et puissances
+
+Soit $A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}$.
+1. Calculer $A^2$ et montrer que $A^2 = A + 2I$.
+2. En déduire que $A$ est inversible et donner $A^{-1}$.
+3. Montrer que $A^n = a_n A + b_n I$ et donner $a_{n+1}$ et $b_{n+1}$ en fonction de $a_n$ et $b_n$.
+
+<DsSolution title="Corrigé">
+
+1. $A^2 = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix} = A + 2I$.
+
+2. $A(A - I) = 2I$, donc $A^{-1} = \frac{1}{2}(A - I) = \frac{1}{2}\begin{pmatrix} -1 & 1 & 1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{pmatrix}$.
+
+3. Vrai pour $n = 0$ avec $a_0 = 0$ et $b_0 = 1$. Si $A^n = a_nA + b_nI$, alors $A^{n+1} = a_nA^2 + b_nA = (a_n + b_n)A + 2a_nI$. Donc $a_{n+1} = a_n + b_n$ et $b_{n+1} = 2a_n$.
+
+</DsSolution>

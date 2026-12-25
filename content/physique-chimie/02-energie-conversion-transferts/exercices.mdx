@@ -1,0 +1,57 @@
+## Exercice 1 — Calorimétrie
+
+On plonge un bloc de cuivre de masse $m = 500\ \text{g}$ à $100\ ^\circ\text{C}$ dans $1{,}0\ \text{kg}$ d'eau à $20\ ^\circ\text{C}$, dans un calorimètre idéal. $c_{\text{Cu}} = 400\ \text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$ et $c_{\text{eau}} = 4{,}2 \times 10^3\ \text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+1. Trouver la température finale.
+2. La transformation est-elle réversible ? Quel est le signe de l'entropie créée ?
+
+<DsSolution title="Corrigé">
+
+1. Transformation monobare et adiabatique de l'ensemble : $\Delta H = 0$. $200(T_f - 100) + 4200(T_f - 20) = 0$, donc $T_f = \frac{20\,000 + 84\,000}{4400} \approx 23{,}6\ ^\circ\text{C}$.
+2. Non : le transfert thermique se fait entre deux corps de températures différentes. L'entropie créée est strictement positive.
+
+</DsSolution>
+
+## Exercice 2 — Compression isotherme ou adiabatique
+
+Une mole d'air (gaz parfait, $\gamma = 1{,}4$) à $T_1 = 300\ \text{K}$ est comprimée de $1$ à $8\ \text{bar}$. On donne $R = 8{,}3\ \text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$, $\ln 8 \approx 2{,}08$ et $8^{2/7} \approx 1{,}8$.
+1. Calculer le travail reçu si la compression est isotherme réversible.
+2. Calculer la température finale et le travail reçu si elle est adiabatique réversible.
+3. Quel est l'intérêt de refroidir un compresseur ?
+
+<DsSolution title="Corrigé">
+
+1. $W = RT_1\ln\frac{P_2}{P_1} = 8{,}3 \times 300 \times 2{,}08 \approx 5{,}2\ \text{kJ}$.
+2. $T_2 = T_1 \times 8^{(\gamma-1)/\gamma} = 300 \times 1{,}8 = 540\ \text{K}$. $W = C_v(T_2 - T_1) = \frac{5}{2} \times 8{,}3 \times 240 \approx 5{,}0\ \text{kJ}$.
+3. Les deux travaux sont proches ici, mais il faut compter le travail **avec transvasement** : en écoulement, le travail utile est $\Delta h$. L'adiabatique demande alors $C_p\Delta T = \frac{7}{2} \times 8{,}3 \times 240 \approx 7{,}0\ \text{kJ}$, contre $5{,}2\ \text{kJ}$ pour l'isotherme. Refroidir le gaz pendant la compression réduit donc le travail à fournir.
+
+</DsSolution>
+
+## Exercice 3 — Moteur à essence
+
+Un moteur suit le cycle de Beau de Rochas avec $a = 9$ et $\gamma = 1{,}4$ ($9^{0{,}4} \approx 2{,}4$). L'air est aspiré à $T_1 = 300\ \text{K}$ et la combustion apporte $Q_{23} = 1{,}0\ \text{kJ}$ par cycle.
+1. Calculer la température $T_2$ en fin de compression.
+2. Calculer le rendement et le travail fourni par cycle.
+3. Le moteur fait $3000$ tours par minute. Un cycle dure deux tours. Quelle est la puissance fournie par un cylindre ?
+
+<DsSolution title="Corrigé">
+
+1. $T_2 = T_1\,a^{\gamma-1} = 300 \times 2{,}4 = 720\ \text{K}$.
+2. $\eta = 1 - \frac{1}{2{,}4} \approx 0{,}58$. Le travail fourni est $0{,}58\ \text{kJ}$.
+3. $3000$ tours par minute font $50$ tours par seconde, donc $25$ cycles par seconde. $\mathcal{P} = 25 \times 0{,}58 \approx 15\ \text{kW}$.
+
+</DsSolution>
+
+## Exercice 4 — Pompe à chaleur
+
+Une pompe à chaleur maintient une maison à $T_C = 293\ \text{K}$ alors que l'air extérieur est à $T_F = 273\ \text{K}$. Elle doit fournir $6{,}0\ \text{kW}$ de chauffage.
+1. Établir l'expression de l'efficacité maximale et la calculer.
+2. L'efficacité réelle est de $3{,}0$. Quelle puissance électrique consomme-t-elle ?
+3. Comparer à un radiateur électrique.
+
+<DsSolution title="Corrigé">
+
+1. $W + Q_C + Q_F = 0$ et, pour un cycle réversible, $\frac{Q_C}{T_C} + \frac{Q_F}{T_F} = 0$. Donc $e_{\max} = \frac{|Q_C|}{W} = \frac{T_C}{T_C - T_F} = \frac{293}{20} \approx 15$.
+2. $\mathcal{P} = \frac{6{,}0}{3{,}0} = 2{,}0\ \text{kW}$. Les $4{,}0\ \text{kW}$ restants viennent de l'air extérieur.
+3. Un radiateur électrique a une efficacité de $1$ : il consommerait $6{,}0\ \text{kW}$, soit trois fois plus.
+
+</DsSolution>

@@ -1,0 +1,50 @@
+## Asservissements
+
+* Boucle fermée : $F = \dfrac{CH}{1 + CHR}$ ; valeur finale : $\lim_{t\to\infty}s(t) = \lim_{p\to0}pS(p)$
+* Ordre 1 : $\dfrac{K}{1 + Tp}$, $t_{5\%} = 3T$, $63\,\%$ à $T$
+* Ordre 2 : $\dfrac{K}{1 + \dfrac{2\xi}{\omega_0}p + \dfrac{p^2}{\omega_0^2}}$ ; $\xi < 1$ : dépassement $\mathrm{e}^{-\pi\xi/\sqrt{1-\xi^2}}$ ; $t_{5\%}$ minimal pour $\xi \approx 0{,}7$
+* Marge de phase : $180° + \varphi(\omega_{0\,dB})$ ; marge de gain : $-G_{dB}(\omega_{-180°})$
+* Erreur statique, classe 0 : $\dfrac{1}{1 + K_{BO}}$ ; classe 1 : nulle
+* P : plus rapide, moins stable ; I : annule l'erreur, ajoute $-90°$ ; PI : $K_p\left(1 + \dfrac{1}{T_ip}\right)$
+
+## Cinématique
+
+* $\vec{V}(B) = \vec{V}(A) + \overrightarrow{BA}\wedge\vec{\Omega}$ ; composition : $\vec{V}_{2/0} = \vec{V}_{2/1} + \vec{V}_{1/0}$
+* Dérivée dans une autre base : $\left(\dfrac{\mathrm{d}\vec{u}}{\mathrm{d}t}\right)_0 = \left(\dfrac{\mathrm{d}\vec{u}}{\mathrm{d}t}\right)_1 + \vec{\Omega}_{1/0}\wedge\vec{u}$
+* Roulement sans glissement en $I$ : $\vec{V}(I, 2/1) = \vec{0}$
+* Engrenages : $\left\vert\dfrac{\omega_s}{\omega_e}\right\vert = \dfrac{\prod Z_{menantes}}{\prod Z_{menées}}$ ; vis-écrou : $v = \dfrac{\text{pas}}{2\pi}\,\omega$
+* Hyperstatisme : $h = m + 6(L - N_p + 1) - \sum c_i$
+
+## Statique et dynamique
+
+* $\vec{M}(B) = \vec{M}(A) + \overrightarrow{BA}\wedge\vec{R}$ ; équilibre : $\sum\vec{F} = \vec{0}$ et $\sum\vec{M} = \vec{0}$
+* Coulomb : adhérence si $T \le f_0N$ ; glissement : $T = fN$, opposé à la vitesse
+* $\sum\vec{F} = m\vec{a}_G$ ; axe fixe : $\sum M_\Delta = J_\Delta\ddot{\theta}$ ; Huygens : $J_\Delta = J_{G} + md^2$
+* $\dfrac{\mathrm{d}E_c}{\mathrm{d}t} = \sum P_{ext} + \sum P_{int}$ ; $E_c = \dfrac{1}{2}mv^2 + \dfrac{1}{2}J\omega^2$ ; $\eta = \dfrac{P_u}{P_a}$
+* Inertie ramenée au moteur : $J_{eq} = J_m + r^2J_c$, avec $r = \dfrac{\omega_s}{\omega_m}$
+
+## Résistance des matériaux
+
+* Traction : $\sigma = \dfrac{N}{S} = E\varepsilon$, $\varepsilon = \dfrac{\Delta L}{L}$ ; condition : $\sigma \le \dfrac{R_e}{s}$
+* Flexion : $\sigma_{max} = \dfrac{M_{fz}}{I_{Gz}}\,y_{max}$ ; rectangle : $I_{Gz} = \dfrac{bh^3}{12}$ ; cercle : $\dfrac{\pi d^4}{64}$
+* Deux appuis, charge $F$ au milieu : $M_{max} = \dfrac{FL}{4}$, flèche $\dfrac{FL^3}{48EI}$
+
+## Convertisseurs
+
+* Hacheur série : $\langle u\rangle = \alpha V$, $\Delta i = \dfrac{\alpha(1-\alpha)V}{Lf}$
+* En régime périodique : $\langle u_L\rangle = 0$ et $\langle i_C\rangle = 0$
+* Transformateur : $m = \dfrac{N_2}{N_1} = \dfrac{U_2}{U_1}$, $\dfrac{I_1}{I_2} = m$ ; pont de diodes : $\langle u\rangle = \dfrac{2U_m}{\pi}$
+
+## Machines électriques
+
+* Courant continu : $U = E + RI$, $E = k\Omega$, $C = kI$
+* Triphasé : $U = \sqrt{3}\,V$ ; $P = \sqrt{3}\,UI\cos\varphi$ ; $Q = \sqrt{3}\,UI\sin\varphi$ ; $S = \sqrt{3}\,UI$
+* Synchronisme : $n_s = \dfrac{60f}{p}$ ; glissement : $g = \dfrac{n_s - n}{n_s}$ ; pertes Joule du rotor : $gP_{tr}$
+* Variation de vitesse : $\dfrac{V}{f}$ constant
+
+## Logique et information
+
+* $\overline{a + b} = \overline{a}\cdot\overline{b}$ ; $\overline{a\cdot b} = \overline{a} + \overline{b}$ ; $a + \overline{a}b = a + b$
+* $n$ bits : $2^n$ valeurs ; complément à $2$ : de $-2^{n-1}$ à $2^{n-1} - 1$
+* Convertisseur : $q = \dfrac{V_{max} - V_{min}}{2^n}$ ; Shannon : $f_e > 2f_{max}$
+* Débit : bits par trame $\times$ trames par seconde

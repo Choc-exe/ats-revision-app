@@ -1,34 +1,23 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { getSubjectById, getChapterById } from "@/lib/curriculum";
-import { getMdxContent } from "@/lib/content-loader";
+import { getSubjectById, getChapterById, getAllChapterParams } from "@/lib/curriculum";
+import { hasMdx } from "@/lib/content-loader";
 import ChapterWorkspace from "@/components/layout/ChapterWorkspace";
 
-// On importe directement TES vraies pages d'origine avec leur graphisme exact !
-import CoursPage from "./cours/page";
-import SynthesePage from "./synthese/page";
-import FlashcardsPage from "./flashcards/page";
-import QcmPage from "./qcm/page";
-import DsPage from "./ds/page";
+export const dynamicParams = false;
+export const generateStaticParams = getAllChapterParams;
 
 interface ChapterLayoutProps {
   children: React.ReactNode;
-  params: Promise<{
-    subject: string;
-    chapter: string;
-  }>;
+  params: Promise<{ subject: string; chapter: string }>;
 }
 
-export default async function ChapterLayout({ params }: ChapterLayoutProps) {
+/** En-tête et onglets d'un chapitre. Chaque onglet est une page : elle n'est chargée qu'à l'ouverture. */
+export default async function ChapterLayout({ children, params }: ChapterLayoutProps) {
   const { subject, chapter } = await params;
   const subjectData = getSubjectById(subject);
   const chapterData = getChapterById(subject, chapter);
-
-  if (!subjectData || !chapterData) {
-    notFound();
-  }
-
-  const hasDs = Boolean(getMdxContent(subject, chapter, "ds"));
+  if (!subjectData || !chapterData) notFound();
 
   return (
     <ChapterWorkspace
@@ -37,11 +26,10 @@ export default async function ChapterLayout({ params }: ChapterLayoutProps) {
       chapterId={chapterData.id}
       chapterNumber={chapterData.number}
       chapterTitle={chapterData.title}
-      courseNode={<CoursPage params={params} />}
-      summaryNode={<SynthesePage params={params} />}
-      flashcardsNode={<FlashcardsPage params={params} />}
-      qcmNode={<QcmPage params={params} />}
-      dsNode={hasDs ? <DsPage params={params} /> : undefined}
-    />
+      hasExercises={hasMdx(subject, chapterData.id, "exercices")}
+      hasDs={hasMdx(subject, chapterData.id, "ds")}
+    >
+      {children}
+    </ChapterWorkspace>
   );
 }

@@ -1,0 +1,59 @@
+## Exercice 1 — Bras de robot
+
+Un bras $1$ de longueur $OA = a$ tourne par rapport au bâti $0$ de l'angle $\alpha$ autour de $(O, \vec{z})$. Un second bras $2$ de longueur $AB = b$ tourne par rapport au bras $1$ de l'angle $\beta$ autour de $(A, \vec{z})$. On note $\overrightarrow{OA} = a\,\vec{x}_1$ et $\overrightarrow{AB} = b\,\vec{x}_2$.
+1. Donner $\vec{\Omega}(1/0)$ et $\vec{\Omega}(2/0)$.
+2. Calculer $\vec{V}(B/0)$ par dérivation.
+3. Calculer l'accélération $\vec{\Gamma}(A/0)$.
+
+<DsSolution title="Corrigé">
+
+1. $\vec{\Omega}(1/0) = \dot\alpha\,\vec{z}$ et $\vec{\Omega}(2/0) = (\dot\alpha + \dot\beta)\,\vec{z}$.
+2. $\overrightarrow{OB} = a\,\vec{x}_1 + b\,\vec{x}_2$, donc $\vec{V}(B/0) = a\dot\alpha\,\vec{y}_1 + b(\dot\alpha + \dot\beta)\,\vec{y}_2$.
+3. $\vec{V}(A/0) = a\dot\alpha\,\vec{y}_1$, donc $\vec{\Gamma}(A/0) = a\ddot\alpha\,\vec{y}_1 - a\dot\alpha^2\,\vec{x}_1$.
+
+</DsSolution>
+
+## Exercice 2 — Réducteur
+
+Un réducteur a deux étages : pignon $Z_1 = 20$ et roue $Z_2 = 60$, puis pignon $Z_3 = 15$ et roue $Z_4 = 75$. Le moteur tourne à $1500$ tours par minute.
+1. Calculer le rapport de réduction et la vitesse de sortie.
+2. Le sens de rotation change-t-il ?
+3. La sortie entraîne un tambour de rayon $0{,}10\ \text{m}$. À quelle vitesse le câble s'enroule-t-il ?
+
+<DsSolution title="Corrigé">
+
+1. $r = \frac{20 \times 15}{60 \times 75} = \frac{1}{15}$. Vitesse de sortie : $100$ tours par minute.
+2. Deux contacts extérieurs : $(-1)^2 = 1$, le sens est conservé.
+3. $\omega = \frac{2\pi \times 100}{60} \approx 10{,}5\ \text{rad}\cdot\text{s}^{-1}$, donc $v = 0{,}10 \times 10{,}5 \approx 1{,}05\ \text{m}\cdot\text{s}^{-1}$.
+
+</DsSolution>
+
+## Exercice 3 — Loi de vitesse en trapèze
+
+Un chariot parcourt $1{,}2\ \text{m}$ en $2{,}0\ \text{s}$ avec une loi de vitesse en trapèze : accélération pendant $0{,}50\ \text{s}$, vitesse constante $V$, puis freinage pendant $0{,}50\ \text{s}$.
+1. Calculer $V$.
+2. Calculer l'accélération.
+3. Quelle vitesse maximale faudrait-il avec une loi en triangle de même durée ?
+
+<DsSolution title="Corrigé">
+
+1. L'aire du trapèze est la distance : $d = V(T - t_a) = 1{,}5\,V$, donc $V = 0{,}80\ \text{m}\cdot\text{s}^{-1}$.
+2. $a = \frac{V}{t_a} = 1{,}6\ \text{m}\cdot\text{s}^{-2}$.
+3. En triangle, $d = \frac{VT}{2}$ : $V = 1{,}2\ \text{m}\cdot\text{s}^{-1}$, avec une accélération de $1{,}2\ \text{m}\cdot\text{s}^{-2}$. La vitesse est plus grande, mais l'accélération plus faible.
+
+</DsSolution>
+
+## Exercice 4 — Bielle-manivelle
+
+Une manivelle $OA = R$ tourne de l'angle $\theta$. Une bielle $AB = L$ entraîne un piston $B$ qui se déplace sur l'axe $(O, \vec{x})$. On note $x = OB$.
+1. Écrire la fermeture géométrique et exprimer $x$ en fonction de $\theta$.
+2. Quelle est la course du piston ?
+3. Pour $L \gg R$, simplifier $x(\theta)$ et donner la vitesse du piston.
+
+<DsSolution title="Corrigé">
+
+1. $R\cos\theta + L\cos\beta = x$ et $R\sin\theta = L\sin\beta$. Donc $x = R\cos\theta + \sqrt{L^2 - R^2\sin^2\theta}$.
+2. $x_{\max} = R + L$ et $x_{\min} = L - R$ : la course vaut $2R$.
+3. $x \approx L + R\cos\theta$, donc $\dot{x} \approx -R\dot\theta\sin\theta$ : le mouvement est presque sinusoïdal.
+
+</DsSolution>

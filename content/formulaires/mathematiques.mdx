@@ -1,0 +1,61 @@
+## Trigonométrie
+
+* $\cos^2 a + \sin^2 a = 1$ ; $1 + \tan^2 a = \dfrac{1}{\cos^2 a}$
+* $\cos(a+b) = \cos a\cos b - \sin a\sin b$
+* $\sin(a+b) = \sin a\cos b + \cos a\sin b$
+* $\cos 2a = 2\cos^2 a - 1 = 1 - 2\sin^2 a$ ; $\sin 2a = 2\sin a\cos a$
+
+## Complexes
+
+* $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ ; $\cos\theta = \dfrac{\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{-\mathrm{i}\theta}}{2}$ ; $\sin\theta = \dfrac{\mathrm{e}^{\mathrm{i}\theta} - \mathrm{e}^{-\mathrm{i}\theta}}{2\mathrm{i}}$
+* Moivre : $(\cos\theta + \mathrm{i}\sin\theta)^n = \cos n\theta + \mathrm{i}\sin n\theta$
+* $z^n = r\mathrm{e}^{\mathrm{i}\theta}$ : $z_k = r^{1/n}\,\mathrm{e}^{\mathrm{i}(\theta + 2k\pi)/n}$, $0 \le k \le n-1$
+
+## Géométrie
+
+* $\vec{u} \cdot \vec{v} = xx' + yy' + zz' = \lVert\vec{u}\rVert\,\lVert\vec{v}\rVert\cos\theta$
+* $\lVert\vec{u} \wedge \vec{v}\rVert$ : aire du parallélogramme ; $\vert\det(\vec{u}, \vec{v}, \vec{w})\vert$ : volume
+* Distance de $M$ à $ax + by + cz + d = 0$ : $\dfrac{\vert ax_M + by_M + cz_M + d\vert}{\sqrt{a^2 + b^2 + c^2}}$
+
+## Dérivées et primitives
+
+* $(\ln\vert u\vert)' = \dfrac{u'}{u}$ ; $(\mathrm{e}^u)' = u'\mathrm{e}^u$ ; $(u^\alpha)' = \alpha u' u^{\alpha-1}$
+* $(\tan x)' = 1 + \tan^2 x$ ; $(\arctan x)' = \dfrac{1}{1 + x^2}$
+* $(\arcsin x)' = \dfrac{1}{\sqrt{1 - x^2}}$ ; $(\operatorname{ch} x)' = \operatorname{sh} x$ ; $(\operatorname{sh} x)' = \operatorname{ch} x$
+* $\int uv' = [uv] - \int u'v$ ; valeur moyenne : $\dfrac{1}{b-a}\int_a^b f$
+
+## Équations différentielles
+
+* $y' + a(x)y = 0$ : $y = C\,\mathrm{e}^{-A(x)}$, puis variation de la constante
+* $ay'' + by' + cy = 0$ : $\Delta > 0$ : $A\mathrm{e}^{r_1x} + B\mathrm{e}^{r_2x}$ ; $\Delta = 0$ : $(Ax + B)\mathrm{e}^{rx}$ ; $\Delta < 0$ : $\mathrm{e}^{\alpha x}(A\cos\beta x + B\sin\beta x)$
+
+## Développements limités en 0
+
+* $\mathrm{e}^x = 1 + x + \dfrac{x^2}{2} + \dfrac{x^3}{6} + o(x^3)$
+* $\ln(1+x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} + o(x^3)$
+* $\cos x = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24} + o(x^4)$ ; $\sin x = x - \dfrac{x^3}{6} + o(x^3)$
+* $(1+x)^\alpha = 1 + \alpha x + \dfrac{\alpha(\alpha-1)}{2}x^2 + o(x^2)$
+* $\dfrac{1}{1-x} = 1 + x + x^2 + \dots$ ; $\tan x = x + \dfrac{x^3}{3} + o(x^3)$
+
+## Intégrales et séries de référence
+
+* $\int_1^{+\infty} \dfrac{\mathrm{d}t}{t^\alpha}$ et $\sum \dfrac{1}{n^\alpha}$ convergent si $\alpha > 1$ ; $\int_0^1 \dfrac{\mathrm{d}t}{t^\alpha}$ si $\alpha < 1$
+* $\sum q^n = \dfrac{1}{1-q}$ si $\vert q\vert < 1$
+* D'Alembert : $\dfrac{u_{n+1}}{u_n} \to \ell$ : $\ell < 1$ converge, $\ell > 1$ diverge
+
+## Fourier (période T, ω = 2π/T)
+
+* $a_0 = \dfrac{1}{T}\int_0^T f$ ; $a_n = \dfrac{2}{T}\int_0^T f\cos(n\omega t)\,\mathrm{d}t$ ; $b_n = \dfrac{2}{T}\int_0^T f\sin(n\omega t)\,\mathrm{d}t$
+* Parseval : $\dfrac{1}{T}\int_0^T f^2 = a_0^2 + \dfrac{1}{2}\sum(a_n^2 + b_n^2)$
+
+## Algèbre linéaire
+
+* $\dim E = \dim\operatorname{Ker} f + \operatorname{rg} f$ ; $\begin{pmatrix} a & b \\ c & d\end{pmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a\end{pmatrix}$
+* $\lambda$ valeur propre : $\det(A - \lambda I) = 0$ ; $A = PDP^{-1}$, $A^n = PD^nP^{-1}$
+* Diagonalisable si la dimension de chaque sous-espace propre est la multiplicité
+
+## Fonctions de deux variables, courbes
+
+* $\mathrm{d}f = \dfrac{\partial f}{\partial x}\mathrm{d}x + \dfrac{\partial f}{\partial y}\mathrm{d}y$ ; extremum sur un ouvert $\Rightarrow$ gradient nul
+* Plan tangent : $z = f(A) + (x - x_A)\dfrac{\partial f}{\partial x}(A) + (y - y_A)\dfrac{\partial f}{\partial y}(A)$
+* Longueur d'une courbe : $\int_{t_1}^{t_2}\sqrt{x'^2 + y'^2}\,\mathrm{d}t$

@@ -3,12 +3,12 @@ title: "Chapitre 01 : Programmation impérative et tableaux 1D/2D"
 subject: "informatique"
 chapterId: "01-bases-tableaux"
 semester: 1
-description: "Socle impératif Python 3, structures de contrôle, algorithmes élémentaires sur les listes 1D, matrices 2D, tris et complexité expérimentale."
+description: "Bases de Python 3, structures de contrôle, algorithmes élémentaires sur les listes 1D, matrices 2D, tris et complexité expérimentale."
 ---
 
 # Programmation impérative et tableaux 1D/2D
 
-L'enseignement d'informatique en CPGE ATS repose sur un fragment restreint du langage **Python (version 3 ou supérieure)** visant à instaurer une bonne discipline de programmation impérative.
+Au concours, l'informatique n'a pas d'épreuve à elle : on la trouve dans les sujets de mathématiques et de physique. Le programme n'utilise qu'une petite partie de **Python 3**, présentée ici.
 
 ---
 
@@ -17,7 +17,7 @@ L'enseignement d'informatique en CPGE ATS repose sur un fragment restreint du la
 ### Typage dynamique et opérations fondamentales
 En Python, le typage est **dynamique** : l'interpréteur détermine le type à la volée lors de l'exécution du code, et les blocs sont définis par le principe d'**indentation**.
 
-Les quatre types de base exigibles au programme sont :
+Les quatre types de base :
 * **Entiers (`int`)** : opérations `+`, `-`, `*`, division entière `//`, puissance `**` et reste modulo `%` (avec des opérandes positifs).
 * **Flottants (`float`)** : opérations `+`, `-`, `*`, division `/` et puissance `**`.
 * **Booléens (`bool`)** : valeurs de vérité manipulées avec `not`, `or`, `and` et les opérateurs de comparaison `==`, `!=`, `<`, `>`, `<=`, `>=`.
@@ -36,11 +36,10 @@ Cela permet d'écrire `i < len(tab) and tab[i] == x` sans jamais provoquer de d�
 * **Boucles inconditionnelles (`while`)** : l'usage de la boucle `while` (sans `else`) est réservé au seul cas où le nombre d'itérations ne peut pas être connu à l'avance.
 * **Fonctions** : définies avec `def f(p1, ..., pn):` et `return` (autorisé dans un corps de boucle), en validant les données d'entrée avec l'instruction `assert` sans message d'erreur.
 
-<WarningBox title="Syntaxes Python HORS PROGRAMME aux concours ATS">
-Pour respecter le programme officiel ATS, les éléments suivants sont proscrits ou hors programme :
-* Les **fonctions récursives** et la bibliothèque **`numpy`** sont hors programme.
-* L'importation `from module import *` est proscrite (utiliser uniquement `import module`, `import module as alias` ou `from module import f, g`).
-* Sur les listes : les **listes par compréhension**, la **multiplication d'une liste singleton** (`[0] * n`), l'**extraction de tranche** (*slicing* `tab[a:b]`) et la méthode **`.pop()`** sont hors programme.
+<WarningBox title="Hors programme — À éviter sur une copie">
+* Les **fonctions récursives** et la bibliothèque **`numpy`**.
+* L'écriture `from module import *`. On écrit `import module`, `import module as alias` ou `from module import f, g`.
+* Sur les listes : les **listes par compréhension**, la **multiplication d'une liste singleton** (`[0] * n`), l'**extraction de tranche** (*slicing* `tab[a:b]`) et la méthode **`.pop()`**.
 </WarningBox>
 
 ---
@@ -48,10 +47,13 @@ Pour respecter le programme officiel ATS, les éléments suivants sont proscrits
 ## 2. Tableaux de taille fixe (1D) et algorithmes élémentaires
 
 ### Initialisation et parcours d'un tableau 1D
+
+<SchemaPlaceholder src="/images/informatique/listes-indices.svg" alt="Un tableau de cinq cases avec les indices de 0 à 4 et une image de trois lignes et quatre colonnes avec les deux indices" caption="Figure 1.1 — Indices d'un tableau et d'une image."/>
+
 Le type `list` est utilisé pour manipuler des tableaux de taille fixe, en limitant l'usage de `.append()` à la construction ou à l'initialisation du tableau. L'accès se fait par un indice positif valide de `0` à `len(tab) - 1`. On distingue l'itération **par indice** (`for i in range(0, len(tab)):`) de l'itération **par valeur** (`for val in tab:`).
 
 ```python
-# Initialisation réglementaire d'un tableau de taille n rempli de zéros
+# Création d'un tableau de taille n rempli de zéros
 def creer_tableau(n):
     assert n >= 0
     tab = []
@@ -60,8 +62,8 @@ def creer_tableau(n):
     return tab
 ```
 
-### Les 4 algorithmes élémentaires exigibles
-Le programme impose de maîtriser ces quatre algorithmes classiques en distinguant rigoureusement **indice** et **valeur** dans les paramètres et les valeurs de retour :
+### Quatre algorithmes à savoir écrire sans aide
+Pour chacun, demande-toi si l'énoncé veut un **indice** ou une **valeur** :
 
 ```python
 # 1. Recherche de l'indice d'un élément x dans un tableau (-1 si absent)
@@ -99,15 +101,15 @@ def renverser_tableau(tab):
 ```
 
 <CriticalFormula title="Point clé sur le renversement d'un tableau">
-Lors du renversement par échanges successifs entre l'indice $i$ et l'indice $n - 1 - i$, la boucle `for` doit impérativement s'arrêter à la moitié du tableau (`range(0, n // 2)`), sinon chaque paire est échangée deux fois et le tableau revient à son état de départ.
+Lors du renversement par échanges successifs entre l'indice $i$ et l'indice $n - 1 - i$, la boucle `for` doit s'arrêter à la moitié du tableau (`range(0, n // 2)`), sinon chaque paire est échangée deux fois et le tableau revient à son état de départ.
 </CriticalFormula>
 
 ---
 
 ## 3. Tableaux bi-dimensionnels (Matrices et Images)
 
-<WarningBox title="Règle stricte de construction d'un tableau 2D">
-Les tableaux bi-dimensionnels doivent être définis **exclusivement à l'aide d'ajouts de lignes par `append`**, ces lignes étant elles-mêmes construites par `append`.
+<WarningBox title="Construire un tableau 2D">
+On construit chaque ligne avec `append`, puis on ajoute cette ligne au tableau avec `append`. Il faut créer une **nouvelle** liste `ligne` à chaque tour : sinon, toutes les lignes sont le même objet.
 </WarningBox>
 
 ```python
@@ -166,4 +168,41 @@ def tri_insertion(tab):
         tab[j + 1] = cle
 ```
 
-Pour introduire expérimentalement la **complexité**, on mesure le temps d'exécution d'un algorithme à l'aide de la fonction `time.time()`. Pour la lecture de données externes via le module `csv`, on se limite à l'ouverture d'un fichier avec `open(nom_fichier)`.
+Pour introduire expérimentalement la **complexité**, on mesure le temps d'exécution d'un algorithme à l'aide de la fonction `time.time()`. Doubler la taille multiplie la durée d'un tri simple par $4$ environ, alors que la durée d'une recherche est seulement multipliée par $2$.
+
+```python
+import time
+
+def tri_selection(tab):
+    n = len(tab)
+    for i in range(0, n - 1):
+        ind_min = i
+        for j in range(i + 1, n):
+            if tab[j] < tab[ind_min]:
+                ind_min = j
+        temp = tab[i]
+        tab[i] = tab[ind_min]
+        tab[ind_min] = temp
+
+for n in [200, 400, 800]:
+    tab = []
+    for i in range(0, n):
+        tab.append(n - i)
+    debut = time.time()
+    tri_selection(tab)
+    print(n, time.time() - debut)
+```
+
+---
+
+## 5. Lire un fichier de mesures
+
+Un fichier `csv` contient une ligne par mesure, avec un séparateur (virgule ou point-virgule). Le module `csv` lit chaque ligne sous forme d'une liste de **textes**, à convertir avec `float` :
+
+`import csv`
+
+`fichier = open("mesures.csv")`
+
+`for ligne in csv.reader(fichier, delimiter=";"):` puis, dans la boucle, `T.append(float(ligne[0]))` et `U.append(float(ligne[1]))`.
+
+Si le fichier utilise la virgule décimale, il faut la remplacer par un point avant la conversion.

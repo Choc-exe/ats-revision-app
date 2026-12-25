@@ -11,7 +11,8 @@ points: 20
 <div className="ds-data-box">
 
 **Données :**
-- L'air est assimilé à un gaz parfait diatomique de masse molaire $M = 29{,}0\,\text{g}\cdot\text{mol}^{-1}$, de rapport des capacités thermiques $\gamma = 1{,}40$ et de capacité thermique massique à pression constante $c_p = 1{,}005\,\text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+- L'air est assimilé à un gaz parfait diatomique de masse molaire $M = 29{,}0\,\text{g}\cdot\text{mol}^{-1}$, de rapport des capacités thermiques $\gamma = 1{,}40$ et de capacité thermique massique à pression constante $c_p = 1{,}00\,\text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+- Valeurs numériques : $8^{2/7} \approx 1{,}8$ ; $\ln 2 \approx 0{,}69$ ; $1/1{,}8 \approx 0{,}556$.
 - Constante des gaz parfaits : $R = 8{,}314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$.
 
 </div>
@@ -22,7 +23,7 @@ points: 20
 
 On considère $m = 1{,}00\,\text{kg}$ d'air pris initialement dans l'état $A_1$ ($P_1 = 1{,}00\,\text{bar}$, $T_1 = 300\,\text{K}$). On lui fait subir :
 - Une **compression adiabatique réversible** jusqu'à l'état $A_2$ tel que le taux de compression vaut $r_p = \frac{P_2}{P_1} = 8{,}00$.
-- Un **échauffement isobare réversible** de $A_2$ à $A_3$ jusqu'à la température $T_3 = 1200\,\text{K}$.
+- Un **échauffement isobare réversible** de $A_2$ à $A_3$ jusqu'à la température $T_3 = 1080\,\text{K}$.
 
 1. **(1,5 pt)** Rappeler l'expression de $c_v$ en fonction de $c_p$ et $\gamma$, ainsi que la constante massique $r = R/M$ en fonction de $c_p$ et $\gamma$. Calculer $c_v$ et le volume $V_1$ occupé par l'air en $A_1$.
 2. **(2 pts)** Déterminer la température $T_2$ en fin de compression adiabatique réversible. Calculer le travail massique $w_{12}$ et le transfert thermique massique $q_{12}$ reçus par l'air.
@@ -32,21 +33,21 @@ On considère $m = 1{,}00\,\text{kg}$ d'air pris initialement dans l'état $A_1$
 
 1. **Grandeurs du gaz parfait** (1,5 pt) :
    - Relation de Mayer massique : $c_p - c_v = r$ et $\gamma = \frac{c_p}{c_v}$, d'où :
-     $$c_v = \frac{c_p}{\gamma} = \frac{1005}{1{,}40} = 717{,}9\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
-     $$r = c_p\left(1 - \frac{1}{\gamma}\right) = \frac{8{,}314}{29{,}0 \times 10^{-3}} = 286{,}7\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
-   - Équation d'état $P_1 V_1 = m r T_1 \implies V_1 = \frac{1{,}00 \times 286{,}7 \times 300}{1{,}00 \times 10^5} = 0{,}860\,\text{m}^3$.
+     $$c_v = \frac{c_p}{\gamma} = \frac{1000}{1{,}40} \approx 714\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+     $$r = c_p\left(1 - \frac{1}{\gamma}\right) = 1000 \times \frac{0{,}40}{1{,}40} \approx 286\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+   - Équation d'état $P_1 V_1 = m r T_1 \implies V_1 = \frac{1{,}00 \times 286 \times 300}{1{,}00 \times 10^5} \approx 0{,}86\,\text{m}^3$.
 
 2. **Compression adiabatique réversible $A_1 \to A_2$** (2 pts) :
    - Loi de Laplace en $(T, P)$ : $T_1 P_1^{\frac{1-\gamma}{\gamma}} = T_2 P_2^{\frac{1-\gamma}{\gamma}}$, soit :
-     $$T_2 = T_1 \left(\frac{P_2}{P_1}\right)^{\frac{\gamma - 1}{\gamma}} = 300 \times 8{,}00^{0{,}40/1{,}40} = 300 \times 8{,}00^{2/7} = 543{,}4\,\text{K}$$
+     $$T_2 = T_1 \left(\frac{P_2}{P_1}\right)^{\frac{\gamma - 1}{\gamma}} = 300 \times 8{,}00^{0{,}40/1{,}40} = 300 \times 1{,}8 = 540\,\text{K}$$
    - Transformation adiabatique $\implies q_{12} = 0$.
-   - Premier principe massique pour un GP : $w_{12} = \Delta u_{12} = c_v(T_2 - T_1) = 717{,}9 \times (543{,}4 - 300) = +174{,}7\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - Premier principe massique pour un GP : $w_{12} = \Delta u_{12} = c_v(T_2 - T_1) = 714 \times (540 - 300) \approx +171\,\text{kJ}\cdot\text{kg}^{-1}$.
 
 3. **Échauffement isobare $A_2 \to A_3$** (2,5 pts) :
-   - $\Delta u_{23} = c_v(T_3 - T_2) = 717{,}9 \times (1200 - 543{,}4) = +471{,}4\,\text{kJ}\cdot\text{kg}^{-1}$.
-   - $\Delta h_{23} = c_p(T_3 - T_2) = 1005 \times (1200 - 543{,}4) = +659{,}9\,\text{kJ}\cdot\text{kg}^{-1}$.
-   - Transformation isobare en système fermé : $q_{23} = \Delta h_{23} = +659{,}9\,\text{kJ}\cdot\text{kg}^{-1}$.
-   - Travail des forces de pression à $P_2 = \text{cte}$ : $w_{23} = -P_2(v_3 - v_2) = -r(T_3 - T_2) = \Delta u_{23} - q_{23} = -188{,}5\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - $\Delta u_{23} = c_v(T_3 - T_2) = 714 \times (1080 - 540) \approx +386\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - $\Delta h_{23} = c_p(T_3 - T_2) = 1{,}00 \times (1080 - 540) = +540\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - Transformation isobare en système fermé : $q_{23} = \Delta h_{23} = +540\,\text{kJ}\cdot\text{kg}^{-1}$.
+   - Travail des forces de pression à $P_2 = \text{cte}$ : $w_{23} = -P_2(v_3 - v_2) = -r(T_3 - T_2) = \Delta u_{23} - q_{23} \approx -154\,\text{kJ}\cdot\text{kg}^{-1}$.
 
 </DsSolution>
 
@@ -68,25 +69,25 @@ On ferme le cycle moteur (cycle de Joule-Brayton modélisant une turbine à gaz)
 <DsSolution title="Corrigé — Partie II : Cycle de Brayton et entropie" points="8 pts">
 
 1. **État $A_4$ et transfert $q_{41}$** (2 pts) :
-   - Par la loi de Laplace entre $A_3$ et $A_4$ : $T_4 = T_3 \left(\frac{P_1}{P_2}\right)^{\frac{\gamma-1}{\gamma}} = 1200 \times 8{,}00^{-2/7} = 662{,}5\,\text{K}$.
-   - Isobare $A_4 \to A_1$ : $q_{41} = c_p(T_1 - T_4) = 1005 \times (300 - 662{,}5) = -364{,}3\,\text{kJ}\cdot\text{kg}^{-1}$ (cédé au milieu extérieur).
+   - Par la loi de Laplace entre $A_3$ et $A_4$ : $T_4 = T_3 \left(\frac{P_1}{P_2}\right)^{\frac{\gamma-1}{\gamma}} = \frac{1080}{1{,}8} = 600\,\text{K}$.
+   - Isobare $A_4 \to A_1$ : $q_{41} = c_p(T_1 - T_4) = 1{,}00 \times (300 - 600) = -300\,\text{kJ}\cdot\text{kg}^{-1}$ (cédé au milieu extérieur).
 
 2. **Travail net, rendement et Carnot** (2,5 pts) :
-   - Sur le cycle fermé, $\Delta u_{\text{cycle}} = 0 \implies w_{\text{cycle}} = -(q_{23} + q_{41}) = -(659{,}9 - 364{,}3) = -295{,}6\,\text{kJ}\cdot\text{kg}^{-1} < 0$ (moteur).
+   - Sur le cycle fermé, $\Delta u_{\text{cycle}} = 0 \implies w_{\text{cycle}} = -(q_{23} + q_{41}) = -(540 - 300) = -240\,\text{kJ}\cdot\text{kg}^{-1} < 0$ (moteur).
    - Rendement : $\eta = \frac{-w_{\text{cycle}}}{q_{23}} = 1 + \frac{q_{41}}{q_{23}} = 1 - \frac{T_4 - T_1}{T_3 - T_2}$.
    - Comme $T_2 = T_1 r_p^{\frac{\gamma-1}{\gamma}}$ et $T_3 = T_4 r_p^{\frac{\gamma-1}{\gamma}}$, on factorise : $T_3 - T_2 = (T_4 - T_1) r_p^{\frac{\gamma-1}{\gamma}}$, d'où :
-     $$\eta = 1 - r_p^{-\frac{\gamma-1}{\gamma}} = 1 - 8{,}00^{-2/7} = 0{,}448 = 44{,}8\,\%$$
-   - Carnot entre $T_1 = 300\,\text{K}$ et $T_3 = 1200\,\text{K}$ : $\eta_C = 1 - \frac{T_1}{T_3} = 1 - \frac{300}{1200} = 75{,}0\,\%$.
+     $$\eta = 1 - r_p^{-\frac{\gamma-1}{\gamma}} = 1 - \frac{1}{1{,}8} \approx 0{,}44 = 44\,\%$$
+   - Carnot entre $T_1 = 300\,\text{K}$ et $T_3 = 1080\,\text{K}$ : $\eta_C = 1 - \frac{T_1}{T_3} = 1 - \frac{300}{1080} \approx 72\,\%$.
    - On a $\eta < \eta_C$ car même si le cycle est intérieurement réversible, les échanges thermiques $A_2 \to A_3$ et $A_4 \to A_1$ n'ont pas lieu de façon isotherme à $T_3$ et $T_1$.
 
 3. **Variation d'entropie $\Delta s_{23}$** (2 pts) :
    - Pour un GP, $\mathrm{d}s = c_p\frac{\mathrm{d}T}{T} - r\frac{\mathrm{d}P}{P}$. À pression constante ($\mathrm{d}P = 0$) :
-     $$\Delta s_{23} = c_p \ln\left(\frac{T_3}{T_2}\right) = 1005 \times \ln\left(\frac{1200}{543{,}4}\right) = +796{,}2\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+     $$\Delta s_{23} = c_p \ln\left(\frac{T_3}{T_2}\right) = 1000 \times \ln 2 \approx +690\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
 
 4. **Entropie créée lors du refroidissement au contact de $T_1$** (1,5 pt) :
-   - $\Delta s_{41} = c_p\ln\left(\frac{T_1}{T_4}\right) = 1005 \times \ln\left(\frac{300}{662{,}5}\right) = -796{,}2\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
-   - Entropie échangée avec le thermostat à $T_1$ : $s_{\text{éch}, 41} = \frac{q_{41}}{T_1} = \frac{-364{,}3 \times 10^3}{300} = -1214{,}3\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
-   - D'où $s_{\text{créée}, 41} = \Delta s_{41} - s_{\text{éch}, 41} = -796{,}2 - (-1214{,}3) = +418{,}1\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1} \ge 0$, conforme au second principe.
+   - $\Delta s_{41} = c_p\ln\left(\frac{T_1}{T_4}\right) = -1000 \times \ln 2 \approx -690\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+   - Entropie échangée avec le thermostat à $T_1$ : $s_{\text{éch}, 41} = \frac{q_{41}}{T_1} = \frac{-300 \times 10^3}{300} = -1000\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+   - D'où $s_{\text{créée}, 41} = \Delta s_{41} - s_{\text{éch}, 41} = -690 - (-1000) = +310\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1} \ge 0$, conforme au second principe.
 
 </DsSolution>
 

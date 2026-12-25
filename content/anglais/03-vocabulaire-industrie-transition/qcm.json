@@ -1,0 +1,182 @@
+[
+  {
+    "id": "ang-03-qcm-01",
+    "difficulty": "Application directe",
+    "question": "What does 'baseload power' mean?",
+    "options": [
+      "The minimum level of power that the grid needs all day long",
+      "The highest voltage reached during a thunderstorm",
+      "The energy produced by home solar panels at noon",
+      "The energy lost by friction inside an electric motor"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Baseload* : la puissance minimale demandée en permanence. *Peak load* : la pointe de consommation."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-02",
+    "difficulty": "Application directe",
+    "question": "*« Renewable energy is often intermittent. »* Que veut dire *intermittent* ici ?",
+    "options": [
+      "Not available all the time",
+      "Very expensive to produce",
+      "Impossible to store",
+      "Stronger than expected"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le vent et le soleil ne produisent pas en continu."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-03",
+    "difficulty": "Application directe",
+    "question": "What is a *shortage*?",
+    "options": [
+      "A situation in which there is not enough of something",
+      "A very short period of time",
+      "A place where goods are stored",
+      "A small reduction in price"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Shortage* : pénurie. *Storage* : stockage. Ne pas confondre."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-04",
+    "difficulty": "Application directe",
+    "question": "Sales *plummeted* last year. What happened?",
+    "options": [
+      "They fell sharply",
+      "They rose slowly",
+      "They stayed the same",
+      "They doubled"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To plummet, to plunge* : chuter. *To soar, to surge* : bondir. *To level off* : se stabiliser."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-05",
+    "difficulty": "Application directe",
+    "question": "Which word means « rendement » (d'une machine) ?",
+    "options": [
+      "efficiency",
+      "efficacity",
+      "profit",
+      "yielding"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Efficiency* : rapport entre l'énergie utile et l'énergie fournie. « Efficacity » n'est pas le mot courant."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-06",
+    "difficulty": "Intermédiaire",
+    "question": "The factory had to …… 200 workers because orders had fallen.",
+    "options": [
+      "lay off",
+      "set up",
+      "take on",
+      "carry out"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To lay off* : licencier pour raison économique. *To take on* : embaucher. *To carry out* : réaliser. *To set up* : créer."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-07",
+    "difficulty": "Intermédiaire",
+    "question": "The new law will help to …… carbon emissions.",
+    "options": [
+      "curb",
+      "raise",
+      "spread",
+      "waste"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To curb* : freiner, limiter. Aussi : *to cut, to reduce, to tackle*."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-08",
+    "difficulty": "Intermédiaire",
+    "question": "Which phrase means « l'empreinte carbone » ?",
+    "options": [
+      "the carbon footprint",
+      "the carbon footstep",
+      "the carbon print",
+      "the carbon track"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Footprint* : empreinte. On parle aussi de *water footprint*."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-09",
+    "difficulty": "Application directe",
+    "question": "A *supply chain* is:",
+    "options": [
+      "the steps that bring a product from raw materials to customers",
+      "a chain used to lift heavy loads",
+      "a group of shops with the same name",
+      "the list of a factory's suppliers' prices"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Supply* : approvisionnement. *Bottleneck* : goulot d'étranglement."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-10",
+    "difficulty": "Type Concours",
+    "question": "*« The company weathered the crisis. »* What does it mean?",
+    "options": [
+      "It survived the crisis",
+      "It caused the crisis",
+      "It predicted the crisis",
+      "It was destroyed by the crisis"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To weather a storm* : traverser une tempête sans couler. Le sens est positif."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-11",
+    "difficulty": "Type Concours",
+    "question": "Planned obsolescence means that a product is:",
+    "options": [
+      "designed to stop working or go out of fashion early",
+      "designed to be repaired easily",
+      "sold before it is fully tested",
+      "made only when customers order it"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Obsolescence programmée ». Le contraire : *durable, long-lasting, repairable*."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-12",
+    "difficulty": "Type Concours",
+    "question": "*« Critics say the plan is greenwashing. »* What do critics think?",
+    "options": [
+      "The plan only looks good for the environment",
+      "The plan is too expensive for the environment",
+      "The plan will make rivers cleaner",
+      "The plan should be painted green"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Greenwashing* : faire semblant d'être écologique pour son image."
+    ]
+  }
+]

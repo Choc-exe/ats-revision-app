@@ -12,16 +12,48 @@ import {
   CheckSquare,
   ArrowRight,
   ClipboardList,
+  FileText,
+  Wrench,
 } from "lucide-react";
+import { normalizeText } from "@/lib/text";
+import type { SearchEntry } from "@/types/pedagogy";
 
-type SearchTypeFilter = "all" | "Chapitre" | "DS" | "Flashcard" | "QCM";
+type SearchTypeFilter = "all" | SearchEntry["type"];
+
+const TYPE_ICONS: Record<SearchEntry["type"], typeof BookOpen> = {
+  Cours: BookOpen,
+  Fiche: FileText,
+  Exercices: ClipboardList,
+  DS: ClipboardList,
+  Flashcard: Layers,
+  QCM: CheckSquare,
+  Page: Wrench,
+};
+/** À pertinence égale, le cours passe avant la fiche, les exercices, les cartes et les QCM. */
+const TYPE_ORDER: SearchEntry["type"][] = ["Page", "Cours", "Fiche", "Exercices", "DS", "Flashcard", "QCM"];
+
+interface IndexedEntry extends SearchEntry {
+  normTitle: string;
+  normText: string;
+  normChapter: string;
+}
+
+/** Les quelques mots autour du premier mot trouvé. */
+function excerpt(entry: IndexedEntry, words: string[]): string {
+  if (!entry.text) return "";
+  // normText a la même longueur que le texte dans presque tous les cas (œ compte double).
+  const at = Math.min(...words.map((word) => entry.normText.indexOf(word)).filter((i) => i >= 0), Infinity);
+  const start = at === Infinity || at < 60 ? 0 : entry.text.indexOf(" ", at - 50) + 1;
+  return `${start > 0 ? "… " : ""}${entry.text.slice(start, start + 160)}${entry.text.length > start + 160 ? " …" : ""}`;
+}
 
 export default function SearchModal({ compact = false }: { compact?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<SearchTypeFilter>("all");
-  const [indexData, setIndexData] = useState<any[]>([]);
+  const [indexData, setIndexData] = useState<IndexedEntry[]>([]);
+  const [failed, setFailed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
@@ -44,36 +76,55 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Chargement de l'index à la première ouverture
+  // Chargement de l'index à la première ouverture ; la recherche précédente est effacée.
   useEffect(() => {
-    if (isOpen && indexData.length === 0 && !isLoading) {
-      setIsLoading(true);
-      fetch("/api/study-data")
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.searchIndex) setIndexData(data.searchIndex);
-        })
-        .catch(() => {})
-        .finally(() => setIsLoading(false));
-    }
-  }, [isOpen, indexData.length, isLoading]);
+    if (!isOpen) return;
+    setQuery("");
+    setTypeFilter("all");
+    if (indexData.length > 0) return;
+    setIsLoading(true);
+    setFailed(false);
+    fetch("/api/recherche")
+      .then((response) => response.json())
+      .then((entries: SearchEntry[]) =>
+        setIndexData(
+          entries.map((entry) => ({
+            ...entry,
+            normTitle: normalizeText(entry.title),
+            normText: normalizeText(entry.text),
+            normChapter: normalizeText(`${entry.subjectTitle} ${entry.chapterTitle}`),
+          }))
+        )
+      )
+      .catch(() => setFailed(true))
+      .finally(() => setIsLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  const words = useMemo(
+    () => normalizeText(query).split(/[^a-z0-9]+/).filter((word) => word.length > 1 || /\d/.test(word)),
+    [query]
+  );
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const pool =
-      typeFilter === "all"
-        ? indexData
-        : indexData.filter((item) => item.type === typeFilter);
-    if (!q) return pool.slice(0, 10);
+    const pool = typeFilter === "all" ? indexData : indexData.filter((item) => item.type === typeFilter);
+    if (words.length === 0) return pool.filter((item) => item.type === "Page" || !item.href.includes("#")).slice(0, 10);
     return pool
-      .filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.snippet.toLowerCase().includes(q) ||
-          item.chapterTitle.toLowerCase().includes(q)
-      )
-      .slice(0, 15);
-  }, [query, typeFilter, indexData]);
+      .map((item) => {
+        let score = 0;
+        for (const word of words) {
+          if (item.normTitle.includes(word)) score += 6;
+          else if (item.normText.includes(word)) score += 2;
+          else if (item.normChapter.includes(word)) score += 1;
+          else return { item, score: 0 };
+        }
+        return { item, score };
+      })
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score || TYPE_ORDER.indexOf(a.item.type) - TYPE_ORDER.indexOf(b.item.type))
+      .slice(0, 30)
+      .map(({ item }) => item);
+  }, [words, typeFilter, indexData]);
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -81,8 +132,9 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
 
   const handleNavigate = (href: string) => {
     setIsOpen(false);
-    setQuery("");
-    router.push(href);
+    // Sur la même page, un rechargement ouvre la bonne carte ou la bonne question.
+    if (href.includes("?") && href.split("?")[0] === window.location.pathname) window.location.assign(href);
+    else router.push(href);
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -120,7 +172,7 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
         >
           <span className="flex items-center gap-2">
             <Search className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
-            <span>Rechercher un concept...</span>
+            <span>Rechercher</span>
           </span>
           <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 rounded border border-slate-200 dark:border-slate-700">
             Ctrl K
@@ -135,6 +187,8 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
           <div
             className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-20 px-4"
             onClick={() => setIsOpen(false)}
+            role="dialog"
+            aria-label="Recherche"
           >
             <div
               className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
@@ -149,12 +203,14 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={handleInputKeyDown}
-                  placeholder="Ex : Bernoulli, Laplace, Gauss, Hacheur, Dichotomie, DS..."
-                  className="w-full text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none bg-transparent"
+                  placeholder="Ex. : Bernoulli, dérivée, hacheur"
+                  aria-label="Rechercher"
+                  className="w-full text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none bg-transparent"
                 />
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
+                  aria-label="Fermer la recherche"
                   className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -163,13 +219,13 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
 
               {/* Filtres rapides par type */}
               <div className="flex items-center gap-1.5 px-4 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 overflow-x-auto">
-                {(["all", "Chapitre", "DS", "Flashcard", "QCM"] as SearchTypeFilter[]).map(
+                {(["all", "Cours", "Fiche", "Exercices", "DS", "Flashcard", "QCM"] as SearchTypeFilter[]).map(
                   (t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setTypeFilter(t)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                         typeFilter === t
                           ? "bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950"
                           : "text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800"
@@ -188,7 +244,11 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
               <div className="max-h-96 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 p-2">
                 {isLoading ? (
                   <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
-                    Chargement de l&apos;index pédagogique...
+                    Chargement…
+                  </div>
+                ) : failed ? (
+                  <div className="py-10 text-center text-sm text-slate-600 dark:text-slate-400">
+                    La recherche ne répond pas. Vérifie ta connexion, puis rouvre cette fenêtre.
                   </div>
                 ) : results.length === 0 ? (
                   <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400">
@@ -197,6 +257,8 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                 ) : (
                   results.map((item, idx) => {
                     const isSelected = idx === selectedIndex;
+                    const TypeIcon = TYPE_ICONS[item.type];
+                    const snippet = excerpt(item, words);
                     return (
                       <button
                         key={item.id}
@@ -212,22 +274,19 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300">
-                              {item.type === "Chapitre" && <BookOpen className="w-3 h-3" />}
-                              {item.type === "DS" && <ClipboardList className="w-3 h-3" />}
-                              {item.type === "Flashcard" && <Layers className="w-3 h-3" />}
-                              {item.type === "QCM" && <CheckSquare className="w-3 h-3" />}
+<TypeIcon className="w-3 h-3" />
                               {item.type}
                             </span>
                             <span className="text-[11px] font-semibold text-slate-400 truncate">
-                              {item.subjectTitle} • {item.chapterTitle}
+                              {[item.subjectTitle, item.chapterTitle].filter(Boolean).join(" · ")}
                             </span>
                           </div>
                           <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                             <MathText text={item.title} />
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                            <MathText text={item.snippet} />
-                          </p>
+                          {snippet && (
+                            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{snippet}</p>
+                          )}
                         </div>
                         <ArrowRight
                           className={`w-4 h-4 shrink-0 mt-2 transition-colors ${

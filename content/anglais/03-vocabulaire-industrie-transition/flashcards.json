@@ -1,0 +1,94 @@
+[
+  {
+    "id": "ang-03-fc-01",
+    "category": "Définition",
+    "front": "Traduire : le réseau électrique, une pénurie, la relocalisation, un compromis",
+    "back": "*the power grid*, *a shortage*, *reshoring*, *a trade-off*"
+  },
+  {
+    "id": "ang-03-fc-02",
+    "category": "Définition",
+    "front": "Trois verbes pour « monter en flèche » et deux pour « chuter »",
+    "back": "*to soar*, *to surge*, *to skyrocket* ; *to plummet*, *to plunge*"
+  },
+  {
+    "id": "fc-ang-03-03",
+    "category": "Définition",
+    "front": "*a power plant, a wind turbine, a solar panel, a dam*",
+    "back": "une centrale électrique, une éolienne, un panneau solaire, un barrage"
+  },
+  {
+    "id": "fc-ang-03-04",
+    "category": "Définition",
+    "front": "*fossil fuels, coal, oil, natural gas*",
+    "back": "combustibles fossiles, charbon, pétrole, gaz naturel"
+  },
+  {
+    "id": "fc-ang-03-05",
+    "category": "Définition",
+    "front": "*greenhouse gas, global warming, drought, flood*",
+    "back": "gaz à effet de serre, réchauffement climatique, sécheresse, inondation"
+  },
+  {
+    "id": "fc-ang-03-06",
+    "category": "Définition",
+    "front": "*to waste, to recycle, to dispose of, landfill*",
+    "back": "gaspiller, recycler, se débarrasser de, décharge"
+  },
+  {
+    "id": "fc-ang-03-07",
+    "category": "Définition",
+    "front": "*a factory, an assembly line, a workshop, a warehouse*",
+    "back": "une usine, une chaîne de montage, un atelier, un entrepôt"
+  },
+  {
+    "id": "fc-ang-03-08",
+    "category": "Définition",
+    "front": "*to hire, to lay off, a wage, a strike, an apprentice*",
+    "back": "embaucher, licencier, un salaire, une grève, un apprenti"
+  },
+  {
+    "id": "fc-ang-03-09",
+    "category": "Définition",
+    "front": "*a device, a tool, a gear, a screw, a pump, a valve*",
+    "back": "un appareil, un outil, un engrenage, une vis, une pompe, une vanne"
+  },
+  {
+    "id": "fc-ang-03-10",
+    "category": "Définition",
+    "front": "*a breakdown, maintenance, faulty, reliable, wear*",
+    "back": "une panne, l'entretien, défectueux, fiable, l'usure"
+  },
+  {
+    "id": "fc-ang-03-11",
+    "category": "Définition",
+    "front": "*to lead to, to result from, to be due to*",
+    "back": "mener à, résulter de, être dû à"
+  },
+  {
+    "id": "fc-ang-03-12",
+    "category": "Définition",
+    "front": "*to increase, to rise, to grow* ; *to decrease, to fall, to drop*",
+    "back": "augmenter ; diminuer",
+    "tip": "Un changement faible : *slightly*. Fort : *sharply, dramatically*."
+  },
+  {
+    "id": "fc-ang-03-13",
+    "category": "Définition",
+    "front": "*data, a breach, privacy, a password, software*",
+    "back": "des données, une fuite, la vie privée, un mot de passe, un logiciel",
+    "tip": "*data* et *software* : pas de *-s*."
+  },
+  {
+    "id": "fc-ang-03-14",
+    "category": "Définition",
+    "front": "*a drawback, a benefit, a challenge, a threat, an issue*",
+    "back": "un inconvénient, un avantage, un défi, une menace, un problème"
+  },
+  {
+    "id": "fc-ang-03-15",
+    "category": "Définition",
+    "front": "*to afford, cheap, costly, to be worth, a budget cut*",
+    "back": "avoir les moyens de, bon marché, coûteux, valoir, une coupe budgétaire"
+  }
+]

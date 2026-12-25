@@ -1,0 +1,62 @@
+## Exercice 1 — Chaînes d'un portail
+
+Un portail coulissant comprend : une carte électronique, un moteur à courant continu, un hacheur, une batterie rechargée par un panneau solaire, un réducteur, un système pignon-crémaillère, une cellule photoélectrique, une télécommande, un voyant clignotant.
+1. Ranger ces éléments dans la chaîne d'information ou la chaîne de puissance, avec leur fonction.
+2. Quelle grandeur physique circule à l'entrée et à la sortie du réducteur ?
+
+<DsSolution title="Corrigé">
+
+1. **Information** : cellule photoélectrique et récepteur de la télécommande (acquérir), carte électronique (traiter), voyant (communiquer).
+   **Puissance** : panneau et batterie (alimenter), hacheur (moduler), moteur (convertir), réducteur et pignon-crémaillère (transmettre). L'effecteur est le vantail.
+2. Une puissance mécanique de rotation, caractérisée par un couple et une vitesse angulaire. Le réducteur diminue la vitesse et augmente le couple.
+
+</DsSolution>
+
+## Exercice 2 — Écarts et validation
+
+Un ascenseur doit atteindre $1{,}00\ \text{m}\cdot\text{s}^{-1}$ à $5\,\%$ près. Le modèle donne $1{,}02\ \text{m}\cdot\text{s}^{-1}$ et l'essai $0{,}96\ \text{m}\cdot\text{s}^{-1}$.
+1. Calculer l'écart entre le souhaité et le mesuré. L'exigence est-elle respectée ?
+2. Calculer l'écart entre le modèle et la mesure. Proposer deux causes possibles.
+
+<DsSolution title="Corrigé">
+
+1. $\frac{|0{,}96 - 1{,}00|}{1{,}00} = 4\,\% < 5\,\%$ : l'exigence est respectée.
+2. $\frac{|1{,}02 - 0{,}96|}{0{,}96} \approx 6\,\%$. Causes possibles : frottements négligés, rendement du réducteur surestimé, tension d'alimentation plus faible que prévu, erreur de mesure.
+
+</DsSolution>
+
+## Exercice 3 — Cycle de vie de deux gourdes
+
+Une bouteille jetable en plastique émet $80\ \text{g}$ de $\text{CO}_2$ équivalent. Une gourde en acier émet $2{,}0\ \text{kg}$ à la fabrication, puis $5\ \text{g}$ à chaque lavage. On compare le service « boire $1\ \text{L}$ d'eau par jour pendant $n$ jours ». La gourde est lavée chaque jour.
+1. Exprimer les émissions des deux solutions en fonction de $n$.
+2. À partir de combien de jours la gourde est-elle préférable ?
+3. Quel comportement de l'utilisateur annule l'intérêt de la gourde ?
+
+<DsSolution title="Corrigé">
+
+1. Bouteilles : $80n$. Gourde : $2000 + 5n$ (en grammes).
+2. $80n > 2000 + 5n \iff n > \frac{2000}{75} \approx 26{,}7$ : à partir de $27$ jours.
+3. La perdre ou la remplacer souvent, ou la laver avec beaucoup d'eau très chaude.
+
+</DsSolution>
+
+## Exercice 4 — Contrôle qualité par apprentissage
+
+Un programme classe $1000$ pièces. Voici sa matrice de confusion :
+
+| | Prédite bonne | Prédite défectueuse |
+| :--- | :---: | :---: |
+| Réellement bonne | 940 | 10 |
+| Réellement défectueuse | 20 | 30 |
+
+1. Calculer l'exactitude.
+2. Quelle part des pièces défectueuses est détectée ? Conclure.
+3. Un programme qui déclare toutes les pièces bonnes aurait quelle exactitude ?
+
+<DsSolution title="Corrigé">
+
+1. $\frac{940 + 30}{1000} = 97\,\%$.
+2. $\frac{30}{50} = 60\,\%$ : quatre défauts sur dix passent. C'est insuffisant pour des pièces de sécurité, malgré une bonne exactitude.
+3. $\frac{950}{1000} = 95\,\%$, alors qu'il ne détecte rien. L'exactitude est trompeuse quand une catégorie est rare.
+
+</DsSolution>

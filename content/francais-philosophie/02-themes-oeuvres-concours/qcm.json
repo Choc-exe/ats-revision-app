@@ -1,59 +1,185 @@
 [
   {
     "id": "fr-02-qcm-01",
-    "difficulty": "Concours ATS",
-    "questionText": "Sur une copie manuscrite de concours, comment doit-on présenter correctement le titre d'un roman ou d'un essai philosophique au programme ?",
+    "difficulty": "Type Concours",
+    "question": "Sur une copie manuscrite, comment présente-t-on le titre d'un roman ou d'un essai ?",
     "options": [
-      { "id": "a", "text": "En le soulignant soigneusement à la règle, sans mettre de guillemets", "isCorrect": true },
-      { "id": "b", "text": "En le mettant uniquement entre guillemets sans le souligner", "isCorrect": false },
-      { "id": "c", "text": "En l'écrivant tout en lettres majuscules", "isCorrect": false },
-      { "id": "d", "text": "Sans aucun signe distinctif particulier", "isCorrect": false }
+      "En le soulignant soigneusement à la règle, sans mettre de guillemets",
+      "En le mettant uniquement entre guillemets sans le souligner",
+      "En l'écrivant tout en lettres majuscules",
+      "Sans aucun signe distinctif particulier"
     ],
-    "correctOptionId": "a",
-    "explanation": {
-      "steps": [
-        "En français typographique, les titres d'œuvres autonomes s'écrivent en italique à l'ordinateur et se soulignent à la main.",
-        "Les guillemets sont réservés aux titres de subdivisions (chapitres, poèmes) et aux citations."
-      ],
-      "keyFormula": "\\text{Parties } (\\text{I, II, III}) \\times \\text{Sous-parties } (\\text{A, B, C})"
-    }
+    "correct": 0,
+    "steps": [
+      "En français typographique, les titres d'œuvres autonomes s'écrivent en italique à l'ordinateur et se soulignent à la main.",
+      "Les guillemets sont réservés aux titres de subdivisions (chapitres, poèmes) et aux citations."
+    ]
   },
   {
     "id": "fr-02-qcm-02",
-    "difficulty": "Concours ATS",
-    "questionText": "Dans une dissertation, quelle organisation des exemples au sein d'une grande partie (comportant trois sous-parties A, B et C) correspond aux attentes des jurys de concours ?",
+    "difficulty": "Type Concours",
+    "question": "Dans une dissertation, quelle organisation des exemples est la meilleure dans une grande partie ?",
     "options": [
-      { "id": "a", "text": "Organiser A, B et C selon trois arguments progressifs, en faisant dialoguer deux œuvres au sein des sous-parties", "isCorrect": true },
-      { "id": "b", "text": "Consacrer A à la première œuvre, B à la deuxième œuvre et C à la troisième œuvre sans les relier", "isCorrect": false },
-      { "id": "c", "text": "Utiliser uniquement des exemples personnels tirés de l'actualité dans A et B, et garder les œuvres pour C", "isCorrect": false },
-      { "id": "d", "text": "N'utiliser qu'une seule des trois œuvres au programme dans toute la copie", "isCorrect": false }
+      "Un argument par sous-partie, avec les deux œuvres qui se répondent",
+      "Une sous-partie sur Platon, puis une sous-partie sur Zola, sans lien",
+      "Des exemples personnels d'abord, puis les œuvres à la fin",
+      "Une seule des deux œuvres dans toute la copie"
     ],
-    "correctOptionId": "a",
-    "explanation": {
-      "steps": [
-        "Le sujet de dissertation porte sur l'ensemble du corpus au programme : les trois œuvres doivent être mobilisées de façon équilibrée.",
-        "La confrontation comparée à l'intérieur d'une même sous-partie prouve la maîtrise transversale du thème."
-      ],
-      "keyFormula": "\\text{Progression par concepts} + \\text{Confrontation croisée des œuvres}",
-      "commonTrap": "Le catalogue juxtaposé (1 sous-partie = 1 œuvre isolée) plafonne systématiquement la note sous la moyenne."
-    }
+    "correct": 0,
+    "steps": [
+      "Le programme comporte deux œuvres : il faut utiliser les deux, de façon équilibrée.",
+      "Les confronter dans une même sous-partie montre qu'on maîtrise le thème, et pas seulement leur intrigue."
+    ],
+    "trap": "Un plan « une œuvre par partie » juxtapose des résumés : il ne démontre rien."
   },
   {
     "id": "fr-02-qcm-03",
-    "difficulty": "Concours ATS",
-    "questionText": "Comment doit-on procéder lorsqu'on souhaite modifier un mot (par exemple remplacer un pronom « il » par le nom du personnage) à l'intérieur d'une citation entre guillemets pour qu'elle s'intègre grammaticalement à notre phrase ?",
+    "difficulty": "Type Concours",
+    "question": "Comment doit-on procéder lorsqu'on souhaite modifier un mot (par exemple remplacer un pronom « il » par le nom du personnage) à l'intérieur d'une citation entre guillemets pour qu'elle s'intègre grammaticalement à notre phrase ?",
     "options": [
-      { "id": "a", "text": "On place le mot ajouté ou modifié entre crochets droits : « [...] »", "isCorrect": true },
-      { "id": "b", "text": "On modifie librement la citation sans rien signaler", "isCorrect": false },
-      { "id": "c", "text": "On place la modification entre parenthèses avec la mention (sic)", "isCorrect": false },
-      { "id": "d", "text": "On souligne le mot modifié à l'intérieur de la citation", "isCorrect": false }
+      "On place le mot ajouté ou modifié entre crochets droits : « [...] »",
+      "On modifie librement la citation sans rien signaler",
+      "On place la modification entre parenthèses avec la mention (sic)",
+      "On souligne le mot modifié à l'intérieur de la citation"
     ],
-    "correctOptionId": "a",
-    "explanation": {
-      "steps": [
-        "La citation doit toujours rester exacte. Toute intervention du candidat (ajout d'un antécédent, changement de temps ou coupure d'un passage trop long) se signale obligatoirement entre crochets droits `[...]`."
-      ],
-      "keyFormula": "\\text{Modification ou coupure interne d'une citation} \\implies [\\dots]"
-    }
+    "correct": 0,
+    "steps": [
+      "La citation doit toujours rester exacte. Toute intervention du candidat (ajout d'un antécédent, changement de temps ou coupure d'un passage trop long) se signale obligatoirement entre crochets droits `[...]`."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-04",
+    "difficulty": "Application directe",
+    "question": "Combien d'œuvres le programme de français ATS comporte-t-il chaque année ?",
+    "options": [
+      "Deux",
+      "Trois",
+      "Une",
+      "Quatre"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un thème, étudié dans deux œuvres littéraires et philosophiques. En 2026-2027, les deux textes de Platon comptent pour une œuvre."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-05",
+    "difficulty": "Application directe",
+    "question": "Quelle phrase présente correctement un titre à l'ordinateur ?",
+    "options": [
+      "Dans *L'Œuvre*, Zola suit un peintre.",
+      "Dans « L'Œuvre », Zola suit un peintre.",
+      "Dans L'ŒUVRE, Zola suit un peintre.",
+      "Dans *« L'Œuvre »*, Zola suit un peintre."
+    ],
+    "correct": 0,
+    "steps": [
+      "Italique à l'ordinateur, souligné à la main, sans guillemets."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-06",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle phrase analyse un exemple au lieu de le raconter ?",
+    "options": [
+      "En jalousant une femme peinte, Christine montre que l'œuvre a pris la place de la vie.",
+      "Christine pose pour Claude, puis elle a froid, puis elle se fâche contre lui.",
+      "Christine est la compagne de Claude et la mère de Jacques.",
+      "Christine arrive une nuit d'orage dans l'atelier de Claude."
+    ],
+    "correct": 0,
+    "steps": [
+      "L'analyse relie l'épisode à une idée du sujet. Les trois autres phrases racontent ou présentent."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-07",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la différence entre créer et fabriquer ?",
+    "options": [
+      "Fabriquer suit un modèle connu d'avance, créer non",
+      "Fabriquer demande du travail, créer non",
+      "Créer se fait seul, fabriquer en groupe",
+      "Créer produit de la beauté, fabriquer de l'argent"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les deux demandent du travail. La différence est dans la part d'imprévu."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-08",
+    "difficulty": "Type Concours",
+    "question": "Quel pivot marque une **opposition** entre les deux œuvres ?",
+    "options": [
+      "« Là où Platon voit une force divine, Zola montre un corps qui s'épuise. »",
+      "« De même, Zola décrit un artiste possédé. »",
+      "« Zola illustre ainsi la thèse de Platon. »",
+      "« Plus encore que Platon, Zola insiste sur cette force. »"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Là où… » oppose. Les autres pivots marquent une ressemblance ou un degré de plus."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-09",
+    "difficulty": "Type Concours",
+    "question": "Ton exemple contredit l'idée de ton paragraphe. Que fais-tu ?",
+    "options": [
+      "Je le garde pour une partie qui défend l'idée contraire",
+      "Je le garde ici sans signaler la contradiction",
+      "Je change la fin de l'histoire",
+      "Je le mets en note en bas de page"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un exemple gênant est souvent un bon argument pour la deuxième partie."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-10",
+    "difficulty": "Application directe",
+    "question": "Que faut-il faire juste après une citation ?",
+    "options": [
+      "L'expliquer et la relier au sujet",
+      "Passer au paragraphe suivant",
+      "En donner une deuxième",
+      "Donner la date de naissance de l'auteur"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une citation ne prouve rien toute seule : c'est ton commentaire qui fait la preuve."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-11",
+    "difficulty": "Intermédiaire",
+    "question": "Tu as oublié les mots exacts d'une citation. Quelle est la bonne solution ?",
+    "options": [
+      "Résumer l'idée sans guillemets",
+      "Mettre entre guillemets une phrase approchante",
+      "Écrire « comme dit l'auteur » suivi de points de suspension",
+      "Inventer une citation plus simple"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les guillemets garantissent les mots exacts. Un renvoi précis à un épisode vaut mieux qu'une fausse citation."
+    ]
+  },
+  {
+    "id": "qcm-fr-02-12",
+    "difficulty": "Type Concours",
+    "question": "Pour Kant, quelle est la différence entre le talent et le génie ?",
+    "options": [
+      "Le génie donne de nouvelles règles à l'art",
+      "Le génie travaille plus que le talent",
+      "Le talent est inné, le génie s'apprend",
+      "Il n'y en a aucune"
+    ],
+    "correct": 0,
+    "steps": [
+      "C'est l'idée de Kant dans la *Critique de la faculté de juger* : le génie donne ses règles à l'art, il ne les applique pas."
+    ]
   }
 ]

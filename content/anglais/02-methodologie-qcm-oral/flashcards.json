@@ -1,0 +1,94 @@
+[
+  {
+    "id": "ang-02-fc-01",
+    "category": "Méthode",
+    "front": "Quelle est la différence entre *although* et *despite* ?",
+    "back": "*although* + sujet + verbe : *Although the cost is high…* ; *despite* + nom ou verbe en -ing : *Despite the high cost…*",
+    "tip": "On n'écrit jamais « despite of »."
+  },
+  {
+    "id": "fc-ang-02-02",
+    "category": "Définition",
+    "front": "Format de l'écrit d'anglais",
+    "back": "QCM de 2 h, coefficient $2$, environ $100$ questions : grammaire, vocabulaire et compréhension de $3$ ou $4$ articles."
+  },
+  {
+    "id": "fc-ang-02-03",
+    "category": "Définition",
+    "front": "Format de l'oral d'anglais",
+    "back": "$25$ minutes de préparation sur un article d'environ $500$ mots, puis $20$ à $25$ minutes : résumé, commentaire, entretien. Coefficient $2$.",
+    "tip": "La notice indique $25$ min dans un tableau et $20$ min dans le texte : à vérifier sur ta convocation."
+  },
+  {
+    "id": "fc-ang-02-04",
+    "category": "Méthode",
+    "front": "Répartir les 2 heures du QCM",
+    "back": "Environ $45$ min pour la grammaire et le vocabulaire, $60$ min pour les articles, $15$ min pour revenir sur les questions marquées."
+  },
+  {
+    "id": "fc-ang-02-05",
+    "category": "Méthode",
+    "front": "Deviner un mot inconnu",
+    "back": "Chercher le mot de base, le préfixe, le suffixe, puis tester un sens dans la phrase. Exemple : *unreliable* = *un* + *rely* + *able*, « peu fiable »."
+  },
+  {
+    "id": "fc-ang-02-06",
+    "category": "Définition",
+    "front": "Préfixes utiles",
+    "back": "*un-, in-, dis-* : contraire. *over-* : trop. *under-* : pas assez. *mis-* : mal. *re-* : de nouveau. *out-* : dépasser."
+  },
+  {
+    "id": "fc-ang-02-07",
+    "category": "Méthode",
+    "front": "Le plan de l'oral",
+    "back": "Introduction : source, date, sujet. Résumé en deux ou trois idées. Transition. Commentaire : une question, deux arguments, des exemples. Conclusion."
+  },
+  {
+    "id": "fc-ang-02-08",
+    "category": "Méthode",
+    "front": "Présenter un article",
+    "back": "*This article, published in…, deals with…* ; *It focuses on…* ; *The journalist argues that…*"
+  },
+  {
+    "id": "fc-ang-02-09",
+    "category": "Méthode",
+    "front": "Donner son avis",
+    "back": "*To my mind…* ; *I tend to agree with…* ; *I would argue that…* ; *I am not convinced that…*"
+  },
+  {
+    "id": "fc-ang-02-10",
+    "category": "Méthode",
+    "front": "Faire une transition",
+    "back": "*Let me now turn to…* ; *This leads me to my second point.* ; *This raises the question of…*"
+  },
+  {
+    "id": "fc-ang-02-11",
+    "category": "Méthode",
+    "front": "Nuancer",
+    "back": "*to some extent* ; *it depends on* ; *on the one hand… on the other hand* ; *however* ; *that being said*."
+  },
+  {
+    "id": "fc-ang-02-12",
+    "category": "Méthode",
+    "front": "Gagner du temps en entretien",
+    "back": "*That's an interesting question.* ; *Let me think for a moment.* ; *If I understand correctly, you are asking whether…*"
+  },
+  {
+    "id": "fc-ang-02-13",
+    "category": "Piège Classique",
+    "front": "Fautes fréquentes à l'oral",
+    "back": "Oublier le *-s* de la troisième personne, dire *the life* pour « la vie » en général, prononcer le *h* muet de *hour*, dire *informations*."
+  },
+  {
+    "id": "fc-ang-02-14",
+    "category": "Piège Classique",
+    "front": "*it's* ou *its* ?",
+    "back": "*it's* = *it is* ou *it has*. *its* = possessif : *the robot and its arm*."
+  },
+  {
+    "id": "fc-ang-02-15",
+    "category": "Méthode",
+    "front": "Rapporter ce que dit l'auteur",
+    "back": "*claims, argues, points out, warns, denies, suggests, admits* : chaque verbe donne une nuance."
+  }
+]

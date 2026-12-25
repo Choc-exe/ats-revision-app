@@ -18,7 +18,7 @@ Soient $I$ un intervalle de $\mathbb{R}$ et $a, b : I \to \mathbb{K}$ ($\mathbb{
 $$(E) : y' + a(x)\,y = b(x) \qquad ; \qquad (E_0) : y' + a(x)\,y = 0$$
 
 <WarningBox title="Attention à la forme normalisée sur l'intervalle I">
-Si l'équation est donnée sous la forme $\alpha(x)y' + \beta(x)y = \gamma(x)$, il faut **impérativement commencer par diviser par $\alpha(x)$** sur tout sous-intervalle $I$ où $\alpha(x)$ ne s'annule pas, afin de se ramener à $y' + a(x)y = b(x)$ avant d'appliquer les formules du cours.
+Si l'équation est donnée sous la forme $\alpha(x)y' + \beta(x)y = \gamma(x)$, il faut **commencer par diviser par $\alpha(x)$** sur tout sous-intervalle $I$ où $\alpha(x)$ ne s'annule pas, afin de se ramener à $y' + a(x)y = b(x)$ avant d'appliquer les formules du cours.
 </WarningBox>
 
 ### Résolution de l'équation homogène et Structure des solutions
@@ -60,6 +60,8 @@ $$y_H(x) = e^{\alpha x}\big(\lambda\cos(\omega x) + \mu\sin(\omega x)\big) \quad
 *(Cas particuliers fondamentaux pour $\omega > 0$ : $y'' + \omega^2 y = 0 \iff y(x) = \lambda\cos(\omega x) + \mu\sin(\omega x)$ ; et $y'' - \omega^2 y = 0 \iff y(x) = \lambda e^{\omega x} + \mu e^{-\omega x} = A\cosh(\omega x) + B\sinh(\omega x)$)*.
 </CriticalFormula>
 
+<SchemaPlaceholder src="/images/mathematiques/equations-diff-trois-regimes.svg" alt="Trois courbes y(t) selon le signe du discriminant" caption="Figure 3.1 — Solutions de l'équation homogène du second ordre selon le signe du discriminant (coefficients positifs)." />
+
 ### Recherche d'une solution particulière pour un second membre $f(x) = P(x)\,e^{\omega x}$
 <CriticalFormula title="Règle de recherche d'une solution particulière pour f(x) = P(x) e^(ωx)">
 Lorsque le second membre est de la forme $f(x) = P(x)\,e^{\omega x}$ où $\omega \in \mathbb{C}$ et $P$ est un polynôme de degré $n$, on cherche une solution particulière sous la forme **$y_P(x) = x^m\,Q(x)\,e^{\omega x}$** où $\deg(Q) = \deg(P) = n$ et où l'entier $m \in \{0, 1, 2\}$ est la multiplicité de $\omega$ comme racine de l'équation caractéristique $r^2 + ar + b = 0$ :
@@ -85,3 +87,12 @@ $$\begin{pmatrix} y(t) \\ y'(t) \end{pmatrix}' = \begin{pmatrix} 0 & 1 \\ -b & -
 
 * **Méthode de résolution lorsque $A$ est diagonalisable** : Si $A = P\,D\,P^{-1}$ avec $D = \text{diag}(\lambda_1, \dots, \lambda_n)$ et si $(V_1, \dots, V_n)$ est une base de vecteurs propres de $A$, on pose $X(t) = P\,Y(t)$, ce qui découple le système en $Y'(t) = D\,Y(t)$ (soit $y_k'(t) = \lambda_k y_k(t) \implies y_k(t) = c_k e^{\lambda_k t}$). La solution générale s'écrit alors directement :
 $$X(t) = P\,Y(t) = c_1\,e^{\lambda_1 t}\,V_1 + c_2\,e^{\lambda_2 t}\,V_2 + \dots + c_n\,e^{\lambda_n t}\,V_n \quad (c_1, \dots, c_n \in \mathbb{K})$$
+
+### Système $X' = AX$ avec $A$ trigonalisable seulement
+Quand $A$ n'est pas diagonalisable, on écrit $A = PTP^{-1}$ avec $T$ triangulaire supérieure et on pose $Y = P^{-1}X$. Le système devient $Y' = TY$ : on le résout **de la dernière ligne vers la première**.
+
+**Exemple.** Avec $T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ :
+* deuxième ligne : $y_2' = 2y_2$, donc $y_2 = C_2\,e^{2t}$ ;
+* première ligne : $y_1' = 2y_1 + C_2\,e^{2t}$, donc $y_1 = (C_1 + C_2\,t)\,e^{2t}$ par variation de la constante.
+
+On revient ensuite à $X = PY$. Il n'y a pas besoin de calculer $P^{-1}$, sauf pour utiliser une condition initiale.

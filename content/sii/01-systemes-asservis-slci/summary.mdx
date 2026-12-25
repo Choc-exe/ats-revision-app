@@ -4,7 +4,7 @@ subject: "sii"
 chapterId: "01-systemes-asservis-slci"
 ---
 
-## L'Essentiel du Bulletin Officiel ATS
+## L'essentiel
 
 * **Transformée de Laplace (CI nulles) & Entrées canoniques** :
   * Dérivation : $\mathcal{L}[\dot{s}(t)] = p\,S(p)$ ; Intégration : $\mathcal{L}[\int s] = \frac{1}{p}S(p)$.
@@ -20,3 +20,9 @@ chapterId: "01-systemes-asservis-slci"
   * **Stabilité** : Parties réelles des pôles de la FTBF strictement négatives.
   * **Théorème de la valeur finale** : **$s_\infty = \lim_{p\to 0} p\,S(p)$** et **$\varepsilon_\infty = \lim_{p\to 0} p\,\varepsilon(p)$**.
   * **Précision (retour unitaire, entrée échelon $E_0$)** : Si classe $\alpha = 0$, $\varepsilon_\infty = \frac{E_0}{1 + K_{\text{BO}}}$ ; si classe $\alpha \ge 1$ (présence d'un intégrateur), **$\varepsilon_\infty = 0$**.
+
+* **Fréquentiel** :
+  * Ordre 1 : $-20$ dB/décade après $\frac{1}{\tau}$, phase de $0$ à $-90^\circ$. Ordre 2 : $-40$ dB/décade après $\omega_0$, phase de $0$ à $-180^\circ$. Intégrateur : $-20$ dB/décade et $-90^\circ$.
+  * **Marge de phase** : $M_\varphi = 180^\circ + \varphi(\omega_{0\text{dB}})$. **Marge de gain** : $M_G = -G_{\text{dB}}(\omega_{-180})$. Lues sur la **boucle ouverte**.
+  * **Retard pur** $T_r$ : gain $1$, phase $-\omega T_r$.
+  * **P** : plus rapide et plus précis, mais marges plus petites. **PI** : erreur statique nulle pour un échelon ; on prend souvent $T_i = \tau$.

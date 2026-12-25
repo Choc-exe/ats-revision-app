@@ -1,414 +1,262 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { FlashcardItem, SubjectId } from "@/types/pedagogy";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, Shuffle } from "lucide-react";
+import type { FlashcardItem } from "@/types/pedagogy";
 import {
   getSrsRecords,
+  isDue,
+  MASTERED_INTERVAL,
   rateFlashcardSrs,
-  SrsCardRecord,
-  SrsRating,
+  type SrsCardRecord,
+  type SrsRating,
 } from "@/lib/srs-storage";
-import {
-  RotateCcw,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Brain,
-  Shuffle,
-  Filter,
-} from "lucide-react";
+import { shuffleArray } from "@/lib/text";
 import MathText from "@/components/mdx/MathText";
-import "katex/dist/katex.min.css";
+import { ignoreShortcut } from "./QuestionCard";
 
-export interface FlashcardDeckData {
-  subject: SubjectId;
-  chapterId: string;
-  title: string;
+interface FlashcardDeckProps {
   cards: FlashcardItem[];
+  /** Chapitre des cartes, sauf si chaque carte porte le sien. */
+  subjectId?: string;
+  chapterId?: string;
+  /** Ouvre directement les cartes à revoir aujourd'hui. */
+  startWithDue?: boolean;
 }
 
-export interface FlashcardDeckProps {
-  deck: FlashcardDeckData;
-}
+const RATINGS: { rating: SrsRating; key: string; label: string; hint: string; style: string }[] = [
+  { rating: "again", key: "1", label: "À revoir", hint: "aujourd'hui", style: "bg-red-600 hover:bg-red-700" },
+  { rating: "good", key: "2", label: "Correct", hint: "dans 2 j ou plus", style: "bg-blue-600 hover:bg-blue-700" },
+  { rating: "easy", key: "3", label: "Facile", hint: "dans 5 j ou plus", style: "bg-emerald-600 hover:bg-emerald-700" },
+];
 
+export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDue = false }: FlashcardDeckProps) {
+  const [records, setRecords] = useState<Record<string, SrsCardRecord>>({});
+  const [mode, setMode] = useState<"all" | "due">("all");
+  const [category, setCategory] = useState("all");
+  /** Ordre fixé au début de la série : noter une carte ne change pas la liste en cours de route. */
+  const [queue, setQueue] = useState<string[]>(() => cards.map((card) => card.id));
+  const [index, setIndex] = useState(0);
+  const [flipped, setFlipped] = useState(false);
 
-export default function FlashcardDeck({ deck }: FlashcardDeckProps) {
-  const [srsMap, setSrsMap] = useState<Record<string, SrsCardRecord>>({});
-  const [filterMode, setFilterMode] = useState<"all" | "due">("all");
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [isFlipped, setIsFlipped] = useState<boolean>(false);
-  const [shuffledIds, setShuffledIds] = useState<string[] | null>(null);
+  const byId = useMemo(() => new Map(cards.map((card) => [card.id, card])), [cards]);
+  const categories = useMemo(() => Array.from(new Set(cards.map((card) => card.category))), [cards]);
 
-  useEffect(() => {
-    setSrsMap(getSrsRecords());
-  }, []);
-
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    (deck.cards ?? []).forEach((c) => {
-      if (c.category) set.add(c.category);
-    });
-    return Array.from(set);
-  }, [deck.cards]);
-
-  const isCardDue = useCallback(
-    (cardId: string) => {
-      const rec = srsMap[cardId];
-      if (!rec) return true; // Jamais étudiée = à réviser
-      return rec.dueTimestamp <= Date.now();
+  const start = useCallback(
+    (nextMode: "all" | "due", nextCategory: string, shuffle = false) => {
+      const now = Date.now();
+      const saved = getSrsRecords();
+      let ids = cards
+        .filter((card) => nextCategory === "all" || card.category === nextCategory)
+        .filter((card) => nextMode === "all" || isDue(saved[card.id], now))
+        .map((card) => card.id);
+      if (shuffle) ids = shuffleArray(ids);
+      setRecords(saved);
+      setMode(nextMode);
+      setCategory(nextCategory);
+      setQueue(ids);
+      setIndex(0);
+      setFlipped(false);
     },
-    [srsMap]
+    [cards]
   );
 
-  const dueCount = useMemo(() => {
-    return (deck.cards ?? []).filter((c) => isCardDue(c.id)).length;
-  }, [deck.cards, isCardDue]);
-
-  const masteredCount = useMemo(() => {
-    return (deck.cards ?? []).filter(
-      (c) => (srsMap[c.id]?.intervalDays ?? 0) >= 5
-    ).length;
-  }, [deck.cards, srsMap]);
-
-  const activeCards = useMemo(() => {
-    let list = [...(deck.cards ?? [])];
-
-    if (shuffledIds) {
-      const orderMap = new Map(shuffledIds.map((id, idx) => [id, idx]));
-      list.sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
-    }
-
-    if (filterMode === "due") {
-      list = list.filter((c) => isCardDue(c.id));
-    }
-
-    if (categoryFilter !== "all") {
-      list = list.filter((c) => c.category === categoryFilter);
-    }
-
-    return list;
-  }, [deck.cards, shuffledIds, filterMode, categoryFilter, isCardDue]);
-
   useEffect(() => {
-    setCurrentIndex(0);
-    setIsFlipped(false);
-  }, [filterMode, categoryFilter]);
+    start(startWithDue ? "due" : "all", "all");
+    const wanted = new URLSearchParams(window.location.search).get("carte");
+    const position = wanted ? cards.findIndex((card) => card.id === wanted) : -1;
+    if (position >= 0) setIndex(position);
+  }, [start, startWithDue, cards]);
 
-  const currentCard = activeCards[currentIndex];
+  const card = byId.get(queue[index]);
+  const dueCount = cards.filter((item) => isDue(records[item.id])).length;
+  const knownCount = cards.filter((item) => (records[item.id]?.intervalDays ?? 0) >= MASTERED_INTERVAL).length;
 
-  const handleNext = useCallback(() => {
-    if (activeCards.length === 0) return;
-    setIsFlipped(false);
-    setCurrentIndex((prev) => (prev + 1) % activeCards.length);
-  }, [activeCards.length]);
+  const move = useCallback(
+    (step: number) => {
+      setFlipped(false);
+      setIndex((i) => Math.max(0, Math.min(queue.length - 1, i + step)));
+    },
+    [queue.length]
+  );
 
-  const handlePrev = useCallback(() => {
-    if (activeCards.length === 0) return;
-    setIsFlipped(false);
-    setCurrentIndex(
-      (prev) => (prev - 1 + activeCards.length) % activeCards.length
-    );
-  }, [activeCards.length]);
-
-  const handleRate = useCallback(
+  const rate = useCallback(
     (rating: SrsRating) => {
-      if (!currentCard) return;
+      if (!card) return;
       const updated = rateFlashcardSrs({
-        cardId: currentCard.id,
-        subjectId: deck.subject,
-        chapterId: deck.chapterId,
+        cardId: card.id,
+        subjectId: card.subjectId ?? subjectId ?? "",
+        chapterId: card.chapterId ?? chapterId ?? "",
         rating,
       });
-      setSrsMap((prev) => ({ ...prev, [currentCard.id]: updated }));
-      setIsFlipped(false);
-      if (currentIndex < activeCards.length - 1) {
-        setCurrentIndex((prev) => prev + 1);
-      } else {
-        setCurrentIndex(0);
-      }
+      setRecords((all) => ({ ...all, [card.id]: updated }));
+      // Une carte « À revoir » repasse à la fin de la série.
+      if (rating === "again") setQueue((ids) => [...ids, card.id]);
+      setFlipped(false);
+      setIndex((i) => i + 1);
     },
-    [currentCard, deck.subject, deck.chapterId, currentIndex, activeCards.length]
+    [card, subjectId, chapterId]
   );
 
-  const handleShuffle = () => {
-    const ids = (deck.cards ?? []).map((c) => c.id);
-    ids.sort(() => Math.random() - 0.5);
-    setShuffledIds(ids);
-    setCurrentIndex(0);
-    setIsFlipped(false);
-  };
-
-  // Raccourcis clavier (Espace, Flèches, 1/2/3)
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        document.activeElement?.tagName === "INPUT" ||
-        document.activeElement?.tagName === "TEXTAREA"
-      ) {
-        return;
-      }
-      if (e.code === "Space") {
-        e.preventDefault();
-        setIsFlipped((f) => !f);
-      } else if (e.code === "ArrowRight") {
-        handleNext();
-      } else if (e.code === "ArrowLeft") {
-        handlePrev();
-      } else if (isFlipped && e.key === "1") {
-        handleRate("again");
-      } else if (isFlipped && e.key === "2") {
-        handleRate("good");
-      } else if (isFlipped && e.key === "3") {
-        handleRate("easy");
-      }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!card || ignoreShortcut(event)) return;
+      const rating = RATINGS.find((item) => item.key === event.key);
+      if (event.code === "Space" && !(event.target as HTMLElement).closest("button, a")) {
+        event.preventDefault();
+        setFlipped((value) => !value);
+      } else if (event.key === "ArrowRight") move(1);
+      else if (event.key === "ArrowLeft") move(-1);
+      else if (flipped && rating) rate(rating.rating);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isFlipped, handleNext, handlePrev, handleRate]);
+  }, [card, flipped, move, rate]);
 
-  if (!currentCard) {
-    return (
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
-        <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-          Toutes les cartes de cette sélection sont à jour !
-        </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-          Vous avez terminé vos révisions espacées prévues pour aujourd'hui sur ce filtre. Vous pouvez repasser en mode « Toutes les cartes » pour un entraînement libre.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setFilterMode("all");
-            setCategoryFilter("all");
-          }}
-          className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
-        >
-          Afficher toutes les cartes ({deck.cards.length})
-        </button>
-      </div>
-    );
-  }
-
-  const frontText =
-    typeof currentCard.front === "string"
-      ? currentCard.front
-      : (currentCard as any).question ?? "";
-
-  const backObj =
-    currentCard.back && typeof currentCard.back === "object"
-      ? currentCard.back
-      : {
-          mainAnswer:
-            typeof currentCard.back === "string"
-              ? currentCard.back
-              : (currentCard as any).answer ?? "",
-          criticalFormula: (currentCard as any).criticalFormula,
-          commonTrap: (currentCard as any).commonTrap,
-        };
-
-  const cardSrs = srsMap[currentCard.id];
+  const chip = (active: boolean) =>
+    `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+      active
+        ? "bg-blue-600 border-blue-600 text-white"
+        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400"
+    }`;
 
   return (
-    <div className="space-y-5">
-      {/* BARRE DE PILOTAGE SRS & FILTRES */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setFilterMode("all")}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-              filterMode === "all"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-            }`}
+    <div className="max-w-3xl mx-auto space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => start("all", category)} className={chip(mode === "all")}>
+          Toutes ({cards.length})
+        </button>
+        <button type="button" onClick={() => start("due", category)} className={chip(mode === "due")}>
+          <Clock className="w-3.5 h-3.5" /> À revoir ({dueCount})
+        </button>
+        <button type="button" onClick={() => start(mode, category, true)} className={chip(false)}>
+          <Shuffle className="w-3.5 h-3.5" /> Mélanger
+        </button>
+        {categories.length > 1 && (
+          <select
+            aria-label="Type de carte"
+            value={category}
+            onChange={(event) => start(mode, event.target.value)}
+            className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-base sm:text-xs font-semibold text-slate-800 dark:text-slate-200"
           >
-            Toutes ({deck.cards.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setFilterMode("due")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-              filterMode === "due"
-                ? "bg-amber-600 text-white"
-                : "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5" />
-            <span>À réviser aujourd'hui ({dueCount})</span>
-          </button>
-
-          {categories.length > 1 && (
-            <div className="flex items-center gap-1.5 ml-1">
-              <Filter className="w-3.5 h-3.5 text-slate-400" />
-              <select
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200"
-              >
-                <option value="all">Toutes catégories</option>
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-900">
-            Maîtrisées : {masteredCount} / {deck.cards.length}
-          </span>
-          <button
-            type="button"
-            onClick={handleShuffle}
-            title="Mélanger le paquet"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-          >
-            <Shuffle className="w-3.5 h-3.5" />
-            <span>Mélanger</span>
-          </button>
-        </div>
+            <option value="all">Tous les types</option>
+            {categories.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        )}
+        <span className="ml-auto text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Sues : {knownCount} / {cards.length}
+        </span>
       </div>
 
-      {/* CARTE PRINCIPALE INTERACTIVE */}
-      <div
-        onClick={() => setIsFlipped(!isFlipped)}
-        className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-6 sm:p-10 min-h-[300px] flex flex-col justify-between transition-all cursor-pointer shadow-sm select-none"
-      >
-        {/* En-tête de la carte */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-blue-50 dark:bg-sky-950/80 text-blue-700 dark:text-sky-300">
-              Carte {currentIndex + 1} / {activeCards.length}
-            </span>
-            <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-              {currentCard.category}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {cardSrs && (
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                <Brain className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
-                Intervalle : {cardSrs.intervalDays}j
-              </span>
-            )}
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
-              {isFlipped ? "Verso (Réponse)" : "Recto (Question)"}
-            </span>
-          </div>
-        </div>
-
-        {/* Corps de la carte (Recto ou Verso) */}
-        <div className="py-6 my-auto">
-          {!isFlipped ? (
-            <div className="text-center space-y-4">
-              <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed max-w-2xl mx-auto">
-                <MathText content={frontText} />
-              </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 pt-2">
-                Cliquez sur la carte ou appuyez sur <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px]">Espace</kbd> pour révéler la réponse
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-4 max-w-2xl mx-auto">
-              <div className="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line">
-                <MathText content={backObj.mainAnswer} />
-              </div>
-
-              {backObj.criticalFormula && (
-                <div className="rounded-xl border border-red-200 dark:border-red-900/60 border-l-4 border-l-red-600 bg-red-50/40 dark:bg-red-950/25 p-4">
-                  <span className="text-xs font-bold text-red-800 dark:text-red-300 block mb-1">
-                    Formule / Règle critique à retenir :
-                  </span>
-                  <div className="text-sm text-slate-900 dark:text-white overflow-x-auto">
-                    <MathText content={backObj.criticalFormula} displayMode />
-                  </div>
-                </div>
-              )}
-
-              {(backObj as any).mnemonicOrTip && (
-                <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3.5 text-xs flex items-start gap-2.5 text-amber-950 dark:text-amber-200">
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold">Piège classique en concours : </span>
-                    <MathText content={(backObj as any).mnemonicOrTip} />
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Pied de carte : Boutons SRS Anki (si retournée) ou Navigation simple */}
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3"
-        >
+      {!card ? (
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
+          <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            {queue.length === 0 ? "Aucune carte à revoir aujourd'hui" : "Série terminée"}
+          </h3>
           <button
             type="button"
-            onClick={handlePrev}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+            onClick={() => start("all", "all", true)}
+            className="px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span>Précédente</span>
+            Revoir toutes les cartes
           </button>
-
-          {isFlipped ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleRate("again")}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white cursor-pointer"
-                title="Raccourci : Touche 1"
-              >
-                1 • À revoir (&lt; 1j)
-              </button>
-              <button
-                type="button"
-                onClick={() => handleRate("good")}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer"
-                title="Raccourci : Touche 2"
-              >
-                2 • Correct (2j+)
-              </button>
-              <button
-                type="button"
-                onClick={() => handleRate("easy")}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
-                title="Raccourci : Touche 3"
-              >
-                3 • Maîtrisé (5j+)
-              </button>
+        </div>
+      ) : (
+        <>
+          <div
+            onClick={() => setFlipped(!flipped)}
+            className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-5 sm:p-8 min-h-[280px] flex flex-col cursor-pointer shadow-sm"
+          >
+            <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span>
+                Carte {index + 1} / {queue.length} · {card.category}
+              </span>
+              <span className="text-blue-600 dark:text-sky-400">{flipped ? "Réponse" : "Question"}</span>
             </div>
-          ) : (
+
+            <div className="my-auto py-6">
+              {!flipped ? (
+                <div className="math-flow text-center text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+                  <MathText text={card.front} />
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className="math-flow text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <MathText text={card.back} />
+                  </div>
+                  {card.formula && (
+                    <div className="rounded-xl border border-red-200 dark:border-red-900/60 border-l-4 border-l-red-600 bg-red-50/40 dark:bg-red-950/25 p-3 text-slate-900 dark:text-white">
+                      <MathText text={card.formula} displayMode />
+                    </div>
+                  )}
+                  {card.tip && (
+                    <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3 text-sm flex items-start gap-2.5 text-amber-900">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <span className="math-flow min-w-0">
+                        <MathText text={card.tip} />
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {!flipped && (
+              <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+                Touche la carte<span className="hidden sm:inline"> (ou la barre d&apos;espace)</span> pour voir la réponse
+              </p>
+            )}
+          </div>
+
+          <div className="flex items-stretch gap-2">
             <button
               type="button"
-              onClick={() => setIsFlipped(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+              onClick={() => move(-1)}
+              disabled={index === 0}
+              aria-label="Carte précédente"
+              className="px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Révéler la réponse</span>
+              <ChevronLeft className="w-5 h-5" />
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={handleNext}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-          >
-            <span>Suivante</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
+            {flipped ? (
+              RATINGS.map((item) => (
+                <button
+                  key={item.rating}
+                  type="button"
+                  onClick={() => rate(item.rating)}
+                  title={`Touche ${item.key}`}
+                  className={`flex-1 min-w-0 px-2 py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer ${item.style}`}
+                >
+                  {item.label}
+                  <span className="block text-[11px] font-medium opacity-90">{item.hint}</span>
+                </button>
+              ))
+            ) : (
+              <button
+                type="button"
+                onClick={() => setFlipped(true)}
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
+              >
+                <Eye className="w-4 h-4" /> Voir la réponse
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => move(1)}
+              disabled={index >= queue.length - 1}
+              aria-label="Carte suivante"
+              className="px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

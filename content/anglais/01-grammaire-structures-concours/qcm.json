@@ -1,0 +1,184 @@
+[
+  {
+    "id": "ang-01-qcm-01",
+    "difficulty": "Application directe",
+    "question": "Choose the correct sentence.",
+    "options": [
+      "The latest equipment installed in the plant has provided reliable evidence of efficiency.",
+      "The latest equipments installed in the plant have provided reliable evidences of efficiency.",
+      "A new equipment installed in the plant has provided a reliable evidence of efficiency.",
+      "The latest equipment installed in the plant have provided many informations on efficiency."
+    ],
+    "correct": 0,
+    "steps": [
+      "« Equipment », « evidence » et « information » sont indénombrables : pas de « a », pas de « -s », verbe au singulier."
+    ]
+  },
+  {
+    "id": "ang-01-qcm-02",
+    "difficulty": "Application directe",
+    "question": "Traduire : « Plus les batteries sont légères, plus l'autonomie du véhicule est grande. »",
+    "options": [
+      "The lighter the batteries are, the greater the vehicle's range is.",
+      "More the batteries are light, more the range of the vehicle is big.",
+      "The more light are the batteries, the more great is the range.",
+      "As lighter as the batteries are, so greater is the range."
+    ],
+    "correct": 0,
+    "steps": [
+      "Structure : the + comparatif + sujet + verbe, the + comparatif + sujet + verbe.",
+      "« Light » est court : comparatif « lighter »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-03",
+    "difficulty": "Application directe",
+    "question": "The engineers …… on this project since 2023.",
+    "options": [
+      "have been working",
+      "are working",
+      "work",
+      "worked"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Since » + point de départ : l'action a commencé dans le passé et continue. On emploie le present perfect, ici en -ing."
+    ],
+    "trap": "Le français dit « ils travaillent depuis 2023 » : le présent anglais serait faux."
+  },
+  {
+    "id": "qcm-ang-01-04",
+    "difficulty": "Application directe",
+    "question": "The bridge …… in 1932.",
+    "options": [
+      "was built",
+      "has been built",
+      "built",
+      "is built"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une date passée impose le prétérit. Le pont subit l'action : voix passive, « was + participe passé »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-05",
+    "difficulty": "Application directe",
+    "question": "If the sensor failed, the machine …… immediately.",
+    "options": [
+      "would stop",
+      "will stop",
+      "would have stopped",
+      "stops"
+    ],
+    "correct": 0,
+    "steps": [
+      "Hypothèse dans le présent : « if + prétérit », puis « would + base verbale »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-06",
+    "difficulty": "Intermédiaire",
+    "question": "If they had tested the valve, the accident …… .",
+    "options": [
+      "would not have happened",
+      "would not happen",
+      "will not happen",
+      "had not happened"
+    ],
+    "correct": 0,
+    "steps": [
+      "Regret sur le passé : « if + past perfect », puis « would have + participe passé »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-07",
+    "difficulty": "Application directe",
+    "question": "This is the technician …… repaired the pump.",
+    "options": [
+      "who",
+      "which",
+      "whose",
+      "whom"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Who » : sujet, pour une personne. « Which » : pour une chose. « Whose » : possession."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-08",
+    "difficulty": "Intermédiaire",
+    "question": "The company …… factory burned down has reopened.",
+    "options": [
+      "whose",
+      "who",
+      "which",
+      "that"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Dont l'usine… » : possession, donc « whose » + nom sans article."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-09",
+    "difficulty": "Intermédiaire",
+    "question": "They look forward to …… the prototype.",
+    "options": [
+      "seeing",
+      "see",
+      "have seen",
+      "be seeing"
+    ],
+    "correct": 0,
+    "steps": [
+      "Ici, « to » est une préposition : elle est suivie d'un verbe en -ing. De même : « be used to », « object to »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-10",
+    "difficulty": "Intermédiaire",
+    "question": "There were …… accidents this year than last year.",
+    "options": [
+      "fewer",
+      "less",
+      "little",
+      "least"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Fewer » devant un nom dénombrable au pluriel, « less » devant un indénombrable (less energy)."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-11",
+    "difficulty": "Type Concours",
+    "question": "The report recommends that the plant …… closed.",
+    "options": [
+      "be",
+      "is",
+      "will be",
+      "was"
+    ],
+    "correct": 0,
+    "steps": [
+      "Après « recommend that », « suggest that », « demand that », on emploie la base verbale à toutes les personnes (subjonctif)."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-12",
+    "difficulty": "Type Concours",
+    "question": "Hardly …… the motor started when the fuse blew.",
+    "options": [
+      "had",
+      "has",
+      "did",
+      "was"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un adverbe négatif en tête (« hardly », « never », « rarely ») entraîne l'inversion : auxiliaire + sujet. « Hardly had… when… » : à peine… que."
+    ]
+  }
+]

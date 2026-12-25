@@ -1,0 +1,84 @@
+---
+title: "DS — Mesures d'un capteur et image"
+duration: "1h"
+points: 20
+---
+
+Tous les programmes sont en Python. On n'utilise ni `numpy`, ni les tranches, ni les listes par compréhension.
+
+## Exercice 1 — Température d'un four (12 points)
+
+Un capteur relève la température d'un four toutes les $10$ secondes. Les mesures, en °C, sont dans un tableau `T` non vide.
+
+1. **(2 pts)** Écrire `duree(T)`, qui renvoie la durée en secondes entre la première et la dernière mesure.
+2. **(3 pts)** Écrire `indice_max(T)`, qui renvoie l'indice de la première température maximale.
+3. **(3 pts)** Écrire `premier_depassement(T, seuil)`, qui renvoie l'instant (en secondes) de la première mesure strictement supérieure au seuil, ou `-1` si le seuil n'est jamais dépassé.
+4. **(4 pts)** On veut lisser les mesures. Écrire `lisser(T)`, qui renvoie un tableau de même taille : les deux extrémités sont recopiées, et chaque autre valeur est remplacée par la moyenne d'elle-même et de ses deux voisines. Quelle valeur remplace $90$ dans `[20, 30, 90, 30, 20]` ?
+
+## Exercice 2 — Tri par insertion et miroir (8 points)
+
+1. **(3 pts)** Donner le tableau `[6, 3, 8, 1]` après chaque passage du tri par insertion.
+2. **(2 pts)** Un tri par sélection dure $0{,}2\ \mathrm{s}$ pour $2\,000$ valeurs. Estimer la durée pour $6\,000$ valeurs.
+3. **(3 pts)** Écrire `miroir(img)`, qui renverse chaque ligne d'une image sur place (gauche et droite échangées).
+
+<DsSolution title="Corrigé de l'exercice 1" points="12 pts">
+
+```python
+def duree(T):
+    return 10 * (len(T) - 1)
+
+def indice_max(T):
+    ind = 0
+    for i in range(1, len(T)):
+        if T[i] > T[ind]:
+            ind = i
+    return ind
+
+def premier_depassement(T, seuil):
+    for i in range(0, len(T)):
+        if T[i] > seuil:
+            return 10 * i
+    return -1
+
+def lisser(T):
+    res = []
+    n = len(T)
+    for i in range(0, n):
+        if i == 0 or i == n - 1:
+            res.append(T[i])
+        else:
+            res.append((T[i - 1] + T[i] + T[i + 1]) / 3)
+    return res
+
+T = [20, 30, 90, 30, 20]
+print(duree(T), indice_max(T), premier_depassement(T, 50), lisser(T))
+```
+
+1. Avec `len(T)` mesures, il y a `len(T) - 1` intervalles de $10\ \mathrm{s}$. L'erreur classique est d'oublier le $-1$.
+2. L'inégalité stricte `>` garde le premier maximum en cas d'égalité.
+3. Le `return -1` est après la boucle : on ne peut conclure qu'après avoir tout lu.
+4. $90$ est remplacé par $\dfrac{30 + 90 + 30}{3} = 50$. On écrit dans un **nouveau** tableau : si l'on modifiait `T` au fur et à mesure, on utiliserait des valeurs déjà lissées.
+
+</DsSolution>
+
+<DsSolution title="Corrigé de l'exercice 2" points="8 pts">
+
+1. Départ : `[6, 3, 8, 1]`. On insère $3$ : `[3, 6, 8, 1]`. On insère $8$, déjà à sa place : `[3, 6, 8, 1]`. On insère $1$ : `[1, 3, 6, 8]`.
+2. La durée est proportionnelle à $n^2$. La taille est multipliée par $3$, donc la durée par $3^2 = 9$ : environ $1{,}8\ \mathrm{s}$.
+3. On échange les pixels symétriques, jusqu'à la moitié de la ligne :
+
+```python
+def miroir(img):
+    p = len(img[0])
+    for i in range(0, len(img)):
+        for j in range(0, p // 2):
+            temp = img[i][j]
+            img[i][j] = img[i][p - 1 - j]
+            img[i][p - 1 - j] = temp
+
+photo = [[1, 2, 3], [4, 5, 6]]
+miroir(photo)
+print(photo)
+```
+
+</DsSolution>

@@ -7,7 +7,7 @@ Soit $f : U \subset \mathbb{R}^2 \to \mathbb{R}$ définie sur un ouvert $U$ du p
 $$\frac{\partial f}{\partial x}(x_0, y_0) = \lim_{h\to 0} \frac{f(x_0 + h, y_0) - f(x_0, y_0)}{h} \quad ; \quad \frac{\partial f}{\partial y}(x_0, y_0) = \lim_{k\to 0} \frac{f(x_0, y_0 + k) - f(x_0, y_0)}{k}$$
 
 <CriticalFormula title="À connaître absolument — Vecteur Gradient, Différentielle totale et Plan tangent">
-Si $f$ est de classe $\mathcal{C}^1$ sur $U$, on définit son **vecteur gradient** et sa **différentielle exacte $\mathrm{d}f$** (utilisée en thermodynamique et en calcul d'incertitudes) par :
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$, on définit son **vecteur gradient** et sa **différentielle $\mathrm{d}f$** (utilisée en thermodynamique et en calcul d'incertitudes) par :
 
 $$\overrightarrow{\text{grad}}\,f(x, y) = \nabla f(x, y) = \begin{pmatrix} \dfrac{\partial f}{\partial x}(x, y) \\[8pt] \dfrac{\partial f}{\partial y}(x, y) \end{pmatrix} \quad \text{et} \quad \mathrm{d}f = \frac{\partial f}{\partial x}\,\mathrm{d}x + \frac{\partial f}{\partial y}\,\mathrm{d}y$$
 
@@ -17,10 +17,23 @@ $$\overrightarrow{\text{grad}}\,f(x, y) = \nabla f(x, y) = \begin{pmatrix} \dfra
 $$z = f(x_0, y_0) + \frac{\partial f}{\partial x}(x_0, y_0)\,(x - x_0) + \frac{\partial f}{\partial y}(x_0, y_0)\,(y - y_0)$$
 </CriticalFormula>
 
-### Dérivation d'une fonction composée (Règle de la chaîne / Chain Rule)
+### Dérivation d'une fonction composée (règle de la chaîne)
 Si $x(t)$ et $y(t)$ sont dérivables par rapport au temps $t$ et si $g(t) = f(x(t), y(t))$, alors :
 
 $$\frac{\mathrm{d}g}{\mathrm{d}t}(t) = \frac{\partial f}{\partial x}(x(t), y(t))\cdot x'(t) + \frac{\partial f}{\partial y}(x(t), y(t))\cdot y'(t) = \overrightarrow{\text{grad}}\,f \cdot \vec{v}(t)$$
+
+<SchemaPlaceholder src="/images/mathematiques/gradient-lignes-niveau.svg" alt="Lignes de niveau elliptiques et vecteur gradient perpendiculaire" caption="Figure 11.1 — Le gradient est perpendiculaire à la ligne de niveau et pointe vers les grandes valeurs de f." />
+
+### Coordonnées polaires
+On pose $x = r\cos\theta$, $y = r\sin\theta$ et $g(r, \theta) = f(r\cos\theta, r\sin\theta)$. La règle de la chaîne donne :
+
+$$\frac{\partial g}{\partial r} = \cos\theta\,\frac{\partial f}{\partial x} + \sin\theta\,\frac{\partial f}{\partial y} \quad ; \quad \frac{\partial g}{\partial \theta} = -r\sin\theta\,\frac{\partial f}{\partial x} + r\cos\theta\,\frac{\partial f}{\partial y}$$
+
+Dans la base polaire $(\vec{u}_r, \vec{u}_\theta)$, pour $r > 0$ :
+
+$$\overrightarrow{\text{grad}}\,f = \frac{\partial g}{\partial r}\,\vec{u}_r + \frac{1}{r}\,\frac{\partial g}{\partial \theta}\,\vec{u}_\theta$$
+
+**Exemple.** Pour $f(x, y) = \sqrt{x^2+y^2}$, $g(r, \theta) = r$, donc $\overrightarrow{\text{grad}}\,f = \vec{u}_r$.
 
 ---
 
@@ -30,15 +43,19 @@ Si $f$ est de classe $\mathcal{C}^2$ sur l'ouvert $U$, elle admet quatre dériv�
 
 $$H_f(x, y) = \begin{pmatrix} \dfrac{\partial^2 f}{\partial x^2} & \dfrac{\partial^2 f}{\partial x \partial y} \\[10pt] \dfrac{\partial^2 f}{\partial y \partial x} & \dfrac{\partial^2 f}{\partial y^2} \end{pmatrix} = \begin{pmatrix} r & s \\ s & t \end{pmatrix}$$
 
-<CriticalFormula title="À connaître absolument — Théorème de Schwarz et Condition de différentielle totale exacte">
+<CriticalFormula title="À connaître absolument — Théorème de Schwarz">
 * **Théorème de Schwarz :** Pour toute fonction $f$ de classe $\mathcal{C}^2$ sur un ouvert $U$, l'ordre de dérivation partielle croisée n'a pas d'importance :
 
 $$\frac{\partial^2 f}{\partial x \partial y}(x, y) = \frac{\partial^2 f}{\partial y \partial x}(x, y)$$
 
-* **Forme différentielle exacte :** Une forme $\omega = P(x, y)\,\mathrm{d}x + Q(x, y)\,\mathrm{d}y$ sur un ouvert étoilé (ou simplement connexe) est la différentielle totale exacte d'une fonction d'état $f$ ($\omega = \mathrm{d}f$) si et seulement si elle vérifie la **condition de Cauchy-Schwarz** :
-
-$$\frac{\partial P}{\partial y}(x, y) = \frac{\partial Q}{\partial x}(x, y)$$
 </CriticalFormula>
+
+### Développement limité d'ordre 2
+Si $f$ est de classe $\mathcal{C}^2$ au voisinage de $(x_0, y_0)$, avec $p$ et $q$ ses dérivées premières et $r$, $s$, $t$ ses dérivées secondes en ce point :
+
+$$f(x_0 + h, y_0 + k) = f(x_0, y_0) + p\,h + q\,k + \frac{1}{2}\left(r\,h^2 + 2s\,hk + t\,k^2\right) + o(h^2 + k^2)$$
+
+En un point critique, $p = q = 0$ : le signe de $r\,h^2 + 2s\,hk + t\,k^2$ décide s'il y a un extremum. C'est l'origine du critère $rt - s^2$.
 
 ---
 

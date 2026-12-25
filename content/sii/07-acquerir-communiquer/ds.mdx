@@ -1,0 +1,59 @@
+---
+title: "Devoir — Surveillance d'une éolienne"
+duration: "1h15"
+points: 20
+---
+
+Une éolienne est équipée d'une girouette, d'un anémomètre et d'un capteur de vibrations. Les mesures sont envoyées à un centre de contrôle.
+
+## Partie I — Mesure du vent (7 points)
+
+L'anémomètre délivre un courant de $4\ \text{mA}$ pour $0\ \text{m}\cdot\text{s}^{-1}$ et de $20\ \text{mA}$ pour $40\ \text{m}\cdot\text{s}^{-1}$. Ce courant traverse une résistance $R = 250\ \Omega$. La tension obtenue est numérisée par un CAN de $10$ bits, de plage $0$ à $5{,}12\ \text{V}$.
+
+1. **(2 pts)** Exprimer le courant $i$ en fonction de la vitesse du vent $v$, puis la tension $u$.
+2. **(1 pt)** Quel est l'intérêt de commencer à $4\ \text{mA}$ et non à $0$ ?
+3. **(2 pts)** Calculer le quantum et la résolution en vitesse.
+4. **(2 pts)** Le CAN donne $N = 600$. Quelle est la vitesse du vent ?
+
+<DsSolution title="Corrigé de la partie I" points="7 pts">
+
+1. $i = 4 + 0{,}4\,v$ (en mA). $u = Ri = 1{,}0 + 0{,}10\,v$ (en V).
+2. Un courant nul signale un fil coupé ou un capteur en panne : on ne le confond pas avec l'absence de vent.
+3. $q = \frac{5{,}12}{1024} = 5{,}0\ \text{mV}$. Résolution : $\frac{0{,}0050}{0{,}10} = 0{,}05\ \text{m}\cdot\text{s}^{-1}$.
+4. $u = 600 \times 0{,}0050 = 3{,}0\ \text{V}$, donc $v = \frac{3{,}0 - 1{,}0}{0{,}10} = 20\ \text{m}\cdot\text{s}^{-1}$.
+
+</DsSolution>
+
+## Partie II — Girouette et codage (6 points)
+
+La girouette utilise un codeur absolu de $8$ bits.
+
+1. **(1 pt)** Quelle est sa résolution en degrés ?
+2. **(2 pts)** Le codeur donne $5\text{A}_{16}$. Convertir en binaire et en décimal. Quel est l'angle ?
+3. **(3 pts)** L'écart d'orientation à corriger est codé en complément à deux sur $8$ bits. Coder $-20$. Quelle est la valeur de $1111\,0000$ ?
+
+<DsSolution title="Corrigé de la partie II" points="6 pts">
+
+1. $\frac{360}{256} \approx 1{,}4^\circ$.
+2. $5\text{A}_{16} = 0101\,1010_2 = 5 \times 16 + 10 = 90$. L'angle vaut $90 \times \frac{360}{256} \approx 127^\circ$.
+3. $20 = 0001\,0100$, on inverse : $1110\,1011$, on ajoute $1$ : $-20 = 1110\,1100$. Pour $1111\,0000$ : on inverse, $0000\,1111$, on ajoute $1$, $0001\,0000 = 16$. La valeur est $-16$.
+
+</DsSolution>
+
+## Partie III — Vibrations et transmission (7 points)
+
+Le capteur de vibrations est utile jusqu'à $500\ \text{Hz}$. Chaque échantillon est codé sur $16$ bits.
+
+1. **(1 pt)** Quelle est la fréquence d'échantillonnage minimale ? On choisit $2000\ \text{Hz}$.
+2. **(2 pts)** Le filtre anti-repliement est un passe-bas d'ordre 2 de coupure $500\ \text{Hz}$. Quel gain a-t-il à $5000\ \text{Hz}$ avec les asymptotes ? Quel est son gain à $500\ \text{Hz}$ si $\xi = \frac{\sqrt{2}}{2}$ ?
+3. **(2 pts)** Calculer le débit utile, puis le débit total avec des trames de $1500$ octets utiles pour $1540$ octets envoyés.
+4. **(2 pts)** L'éolienne a l'adresse `10.4.2.17` et le masque `255.255.0.0`. Le serveur a l'adresse `10.4.9.1`. Sont-ils sur le même réseau ? Combien de machines ce réseau peut-il contenir ?
+
+<DsSolution title="Corrigé de la partie III" points="7 pts">
+
+1. $f_e > 2 \times 500 = 1000\ \text{Hz}$.
+2. À $5000\ \text{Hz}$, une décade après la coupure : $-40$ dB. À $500\ \text{Hz}$ : $|H| = \frac{1}{2\xi} = \frac{1}{\sqrt{2}}$, soit $-3$ dB.
+3. Utile : $2000 \times 16 = 32\,000\ \text{bit}\cdot\text{s}^{-1}$. Total : $32\,000 \times \frac{1540}{1500} \approx 32{,}9\ \text{kbit}\cdot\text{s}^{-1}$.
+4. Le masque garde les deux premiers octets : `10.4.0.0` pour les deux. Ils sont sur le même réseau. Il reste $16$ bits pour les machines : $2^{16} - 2 = 65\,534$ adresses.
+
+</DsSolution>
