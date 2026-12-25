@@ -57,9 +57,9 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const registration = ready ? daysUntil(CONCOURS.registrationEnd) : -1;
 
   return (
-    <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      {/* Colonne gauche : Hero Cockpit */}
-      <div className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col justify-between gap-5 shadow-xs">
+    <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-5 items-stretch">
+      {/* Colonne gauche : Hero Cockpit (ratio Fibonacci 8:5) */}
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col justify-between gap-5 shadow-xs">
         <div
           aria-hidden
           className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-blue-500/10 dark:bg-sky-400/10 blur-2xl"
@@ -133,7 +133,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
       </div>
 
       {/* Colonne droite : Grille 2x2 des indicateurs du jour */}
-      <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3.5">
         <div className="min-w-0 flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs">
           <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-sky-950/60 text-blue-600 dark:text-sky-400 flex items-center justify-center">
             <CalendarClock className="w-4 h-4" />

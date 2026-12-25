@@ -29,9 +29,6 @@ import {
   FileDown,
   Landmark,
   Layers,
-  Timer,
-  Bot,
-  PenLine,
 } from "lucide-react";
 
 const SUBJECT_ICONS: Record<string, React.ReactNode> = {
@@ -45,11 +42,8 @@ const SUBJECT_ICONS: Record<string, React.ReactNode> = {
 
 const TOOL_LINKS = [
   { href: "/", label: "Accueil", Icon: LayoutDashboard },
-  { href: "/agent", label: "Agent de révision", Icon: Bot },
-  { href: "/devoirs", label: "Devoirs surveillés", Icon: PenLine },
   { href: "/cartes-du-jour", label: "Cartes du jour", Icon: Layers },
   { href: "/carnet-erreurs", label: "Carnet d'erreurs", Icon: Brain },
-  { href: "/examen", label: "Test chronométré", Icon: Timer },
   { href: "/kholle", label: "Khôlles", Icon: Presentation },
   { href: "/annales", label: "Annales", Icon: Landmark },
   { href: "/formulaires", label: "Formulaires", Icon: FileDown },
@@ -57,9 +51,9 @@ const TOOL_LINKS = [
   { href: "/simulateur-fourier", label: "Fourier et Newton", Icon: Waves },
 ];
 
-const MIN_WIDTH = 240;
+const MIN_WIDTH = 233;
 const DEFAULT_WIDTH = 288; // w-72
-const MAX_WIDTH = 520;
+const MAX_WIDTH = 466;
 const COLLAPSED_WIDTH = 68;
 
 export default function Sidebar() {

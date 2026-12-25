@@ -58,7 +58,7 @@ function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, curves, marks = [
     return () => observer.disconnect();
   }, []);
 
-  const height = 210;
+  const height = Math.round(Math.min(377, Math.max(233, width / 1.618)));
   const [left, right, top, bottom] = [52, 14, 12, 40];
   const toX = (x: number) => left + ((x - xRange[0]) / (xRange[1] - xRange[0])) * (width - left - right);
   const toY = (y: number) => height - bottom - ((y - yRange[0]) / (yRange[1] - yRange[0])) * (height - top - bottom);

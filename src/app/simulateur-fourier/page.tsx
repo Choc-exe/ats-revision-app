@@ -169,12 +169,12 @@ export default function SimulateurFourierPage() {
     return { steps, exactRoot };
   }, [newtonFunc, x0, iterations]);
 
-  // Conversion en coordonnées SVG pour le graphe de Fourier (640 x 250)
-  const svgWidth = 640;
-  const svgHeight = 250;
+  // Conversion en coordonnées SVG selon le nombre d'or de Fibonacci (610 x 377, ratio 1.618)
+  const svgWidth = 610;
+  const svgHeight = 377;
   const mapX = (t: number) =>
     ((t + Math.PI) / (2 * Math.PI)) * (svgWidth - 40) + 20;
-  const mapY = (y: number) => svgHeight / 2 - y * 85;
+  const mapY = (y: number) => svgHeight / 2 - y * 135;
 
   const exactPath = fourierData.xs
     .map(
@@ -344,7 +344,7 @@ export default function SimulateurFourierPage() {
             <div className="w-full overflow-x-auto">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full h-64 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800"
+                className="w-full max-w-[610px] mx-auto aspect-[610/377] h-auto bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800"
               >
                 {/* Axes */}
                 <line
