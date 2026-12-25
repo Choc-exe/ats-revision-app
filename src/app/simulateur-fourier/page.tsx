@@ -291,7 +291,8 @@ export default function SimulateurFourierPage() {
                 max={25}
                 value={harmonicsCount}
                 onChange={(e) => setHarmonicsCount(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                style={{ "--range-progress": `${(((harmonicsCount - 1) / 24) * 100).toFixed(1)}%` } as React.CSSProperties}
+                className="ats-range-slider"
               />
               <div className="flex justify-between text-xs font-mono text-slate-400">
                 <span>N = 1 (Fondamental)</span>
@@ -447,7 +448,8 @@ export default function SimulateurFourierPage() {
                 step={0.1}
                 value={x0}
                 onChange={(e) => setX0(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                style={{ "--range-progress": `${(((x0 - 0.5) / 3.5) * 100).toFixed(1)}%` } as React.CSSProperties}
+                className="ats-range-slider"
               />
             </div>
 
@@ -462,7 +464,8 @@ export default function SimulateurFourierPage() {
                 step={1}
                 value={iterations}
                 onChange={(e) => setIterations(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                style={{ "--range-progress": `${(((iterations - 2) / 5) * 100).toFixed(1)}%` } as React.CSSProperties}
+                className="ats-range-slider"
               />
             </div>
           </div>

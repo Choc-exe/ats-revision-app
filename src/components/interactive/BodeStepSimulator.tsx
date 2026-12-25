@@ -194,7 +194,8 @@ function Slider({ id, label, unit, value, min, max, log, onChange, presets = [] 
         step={0.005}
         value={Math.min(1, Math.max(0, position))}
         onChange={(event) => onChange(Number(fromPosition(Number(event.target.value)).toPrecision(2)))}
-        className="w-full h-6 accent-blue-600 cursor-pointer"
+        style={{ "--range-progress": `${Math.min(100, Math.max(0, position * 100)).toFixed(1)}%` } as React.CSSProperties}
+        className="ats-range-slider"
       />
       {presets.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
