@@ -1,0 +1,40 @@
+---
+name: nouveau-chapitre
+description: Crée un chapitre complet du site (cours, fiche, cartes, QCM, exercices, devoir) au bon format. À utiliser pour ajouter un chapitre, par exemple le nouveau thème de français de l'année.
+argument-hint: [matière] [titre du chapitre]
+---
+
+# Nouveau chapitre : $ARGUMENTS
+
+## Avant d'écrire
+
+1. Lire `CLAUDE.md`, `src/lib/curriculum.ts` et la partie « Écrire du contenu » du `README.md`.
+2. Lire en entier un chapitre récent de la même matière. C'est le modèle pour le ton, la longueur et la structure.
+3. S'appuyer sur une source officielle : programme ATS, Bulletin officiel pour le thème de français.
+   La citer dans le cours. Sans source, le dire à l'utilisateur au lieu d'inventer.
+   Pour une œuvre littéraire : résumer avec ses propres mots, et ne jamais inventer une citation ou un numéro de page.
+
+## Les six fichiers
+
+Dossier `content/<matière>/<NN-titre-court>/`, en minuscules, sans accent, avec le numéro suivant de la matière.
+
+| Fichier | Contenu |
+| --- | --- |
+| `course.mdx` | Le cours. Résultats à savoir dans `<CriticalFormula>`, erreurs courantes dans `<WarningBox>` |
+| `summary.mdx` | La fiche d'une page |
+| `flashcards.json` | 15 cartes |
+| `qcm.json` | 12 questions, 4 choix chacune, de « Application directe » à « Type Concours » |
+| `exercices.mdx` | Exercices corrigés, du plus simple au niveau concours, corrigés dans `<DsSolution>` |
+| `ds.mdx` | Devoir sur 20, avec `title`, `duration` et `points: 20` en tête |
+
+- Identifiants : `fc-<matière>-<NN>-01` et `qcm-<matière>-<NN>-01`, uniques dans tout le site.
+- QCM : les mauvais choix correspondent à de vraies erreurs d'élève. Dans `steps`, écrire `[[A]]` pour le premier choix.
+- Pas de calculatrice au concours : choisir des valeurs qui se calculent à la main.
+
+## Ensuite
+
+1. Ajouter le chapitre dans `src/lib/curriculum.ts`, avec son semestre. Pour un thème de français, ajouter
+   `sessions: [année du concours]`.
+2. Lancer `npm run verifier` et corriger.
+3. Faire relire le chapitre par l'agent `relecteur-contenu`, puis corriger ce qu'il a trouvé.
+4. Résumer à l'utilisateur ce qui est créé et ce qu'il doit relire lui-même. Ne pas pousser : c'est le rôle de `/fin-session`.

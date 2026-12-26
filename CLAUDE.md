@@ -1,0 +1,27 @@
+# Prépa ATS, site de révision
+
+Site Next.js en français pour réviser le concours ATS ingénierie industrielle. Il est partagé avec d'autres élèves,
+de diplômes différents, qui passent le concours en 2027 ou en 2028. Le `README.md` dit où se trouve chaque chose.
+
+## Commandes
+
+- `npm run dev` : le site sur http://localhost:3000
+- `npm run verifier` : types et contenu, en quelques secondes. À lancer après chaque changement.
+- `npm run build` : construction complète, avant un envoi. Pas en même temps que `npm run dev`.
+
+## Règles
+
+- **Rien de réglé pour une seule personne.** Ce qui dépend de l'élève passe par son profil (`src/lib/profile.ts`,
+  `useProfile`) ou par sa session (`src/lib/concours.ts`). Ne pas écrire une année de concours en dur ailleurs.
+- **Aucune donnée personnelle.** Pas de compte ni de serveur : la progression reste dans le navigateur. Toute nouvelle
+  donnée enregistrée doit aussi passer par `exportProgress` et `importProgress`.
+- **Ne jamais changer l'`id`** d'une carte ou d'une question publiée : la progression des élèves y est attachée.
+- **Contenu juste avant tout.** Refaire les calculs. Après un changement de fond, faire relire le chapitre par l'agent
+  `relecteur-contenu`. Une date ou un coefficient vient de la notice officielle ; sinon, écrire « à confirmer ».
+- **Textes simples**, en tutoyant l'élève. Commentaires du code en français.
+- Python du programme ATS : pas de récursivité, de numpy, de listes par compréhension, de tranches, de `[0] * n` ni de `.pop()`.
+- Couleurs : bleu pour les actions, rouge pour les formules à savoir. Vérifier le mode sombre et le mobile.
+
+## Fin de session
+
+Quand l'utilisateur a fini et que des fichiers ont changé, utiliser le skill `fin-session`.
