@@ -25,9 +25,7 @@ import {
   Languages,
   Presentation,
   ChevronsUpDown,
-  FileDown,
   Landmark,
-  Layers,
 } from "lucide-react";
 
 const SUBJECT_ICONS: Record<string, React.ReactNode> = {
@@ -41,10 +39,8 @@ const SUBJECT_ICONS: Record<string, React.ReactNode> = {
 
 const TOOL_LINKS = [
   { href: "/", label: "Accueil", Icon: LayoutDashboard },
-  { href: "/cartes-du-jour", label: "Cartes du jour", Icon: Layers },
   { href: "/kholle", label: "Khôlles", Icon: Presentation },
   { href: "/annales", label: "Annales", Icon: Landmark },
-  { href: "/formulaires", label: "Formulaires", Icon: FileDown },
   { href: "/simulateur-bode", label: "Simulateur de Bode", Icon: Activity },
   { href: "/simulateur-fourier", label: "Fourier et Newton", Icon: Waves },
 ];
