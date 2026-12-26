@@ -94,5 +94,145 @@
     "category": "Méthode",
     "front": "*so*, *such*, *enough*, *too*",
     "back": "*so* + adjectif. *such (a)* + nom. adjectif + *enough*. *too* + adjectif : *too expensive*."
+  },
+  {
+    "id": "fc-ang-01-16",
+    "category": "Piège Classique",
+    "front": "*to rise* : prétérit et participe passé ?",
+    "back": "*rose, risen*",
+    "tip": "Prices **have risen**. *To raise* (augmenter quelque chose) est régulier."
+  },
+  {
+    "id": "fc-ang-01-17",
+    "category": "Piège Classique",
+    "front": "*to fall* : prétérit et participe passé ?",
+    "back": "*fell, fallen*",
+    "tip": "Sales **fell** by 5%. *To feel* (ressentir) donne *felt, felt*."
+  },
+  {
+    "id": "fc-ang-01-18",
+    "category": "Définition",
+    "front": "*to choose* : prétérit et participe passé ?",
+    "back": "*chose, chosen*",
+    "tip": "They **chose** the cheaper model."
+  },
+  {
+    "id": "fc-ang-01-19",
+    "category": "Définition",
+    "front": "*to break* : prétérit et participe passé ?",
+    "back": "*broke, broken*",
+    "tip": "The belt **has broken**."
+  },
+  {
+    "id": "fc-ang-01-20",
+    "category": "Piège Classique",
+    "front": "*to lead* : prétérit et participe passé ?",
+    "back": "*led, led*",
+    "tip": "The leak **led** to an explosion. *Lead* (le métal) se prononce comme *led*."
+  },
+  {
+    "id": "fc-ang-01-21",
+    "category": "Définition",
+    "front": "*to grow* : prétérit et participe passé ?",
+    "back": "*grew, grown*",
+    "tip": "Demand **has grown** steadily."
+  },
+  {
+    "id": "fc-ang-01-22",
+    "category": "Piège Classique",
+    "front": "*to buy* et *to bring* : prétérits ?",
+    "back": "*bought* et *brought*",
+    "tip": "*To buy* = acheter. *To bring* = apporter. Le *r* reste dans *brought*."
+  },
+  {
+    "id": "fc-ang-01-23",
+    "category": "Définition",
+    "front": "*to spend* : prétérit et participe passé ?",
+    "back": "*spent, spent*",
+    "tip": "They **spent** two years on the project."
+  },
+  {
+    "id": "fc-ang-01-24",
+    "category": "Définition",
+    "front": "*to build* : prétérit et participe passé ?",
+    "back": "*built, built*",
+    "tip": "The plant **was built** in 1990."
+  },
+  {
+    "id": "fc-ang-01-25",
+    "category": "Piège Classique",
+    "front": "*to lie* ou *to lay* ?",
+    "back": "*to lie, lay, lain* = être étendu, se trouver. *to lay, laid, laid* = poser.",
+    "tip": "They **laid** the cables last year."
+  },
+  {
+    "id": "fc-ang-01-26",
+    "category": "Méthode",
+    "front": "Que devient *will* dans un discours rapporté au passé ?",
+    "back": "*would* : *He said he would come.*",
+    "tip": "De même : *can* → *could*, *is* → *was*, *has done* → *had done*."
+  },
+  {
+    "id": "fc-ang-01-27",
+    "category": "Piège Classique",
+    "front": "*to be used to* ou *used to* ?",
+    "back": "*be used to* + *-ing* : être habitué à. *used to* + base verbale : autrefois.",
+    "tip": "I **am used to working** at night. I **used to work** at night."
+  },
+  {
+    "id": "fc-ang-01-28",
+    "category": "Méthode",
+    "front": "Place de *enough* ?",
+    "back": "Après l'adjectif, avant le nom : *strong enough*, *enough power*",
+    "tip": "The beam is not **strong enough**."
+  },
+  {
+    "id": "fc-ang-01-29",
+    "category": "Piège Classique",
+    "front": "*interested*, *interesting* : quelle différence ?",
+    "back": "*-ed* : ce que ressent la personne. *-ing* : ce qui provoque le sentiment.",
+    "tip": "I am **interested** in this **interesting** project."
+  },
+  {
+    "id": "fc-ang-01-30",
+    "category": "Méthode",
+    "front": "*much, many, a lot of*",
+    "back": "*much* + indénombrable, *many* + pluriel, *a lot of* + les deux",
+    "tip": "*Much* s'emploie surtout dans les questions et les négations."
+  },
+  {
+    "id": "fc-ang-01-31",
+    "category": "Piège Classique",
+    "front": "Quand emploie-t-on *the* avec un nom en général ?",
+    "back": "On ne met pas d'article : *Life is short. Electricity is expensive.*",
+    "tip": "On met *the* si la chose est précisée : **the** *life of this battery*."
+  },
+  {
+    "id": "fc-ang-01-32",
+    "category": "Méthode",
+    "front": "*responsible, depend, consist, succeed* : quelles prépositions ?",
+    "back": "*responsible for, depend on, consist of, succeed in*",
+    "tip": "Success **depends on** the weather."
+  },
+  {
+    "id": "fc-ang-01-33",
+    "category": "Méthode",
+    "front": "Faire faire quelque chose : *have* ou *make* ?",
+    "back": "*have something done* : faire faire par un professionnel. *make somebody do* : obliger quelqu'un.",
+    "tip": "We **had the roof repaired**. They **made us wait**."
+  },
+  {
+    "id": "fc-ang-01-34",
+    "category": "Méthode",
+    "front": "*Hardly, never, not until, only then* en tête de phrase",
+    "back": "Inversion : auxiliaire + sujet. *Never have we seen such a storm.*",
+    "tip": "Comme dans une question."
+  },
+  {
+    "id": "fc-ang-01-35",
+    "category": "Méthode",
+    "front": "*neither… nor*, *either… or*, *both… and*",
+    "back": "ni… ni, soit… soit, à la fois… et",
+    "tip": "**Neither** the pump **nor** the valve works. Pas de négation en plus."
   }
 ]

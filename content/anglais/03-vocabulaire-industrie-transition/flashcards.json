@@ -90,5 +90,495 @@
     "category": "Définition",
     "front": "*to afford, cheap, costly, to be worth, a budget cut*",
     "back": "avoir les moyens de, bon marché, coûteux, valoir, une coupe budgétaire"
+  },
+  {
+    "id": "fc-ang-03-16",
+    "category": "Définition",
+    "front": "*to supply*",
+    "back": "fournir, alimenter",
+    "tip": "The dam **supplies** three towns with power."
+  },
+  {
+    "id": "fc-ang-03-17",
+    "category": "Définition",
+    "front": "une source d'énergie peu fiable",
+    "back": "*an unreliable source of energy*",
+    "tip": "*Reliable* = fiable."
+  },
+  {
+    "id": "fc-ang-03-18",
+    "category": "Définition",
+    "front": "*to store*",
+    "back": "stocker",
+    "tip": "Batteries **store** the energy produced at noon."
+  },
+  {
+    "id": "fc-ang-03-19",
+    "category": "Définition",
+    "front": "*a wind farm*",
+    "back": "un parc éolien",
+    "tip": "The **wind farm** was built offshore."
+  },
+  {
+    "id": "fc-ang-03-20",
+    "category": "Définition",
+    "front": "*offshore*",
+    "back": "en mer, au large",
+    "tip": "**Offshore** wind is stronger and steadier."
+  },
+  {
+    "id": "fc-ang-03-21",
+    "category": "Définition",
+    "front": "le chauffage",
+    "back": "*heating*",
+    "tip": "**Heating** accounts for most of the bill."
+  },
+  {
+    "id": "fc-ang-03-22",
+    "category": "Définition",
+    "front": "*to insulate*",
+    "back": "isoler (contre le froid, le bruit)",
+    "tip": "The walls are badly **insulated**. Ne pas confondre avec *to isolate* = mettre à l'écart."
+  },
+  {
+    "id": "fc-ang-03-23",
+    "category": "Définition",
+    "front": "*a leak*",
+    "back": "une fuite",
+    "tip": "Engineers found a **leak** in the pipe."
+  },
+  {
+    "id": "fc-ang-03-24",
+    "category": "Définition",
+    "front": "*a pipe, a pipeline*",
+    "back": "un tuyau, un gazoduc ou un oléoduc",
+    "tip": "The **pipeline** carries gas across the country."
+  },
+  {
+    "id": "fc-ang-03-25",
+    "category": "Définition",
+    "front": "*sea level*",
+    "back": "le niveau de la mer",
+    "tip": "**Sea levels** are rising."
+  },
+  {
+    "id": "fc-ang-03-26",
+    "category": "Définition",
+    "front": "*a wildfire*",
+    "back": "un feu de forêt, un incendie",
+    "tip": "**Wildfires** destroyed thousands of homes."
+  },
+  {
+    "id": "fc-ang-03-27",
+    "category": "Définition",
+    "front": "*to run on*",
+    "back": "fonctionner à (une énergie)",
+    "tip": "This bus **runs on** hydrogen."
+  },
+  {
+    "id": "fc-ang-03-28",
+    "category": "Définition",
+    "front": "rejeter, émettre (un gaz)",
+    "back": "*to emit, to release*",
+    "tip": "The plant **releases** less CO₂ than before."
+  },
+  {
+    "id": "fc-ang-03-29",
+    "category": "Définition",
+    "front": "*waste*",
+    "back": "les déchets, le gaspillage",
+    "tip": "Nuclear **waste** must be stored safely. Indénombrable : pas de *-s*."
+  },
+  {
+    "id": "fc-ang-03-30",
+    "category": "Définition",
+    "front": "*to harm*, *harmful*",
+    "back": "nuire à, nocif",
+    "tip": "These fumes are **harmful** to workers."
+  },
+  {
+    "id": "fc-ang-03-31",
+    "category": "Définition",
+    "front": "*a target*",
+    "back": "un objectif chiffré",
+    "tip": "The country missed its climate **target**."
+  },
+  {
+    "id": "fc-ang-03-32",
+    "category": "Définition",
+    "front": "*to manufacture*",
+    "back": "fabriquer (en usine)",
+    "tip": "The parts are **manufactured** in Spain."
+  },
+  {
+    "id": "fc-ang-03-33",
+    "category": "Définition",
+    "front": "*a manufacturer*",
+    "back": "un fabricant",
+    "tip": "The **manufacturer** recalled 10,000 cars."
+  },
+  {
+    "id": "fc-ang-03-34",
+    "category": "Définition",
+    "front": "*a supplier*",
+    "back": "un fournisseur",
+    "tip": "The firm changed its main **supplier**."
+  },
+  {
+    "id": "fc-ang-03-35",
+    "category": "Définition",
+    "front": "*a customer*",
+    "back": "un client",
+    "tip": "**Customers** complained about the delay."
+  },
+  {
+    "id": "fc-ang-03-36",
+    "category": "Définition",
+    "front": "*to deliver*, *a delivery*",
+    "back": "livrer, une livraison",
+    "tip": "The **delivery** was two weeks late."
+  },
+  {
+    "id": "fc-ang-03-37",
+    "category": "Définition",
+    "front": "respecter un délai",
+    "back": "*to meet a deadline*",
+    "tip": "We worked all weekend to **meet the deadline**."
+  },
+  {
+    "id": "fc-ang-03-38",
+    "category": "Définition",
+    "front": "*a flaw*",
+    "back": "un défaut",
+    "tip": "The report revealed a **flaw** in the design."
+  },
+  {
+    "id": "fc-ang-03-39",
+    "category": "Définition",
+    "front": "*to prevent*",
+    "back": "empêcher, éviter",
+    "tip": "Regular checks **prevent** accidents. Faux ami : prévenir = *to warn*."
+  },
+  {
+    "id": "fc-ang-03-40",
+    "category": "Définition",
+    "front": "*to monitor*",
+    "back": "surveiller, contrôler en continu",
+    "tip": "Sensors **monitor** the temperature."
+  },
+  {
+    "id": "fc-ang-03-41",
+    "category": "Définition",
+    "front": "*a sensor*",
+    "back": "un capteur",
+    "tip": "A **sensor** detects the slightest movement."
+  },
+  {
+    "id": "fc-ang-03-42",
+    "category": "Définition",
+    "front": "*to measure*, *a measurement*",
+    "back": "mesurer, une mesure",
+    "tip": "Repeat each **measurement** three times."
+  },
+  {
+    "id": "fc-ang-03-43",
+    "category": "Définition",
+    "front": "*accurate*, *accuracy*",
+    "back": "précis, la précision",
+    "tip": "The new scale is more **accurate**."
+  },
+  {
+    "id": "fc-ang-03-44",
+    "category": "Définition",
+    "front": "*steel*",
+    "back": "l'acier",
+    "tip": "The bridge is made of **steel**. *Stainless steel* = l'acier inoxydable."
+  },
+  {
+    "id": "fc-ang-03-45",
+    "category": "Définition",
+    "front": "*a load*",
+    "back": "une charge",
+    "tip": "The crane can lift a **load** of ten tonnes."
+  },
+  {
+    "id": "fc-ang-03-46",
+    "category": "Définition",
+    "front": "*to bend*",
+    "back": "plier, fléchir",
+    "tip": "The beam **bends** under the load. Irrégulier : *bent, bent*."
+  },
+  {
+    "id": "fc-ang-03-47",
+    "category": "Définition",
+    "front": "*to melt*",
+    "back": "fondre",
+    "tip": "Steel **melts** at about 1,500 °C."
+  },
+  {
+    "id": "fc-ang-03-48",
+    "category": "Définition",
+    "front": "*speed*, *at full speed*",
+    "back": "la vitesse, à pleine vitesse",
+    "tip": "The motor runs **at full speed**."
+  },
+  {
+    "id": "fc-ang-03-49",
+    "category": "Définition",
+    "front": "*to switch on*, *to switch off*",
+    "back": "allumer, éteindre",
+    "tip": "**Switch off** the machine before cleaning it."
+  },
+  {
+    "id": "fc-ang-03-50",
+    "category": "Définition",
+    "front": "*the output*",
+    "back": "la production, la sortie",
+    "tip": "The factory doubled its **output**."
+  },
+  {
+    "id": "fc-ang-03-51",
+    "category": "Définition",
+    "front": "*a trial, a test run*",
+    "back": "un essai",
+    "tip": "The first **trial** failed."
+  },
+  {
+    "id": "fc-ang-03-52",
+    "category": "Définition",
+    "front": "*to improve*, *an improvement*",
+    "back": "améliorer, une amélioration",
+    "tip": "The new motor is a real **improvement**."
+  },
+  {
+    "id": "fc-ang-03-53",
+    "category": "Définition",
+    "front": "*to replace A with B*",
+    "back": "remplacer A par B",
+    "tip": "They **replaced** the old pump **with** a new one. Pas *by*."
+  },
+  {
+    "id": "fc-ang-03-54",
+    "category": "Définition",
+    "front": "*a breakthrough*",
+    "back": "une avancée majeure, une percée",
+    "tip": "Scientists announced a **breakthrough** in batteries."
+  },
+  {
+    "id": "fc-ang-03-55",
+    "category": "Définition",
+    "front": "*research*",
+    "back": "la recherche",
+    "tip": "More **research** is needed. Indénombrable : pas de *-s*."
+  },
+  {
+    "id": "fc-ang-03-56",
+    "category": "Définition",
+    "front": "*a device* ou *a gadget* : quel mot est neutre ?",
+    "back": "*a device* : un appareil",
+    "tip": "*Gadget* suggère un objet amusant ou peu utile."
+  },
+  {
+    "id": "fc-ang-03-57",
+    "category": "Définition",
+    "front": "*a drawback*",
+    "back": "un inconvénient",
+    "tip": "The main **drawback** is the price."
+  },
+  {
+    "id": "fc-ang-03-58",
+    "category": "Définition",
+    "front": "la main-d'œuvre",
+    "back": "*the workforce, labour*",
+    "tip": "The **workforce** is ageing."
+  },
+  {
+    "id": "fc-ang-03-59",
+    "category": "Définition",
+    "front": "un salarié, un employeur",
+    "back": "*an employee, an employer*",
+    "tip": "The largest **employer** in the region."
+  },
+  {
+    "id": "fc-ang-03-60",
+    "category": "Définition",
+    "front": "*overtime*",
+    "back": "les heures supplémentaires",
+    "tip": "They worked **overtime** to finish the job."
+  },
+  {
+    "id": "fc-ang-03-61",
+    "category": "Définition",
+    "front": "*unemployment*",
+    "back": "le chômage",
+    "tip": "**Unemployment** fell last year."
+  },
+  {
+    "id": "fc-ang-03-62",
+    "category": "Définition",
+    "front": "*to retire*",
+    "back": "prendre sa retraite",
+    "tip": "He will **retire** at 64. Faux ami : retirer = *to remove* ou *to withdraw*."
+  },
+  {
+    "id": "fc-ang-03-63",
+    "category": "Définition",
+    "front": "*a trainee, an intern*",
+    "back": "un stagiaire",
+    "tip": "The **intern** wrote the report."
+  },
+  {
+    "id": "fc-ang-03-64",
+    "category": "Définition",
+    "front": "*a skill shortage*",
+    "back": "un manque de personnes qualifiées",
+    "tip": "The **skill shortage** slows down the industry."
+  },
+  {
+    "id": "fc-ang-03-65",
+    "category": "Définition",
+    "front": "*to be aware of*",
+    "back": "être conscient de, au courant de",
+    "tip": "Few users **are aware of** the risk."
+  },
+  {
+    "id": "fc-ang-03-66",
+    "category": "Définition",
+    "front": "*a law, to ban*",
+    "back": "une loi, interdire",
+    "tip": "The city **banned** diesel cars."
+  },
+  {
+    "id": "fc-ang-03-67",
+    "category": "Définition",
+    "front": "*to enforce a law*",
+    "back": "faire appliquer une loi",
+    "tip": "The rule exists, but nobody **enforces** it."
+  },
+  {
+    "id": "fc-ang-03-68",
+    "category": "Définition",
+    "front": "*a tax*, *a fine*",
+    "back": "un impôt ou une taxe, une amende",
+    "tip": "The firm paid a heavy **fine**."
+  },
+  {
+    "id": "fc-ang-03-69",
+    "category": "Définition",
+    "front": "*a survey, a poll*",
+    "back": "une enquête, un sondage",
+    "tip": "According to a **survey**, one in three workers is tired."
+  },
+  {
+    "id": "fc-ang-03-70",
+    "category": "Définition",
+    "front": "*to rely on*, *reliance on*",
+    "back": "dépendre de, la dépendance à",
+    "tip": "Our **reliance on** imports is a weakness."
+  },
+  {
+    "id": "fc-ang-03-71",
+    "category": "Définition",
+    "front": "*household*",
+    "back": "un ménage, un foyer",
+    "tip": "The average **household** throws away 30 kg of food a year."
+  },
+  {
+    "id": "fc-ang-03-72",
+    "category": "Définition",
+    "front": "*the average*, *on average*",
+    "back": "la moyenne, en moyenne",
+    "tip": "**On average**, a phone lasts three years."
+  },
+  {
+    "id": "fc-ang-03-73",
+    "category": "Définition",
+    "front": "*to account for*",
+    "back": "représenter (une part)",
+    "tip": "Transport **accounts for** 30% of emissions."
+  },
+  {
+    "id": "fc-ang-03-74",
+    "category": "Définition",
+    "front": "*a trend*",
+    "back": "une tendance",
+    "tip": "The **trend** is clear: prices are falling."
+  },
+  {
+    "id": "fc-ang-03-75",
+    "category": "Définition",
+    "front": "*to double, to halve*",
+    "back": "doubler, réduire de moitié",
+    "tip": "The city wants to **halve** its waste."
+  },
+  {
+    "id": "fc-ang-03-76",
+    "category": "Définition",
+    "front": "*to remain*",
+    "back": "rester",
+    "tip": "The cause **remains** unknown. Ne pas confondre avec *to rest* = se reposer."
+  },
+  {
+    "id": "fc-ang-03-77",
+    "category": "Définition",
+    "front": "*to outweigh*",
+    "back": "l'emporter sur",
+    "tip": "The benefits **outweigh** the risks."
+  },
+  {
+    "id": "fc-ang-03-78",
+    "category": "Définition",
+    "front": "*to deal with*",
+    "back": "traiter de, s'occuper de",
+    "tip": "The article **deals with** water use."
+  },
+  {
+    "id": "fc-ang-03-79",
+    "category": "Définition",
+    "front": "*to face*",
+    "back": "faire face à, être confronté à",
+    "tip": "The industry **faces** a shortage."
+  },
+  {
+    "id": "fc-ang-03-80",
+    "category": "Définition",
+    "front": "*to carry on*",
+    "back": "continuer",
+    "tip": "They **carried on** despite the noise."
+  },
+  {
+    "id": "fc-ang-03-81",
+    "category": "Définition",
+    "front": "*to turn out*",
+    "back": "s'avérer",
+    "tip": "The test **turned out** to be useless."
+  },
+  {
+    "id": "fc-ang-03-82",
+    "category": "Définition",
+    "front": "*to take over*",
+    "back": "prendre le contrôle, racheter",
+    "tip": "A rival **took over** the company."
+  },
+  {
+    "id": "fc-ang-03-83",
+    "category": "Définition",
+    "front": "*to speed up*, *to slow down*",
+    "back": "accélérer, ralentir",
+    "tip": "Robots **speed up** production."
+  },
+  {
+    "id": "fc-ang-03-84",
+    "category": "Définition",
+    "front": "*to point out*",
+    "back": "faire remarquer",
+    "tip": "The author **points out** that the plan is costly."
+  },
+  {
+    "id": "fc-ang-03-85",
+    "category": "Définition",
+    "front": "*to get rid of*",
+    "back": "se débarrasser de",
+    "tip": "How can we **get rid of** plastic waste?"
   }
 ]

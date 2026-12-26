@@ -13,6 +13,8 @@ const ENGLISH_KEY = "ats-english-seen-v1";
 const DAY = 24 * 60 * 60 * 1000;
 /** Une carte revue à 5 jours ou plus est considérée comme sue. */
 export const MASTERED_INTERVAL = 5;
+/** Nombre de cartes sues qui valide la part « cartes » d'un chapitre, même s'il en a davantage. */
+const FULL_DECK = 30;
 /** Une erreur sort du carnet après ce nombre de bonnes réponses de suite. */
 export const SUCCESSES_TO_CLEAR = 2;
 
@@ -226,7 +228,8 @@ export function chapterLevel(
   const known = Object.values(records).filter(
     (r) => r.subjectId === subjectId && r.chapterId === chapterId && r.intervalDays >= MASTERED_INTERVAL
   ).length;
-  const cards = cardCount > 0 ? Math.min(1, known / cardCount) : 0;
+  // Dans un gros paquet, trente cartes sues suffisent.
+  const cards = cardCount > 0 ? Math.min(1, known / Math.min(cardCount, FULL_DECK)) : 0;
   const qcm = results[chapterKey(subjectId, chapterId)]?.last ?? 0;
   const homework = ds[chapterKey(subjectId, chapterId)];
   const parts = homework && homework.max > 0 ? [cards, qcm, homework.score / homework.max] : [cards, qcm];

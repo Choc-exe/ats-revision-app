@@ -90,5 +90,75 @@
     "category": "Méthode",
     "front": "Rapporter ce que dit l'auteur",
     "back": "*claims, argues, points out, warns, denies, suggests, admits* : chaque verbe donne une nuance."
+  },
+  {
+    "id": "fc-ang-02-16",
+    "category": "Méthode",
+    "front": "Dire de quoi parle un graphique ou un chiffre",
+    "back": "*This figure shows that…* ; *One in three people…* ; *The number has doubled since 2010.*",
+    "tip": "On arrondit : *nearly half*, *about 20 per cent*."
+  },
+  {
+    "id": "fc-ang-02-17",
+    "category": "Méthode",
+    "front": "Donner un exemple",
+    "back": "*for instance* ; *such as* ; *Take the example of…* ; *A case in point is…*",
+    "tip": "*Such as* s'emploie devant un nom."
+  },
+  {
+    "id": "fc-ang-02-18",
+    "category": "Méthode",
+    "front": "Parler d'une cause et d'une conséquence",
+    "back": "*This is due to…* ; *As a result,…* ; *This leads to…*",
+    "tip": "*Due to* est suivi d'un nom."
+  },
+  {
+    "id": "fc-ang-02-19",
+    "category": "Méthode",
+    "front": "Exprimer un désaccord poliment",
+    "back": "*I see your point, but…* ; *I'm not sure I agree.* ; *I would rather say that…*",
+    "tip": "Jamais *I am not agree* : *I don't agree*."
+  },
+  {
+    "id": "fc-ang-02-20",
+    "category": "Méthode",
+    "front": "Parler de la situation en France",
+    "back": "*In France, for instance,…* ; *The same problem exists in France.* ; *As far as France is concerned,…*",
+    "tip": "Un exemple français rend le commentaire plus personnel."
+  },
+  {
+    "id": "fc-ang-02-21",
+    "category": "Méthode",
+    "front": "Tu as oublié un mot à l'oral",
+    "back": "Le décrire : *It's a tool you use to…* ; *It's a kind of…* ; *I mean…*",
+    "tip": "Ne passe pas au français : une périphrase montre que tu sais t'exprimer."
+  },
+  {
+    "id": "fc-ang-02-22",
+    "category": "Méthode",
+    "front": "Corriger ce qu'on vient de dire",
+    "back": "*Sorry, I meant…* ; *Let me rephrase that.*",
+    "tip": "Se corriger soi-même montre qu'on maîtrise la règle."
+  },
+  {
+    "id": "fc-ang-02-23",
+    "category": "Méthode",
+    "front": "Parler de son projet professionnel",
+    "back": "*I would like to become an engineer in…* ; *I am particularly interested in…* ; *During my internship, I…*",
+    "tip": "*An internship* = un stage. *A training course* = une formation."
+  },
+  {
+    "id": "fc-ang-02-24",
+    "category": "Piège Classique",
+    "front": "*hour, honest, heir* : que devient le *h* ?",
+    "back": "Il est muet : *an hour*, *an honest answer*",
+    "tip": "Dans *house, high, heat*, il se prononce."
+  },
+  {
+    "id": "fc-ang-02-25",
+    "category": "Piège Classique",
+    "front": "Lire à voix haute 1,250 et 1.25",
+    "back": "*one thousand two hundred and fifty* ; *one point two five*",
+    "tip": "En anglais, la virgule sépare les milliers et le point marque les décimales."
   }
 ]
