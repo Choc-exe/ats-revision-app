@@ -1,6 +1,6 @@
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
-import { interleave, type SessionBlock, type SessionItem } from "@/lib/agent";
-import { isDue, type MistakeRecord, type SrsCardRecord } from "@/lib/srs-storage";
+import type { SessionBlock, SessionItem } from "@/lib/agent";
+import { meanTier, orderBank, pickBankEvenly, pickCardsEvenly, questionTier } from "@/lib/priority";
 import { shuffleArray } from "@/lib/text";
 
 /** Séance d'anglais : l'élève choisit les parties, la longueur et la part de QCM et de cartes. */
@@ -29,10 +29,6 @@ export const partOfCard = (card: FlashcardItem): EnglishPart => CHAPTERS[(card.c
 export interface EnglishData {
   bank: QcmBankItem[];
   cards: FlashcardItem[];
-  records: Record<string, SrsCardRecord>;
-  mistakes: Record<string, MistakeRecord>;
-  /** Date de la dernière réponse à chaque question. */
-  seen: Record<string, number>;
 }
 
 /** Répartit « total » entre QCM et cartes. S'il manque des cartes ou des questions, l'autre type complète. */
@@ -44,34 +40,24 @@ export function splitCounts(data: EnglishData, parts: Set<EnglishPart>, total: n
   return { qcm, cards: Math.min(cards, total - qcm) };
 }
 
-/** Prend autant d'éléments dans chaque partie, en passant à la suivante quand une partie est vide. */
-const pickEvenly = <T,>(lists: T[][], count: number): T[] => interleave(shuffleArray(lists)).slice(0, count);
-
-const compare = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
-
 export function buildEnglishSession(
   data: EnglishData,
   { parts, total, qcmShare }: { parts: Set<EnglishPart>; total: number; qcmShare: number }
 ): SessionBlock[] {
   const counts = splitCounts(data, parts, total, qcmShare);
-  const lastSeen = (item: QcmBankItem) => data.seen[item.question.id] ?? 0;
-
-  // Un quart d'erreurs au plus, puis les questions jamais vues, puis les plus anciennes.
-  const isMistake = (item: QcmBankItem) => Boolean(data.mistakes[item.question.id]);
-  const oldMistakes = shuffleArray(
-    data.bank.filter((item) => isMistake(item) && partOfQuestion(item) !== "articles" && parts.has(partOfQuestion(item)))
-  ).slice(0, Math.floor(counts.qcm / 4));
-  const chosen = new Set(oldMistakes.map((item) => item.question.id));
-  const rank = (item: QcmBankItem) => (chosen.has(item.question.id) ? -1 : isMistake(item) ? Infinity : lastSeen(item));
-  const pool = (part: EnglishPart) =>
-    shuffleArray(data.bank.filter((item) => partOfQuestion(item) === part)).sort((a, b) => compare(rank(a), rank(b)));
+  const pool = (part: EnglishPart) => data.bank.filter((item) => partOfQuestion(item) === part);
 
   const classic = ENGLISH_PARTS.map((part) => part.id).filter((id) => id !== "articles" && parts.has(id));
   const pools = classic.map(pool);
   const available = pools.reduce((sum, list) => sum + list.length, 0);
   const articleShare = parts.has("articles") ? Math.ceil(counts.qcm / (classic.length + 1)) : 0;
-  const articleCount = Math.max(articleShare, counts.qcm - available);
-  const questions = pickEvenly(pools, counts.qcm - articleCount);
+  // Plus d'article nouveau, alors qu'il reste des questions nouvelles ailleurs : elles prennent la place.
+  const tier = questionTier();
+  const newOnes = (items: QcmBankItem[]) => items.filter((item) => tier(item) === 0).length;
+  const seenArticles = Math.max(0, articleShare - newOnes(pool("articles")));
+  const spare = Math.max(0, newOnes(pools.flat()) - (counts.qcm - articleShare));
+  const articleCount = Math.max(articleShare - Math.min(seenArticles, spare), counts.qcm - available);
+  const questions = pickBankEvenly(pools, counts.qcm - articleCount);
 
   // Les questions d'un même article se suivent : on ne relit pas le texte à chaque fois.
   const articles = new Map<string, QcmBankItem[]>();
@@ -81,21 +67,16 @@ export function buildEnglishSession(
       if (title) articles.set(title, [...(articles.get(title) ?? []), item]);
     }
   }
-  const mean = (items: QcmBankItem[]) => items.reduce((sum, item) => sum + lastSeen(item), 0) / items.length;
-  const reading = shuffleArray([...articles.values()])
-    .sort((a, b) => mean(a) - mean(b))
-    .flatMap((items) => [...items].sort((a, b) => lastSeen(a) - lastSeen(b)))
+  const titleOf = (item: QcmBankItem) => item.question.context?.title ?? "";
+  const chosen = shuffleArray([...articles.values()])
+    .sort((a, b) => meanTier(a) - meanTier(b))
+    .flatMap(orderBank)
+    .sort((a, b) => tier(a) - tier(b))
     .slice(0, articleCount);
+  const reading = [...new Set(chosen.map(titleOf))].flatMap((title) => chosen.filter((item) => titleOf(item) === title));
 
-  // Cartes à revoir aujourd'hui, puis cartes nouvelles, puis les autres.
-  const cardRank = (card: FlashcardItem) => {
-    const record = data.records[card.id];
-    return !record ? 1 : isDue(record) ? 0 : 2;
-  };
-  const cardPools = classic.map((part) =>
-    shuffleArray(data.cards.filter((card) => partOfCard(card) === part)).sort((a, b) => cardRank(a) - cardRank(b))
-  );
-  const cards = pickEvenly(cardPools, counts.cards);
+  const cardPools = classic.map((part) => data.cards.filter((card) => partOfCard(card) === part));
+  const cards = pickCardsEvenly(cardPools, counts.cards);
 
   // Questions et cartes sont réparties régulièrement dans la séance.
   const spread = (items: SessionItem[]) => items.map((item, index) => ({ item, at: (index + 0.5) / items.length }));

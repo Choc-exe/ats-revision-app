@@ -5,6 +5,7 @@ import { ChevronDown, Languages, Play } from "lucide-react";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { drawForSelection } from "@/lib/dynamic-qcm";
 import { prepareQuestion } from "@/lib/qcm";
+import { orderBank } from "@/lib/priority";
 import { shuffleArray } from "@/lib/text";
 import type { QcmBankItem } from "@/types/pedagogy";
 import type { ExamItem, ExamSettings } from "./types";
@@ -49,7 +50,7 @@ export default function ExamSetup({ bank, englishBank, onStart }: ExamSetupProps
       )
     );
     // Un quart de questions à valeurs aléatoires, le reste dans la banque ; on complète s'il en manque.
-    const fixed = shuffleArray(available).slice(0, Math.ceil(count * 0.75));
+    const fixed = orderBank(available).slice(0, Math.ceil(count * 0.75));
     const random: QcmBankItem[] = drawForSelection(selected, count - fixed.length).map((item) => ({
       ...item,
       subjectTitle: titles.get(`${item.subjectId}/${item.chapterId}`)?.subject ?? "",
@@ -58,7 +59,7 @@ export default function ExamSetup({ bank, englishBank, onStart }: ExamSetupProps
     let picked = [...fixed, ...random];
     if (picked.length < count) {
       const used = new Set(picked.map((item) => item.question.id));
-      picked = [...picked, ...shuffleArray(available.filter((i) => !used.has(i.question.id))).slice(0, count - picked.length)];
+      picked = [...picked, ...orderBank(available.filter((i) => !used.has(i.question.id))).slice(0, count - picked.length)];
     }
     onStart(
       shuffleArray(picked).map((item) => ({ ...item, question: prepareQuestion(item.question) })),
@@ -70,7 +71,7 @@ export default function ExamSetup({ bank, englishBank, onStart }: ExamSetupProps
   const startEnglish = () => {
     const reading = englishBank.filter((item) => item.question.context);
     const language = englishBank.filter((item) => !item.question.context);
-    const items = [...shuffleArray(language).slice(0, ENGLISH_COUNT - reading.length), ...reading];
+    const items = [...shuffleArray(orderBank(language).slice(0, ENGLISH_COUNT - reading.length)), ...reading];
     onStart(
       items.map((item) => ({ ...item, question: prepareQuestion(item.question) })),
       { minutes: 120, negative: false, immediate: false, label: "Anglais, format concours" }

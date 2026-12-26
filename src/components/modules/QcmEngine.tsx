@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, RotateCcw, Shuffle, XCircle } from "lucide-re
 import type { QcmQuestion, QcmSource } from "@/types/pedagogy";
 import { correctLetter, prepareQuestion } from "@/lib/qcm";
 import { drawForChapter } from "@/lib/dynamic-qcm";
+import { orderQuestions } from "@/lib/priority";
 import { shuffleArray } from "@/lib/text";
 import { recordQcmMistake, recordQcmSuccess, saveChapterResult } from "@/lib/srs-storage";
 import MathText from "@/components/mdx/MathText";
@@ -27,7 +28,7 @@ interface Session {
 }
 
 const RANDOM_QUESTIONS = 3;
-/** Une grande banque est vue par séries tirées au sort. */
+/** Une grande banque est vue par séries : jamais vues, puis ratées, puis justes. */
 const SERIES = 15;
 
 export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterTitle, questions }: QcmEngineProps) {
@@ -39,7 +40,7 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
       questions: shuffleArray(
         only ?? [
           // La question demandée par la recherche fait toujours partie de la série.
-          ...shuffleArray(questions)
+          ...orderQuestions(questions)
             .sort((a, b) => Number(b.id === wanted) - Number(a.id === wanted))
             .slice(0, SERIES),
           ...drawForChapter(subjectId, chapterId, RANDOM_QUESTIONS),

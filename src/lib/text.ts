@@ -71,3 +71,12 @@ export function markIntervals(latex: string): string {
     }
   }
 }
+
+/** Alterne les listes : A1 B1 C1 A2 B2... Changer de chapitre à chaque question fixe mieux que les enchaîner. */
+export function interleave<T>(lists: T[][]): T[] {
+  const result: T[] = [];
+  for (let i = 0; i < Math.max(0, ...lists.map((list) => list.length)); i++) {
+    for (const list of lists) if (i < list.length) result.push(list[i]);
+  }
+  return result;
+}

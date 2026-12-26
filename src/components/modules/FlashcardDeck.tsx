@@ -11,7 +11,7 @@ import {
   type SrsCardRecord,
   type SrsRating,
 } from "@/lib/srs-storage";
-import { shuffleArray } from "@/lib/text";
+import { cardTier, orderCards } from "@/lib/priority";
 import MathText from "@/components/mdx/MathText";
 import { ignoreShortcut } from "./QuestionCard";
 
@@ -46,11 +46,13 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
     (nextMode: "all" | "due", nextCategory: string, shuffle = false) => {
       const now = Date.now();
       const saved = getSrsRecords();
-      let ids = cards
+      // Jamais vues, puis « À revoir », puis les autres. À égalité : l'ordre du chapitre, ou le hasard si on mélange.
+      const tier = cardTier();
+      const sorted = shuffle ? orderCards(cards) : [...cards].sort((a, b) => tier(a) - tier(b));
+      const ids = sorted
         .filter((card) => nextCategory === "all" || card.category === nextCategory)
         .filter((card) => nextMode === "all" || isDue(saved[card.id], now))
         .map((card) => card.id);
-      if (shuffle) ids = shuffleArray(ids);
       setRecords(saved);
       setMode(nextMode);
       setCategory(nextCategory);
@@ -64,8 +66,8 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
   useEffect(() => {
     start(startWithDue ? "due" : "all", "all");
     const wanted = new URLSearchParams(window.location.search).get("carte");
-    const position = wanted ? cards.findIndex((card) => card.id === wanted) : -1;
-    if (position >= 0) setIndex(position);
+    // La carte demandée par la recherche passe en tête.
+    if (wanted) setQueue((ids) => (ids.includes(wanted) ? [wanted, ...ids.filter((id) => id !== wanted)] : ids));
   }, [start, startWithDue, cards]);
 
   const card = byId.get(queue[index]);

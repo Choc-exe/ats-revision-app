@@ -13,7 +13,8 @@ import {
   type SrsCardRecord,
 } from "@/lib/srs-storage";
 import { drawForSelection } from "@/lib/dynamic-qcm";
-import { shuffleArray } from "@/lib/text";
+import { orderBank, orderCards, questionTier } from "@/lib/priority";
+import { interleave, shuffleArray } from "@/lib/text";
 
 /**
  * Agent de révision : il construit une séance à partir de la progression.
@@ -132,12 +133,16 @@ function nextNewChapters(states: ChapterState[], { later, profile }: AgentData, 
 
 const RANK: Record<string, number> = { "Application directe": 0, Calculatoire: 1, Intermédiaire: 1, "Type Concours": 2 };
 
-/** Questions d'un chapitre, d'abord celles dont la difficulté convient au niveau. */
+/** Questions d'un chapitre : jamais vues, puis ratées, puis justes. À égalité, celles dont la difficulté convient au niveau. */
 function pickQuestions(state: ChapterState, bank: QcmBankItem[], count: number, avoid: Set<string>): QcmBankItem[] {
   const target = state.level < 30 ? 0 : state.level < 60 ? 1 : 2;
-  const own = shuffleArray(
+  // Priorité commune (jamais vues, ratées, justes) ; dans les questions retenues, la difficulté adaptée d'abord.
+  const own = orderBank(
     bank.filter((i) => i.subjectId === state.subjectId && i.chapterId === state.chapterId && !avoid.has(i.question.id))
-  ).sort((a, b) => Math.abs(RANK[a.question.difficulty] - target) - Math.abs(RANK[b.question.difficulty] - target));
+  );
+  const gap = (item: QcmBankItem) => Math.abs(RANK[item.question.difficulty] - target);
+  const tierOf = questionTier();
+  own.sort((a, b) => tierOf(a) - tierOf(b) || gap(a) - gap(b));
   const model = own[0];
   // Une question à valeurs aléatoires par chapitre, quand il en existe : on ne peut pas l'apprendre par cœur.
   const random = model
@@ -146,15 +151,6 @@ function pickQuestions(state: ChapterState, bank: QcmBankItem[], count: number, 
   const picked = [...own.slice(0, Math.max(0, count - random.length)), ...random].slice(0, count);
   picked.forEach((item) => avoid.add(item.question.id));
   return picked.sort((a, b) => RANK[a.question.difficulty] - RANK[b.question.difficulty]);
-}
-
-/** Alterne les listes : A1 B1 C1 A2 B2... Changer de chapitre à chaque question fixe mieux que les enchaîner. */
-export function interleave<T>(lists: T[][]): T[] {
-  const result: T[] = [];
-  for (let i = 0; i < Math.max(0, ...lists.map((list) => list.length)); i++) {
-    for (const list of lists) if (i < list.length) result.push(list[i]);
-  }
-  return result;
 }
 
 /** Tire des matières différentes au sort, selon coefficient × besoin moyen, puis le chapitre le plus faible de chacune. */
@@ -255,9 +251,9 @@ export function buildSession(
 
   const fresh = focus.find((state) => !state.started);
   if (fresh && left >= SHEET_TIME) {
-    const cards = data.cards
-      .filter((card) => card.subjectId === fresh.subjectId && card.chapterId === fresh.chapterId)
-      .slice(0, 5);
+    const cards = orderCards(
+      data.cards.filter((card) => card.subjectId === fresh.subjectId && card.chapterId === fresh.chapterId)
+    ).slice(0, 5);
     const seconds = SHEET_TIME + cards.length * CARD_TIME;
     left -= seconds;
     blocks.push(

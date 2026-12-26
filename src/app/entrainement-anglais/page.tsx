@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
 import type { SessionBlock } from "@/lib/agent";
 import { partLabel, partOfQuestion, type EnglishData } from "@/lib/english";
-import { getEnglishSeen, getMistakesBook, getSrsRecords, markEnglishSeen } from "@/lib/srs-storage";
 import EnglishSetup from "@/components/english/EnglishSetup";
 import SessionRun, { type SessionSummary } from "@/components/agent/SessionRun";
 import SessionResult from "@/components/agent/SessionResult";
@@ -16,7 +15,6 @@ type Step =
 
 /** Tout l'anglais au même endroit : les trois chapitres, les questions et les articles du format concours. */
 export default function EnglishPage() {
-  const [content, setContent] = useState<{ cards: FlashcardItem[]; bank: QcmBankItem[] } | null>(null);
   const [data, setData] = useState<EnglishData | null>(null);
   const [failed, setFailed] = useState(false);
   const [step, setStep] = useState<Step>({ name: "setup" });
@@ -26,7 +24,7 @@ export default function EnglishPage() {
       .then(([cards, questions, exam]: [FlashcardItem[], QcmBankItem[], QcmBankItem[]]) => {
         // Les deux listes ont des questions en commun : on n'en garde qu'une de chaque.
         const all = [...questions.filter((item) => item.subjectId === "anglais"), ...exam];
-        setContent({
+        setData({
           cards: cards.filter((card) => card.subjectId === "anglais"),
           bank: [...new Map(all.map((item) => [item.question.id, item])).values()],
         });
@@ -34,14 +32,7 @@ export default function EnglishPage() {
       .catch(() => setFailed(true));
   }, []);
 
-  /** Relit la progression : elle change pendant la séance. */
-  const refresh = useCallback(() => {
-    if (content) setData({ ...content, records: getSrsRecords(), mistakes: getMistakesBook(), seen: getEnglishSeen() });
-  }, [content]);
-  useEffect(refresh, [refresh]);
-
   const go = (next: Step) => {
-    if (next.name !== "run") refresh();
     setStep(next);
     window.scrollTo({ top: 0 });
   };
@@ -52,7 +43,7 @@ export default function EnglishPage() {
         <header>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Travailler l&apos;anglais</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Tous les chapitres mélangés. Les questions jamais vues passent en premier, avec quelques-unes de tes erreurs.
+            Tous les chapitres mélangés. D&apos;abord ce que tu n&apos;as jamais vu, puis tes erreurs, puis le reste.
           </p>
         </header>
       )}
@@ -67,7 +58,6 @@ export default function EnglishPage() {
           blocks={step.blocks}
           practice
           groupOf={(item) => partLabel(partOfQuestion(item))}
-          onAnswer={markEnglishSeen}
           onEnd={(summary) => go({ name: "result", summary })}
         />
       ) : (
