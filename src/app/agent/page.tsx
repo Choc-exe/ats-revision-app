@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
 import type { AgentData, SessionBlock } from "@/lib/agent";
 import { getChapterResults, getDsRecords, getLaterChapters, getMistakesBook, getSrsRecords } from "@/lib/srs-storage";
+import { getProfile, onProfileChange } from "@/lib/profile";
 import SessionSetup from "@/components/agent/SessionSetup";
 import SessionRun, { type SessionSummary } from "@/components/agent/SessionRun";
 import SessionResult from "@/components/agent/SessionResult";
@@ -36,9 +37,12 @@ export default function AgentPage() {
       results: getChapterResults(),
       ds: getDsRecords(),
       later: getLaterChapters(),
+      profile: getProfile(),
     });
   }, [content]);
   useEffect(refresh, [refresh]);
+  // Un nouveau profil change aussitôt la séance proposée.
+  useEffect(() => onProfileChange(refresh), [refresh]);
 
   const go = (next: Step) => {
     if (next.name !== "run") refresh();
@@ -52,7 +56,7 @@ export default function AgentPage() {
         <header>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Agent de révision</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Dis-lui ton temps. Il choisit quoi réviser selon tes résultats, tes oublis et les coefficients.
+            Dis-lui ton temps. Il choisit quoi réviser selon ton profil, tes résultats, tes oublis et les coefficients.
           </p>
         </header>
       )}

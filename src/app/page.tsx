@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
-import { CONCOURS } from "@/lib/concours";
+import { NOTICE } from "@/lib/concours";
 import { getContentCounts } from "@/lib/content-loader";
 import { KHOLLES } from "@/lib/kholles";
 import Dashboard from "@/components/home/Dashboard";
+import ProfileCard from "@/components/home/ProfileCard";
 import SubjectList from "@/components/home/SubjectList";
 import {
   Activity,
@@ -85,6 +86,8 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+      <ProfileCard onlyIfMissing />
+
       <Dashboard
         chapters={counts.chapters}
         totals={{
@@ -128,16 +131,16 @@ export default function HomePage() {
       <SubjectList chapters={counts.chapters} />
 
       <footer className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>Programme officiel CPGE ATS Ingénierie Industrielle</span>
+        <span>Site d&apos;entraide non officiel, pour la prépa ATS ingénierie industrielle. En cas de doute, vérifie avec ton cours.</span>
         <span>
           Durées, coefficients et dates :{" "}
           <a
-            href={CONCOURS.notice}
+            href={NOTICE.url}
             target="_blank"
             rel="noreferrer"
             className="underline hover:text-blue-600 dark:hover:text-sky-400"
           >
-            notice officielle {CONCOURS.noticeSession}
+            notice officielle {NOTICE.year}
           </a>
         </span>
       </footer>

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { ATS_CURRICULUM, isInProgram } from "@/lib/curriculum";
 import { EXAMS } from "@/lib/concours";
 import { chapterLevel } from "@/lib/srs-storage";
 import { useProgress, type ChapterCount } from "./useProgress";
+import { useProfile } from "./useProfile";
 
 const SUBJECT_ACCENTS: Record<
   string,
@@ -39,6 +40,7 @@ const SUBJECT_ACCENTS: Record<
 /** Toutes les matières en grille 3 colonnes équilibrée sur grand écran. */
 export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) {
   const { records, results, ds } = useProgress();
+  const { session } = useProfile();
   const cardCount = new Map(chapters.map((c) => [`${c.subjectId}/${c.chapterId}`, c.cards]));
 
   return (
@@ -69,8 +71,8 @@ export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) 
               ds
             )
           );
-          // La moyenne ne compte que le programme de l'année préparée.
-          const counted = levels.filter((_, idx) => !subject.chapters[idx].otherYear);
+          // La moyenne ne compte que le programme de la session préparée.
+          const counted = levels.filter((_, idx) => isInProgram(subject.id, subject.chapters[idx].id, session.year));
           const avgLevel =
             counted.length > 0
               ? Math.round(counted.reduce((a, b) => a + b, 0) / counted.length)

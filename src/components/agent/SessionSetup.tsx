@@ -3,8 +3,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Play, RefreshCw } from "lucide-react";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { getSession } from "@/lib/concours";
 import { buildDiagnostic, buildSession, chapterStates, weeklyPace, type AgentData, type SessionBlock } from "@/lib/agent";
 import { getSessions, type SessionRecord } from "@/lib/srs-storage";
+import ProfileCard from "@/components/home/ProfileCard";
 
 const DURATIONS = [10, 20, 40, 60];
 const ALL = ATS_CURRICULUM.map((subject) => subject.id as string);
@@ -43,7 +45,7 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, isNew, minutes, subjects, draw]
   );
-  const pace = weeklyPace(states);
+  const pace = weeklyPace(states, getSession(data.profile.session));
   const recent = sessions.filter((session) => session.date > Date.now() - WEEK).length;
   const total = blocks.reduce((sum, block) => sum + block.minutes, 0);
 
@@ -72,6 +74,7 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
 
   return (
     <>
+      <ProfileCard />
       <section className={`${panel} space-y-4`}>
         {!isNew && (
           <div className="space-y-2">

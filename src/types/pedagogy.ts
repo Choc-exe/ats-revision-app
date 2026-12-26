@@ -11,8 +11,8 @@ export interface ChapterMeta {
   number: string;
   title: string;
   semester: 1 | 2;
-  /** Chapitre lié au programme d'une autre année : il reste lisible, mais l'agent ne le propose pas. */
-  otherYear?: boolean;
+  /** Sessions du concours concernées, pour un chapitre qui change chaque année. Absent : toutes. */
+  sessions?: number[];
 }
 
 export interface SubjectMeta {

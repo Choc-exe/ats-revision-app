@@ -19,7 +19,8 @@ npm run build      # vérifie et construit le site
 | Khôlles | `content/kholles.json` |
 | Formulaires A4 | `content/formulaires/<matière>.mdx` |
 | Test d'anglais au format du concours | `content/anglais/concours.json` |
-| Rentrée, dates et durées du concours, liens vers les annales | `src/lib/concours.ts` |
+| Sessions du concours : rentrée, dates, durées, notice | `src/lib/concours.ts` |
+| Profils (diplômes) et chapitres conseillés pour chacun | `src/lib/profile.ts` |
 | Logo et icônes du site | `src/lib/logo.ts` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
@@ -34,11 +35,19 @@ Chaque dossier de chapitre contient :
 - `exercices.mdx` : les exercices corrigés ;
 - `ds.mdx` : le devoir corrigé. Chaque question porte ses points, `1. **(2 pts)** ...`, et le total doit faire 20.
 
-## À mettre à jour pour l'année 2027-2028
+## À mettre à jour chaque année
 
-- **Mai à juillet 2027**, nouveau thème de français au Bulletin officiel : créer le nouveau chapitre
-  (ou retirer `otherYear: true` de l'ancien si le thème est reconduit).
-- **À la sortie de la notice 2028** : dates, coefficients et `datesConfirmed: true` dans `src/lib/concours.ts`.
+- **Mai à juillet**, nouveau thème de français au Bulletin officiel : créer le nouveau chapitre et lui donner
+  `sessions: [année du concours]` dans `src/lib/curriculum.ts`. Si le thème est reconduit, ajouter l'année à l'ancien.
+- **À la sortie de la notice** : corriger la session dans `src/lib/concours.ts` (dates, `confirmed: true`),
+  vérifier `NOTICE`, `EXAMS` et les coefficients de `src/lib/agent.ts`, puis ajouter la session suivante.
+
+## Outils Claude Code
+
+- `/fin-session` : vérifie le site, fait le commit et l'envoie sur GitHub.
+- `/nouveau-chapitre <matière> <titre>` : crée les six fichiers d'un chapitre au bon format.
+- Agent `relecteur-contenu` : refait les calculs et cherche les erreurs d'un chapitre.
+- À chaque modification, `.claude/hooks/verifier.mjs` contrôle les types et les fichiers de contenu.
 
 ## Écrire du contenu
 

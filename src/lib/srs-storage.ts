@@ -1,4 +1,5 @@
 import type { QcmBankItem, QcmSource } from "@/types/pedagogy";
+import { cleanProfile, getProfile, saveProfile } from "@/lib/profile";
 
 /** Toute la progression est gardée dans le navigateur (localStorage), sous ces clés. */
 const SRS_KEY = "ats-major-srs-v1";
@@ -238,6 +239,7 @@ export function exportProgress(): string {
       results: getChapterResults(),
       ds: getDsRecords(),
       sessions: read<SessionRecord>(SESSIONS_KEY),
+      profile: getProfile(),
     },
     null,
     1
@@ -289,6 +291,11 @@ export function importProgress(json: string): { cards: number; mistakes: number 
   }
   write(DS_KEY, ds);
   write(SESSIONS_KEY, { ...(data.sessions ?? {}), ...read<SessionRecord>(SESSIONS_KEY) });
+
+  // Le profil déjà choisi sur cet appareil est gardé.
+  const profile = getProfile();
+  const saved = cleanProfile(data.profile);
+  saveProfile({ session: profile.session ?? saved.session, background: profile.background ?? saved.background });
 
   write(SRS_KEY, cards);
   write(MISTAKES_KEY, mistakes);

@@ -13,9 +13,10 @@ import {
   Target,
 } from "lucide-react";
 import { getChapterById, getSubjectById, isInProgram } from "@/lib/curriculum";
-import { CONCOURS, TO_CONFIRM } from "@/lib/concours";
+import { toConfirm } from "@/lib/concours";
 import { chapterLevel, isDue } from "@/lib/srs-storage";
 import { useProgress, type ChapterCount } from "./useProgress";
+import { useProfile } from "./useProfile";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -40,12 +41,14 @@ interface DashboardProps {
 
 /** Cockpit d'accueil : hero de lancement à gauche + 4 tuiles de pilotage à droite. */
 export default function Dashboard({ chapters, totals }: DashboardProps) {
-  const { ready, records, mistakes, results, ds } = useProgress();
+  const { ready: progressReady, records, mistakes, results, ds } = useProgress();
+  const { ready: profileReady, session } = useProfile();
+  const ready = progressReady && profileReady;
 
   const due = Object.values(records).filter((record) => isDue(record)).length;
   const errors = Object.keys(mistakes).length;
   const started = chapters
-    .filter((chapter) => isInProgram(chapter.subjectId, chapter.chapterId))
+    .filter((chapter) => isInProgram(chapter.subjectId, chapter.chapterId, session.year))
     .map((chapter) => ({
       ...chapter,
       level: chapterLevel(chapter.subjectId, chapter.chapterId, chapter.cards, records, results, ds),
@@ -54,9 +57,10 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const weakest = [...started].sort((a, b) => a.level - b.level)[0];
   const weakestMeta = weakest && getChapterById(weakest.subjectId, weakest.chapterId);
 
-  const written = ready ? daysUntil(CONCOURS.writtenStart) : 0;
+  const written = ready ? daysUntil(session.writtenStart) : 0;
   // Avant la rentrée, on compte les jours jusqu'à elle ; ensuite, jusqu'aux écrits.
-  const school = ready ? daysUntil(CONCOURS.schoolStart) : 0;
+  const school = ready ? daysUntil(session.schoolStart) : 0;
+  const registration = ready && session.registrationEnd ? daysUntil(session.registrationEnd) : -1;
   const ahead = school > 0;
 
   return (
@@ -72,7 +76,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-sky-950/70 dark:text-sky-300 border border-blue-200/70 dark:border-sky-800/70">
               <Sparkles className="w-3 h-3" />
-              <span>Objectif concours ATS {CONCOURS.session}</span>
+              <span>Concours ATS {ready ? session.year : "…"}</span>
             </span>
             <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
               {!ready ? "…" : ahead ? "Préparation avant la rentrée" : written > 0 ? `Écrits dans ${written} j` : written > -3 ? "Écrits en cours" : "Session terminée"}
@@ -146,7 +150,12 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
               {!ready ? "…" : ahead ? `J-${school}` : written > 0 ? `J-${written}` : written > -3 ? "Jour J" : "Fait"}
             </span>
             <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              {ahead ? `Rentrée le ${CONCOURS.schoolStartLabel}` : `Écrits ${CONCOURS.writtenLabel}${TO_CONFIRM}`}
+              {!ready
+                ? "…"
+                : ahead
+                  ? `Rentrée le ${session.schoolStartLabel}`
+                  : `Écrits ${session.writtenLabel}${toConfirm(session)}`}
+              {registration > 0 && `. Fin des inscriptions dans ${registration} j`}
             </span>
           </div>
         </div>
