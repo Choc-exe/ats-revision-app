@@ -8,9 +8,9 @@ import Dashboard from "@/components/home/Dashboard";
 import SubjectList from "@/components/home/SubjectList";
 import {
   Activity,
-  Brain,
   FileDown,
   Landmark,
+  Layers,
   PenLine,
   Presentation,
   Timer,
@@ -68,10 +68,10 @@ const TOOLS = [
     iconBox: "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400",
   },
   {
-    href: "/carnet-erreurs",
-    title: "Carnet d'erreurs",
-    text: "Reprise ciblée de tes pièges",
-    Icon: Brain,
+    href: "/cartes-du-jour",
+    title: "Cartes du jour",
+    text: "Flashcards dues & erreurs",
+    Icon: Layers,
     iconBox: "bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400",
   },
 ];

@@ -167,7 +167,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
         </Link>
 
         <Link
-          href="/carnet-erreurs"
+          href="/cartes-du-jour#erreurs"
           className="min-w-0 flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-red-500 dark:hover:border-red-400 p-4 shadow-xs transition-colors group"
         >
           <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center">

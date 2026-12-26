@@ -19,7 +19,6 @@ import {
   Activity,
   Menu,
   X,
-  Brain,
   Waves,
   PanelLeftClose,
   PanelLeftOpen,
@@ -43,7 +42,6 @@ const SUBJECT_ICONS: Record<string, React.ReactNode> = {
 const TOOL_LINKS = [
   { href: "/", label: "Accueil", Icon: LayoutDashboard },
   { href: "/cartes-du-jour", label: "Cartes du jour", Icon: Layers },
-  { href: "/carnet-erreurs", label: "Carnet d'erreurs", Icon: Brain },
   { href: "/kholle", label: "Khôlles", Icon: Presentation },
   { href: "/annales", label: "Annales", Icon: Landmark },
   { href: "/formulaires", label: "Formulaires", Icon: FileDown },
