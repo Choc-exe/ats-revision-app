@@ -188,5 +188,322 @@
       "$\\mathrm{d}x = \\cos t\\,\\mathrm{d}t$ et $\\sqrt{1 - \\sin^2 t} = \\cos t$ sur $\\left[0, \\frac{\\pi}{2}\\right]$.",
       "Les bornes changent : $x = 0 \\to t = 0$ et $x = 1 \\to t = \\frac{\\pi}{2}$. Le résultat est $\\frac{\\pi}{4}$, l'aire d'un quart de disque."
     ]
+  },
+  {
+    "id": "qcm-math-09-13",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est l'aire du domaine colorié ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/09-aire.svg",
+      "alt": "Domaine compris entre la parabole y = x² et la droite y = 2x, de x = 0 à x = 2.",
+      "width": 266,
+      "height": 224
+    },
+    "options": [
+      "$\\dfrac{8}{3}$",
+      "$4$",
+      "$\\dfrac{4}{3}$",
+      "$\\dfrac{20}{3}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\int_0^2 (2x - x^2)\\,\\mathrm{d} x = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2 = 4 - \\frac{8}{3} = \\frac{4}{3}$."
+    ],
+    "keyFormula": "$$\\text{aire} = \\int_a^b\\big(\\text{haut} - \\text{bas}\\big)\\,\\mathrm{d}x$$",
+    "trap": "La réponse [[A]] est l'aire sous la parabole seule. La réponse [[B]] est l'aire sous la droite seule."
+  },
+  {
+    "id": "qcm-math-09-14",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle inégalité ces rectangles montrent-ils ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/09-rectangles.svg",
+      "alt": "Courbe de 1/x et quatre rectangles de largeur 1 sous la courbe, entre x = 1 et x = 5, de hauteurs 1/2, 1/3, 1/4 et 1/5.",
+      "width": 319,
+      "height": 213
+    },
+    "options": [
+      "$\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{4} + \\dfrac{1}{5} \\ge \\ln 5$",
+      "$\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{4} + \\dfrac{1}{5} \\le \\ln 5$",
+      "$1 + \\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{4} \\le \\ln 5$",
+      "$\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{4} + \\dfrac{1}{5} \\le \\ln 4$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les rectangles sont sous la courbe : leur aire totale est plus petite que $\\int_1^5 \\frac{\\mathrm{d} x}{x} = \\ln 5$."
+    ],
+    "keyFormula": "$$\\sum_{k=2}^{n}\\frac{1}{k} \\le \\ln n \\le \\sum_{k=1}^{n-1}\\frac{1}{k}$$",
+    "trap": "La réponse [[C]] utilise les rectangles de gauche, qui dépassent la courbe : l'inégalité est dans l'autre sens."
+  },
+  {
+    "id": "qcm-math-09-15",
+    "difficulty": "Application directe",
+    "question": "Quelle est la valeur moyenne de ce signal de période $4$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/09-signal.svg",
+      "alt": "Signal de période 4 : il vaut 6 entre t = 0 et t = 1, puis -2 entre t = 1 et t = 4.",
+      "width": 362,
+      "height": 227
+    },
+    "options": [
+      "$0$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{1}{4}\\left(6 \\times 1 + (-2) \\times 3\\right) = 0$."
+    ],
+    "keyFormula": "$$\\langle u\\rangle = \\frac{1}{T}\\int_0^T u(t)\\,\\mathrm{d}t$$",
+    "trap": "La réponse [[B]] fait la moyenne de $6$ et $-2$ sans tenir compte des durées."
+  },
+  {
+    "id": "qcm-math-09-16",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la valeur efficace de ce signal ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/09-signal.svg",
+      "alt": "Signal de période 4 : il vaut 6 entre t = 0 et t = 1, puis -2 entre t = 1 et t = 4.",
+      "width": 362,
+      "height": 227
+    },
+    "options": [
+      "$0$",
+      "$12$",
+      "$3$",
+      "$2\\sqrt{3}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$U_{\\text{eff}}^2 = \\frac{1}{4}\\left(6^2 \\times 1 + (-2)^2 \\times 3\\right) = \\frac{48}{4} = 12$.",
+      "$U_{\\text{eff}} = \\sqrt{12} = 2\\sqrt{3} \\approx 3{,}5$."
+    ],
+    "keyFormula": "$$U_{\\text{eff}} = \\sqrt{\\frac{1}{T}\\int_0^T u^2(t)\\,\\mathrm{d}t}$$",
+    "trap": "La réponse [[B]] oublie la racine. Une moyenne nulle ne donne pas une valeur efficace nulle."
+  },
+  {
+    "id": "qcm-math-09-17",
+    "difficulty": "Intermédiaire",
+    "question": "Ces courbes sont celles de $\\dfrac{1}{\\sqrt{t}}$, $\\dfrac{1}{t}$ et $\\dfrac{1}{t^2}$. Laquelle a une aire finie sur $[1, +\\infty[$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/09-impropres.svg",
+      "alt": "Trois courbes positives et décroissantes qui se coupent au point (1, 1). Après t = 1, la courbe 1 est la plus haute, la courbe 3 la plus basse.",
+      "width": 341,
+      "height": 227
+    },
+    "options": [
+      "La courbe 1",
+      "La courbe 2",
+      "La courbe 3",
+      "Les courbes 2 et 3"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\int_1^{+\\infty}\\frac{\\mathrm{d} t}{t^\\alpha}$ converge si et seulement si $\\alpha > 1$.",
+      "La plus basse après $1$ est $\\frac{1}{t^2}$ : c'est la seule qui convient."
+    ],
+    "trap": "La réponse [[D]] : $\\frac{1}{t}$ tend vers $0$, mais trop lentement. Son intégrale est $\\ln X \\to +\\infty$."
+  },
+  {
+    "id": "qcm-math-09-18",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{\\pi} x\\sin x\\,\\mathrm{d} x$ ?",
+    "options": [
+      "$0$",
+      "$\\pi$",
+      "$2$",
+      "$-\\pi$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Par parties avec $u = x$ et $v' = \\sin x$ : $\\big[-x\\cos x\\big]_0^\\pi + \\int_0^\\pi\\cos x\\,\\mathrm{d} x = \\pi + 0$."
+    ],
+    "trap": "La réponse [[D]] oublie que $\\cos\\pi = -1$."
+  },
+  {
+    "id": "qcm-math-09-19",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{1} \\frac{\\mathrm{d} x}{(x + 1)(x + 2)}$ ?",
+    "options": [
+      "$\\ln\\dfrac{4}{3}$",
+      "$\\ln\\dfrac{3}{2}$",
+      "$\\ln 6$",
+      "$\\ln\\dfrac{3}{4}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{1}{(x+1)(x+2)} = \\frac{1}{x+1} - \\frac{1}{x+2}$.",
+      "$\\left[\\ln\\frac{x+1}{x+2}\\right]_0^1 = \\ln\\frac{2}{3} - \\ln\\frac{1}{2} = \\ln\\frac{4}{3}$."
+    ],
+    "trap": "La réponse [[D]] est négative : impossible pour l'intégrale d'une fonction positive."
+  },
+  {
+    "id": "qcm-math-09-20",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{1} \\frac{\\mathrm{d} x}{\\sqrt{4 - x^2}}$ ?",
+    "options": [
+      "$\\dfrac{\\pi}{2}$",
+      "$\\dfrac{\\pi}{12}$",
+      "$\\dfrac{\\pi}{3}$",
+      "$\\dfrac{\\pi}{6}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Une primitive est $\\arcsin\\frac{x}{2}$.",
+      "$\\arcsin\\frac{1}{2} - \\arcsin 0 = \\frac{\\pi}{6}$."
+    ],
+    "keyFormula": "$$\\int\\frac{\\mathrm{d}x}{\\sqrt{a^2 - x^2}} = \\arcsin\\frac{x}{a}$$",
+    "trap": "La réponse [[B]] ajoute un facteur $\\frac{1}{2}$ : c'est la règle de l'arctangente, pas de l'arcsinus."
+  },
+  {
+    "id": "qcm-math-09-21",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la dérivée de $F(x) = \\displaystyle\\int_0^{x^2} e^{-t^2}\\,\\mathrm{d} t$ ?",
+    "options": [
+      "$e^{-x^2}$",
+      "$e^{-x^4}$",
+      "$2x\\,e^{-x^4}$",
+      "$2x\\,e^{-x^2}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$F(x) = G(x^2)$ avec $G'(t) = e^{-t^2}$.",
+      "$F'(x) = 2x\\,G'(x^2) = 2x\\,e^{-(x^2)^2}$."
+    ],
+    "keyFormula": "$$\\left(\\int_a^{u(x)} f\\right)' = u'(x)\\,f(u(x))$$",
+    "trap": "La réponse [[D]] oublie de remplacer $t$ par $x^2$ dans l'exponentielle."
+  },
+  {
+    "id": "qcm-math-09-22",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la limite de $u_n = \\displaystyle\\sum_{k=1}^{n} \\frac{1}{n + k}$ ?",
+    "options": [
+      "$0$",
+      "$\\ln 2$",
+      "$1$",
+      "$+\\infty$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$u_n = \\frac{1}{n}\\sum_{k=1}^{n}\\frac{1}{1 + k/n}$ : c'est une somme de Riemann.",
+      "$\\int_0^1\\frac{\\mathrm{d} t}{1 + t} = \\ln 2$."
+    ],
+    "keyFormula": "$$\\frac{1}{n}\\sum_{k=1}^{n} f\\left(\\frac{k}{n}\\right) \\to \\int_0^1 f$$",
+    "trap": "La réponse [[A]] : chaque terme tend vers $0$, mais il y en a de plus en plus."
+  },
+  {
+    "id": "qcm-math-09-23",
+    "difficulty": "Intermédiaire",
+    "question": "Que vaut $\\displaystyle\\int_{-1}^{1} \\left(x^3\\cos x + x^2\\right)\\mathrm{d} x$ ?",
+    "options": [
+      "$\\dfrac{2}{3}$",
+      "$0$",
+      "$\\dfrac{1}{3}$",
+      "$2\\sin 1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$x^3\\cos x$ est impaire : son intégrale est nulle.",
+      "$\\int_{-1}^{1}x^2\\,\\mathrm{d} x = \\frac{2}{3}$."
+    ]
+  },
+  {
+    "id": "qcm-math-09-24",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{1} \\ln t\\,\\mathrm{d} t$ ?",
+    "options": [
+      "Elle diverge",
+      "$1$",
+      "$0$",
+      "$-1$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Une primitive est $t\\ln t - t$.",
+      "En $0$ : $t\\ln t \\to 0$. Donc l'intégrale vaut $(0 - 1) - 0 = -1$."
+    ],
+    "trap": "La réponse [[A]] : $\\ln t \\to -\\infty$ en $0$, mais assez lentement pour que l'intégrale converge."
+  },
+  {
+    "id": "qcm-math-09-25",
+    "difficulty": "Type Concours",
+    "question": "Que vaut $\\displaystyle\\int_1^{+\\infty} \\frac{\\mathrm{d} t}{t(t + 1)}$ ?",
+    "options": [
+      "$+\\infty$",
+      "$1$",
+      "$\\ln 2$",
+      "$-\\ln 2$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{1}{t(t+1)} = \\frac{1}{t} - \\frac{1}{t+1}$, de primitive $\\ln\\frac{t}{t+1}$.",
+      "En $+\\infty$ : $\\ln 1 = 0$. En $1$ : $\\ln\\frac{1}{2} = -\\ln 2$."
+    ],
+    "trap": "La réponse [[A]] sépare en deux intégrales qui divergent chacune : c'est interdit."
+  },
+  {
+    "id": "qcm-math-09-26",
+    "difficulty": "Intermédiaire",
+    "question": "Pourquoi $\\displaystyle\\int_1^{+\\infty} \\frac{\\sin t}{t^2}\\,\\mathrm{d} t$ converge-t-elle ?",
+    "options": [
+      "Car $\\dfrac{\\sin t}{t^2} \\to 0$",
+      "Car $\\left|\\dfrac{\\sin t}{t^2}\\right| \\le \\dfrac{1}{t^2}$",
+      "Car $\\sin t$ est bornée",
+      "Car $\\dfrac{\\sin t}{t^2} \\sim \\dfrac{1}{t}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\int_1^{+\\infty}\\frac{\\mathrm{d} t}{t^2}$ converge : l'intégrale converge absolument, donc elle converge."
+    ],
+    "trap": "La réponse [[A]] ne suffit pas : $\\frac{1}{t} \\to 0$ et son intégrale diverge."
+  },
+  {
+    "id": "qcm-math-09-27",
+    "difficulty": "Application directe",
+    "question": "Quelle est une primitive de $\\tan x$ sur $\\left]-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right[$ ?",
+    "options": [
+      "$-\\ln(\\cos x)$",
+      "$\\ln(\\cos x)$",
+      "$\\ln(\\sin x)$",
+      "$1 + \\tan^2 x$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\tan x = \\frac{\\sin x}{\\cos x} = -\\frac{u'}{u}$ avec $u = \\cos x$."
+    ],
+    "trap": "La réponse [[D]] est la dérivée de la tangente."
+  },
+  {
+    "id": "qcm-math-09-28",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la limite de $I_n = \\displaystyle\\int_0^{1} \\frac{x^n}{1 + x}\\,\\mathrm{d} x$ quand $n \\to +\\infty$ ?",
+    "options": [
+      "$\\ln 2$",
+      "$\\dfrac{1}{2}$",
+      "$+\\infty$",
+      "$0$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$0 \\le \\frac{x^n}{1 + x} \\le x^n$ sur $[0, 1]$.",
+      "$0 \\le I_n \\le \\frac{1}{n + 1}$ : on conclut avec les gendarmes."
+    ]
+  },
+  {
+    "id": "qcm-math-09-29",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\displaystyle\\int_0^{\\pi/2} \\cos^3 x\\,\\mathrm{d} x$ ?",
+    "options": [
+      "$\\dfrac{1}{4}$",
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{2}{3}$",
+      "$\\dfrac{\\pi}{4}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\cos^3 x = \\cos x(1 - \\sin^2 x)$ : on pose $u = \\sin x$.",
+      "$\\int_0^1(1 - u^2)\\,\\mathrm{d} u = \\frac{2}{3}$."
+    ]
   }
 ]

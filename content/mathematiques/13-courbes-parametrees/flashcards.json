@@ -98,5 +98,77 @@
     "category": "Piège Classique",
     "front": "Deux paramétrages différents donnent-ils des courbes différentes ?",
     "back": "Pas forcément. $(\\cos t, \\sin t)$ et $(\\cos 2t, \\sin 2t)$ décrivent le même cercle, à des vitesses différentes."
+  },
+  {
+    "id": "fc-math-13-16",
+    "category": "Formule Critique",
+    "front": "Paramétrer une ellipse et un cercle",
+    "back": "Centre $(x_0, y_0)$, demi-axes $a$ et $b$. Cercle : $a = b = R$.",
+    "formula": "$x = x_0 + a\\cos t$, $y = y_0 + b\\sin t$ avec $t \\in [0, 2\\pi]$"
+  },
+  {
+    "id": "fc-math-13-17",
+    "category": "Formule Critique",
+    "front": "Paramétrer une droite, un segment",
+    "back": "Avec le point $A$ et le vecteur $\\vec{AB}$.",
+    "formula": "$M(t) = A + t\\,\\vec{AB}$ : droite si $t \\in \\mathbb{R}$, segment $[AB]$ si $t \\in [0, 1]$"
+  },
+  {
+    "id": "fc-math-13-18",
+    "category": "Méthode",
+    "front": "Passer à l'équation cartésienne",
+    "back": "On élimine $t$ : on l'exprime avec $x$, ou on utilise $\\cos^2 + \\sin^2 = 1$, ou on combine $x + y$ et $x - y$. Attention à la partie de la courbe réellement décrite."
+  },
+  {
+    "id": "fc-math-13-19",
+    "category": "Définition",
+    "front": "Vecteur vitesse et vecteur accélération",
+    "back": "Dérivées première et seconde de $\\vec{OM}$. La vitesse est tangente à la trajectoire.",
+    "formula": "$\\vec{v} = (x', y')$ et $\\vec{a} = (x'', y'')$"
+  },
+  {
+    "id": "fc-math-13-20",
+    "category": "Formule Critique",
+    "front": "Vitesse en coordonnées polaires",
+    "back": "On dérive $\\vec{OM} = r\\,\\vec{u}_r$.",
+    "formula": "$\\vec{v} = r'\\,\\vec{u}_r + r\\theta'\\,\\vec{u}_\\theta$"
+  },
+  {
+    "id": "fc-math-13-21",
+    "category": "Formule Critique",
+    "front": "Paramétrer une branche d'hyperbole",
+    "back": "Avec les fonctions hyperboliques, car $\\mathrm{ch}^2 - \\mathrm{sh}^2 = 1$.",
+    "formula": "$x = a\\,\\mathrm{ch}\\,t$, $y = b\\,\\mathrm{sh}\\,t$ : $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$"
+  },
+  {
+    "id": "fc-math-13-22",
+    "category": "Méthode",
+    "front": "Remplir le tableau commun de $x$ et $y$",
+    "back": "Une ligne pour $t$, puis $x'$, $x$, $y$, $y'$. On lit la direction du mouvement : $x$ croît, vers la droite ; $y$ croît, vers le haut."
+  },
+  {
+    "id": "fc-math-13-23",
+    "category": "Méthode",
+    "front": "Tangente en un point double",
+    "back": "La courbe y passe pour deux valeurs $t_1$ et $t_2$ : il y a deux tangentes, une par valeur, à calculer séparément."
+  },
+  {
+    "id": "fc-math-13-24",
+    "category": "Formule Critique",
+    "front": "Le long de la courbe : dérivée d'une fonction $f(x(t), y(t))$",
+    "back": "C'est la règle de la chaîne, un produit scalaire avec la vitesse.",
+    "formula": "$\\frac{\\mathrm{d}}{\\mathrm{d} t}f(M(t)) = \\overrightarrow{\\text{grad}}\\,f\\cdot\\vec{v}$"
+  },
+  {
+    "id": "fc-math-13-25",
+    "category": "Piège Classique",
+    "front": "Pente de la tangente : peut-on écrire $\\frac{y'}{x'}$ partout ?",
+    "back": "Non. Si $x' = 0$ et $y' \\neq 0$, la tangente est verticale. Si les deux sont nuls, on passe aux dérivées suivantes."
+  },
+  {
+    "id": "fc-math-13-26",
+    "category": "Définition",
+    "front": "Mouvement rapide ou lent sur la même courbe",
+    "back": "Changer de paramètre change la vitesse, pas la courbe. $(\\cos t, \\sin t)$ et $(\\cos 3t, \\sin 3t)$ donnent le même cercle, à des vitesses de norme $1$ et $3$."
   }
 ]

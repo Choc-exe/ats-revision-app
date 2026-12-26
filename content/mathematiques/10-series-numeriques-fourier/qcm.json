@@ -185,5 +185,324 @@
       "Formule de Parseval : $\\langle u^2\\rangle = a_0^2 + \\frac{1}{2}\\sum(a_n^2 + b_n^2)$.",
       "$4 + \\frac{36 + 64}{2} = 54$."
     ]
+  },
+  {
+    "id": "qcm-math-10-13",
+    "difficulty": "Intermédiaire",
+    "question": "Quel signal n'a que des termes en cosinus, sans composante continue ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/10-signaux.svg",
+      "alt": "Trois signaux de période 2 pi. Signal 1 : créneau, symétrique par rapport à l'origine. Signal 2 : triangle, symétrique par rapport à l'axe vertical et de moyenne nulle. Signal 3 : dents de scie toujours positives.",
+      "width": 333,
+      "height": 362
+    },
+    "options": [
+      "Le signal 1",
+      "Le signal 2",
+      "Le signal 3",
+      "Les signaux 1 et 2"
+    ],
+    "correct": 1,
+    "steps": [
+      "Seulement des cosinus : le signal est pair. Pas de composante continue : sa moyenne est nulle.",
+      "Le triangle est symétrique par rapport à l'axe vertical et centré sur zéro."
+    ],
+    "trap": "Le signal 1 est impair : il n'a que des sinus."
+  },
+  {
+    "id": "qcm-math-10-14",
+    "difficulty": "Application directe",
+    "question": "Quel signal a un coefficient $a_0$ non nul ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/10-signaux.svg",
+      "alt": "Trois signaux de période 2 pi. Signal 1 : créneau, symétrique par rapport à l'origine. Signal 2 : triangle, symétrique par rapport à l'axe vertical et de moyenne nulle. Signal 3 : dents de scie toujours positives.",
+      "width": 333,
+      "height": 362
+    },
+    "options": [
+      "Le signal 3",
+      "Le signal 1",
+      "Le signal 2",
+      "Aucun"
+    ],
+    "correct": 0,
+    "steps": [
+      "$a_0$ est la valeur moyenne. Le signal 3 est toujours positif : sa moyenne est strictement positive."
+    ],
+    "keyFormula": "$$a_0 = \\frac{1}{T}\\int_0^T f(t)\\,\\mathrm{d}t$$"
+  },
+  {
+    "id": "qcm-math-10-15",
+    "difficulty": "Intermédiaire",
+    "question": "Quand $n$ augmente, quel signal a les coefficients qui diminuent le plus vite ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/10-signaux.svg",
+      "alt": "Trois signaux de période 2 pi. Signal 1 : créneau, symétrique par rapport à l'origine. Signal 2 : triangle, symétrique par rapport à l'axe vertical et de moyenne nulle. Signal 3 : dents de scie toujours positives.",
+      "width": 333,
+      "height": 362
+    },
+    "options": [
+      "Le signal 1, en $\\dfrac{1}{n^2}$",
+      "Le signal 3, en $\\dfrac{1}{n^2}$",
+      "Ils diminuent tous en $\\dfrac{1}{n}$",
+      "Le signal 2, en $\\dfrac{1}{n^2}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le signal 2 est continu : ses coefficients diminuent en $\\frac{1}{n^2}$.",
+      "Les signaux 1 et 3 ont des sauts : leurs coefficients diminuent en $\\frac{1}{n}$."
+    ],
+    "trap": "Plus un signal est régulier, moins il contient de hautes fréquences."
+  },
+  {
+    "id": "qcm-math-10-16",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la valeur efficace de la tension qui a ce spectre ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/10-spectre.svg",
+      "alt": "Spectre d'une tension : 1 V à 0 Hz, 4 V à 50 Hz et 2 V à 150 Hz.",
+      "width": 353,
+      "height": 228
+    },
+    "options": [
+      "$\\sqrt{21} \\approx 4{,}6\\ \\text{V}$",
+      "$7\\ \\text{V}$",
+      "$\\sqrt{11} \\approx 3{,}3\\ \\text{V}$",
+      "$11\\ \\text{V}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Parseval : $U_{\\text{eff}}^2 = 1^2 + \\frac{4^2}{2} + \\frac{2^2}{2} = 1 + 8 + 2 = 11$."
+    ],
+    "keyFormula": "$$U_{\\text{eff}}^2 = a_0^2 + \\frac{1}{2}\\sum_{n \\ge 1}c_n^2$$",
+    "trap": "La réponse [[A]] oublie les facteurs $\\frac{1}{2}$. La réponse [[B]] ajoute les amplitudes."
+  },
+  {
+    "id": "qcm-math-10-17",
+    "difficulty": "Application directe",
+    "question": "Quelle est la période de la tension qui a ce spectre ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/10-spectre.svg",
+      "alt": "Spectre d'une tension : 1 V à 0 Hz, 4 V à 50 Hz et 2 V à 150 Hz.",
+      "width": 353,
+      "height": 228
+    },
+    "options": [
+      "$6{,}7\\ \\text{ms}$",
+      "$20\\ \\text{ms}$",
+      "$5\\ \\text{ms}$",
+      "$150\\ \\text{ms}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le fondamental est à $50\\ \\text{Hz}$, les autres raies sont des multiples de cette fréquence.",
+      "$T = \\frac{1}{50} = 20\\ \\text{ms}$."
+    ],
+    "trap": "La réponse [[A]] est la période de l'harmonique $3$."
+  },
+  {
+    "id": "qcm-math-10-18",
+    "difficulty": "Calculatoire",
+    "question": "Cette suite converge vers $S = \\displaystyle\\sum_{n=1}^{+\\infty} \\frac{(-1)^{n+1}}{n}$. À partir de quel $N$ est-on sûr que $|S - S_N| \\le 0{,}1$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/10-alternee.svg",
+      "alt": "Sommes partielles de la série alternée : elles passent tour à tour au-dessus et au-dessous de la somme S, de plus en plus près.",
+      "width": 363,
+      "height": 227
+    },
+    "options": [
+      "$N = 9$",
+      "$N = 10$",
+      "$N = 5$",
+      "$N = 100$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le reste d'une série alternée est plus petit que le premier terme négligé : $|S - S_N| \\le \\frac{1}{N + 1}$.",
+      "$\\frac{1}{N + 1} \\le 0{,}1$ donne $N \\ge 9$."
+    ],
+    "keyFormula": "$$|S - S_N| \\le a_{N+1}$$",
+    "trap": "La réponse [[B]] utilise $\\frac{1}{N}$, le dernier terme gardé."
+  },
+  {
+    "id": "qcm-math-10-19",
+    "difficulty": "Application directe",
+    "question": "Quelle est la nature de $\\displaystyle\\sum \\frac{n}{n^3 + 1}$ ?",
+    "options": [
+      "Elle diverge, comme $\\displaystyle\\sum\\frac{1}{n}$",
+      "Elle diverge, car $\\dfrac{u_{n+1}}{u_n} \\to 1$",
+      "Elle converge, car son terme tend vers $0$",
+      "Elle converge, comme $\\displaystyle\\sum\\frac{1}{n^2}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{n}{n^3 + 1} \\sim \\frac{1}{n^2}$ et les termes sont positifs."
+    ],
+    "trap": "La réponse [[B]] : quand la limite vaut $1$, la règle de d'Alembert ne dit rien. La réponse [[C]] a la bonne conclusion mais un argument faux."
+  },
+  {
+    "id": "qcm-math-10-20",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la nature de $\\displaystyle\\sum \\sin\\left(\\frac{1}{n}\\right)$ ?",
+    "options": [
+      "Elle converge, car $\\sin\\left(\\dfrac{1}{n}\\right) \\to 0$",
+      "Elle converge, car le sinus est borné",
+      "Elle diverge",
+      "Elle converge comme une série alternée"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\sin\\frac{1}{n} \\sim \\frac{1}{n}$, terme positif d'une série divergente."
+    ]
+  },
+  {
+    "id": "qcm-math-10-21",
+    "difficulty": "Application directe",
+    "question": "Que vaut $\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{1}{3^n}$ ?",
+    "options": [
+      "$\\dfrac{3}{2}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{3}$",
+      "$1$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\frac{1/3}{1 - 1/3} = \\frac{1}{2}$."
+    ],
+    "keyFormula": "$$\\sum_{n=p}^{+\\infty}q^n = \\frac{q^p}{1 - q}$$",
+    "trap": "La réponse [[A]] compte le terme $n = 0$."
+  },
+  {
+    "id": "qcm-math-10-22",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la nature de $\\displaystyle\\sum \\frac{n!}{n^n}$ ?",
+    "options": [
+      "Elle converge, car $\\dfrac{u_{n+1}}{u_n} \\to \\dfrac{1}{e}$",
+      "Elle diverge, car $n! \\to +\\infty$",
+      "On ne peut pas conclure, car $\\dfrac{u_{n+1}}{u_n} \\to 1$",
+      "Elle diverge, car $\\dfrac{u_{n+1}}{u_n} \\to e$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{u_{n+1}}{u_n} = \\frac{(n+1)\\,n^n}{(n+1)^{n+1}} = \\left(\\frac{n}{n+1}\\right)^n$.",
+      "Cette quantité tend vers $\\frac{1}{e} < 1$."
+    ],
+    "trap": "La réponse [[C]] : $\\frac{n}{n+1} \\to 1$, mais la puissance $n$ change la limite."
+  },
+  {
+    "id": "qcm-math-10-23",
+    "difficulty": "Intermédiaire",
+    "question": "Que peut-on dire de $\\displaystyle\\sum \\frac{(-1)^n}{\\sqrt{n}}$ ?",
+    "options": [
+      "Elle converge absolument",
+      "Elle diverge",
+      "Elle converge vers $0$",
+      "Elle converge, mais pas absolument"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{1}{\\sqrt{n}}$ décroît vers $0$ : critère des séries alternées.",
+      "$\\sum\\frac{1}{\\sqrt{n}}$ diverge (Riemann, $\\alpha = \\frac{1}{2}$)."
+    ]
+  },
+  {
+    "id": "qcm-math-10-24",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la nature de $\\displaystyle\\sum \\ln\\left(1 + \\frac{1}{n}\\right)$ ?",
+    "options": [
+      "Elle converge vers $\\ln 2$",
+      "Elle converge vers $1$",
+      "Elle diverge : $S_N = \\ln(N + 1)$",
+      "Elle converge, car $\\ln\\left(1 + \\dfrac{1}{n}\\right) \\to 0$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\ln\\left(1 + \\frac{1}{n}\\right) = \\ln(n+1) - \\ln n$ : la somme est télescopique.",
+      "$S_N = \\ln(N + 1) \\to +\\infty$. On retrouve l'équivalent $\\frac{1}{n}$."
+    ]
+  },
+  {
+    "id": "qcm-math-10-25",
+    "difficulty": "Calculatoire",
+    "question": "Un créneau impair de période $2\\pi$ vaut $1$ sur $]0, \\pi[$. Que vaut $b_1$ ?",
+    "options": [
+      "$1$",
+      "$\\dfrac{4}{\\pi}$",
+      "$\\dfrac{2}{\\pi}$",
+      "$\\dfrac{1}{\\pi}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$b_1 = \\frac{2}{\\pi}\\int_0^\\pi\\sin t\\,\\mathrm{d} t = \\frac{2}{\\pi} \\times 2$.",
+      "Le fondamental dépasse donc l'amplitude du créneau."
+    ],
+    "keyFormula": "$$b_n = \\frac{4}{T}\\int_0^{T/2}f(t)\\sin(n\\omega t)\\,\\mathrm{d}t \\text{ si } f \\text{ est impaire}$$",
+    "trap": "La réponse [[C]] oublie de doubler l'intégrale sur la demi-période."
+  },
+  {
+    "id": "qcm-math-10-26",
+    "difficulty": "Type Concours",
+    "question": "Le créneau impair d'amplitude $1$ a pour coefficients $b_{2p+1} = \\dfrac{4}{\\pi(2p+1)}$, les autres sont nuls. Que vaut $\\displaystyle\\sum_{p=0}^{+\\infty} \\frac{1}{(2p+1)^2}$ ?",
+    "options": [
+      "$\\dfrac{\\pi^2}{8}$",
+      "$\\dfrac{\\pi^2}{6}$",
+      "$\\dfrac{\\pi^2}{16}$",
+      "$\\dfrac{\\pi}{4}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Parseval : la moyenne de $f^2$ vaut $1$.",
+      "$1 = \\frac{1}{2} \\times \\frac{16}{\\pi^2}\\sum\\frac{1}{(2p+1)^2}$, donc la somme vaut $\\frac{\\pi^2}{8}$."
+    ],
+    "trap": "La réponse [[B]] est la somme sur tous les entiers. La réponse [[C]] oublie le facteur $\\frac{1}{2}$ de Parseval."
+  },
+  {
+    "id": "qcm-math-10-27",
+    "difficulty": "Type Concours",
+    "question": "Le même créneau vaut $f(t) = \\dfrac{4}{\\pi}\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{\\sin((2p+1)t)}{2p+1}$. En prenant $t = \\dfrac{\\pi}{2}$, quelle somme obtient-on ?",
+    "options": [
+      "$\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{1}{2p+1} = \\frac{\\pi}{4}$",
+      "$\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{(-1)^p}{2p+1} = \\frac{\\pi}{2}$",
+      "$\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{(-1)^p}{2p+1} = 1$",
+      "$\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{(-1)^p}{2p+1} = \\frac{\\pi}{4}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\sin\\left((2p+1)\\frac{\\pi}{2}\\right) = (-1)^p$.",
+      "Dirichlet : $f$ est continue en $\\frac{\\pi}{2}$ et $f\\left(\\frac{\\pi}{2}\\right) = 1$."
+    ],
+    "trap": "La réponse [[A]] est impossible : cette série diverge."
+  },
+  {
+    "id": "qcm-math-10-28",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la valeur moyenne de $f(t) = |\\sin t|$ ?",
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{2}{\\pi}$",
+      "$\\dfrac{1}{\\pi}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$f$ a pour période $\\pi$ : $a_0 = \\frac{1}{\\pi}\\int_0^\\pi\\sin t\\,\\mathrm{d} t = \\frac{2}{\\pi}$."
+    ],
+    "trap": "La réponse [[A]] est la moyenne de $\\sin t$ sans valeur absolue. La réponse [[D]] est celle du redressement simple alternance."
+  },
+  {
+    "id": "qcm-math-10-29",
+    "difficulty": "Intermédiaire",
+    "question": "Un signal vérifie $f\\left(t + \\dfrac{T}{2}\\right) = -f(t)$. Que dit cette symétrie sur son spectre ?",
+    "options": [
+      "Il n'a que des harmoniques de rang pair",
+      "Il n'a que des harmoniques de rang impair",
+      "Il n'a que des sinus",
+      "Il n'a que des cosinus"
+    ],
+    "correct": 1,
+    "steps": [
+      "Un décalage de $\\frac{T}{2}$ multiplie l'harmonique $n$ par $(-1)^n$.",
+      "Il faut $(-1)^n = -1$ : $n$ est impair. La moyenne est nulle aussi."
+    ]
   }
 ]

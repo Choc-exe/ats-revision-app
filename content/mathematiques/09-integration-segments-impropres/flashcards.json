@@ -96,5 +96,85 @@
     "category": "Piège Classique",
     "front": "Peut-on calculer $\\int_{-1}^{1}\\frac{\\mathrm{d}x}{x^2}$ avec une primitive ?",
     "back": "Non : la fonction n'est pas définie en $0$ et l'intégrale diverge. Un calcul aveugle donnerait $-2$, ce qui est absurde pour une fonction positive."
+  },
+  {
+    "id": "fc-math-09-16",
+    "category": "Méthode",
+    "front": "Quel facteur dériver dans une intégration par parties ?",
+    "back": "Celui qui se simplifie quand on le dérive. Ordre pratique : logarithme, arctangente, polynôme, puis sinus, cosinus ou exponentielle."
+  },
+  {
+    "id": "fc-math-09-17",
+    "category": "Formule Critique",
+    "front": "Aire entre deux courbes",
+    "back": "Fonction du haut moins fonction du bas. Si les courbes se croisent, on découpe.",
+    "formula": "$\\int_a^b|f(x) - g(x)|\\,\\mathrm{d} x$"
+  },
+  {
+    "id": "fc-math-09-18",
+    "category": "Théorème",
+    "front": "Positivité et encadrement d'une intégrale",
+    "back": "Pour $a < b$ : si $f \\le g$ alors $\\int_a^b f \\le \\int_a^b g$.",
+    "formula": "$m(b - a) \\le \\int_a^b f \\le M(b - a)$ si $m \\le f \\le M$"
+  },
+  {
+    "id": "fc-math-09-19",
+    "category": "Formule Critique",
+    "front": "Intégrale sur une période",
+    "back": "Pour $f$ de période $T$, le point de départ ne compte pas.",
+    "formula": "$\\int_a^{a+T}f(t)\\,\\mathrm{d} t = \\int_0^T f(t)\\,\\mathrm{d} t$"
+  },
+  {
+    "id": "fc-math-09-20",
+    "category": "Formule Critique",
+    "front": "Intégrale de $e^{-at}$ sur $[0, +\\infty[$",
+    "back": "Converge si et seulement si $a > 0$.",
+    "formula": "$\\int_0^{+\\infty}e^{-at}\\,\\mathrm{d} t = \\frac{1}{a}$"
+  },
+  {
+    "id": "fc-math-09-21",
+    "category": "Théorème",
+    "front": "Critère d'équivalence pour les intégrales impropres",
+    "back": "Si $f$ et $g$ sont positives et équivalentes à la borne qui pose problème, leurs intégrales sont de même nature.",
+    "tip": "Même nature ne veut pas dire même valeur."
+  },
+  {
+    "id": "fc-math-09-22",
+    "category": "Théorème",
+    "front": "Convergence absolue d'une intégrale",
+    "back": "Si $\\int|f|$ converge, alors $\\int f$ converge. Utile quand $f$ change de signe."
+  },
+  {
+    "id": "fc-math-09-23",
+    "category": "Méthode",
+    "front": "Intégrale impropre avec deux problèmes",
+    "back": "On coupe en un point au milieu et on étudie chaque morceau. Si l'un des deux diverge, l'intégrale entière diverge.",
+    "tip": "Exemple : $\\int_0^{+\\infty}$ d'une fonction non définie en $0$."
+  },
+  {
+    "id": "fc-math-09-24",
+    "category": "Formule Critique",
+    "front": "Primitives de $e^{ax}\\cos(bx)$ et $e^{ax}\\sin(bx)$",
+    "back": "On prend la partie réelle ou imaginaire d'une primitive de $e^{(a+ib)x}$.",
+    "formula": "$\\int e^{(a+ib)x}\\,\\mathrm{d} x = \\frac{e^{(a+ib)x}}{a + ib}$"
+  },
+  {
+    "id": "fc-math-09-25",
+    "category": "Formule Critique",
+    "front": "Primitive de $\\tan$, de $\\frac{1}{\\cos^2}$ et de $\\ln$",
+    "back": "À une constante près.",
+    "formula": "$-\\ln|\\cos x|$, $\\tan x$ et $x\\ln x - x$"
+  },
+  {
+    "id": "fc-math-09-26",
+    "category": "Méthode",
+    "front": "Intégrer $\\frac{1}{x^2 + bx + c}$",
+    "back": "$\\Delta > 0$ : éléments simples, donc des logarithmes. $\\Delta < 0$ : forme canonique, donc une arctangente. $\\Delta = 0$ : $-\\frac{1}{x - x_0}$."
+  },
+  {
+    "id": "fc-math-09-27",
+    "category": "Piège Classique",
+    "front": "$\\int_1^{+\\infty} f$ converge : est-ce que $f \\to 0$ ?",
+    "back": "Pas toujours, mais si $f$ a une limite, c'est $0$. Dans l'autre sens, $f \\to 0$ ne suffit pas pour converger : $\\frac{1}{t}$ le montre."
   }
 ]

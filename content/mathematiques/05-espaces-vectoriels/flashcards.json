@@ -105,5 +105,82 @@
     "category": "Piège Classique",
     "front": "Une famille contenant le vecteur nul peut-elle être libre ?",
     "back": "Non : $1 \\cdot 0 = 0$ est une combinaison nulle dont un coefficient n'est pas nul."
+  },
+  {
+    "id": "fc-math-05-16",
+    "category": "Définition",
+    "front": "$\\text{Vect}(u_1, \\dots, u_p)$",
+    "back": "Ensemble de toutes les combinaisons linéaires de ces vecteurs. C'est le plus petit sous-espace qui les contient.",
+    "formula": "$\\{\\lambda_1u_1 + \\dots + \\lambda_pu_p\\}$"
+  },
+  {
+    "id": "fc-math-05-17",
+    "category": "Méthode",
+    "front": "Écrire la matrice d'une application linéaire",
+    "back": "La colonne $j$ contient les coordonnées de $f(e_j)$ dans la base d'arrivée. Taille : (dimension d'arrivée) $\\times$ (dimension de départ)."
+  },
+  {
+    "id": "fc-math-05-18",
+    "category": "Formule Critique",
+    "front": "Image et noyau d'un projecteur",
+    "back": "$p$ projette sur $\\text{Im} p$, parallèlement à $\\text{Ker} p$.",
+    "formula": "$\\text{Im} p = \\{x,\\ p(x) = x\\}$ et $E = \\text{Im} p \\oplus \\text{Ker} p$",
+    "tip": "La trace d'un projecteur est égale à son rang."
+  },
+  {
+    "id": "fc-math-05-19",
+    "category": "Théorème",
+    "front": "Que dit une application injective sur les dimensions ?",
+    "back": "Si $f : E \\to F$ est injective, $\\dim E \\le \\dim F$. Si elle est surjective, $\\dim E \\ge \\dim F$. Si elle est bijective, les dimensions sont égales."
+  },
+  {
+    "id": "fc-math-05-20",
+    "category": "Formule Critique",
+    "front": "Dimensions de quelques sous-espaces de matrices $n \\times n$",
+    "back": "On compte les coefficients que l'on choisit librement.",
+    "formula": "Symétriques : $\\frac{n(n+1)}{2}$. Antisymétriques : $\\frac{n(n-1)}{2}$. Diagonales : $n$"
+  },
+  {
+    "id": "fc-math-05-21",
+    "category": "Méthode",
+    "front": "Trouver une base d'un sous-espace défini par des équations",
+    "back": "On résout le système, on exprime les inconnues avec les paramètres, puis on sépare les paramètres : chacun donne un vecteur de base."
+  },
+  {
+    "id": "fc-math-05-22",
+    "category": "Méthode",
+    "front": "Passer d'une famille génératrice à une équation",
+    "back": "On écrit que $(x, y, z)$ est combinaison des vecteurs et on élimine les coefficients. Pour deux vecteurs de $\\mathbb{R}^3$, le produit vectoriel donne la normale du plan."
+  },
+  {
+    "id": "fc-math-05-23",
+    "category": "Théorème",
+    "front": "Rang d'une famille de vecteurs",
+    "back": "C'est la dimension de l'espace qu'elle engendre, et le nombre de pivots de sa matrice. Il ne change pas quand on échange, multiplie (par un réel non nul) ou combine les vecteurs."
+  },
+  {
+    "id": "fc-math-05-24",
+    "category": "Piège Classique",
+    "front": "La réunion de deux sous-espaces est-elle un sous-espace ?",
+    "back": "Non, sauf si l'un contient l'autre. La somme de deux vecteurs pris dans deux droites différentes sort des deux droites. Il faut prendre $F + G$."
+  },
+  {
+    "id": "fc-math-05-25",
+    "category": "Méthode",
+    "front": "Montrer que des fonctions sont libres",
+    "back": "On suppose une combinaison nulle pour tout $x$. On choisit des valeurs de $x$, on dérive, ou on regarde la limite, pour prouver que les coefficients sont nuls."
+  },
+  {
+    "id": "fc-math-05-26",
+    "category": "Formule Critique",
+    "front": "Composée et inverse avec les matrices",
+    "back": "$A$ et $B$ sont les matrices de $f$ et de $g$ dans les mêmes bases.",
+    "formula": "$\\text{Mat}(f \\circ g) = AB$ et $\\text{Mat}(f^{-1}) = A^{-1}$"
+  },
+  {
+    "id": "fc-math-05-27",
+    "category": "Piège Classique",
+    "front": "$\\text{Ker} f$ et $\\text{Im} f$ sont-ils toujours supplémentaires ?",
+    "back": "Non. Leurs dimensions s'ajoutent bien à $\\dim E$, mais ils peuvent se couper. Exemple : $f(x, y) = (y, 0)$ a le même noyau et la même image."
   }
 ]

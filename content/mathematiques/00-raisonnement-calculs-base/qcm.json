@@ -202,5 +202,296 @@
     ],
     "keyFormula": "(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k",
     "trap": "Il faut élever le $2$ à la puissance $3$ aussi."
+  },
+  {
+    "id": "qcm-math-00-13",
+    "difficulty": "Intermédiaire",
+    "question": "Sur $[0, 2\\pi]$, l'arc en gras représente les solutions de quelle inéquation ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/00-cercle.svg",
+      "alt": "Cercle trigonométrique. L'arc en gras est la partie du cercle située au-dessus de la droite horizontale d'ordonnée 1/2.",
+      "width": 222,
+      "height": 208
+    },
+    "options": [
+      "$\\cos x \\ge \\dfrac{1}{2}$",
+      "$\\sin x \\ge \\dfrac{\\sqrt{3}}{2}$",
+      "$\\cos x \\le \\dfrac{1}{2}$",
+      "$\\sin x \\ge \\dfrac{1}{2}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le sinus se lit sur l'axe vertical : l'arc est au-dessus de la hauteur $\\frac{1}{2}$.",
+      "Les solutions sont $\\left[\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\right]$."
+    ],
+    "trap": "La réponse [[A]] lit l'axe horizontal, celui du cosinus."
+  },
+  {
+    "id": "qcm-math-00-14",
+    "difficulty": "Intermédiaire",
+    "question": "Quel ensemble est colorié ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/00-venn.svg",
+      "alt": "Deux ensembles A et B qui se coupent. Sont coloriées la partie de A hors de B et la partie de B hors de A, mais pas la partie commune.",
+      "width": 255,
+      "height": 161
+    },
+    "options": [
+      "$\\overline{A \\cap B}$",
+      "$A \\cap \\overline{B}$",
+      "$(A \\cup B) \\cap \\overline{A \\cap B}$",
+      "$\\overline{A} \\cup \\overline{B}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Les points coloriés sont dans $A$ ou dans $B$, mais pas dans les deux.",
+      "C'est aussi $(A \\cap \\overline{B}) \\cup (\\overline{A} \\cap B)$."
+    ],
+    "trap": "Les réponses [[A]] et [[D]] sont le même ensemble (loi de Morgan) : elles contiennent aussi l'extérieur de $A \\cup B$."
+  },
+  {
+    "id": "qcm-math-00-15",
+    "difficulty": "Type Concours",
+    "question": "Voici la courbe de $f(x) = |x + 1| + |x - 2|$. Quelles sont les solutions de $f(x) = 5$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/00-valeurs-absolues.svg",
+      "alt": "Courbe affine par morceaux : elle descend jusqu'au point (-1, 3), reste à la hauteur 3 entre x = -1 et x = 2, puis monte avec une pente de 2.",
+      "width": 311,
+      "height": 219
+    },
+    "options": [
+      "$x = 3$ seulement",
+      "$x = -2$ et $x = 3$",
+      "$x = -1$ et $x = 2$",
+      "$x = -3$ et $x = 4$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Pour $x \\ge 2$ : $f(x) = 2x - 1 = 5$ donne $x = 3$.",
+      "Pour $x \\le -1$ : $f(x) = -2x + 1 = 5$ donne $x = -2$. Entre $-1$ et $2$, $f$ vaut $3$."
+    ],
+    "trap": "La réponse [[A]] oublie le cas où les deux quantités sont négatives."
+  },
+  {
+    "id": "qcm-math-00-16",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la négation de « $\\forall \\varepsilon > 0,\\ \\exists N \\in \\mathbb{N},\\ \\forall n \\ge N,\\ |u_n| \\le \\varepsilon$ » ?",
+    "options": [
+      "$\\exists \\varepsilon > 0,\\ \\forall N \\in \\mathbb{N},\\ \\exists n \\ge N,\\ |u_n| > \\varepsilon$",
+      "$\\exists \\varepsilon > 0,\\ \\forall N \\in \\mathbb{N},\\ \\forall n \\ge N,\\ |u_n| > \\varepsilon$",
+      "$\\exists \\varepsilon \\le 0,\\ \\forall N \\in \\mathbb{N},\\ \\exists n < N,\\ |u_n| > \\varepsilon$",
+      "$\\forall \\varepsilon > 0,\\ \\forall N \\in \\mathbb{N},\\ \\exists n \\ge N,\\ |u_n| > \\varepsilon$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On échange chaque $\\forall$ et chaque $\\exists$, et on nie la conclusion.",
+      "Les domaines $\\varepsilon > 0$ et $n \\ge N$ ne changent pas."
+    ],
+    "trap": "La réponse [[C]] nie aussi les domaines : c'est l'erreur la plus fréquente."
+  },
+  {
+    "id": "qcm-math-00-17",
+    "difficulty": "Intermédiaire",
+    "question": "Soit $x$ réel. Que dire de la réciproque de « $x > 2 \\Rightarrow x^2 > 4$ » ?",
+    "options": [
+      "Elle est vraie, car l'implication est vraie",
+      "Elle est fausse : $x = 3$ est un contre-exemple",
+      "Elle est vraie, car c'est la contraposée",
+      "Elle est fausse : $x = -3$ est un contre-exemple"
+    ],
+    "correct": 3,
+    "steps": [
+      "La réciproque est « $x^2 > 4 \\Rightarrow x > 2$ ».",
+      "Pour $x = -3$ : $x^2 = 9 > 4$ mais $x < 2$."
+    ],
+    "trap": "Une implication vraie peut avoir une réciproque fausse. Seule la contraposée lui est équivalente."
+  },
+  {
+    "id": "qcm-math-00-18",
+    "difficulty": "Calculatoire",
+    "question": "Combien vaut $\\displaystyle\\sum_{k=1}^{n} (2k - 1)$ ?",
+    "options": [
+      "$n^2 + n$",
+      "$n(n - 1)$",
+      "$n^2$",
+      "$2n^2 - 1$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$2\\sum k - \\sum 1 = n(n + 1) - n = n^2$.",
+      "Vérification avec $n = 3$ : $1 + 3 + 5 = 9$."
+    ],
+    "trap": "La réponse [[A]] oublie de sommer les $-1$."
+  },
+  {
+    "id": "qcm-math-00-19",
+    "difficulty": "Intermédiaire",
+    "question": "Combien vaut $\\displaystyle\\sum_{1 \\le i \\le j \\le n} 1$ ?",
+    "options": [
+      "$n^2$",
+      "$\\dfrac{n(n+1)}{2}$",
+      "$\\dfrac{n(n-1)}{2}$",
+      "$2n$"
+    ],
+    "correct": 1,
+    "steps": [
+      "À $j$ fixé, $i$ prend $j$ valeurs : la somme vaut $\\sum_{j=1}^{n} j = \\frac{n(n+1)}{2}$."
+    ],
+    "keyFormula": "$$\\sum_{1 \\le i \\le j \\le n} a_{ij} = \\sum_{j=1}^{n}\\sum_{i=1}^{j} a_{ij}$$",
+    "trap": "La réponse [[C]] est le résultat pour $i < j$, sans la diagonale."
+  },
+  {
+    "id": "qcm-math-00-20",
+    "difficulty": "Calculatoire",
+    "question": "Combien vaut $\\displaystyle\\sum_{k=0}^{n} \\binom{n}{k}\\,2^k$ ?",
+    "options": [
+      "$3^n$",
+      "$2^n$",
+      "$2^{n+1} - 1$",
+      "$4^n$"
+    ],
+    "correct": 0,
+    "steps": [
+      "C'est le binôme de Newton avec $a = 1$ et $b = 2$ : $(1 + 2)^n$."
+    ],
+    "keyFormula": "$$\\sum_{k=0}^{n}\\binom{n}{k}x^k = (1 + x)^n$$",
+    "trap": "La réponse [[B]] est la somme des coefficients binomiaux, avec $x = 1$."
+  },
+  {
+    "id": "qcm-math-00-21",
+    "difficulty": "Type Concours",
+    "question": "Combien vaut $\\displaystyle\\prod_{k=2}^{n} \\left(1 - \\frac{1}{k}\\right)$ ?",
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{n!}$",
+      "$\\dfrac{n-1}{n}$",
+      "$\\dfrac{1}{n}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$1 - \\frac{1}{k} = \\frac{k-1}{k}$.",
+      "Le produit est télescopique : $\\frac{1}{2} \\times \\frac{2}{3} \\times \\dots \\times \\frac{n-1}{n} = \\frac{1}{n}$."
+    ]
+  },
+  {
+    "id": "qcm-math-00-22",
+    "difficulty": "Application directe",
+    "question": "Quel est l'ensemble des solutions réelles de $x^2 < 3x$ ?",
+    "options": [
+      "$]-\\infty, 3[$",
+      "$]-3, 3[$",
+      "$]0, 3[$",
+      "$]-\\infty, 0[ \\cup ]3, +\\infty[$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$x^2 - 3x = x(x - 3) < 0$ entre les racines."
+    ],
+    "trap": "La réponse [[A]] divise par $x$ sans tenir compte de son signe."
+  },
+  {
+    "id": "qcm-math-00-23",
+    "difficulty": "Intermédiaire",
+    "question": "Quelles sont les solutions réelles de $\\sqrt{x + 2} = x$ ?",
+    "options": [
+      "$x = 2$ et $x = -1$",
+      "$x = 2$",
+      "$x = -1$",
+      "Aucune"
+    ],
+    "correct": 1,
+    "steps": [
+      "Il faut $x \\ge 0$. En élevant au carré : $x^2 - x - 2 = 0$, soit $x = 2$ ou $x = -1$.",
+      "$x = -1$ est refusé car il est négatif : $\\sqrt{1} = 1 \\neq -1$."
+    ],
+    "keyFormula": "$$\\sqrt{A} = B \\iff A = B^2 \\text{ et } B \\ge 0$$",
+    "trap": "La réponse [[A]] oublie que passer au carré peut ajouter de fausses solutions."
+  },
+  {
+    "id": "qcm-math-00-24",
+    "difficulty": "Type Concours",
+    "question": "Combien l'équation $\\sin(2x) = \\sin x$ a-t-elle de solutions dans $[0, 2\\pi[$ ?",
+    "options": [
+      "$4$",
+      "$2$",
+      "$3$",
+      "$1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$2\\sin x\\cos x = \\sin x \\iff \\sin x = 0$ ou $\\cos x = \\frac{1}{2}$.",
+      "$x \\in \\left\\{0, \\pi, \\frac{\\pi}{3}, \\frac{5\\pi}{3}\\right\\}$."
+    ],
+    "trap": "La réponse [[B]] divise par $\\sin x$ et perd les solutions $0$ et $\\pi$."
+  },
+  {
+    "id": "qcm-math-00-25",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\tan\\left(\\dfrac{\\pi}{12}\\right)$ ?",
+    "options": [
+      "$2 + \\sqrt{3}$",
+      "$\\sqrt{3} - 1$",
+      "$\\dfrac{\\sqrt{3}}{6}$",
+      "$2 - \\sqrt{3}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{\\pi}{12} = \\frac{\\pi}{4} - \\frac{\\pi}{6}$.",
+      "$\\tan\\frac{\\pi}{12} = \\frac{1 - \\frac{1}{\\sqrt{3}}}{1 + \\frac{1}{\\sqrt{3}}} = \\frac{\\sqrt{3} - 1}{\\sqrt{3} + 1} = 2 - \\sqrt{3}$."
+    ],
+    "keyFormula": "$$\\tan(a - b) = \\frac{\\tan a - \\tan b}{1 + \\tan a\\tan b}$$",
+    "trap": "La réponse [[A]] est $\\tan\\frac{5\\pi}{12}$, l'inverse."
+  },
+  {
+    "id": "qcm-math-00-26",
+    "difficulty": "Type Concours",
+    "question": "On prouve que si $9$ divise $10^n + 1$, alors $9$ divise $10^{n+1} + 1$. Que peut-on en conclure ?",
+    "options": [
+      "$9$ divise $10^n + 1$ pour tout $n \\in \\mathbb{N}$",
+      "$9$ divise $10^n + 1$ à partir d'un certain rang",
+      "Rien : la propriété n'est vraie pour aucun $n$",
+      "La preuve de l'hérédité est forcément fausse"
+    ],
+    "correct": 2,
+    "steps": [
+      "L'hérédité est juste : $10^{n+1} + 1 = 10(10^n + 1) - 9$.",
+      "Mais l'initialisation échoue toujours : $10^n + 1$ a pour somme de chiffres $2$, il n'est jamais divisible par $9$."
+    ],
+    "trap": "Une hérédité vraie sans initialisation ne prouve rien."
+  },
+  {
+    "id": "qcm-math-00-27",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la forme factorisée de $\\cos p - \\cos q$ ?",
+    "options": [
+      "$2\\cos\\left(\\dfrac{p+q}{2}\\right)\\cos\\left(\\dfrac{p-q}{2}\\right)$",
+      "$-2\\sin\\left(\\dfrac{p+q}{2}\\right)\\sin\\left(\\dfrac{p-q}{2}\\right)$",
+      "$2\\sin\\left(\\dfrac{p+q}{2}\\right)\\sin\\left(\\dfrac{p-q}{2}\\right)$",
+      "$-2\\cos\\left(\\dfrac{p+q}{2}\\right)\\sin\\left(\\dfrac{p-q}{2}\\right)$"
+    ],
+    "correct": 1,
+    "steps": [
+      "On pose $p = a + b$ et $q = a - b$ : $\\cos(a+b) - \\cos(a-b) = -2\\sin a\\sin b$.",
+      "Test : $p = \\pi$ et $q = 0$ donnent bien $-2$."
+    ],
+    "keyFormula": "$$\\cos p - \\cos q = -2\\sin\\frac{p+q}{2}\\sin\\frac{p-q}{2}$$"
+  },
+  {
+    "id": "qcm-math-00-28",
+    "difficulty": "Calculatoire",
+    "question": "Combien vaut $\\displaystyle\\sum_{k=3}^{10} 2^k$ ?",
+    "options": [
+      "$2040$",
+      "$2047$",
+      "$1016$",
+      "$2044$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Somme géométrique : premier terme $2^3$, $8$ termes.",
+      "$2^3 \\times \\frac{2^8 - 1}{2 - 1} = 8 \\times 255 = 2040$."
+    ],
+    "keyFormula": "$$\\sum_{k=p}^{n} q^k = q^p\\,\\frac{1 - q^{n-p+1}}{1 - q}$$",
+    "trap": "La réponse [[B]] part de $k = 0$."
   }
 ]

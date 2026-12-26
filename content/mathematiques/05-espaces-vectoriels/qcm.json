@@ -205,5 +205,293 @@
       "$p(p(x, y)) = p(x + y, 0) = (x + y, 0) = p(x, y)$. Pour $(2x, 0)$, on trouve $(4x, 0)$ ; pour $(y, x)$, on trouve $(x, y)$ : c'est une symétrie."
     ],
     "keyFormula": "p \\circ p = p"
+  },
+  {
+    "id": "qcm-math-05-13",
+    "difficulty": "Intermédiaire",
+    "question": "$p$ est la projection sur $F$ (droite $y = x$) parallèlement à $G$ (axe $(Oy)$). Quelle est sa matrice dans la base canonique ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/05-projection.svg",
+      "alt": "Vecteur u de coordonnées (1, 3) et son projeté p(u) = (1, 1) sur la droite F d'équation y = x, parallèlement à l'axe (Oy).",
+      "width": 261,
+      "height": 237
+    },
+    "options": [
+      "$\\dfrac{1}{2}\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ 1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 \\\\ 0 & 1 \\end{pmatrix}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "On garde l'abscisse et on arrive sur $y = x$ : $p(x, y) = (x, x)$.",
+      "Colonnes : $p(1, 0) = (1, 1)$ et $p(0, 1) = (0, 0)$."
+    ],
+    "trap": "La réponse [[A]] est la projection orthogonale. La réponse [[D]] est la projection parallèlement à $(Ox)$."
+  },
+  {
+    "id": "qcm-math-05-14",
+    "difficulty": "Calculatoire",
+    "question": "$s$ est la symétrie par rapport à $F$ parallèlement à $G$. Que vaut $s(u)$ pour $u = (1, 3)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/05-projection.svg",
+      "alt": "Vecteur u de coordonnées (1, 3) et son projeté p(u) = (1, 1) sur la droite F d'équation y = x, parallèlement à l'axe (Oy).",
+      "width": 261,
+      "height": 237
+    },
+    "options": [
+      "$(3, 1)$",
+      "$(1, -1)$",
+      "$(-1, -3)$",
+      "$(1, 1)$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$s(u) = 2p(u) - u = 2(1, 1) - (1, 3) = (1, -1)$."
+    ],
+    "keyFormula": "$$s = 2p - \\text{Id}$$",
+    "trap": "La réponse [[A]] est le résultat de la symétrie orthogonale. La réponse [[D]] est $p(u)$."
+  },
+  {
+    "id": "qcm-math-05-15",
+    "difficulty": "Calculatoire",
+    "question": "Quelles sont les coordonnées de $w$ dans la base $(e'_1, e'_2)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/05-base.svg",
+      "alt": "Vecteurs e'1 = (2, 1) et e'2 = (-1, 1), avec leur quadrillage oblique, et le vecteur w = (3, 3).",
+      "width": 294,
+      "height": 224
+    },
+    "options": [
+      "$(2, 1)$",
+      "$(3, 3)$",
+      "$(1, 2)$",
+      "$(1, 1)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$2e'_1 + e'_2 = (4, 2) + (-1, 1) = (3, 3)$.",
+      "Sur la figure, on avance de deux pas selon $e'_1$ et d'un pas selon $e'_2$."
+    ],
+    "trap": "La réponse [[B]] donne les coordonnées dans la base canonique."
+  },
+  {
+    "id": "qcm-math-05-16",
+    "difficulty": "Application directe",
+    "question": "Quelle est la matrice de passage $P$ de la base canonique à la base $(e'_1, e'_2)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/05-base.svg",
+      "alt": "Vecteurs e'1 = (2, 1) et e'2 = (-1, 1), avec leur quadrillage oblique, et le vecteur w = (3, 3).",
+      "width": 294,
+      "height": 224
+    },
+    "options": [
+      "$\\begin{pmatrix} 2 & 1 \\\\ -1 & 1 \\end{pmatrix}$",
+      "$\\dfrac{1}{3}\\begin{pmatrix} 1 & 1 \\\\ -1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -1 \\\\ 1 & 1 \\end{pmatrix}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Les colonnes de $P$ sont les coordonnées des nouveaux vecteurs dans l'ancienne base."
+    ],
+    "keyFormula": "$$X = P\\,X'$$",
+    "trap": "La réponse [[B]] est $P^{-1}$, qui donne les nouvelles coordonnées en fonction des anciennes."
+  },
+  {
+    "id": "qcm-math-05-17",
+    "difficulty": "Application directe",
+    "question": "Quelle famille est une base de $\\mathbb{R}^3$ ?",
+    "options": [
+      "$\\big((1, 2, 3), (2, 4, 6), (0, 0, 1)\\big)$",
+      "$\\big((1, 0, 0), (0, 1, 0)\\big)$",
+      "$\\big((1, 1, 0), (0, 1, 1), (1, 0, 1)\\big)$",
+      "$\\big((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1)\\big)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Il faut exactement trois vecteurs, et qu'ils soient libres.",
+      "$\\begin{vmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{vmatrix} = 2 \\neq 0$."
+    ],
+    "trap": "La réponse [[A]] contient deux vecteurs colinéaires. La réponse [[D]] est génératrice mais liée."
+  },
+  {
+    "id": "qcm-math-05-18",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la dimension de l'espace des matrices symétriques réelles $3 \\times 3$ ?",
+    "options": [
+      "$9$",
+      "$6$",
+      "$3$",
+      "$5$"
+    ],
+    "correct": 1,
+    "steps": [
+      "On choisit librement les $3$ coefficients de la diagonale et les $3$ au-dessus."
+    ],
+    "keyFormula": "$$\\dim S_n(\\mathbb{R}) = \\frac{n(n+1)}{2}$$",
+    "trap": "La réponse [[C]] est la dimension des matrices antisymétriques, ou diagonales."
+  },
+  {
+    "id": "qcm-math-05-19",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la dimension de l'espace des solutions sur $\\mathbb{R}$ de $y'' + y = 0$ ?",
+    "options": [
+      "$2$",
+      "$1$",
+      "$3$",
+      "Infinie"
+    ],
+    "correct": 0,
+    "steps": [
+      "$(\\cos, \\sin)$ est une base : toute solution s'écrit $A\\cos x + B\\sin x$, et la famille est libre."
+    ]
+  },
+  {
+    "id": "qcm-math-05-20",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la dimension de $F = \\{P \\in \\mathbb{R}_3[X],\\ P(1) = 0\\}$ ?",
+    "options": [
+      "$2$",
+      "$4$",
+      "$1$",
+      "$3$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\dim \\mathbb{R}_3[X] = 4$ et la condition est une seule équation linéaire non nulle.",
+      "Base : $(X - 1)$, $(X - 1)^2$, $(X - 1)^3$."
+    ],
+    "trap": "La réponse [[A]] part de $\\dim \\mathbb{R}_3[X] = 3$, en oubliant les constantes."
+  },
+  {
+    "id": "qcm-math-05-21",
+    "difficulty": "Intermédiaire",
+    "question": "Soit $D(P) = P'$ sur $\\mathbb{R}_3[X]$. Que valent $\\dim\\text{Ker} D$ et $\\text{rg} D$ ?",
+    "options": [
+      "$0$ et $4$",
+      "$1$ et $4$",
+      "$1$ et $3$",
+      "$3$ et $1$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$P' = 0$ si et seulement si $P$ est constant : le noyau est de dimension $1$.",
+      "Théorème du rang : $4 = 1 + \\text{rg} D$. L'image est $\\mathbb{R}_2[X]$."
+    ],
+    "keyFormula": "$$\\dim E = \\dim\\text{Ker} u + \\text{rg} u$$"
+  },
+  {
+    "id": "qcm-math-05-22",
+    "difficulty": "Intermédiaire",
+    "question": "Que peut-on dire d'une application linéaire de $\\mathbb{R}^3$ dans $\\mathbb{R}^2$ ?",
+    "options": [
+      "Elle n'est jamais surjective",
+      "Elle n'est jamais injective",
+      "Elle est toujours surjective",
+      "Elle peut être bijective"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\text{rg} f \\le 2$, donc $\\dim\\text{Ker} f = 3 - \\text{rg} f \\ge 1$."
+    ],
+    "trap": "Elle peut être surjective ou non : cela dépend de l'application."
+  },
+  {
+    "id": "qcm-math-05-23",
+    "difficulty": "Application directe",
+    "question": "$f : \\mathbb{R}^5 \\to \\mathbb{R}^3$ est linéaire et surjective. Quelle est la dimension de son noyau ?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$0$",
+      "$5$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Surjective : $\\text{rg} f = 3$. Théorème du rang : $\\dim\\text{Ker} f = 5 - 3 = 2$."
+    ]
+  },
+  {
+    "id": "qcm-math-05-24",
+    "difficulty": "Intermédiaire",
+    "question": "Dans $\\mathbb{R}^3$, à quelle condition un plan $P$ et une droite $D$ passant par $0$ sont-ils supplémentaires ?",
+    "options": [
+      "$D$ est perpendiculaire à $P$",
+      "$D$ est contenue dans $P$",
+      "Toujours",
+      "$D$ n'est pas contenue dans $P$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\dim P + \\dim D = 3$ : il suffit que $P \\cap D = \\{0\\}$.",
+      "C'est le cas dès que $D$ n'est pas dans $P$."
+    ],
+    "trap": "La réponse [[A]] est un cas particulier. Un sous-espace a une infinité de supplémentaires."
+  },
+  {
+    "id": "qcm-math-05-25",
+    "difficulty": "Calculatoire",
+    "question": "Quel vecteur appartient à $\\text{Vect}\\big((1, 0, 1), (0, 1, 1)\\big)$ ?",
+    "options": [
+      "$(2, -1, 3)$",
+      "$(1, 1, 1)$",
+      "$(2, -1, 1)$",
+      "$(1, 1, 0)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$a(1, 0, 1) + b(0, 1, 1) = (a, b, a + b)$ : la troisième coordonnée est la somme des deux premières.",
+      "$2 + (-1) = 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-05-26",
+    "difficulty": "Type Concours",
+    "question": "$p$ est un projecteur de $\\mathbb{R}^3$ dont la matrice a pour trace $2$. Que peut-on en déduire ?",
+    "options": [
+      "$p$ projette sur une droite",
+      "$p$ projette sur un plan",
+      "$p$ est l'identité",
+      "On ne peut rien dire sans la matrice"
+    ],
+    "correct": 1,
+    "steps": [
+      "Dans une base adaptée, la matrice de $p$ est diagonale avec $\\text{rg} p$ fois $1$, puis des $0$.",
+      "La trace ne dépend pas de la base : $\\text{rg} p = 2$."
+    ],
+    "keyFormula": "$$p^2 = p \\Rightarrow \\text{Tr}(p) = \\text{rg}(p)$$"
+  },
+  {
+    "id": "qcm-math-05-27",
+    "difficulty": "Type Concours",
+    "question": "Un endomorphisme $f$ vérifie $f \\circ f = 0$. Quelle affirmation est toujours vraie ?",
+    "options": [
+      "$\\text{Im} f \\subset \\text{Ker} f$",
+      "$\\text{Ker} f \\subset \\text{Im} f$",
+      "$f = 0$",
+      "$\\text{Im} f \\cap \\text{Ker} f = \\{0\\}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Si $y = f(x)$, alors $f(y) = f(f(x)) = 0$ : $y$ est dans le noyau."
+    ],
+    "trap": "La réponse [[C]] est fausse : la matrice $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ a un carré nul."
+  },
+  {
+    "id": "qcm-math-05-28",
+    "difficulty": "Intermédiaire",
+    "question": "Dans l'espace des fonctions, que dire de la famille $\\big(1,\\ \\cos^2 x,\\ \\sin^2 x\\big)$ ?",
+    "options": [
+      "Elle est libre",
+      "C'est une base de l'espace des fonctions",
+      "Elle engendre un espace de dimension $3$",
+      "Elle est liée"
+    ],
+    "correct": 3,
+    "steps": [
+      "$1 - \\cos^2 x - \\sin^2 x = 0$ pour tout $x$ : c'est une combinaison nulle à coefficients non nuls.",
+      "L'espace engendré est de dimension $2$."
+    ]
   }
 ]

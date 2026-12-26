@@ -191,5 +191,302 @@
       "$\\cos^2(\\arcsin x) = 1 - \\sin^2(\\arcsin x) = 1 - x^2$.",
       "$\\arcsin x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, donc le cosinus est positif."
     ]
+  },
+  {
+    "id": "qcm-math-12-13",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle fonction a cette courbe ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/12-asymptotes.svg",
+      "alt": "Courbe en deux branches, avec une asymptote verticale en x = 1 et une asymptote oblique passant par (0, 1) et (1, 2). La courbe passe par (0, 0) et (2, 4).",
+      "width": 296,
+      "height": 257
+    },
+    "options": [
+      "$f(x) = \\dfrac{x^2}{x + 1}$",
+      "$f(x) = \\dfrac{x + 1}{x - 1}$",
+      "$f(x) = \\dfrac{x^2 + 1}{x - 1}$",
+      "$f(x) = \\dfrac{x^2}{x - 1}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Asymptote verticale $x = 1$ : le dénominateur s'annule en $1$. La courbe passe par $(0, 0)$ et $(2, 4)$.",
+      "Asymptote oblique : $\\frac{x^2}{x - 1} = x + 1 + \\frac{1}{x - 1}$."
+    ],
+    "trap": "La réponse [[B]] a une asymptote horizontale. La réponse [[C]] vaut $-1$ en $0$."
+  },
+  {
+    "id": "qcm-math-12-14",
+    "difficulty": "Type Concours",
+    "question": "Par rapport à quel point cette courbe est-elle symétrique ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/12-asymptotes.svg",
+      "alt": "Courbe en deux branches, avec une asymptote verticale en x = 1 et une asymptote oblique passant par (0, 1) et (1, 2). La courbe passe par (0, 0) et (2, 4).",
+      "width": 296,
+      "height": 257
+    },
+    "options": [
+      "$(0, 0)$",
+      "$(1, 0)$",
+      "$(1, 2)$",
+      "$(1, 1)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "C'est le point d'intersection des asymptotes $x = 1$ et $y = x + 1$.",
+      "$f(1 + h) + f(1 - h) = \\left(2 + h + \\frac{1}{h}\\right) + \\left(2 - h - \\frac{1}{h}\\right) = 4$."
+    ],
+    "keyFormula": "$$f(a + h) + f(a - h) = 2b$$"
+  },
+  {
+    "id": "qcm-math-12-15",
+    "difficulty": "Type Concours",
+    "question": "La courbe de $f$ passe par $(2, 3)$ et sa tangente y a pour pente $2$. Que vaut $(f^{-1})'(3)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/12-reciproque.svg",
+      "alt": "Courbe d'une fonction f croissante sur les réels positifs, passant par le point (2, 3). La tangente en ce point a pour pente 2.",
+      "width": 254,
+      "height": 271
+    },
+    "options": [
+      "$2$",
+      "$\\dfrac{1}{2}$",
+      "$-\\dfrac{1}{2}$",
+      "$\\dfrac{1}{3}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$f^{-1}(3) = 2$, donc $(f^{-1})'(3) = \\frac{1}{f'(2)} = \\frac{1}{2}$.",
+      "La courbe de $f^{-1}$ est la symétrique par rapport à $y = x$ : la pente est inversée."
+    ],
+    "keyFormula": "$$(f^{-1})'(y) = \\frac{1}{f'(f^{-1}(y))}$$",
+    "trap": "La réponse [[D]] calcule $\\frac{1}{f'(3)}$ : ici $f(x) = 1 + \\frac{x^2}{2}$ a pour dérivée $x$."
+  },
+  {
+    "id": "qcm-math-12-16",
+    "difficulty": "Intermédiaire",
+    "question": "Laquelle de ces fonctions vérifie $f(-x) = \\pi - f(x)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/12-reciproques-trigo.svg",
+      "alt": "Trois courbes. La 1 est croissante sur [-1, 1] et passe par l'origine. La 2 est décroissante sur [-1, 1], de pi à 0. La 3 est croissante sur tout l'axe et passe par l'origine.",
+      "width": 296,
+      "height": 246
+    },
+    "options": [
+      "La fonction 2, $\\arccos$",
+      "La fonction 1, $\\arcsin$",
+      "La fonction 3, $\\arctan$",
+      "La fonction 2, $\\arcsin$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La courbe 2 va de $\\pi$ à $0$ et passe par $\\left(0, \\frac{\\pi}{2}\\right)$ : c'est $\\arccos$.",
+      "Les courbes 1 et 3 sont impaires : $f(-x) = -f(x)$."
+    ],
+    "keyFormula": "$$\\arccos(-x) = \\pi - \\arccos x$$"
+  },
+  {
+    "id": "qcm-math-12-17",
+    "difficulty": "Application directe",
+    "question": "Quelle fonction a cette courbe ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/12-partie-fractionnaire.svg",
+      "alt": "Sur chaque intervalle [k, k + 1[ avec k entier, la courbe monte en ligne droite de 0 à 1, puis retombe à 0.",
+      "width": 311,
+      "height": 157
+    },
+    "options": [
+      "$\\lfloor x\\rfloor$",
+      "$|x|$",
+      "$\\lfloor x\\rfloor - x$",
+      "$x - \\lfloor x\\rfloor$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Sur $[k, k + 1[$, la courbe est $y = x - k$ : c'est la partie fractionnaire, de période $1$."
+    ],
+    "trap": "La réponse [[A]] est constante par paliers."
+  },
+  {
+    "id": "qcm-math-12-18",
+    "difficulty": "Type Concours",
+    "question": "Que vaut $\\arctan 1 + \\arctan 2 + \\arctan 3$ ?",
+    "options": [
+      "$0$",
+      "$\\dfrac{3\\pi}{4}$",
+      "$\\pi$",
+      "$\\dfrac{\\pi}{2}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\tan(\\arctan 2 + \\arctan 3) = \\frac{2 + 3}{1 - 6} = -1$.",
+      "Cette somme est entre $\\frac{\\pi}{2}$ et $\\pi$ : elle vaut $\\frac{3\\pi}{4}$. On ajoute $\\frac{\\pi}{4}$."
+    ],
+    "trap": "La réponse [[A]] oublie de situer la somme : elle prend $\\arctan(-1) = -\\frac{\\pi}{4}$."
+  },
+  {
+    "id": "qcm-math-12-19",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\arctan\\dfrac{1}{2} + \\arctan\\dfrac{1}{3}$ ?",
+    "options": [
+      "$\\dfrac{\\pi}{3}$",
+      "$\\dfrac{\\pi}{4}$",
+      "$\\arctan\\dfrac{5}{6}$",
+      "$\\dfrac{\\pi}{6}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\tan(a + b) = \\frac{\\frac{1}{2} + \\frac{1}{3}}{1 - \\frac{1}{6}} = \\frac{5/6}{5/6} = 1$.",
+      "La somme est entre $0$ et $\\frac{\\pi}{2}$ : c'est $\\frac{\\pi}{4}$."
+    ],
+    "trap": "La réponse [[C]] ajoute les nombres sous l'arctangente : $\\arctan$ n'est pas linéaire."
+  },
+  {
+    "id": "qcm-math-12-20",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\mathrm{sh}\\,(\\ln 2)$ ?",
+    "options": [
+      "$\\dfrac{3}{4}$",
+      "$\\dfrac{5}{4}$",
+      "$\\dfrac{3}{2}$",
+      "$0$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{e^{\\ln 2} - e^{-\\ln 2}}{2} = \\frac{2 - \\frac{1}{2}}{2} = \\frac{3}{4}$."
+    ],
+    "keyFormula": "$$\\mathrm{sh}\\, x = \\frac{e^x - e^{-x}}{2}$$",
+    "trap": "La réponse [[B]] est $\\mathrm{ch}\\,(\\ln 2)$."
+  },
+  {
+    "id": "qcm-math-12-21",
+    "difficulty": "Type Concours",
+    "question": "Quelles sont les solutions réelles de $\\mathrm{ch}\\, x = 2$ ?",
+    "options": [
+      "$x = \\ln(2 + \\sqrt{3})$ seulement",
+      "$x = \\pm\\ln 4$",
+      "Aucune",
+      "$x = \\pm\\ln(2 + \\sqrt{3})$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Avec $X = e^x$ : $X + \\frac{1}{X} = 4$, soit $X^2 - 4X + 1 = 0$ et $X = 2 \\pm \\sqrt{3}$.",
+      "$(2 + \\sqrt{3})(2 - \\sqrt{3}) = 1$ : les deux solutions sont opposées."
+    ],
+    "trap": "La réponse [[A]] oublie que $\\mathrm{ch}\\,$ est paire."
+  },
+  {
+    "id": "qcm-math-12-22",
+    "difficulty": "Application directe",
+    "question": "Quel est le domaine de définition de $f(x) = \\sqrt{\\ln x}$ ?",
+    "options": [
+      "$]0, +\\infty[$",
+      "$[0, +\\infty[$",
+      "$[1, +\\infty[$",
+      "$]1, +\\infty[$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Il faut $x > 0$ et $\\ln x \\ge 0$, soit $x \\ge 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-23",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la limite de $x^{1/x}$ quand $x \\to +\\infty$ ?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$+\\infty$",
+      "$e$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$x^{1/x} = e^{\\frac{\\ln x}{x}}$ et $\\frac{\\ln x}{x} \\to 0$."
+    ],
+    "keyFormula": "$$u^v = e^{v\\ln u}$$"
+  },
+  {
+    "id": "qcm-math-12-24",
+    "difficulty": "Type Concours",
+    "question": "Que vaut $\\cos(2\\arctan x)$ ?",
+    "options": [
+      "$\\dfrac{1 - x^2}{1 + x^2}$",
+      "$\\dfrac{2x}{1 + x^2}$",
+      "$\\dfrac{1}{1 + x^2}$",
+      "$\\dfrac{1 + x^2}{1 - x^2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\cos^2(\\arctan x) = \\frac{1}{1 + \\tan^2(\\arctan x)} = \\frac{1}{1 + x^2}$.",
+      "$\\cos(2a) = 2\\cos^2a - 1 = \\frac{2}{1 + x^2} - 1$."
+    ],
+    "trap": "La réponse [[B]] est $\\sin(2\\arctan x)$."
+  },
+  {
+    "id": "qcm-math-12-25",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est l'asymptote de $f(x) = \\ln(e^x + 1)$ en $+\\infty$ ?",
+    "options": [
+      "$y = x + 1$",
+      "$y = 0$",
+      "Il n'y en a pas",
+      "$y = x$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\ln(e^x + 1) = x + \\ln(1 + e^{-x})$ et le dernier terme tend vers $0$."
+    ],
+    "trap": "La réponse [[B]] est l'asymptote en $-\\infty$."
+  },
+  {
+    "id": "qcm-math-12-26",
+    "difficulty": "Intermédiaire",
+    "question": "Combien l'équation $e^x = 3x$ a-t-elle de solutions réelles ?",
+    "options": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "$3$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$g(x) = e^x - 3x$ a un minimum en $\\ln 3$, qui vaut $3 - 3\\ln 3 < 0$.",
+      "$g \\to +\\infty$ des deux côtés : elle s'annule une fois de chaque côté de $\\ln 3$."
+    ]
+  },
+  {
+    "id": "qcm-math-12-27",
+    "difficulty": "Type Concours",
+    "question": "Quelles valeurs $\\lfloor 2x\\rfloor - 2\\lfloor x\\rfloor$ peut-il prendre ?",
+    "options": [
+      "$0$ seulement",
+      "$0$ et $1$",
+      "$0$, $1$ et $2$",
+      "$-1$, $0$ et $1$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$x = n + r$ avec $0 \\le r < 1$ : $\\lfloor 2x\\rfloor = 2n + \\lfloor 2r\\rfloor$.",
+      "$2r \\in [0, 2[$, donc $\\lfloor 2r\\rfloor$ vaut $0$ ou $1$."
+    ],
+    "trap": "La réponse [[A]] est fausse avec $x = 0{,}5$ : $1 - 0 = 1$."
+  },
+  {
+    "id": "qcm-math-12-28",
+    "difficulty": "Calculatoire",
+    "question": "Quel est l'ensemble des solutions de $\\ln(x^2 - 3) = \\ln(2x)$ ?",
+    "options": [
+      "$\\{3\\}$",
+      "$\\{-1, 3\\}$",
+      "$\\{-1\\}$",
+      "$\\emptyset$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$x^2 - 2x - 3 = 0$ donne $x = 3$ ou $x = -1$.",
+      "Il faut $2x > 0$ : seul $x = 3$ convient."
+    ],
+    "trap": "La réponse [[B]] oublie le domaine de définition."
   }
 ]

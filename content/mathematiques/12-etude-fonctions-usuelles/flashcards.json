@@ -104,5 +104,86 @@
     "category": "Piège Classique",
     "front": "A-t-on toujours $\\arccos(\\cos x) = x$ ?",
     "back": "Non, seulement si $x \\in [0, \\pi]$. Exemple : $\\arccos(\\cos(-1)) = 1$."
+  },
+  {
+    "id": "fc-math-12-16",
+    "category": "Formule Critique",
+    "front": "Axe et centre de symétrie d'une courbe",
+    "back": "À vérifier pour tout $h$ tel que $a \\pm h$ soit dans le domaine.",
+    "formula": "Axe $x = a$ : $f(a + h) = f(a - h)$. Centre $(a, b)$ : $f(a + h) + f(a - h) = 2b$"
+  },
+  {
+    "id": "fc-math-12-17",
+    "category": "Formule Critique",
+    "front": "Dérivées et valeurs de $\\mathrm{ch}\\,$, $\\mathrm{sh}\\,$, $\\text{th}$",
+    "back": "$\\text{th} = \\frac{\\mathrm{sh}}{\\mathrm{ch}}$, impaire, comprise entre $-1$ et $1$.",
+    "formula": "$\\mathrm{ch}' = \\mathrm{sh}$, $\\mathrm{sh}' = \\mathrm{ch}$, $\\text{th}' = 1 - \\text{th}^2$"
+  },
+  {
+    "id": "fc-math-12-18",
+    "category": "Formule Critique",
+    "front": "Simplifier $\\sin(\\arccos x)$ et $\\cos(\\arctan x)$",
+    "back": "On utilise $\\sin^2 + \\cos^2 = 1$ et $1 + \\tan^2 = \\frac{1}{\\cos^2}$.",
+    "formula": "$\\sin(\\arccos x) = \\sqrt{1 - x^2}$ et $\\cos(\\arctan x) = \\frac{1}{\\sqrt{1 + x^2}}$"
+  },
+  {
+    "id": "fc-math-12-19",
+    "category": "Méthode",
+    "front": "Ajouter des arctangentes",
+    "back": "On calcule la tangente de la somme, puis on situe la somme dans le bon intervalle avant de conclure.",
+    "formula": "$\\tan(a + b) = \\frac{\\tan a + \\tan b}{1 - \\tan a\\tan b}$"
+  },
+  {
+    "id": "fc-math-12-20",
+    "category": "Formule Critique",
+    "front": "Règles du logarithme",
+    "back": "Pour $a, b > 0$.",
+    "formula": "$\\ln(ab) = \\ln a + \\ln b$, $\\ln\\frac{a}{b} = \\ln a - \\ln b$, $\\ln a^\\alpha = \\alpha\\ln a$",
+    "tip": "Aucune règle pour $\\ln(a + b)$."
+  },
+  {
+    "id": "fc-math-12-21",
+    "category": "Formule Critique",
+    "front": "Limites de croissance comparée d'une variable",
+    "back": "Pour $\\alpha > 0$.",
+    "formula": "$\\frac{\\ln x}{x^\\alpha} \\to 0$ et $\\frac{e^x}{x^\\alpha} \\to +\\infty$ en $+\\infty$ ; $x^\\alpha\\ln x \\to 0$ en $0^+$"
+  },
+  {
+    "id": "fc-math-12-22",
+    "category": "Méthode",
+    "front": "Trouver l'asymptote oblique d'un quotient de polynômes",
+    "back": "Degré du haut $=$ degré du bas $+ 1$ : division euclidienne. Le quotient est l'asymptote, le reste donne la position de la courbe."
+  },
+  {
+    "id": "fc-math-12-23",
+    "category": "Formule Critique",
+    "front": "Période d'une fonction composée",
+    "back": "Si $f$ a pour période $T$ et $a > 0$.",
+    "formula": "$x \\mapsto f(ax + b)$ a pour période $\\frac{T}{a}$",
+    "tip": "Pour une somme, on cherche un multiple commun des périodes."
+  },
+  {
+    "id": "fc-math-12-24",
+    "category": "Méthode",
+    "front": "Résoudre une équation avec $\\mathrm{ch}\\,$ ou $\\mathrm{sh}\\,$",
+    "back": "On pose $X = e^x > 0$ et on obtient une équation du second degré. On ne garde que les solutions positives."
+  },
+  {
+    "id": "fc-math-12-25",
+    "category": "Méthode",
+    "front": "Bien utiliser la partie entière",
+    "back": "On écrit $x = n + r$ avec $n$ entier et $0 \\le r < 1$, ou on part de $\\lfloor x\\rfloor \\le x < \\lfloor x\\rfloor + 1$."
+  },
+  {
+    "id": "fc-math-12-26",
+    "category": "Piège Classique",
+    "front": "Quelle est la réciproque de $x^2$ ?",
+    "back": "Il faut d'abord restreindre. Sur $[0, +\\infty[$ : $\\sqrt{x}$. Sur $]-\\infty, 0]$ : $-\\sqrt{x}$. Sur $\\mathbb{R}$, $x^2$ n'est pas injective."
+  },
+  {
+    "id": "fc-math-12-27",
+    "category": "Piège Classique",
+    "front": "Branche parabolique ou asymptote ?",
+    "back": "Si $\\frac{f(x)}{x} \\to a$ mais $f(x) - ax \\to \\pm\\infty$, il n'y a pas d'asymptote : c'est une branche parabolique de direction $y = ax$. Exemple : $x + \\ln x$."
   }
 ]

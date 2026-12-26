@@ -99,5 +99,81 @@
     "category": "Piège Classique",
     "front": "Un point critique est-il toujours un extremum ?",
     "back": "Non. Exemple : $f(x, y) = xy$ en $(0, 0)$ est un point col."
+  },
+  {
+    "id": "fc-math-11-16",
+    "category": "Définition",
+    "front": "Ligne de niveau",
+    "back": "Ensemble des points où $f$ garde une même valeur $c$. Exemples : altitude sur une carte, isotherme, équipotentielle.",
+    "formula": "$\\{(x, y),\\ f(x, y) = c\\}$",
+    "tip": "Lignes serrées : la fonction varie vite, le gradient est grand."
+  },
+  {
+    "id": "fc-math-11-17",
+    "category": "Formule Critique",
+    "front": "Tangente à une ligne de niveau",
+    "back": "Elle passe par $M_0$ et est perpendiculaire au gradient.",
+    "formula": "$\\frac{\\partial f}{\\partial x}(M_0)(x - x_0) + \\frac{\\partial f}{\\partial y}(M_0)(y - y_0) = 0$"
+  },
+  {
+    "id": "fc-math-11-18",
+    "category": "Formule Critique",
+    "front": "Laplacien",
+    "back": "Somme des dérivées secondes pures. Il apparaît dans les équations d'onde et de l'électrostatique.",
+    "formula": "$\\Delta f = \\frac{\\partial^2f}{\\partial x^2} + \\frac{\\partial^2f}{\\partial y^2}$"
+  },
+  {
+    "id": "fc-math-11-19",
+    "category": "Théorème",
+    "front": "Quand $P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y$ est-elle une différentielle ?",
+    "back": "Il faut l'égalité des dérivées croisées. Sur un domaine sans trou, cela suffit.",
+    "formula": "$\\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x}$",
+    "tip": "En thermodynamique : $\\mathrm{d} U$ en est une, $\\delta Q$ et $\\delta W$ n'en sont pas."
+  },
+  {
+    "id": "fc-math-11-20",
+    "category": "Méthode",
+    "front": "Trouver $f$ à partir de ses dérivées partielles",
+    "back": "On intègre par rapport à $x$, en ajoutant une fonction de $y$. On dérive ensuite par rapport à $y$ pour trouver cette fonction."
+  },
+  {
+    "id": "fc-math-11-21",
+    "category": "Méthode",
+    "front": "Variation relative d'un produit",
+    "back": "On prend le logarithme, puis la différentielle.",
+    "formula": "$f = Kx^ay^b \\Rightarrow \\frac{\\mathrm{d} f}{f} = a\\frac{\\mathrm{d} x}{x} + b\\frac{\\mathrm{d} y}{y}$"
+  },
+  {
+    "id": "fc-math-11-22",
+    "category": "Définition",
+    "front": "Direction de plus grande pente",
+    "back": "C'est celle du gradient, et sa norme est la pente. Le long d'une ligne de niveau, la pente est nulle."
+  },
+  {
+    "id": "fc-math-11-23",
+    "category": "Formule Critique",
+    "front": "Équation $\\frac{\\partial f}{\\partial x} = 0$",
+    "back": "Les solutions sont les fonctions qui ne dépendent que de $y$, pas seulement les constantes.",
+    "formula": "$f(x, y) = g(y)$"
+  },
+  {
+    "id": "fc-math-11-24",
+    "category": "Méthode",
+    "front": "Prouver qu'une fonction n'a pas de limite en un point",
+    "back": "On s'approche du point par deux chemins différents, par exemple $y = 0$ et $y = x$. Si les limites sont différentes, il n'y a pas de limite."
+  },
+  {
+    "id": "fc-math-11-25",
+    "category": "Définition",
+    "front": "Matrice hessienne",
+    "back": "Elle range les dérivées secondes. Son déterminant est $rt - s^2$.",
+    "formula": "$H = \\begin{pmatrix} r & s \\\\ s & t \\end{pmatrix}$",
+    "tip": "Deux valeurs propres positives : minimum. Deux négatives : maximum. Signes contraires : point col."
+  },
+  {
+    "id": "fc-math-11-26",
+    "category": "Piège Classique",
+    "front": "Que garde-t-on constant dans $\\frac{\\partial f}{\\partial r}$ ?",
+    "back": "$\\theta$, et non $x$ ou $y$. Une dérivée partielle dépend des autres variables choisies. En thermodynamique, on l'écrit en indice."
   }
 ]

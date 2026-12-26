@@ -98,5 +98,76 @@
     "category": "Piège Classique",
     "front": "Peut-on passer à la limite dans une inégalité stricte ?",
     "back": "Elle devient large : si $u_n < v_n$, alors $\\lim u_n \\le \\lim v_n$. Exemple : $0 < \\frac{1}{n}$ mais la limite vaut $0$."
+  },
+  {
+    "id": "fc-math-07-16",
+    "category": "Théorème",
+    "front": "Théorème des gendarmes",
+    "back": "Si $v_n \\le u_n \\le w_n$ à partir d'un certain rang et si $v_n$ et $w_n$ tendent vers la même limite $\\ell$, alors $u_n \\to \\ell$.",
+    "tip": "Cas pratique : si $|u_n| \\le v_n$ et $v_n \\to 0$, alors $u_n \\to 0$."
+  },
+  {
+    "id": "fc-math-07-17",
+    "category": "Méthode",
+    "front": "Suites extraites $(u_{2n})$ et $(u_{2n+1})$",
+    "back": "Si elles ont la même limite $\\ell$, alors $u_n \\to \\ell$. Si leurs limites sont différentes, $(u_n)$ diverge."
+  },
+  {
+    "id": "fc-math-07-18",
+    "category": "Méthode",
+    "front": "Lire une construction en escalier ou en spirale",
+    "back": "$f$ croissante : escalier, la suite est monotone. $f$ décroissante : spirale, les termes passent de part et d'autre du point fixe."
+  },
+  {
+    "id": "fc-math-07-19",
+    "category": "Théorème",
+    "front": "Point fixe attractif ou répulsif",
+    "back": "Au point fixe $\\ell$ : si $|f'(\\ell)| < 1$, les suites qui partent assez près convergent vers $\\ell$. Si $|f'(\\ell)| > 1$, il les repousse."
+  },
+  {
+    "id": "fc-math-07-20",
+    "category": "Formule Critique",
+    "front": "Équivalent d'un polynôme en l'infini, en zéro",
+    "back": "En $+\\infty$ : le terme de plus haut degré. En $0$ : le terme non nul de plus bas degré."
+  },
+  {
+    "id": "fc-math-07-21",
+    "category": "Méthode",
+    "front": "Lever une forme indéterminée",
+    "back": "Mettre le terme dominant en facteur. Multiplier par la quantité conjuguée s'il y a des racines. Utiliser un équivalent pour un produit, un développement limité pour une somme."
+  },
+  {
+    "id": "fc-math-07-22",
+    "category": "Piège Classique",
+    "front": "Peut-on composer des équivalents par l'exponentielle ?",
+    "back": "Non. $n + 1 \\sim n$, mais $e^{n+1} = e \\times e^n$ n'est pas équivalent à $e^n$. Il faut que la différence tende vers $0$."
+  },
+  {
+    "id": "fc-math-07-23",
+    "category": "Méthode",
+    "front": "Dichotomie",
+    "back": "$f$ continue et $f(a)f(b) < 0$ : on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe.",
+    "formula": "Après $n$ étapes, la longueur est $\\frac{b - a}{2^n}$"
+  },
+  {
+    "id": "fc-math-07-24",
+    "category": "Formule Critique",
+    "front": "Somme des termes d'une suite arithmétique",
+    "back": "Moyenne du premier et du dernier, multipliée par le nombre de termes.",
+    "formula": "$\\sum_{k=0}^{n} u_k = (n + 1)\\,\\frac{u_0 + u_n}{2}$"
+  },
+  {
+    "id": "fc-math-07-25",
+    "category": "Formule Critique",
+    "front": "Limite de $\\left(1 + \\frac{x}{n}\\right)^n$",
+    "back": "On passe par l'exponentielle : $e^{n\\ln(1 + x/n)}$.",
+    "formula": "$\\lim\\left(1 + \\frac{x}{n}\\right)^n = e^x$",
+    "tip": "« $1$ à la puissance l'infini » est une forme indéterminée."
+  },
+  {
+    "id": "fc-math-07-26",
+    "category": "Théorème",
+    "front": "Image d'un intervalle par une fonction continue",
+    "back": "C'est un intervalle. L'image d'un segment est un segment $[m, M]$. Si $f$ est aussi strictement monotone, elle est bijective sur son image."
   }
 ]

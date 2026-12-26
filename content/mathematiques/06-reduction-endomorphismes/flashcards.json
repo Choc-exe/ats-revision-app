@@ -106,5 +106,85 @@
     "category": "Piège Classique",
     "front": "Une matrice peut-elle avoir $0$ pour valeur propre ?",
     "back": "Oui, et cela veut dire exactement qu'elle n'est pas inversible, car $\\det A = 0$."
+  },
+  {
+    "id": "fc-math-06-16",
+    "category": "Définition",
+    "front": "Que mesure un déterminant ?",
+    "back": "Dans le plan, le facteur qui multiplie les aires ; dans l'espace, les volumes. S'il est négatif, l'orientation est inversée. S'il est nul, tout est écrasé."
+  },
+  {
+    "id": "fc-math-06-17",
+    "category": "Formule Critique",
+    "front": "Effet des opérations sur un déterminant",
+    "back": "Échanger deux lignes : signe opposé. Multiplier une ligne par $\\lambda$ : déterminant multiplié par $\\lambda$. Ajouter à une ligne un multiple d'une autre : inchangé."
+  },
+  {
+    "id": "fc-math-06-18",
+    "category": "Formule Critique",
+    "front": "Développer un déterminant selon une ligne ou une colonne",
+    "back": "On choisit celle qui a le plus de zéros. Les signes suivent un damier qui commence par $+$.",
+    "formula": "$\\begin{vmatrix} a & b & c \\\\ 0 & d & e \\\\ 0 & f & g \\end{vmatrix} = a(dg - ef)$"
+  },
+  {
+    "id": "fc-math-06-19",
+    "category": "Théorème",
+    "front": "Que partagent deux matrices semblables ?",
+    "back": "$B = P^{-1}AP$ : même polynôme caractéristique, mêmes valeurs propres, même trace, même déterminant, même rang.",
+    "tip": "La réciproque est fausse."
+  },
+  {
+    "id": "fc-math-06-20",
+    "category": "Formule Critique",
+    "front": "Valeurs propres de $A^k$, $A^{-1}$ et $A + \\alpha I$",
+    "back": "Avec les mêmes vecteurs propres que $A$.",
+    "formula": "$\\lambda^k$, $\\frac{1}{\\lambda}$ et $\\lambda + \\alpha$"
+  },
+  {
+    "id": "fc-math-06-21",
+    "category": "Formule Critique",
+    "front": "Matrices orthogonales du plan",
+    "back": "Rotation : déterminant $1$. Symétrie par rapport à une droite : déterminant $-1$.",
+    "formula": "$\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$ et $\\begin{pmatrix} \\cos\\theta & \\sin\\theta \\\\ \\sin\\theta & -\\cos\\theta \\end{pmatrix}$"
+  },
+  {
+    "id": "fc-math-06-22",
+    "category": "Formule Critique",
+    "front": "Projeté orthogonal sur un sous-espace",
+    "back": "$(e_1, \\dots, e_p)$ est une base orthonormale de $F$.",
+    "formula": "$p_F(x) = \\sum_{i=1}^{p}\\langle x, e_i\\rangle\\,e_i$",
+    "tip": "C'est le point de $F$ le plus proche de $x$."
+  },
+  {
+    "id": "fc-math-06-23",
+    "category": "Formule Critique",
+    "front": "Suite $u_{n+2} = au_{n+1} + bu_n$ : cas d'une racine double",
+    "back": "L'équation $r^2 = ar + b$ a une seule racine $r_0$.",
+    "formula": "$u_n = (\\alpha + \\beta n)\\,r_0^n$"
+  },
+  {
+    "id": "fc-math-06-24",
+    "category": "Méthode",
+    "front": "Vérifier vite des valeurs propres",
+    "back": "Leur somme doit être la trace, leur produit le déterminant. Si la somme de chaque ligne vaut $s$, alors $s$ est valeur propre avec le vecteur $(1, \\dots, 1)$."
+  },
+  {
+    "id": "fc-math-06-25",
+    "category": "Méthode",
+    "front": "Trigonaliser une matrice $2 \\times 2$ non diagonalisable",
+    "back": "Valeur propre double $\\lambda$ : on prend un vecteur propre $V_1$, puis n'importe quel vecteur $V_2$ non colinéaire. Dans cette base, la matrice est $\\begin{pmatrix} \\lambda & \\alpha \\\\ 0 & \\lambda \\end{pmatrix}$."
+  },
+  {
+    "id": "fc-math-06-26",
+    "category": "Piège Classique",
+    "front": "Une matrice inversible est-elle diagonalisable ?",
+    "back": "Il n'y a aucun lien. $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ est inversible mais pas diagonalisable. $\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ est diagonale mais pas inversible."
+  },
+  {
+    "id": "fc-math-06-27",
+    "category": "Formule Critique",
+    "front": "Théorème de Pythagore dans un espace euclidien",
+    "back": "Pour deux vecteurs orthogonaux.",
+    "formula": "$x \\perp y \\Rightarrow \\|x + y\\|^2 = \\|x\\|^2 + \\|y\\|^2$"
   }
 ]

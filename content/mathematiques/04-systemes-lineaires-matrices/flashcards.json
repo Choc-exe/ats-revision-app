@@ -103,5 +103,82 @@
     "category": "Piège Classique",
     "front": "Si $AB = 0$, a-t-on $A = 0$ ou $B = 0$ ?",
     "back": "Non. Exemple : $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}^2 = 0$. On ne simplifie par $A$ que si $A$ est inversible."
+  },
+  {
+    "id": "fc-math-04-16",
+    "category": "Formule Critique",
+    "front": "Partie symétrique et partie antisymétrique d'une matrice carrée",
+    "back": "Toute matrice carrée s'écrit de façon unique comme la somme des deux.",
+    "formula": "$A = \\frac{A + A^\\top}{2} + \\frac{A - A^\\top}{2}$"
+  },
+  {
+    "id": "fc-math-04-17",
+    "category": "Méthode",
+    "front": "Lire un produit matriciel par colonnes",
+    "back": "$AX$ est une combinaison des colonnes de $A$, avec pour coefficients les composantes de $X$. La colonne $j$ de $AB$ est $A$ fois la colonne $j$ de $B$."
+  },
+  {
+    "id": "fc-math-04-18",
+    "category": "Formule Critique",
+    "front": "Puissance et inverse d'une matrice diagonale",
+    "back": "On agit sur chaque terme de la diagonale. L'inverse existe si aucun n'est nul.",
+    "formula": "$\\text{diag}(a, b)^n = \\text{diag}(a^n, b^n)$ et $\\text{diag}(a, b)^{-1} = \\text{diag}\\left(\\frac{1}{a}, \\frac{1}{b}\\right)$"
+  },
+  {
+    "id": "fc-math-04-19",
+    "category": "Théorème",
+    "front": "Combien de racines un polynôme de degré $n$ peut-il avoir ?",
+    "back": "Au plus $n$, avec multiplicité. Dans $\\mathbb{C}$, exactement $n$. Un polynôme de degré au plus $n$ qui a $n + 1$ racines est le polynôme nul."
+  },
+  {
+    "id": "fc-math-04-20",
+    "category": "Méthode",
+    "front": "Éléments simples avec un pôle double",
+    "back": "Pour $(X - a)^2$ au dénominateur, on écrit deux termes. Le coefficient de $\\frac{1}{(X - a)^2}$ s'obtient en multipliant par $(X - a)^2$, l'autre avec une valeur simple ou une limite.",
+    "formula": "$\\frac{\\alpha}{X - a} + \\frac{\\beta}{(X - a)^2}$"
+  },
+  {
+    "id": "fc-math-04-21",
+    "category": "Méthode",
+    "front": "Trouver un reste sans faire la division",
+    "back": "On écrit $A = BQ + R$ avec $\\deg R < \\deg B$, puis on remplace $X$ par les racines de $B$ : $A(r) = R(r)$. Pour une racine double, on dérive aussi."
+  },
+  {
+    "id": "fc-math-04-22",
+    "category": "Définition",
+    "front": "Système compatible, système homogène",
+    "back": "Compatible : il a au moins une solution. Homogène : second membre nul, toujours compatible car $0$ est solution."
+  },
+  {
+    "id": "fc-math-04-23",
+    "category": "Théorème",
+    "front": "Structure des solutions d'un système $AX = B$",
+    "back": "Si $X_0$ est une solution, toutes les autres sont $X_0 + X_h$ avec $AX_h = 0$. C'est la même structure que pour une équation différentielle linéaire."
+  },
+  {
+    "id": "fc-math-04-24",
+    "category": "Théorème",
+    "front": "Rang d'une matrice et de sa transposée",
+    "back": "Ils sont égaux : le rang des lignes est le rang des colonnes.",
+    "formula": "$\\text{rg}(A) = \\text{rg}(A^\\top) \\le \\min(n, p)$"
+  },
+  {
+    "id": "fc-math-04-25",
+    "category": "Piège Classique",
+    "front": "Peut-on simplifier par $A$ dans $AB = AC$ ?",
+    "back": "Seulement si $A$ est inversible : on multiplie à gauche par $A^{-1}$. Sinon, $B$ et $C$ peuvent être différentes."
+  },
+  {
+    "id": "fc-math-04-26",
+    "category": "Formule Critique",
+    "front": "Factorisation de $X^n - 1$",
+    "back": "Dans $\\mathbb{C}$, avec les racines $n$-ièmes de l'unité.",
+    "formula": "$X^n - 1 = \\prod_{k=0}^{n-1}\\left(X - e^{2ik\\pi/n}\\right)$"
+  },
+  {
+    "id": "fc-math-04-27",
+    "category": "Piège Classique",
+    "front": "Opération interdite dans le pivot",
+    "back": "Multiplier une ligne par une quantité qui peut être nulle, par exemple un paramètre $m$. On traite à part le cas où elle s'annule."
   }
 ]

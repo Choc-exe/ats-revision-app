@@ -186,5 +186,297 @@
       "$u_n = (-1)^n$ : la suite prend les valeurs $1$ et $-1$, elle est bornée.",
       "Les suites extraites $u_{2n} = 1$ et $u_{2n+1} = -1$ ont des limites différentes : la suite diverge."
     ]
+  },
+  {
+    "id": "qcm-math-07-13",
+    "difficulty": "Intermédiaire",
+    "question": "La figure montre la suite $u_{n+1} = u_n^2$ avec $u_0 = 0{,}9$. Que se passe-t-il si on part de $u_0 = 1{,}1$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/07-escalier.svg",
+      "alt": "Courbe de f(x) = x², droite y = x et construction en escalier de la suite de premier terme 0,9 : les marches descendent vers l'origine. Les deux courbes se coupent en 0 et en 1.",
+      "width": 262,
+      "height": 286
+    },
+    "options": [
+      "La suite tend vers $+\\infty$",
+      "La suite tend vers $1$",
+      "La suite tend vers $0$",
+      "La suite est constante"
+    ],
+    "correct": 0,
+    "steps": [
+      "Après $x = 1$, la courbe est au-dessus de la droite $y = x$ : $u_{n+1} > u_n$, la suite est croissante.",
+      "Si elle convergeait, sa limite serait un point fixe supérieur à $1{,}1$ : il n'y en a pas."
+    ],
+    "trap": "La réponse [[B]] : $1$ est bien un point fixe, mais il repousse les suites qui partent à côté."
+  },
+  {
+    "id": "qcm-math-07-14",
+    "difficulty": "Application directe",
+    "question": "D'après cette construction, la suite de premier terme $0{,}9$ est :",
+    "image": {
+      "src": "/images/mathematiques/qcm/07-escalier.svg",
+      "alt": "Courbe de f(x) = x², droite y = x et construction en escalier de la suite de premier terme 0,9 : les marches descendent vers l'origine. Les deux courbes se coupent en 0 et en 1.",
+      "width": 262,
+      "height": 286
+    },
+    "options": [
+      "croissante et tend vers $1$",
+      "décroissante et tend vers $1$",
+      "alternée autour de $1$",
+      "décroissante et tend vers $0$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Entre $0$ et $1$, la courbe est sous la droite $y = x$ : $u_{n+1} < u_n$.",
+      "Décroissante et minorée par $0$, elle converge vers un point fixe plus petit que $0{,}9$ : c'est $0$."
+    ]
+  },
+  {
+    "id": "qcm-math-07-15",
+    "difficulty": "Intermédiaire",
+    "question": "Que peut-on dire de cette suite $u_{n+1} = f(u_n)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/07-escargot.svg",
+      "alt": "Courbe décroissante de f, droite y = x et construction de la suite de premier terme 0,5 : une spirale qui se resserre autour du point d'abscisse 2.",
+      "width": 256,
+      "height": 253
+    },
+    "options": [
+      "Elle est croissante et converge vers $2$",
+      "Elle diverge",
+      "Elle converge vers $2$ en passant de part et d'autre",
+      "Elle oscille entre $0{,}5$ et $4$ sans converger"
+    ],
+    "correct": 2,
+    "steps": [
+      "$f$ est décroissante : les termes passent tour à tour au-dessus et au-dessous du point fixe.",
+      "La spirale se resserre : les suites $(u_{2n})$ et $(u_{2n+1})$ tendent toutes deux vers $2$."
+    ]
+  },
+  {
+    "id": "qcm-math-07-16",
+    "difficulty": "Intermédiaire",
+    "question": "En changeant la valeur de $f$ en un seul point, où peut-on la rendre continue ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/07-continuite.svg",
+      "alt": "Courbe de f. À gauche de 1, elle monte jusqu'au point plein (1, 2). À droite de 1, elle repart du point vide (1, 0) et monte en ligne droite. En x = 3, un point vide est à la hauteur 1 et un point plein à la hauteur 2,5.",
+      "width": 311,
+      "height": 213
+    },
+    "options": [
+      "En $x = 1$",
+      "En $x = 3$",
+      "En $x = 1$ et en $x = 3$",
+      "Nulle part"
+    ],
+    "correct": 1,
+    "steps": [
+      "En $3$, les limites à gauche et à droite valent toutes deux $1$ : il suffit de poser $f(3) = 1$.",
+      "En $1$, les limites sont $2$ à gauche et $0$ à droite : aucune valeur ne convient."
+    ]
+  },
+  {
+    "id": "qcm-math-07-17",
+    "difficulty": "Application directe",
+    "question": "Que vaut $\\displaystyle\\lim_{x \\to 1,\\ x > 1} f(x)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/07-continuite.svg",
+      "alt": "Courbe de f. À gauche de 1, elle monte jusqu'au point plein (1, 2). À droite de 1, elle repart du point vide (1, 0) et monte en ligne droite. En x = 3, un point vide est à la hauteur 1 et un point plein à la hauteur 2,5.",
+      "width": 311,
+      "height": 213
+    },
+    "options": [
+      "$0$",
+      "$2$",
+      "$1$",
+      "Elle n'existe pas"
+    ],
+    "correct": 0,
+    "steps": [
+      "On suit la courbe en venant de la droite : elle arrive au point vide $(1, 0)$."
+    ],
+    "trap": "La réponse [[B]] est $f(1)$, qui est aussi la limite à gauche."
+  },
+  {
+    "id": "qcm-math-07-18",
+    "difficulty": "Calculatoire",
+    "question": "Quel est un équivalent de $\\sqrt{n + 1} - \\sqrt{n}$ ?",
+    "options": [
+      "$\\dfrac{1}{\\sqrt{n}}$",
+      "$\\dfrac{1}{2n}$",
+      "$0$",
+      "$\\dfrac{1}{2\\sqrt{n}}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Quantité conjuguée : $\\frac{1}{\\sqrt{n+1} + \\sqrt{n}}$.",
+      "Le dénominateur est équivalent à $2\\sqrt{n}$."
+    ],
+    "trap": "La réponse [[C]] n'a pas de sens : une suite équivalente à $0$ serait nulle à partir d'un certain rang."
+  },
+  {
+    "id": "qcm-math-07-19",
+    "difficulty": "Application directe",
+    "question": "Quelle est la limite de $n\\left(e^{2/n} - 1\\right)$ ?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$+\\infty$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{2}{n} \\to 0$, donc $e^{2/n} - 1 \\sim \\frac{2}{n}$. Le produit tend vers $2$."
+    ]
+  },
+  {
+    "id": "qcm-math-07-20",
+    "difficulty": "Intermédiaire",
+    "question": "Quel est un équivalent de $\\ln(n^2 + n)$ ?",
+    "options": [
+      "$\\ln n$",
+      "$2\\ln n$",
+      "$n$",
+      "$\\ln(n^2) + \\ln n$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\ln(n^2 + n) = 2\\ln n + \\ln\\left(1 + \\frac{1}{n}\\right)$.",
+      "Le second terme tend vers $0$ : il est négligeable devant $\\ln n$."
+    ],
+    "trap": "La réponse [[D]] utilise $\\ln(a + b) = \\ln a + \\ln b$, qui est faux."
+  },
+  {
+    "id": "qcm-math-07-21",
+    "difficulty": "Application directe",
+    "question": "Quelle est la limite de $\\dfrac{2^n - 5 \\times 3^n}{3^n + 2^n}$ ?",
+    "options": [
+      "$-5$",
+      "$2$",
+      "$1$",
+      "$-\\infty$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On met $3^n$ en facteur : $\\frac{(2/3)^n - 5}{1 + (2/3)^n} \\to -5$."
+    ]
+  },
+  {
+    "id": "qcm-math-07-22",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la limite de $\\dfrac{n!}{n^n}$ ?",
+    "options": [
+      "$1$",
+      "$+\\infty$",
+      "$\\dfrac{1}{e}$",
+      "$0$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{n!}{n^n} = \\frac{1}{n} \\times \\frac{2}{n} \\times \\dots \\times \\frac{n}{n} \\le \\frac{1}{n}$.",
+      "Théorème des gendarmes : la limite est $0$."
+    ],
+    "trap": "La réponse [[C]] est la limite du rapport de deux termes consécutifs."
+  },
+  {
+    "id": "qcm-math-07-23",
+    "difficulty": "Application directe",
+    "question": "Quelle est la limite de $\\dfrac{n + \\cos n}{2n - 1}$ ?",
+    "options": [
+      "Elle n'existe pas",
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$1$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\cos n$ est borné, donc négligeable devant $n$ : le quotient est équivalent à $\\frac{n}{2n}$."
+    ],
+    "trap": "La réponse [[A]] : $\\cos n$ n'a pas de limite, mais $\\frac{\\cos n}{n}$ tend vers $0$."
+  },
+  {
+    "id": "qcm-math-07-24",
+    "difficulty": "Calculatoire",
+    "question": "Soit $u_{n+1} = -\\dfrac{1}{2}u_n + 3$. Vers quoi tend cette suite ?",
+    "options": [
+      "$3$, quel que soit $u_0$",
+      "$2$, quel que soit $u_0$",
+      "$6$, quel que soit $u_0$",
+      "Elle diverge, sauf si $u_0 = 2$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Point fixe : $\\ell = -\\frac{\\ell}{2} + 3$ donne $\\ell = 2$.",
+      "$u_n - 2 = \\left(-\\frac{1}{2}\\right)^n(u_0 - 2) \\to 0$."
+    ],
+    "keyFormula": "$$u_n = \\ell + a^n(u_0 - \\ell)$$",
+    "trap": "La réponse [[C]] est le point fixe de $\\frac{x}{2} + 3$ : le signe a été oublié."
+  },
+  {
+    "id": "qcm-math-07-25",
+    "difficulty": "Type Concours",
+    "question": "On cherche une racine dans $[0, 1]$ par dichotomie. Combien d'étapes faut-il pour obtenir un intervalle de longueur inférieure à $10^{-3}$ ?",
+    "options": [
+      "$10$",
+      "$3$",
+      "$100$",
+      "$500$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Après $n$ étapes, l'intervalle a pour longueur $\\frac{1}{2^n}$.",
+      "$2^{10} = 1024 > 1000$, alors que $2^9 = 512$."
+    ],
+    "keyFormula": "$$\\frac{b - a}{2^n} \\le \\varepsilon$$"
+  },
+  {
+    "id": "qcm-math-07-26",
+    "difficulty": "Calculatoire",
+    "question": "Par quelle valeur prolonge-t-on $f(x) = \\dfrac{\\sqrt{1 + x} - 1}{x}$ par continuité en $0$ ?",
+    "options": [
+      "$1$",
+      "$0$",
+      "C'est impossible",
+      "$\\dfrac{1}{2}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\sqrt{1 + x} - 1 \\sim \\frac{x}{2}$ en $0$.",
+      "Autre méthode : c'est le nombre dérivé de $\\sqrt{1 + x}$ en $0$."
+    ]
+  },
+  {
+    "id": "qcm-math-07-27",
+    "difficulty": "Application directe",
+    "question": "Quelle hypothèse garantit que $f$ atteint un maximum sur $I$ ?",
+    "options": [
+      "$f$ continue sur $I = ]0, 1]$",
+      "$f$ dérivable sur $I = ]0, 1[$",
+      "$f$ continue sur $I = [0, 1]$",
+      "$f$ bornée sur $I = [0, 1]$"
+    ],
+    "correct": 2,
+    "steps": [
+      "C'est le théorème des bornes atteintes : il faut la continuité et un segment."
+    ],
+    "trap": "La réponse [[A]] est fausse avec $f(x) = \\frac{1}{x}$. La réponse [[D]] l'est si $f$ n'est pas continue."
+  },
+  {
+    "id": "qcm-math-07-28",
+    "difficulty": "Type Concours",
+    "question": "Que fait la suite $u_n = \\displaystyle\\sum_{k=1}^{n} \\frac{1}{\\sqrt{k}}$ ?",
+    "options": [
+      "Elle converge, car $\\dfrac{1}{\\sqrt{k}} \\to 0$",
+      "Elle tend vers $+\\infty$",
+      "Elle tend vers $2$",
+      "Elle est bornée par $n$, donc converge"
+    ],
+    "correct": 1,
+    "steps": [
+      "Chaque terme est plus grand que $\\frac{1}{\\sqrt{n}}$, et il y en a $n$.",
+      "$u_n \\ge \\frac{n}{\\sqrt{n}} = \\sqrt{n} \\to +\\infty$."
+    ],
+    "trap": "La réponse [[A]] est un piège classique : un terme qui tend vers $0$ ne suffit pas pour que la somme converge."
   }
 ]

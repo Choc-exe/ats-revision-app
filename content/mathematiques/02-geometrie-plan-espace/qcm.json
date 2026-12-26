@@ -210,5 +210,307 @@
       "$H = M + t\\,\\vec{n}$ avec $\\vec{n}(1, 1, 1)$ : $H(3+t, 3+t, 3+t)$.",
       "$H$ est dans le plan : $9 + 3t = 3$, donc $t = -2$ et $H(1, 1, 1)$."
     ]
+  },
+  {
+    "id": "qcm-math-02-13",
+    "difficulty": "Application directe",
+    "question": "Quelle est une équation de la droite $D$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/02-droite.svg",
+      "alt": "Droite D passant par les points (0, 2) et (4, 0).",
+      "width": 283,
+      "height": 211
+    },
+    "options": [
+      "$2x + y - 4 = 0$",
+      "$x + 2y - 4 = 0$",
+      "$x - 2y + 4 = 0$",
+      "$x + 2y - 2 = 0$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$(0, 2)$ : $0 + 4 - 4 = 0$. $(4, 0)$ : $4 + 0 - 4 = 0$."
+    ],
+    "trap": "La réponse [[A]] échange les rôles de $x$ et de $y$."
+  },
+  {
+    "id": "qcm-math-02-14",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la distance de l'origine à la droite $D$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/02-droite.svg",
+      "alt": "Droite D passant par les points (0, 2) et (4, 0).",
+      "width": 283,
+      "height": 211
+    },
+    "options": [
+      "$\\dfrac{4}{\\sqrt{5}}$",
+      "$2$",
+      "$\\dfrac{4}{5}$",
+      "$\\dfrac{4}{3}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$D : x + 2y - 4 = 0$.",
+      "$d = \\frac{|0 + 0 - 4|}{\\sqrt{1^2 + 2^2}} = \\frac{4}{\\sqrt{5}} \\approx 1{,}8$."
+    ],
+    "keyFormula": "$$d = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$$",
+    "trap": "La réponse [[C]] oublie la racine au dénominateur. La réponse [[B]] est la distance mesurée sur l'axe $(Oy)$, plus grande."
+  },
+  {
+    "id": "qcm-math-02-15",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est l'aire de ce parallélogramme ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/02-parallelogramme.svg",
+      "alt": "Parallélogramme construit sur les vecteurs u de coordonnées (4, 1) et v de coordonnées (1, 3).",
+      "width": 265,
+      "height": 229
+    },
+    "options": [
+      "$13$",
+      "$7$",
+      "$5{,}5$",
+      "$11$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\det(\\vec{u}, \\vec{v}) = \\begin{vmatrix} 4 & 1 \\\\ 1 & 3 \\end{vmatrix} = 12 - 1 = 11$."
+    ],
+    "keyFormula": "$$\\text{aire} = |\\det(\\vec{u}, \\vec{v})|$$",
+    "trap": "La réponse [[B]] est le produit scalaire. La réponse [[C]] est l'aire du triangle."
+  },
+  {
+    "id": "qcm-math-02-16",
+    "difficulty": "Type Concours",
+    "question": "Quel est le projeté orthogonal de $\\vec{u}$ sur la droite dirigée par $\\vec{v}$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/02-parallelogramme.svg",
+      "alt": "Parallélogramme construit sur les vecteurs u de coordonnées (4, 1) et v de coordonnées (1, 3).",
+      "width": 265,
+      "height": 229
+    },
+    "options": [
+      "$(7\\,;\\ 21)$",
+      "$(1{,}6\\,;\\ 0{,}4)$",
+      "$(0{,}7\\,;\\ 2{,}1)$",
+      "$(2{,}2\\,;\\ 6{,}6)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\vec{u}\\cdot\\vec{v} = 4 + 3 = 7$ et $\\|\\vec{v}\\|^2 = 10$.",
+      "Projeté : $\\frac{7}{10}\\,\\vec{v} = (0{,}7\\,;\\ 2{,}1)$."
+    ],
+    "keyFormula": "$$\\vec{p} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{v}\\|^2}\\,\\vec{v}$$",
+    "trap": "La réponse [[A]] oublie de diviser par $\\|\\vec{v}\\|^2$."
+  },
+  {
+    "id": "qcm-math-02-17",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la longueur de la corde $[AB]$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/02-corde.svg",
+      "alt": "Cercle de centre Oméga et de rayon 5, coupé en A et B par une droite située à la distance 3 du centre.",
+      "width": 235,
+      "height": 189
+    },
+    "options": [
+      "$4$",
+      "$8$",
+      "$6$",
+      "$2\\sqrt{34}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Pythagore dans le triangle rectangle : demi-corde $= \\sqrt{5^2 - 3^2} = 4$.",
+      "$AB = 2 \\times 4 = 8$."
+    ],
+    "keyFormula": "$$AB = 2\\sqrt{R^2 - d^2}$$",
+    "trap": "La réponse [[A]] oublie de doubler."
+  },
+  {
+    "id": "qcm-math-02-18",
+    "difficulty": "Calculatoire",
+    "question": "En quel point la droite $M(t) = (1 + t,\\ 2t,\\ 3 - t)$ coupe-t-elle le plan $x + y + z = 6$ ?",
+    "options": [
+      "$(2, 2, 2)$",
+      "$(1, 0, 3)$",
+      "$(3, 4, 1)$",
+      "Elle ne le coupe pas"
+    ],
+    "correct": 0,
+    "steps": [
+      "On remplace : $(1 + t) + 2t + (3 - t) = 4 + 2t = 6$, donc $t = 1$.",
+      "$M(1) = (2, 2, 2)$."
+    ]
+  },
+  {
+    "id": "qcm-math-02-19",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le volume du tétraèdre $OABC$ avec $A(1, 0, 0)$, $B(0, 2, 0)$ et $C(0, 0, 3)$ ?",
+    "options": [
+      "$6$",
+      "$3$",
+      "$2$",
+      "$1$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$V = \\frac{1}{6}\\left|[\\vec{OA}, \\vec{OB}, \\vec{OC}]\\right| = \\frac{6}{6} = 1$."
+    ],
+    "keyFormula": "$$V = \\frac{1}{6}\\left|[\\vec{OA}, \\vec{OB}, \\vec{OC}]\\right|$$",
+    "trap": "La réponse [[A]] est le volume du parallélépipède."
+  },
+  {
+    "id": "qcm-math-02-20",
+    "difficulty": "Application directe",
+    "question": "Quelle est la position relative des plans $x + 2y - z = 1$ et $2x + 4y - 2z = 5$ ?",
+    "options": [
+      "Confondus",
+      "Sécants selon une droite",
+      "Parallèles et distincts",
+      "Perpendiculaires"
+    ],
+    "correct": 2,
+    "steps": [
+      "Les normales $(1, 2, -1)$ et $(2, 4, -2)$ sont colinéaires.",
+      "Le premier plan s'écrit aussi $2x + 4y - 2z = 2 \\neq 5$ : aucun point commun."
+    ]
+  },
+  {
+    "id": "qcm-math-02-21",
+    "difficulty": "Calculatoire",
+    "question": "Pour quelle valeur de $m$ les plans $x + my + z = 0$ et $2x - y + 3z = 1$ sont-ils perpendiculaires ?",
+    "options": [
+      "$m = -5$",
+      "$m = 5$",
+      "$m = -\\dfrac{1}{2}$",
+      "$m = 1$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les plans sont perpendiculaires si leurs normales le sont : $1 \\times 2 - m + 3 = 0$."
+    ],
+    "keyFormula": "$$\\vec{n}_1\\cdot\\vec{n}_2 = 0$$",
+    "trap": "La réponse [[C]] cherche des normales colinéaires, donc des plans parallèles."
+  },
+  {
+    "id": "qcm-math-02-22",
+    "difficulty": "Application directe",
+    "question": "Quelle est la distance du point $M(1, 2, 3)$ à l'axe $(Oz)$ ?",
+    "options": [
+      "$\\sqrt{5}$",
+      "$3$",
+      "$\\sqrt{14}$",
+      "$\\sqrt{13}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le projeté de $M$ sur l'axe est $H(0, 0, 3)$.",
+      "$MH = \\sqrt{1^2 + 2^2} = \\sqrt{5}$."
+    ],
+    "trap": "La réponse [[B]] est la distance au plan $z = 0$. La réponse [[C]] est la distance à l'origine."
+  },
+  {
+    "id": "qcm-math-02-23",
+    "difficulty": "Intermédiaire",
+    "question": "Quel est le plan tangent à la sphère $x^2 + y^2 + z^2 = 9$ au point $A(1, 2, 2)$ ?",
+    "options": [
+      "$x + 2y + 2z = 0$",
+      "$x + 2y + 2z = 3$",
+      "$2x + y + 2z = 9$",
+      "$x + 2y + 2z = 9$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le plan tangent est perpendiculaire au rayon : normale $\\vec{OA} = (1, 2, 2)$.",
+      "Il passe par $A$ : $1 + 4 + 4 = 9$."
+    ],
+    "trap": "La réponse [[A]] passe par le centre de la sphère."
+  },
+  {
+    "id": "qcm-math-02-24",
+    "difficulty": "Calculatoire",
+    "question": "Quels sont les points communs au cercle $x^2 + y^2 = 25$ et à la droite $y = x + 1$ ?",
+    "options": [
+      "$(4, 3)$ et $(-3, -4)$",
+      "$(3, 4)$ seulement",
+      "$(3, 4)$ et $(-4, -3)$",
+      "$(-3, -2)$ et $(4, 5)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$x^2 + (x + 1)^2 = 25$ donne $x^2 + x - 12 = 0$, soit $x = 3$ ou $x = -4$.",
+      "On calcule ensuite $y = x + 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-02-25",
+    "difficulty": "Application directe",
+    "question": "Quelles sont les coordonnées polaires du point $(-1, \\sqrt{3})$ ?",
+    "options": [
+      "$r = 2$, $\\theta = -\\dfrac{\\pi}{3}$",
+      "$r = 2$, $\\theta = \\dfrac{2\\pi}{3}$",
+      "$r = 4$, $\\theta = \\dfrac{2\\pi}{3}$",
+      "$r = 2$, $\\theta = \\dfrac{5\\pi}{6}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$r = \\sqrt{1 + 3} = 2$.",
+      "$\\cos\\theta = -\\frac{1}{2}$ et $\\sin\\theta = \\frac{\\sqrt{3}}{2}$ : $\\theta = \\frac{2\\pi}{3}$."
+    ],
+    "trap": "La réponse [[A]] est donnée par $\\arctan\\frac{y}{x}$, qui est faux quand $x < 0$."
+  },
+  {
+    "id": "qcm-math-02-26",
+    "difficulty": "Calculatoire",
+    "question": "Quel est l'angle entre les vecteurs $(1, 1, 0)$ et $(0, 1, 1)$ ?",
+    "options": [
+      "$\\dfrac{\\pi}{3}$",
+      "$\\dfrac{\\pi}{4}$",
+      "$\\dfrac{\\pi}{6}$",
+      "$\\dfrac{\\pi}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\cos\\theta = \\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\|\\|\\vec{v}\\|} = \\frac{1}{\\sqrt{2}\\sqrt{2}} = \\frac{1}{2}$."
+    ],
+    "keyFormula": "$$\\cos\\theta = \\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|}$$"
+  },
+  {
+    "id": "qcm-math-02-27",
+    "difficulty": "Type Concours",
+    "question": "Que vaut $(\\vec{u} + \\vec{v}) \\wedge (\\vec{u} - \\vec{v})$ ?",
+    "options": [
+      "$\\vec{0}$",
+      "$2\\,\\vec{u}\\wedge\\vec{v}$",
+      "$\\vec{u}\\wedge\\vec{u} - \\vec{v}\\wedge\\vec{v}$",
+      "$-2\\,\\vec{u}\\wedge\\vec{v}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "On développe : $\\vec{u}\\wedge\\vec{u} - \\vec{u}\\wedge\\vec{v} + \\vec{v}\\wedge\\vec{u} - \\vec{v}\\wedge\\vec{v}$.",
+      "$\\vec{u}\\wedge\\vec{u} = \\vec{0}$ et $\\vec{v}\\wedge\\vec{u} = -\\vec{u}\\wedge\\vec{v}$."
+    ],
+    "keyFormula": "$$\\vec{v}\\wedge\\vec{u} = -\\vec{u}\\wedge\\vec{v}$$",
+    "trap": "La réponse [[C]] applique $a^2 - b^2$ : l'ordre compte dans un produit vectoriel."
+  },
+  {
+    "id": "qcm-math-02-28",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la distance entre les plans parallèles $x + 2y + 2z = 1$ et $x + 2y + 2z = 7$ ?",
+    "options": [
+      "$6$",
+      "$\\dfrac{8}{3}$",
+      "$2$",
+      "$\\dfrac{2}{3}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "On prend un point du premier plan, $A(1, 0, 0)$, et on calcule sa distance au second.",
+      "$\\frac{|1 - 7|}{\\sqrt{1 + 4 + 4}} = \\frac{6}{3} = 2$."
+    ],
+    "keyFormula": "$$d = \\frac{|d_1 - d_2|}{\\|\\vec{n}\\|}$$",
+    "trap": "La réponse [[A]] oublie de diviser par la norme de la normale."
   }
 ]

@@ -186,5 +186,312 @@
       "Le taux d'accroissement de $|x|$ en $0$ vaut $1$ à droite et $-1$ à gauche : pas de limite.",
       "Pour $x|x|$, le taux vaut $|x|$ et tend vers $0$ : la fonction est dérivable."
     ]
+  },
+  {
+    "id": "qcm-math-08-13",
+    "difficulty": "Intermédiaire",
+    "question": "Quel développement limité en $0$ correspond à cette courbe et à sa tangente ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/08-tangente.svg",
+      "alt": "Courbe de f passant par (0, 1). Sa tangente en 0 a pour pente 1/2. La courbe est sous sa tangente des deux côtés de 0.",
+      "width": 311,
+      "height": 216
+    },
+    "options": [
+      "$f(x) = 1 + \\dfrac{x}{2} + \\dfrac{x^2}{4} + o(x^2)$",
+      "$f(x) = 1 - \\dfrac{x}{2} - \\dfrac{x^2}{4} + o(x^2)$",
+      "$f(x) = \\dfrac{x}{2} - \\dfrac{x^2}{4} + o(x^2)$",
+      "$f(x) = 1 + \\dfrac{x}{2} - \\dfrac{x^2}{4} + o(x^2)$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La tangente $y = 1 + \\frac{x}{2}$ donne les deux premiers termes.",
+      "La courbe est sous sa tangente des deux côtés : le terme en $x^2$ est négatif."
+    ],
+    "trap": "La réponse [[A]] donnerait une courbe au-dessus de sa tangente."
+  },
+  {
+    "id": "qcm-math-08-14",
+    "difficulty": "Intermédiaire",
+    "question": "Voici la courbe de la dérivée $f'$. Où $f$ a-t-elle un extremum local ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/08-derivee.svg",
+      "alt": "Courbe de la dérivée f' : positive avant 0, nulle en 0, positive entre 0 et 2, nulle en 2, négative après 2.",
+      "width": 318,
+      "height": 213
+    },
+    "options": [
+      "En $x = 0$ et en $x = 2$",
+      "Seulement en $x = 0$, un minimum",
+      "Seulement en $x = 2$, un maximum",
+      "En $x \\approx 1{,}3$, un maximum"
+    ],
+    "correct": 2,
+    "steps": [
+      "$f$ a un extremum là où $f'$ s'annule en changeant de signe.",
+      "En $0$, $f'$ reste positive. En $2$, elle passe de $+$ à $-$ : $f$ croît puis décroît."
+    ],
+    "trap": "La réponse [[D]] donne le maximum de $f'$, pas celui de $f$."
+  },
+  {
+    "id": "qcm-math-08-15",
+    "difficulty": "Intermédiaire",
+    "question": "Que se passe-t-il pour la courbe de $f$ en $x = 0$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/08-derivee.svg",
+      "alt": "Courbe de la dérivée f' : positive avant 0, nulle en 0, positive entre 0 et 2, nulle en 2, négative après 2.",
+      "width": 318,
+      "height": 213
+    },
+    "options": [
+      "Un minimum local",
+      "Tangente horizontale, traversée par la courbe",
+      "Un maximum local",
+      "$f(0) = 0$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$f'(0) = 0$ : la tangente est horizontale.",
+      "$f' \\ge 0$ de part et d'autre : $f$ est croissante, il n'y a pas d'extremum. C'est un point d'inflexion."
+    ],
+    "trap": "La réponse [[D]] confond $f$ et $f'$ : le graphe ne donne pas la valeur de $f$."
+  },
+  {
+    "id": "qcm-math-08-16",
+    "difficulty": "Application directe",
+    "question": "Laquelle de ces courbes est le développement limité de $\\sin x$ à l'ordre $3$ en $0$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/08-taylor.svg",
+      "alt": "Courbe du sinus et de trois polynômes. Le 1 est une droite. Le 2 passe sous le sinus et plonge vers le bas. Le 3 suit le sinus plus longtemps, puis passe au-dessus.",
+      "width": 318,
+      "height": 213
+    },
+    "options": [
+      "La courbe 2",
+      "La courbe 1",
+      "La courbe 3",
+      "Aucune : elles s'éloignent toutes du sinus"
+    ],
+    "correct": 0,
+    "steps": [
+      "À l'ordre $3$ : $x - \\frac{x^3}{6}$. Le terme en $-x^3$ l'emporte loin de $0$ et fait plonger la courbe.",
+      "La courbe 1 est $y = x$. La courbe 3 contient en plus $\\frac{x^5}{120}$."
+    ],
+    "trap": "Un développement limité n'est une bonne approximation que près de $0$."
+  },
+  {
+    "id": "qcm-math-08-17",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la dérivée de $f(x) = x^x$ sur $]0, +\\infty[$ ?",
+    "options": [
+      "$x \\cdot x^{x-1}$",
+      "$x^x\\ln x$",
+      "$(1 + x)\\,x^x$",
+      "$(1 + \\ln x)\\,x^x$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$x^x = e^{x\\ln x}$ et $(x\\ln x)' = \\ln x + 1$."
+    ],
+    "keyFormula": "$$(e^u)' = u'\\,e^u$$",
+    "trap": "La réponse [[A]] applique la règle de $x^n$, valable seulement si l'exposant est constant."
+  },
+  {
+    "id": "qcm-math-08-18",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la limite de $\\dfrac{\\sqrt{1 + x} - \\sqrt{1 - x}}{x}$ en $0$ ?",
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$1$",
+      "$2$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\sqrt{1 \\pm x} = 1 \\pm \\frac{x}{2} + o(x)$.",
+      "La différence vaut $x + o(x)$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-19",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la limite de $\\dfrac{\\tan x - \\sin x}{x^3}$ en $0$ ?",
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{6}$",
+      "$\\dfrac{1}{3}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\tan x = x + \\frac{x^3}{3} + o(x^3)$ et $\\sin x = x - \\frac{x^3}{6} + o(x^3)$.",
+      "$\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}$."
+    ],
+    "trap": "La réponse [[A]] vient de $\\tan x \\sim \\sin x$ : on ne soustrait pas des équivalents."
+  },
+  {
+    "id": "qcm-math-08-20",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la limite de $\\dfrac{1}{x} - \\dfrac{1}{\\sin x}$ en $0$ ?",
+    "options": [
+      "$0$",
+      "$-\\dfrac{1}{6}$",
+      "$+\\infty$",
+      "$\\dfrac{1}{6}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{\\sin x - x}{x\\sin x}$ : le numérateur est équivalent à $-\\frac{x^3}{6}$, le dénominateur à $x^2$.",
+      "Le quotient est équivalent à $-\\frac{x}{6}$, qui tend vers $0$."
+    ],
+    "trap": "La réponse [[B]] oublie qu'il reste un facteur $x$."
+  },
+  {
+    "id": "qcm-math-08-21",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle inégalité donne le théorème des accroissements finis appliqué au sinus ?",
+    "options": [
+      "$|\\sin a - \\sin b| \\ge |a - b|$",
+      "$|\\sin a - \\sin b| \\le 1$",
+      "$|\\sin a - \\sin b| = |\\cos a|\\,|a - b|$",
+      "$|\\sin a - \\sin b| \\le |a - b|$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\sin a - \\sin b = \\cos(c)\\,(a - b)$ avec $c$ entre $a$ et $b$, et $|\\cos c| \\le 1$."
+    ],
+    "keyFormula": "$$|f(b) - f(a)| \\le \\sup|f'| \\times |b - a|$$"
+  },
+  {
+    "id": "qcm-math-08-22",
+    "difficulty": "Intermédiaire",
+    "question": "Un polynôme $P$ a trois racines réelles distinctes. Que peut-on dire de $P'$ ?",
+    "options": [
+      "Il a exactement trois racines réelles",
+      "Il a les mêmes racines que $P$",
+      "Il a au moins deux racines réelles",
+      "On ne peut rien dire"
+    ],
+    "correct": 2,
+    "steps": [
+      "Théorème de Rolle entre deux racines voisines : $P'$ s'annule au moins une fois.",
+      "Trois racines donnent deux intervalles."
+    ]
+  },
+  {
+    "id": "qcm-math-08-23",
+    "difficulty": "Application directe",
+    "question": "Sans calculatrice, quelle est la meilleure approximation de $e^{0{,}1}$ ?",
+    "options": [
+      "$1{,}1$",
+      "$1{,}105$",
+      "$1{,}01$",
+      "$1{,}15$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$e^x \\approx 1 + x + \\frac{x^2}{2}$ : $1 + 0{,}1 + 0{,}005 = 1{,}105$."
+    ],
+    "trap": "La réponse [[A]] s'arrête à l'ordre $1$."
+  },
+  {
+    "id": "qcm-math-08-24",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la dérivée de $f(x) = \\ln\\left(x + \\sqrt{x^2 + 1}\\right)$ ?",
+    "options": [
+      "$\\dfrac{1}{\\sqrt{x^2 + 1}}$",
+      "$\\dfrac{1}{x + \\sqrt{x^2 + 1}}$",
+      "$\\dfrac{x}{\\sqrt{x^2 + 1}}$",
+      "$\\dfrac{1 + x}{\\sqrt{x^2 + 1}}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$u = x + \\sqrt{x^2 + 1}$ et $u' = 1 + \\frac{x}{\\sqrt{x^2+1}} = \\frac{u}{\\sqrt{x^2 + 1}}$.",
+      "$\\frac{u'}{u} = \\frac{1}{\\sqrt{x^2 + 1}}$."
+    ],
+    "keyFormula": "$$(\\ln u)' = \\frac{u'}{u}$$",
+    "trap": "La réponse [[B]] oublie $u'$."
+  },
+  {
+    "id": "qcm-math-08-25",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le minimum de $f(x) = x\\ln x$ sur $]0, +\\infty[$ ?",
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{e}$",
+      "$-1$",
+      "$-\\dfrac{1}{e}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$f'(x) = \\ln x + 1$ s'annule en $x = \\frac{1}{e}$, en passant de $-$ à $+$.",
+      "$f\\left(\\frac{1}{e}\\right) = \\frac{1}{e} \\times (-1) = -\\frac{1}{e}$."
+    ],
+    "trap": "La réponse [[B]] est l'abscisse du minimum, pas sa valeur."
+  },
+  {
+    "id": "qcm-math-08-26",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le développement limité à l'ordre $2$ en $0$ de $\\dfrac{1}{(1 - x)^2}$ ?",
+    "options": [
+      "$1 + x + x^2 + o(x^2)$",
+      "$1 - 2x + 3x^2 + o(x^2)$",
+      "$1 + 2x + 3x^2 + o(x^2)$",
+      "$1 + 2x + 4x^2 + o(x^2)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "C'est la dérivée de $\\frac{1}{1 - x} = 1 + x + x^2 + x^3 + o(x^3)$.",
+      "Autre méthode : $(1 + u)^{-2} = 1 - 2u + 3u^2 + o(u^2)$ avec $u = -x$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-27",
+    "difficulty": "Type Concours",
+    "question": "Quelle est l'asymptote de $f(x) = x\\,e^{1/x}$ en $+\\infty$, et la position de la courbe ?",
+    "options": [
+      "$y = x + 1$, courbe au-dessous",
+      "$y = x + 1$, courbe au-dessus",
+      "$y = x$, courbe au-dessus",
+      "Il n'y a pas d'asymptote"
+    ],
+    "correct": 1,
+    "steps": [
+      "$e^{1/x} = 1 + \\frac{1}{x} + \\frac{1}{2x^2} + o\\left(\\frac{1}{x^2}\\right)$.",
+      "$f(x) = x + 1 + \\frac{1}{2x} + o\\left(\\frac{1}{x}\\right)$ : l'écart $\\frac{1}{2x}$ est positif."
+    ],
+    "trap": "La réponse [[C]] s'arrête à $e^{1/x} \\to 1$ sans multiplier l'erreur par $x$."
+  },
+  {
+    "id": "qcm-math-08-28",
+    "difficulty": "Type Concours",
+    "question": "$f(x) = x^2\\sin\\left(\\dfrac{1}{x}\\right)$ avec $f(0) = 0$. Que peut-on dire en $0$ ?",
+    "options": [
+      "$f$ est dérivable, mais $f'$ n'est pas continue",
+      "$f$ n'est pas dérivable",
+      "$f$ est de classe $\\mathcal{C}^1$",
+      "$f$ n'est pas continue"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{f(x) - f(0)}{x} = x\\sin\\frac{1}{x} \\to 0$ : $f'(0) = 0$.",
+      "Pour $x \\neq 0$, $f'(x) = 2x\\sin\\frac{1}{x} - \\cos\\frac{1}{x}$ n'a pas de limite en $0$."
+    ]
+  },
+  {
+    "id": "qcm-math-08-29",
+    "difficulty": "Intermédiaire",
+    "question": "$f$ est de classe $\\mathcal{C}^2$ avec $f'(a) = 0$ et $f''(a) = -3$. Que peut-on dire en $a$ ?",
+    "options": [
+      "$f$ a un minimum local",
+      "$a$ est un point d'inflexion",
+      "On ne peut pas conclure",
+      "$f$ a un maximum local"
+    ],
+    "correct": 3,
+    "steps": [
+      "$f(a + h) = f(a) - \\frac{3}{2}h^2 + o(h^2)$ : près de $a$, $f(a + h) < f(a)$."
+    ],
+    "keyFormula": "$$f(a+h) - f(a) \\sim \\frac{f''(a)}{2}h^2$$"
   }
 ]

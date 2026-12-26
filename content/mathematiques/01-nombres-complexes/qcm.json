@@ -210,5 +210,302 @@
       "Le module vaut $1$, donc $AC = AB$. L'argument vaut $\\frac{\\pi}{2}$, donc l'angle en $A$ est droit."
     ],
     "keyFormula": "\\arg\\left(\\frac{c-a}{b-a}\\right) = (\\vec{AB}, \\vec{AC})"
+  },
+  {
+    "id": "qcm-math-01-13",
+    "difficulty": "Application directe",
+    "question": "Quelle est l'affixe du point $A$ sous forme exponentielle ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/01-affixe.svg",
+      "alt": "Point A sur le cercle de centre O et de rayon 2, dans le premier quadrant, d'abscisse 1.",
+      "width": 256,
+      "height": 243
+    },
+    "options": [
+      "$2\\,e^{i\\pi/6}$",
+      "$e^{i\\pi/3}$",
+      "$2\\,e^{i\\pi/3}$",
+      "$2\\,e^{2i\\pi/3}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Module : $2$. Partie réelle : $2\\cos\\theta = 1$, donc $\\cos\\theta = \\frac{1}{2}$.",
+      "$A$ est dans le premier quadrant : $\\theta = \\frac{\\pi}{3}$."
+    ],
+    "trap": "La réponse [[A]] confond le cosinus et le sinus."
+  },
+  {
+    "id": "qcm-math-01-14",
+    "difficulty": "Type Concours",
+    "question": "De quelle équation les trois points sont-ils les solutions ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/01-racines.svg",
+      "alt": "Trois points régulièrement répartis sur le cercle de centre O et de rayon 2. Le premier a pour argument pi/6, le deuxième est dans le deuxième quadrant, le troisième a pour affixe -2i.",
+      "width": 256,
+      "height": 247
+    },
+    "options": [
+      "$z^3 = -8i$",
+      "$z^3 = 8i$",
+      "$z^3 = 8$",
+      "$z^3 = 2i$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$z_0 = 2\\,e^{i\\pi/6}$, donc $z_0^3 = 2^3\\,e^{i\\pi/2} = 8i$.",
+      "Vérification avec $z_2 = -2i$ : $(-2i)^3 = 8i$."
+    ],
+    "keyFormula": "$$(r\\,e^{i\\theta})^n = r^n\\,e^{in\\theta}$$",
+    "trap": "La réponse [[D]] oublie de mettre le module au cube."
+  },
+  {
+    "id": "qcm-math-01-15",
+    "difficulty": "Intermédiaire",
+    "question": "Que vaut le produit $z_0z_1z_2$ de ces trois affixes ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/01-racines.svg",
+      "alt": "Trois points régulièrement répartis sur le cercle de centre O et de rayon 2. Le premier a pour argument pi/6, le deuxième est dans le deuxième quadrant, le troisième a pour affixe -2i.",
+      "width": 256,
+      "height": 247
+    },
+    "options": [
+      "$8i$",
+      "$0$",
+      "$-8i$",
+      "$8$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les arguments sont $\\frac{\\pi}{6}$, $\\frac{5\\pi}{6}$ et $-\\frac{\\pi}{2}$ : leur somme vaut $\\frac{\\pi}{2}$.",
+      "Le module du produit est $2^3 = 8$, donc le produit vaut $8\\,e^{i\\pi/2} = 8i$."
+    ],
+    "trap": "La réponse [[B]] est la somme des racines, pas leur produit."
+  },
+  {
+    "id": "qcm-math-01-16",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle transformation $z' = az$ envoie $M$ sur $M'$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/01-transformation.svg",
+      "alt": "Plan complexe : le point M a pour affixe 2 + i, son image M' a pour affixe -2 + 4i.",
+      "width": 254,
+      "height": 220
+    },
+    "options": [
+      "$z' = 2z$",
+      "$z' = -2i\\,z$",
+      "$z' = i\\,z$",
+      "$z' = 2i\\,z$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$a = \\frac{z'}{z} = \\frac{-2 + 4i}{2 + i} = \\frac{(-2 + 4i)(2 - i)}{5} = 2i$.",
+      "C'est une rotation de $\\frac{\\pi}{2}$ suivie d'une homothétie de rapport $2$, de centre $O$."
+    ],
+    "trap": "La réponse [[C]] a le bon angle, mais oublie que la longueur est doublée."
+  },
+  {
+    "id": "qcm-math-01-17",
+    "difficulty": "Application directe",
+    "question": "Quel est l'ensemble des points $M(z)$ tels que $|z - 2 + i| = 3$ ?",
+    "options": [
+      "Le cercle de centre d'affixe $-2 + i$ et de rayon $3$",
+      "Le cercle de centre d'affixe $2 - i$ et de rayon $9$",
+      "Le cercle de centre d'affixe $2 - i$ et de rayon $3$",
+      "Une droite"
+    ],
+    "correct": 2,
+    "steps": [
+      "$|z - 2 + i| = |z - (2 - i)|$ est la distance de $M$ au point d'affixe $2 - i$."
+    ],
+    "keyFormula": "$$AM = |z - a|$$",
+    "trap": "La réponse [[A]] oublie de changer les signes."
+  },
+  {
+    "id": "qcm-math-01-18",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\left(\\dfrac{1 + i}{\\sqrt{2}}\\right)^{2026}$ ?",
+    "options": [
+      "$1$",
+      "$i$",
+      "$-1$",
+      "$-i$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\frac{1+i}{\\sqrt{2}} = e^{i\\pi/4}$, et $e^{i\\pi/4}$ élevé à la puissance $8$ vaut $1$.",
+      "$2026 = 8 \\times 253 + 2$, donc le résultat est $e^{2i\\pi/4} = i$."
+    ]
+  },
+  {
+    "id": "qcm-math-01-19",
+    "difficulty": "Calculatoire",
+    "question": "Quelles sont les racines carrées de $-8 + 6i$ ?",
+    "options": [
+      "$\\pm(1 + 3i)$",
+      "$\\pm(3 + i)$",
+      "$\\pm(1 - 3i)$",
+      "$\\pm(3 - i)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$x^2 - y^2 = -8$ et $x^2 + y^2 = 10$ donnent $x^2 = 1$ et $y^2 = 9$.",
+      "$2xy = 6 > 0$ : $x$ et $y$ ont le même signe."
+    ],
+    "trap": "La réponse [[B]] est une racine de $8 + 6i$ : les rôles de $x$ et $y$ sont échangés."
+  },
+  {
+    "id": "qcm-math-01-20",
+    "difficulty": "Intermédiaire",
+    "question": "$2$ est racine de $z^2 - (3 + i)z + 2 + 2i = 0$. Quelle est l'autre racine ?",
+    "options": [
+      "$1 - i$",
+      "$-1 - i$",
+      "$2 + 2i$",
+      "$1 + i$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Somme des racines : $3 + i$. L'autre vaut $3 + i - 2 = 1 + i$.",
+      "Vérification par le produit : $2(1 + i) = 2 + 2i$."
+    ],
+    "keyFormula": "$$z_1 + z_2 = -\\frac{b}{a} \\quad ; \\quad z_1z_2 = \\frac{c}{a}$$",
+    "trap": "Les coefficients ne sont pas réels : les racines ne sont pas conjuguées."
+  },
+  {
+    "id": "qcm-math-01-21",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $|e^{i\\theta} - 1|$ ?",
+    "options": [
+      "$2\\left|\\cos\\dfrac{\\theta}{2}\\right|$",
+      "$0$",
+      "$2\\left|\\sin\\dfrac{\\theta}{2}\\right|$",
+      "$|\\sin\\theta|$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$e^{i\\theta} - 1 = e^{i\\theta/2}\\left(e^{i\\theta/2} - e^{-i\\theta/2}\\right) = 2i\\sin\\frac{\\theta}{2}\\,e^{i\\theta/2}$.",
+      "C'est la longueur de la corde entre les points d'arguments $0$ et $\\theta$."
+    ],
+    "trap": "La réponse [[A]] est $|e^{i\\theta} + 1|$."
+  },
+  {
+    "id": "qcm-math-01-22",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la forme linéarisée de $\\sin^2 t\\,\\cos^2 t$ ?",
+    "options": [
+      "$\\dfrac{1 - \\cos(4t)}{4}$",
+      "$\\dfrac{1 - \\cos(4t)}{8}$",
+      "$\\dfrac{1 + \\cos(4t)}{8}$",
+      "$\\dfrac{1 - \\cos(2t)}{8}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\sin t\\cos t = \\frac{1}{2}\\sin(2t)$, donc l'expression vaut $\\frac{1}{4}\\sin^2(2t)$.",
+      "$\\sin^2(2t) = \\frac{1 - \\cos(4t)}{2}$."
+    ],
+    "keyFormula": "$$\\sin^2 a = \\frac{1 - \\cos 2a}{2}$$"
+  },
+  {
+    "id": "qcm-math-01-23",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\cos(3\\theta)$ en fonction de $c = \\cos\\theta$ ?",
+    "options": [
+      "$4c^3 - 3c$",
+      "$3c - 4c^3$",
+      "$4c^3 + 3c$",
+      "$c^3 - 3c$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Moivre : $\\cos(3\\theta) = \\text{Re}\\left[(c + is)^3\\right] = c^3 - 3cs^2$.",
+      "Avec $s^2 = 1 - c^2$ : $4c^3 - 3c$. Test : $\\theta = 0$ donne $1$."
+    ],
+    "trap": "La réponse [[B]] a la forme de $\\sin(3\\theta) = 3s - 4s^3$."
+  },
+  {
+    "id": "qcm-math-01-24",
+    "difficulty": "Type Concours",
+    "question": "Quelles sont les solutions de $z^4 = -4$ dans $\\mathbb{C}$ ?",
+    "options": [
+      "$\\sqrt{2}$, $-\\sqrt{2}$, $i\\sqrt{2}$, $-i\\sqrt{2}$",
+      "$1 + i$ et $1 - i$",
+      "Aucune",
+      "$1 + i$, $1 - i$, $-1 + i$, $-1 - i$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$-4 = 4\\,e^{i\\pi}$ : $z_k = \\sqrt{2}\\,e^{i(\\pi/4 + k\\pi/2)}$ avec $k \\in \\{0, 1, 2, 3\\}$.",
+      "$\\sqrt{2}\\,e^{i\\pi/4} = 1 + i$, puis on tourne de $\\frac{\\pi}{2}$ à chaque fois."
+    ],
+    "trap": "La réponse [[A]] donne les solutions de $z^4 = 4$."
+  },
+  {
+    "id": "qcm-math-01-25",
+    "difficulty": "Application directe",
+    "question": "Quelle est la valeur maximale de $3\\cos t - 4\\sin t$ ?",
+    "options": [
+      "$3$",
+      "$7$",
+      "$5$",
+      "$1$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$a\\cos t + b\\sin t = A\\cos(t - \\varphi)$ avec $A = \\sqrt{3^2 + 4^2} = 5$."
+    ],
+    "keyFormula": "$$A = \\sqrt{a^2 + b^2}$$",
+    "trap": "La réponse [[B]] ajoute les maximums, qui ne sont pas atteints en même temps."
+  },
+  {
+    "id": "qcm-math-01-26",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est l'image du point d'affixe $3 + i$ par la rotation de centre $A(1)$ et d'angle $\\dfrac{\\pi}{2}$ ?",
+    "options": [
+      "$-1 + 3i$",
+      "$2i$",
+      "$2 + 2i$",
+      "$2 - 2i$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$z' - 1 = i(z - 1) = i(2 + i) = -1 + 2i$.",
+      "$z' = 2i$."
+    ],
+    "keyFormula": "$$z' - \\omega = e^{i\\theta}(z - \\omega)$$",
+    "trap": "La réponse [[A]] calcule $iz$ : c'est une rotation de centre $O$."
+  },
+  {
+    "id": "qcm-math-01-27",
+    "difficulty": "Intermédiaire",
+    "question": "Un polynôme à coefficients réels admet $2 + i$ pour racine. Par quel polynôme est-il divisible ?",
+    "options": [
+      "$X^2 - 4X + 5$",
+      "$X^2 + 4X + 5$",
+      "$X^2 - 4X + 3$",
+      "$X^2 - 5X + 4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les coefficients sont réels : $2 - i$ est aussi racine.",
+      "$(X - 2 - i)(X - 2 + i) = (X - 2)^2 + 1 = X^2 - 4X + 5$."
+    ],
+    "keyFormula": "$$X^2 - 2\\,\\text{Re}(z)\\,X + |z|^2$$"
+  },
+  {
+    "id": "qcm-math-01-28",
+    "difficulty": "Type Concours",
+    "question": "Soit $z \\neq 1$ un complexe de module $1$. Que peut-on dire de $\\dfrac{1 + z}{1 - z}$ ?",
+    "options": [
+      "C'est un réel",
+      "Son module vaut $1$",
+      "C'est un réel positif",
+      "C'est un imaginaire pur"
+    ],
+    "correct": 3,
+    "steps": [
+      "Avec $z = e^{i\\theta}$ : $\\frac{2\\cos(\\theta/2)\\,e^{i\\theta/2}}{-2i\\sin(\\theta/2)\\,e^{i\\theta/2}} = i\\,\\frac{\\cos(\\theta/2)}{\\sin(\\theta/2)}$.",
+      "Test rapide : $z = i$ donne $\\frac{1+i}{1-i} = i$."
+    ]
   }
 ]

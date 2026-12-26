@@ -109,5 +109,85 @@
     "category": "Piège Classique",
     "front": "L'argument de $z$ est-il toujours $\\arctan(y/x)$ ?",
     "back": "Non : seulement si $x > 0$. Si $x < 0$, il faut ajouter $\\pi$. On contrôle avec les signes du cosinus et du sinus."
+  },
+  {
+    "id": "fc-math-01-16",
+    "category": "Formule Critique",
+    "front": "Module et argument d'un produit, d'un quotient",
+    "back": "Les modules se multiplient ou se divisent, les arguments s'ajoutent ou se retranchent (modulo $2\\pi$).",
+    "formula": "$|zz'| = |z||z'|$ et $\\arg(zz') = \\arg z + \\arg z'$"
+  },
+  {
+    "id": "fc-math-01-17",
+    "category": "Formule Critique",
+    "front": "Angle et distance avec les affixes",
+    "back": "Points $A(a)$, $B(b)$, $C(c)$ distincts.",
+    "formula": "$AB = |b - a|$ et $(\\vec{AB}, \\vec{AC}) = \\arg\\left(\\frac{c - a}{b - a}\\right)$"
+  },
+  {
+    "id": "fc-math-01-18",
+    "category": "Formule Critique",
+    "front": "Rotation de centre $\\Omega(\\omega)$ et d'angle $\\theta$",
+    "back": "On se ramène au centre, on tourne, on revient.",
+    "formula": "$z' = \\omega + e^{i\\theta}(z - \\omega)$"
+  },
+  {
+    "id": "fc-math-01-19",
+    "category": "Formule Critique",
+    "front": "Développer $|z_1 + z_2|^2$",
+    "back": "On écrit $|z|^2 = z\\bar{z}$.",
+    "formula": "$|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2\\,\\text{Re}(z_1\\overline{z_2})$"
+  },
+  {
+    "id": "fc-math-01-20",
+    "category": "Définition",
+    "front": "Réel, imaginaire pur : comment le prouver avec le conjugué ?",
+    "back": "$z$ est réel si et seulement si $\\bar{z} = z$. $z$ est imaginaire pur si et seulement si $\\bar{z} = -z$.",
+    "tip": "Avec l'argument, pour $z \\neq 0$ : réel si $\\arg z = 0$ modulo $\\pi$, imaginaire pur si $\\arg z = \\frac{\\pi}{2}$ modulo $\\pi$."
+  },
+  {
+    "id": "fc-math-01-21",
+    "category": "Formule Critique",
+    "front": "Factoriser $e^{ia} + e^{ib}$",
+    "back": "On met l'angle moyen en facteur.",
+    "formula": "$e^{ia} + e^{ib} = 2\\cos\\left(\\frac{a-b}{2}\\right)e^{i\\frac{a+b}{2}}$"
+  },
+  {
+    "id": "fc-math-01-22",
+    "category": "Théorème",
+    "front": "Racines d'un polynôme à coefficients réels",
+    "back": "Si $z$ est racine, alors $\\bar{z}$ aussi, avec la même multiplicité.",
+    "formula": "$(X - z)(X - \\bar{z}) = X^2 - 2\\,\\text{Re}(z)X + |z|^2$"
+  },
+  {
+    "id": "fc-math-01-23",
+    "category": "Définition",
+    "front": "Géométrie des racines $n$-ièmes",
+    "back": "Ce sont les sommets d'un polygone régulier à $n$ côtés, centré en $O$. On passe de l'une à l'autre par une rotation de $\\frac{2\\pi}{n}$.",
+    "tip": "Leur somme est nulle dès que $n \\ge 2$."
+  },
+  {
+    "id": "fc-math-01-24",
+    "category": "Méthode",
+    "front": "Quelle forme choisir pour calculer ?",
+    "back": "Somme : forme algébrique. Produit, quotient, puissance, racine : forme exponentielle."
+  },
+  {
+    "id": "fc-math-01-25",
+    "category": "Piège Classique",
+    "front": "Peut-on écrire $\\sqrt{z}$ pour $z$ complexe ?",
+    "back": "Non : $z$ a deux racines carrées opposées et rien ne permet d'en choisir une. On écrit « $\\delta$ tel que $\\delta^2 = z$ »."
+  },
+  {
+    "id": "fc-math-01-26",
+    "category": "Définition",
+    "front": "Pourquoi utilise-t-on les complexes en électricité ?",
+    "back": "À $\\cos(\\omega t + \\varphi)$ on associe $e^{i(\\omega t + \\varphi)}$. Dériver revient à multiplier par $i\\omega$ (noté $j\\omega$) : les équations différentielles deviennent des équations simples."
+  },
+  {
+    "id": "fc-math-01-27",
+    "category": "Méthode",
+    "front": "Exprimer $\\cos(n\\theta)$ avec $\\cos\\theta$",
+    "back": "On prend la partie réelle de $(\\cos\\theta + i\\sin\\theta)^n$ avec le binôme, puis on remplace $\\sin^2\\theta$ par $1 - \\cos^2\\theta$."
   }
 ]

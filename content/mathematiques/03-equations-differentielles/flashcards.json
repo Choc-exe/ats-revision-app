@@ -105,5 +105,76 @@
     "category": "Piège Classique",
     "front": "À quel moment utilise-t-on les conditions initiales ?",
     "back": "À la fin, sur la solution générale **complète** (homogène plus particulière), jamais sur la solution homogène seule."
+  },
+  {
+    "id": "fc-math-03-16",
+    "category": "Formule Critique",
+    "front": "Lire $y' + ay = b$ sur un graphe",
+    "back": "Pour $a > 0$, la solution tend vers $\\frac{b}{a}$. La tangente à l'origine coupe l'asymptote à la distance $\\frac{1}{a}$.",
+    "formula": "$\\tau = \\frac{1}{a}$"
+  },
+  {
+    "id": "fc-math-03-17",
+    "category": "Formule Critique",
+    "front": "Solution particulière quand le second membre est un polynôme",
+    "back": "Équation $y'' + ay' + by = P(x)$ avec $b \\neq 0$ : on cherche un polynôme du même degré que $P$. Si $b = 0$ et $a \\neq 0$, on ajoute un degré."
+  },
+  {
+    "id": "fc-math-03-18",
+    "category": "Formule Critique",
+    "front": "Autre écriture de $A\\cos(\\omega x) + B\\sin(\\omega x)$",
+    "back": "Une amplitude et un déphasage.",
+    "formula": "$R\\cos(\\omega x - \\varphi)$ avec $R = \\sqrt{A^2 + B^2}$"
+  },
+  {
+    "id": "fc-math-03-19",
+    "category": "Méthode",
+    "front": "Partie réelle des racines : que dit-elle ?",
+    "back": "Négative : les solutions s'amortissent. Nulle : elles oscillent sans s'amortir. Positive : elles divergent."
+  },
+  {
+    "id": "fc-math-03-20",
+    "category": "Définition",
+    "front": "Résonance d'une équation d'ordre 2",
+    "back": "Le second membre est lui-même solution de l'équation homogène. La solution particulière contient alors un facteur $x$ et son amplitude grandit sans limite.",
+    "formula": "$y'' + \\omega^2y = \\cos(\\omega x)$ : $y_p = \\frac{x}{2\\omega}\\sin(\\omega x)$"
+  },
+  {
+    "id": "fc-math-03-21",
+    "category": "Méthode",
+    "front": "Transformer une équation d'ordre 2 en système",
+    "back": "On pose $X = \\begin{pmatrix} y \\\\ y' \\end{pmatrix}$.",
+    "formula": "$y'' + ay' + by = 0 \\iff X' = \\begin{pmatrix} 0 & 1 \\\\ -b & -a \\end{pmatrix}X$"
+  },
+  {
+    "id": "fc-math-03-22",
+    "category": "Théorème",
+    "front": "Deux solutions d'une même équation linéaire d'ordre 1 peuvent-elles se couper ?",
+    "back": "Non. Si elles prenaient la même valeur en un point, elles seraient égales partout : c'est l'unicité du théorème de Cauchy."
+  },
+  {
+    "id": "fc-math-03-23",
+    "category": "Méthode",
+    "front": "Raccorder des solutions en un point où le coefficient s'annule",
+    "back": "On résout de chaque côté du point, avec deux constantes différentes. Puis on impose la continuité et la dérivabilité au point de raccord."
+  },
+  {
+    "id": "fc-math-03-24",
+    "category": "Définition",
+    "front": "Structure de l'ensemble des solutions",
+    "back": "Solution générale $=$ solution particulière $+$ solutions homogènes. Les solutions homogènes forment un espace vectoriel, de dimension $1$ à l'ordre 1 et $2$ à l'ordre 2."
+  },
+  {
+    "id": "fc-math-03-25",
+    "category": "Piège Classique",
+    "front": "Peut-on résoudre $xy' + y = 1$ sur $\\mathbb{R}$ avec les formules du cours ?",
+    "back": "Pas directement. Il faut d'abord diviser par $x$, donc se placer sur $]0, +\\infty[$ ou $]-\\infty, 0[$."
+  },
+  {
+    "id": "fc-math-03-26",
+    "category": "Formule Critique",
+    "front": "Solution particulière de $y' + ay = K\\,e^{mx}$",
+    "back": "Si $m \\neq -a$, une exponentielle de même forme. Si $m = -a$, on multiplie par $x$.",
+    "formula": "$\\frac{K}{a + m}\\,e^{mx}$ ou $Kx\\,e^{-ax}$"
   }
 ]

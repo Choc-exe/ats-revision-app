@@ -101,5 +101,83 @@
     "category": "Piège Classique",
     "front": "$f'(a) = 0$ suffit-il pour avoir un extremum en $a$ ?",
     "back": "Non. Exemple : $f(x) = x^3$ en $0$. Il faut que $f'$ change de signe."
+  },
+  {
+    "id": "fc-math-08-16",
+    "category": "Formule Critique",
+    "front": "Dérivées de $\\tan$, $\\arctan u$, $u^\\alpha$",
+    "back": "À connaître par cœur.",
+    "formula": "$\\tan' = 1 + \\tan^2 = \\frac{1}{\\cos^2}$, $(\\arctan u)' = \\frac{u'}{1 + u^2}$, $(u^\\alpha)' = \\alpha u'u^{\\alpha - 1}$"
+  },
+  {
+    "id": "fc-math-08-17",
+    "category": "Théorème",
+    "front": "Inégalité des accroissements finis",
+    "back": "Si $|f'| \\le M$ sur l'intervalle, la fonction ne varie pas plus vite que $M$.",
+    "formula": "$|f(b) - f(a)| \\le M\\,|b - a|$"
+  },
+  {
+    "id": "fc-math-08-18",
+    "category": "Méthode",
+    "front": "Composer deux développements limités",
+    "back": "Pour $f(u(x))$, il faut $u(x) \\to 0$. On remplace $u$ par son développement et on supprime les termes au-delà de l'ordre voulu.",
+    "tip": "Si $u(0) = a \\neq 0$, on factorise d'abord. Exemple : $e^{\\cos x} = e \\cdot e^{\\cos x - 1}$."
+  },
+  {
+    "id": "fc-math-08-19",
+    "category": "Méthode",
+    "front": "À quel ordre développer pour une limite ?",
+    "back": "Pour $\\frac{f(x)}{x^n}$, on développe le numérateur à l'ordre $n$. Si tout s'annule, on va plus loin."
+  },
+  {
+    "id": "fc-math-08-20",
+    "category": "Formule Critique",
+    "front": "Développement limité de $\\tan x$ et de $\\arctan x$ en $0$",
+    "back": "Ordre $3$, fonctions impaires.",
+    "formula": "$\\tan x = x + \\frac{x^3}{3} + o(x^3)$ et $\\arctan x = x - \\frac{x^3}{3} + o(x^3)$"
+  },
+  {
+    "id": "fc-math-08-21",
+    "category": "Formule Critique",
+    "front": "Formule de Leibniz",
+    "back": "Dérivée $n$-ième d'un produit : même forme que le binôme.",
+    "formula": "$(uv)^{(n)} = \\sum_{k=0}^{n}\\binom{n}{k}u^{(k)}v^{(n-k)}$"
+  },
+  {
+    "id": "fc-math-08-22",
+    "category": "Définition",
+    "front": "Fonction convexe, point d'inflexion",
+    "back": "Convexe : $f'' \\ge 0$, courbe au-dessus de ses tangentes. Point d'inflexion : $f''$ change de signe et la courbe traverse sa tangente."
+  },
+  {
+    "id": "fc-math-08-23",
+    "category": "Méthode",
+    "front": "Position d'une courbe par rapport à sa tangente",
+    "back": "On regarde le premier terme non nul après l'ordre $1$. Ordre pair : même côté des deux côtés. Ordre impair : la courbe traverse la tangente."
+  },
+  {
+    "id": "fc-math-08-24",
+    "category": "Piège Classique",
+    "front": "Dérivable et continue : quel lien ?",
+    "back": "Dérivable en $a$ implique continue en $a$. La réciproque est fausse : $|x|$ et $\\sqrt{|x|}$ sont continues en $0$ sans y être dérivables."
+  },
+  {
+    "id": "fc-math-08-25",
+    "category": "Théorème",
+    "front": "Dérivée nulle",
+    "back": "Si $f' = 0$ sur un **intervalle**, $f$ est constante sur cet intervalle. Sur une réunion d'intervalles, elle peut changer de valeur de l'un à l'autre."
+  },
+  {
+    "id": "fc-math-08-26",
+    "category": "Méthode",
+    "front": "Prouver qu'une équation a une seule solution",
+    "back": "Existence : théorème des valeurs intermédiaires. Unicité : fonction strictement monotone, ou théorème de Rolle par l'absurde."
+  },
+  {
+    "id": "fc-math-08-27",
+    "category": "Formule Critique",
+    "front": "Dérivées $n$-ièmes de $\\sin$ et de $\\frac{1}{1-x}$",
+    "back": "On les trouve sur les premiers rangs, puis on les prouve par récurrence.",
+    "formula": "$\\sin^{(n)}(x) = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$ et $\\left(\\frac{1}{1-x}\\right)^{(n)} = \\frac{n!}{(1-x)^{n+1}}$"
   }
 ]

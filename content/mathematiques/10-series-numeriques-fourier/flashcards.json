@@ -95,5 +95,83 @@
     "category": "Méthode",
     "front": "Comment gagne-t-on du temps dans le calcul des coefficients de Fourier ?",
     "back": "On cherche d'abord une parité : paire, $b_n = 0$ ; impaire, $a_n = 0$. Puis on intègre sur une demi-période en doublant."
+  },
+  {
+    "id": "fc-math-10-16",
+    "category": "Formule Critique",
+    "front": "Somme géométrique qui ne commence pas à zéro",
+    "back": "Premier terme divisé par $1 - q$, avec $|q| < 1$.",
+    "formula": "$\\sum_{n=p}^{+\\infty}q^n = \\frac{q^p}{1 - q}$"
+  },
+  {
+    "id": "fc-math-10-17",
+    "category": "Théorème",
+    "front": "Divergence grossière",
+    "back": "Si $u_n$ ne tend pas vers $0$, la série $\\sum u_n$ diverge. C'est la première chose à vérifier."
+  },
+  {
+    "id": "fc-math-10-18",
+    "category": "Méthode",
+    "front": "Quel critère choisir pour une série ?",
+    "back": "Factorielles ou puissances $n$-ièmes : d'Alembert. Quotient de puissances de $n$ : équivalent et Riemann. Signe $(-1)^n$ : convergence absolue, puis séries alternées. Différences : télescopage."
+  },
+  {
+    "id": "fc-math-10-19",
+    "category": "Formule Critique",
+    "front": "Erreur commise en arrêtant une série alternée",
+    "back": "Elle est plus petite que le premier terme négligé, et de même signe que lui.",
+    "formula": "$|S - S_N| \\le a_{N+1}$"
+  },
+  {
+    "id": "fc-math-10-20",
+    "category": "Formule Critique",
+    "front": "Amplitude et phase d'un harmonique",
+    "back": "On regroupe le cosinus et le sinus de même rang.",
+    "formula": "$c_n = \\sqrt{a_n^2 + b_n^2}$ : $a_n\\cos(n\\omega t) + b_n\\sin(n\\omega t) = c_n\\cos(n\\omega t - \\varphi_n)$"
+  },
+  {
+    "id": "fc-math-10-21",
+    "category": "Définition",
+    "front": "Spectre d'un signal périodique",
+    "back": "Graphe des amplitudes $c_n$ en fonction de la fréquence. Raies seulement aux multiples de $f = \\frac{1}{T}$. La raie à zéro est la valeur moyenne."
+  },
+  {
+    "id": "fc-math-10-22",
+    "category": "Formule Critique",
+    "front": "Valeur efficace avec les harmoniques",
+    "back": "Chaque harmonique compte pour $\\frac{c_n^2}{2}$, la composante continue pour $a_0^2$.",
+    "formula": "$U_{\\text{eff}}^2 = a_0^2 + \\sum_{n \\ge 1}\\frac{c_n^2}{2}$"
+  },
+  {
+    "id": "fc-math-10-23",
+    "category": "Méthode",
+    "front": "Vitesse de décroissance des coefficients de Fourier",
+    "back": "Signal avec des sauts (créneau, dents de scie) : en $\\frac{1}{n}$. Signal continu avec des cassures (triangle) : en $\\frac{1}{n^2}$."
+  },
+  {
+    "id": "fc-math-10-24",
+    "category": "Formule Critique",
+    "front": "Fourier du créneau impair d'amplitude $E$",
+    "back": "Seulement des sinus de rang impair.",
+    "formula": "$f(t) = \\frac{4E}{\\pi}\\sum_{p=0}^{+\\infty}\\frac{\\sin((2p+1)\\omega t)}{2p+1}$"
+  },
+  {
+    "id": "fc-math-10-25",
+    "category": "Méthode",
+    "front": "Trouver une somme de série avec Fourier",
+    "back": "Coefficients simples : on choisit une valeur de $t$ (Dirichlet). Coefficients au carré : on utilise Parseval."
+  },
+  {
+    "id": "fc-math-10-26",
+    "category": "Formule Critique",
+    "front": "Une somme célèbre : $\\sum\\frac{1}{n^2}$",
+    "back": "Elle se démontre avec une série de Fourier.",
+    "formula": "$\\sum_{n=1}^{+\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}$"
+  },
+  {
+    "id": "fc-math-10-27",
+    "category": "Piège Classique",
+    "front": "Peut-on additionner deux séries ?",
+    "back": "Convergente plus convergente : convergente. Convergente plus divergente : divergente. Divergente plus divergente : on ne sait pas."
   }
 ]

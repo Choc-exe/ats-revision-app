@@ -108,5 +108,85 @@
     "back": "Pour tous réels $x$ et $y$.",
     "formula": "$|x + y| \\le |x| + |y|$",
     "tip": "On en déduit $\\left| |x| - |y| \\right| \\le |x - y|$."
+  },
+  {
+    "id": "fc-math-00-16",
+    "category": "Formule Critique",
+    "front": "Factoriser $\\cos p + \\cos q$ et $\\sin p + \\sin q$",
+    "back": "On pose la demi-somme et la demi-différence.",
+    "formula": "$\\cos p + \\cos q = 2\\cos\\frac{p+q}{2}\\cos\\frac{p-q}{2}$ et $\\sin p + \\sin q = 2\\sin\\frac{p+q}{2}\\cos\\frac{p-q}{2}$"
+  },
+  {
+    "id": "fc-math-00-17",
+    "category": "Formule Critique",
+    "front": "Linéariser $\\cos a\\cos b$, $\\sin a\\sin b$, $\\sin a\\cos b$",
+    "back": "On les retrouve en ajoutant ou en soustrayant les formules d'addition.",
+    "formula": "$\\cos a\\cos b = \\frac{1}{2}[\\cos(a-b) + \\cos(a+b)]$, $\\sin a\\sin b = \\frac{1}{2}[\\cos(a-b) - \\cos(a+b)]$, $\\sin a\\cos b = \\frac{1}{2}[\\sin(a+b) + \\sin(a-b)]$"
+  },
+  {
+    "id": "fc-math-00-18",
+    "category": "Formule Critique",
+    "front": "$\\tan(a + b)$ et $\\tan(2a)$",
+    "back": "Quand les tangentes existent.",
+    "formula": "$\\tan(a+b) = \\frac{\\tan a + \\tan b}{1 - \\tan a\\tan b}$ et $\\tan(2a) = \\frac{2\\tan a}{1 - \\tan^2 a}$"
+  },
+  {
+    "id": "fc-math-00-19",
+    "category": "Formule Critique",
+    "front": "Résoudre $\\cos x = \\cos a$ et $\\sin x = \\sin a$",
+    "back": "Avec $k \\in \\mathbb{Z}$, en s'aidant du cercle.",
+    "formula": "$\\cos$ : $x = \\pm a + 2k\\pi$. $\\sin$ : $x = a + 2k\\pi$ ou $x = \\pi - a + 2k\\pi$"
+  },
+  {
+    "id": "fc-math-00-20",
+    "category": "Formule Critique",
+    "front": "Que vaut $\\sum_{k=1}^{n} k^3$ ?",
+    "back": "C'est le carré de la somme des entiers de $1$ à $n$.",
+    "formula": "$\\left(\\frac{n(n+1)}{2}\\right)^2$"
+  },
+  {
+    "id": "fc-math-00-21",
+    "category": "Formule Critique",
+    "front": "Formule de Pascal et symétrie des coefficients binomiaux",
+    "back": "Pour $1 \\le k \\le n - 1$.",
+    "formula": "$\\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}$ et $\\binom{n}{k} = \\binom{n}{n-k}$"
+  },
+  {
+    "id": "fc-math-00-22",
+    "category": "Méthode",
+    "front": "Raisonnement par disjonction des cas",
+    "back": "On découpe la situation en cas qui couvrent tout, puis on prouve le résultat dans chacun. Exemples : $n$ pair ou impair, signe d'une valeur absolue."
+  },
+  {
+    "id": "fc-math-00-23",
+    "category": "Méthode",
+    "front": "Raisonnement par analyse et synthèse",
+    "back": "Analyse : on suppose qu'une solution existe et on trouve sa forme. Synthèse : on vérifie que cette forme convient. Utile pour prouver existence et unicité."
+  },
+  {
+    "id": "fc-math-00-24",
+    "category": "Piège Classique",
+    "front": "Peut-on échanger « pour tout » et « il existe » ?",
+    "back": "Non. « $\\forall x,\\ \\exists y,\\ y > x$ » est vrai dans $\\mathbb{R}$. « $\\exists y,\\ \\forall x,\\ y > x$ » est faux : aucun réel ne dépasse tous les autres."
+  },
+  {
+    "id": "fc-math-00-25",
+    "category": "Formule Critique",
+    "front": "Une inégalité à connaître entre $ab$ et les carrés",
+    "back": "Elle vient de $(a - b)^2 \\ge 0$.",
+    "formula": "$2ab \\le a^2 + b^2$"
+  },
+  {
+    "id": "fc-math-00-26",
+    "category": "Méthode",
+    "front": "Changement d'indice dans une somme",
+    "back": "On pose $j = k + 1$ : on remplace $k$ partout, puis on décale les deux bornes.",
+    "formula": "$\\sum_{k=0}^{n} a_{k+1} = \\sum_{j=1}^{n+1} a_j$"
+  },
+  {
+    "id": "fc-math-00-27",
+    "category": "Piège Classique",
+    "front": "Élever une équation au carré : quel risque ?",
+    "back": "On obtient seulement une implication. De fausses solutions peuvent apparaître : on vérifie le signe des deux membres ou on teste chaque solution."
   }
 ]

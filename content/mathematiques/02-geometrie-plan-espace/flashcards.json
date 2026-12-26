@@ -108,5 +108,87 @@
     "front": "Un système $\\begin{cases} P_1 \\\\ P_2 \\end{cases}$ de deux équations de plans définit quoi ?",
     "back": "Une droite si les normales ne sont pas colinéaires. Sinon : l'ensemble vide ou un plan.",
     "tip": "Une seule équation $ax + by + cz + d = 0$ dans l'espace est un plan, pas une droite."
+  },
+  {
+    "id": "fc-math-02-16",
+    "category": "Formule Critique",
+    "front": "Développer $\\|\\vec{u} + \\vec{v}\\|^2$",
+    "back": "Comme une identité remarquable, avec le produit scalaire.",
+    "formula": "$\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\|\\vec{v}\\|^2$"
+  },
+  {
+    "id": "fc-math-02-17",
+    "category": "Formule Critique",
+    "front": "Projeté orthogonal d'un vecteur sur une direction",
+    "back": "$\\vec{v}$ est un vecteur directeur non nul.",
+    "formula": "$\\vec{p} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{v}\\|^2}\\,\\vec{v}$"
+  },
+  {
+    "id": "fc-math-02-18",
+    "category": "Formule Critique",
+    "front": "Distance entre deux plans parallèles",
+    "back": "Même normale $\\vec{n}$ dans les deux équations.",
+    "formula": "$ax + by + cz = d_1$ et $ax + by + cz = d_2$ : $d = \\frac{|d_1 - d_2|}{\\sqrt{a^2 + b^2 + c^2}}$"
+  },
+  {
+    "id": "fc-math-02-19",
+    "category": "Méthode",
+    "front": "Plan tangent à une sphère en $A$",
+    "back": "Il passe par $A$ et a pour normale le rayon $\\vec{\\Omega A}$. Un plan est tangent si sa distance au centre vaut $R$.",
+    "formula": "$\\vec{AM}\\cdot\\vec{\\Omega A} = 0$"
+  },
+  {
+    "id": "fc-math-02-20",
+    "category": "Méthode",
+    "front": "Position relative d'une droite et d'un plan",
+    "back": "On calcule $\\vec{u}\\cdot\\vec{n}$. Non nul : un point commun. Nul : la droite est parallèle, et on teste un de ses points pour savoir si elle est contenue dans le plan."
+  },
+  {
+    "id": "fc-math-02-21",
+    "category": "Formule Critique",
+    "front": "Cercle de diamètre $[AB]$",
+    "back": "$M$ est sur le cercle si et seulement si le triangle est rectangle en $M$.",
+    "formula": "$\\vec{MA}\\cdot\\vec{MB} = 0$"
+  },
+  {
+    "id": "fc-math-02-22",
+    "category": "Formule Critique",
+    "front": "Aire d'un triangle $ABC$",
+    "back": "Moitié du parallélogramme.",
+    "formula": "Plan : $\\frac{1}{2}|\\det(\\vec{AB}, \\vec{AC})|$. Espace : $\\frac{1}{2}\\|\\vec{AB}\\wedge\\vec{AC}\\|$"
+  },
+  {
+    "id": "fc-math-02-23",
+    "category": "Formule Critique",
+    "front": "Coordonnées cylindriques",
+    "back": "Coordonnées polaires dans le plan $(Oxy)$, et la cote $z$.",
+    "formula": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, $z = z$"
+  },
+  {
+    "id": "fc-math-02-24",
+    "category": "Piège Classique",
+    "front": "Que représente $ax + by + c = 0$ dans l'espace ?",
+    "back": "Un plan parallèle à l'axe $(Oz)$, pas une droite. Dans l'espace, une seule équation donne une surface."
+  },
+  {
+    "id": "fc-math-02-25",
+    "category": "Formule Critique",
+    "front": "Angle entre deux plans",
+    "back": "C'est l'angle aigu entre leurs normales.",
+    "formula": "$\\cos\\theta = \\frac{|\\vec{n}_1\\cdot\\vec{n}_2|}{\\|\\vec{n}_1\\|\\,\\|\\vec{n}_2\\|}$"
+  },
+  {
+    "id": "fc-math-02-26",
+    "category": "Méthode",
+    "front": "Montrer que deux droites de l'espace sont coplanaires",
+    "back": "Droites $(A, \\vec{u})$ et $(B, \\vec{v})$ : elles sont dans un même plan si le produit mixte est nul.",
+    "formula": "$[\\vec{AB}, \\vec{u}, \\vec{v}] = 0$"
+  },
+  {
+    "id": "fc-math-02-27",
+    "category": "Formule Critique",
+    "front": "Médiatrice, plan médiateur de $[AB]$",
+    "back": "Ensemble des points à égale distance de $A$ et de $B$. Il passe par le milieu $I$ et est perpendiculaire à $\\vec{AB}$.",
+    "formula": "$\\vec{IM}\\cdot\\vec{AB} = 0$"
   }
 ]

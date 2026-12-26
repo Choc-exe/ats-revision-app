@@ -208,5 +208,292 @@
       "$A = I + N$ avec $N = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $N^2 = 0$.",
       "$I$ et $N$ commutent : le binôme donne $A^n = I + nN$."
     ]
+  },
+  {
+    "id": "qcm-math-04-13",
+    "difficulty": "Type Concours",
+    "question": "Quel est ce polynôme de degré $3$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/04-polynome.svg",
+      "alt": "Courbe d'un polynôme de degré 3 : elle descend, touche l'axe des abscisses en x = -1 sans le traverser, monte jusqu'à 4 en x = 1, puis coupe l'axe en x = 2. Elle passe par le point (0, 2).",
+      "width": 318,
+      "height": 213
+    },
+    "options": [
+      "$P(X) = (X + 1)^2(X - 2)$",
+      "$P(X) = -(X + 1)(X - 2)^2$",
+      "$P(X) = -(X - 1)^2(X + 2)$",
+      "$P(X) = -(X + 1)^2(X - 2)$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La courbe touche l'axe en $-1$ sans le traverser : racine double. Elle le traverse en $2$ : racine simple.",
+      "$P(0) = 2$ : avec $P = a(X + 1)^2(X - 2)$, on a $-2a = 2$, donc $a = -1$."
+    ],
+    "trap": "La réponse [[A]] oublie le coefficient dominant : elle vaut $-2$ en $0$."
+  },
+  {
+    "id": "qcm-math-04-14",
+    "difficulty": "Application directe",
+    "question": "Combien l'équation $P(x) = 3$ a-t-elle de solutions réelles ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/04-polynome.svg",
+      "alt": "Courbe d'un polynôme de degré 3 : elle descend, touche l'axe des abscisses en x = -1 sans le traverser, monte jusqu'à 4 en x = 1, puis coupe l'axe en x = 2. Elle passe par le point (0, 2).",
+      "width": 318,
+      "height": 213
+    },
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$0$"
+    ],
+    "correct": 2,
+    "steps": [
+      "La droite $y = 3$ passe entre le minimum local $0$ et le maximum local $4$ : elle coupe la courbe trois fois."
+    ]
+  },
+  {
+    "id": "qcm-math-04-15",
+    "difficulty": "Application directe",
+    "question": "Ces trois droites forment un système de $3$ équations à $2$ inconnues. Combien a-t-il de solutions ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/04-trois-droites.svg",
+      "alt": "Trois droites du plan qui se coupent deux à deux en trois points différents.",
+      "width": 261,
+      "height": 242
+    },
+    "options": [
+      "Une seule",
+      "Aucune",
+      "Trois",
+      "Une infinité"
+    ],
+    "correct": 1,
+    "steps": [
+      "Une solution est un point commun aux trois droites. Ici, elles se coupent seulement deux à deux."
+    ],
+    "trap": "La réponse [[C]] compte les points d'intersection. Un système linéaire a $0$, $1$ ou une infinité de solutions, jamais $3$."
+  },
+  {
+    "id": "qcm-math-04-16",
+    "difficulty": "Application directe",
+    "question": "Quelle est la matrice de l'application $f$ dans la base $(\\vec{\\imath}, \\vec{\\jmath})$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/04-carre.svg",
+      "alt": "Image du carré unité par une application linéaire f. L'image de i est le vecteur (2, 1), l'image de j est le vecteur (-1, 1).",
+      "width": 265,
+      "height": 208
+    },
+    "options": [
+      "$\\begin{pmatrix} 2 & -1 \\\\ 1 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 1 \\\\ -1 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & 2 \\\\ 1 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 1 \\\\ 1 & -1 \\end{pmatrix}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les colonnes sont les images des vecteurs de base : $f(\\vec{\\imath}) = (2, 1)$ et $f(\\vec{\\jmath}) = (-1, 1)$."
+    ],
+    "trap": "La réponse [[B]] range les images en lignes : c'est la transposée."
+  },
+  {
+    "id": "qcm-math-04-17",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la décomposition en éléments simples de $\\dfrac{1}{X^2 - 1}$ ?",
+    "options": [
+      "$\\dfrac{1}{X - 1} - \\dfrac{1}{X + 1}$",
+      "$\\dfrac{1}{2}\\left(\\dfrac{1}{X - 1} + \\dfrac{1}{X + 1}\\right)$",
+      "$\\dfrac{1}{2}\\left(\\dfrac{1}{X + 1} - \\dfrac{1}{X - 1}\\right)$",
+      "$\\dfrac{1}{2}\\left(\\dfrac{1}{X - 1} - \\dfrac{1}{X + 1}\\right)$"
+    ],
+    "correct": 3,
+    "steps": [
+      "En $1$ : $\\frac{1}{1 + 1} = \\frac{1}{2}$. En $-1$ : $\\frac{1}{-1 - 1} = -\\frac{1}{2}$.",
+      "Test en $X = 0$ : $\\frac{1}{2}(-1 - 1) = -1$."
+    ],
+    "trap": "La réponse [[A]] vaut $\\frac{2}{X^2 - 1}$."
+  },
+  {
+    "id": "qcm-math-04-18",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la décomposition sur $\\mathbb{R}$ de $\\dfrac{1}{X(X^2 + 1)}$ ?",
+    "options": [
+      "$\\dfrac{1}{X} - \\dfrac{1}{X^2 + 1}$",
+      "$\\dfrac{1}{X} + \\dfrac{X}{X^2 + 1}$",
+      "$\\dfrac{1}{X} - \\dfrac{X}{X^2 + 1}$",
+      "$\\dfrac{1}{X} + \\dfrac{1}{X^2 + 1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Forme : $\\frac{a}{X} + \\frac{bX + c}{X^2 + 1}$. En $0$ : $a = 1$.",
+      "$\\frac{X^2 + 1 - X^2}{X(X^2 + 1)}$ : on lit $b = -1$ et $c = 0$."
+    ],
+    "trap": "La réponse [[A]] oublie que le numérateur au-dessus d'un facteur de degré $2$ est de la forme $bX + c$."
+  },
+  {
+    "id": "qcm-math-04-19",
+    "difficulty": "Calculatoire",
+    "question": "$1$ est racine de $X^3 - 6X^2 + 11X - 6$. Quelles sont les autres racines ?",
+    "options": [
+      "$-2$ et $-3$",
+      "$2$ et $3$",
+      "$1$ et $6$",
+      "$2$ et $-3$"
+    ],
+    "correct": 1,
+    "steps": [
+      "On factorise : $(X - 1)(X^2 - 5X + 6) = (X - 1)(X - 2)(X - 3)$."
+    ]
+  },
+  {
+    "id": "qcm-math-04-20",
+    "difficulty": "Type Concours",
+    "question": "Comment se factorise $X^4 + 1$ dans $\\mathbb{R}[X]$ ?",
+    "options": [
+      "$(X^2 + \\sqrt{2}X + 1)(X^2 - \\sqrt{2}X + 1)$",
+      "Il est irréductible, car il n'a pas de racine réelle",
+      "$(X^2 + 1)^2$",
+      "$(X^2 + X + 1)(X^2 - X + 1)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$X^4 + 1 = (X^2 + 1)^2 - 2X^2$ : différence de deux carrés."
+    ],
+    "trap": "La réponse [[B]] est fausse : dans $\\mathbb{R}[X]$, tout polynôme de degré au moins $3$ se factorise, même sans racine réelle."
+  },
+  {
+    "id": "qcm-math-04-21",
+    "difficulty": "Type Concours",
+    "question": "Quel est le reste de la division de $X^{2026} + X$ par $X^2 - 1$ ?",
+    "options": [
+      "$X$",
+      "$2X$",
+      "$2$",
+      "$X + 1$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le reste est $aX + b$. On remplace $X$ par les racines de $X^2 - 1$.",
+      "En $1$ : $a + b = 2$. En $-1$ : $-a + b = 0$. Donc $a = b = 1$."
+    ],
+    "keyFormula": "$$A(r) = R(r) \\text{ si } B(r) = 0$$"
+  },
+  {
+    "id": "qcm-math-04-22",
+    "difficulty": "Calculatoire",
+    "question": "$J$ est la matrice $3 \\times 3$ dont tous les coefficients valent $1$. Que vaut $J^n$ pour $n \\ge 1$ ?",
+    "options": [
+      "$J$",
+      "$3^nJ$",
+      "$3^{n-1}J$",
+      "$nJ$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$J^2 = 3J$ : chaque coefficient est la somme de trois $1$.",
+      "Par récurrence, $J^n = 3^{n-1}J$."
+    ],
+    "trap": "La réponse [[B]] est fausse déjà pour $n = 1$."
+  },
+  {
+    "id": "qcm-math-04-23",
+    "difficulty": "Calculatoire",
+    "question": "Quel est l'ensemble des solutions de $x + y + z = 1$, $x - y = 0$ ?",
+    "options": [
+      "$\\left\\{\\left(\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}\\right)\\right\\}$",
+      "$\\{(t,\\ t,\\ 1 - 2t),\\ t \\in \\mathbb{R}\\}$",
+      "$\\{(t,\\ t,\\ 1 - t),\\ t \\in \\mathbb{R}\\}$",
+      "$\\emptyset$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Deux pivots pour trois inconnues : un paramètre.",
+      "$x = y = t$, puis $z = 1 - 2t$. C'est une droite de l'espace."
+    ],
+    "trap": "La réponse [[A]] n'est qu'une solution parmi une infinité."
+  },
+  {
+    "id": "qcm-math-04-24",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est l'inverse de $\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$ ?",
+    "options": [
+      "$\\begin{pmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & -1 & -1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 \\\\ -1 & 1 & 0 \\\\ 0 & -1 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On résout $x + y + z = a$, $y + z = b$, $z = c$.",
+      "$z = c$, $y = b - c$, $x = a - b$ : on lit les lignes de l'inverse."
+    ],
+    "trap": "La réponse [[B]] change le signe des coefficients au-dessus de la diagonale : cela ne marche pas en dimension $3$."
+  },
+  {
+    "id": "qcm-math-04-25",
+    "difficulty": "Intermédiaire",
+    "question": "À quelle condition a-t-on $(A + B)^2 = A^2 + 2AB + B^2$ ?",
+    "options": [
+      "Toujours",
+      "$A$ et $B$ sont inversibles",
+      "$A$ et $B$ sont symétriques",
+      "$AB = BA$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$(A + B)^2 = A^2 + AB + BA + B^2$.",
+      "Il faut donc $AB + BA = 2AB$, soit $BA = AB$."
+    ]
+  },
+  {
+    "id": "qcm-math-04-26",
+    "difficulty": "Intermédiaire",
+    "question": "Pour une matrice $A$ quelconque, que peut-on dire de $A^\\top A$ ?",
+    "options": [
+      "Elle vaut toujours $I$",
+      "Elle est toujours égale à $A\\,A^\\top$",
+      "Elle est toujours symétrique",
+      "Elle n'existe que si $A$ est carrée"
+    ],
+    "correct": 2,
+    "steps": [
+      "$(A^\\top A)^\\top = A^\\top(A^\\top)^\\top = A^\\top A$.",
+      "Si $A$ est de taille $n \\times p$, le produit est de taille $p \\times p$."
+    ],
+    "keyFormula": "$$(AB)^\\top = B^\\top A^\\top$$",
+    "trap": "La réponse [[A]] définit les matrices orthogonales."
+  },
+  {
+    "id": "qcm-math-04-27",
+    "difficulty": "Intermédiaire",
+    "question": "$R$ est la matrice de rotation d'angle $\\dfrac{\\pi}{6}$ dans le plan. Quelle est la plus petite puissance $n \\ge 1$ telle que $R^n = I$ ?",
+    "options": [
+      "$6$",
+      "$12$",
+      "$3$",
+      "Il n'y en a pas"
+    ],
+    "correct": 1,
+    "steps": [
+      "$R^n$ est la rotation d'angle $\\frac{n\\pi}{6}$.",
+      "Il faut un tour complet : $\\frac{n\\pi}{6} = 2\\pi$, donc $n = 12$."
+    ],
+    "trap": "La réponse [[A]] donne un demi-tour : $R^6 = -I$."
+  },
+  {
+    "id": "qcm-math-04-28",
+    "difficulty": "Application directe",
+    "question": "Pour quelle valeur de $m$ la matrice $\\begin{pmatrix} 1 & 2 \\\\ 2 & m \\end{pmatrix}$ est-elle de rang $1$ ?",
+    "options": [
+      "$m = 4$",
+      "$m = 2$",
+      "$m = -4$",
+      "$m = 0$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les colonnes doivent être colinéaires : $(2, m) = 2\\,(1, 2)$."
+    ]
   }
 ]

@@ -185,5 +185,291 @@
       "Règle de la chaîne : $g'(t) = (1 + y)\\,x'(t) + x\\,y'(t) = 1 + t^2 + t \\times 2t$.",
       "Contrôle direct : $g(t) = t + t^3$, donc $g'(t) = 1 + 3t^2$."
     ]
+  },
+  {
+    "id": "qcm-math-11-13",
+    "difficulty": "Application directe",
+    "question": "Quelle flèche représente la direction et le sens du gradient de $f$ au point $M$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/11-gradient.svg",
+      "alt": "Lignes de niveau elliptiques de f, de valeurs 1 à 4 du centre vers l'extérieur. En un point M de la ligne 3, quatre flèches : la 1 est perpendiculaire à la ligne vers l'extérieur, la 2 et la 4 sont tangentes, la 3 est perpendiculaire vers l'intérieur.",
+      "width": 294,
+      "height": 218
+    },
+    "options": [
+      "La flèche 1",
+      "La flèche 2",
+      "La flèche 3",
+      "La flèche 4"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le gradient est perpendiculaire à la ligne de niveau : flèche 1 ou 3.",
+      "Il va vers les valeurs croissantes, ici vers l'extérieur."
+    ],
+    "trap": "La réponse [[C]] est la direction de plus grande descente, l'opposé du gradient."
+  },
+  {
+    "id": "qcm-math-11-14",
+    "difficulty": "Intermédiaire",
+    "question": "D'après les lignes de niveau, quelle est la nature des points $P$ et $Q$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/11-points-critiques.svg",
+      "alt": "Lignes de niveau de f. Autour de P, elles sont fermées et les valeurs augmentent en s'éloignant de P. En Q, deux morceaux de la ligne de niveau 2 se croisent.",
+      "width": 283,
+      "height": 246
+    },
+    "options": [
+      "$P$ : maximum local. $Q$ : point col",
+      "$P$ : point col. $Q$ : minimum local",
+      "$P$ et $Q$ : minimums locaux",
+      "$P$ : minimum local. $Q$ : point col"
+    ],
+    "correct": 3,
+    "steps": [
+      "Autour de $P$, les lignes sont fermées et les valeurs augmentent quand on s'éloigne : minimum.",
+      "En $Q$, deux lignes de même niveau se croisent : $f$ monte dans une direction et descend dans l'autre."
+    ]
+  },
+  {
+    "id": "qcm-math-11-15",
+    "difficulty": "Type Concours",
+    "question": "La fonction représentée est $f(x, y) = x^3 - 3x + y^2$. Que valent $r$, $s$ et $t$ au point $Q(-1, 0)$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/11-points-critiques.svg",
+      "alt": "Lignes de niveau de f. Autour de P, elles sont fermées et les valeurs augmentent en s'éloignant de P. En Q, deux morceaux de la ligne de niveau 2 se croisent.",
+      "width": 283,
+      "height": 246
+    },
+    "options": [
+      "$r = 6$, $s = 0$, $t = 2$ : minimum",
+      "$r = -6$, $s = 0$, $t = 2$ : maximum",
+      "$r = -6$, $s = 0$, $t = 2$ : point col",
+      "$r = -3$, $s = 0$, $t = 2$ : point col"
+    ],
+    "correct": 2,
+    "steps": [
+      "$r = 6x = -6$, $s = 0$, $t = 2$.",
+      "$rt - s^2 = -12 < 0$ : point col."
+    ],
+    "keyFormula": "$$rt - s^2 < 0 \\Rightarrow \\text{point col}$$",
+    "trap": "La réponse [[B]] ne regarde que le signe de $r$. La réponse [[A]] correspond au point $P(1, 0)$."
+  },
+  {
+    "id": "qcm-math-11-16",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut $\\dfrac{\\partial^2 f}{\\partial x\\partial y}$ pour $f(x, y) = x^2y + e^{xy}$ ?",
+    "options": [
+      "$2x + xy\\,e^{xy}$",
+      "$2x + (1 + xy)\\,e^{xy}$",
+      "$2x + e^{xy}$",
+      "$2y + y^2e^{xy}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\frac{\\partial f}{\\partial y} = x^2 + x\\,e^{xy}$.",
+      "On dérive par rapport à $x$ : $2x + e^{xy} + xy\\,e^{xy}$."
+    ],
+    "trap": "La réponse [[A]] oublie de dériver le facteur $x$. La réponse [[D]] est $\\frac{\\partial^2f}{\\partial x^2}$."
+  },
+  {
+    "id": "qcm-math-11-17",
+    "difficulty": "Calculatoire",
+    "question": "Soit $f(x, y) = x^2y$. De combien $f$ varie-t-elle, au premier ordre, quand on passe de $(1, 2)$ à $(1{,}1\\,;\\ 1{,}9)$ ?",
+    "options": [
+      "$+0{,}3$",
+      "$+0{,}5$",
+      "$-0{,}1$",
+      "$+0{,}4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\mathrm{d} f = 2xy\\,\\mathrm{d} x + x^2\\,\\mathrm{d} y = 4 \\times 0{,}1 + 1 \\times (-0{,}1) = 0{,}3$.",
+      "Valeur exacte : $1{,}21 \\times 1{,}9 - 2 = 0{,}299$."
+    ],
+    "keyFormula": "$$\\mathrm{d}f = \\frac{\\partial f}{\\partial x}\\,\\mathrm{d}x + \\frac{\\partial f}{\\partial y}\\,\\mathrm{d}y$$",
+    "trap": "La réponse [[B]] oublie que $\\mathrm{d} y$ est négatif."
+  },
+  {
+    "id": "qcm-math-11-18",
+    "difficulty": "Intermédiaire",
+    "question": "Soit $s(x, t) = f(x - ct)$ avec $f$ dérivable. Que vaut $\\dfrac{\\partial s}{\\partial t}$ ?",
+    "options": [
+      "$f'(x - ct)$",
+      "$c\\,f'(x - ct)$",
+      "$-c\\,f(x - ct)$",
+      "$-c\\,f'(x - ct)$"
+    ],
+    "correct": 3,
+    "steps": [
+      "On dérive une fonction composée, avec $u = x - ct$ et $\\frac{\\partial u}{\\partial t} = -c$.",
+      "On en déduit $\\frac{\\partial s}{\\partial t} + c\\,\\frac{\\partial s}{\\partial x} = 0$."
+    ]
+  },
+  {
+    "id": "qcm-math-11-19",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la tangente à la courbe $x^2 + xy + y^2 = 3$ au point $(1, 1)$ ?",
+    "options": [
+      "$y = x$",
+      "$3x + 3y = 3$",
+      "$x + y = 2$",
+      "$2x + y = 3$"
+    ],
+    "correct": 2,
+    "steps": [
+      "La courbe est une ligne de niveau : sa tangente est perpendiculaire au gradient.",
+      "$\\overrightarrow{\\text{grad}}\\,f(1, 1) = (2x + y,\\ x + 2y) = (3, 3)$, donc $3(x - 1) + 3(y - 1) = 0$."
+    ],
+    "keyFormula": "$$\\frac{\\partial f}{\\partial x}(x - x_0) + \\frac{\\partial f}{\\partial y}(y - y_0) = 0$$",
+    "trap": "La réponse [[A]] est la direction du gradient, c'est la normale."
+  },
+  {
+    "id": "qcm-math-11-20",
+    "difficulty": "Intermédiaire",
+    "question": "Le volume d'un cylindre est $V = \\pi r^2h$. Quelle est sa variation relative ?",
+    "options": [
+      "$\\dfrac{\\mathrm{d} V}{V} = \\dfrac{\\mathrm{d} r}{r} + \\dfrac{\\mathrm{d} h}{h}$",
+      "$\\dfrac{\\mathrm{d} V}{V} = 2\\,\\dfrac{\\mathrm{d} r}{r} + \\dfrac{\\mathrm{d} h}{h}$",
+      "$\\dfrac{\\mathrm{d} V}{V} = 2\\,\\dfrac{\\mathrm{d} r}{r} \\times \\dfrac{\\mathrm{d} h}{h}$",
+      "$\\dfrac{\\mathrm{d} V}{V} = \\left(\\dfrac{\\mathrm{d} r}{r}\\right)^2 + \\dfrac{\\mathrm{d} h}{h}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\ln V = \\ln\\pi + 2\\ln r + \\ln h$, puis on différentie.",
+      "$1\\,\\%$ de plus sur le rayon donne environ $2\\,\\%$ de plus sur le volume."
+    ]
+  },
+  {
+    "id": "qcm-math-11-21",
+    "difficulty": "Calculatoire",
+    "question": "Quelles fonctions vérifient $\\dfrac{\\partial f}{\\partial x} = 2xy$ et $\\dfrac{\\partial f}{\\partial y} = x^2 + 1$ ?",
+    "options": [
+      "$x^2y + y + C$",
+      "$x^2y + x + C$",
+      "$x^2y + C$",
+      "$2x^2y + y + C$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On intègre la première en $x$ : $f = x^2y + g(y)$.",
+      "La seconde donne $x^2 + g'(y) = x^2 + 1$, donc $g(y) = y + C$."
+    ],
+    "trap": "La réponse [[C]] oublie que la « constante » d'intégration en $x$ peut dépendre de $y$."
+  },
+  {
+    "id": "qcm-math-11-22",
+    "difficulty": "Type Concours",
+    "question": "Existe-t-il une fonction $f$ telle que $\\mathrm{d} f = y\\,\\mathrm{d} x - x\\,\\mathrm{d} y$ ?",
+    "options": [
+      "Oui, $f = 0$",
+      "Oui, $f = xy$",
+      "Oui, $f = xy - yx$",
+      "Non, car les dérivées croisées sont différentes"
+    ],
+    "correct": 3,
+    "steps": [
+      "Schwarz imposerait $\\frac{\\partial}{\\partial y}(y) = \\frac{\\partial}{\\partial x}(-x)$, soit $1 = -1$ : impossible."
+    ],
+    "keyFormula": "$$P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y = \\mathrm{d}f \\Rightarrow \\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x}$$",
+    "trap": "La réponse [[B]] a pour différentielle $y\\,\\mathrm{d} x + x\\,\\mathrm{d} y$."
+  },
+  {
+    "id": "qcm-math-11-23",
+    "difficulty": "Calculatoire",
+    "question": "Quel est l'extremum de $f(x, y) = x^2 + xy + y^2 - 3x$ ?",
+    "options": [
+      "Un minimum de valeur $-\\dfrac{9}{4}$ en $\\left(\\dfrac{3}{2}, 0\\right)$",
+      "Un maximum de valeur $-3$ en $(2, -1)$",
+      "Un minimum de valeur $-3$ en $(2, -1)$",
+      "Un point col en $(2, -1)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$2x + y - 3 = 0$ et $x + 2y = 0$ donnent $x = 2$ et $y = -1$.",
+      "$r = 2$, $s = 1$, $t = 2$ : $rt - s^2 = 3 > 0$ et $r > 0$. $f(2, -1) = 4 - 2 + 1 - 6 = -3$."
+    ],
+    "trap": "La réponse [[A]] annule seulement la dérivée en $x$, avec $y = 0$."
+  },
+  {
+    "id": "qcm-math-11-24",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la nature du point critique $(0, 0)$ de $f(x, y) = x^4 + y^4$ ?",
+    "options": [
+      "On ne peut rien dire, car $rt - s^2 = 0$",
+      "Un minimum, même si $rt - s^2 = 0$",
+      "Un point col",
+      "Ce n'est pas un point critique"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les dérivées secondes sont nulles en $(0, 0)$ : le critère ne conclut pas.",
+      "On étudie le signe : $f(x, y) - f(0, 0) = x^4 + y^4 \\ge 0$. C'est un minimum."
+    ]
+  },
+  {
+    "id": "qcm-math-11-25",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le gradient de $V = \\dfrac{1}{r}$ en coordonnées polaires ?",
+    "options": [
+      "$-\\dfrac{1}{r^2}\\,\\vec{u}_r$",
+      "$\\dfrac{1}{r^2}\\,\\vec{u}_r$",
+      "$-\\dfrac{1}{r^2}\\,\\vec{u}_\\theta$",
+      "$\\ln(r)\\,\\vec{u}_r$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$V$ ne dépend que de $r$ : $\\overrightarrow{\\text{grad}}\\,V = \\frac{\\mathrm{d} V}{\\mathrm{d} r}\\,\\vec{u}_r$."
+    ],
+    "keyFormula": "$$\\overrightarrow{\\text{grad}}\\,f = \\frac{\\partial f}{\\partial r}\\,\\vec{u}_r + \\frac{1}{r}\\frac{\\partial f}{\\partial\\theta}\\,\\vec{u}_\\theta$$"
+  },
+  {
+    "id": "qcm-math-11-26",
+    "difficulty": "Application directe",
+    "question": "Que vaut $\\dfrac{\\partial^2 f}{\\partial x^2} + \\dfrac{\\partial^2 f}{\\partial y^2}$ pour $f(x, y) = x^2 - y^2$ ?",
+    "options": [
+      "$4$",
+      "$2x - 2y$",
+      "$-4$",
+      "$0$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$2 + (-2) = 0$ : la fonction a un laplacien nul."
+    ]
+  },
+  {
+    "id": "qcm-math-11-27",
+    "difficulty": "Type Concours",
+    "question": "Quel est le maximum de $f(x, y) = x^2 + 2y^2$ sur le disque $x^2 + y^2 \\le 1$ ?",
+    "options": [
+      "$0$, en $(0, 0)$",
+      "$3$, en $(1, 1)$",
+      "$2$, en $(0, 1)$ et $(0, -1)$",
+      "$1$, en $(1, 0)$ et $(-1, 0)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "À l'intérieur, le seul point critique est $(0, 0)$ : c'est le minimum.",
+      "Sur le bord, $x^2 = 1 - y^2$ : $f = 1 + y^2$, maximale pour $y = \\pm 1$."
+    ],
+    "trap": "La réponse [[B]] prend un point hors du disque."
+  },
+  {
+    "id": "qcm-math-11-28",
+    "difficulty": "Type Concours",
+    "question": "$f(x, y) = \\dfrac{xy}{x^2 + y^2}$ a-t-elle une limite en $(0, 0)$ ?",
+    "options": [
+      "Oui, $0$",
+      "Non : la limite dépend de la direction",
+      "Oui, $\\dfrac{1}{2}$",
+      "Oui, $1$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Sur l'axe $y = 0$ : $f = 0$. Sur la droite $y = x$ : $f = \\frac{x^2}{2x^2} = \\frac{1}{2}$.",
+      "Deux limites différentes : il n'y a pas de limite."
+    ],
+    "trap": "La réponse [[A]] ne teste que les axes."
   }
 ]

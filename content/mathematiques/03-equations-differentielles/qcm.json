@@ -209,5 +209,301 @@
       "Homogène : $y_h = C\\,e^{-\\ln x} = \\frac{C}{x}$.",
       "Variation de la constante : $\\frac{C'(x)}{x} = 1$, donc $C(x) = \\frac{x^2}{2}$ et $y_p = \\frac{x}{2}$."
     ]
+  },
+  {
+    "id": "qcm-math-03-13",
+    "difficulty": "Intermédiaire",
+    "question": "Cette courbe est solution de quelle équation, avec $y(0) = 0$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/03-premier-ordre.svg",
+      "alt": "Courbe partant de l'origine et tendant vers 3. Sa tangente à l'origine atteint la hauteur 3 en x = 0,5.",
+      "width": 311,
+      "height": 213
+    },
+    "options": [
+      "$y' + 2y = 6$",
+      "$y' + 2y = 3$",
+      "$2y' + y = 3$",
+      "$y' - 2y = 6$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Limite : $y = 3$. La tangente à l'origine l'atteint en $x = 0{,}5$ : la solution est $y = 3(1 - e^{-2x})$.",
+      "$y' + 2y = 6e^{-2x} + 6 - 6e^{-2x} = 6$."
+    ],
+    "keyFormula": "$$y' + ay = b : \\quad y_\\infty = \\frac{b}{a} \\quad ; \\quad \\tau = \\frac{1}{a}$$",
+    "trap": "La réponse [[C]] a la bonne limite, mais une constante de temps de $2$. La réponse [[B]] tend vers $1{,}5$."
+  },
+  {
+    "id": "qcm-math-03-14",
+    "difficulty": "Application directe",
+    "question": "L'équation caractéristique a pour racines $-\\dfrac{1}{4} \\pm 2i$. Quel graphe représente une solution ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/03-second-ordre.svg",
+      "alt": "Trois graphes d'oscillations de pseudo-période pi. Graphe 1 : amplitude constante. Graphe 2 : amplitude décroissante. Graphe 3 : amplitude croissante.",
+      "width": 333,
+      "height": 377
+    },
+    "options": [
+      "Le graphe 1",
+      "Le graphe 3",
+      "Aucun des trois",
+      "Le graphe 2"
+    ],
+    "correct": 3,
+    "steps": [
+      "Les solutions sont $e^{-x/4}\\left(A\\cos 2x + B\\sin 2x\\right)$ : des oscillations qui s'amortissent."
+    ],
+    "trap": "Le signe de la partie réelle donne le sens de l'amplitude : négatif, elle diminue ; nul, elle est constante ; positif, elle augmente."
+  },
+  {
+    "id": "qcm-math-03-15",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle équation a pour solution le graphe 1, de période $\\pi$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/03-second-ordre.svg",
+      "alt": "Trois graphes d'oscillations de pseudo-période pi. Graphe 1 : amplitude constante. Graphe 2 : amplitude décroissante. Graphe 3 : amplitude croissante.",
+      "width": 333,
+      "height": 377
+    },
+    "options": [
+      "$y'' - 4y = 0$",
+      "$y'' + 2y = 0$",
+      "$y'' + 4y = 0$",
+      "$y'' + \\pi^2y = 0$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Oscillations sans amortissement : $y'' + \\omega^2y = 0$.",
+      "$\\omega = \\frac{2\\pi}{T} = 2$, donc $\\omega^2 = 4$."
+    ],
+    "keyFormula": "$$y'' + \\omega^2y = 0 \\quad ; \\quad T = \\frac{2\\pi}{\\omega}$$",
+    "trap": "La réponse [[B]] oublie le carré de la pulsation. La réponse [[A]] donne des exponentielles."
+  },
+  {
+    "id": "qcm-math-03-16",
+    "difficulty": "Intermédiaire",
+    "question": "Le graphe 3 représente une solution de $y'' + ay' + by = 0$. Quel est le signe de $a$ ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/03-second-ordre.svg",
+      "alt": "Trois graphes d'oscillations de pseudo-période pi. Graphe 1 : amplitude constante. Graphe 2 : amplitude décroissante. Graphe 3 : amplitude croissante.",
+      "width": 333,
+      "height": 377
+    },
+    "options": [
+      "$a > 0$",
+      "$a < 0$",
+      "$a = 0$",
+      "On ne peut pas savoir"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les racines ont pour partie réelle $-\\frac{a}{2}$.",
+      "L'amplitude augmente : $-\\frac{a}{2} > 0$, donc $a < 0$."
+    ],
+    "keyFormula": "$$r_{1{,}2} = -\\frac{a}{2} \\pm i\\omega$$"
+  },
+  {
+    "id": "qcm-math-03-17",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la solution générale sur $\\mathbb{R}$ de $y' + 2xy = 0$ ?",
+    "options": [
+      "$y(x) = C\\,e^{-x^2}$",
+      "$y(x) = C\\,e^{-2x}$",
+      "$y(x) = C\\,e^{x^2}$",
+      "$y(x) = e^{-x^2} + C$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Une primitive de $a(x) = 2x$ est $A(x) = x^2$.",
+      "$y = C\\,e^{-A(x)}$."
+    ],
+    "keyFormula": "$$y_h = C\\,e^{-A(x)}$$",
+    "trap": "La réponse [[D]] : la constante multiplie l'exponentielle, elle ne s'ajoute pas."
+  },
+  {
+    "id": "qcm-math-03-18",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la solution générale sur $]0, +\\infty[$ de $y' - \\dfrac{y}{x} = x^2$ ?",
+    "options": [
+      "$y(x) = Cx + \\dfrac{x^3}{3}$",
+      "$y(x) = \\dfrac{C}{x} + \\dfrac{x^3}{4}$",
+      "$y(x) = C\\,e^{x} + \\dfrac{x^3}{2}$",
+      "$y(x) = Cx + \\dfrac{x^3}{2}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Homogène : $y_h = C\\,e^{\\ln x} = Cx$.",
+      "Variation de la constante : $C'(x)\\,x = x^2$, donc $C(x) = \\frac{x^2}{2}$ et $y_p = \\frac{x^3}{2}$."
+    ],
+    "trap": "La réponse [[A]] intègre $x^2$ sans diviser d'abord par $x$."
+  },
+  {
+    "id": "qcm-math-03-19",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est une solution particulière de $y' + y = 2\\cos x$ ?",
+    "options": [
+      "$2\\cos x$",
+      "$2\\sin x$",
+      "$\\cos x + \\sin x$",
+      "$\\cos x - \\sin x$"
+    ],
+    "correct": 2,
+    "steps": [
+      "On cherche $a\\cos x + b\\sin x$ : $(a + b)\\cos x + (b - a)\\sin x = 2\\cos x$.",
+      "$b = a$ et $a + b = 2$, donc $a = b = 1$."
+    ],
+    "trap": "Il faut toujours chercher avec un cosinus et un sinus, même si le second membre n'a que l'un des deux."
+  },
+  {
+    "id": "qcm-math-03-20",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est une solution particulière de $y'' - 3y' + 2y = e^{3x}$ ?",
+    "options": [
+      "$e^{3x}$",
+      "$\\dfrac{1}{2}e^{3x}$",
+      "$x\\,e^{3x}$",
+      "$\\dfrac{1}{9}e^{3x}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$3$ n'est pas racine de $r^2 - 3r + 2 = (r - 1)(r - 2)$ : on cherche $K\\,e^{3x}$.",
+      "$K(9 - 9 + 2) = 1$, donc $K = \\frac{1}{2}$."
+    ],
+    "trap": "La réponse [[C]] est la forme utilisée quand $3$ est racine simple."
+  },
+  {
+    "id": "qcm-math-03-21",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la solution de $y'' + 2y' + y = 0$ avec $y(0) = 1$ et $y'(0) = 0$ ?",
+    "options": [
+      "$(1 + x)\\,e^{-x}$",
+      "$e^{-x}$",
+      "$(1 - x)\\,e^{-x}$",
+      "$\\cos x$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Racine double $-1$ : $y = (A + Bx)\\,e^{-x}$.",
+      "$y(0) = A = 1$ et $y'(0) = B - A = 0$, donc $B = 1$."
+    ],
+    "trap": "La réponse [[B]] vérifie $y(0) = 1$ mais $y'(0) = -1$."
+  },
+  {
+    "id": "qcm-math-03-22",
+    "difficulty": "Intermédiaire",
+    "question": "Quelles sont les solutions de $y'' - 4y = 0$ bornées sur $[0, +\\infty[$ ?",
+    "options": [
+      "$y = C\\,e^{2x}$",
+      "$y = A\\cos 2x + B\\sin 2x$",
+      "Seulement $y = 0$",
+      "$y = C\\,e^{-2x}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Solution générale : $A\\,e^{2x} + B\\,e^{-2x}$.",
+      "$e^{2x} \\to +\\infty$ : il faut $A = 0$."
+    ],
+    "trap": "La réponse [[B]] est la solution de $y'' + 4y = 0$."
+  },
+  {
+    "id": "qcm-math-03-23",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la solution générale de $y' + y = 1 + e^{x}$ ?",
+    "options": [
+      "$C\\,e^{-x} + 1 + e^x$",
+      "$C\\,e^{-x} + x + \\dfrac{e^x}{2}$",
+      "$C\\,e^{-x} + 1 + \\dfrac{e^x}{2}$",
+      "$C\\,e^{x} + 1 + \\dfrac{e^x}{2}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Superposition : pour $1$, $y_1 = 1$. Pour $e^x$, $K\\,e^x$ avec $2K = 1$."
+    ]
+  },
+  {
+    "id": "qcm-math-03-24",
+    "difficulty": "Type Concours",
+    "question": "Quelles valeurs de $\\alpha$ font de $y = x^\\alpha$ une solution de $x^2y'' - 2y = 0$ sur $]0, +\\infty[$ ?",
+    "options": [
+      "$\\alpha = \\sqrt{2}$ et $\\alpha = -\\sqrt{2}$",
+      "$\\alpha = 2$ et $\\alpha = -1$",
+      "$\\alpha = 1$ et $\\alpha = -2$",
+      "$\\alpha = 2$ seulement"
+    ],
+    "correct": 1,
+    "steps": [
+      "$x^2 \\times \\alpha(\\alpha - 1)x^{\\alpha-2} - 2x^\\alpha = 0$ donne $\\alpha^2 - \\alpha - 2 = 0$.",
+      "Racines : $2$ et $-1$. La solution générale est $Ax^2 + \\frac{B}{x}$."
+    ],
+    "trap": "La réponse [[A]] traite l'équation comme si ses coefficients étaient constants."
+  },
+  {
+    "id": "qcm-math-03-25",
+    "difficulty": "Application directe",
+    "question": "Laquelle de ces équations est linéaire ?",
+    "options": [
+      "$y' + x^2y = \\sin x$",
+      "$y' + y^2 = x$",
+      "$y\\,y' = 1$",
+      "$y' = \\cos y$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Dans une équation linéaire, $y$ et $y'$ apparaissent au degré $1$, sans produit entre eux.",
+      "Les coefficients peuvent dépendre de $x$ comme on veut."
+    ],
+    "keyFormula": "$$a(x)\\,y' + b(x)\\,y = c(x)$$"
+  },
+  {
+    "id": "qcm-math-03-26",
+    "difficulty": "Application directe",
+    "question": "Une grandeur suit $N' = 0{,}02\\,N$. Au bout de combien de temps a-t-elle doublé ?",
+    "options": [
+      "$50$",
+      "$100$",
+      "$\\dfrac{\\ln 50}{2} \\approx 2$",
+      "$50\\ln 2 \\approx 35$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$N(t) = N_0\\,e^{0{,}02t}$.",
+      "$e^{0{,}02t} = 2$ donne $t = \\frac{\\ln 2}{0{,}02} = 50\\ln 2$."
+    ],
+    "keyFormula": "$$t_2 = \\frac{\\ln 2}{k}$$",
+    "trap": "La réponse [[A]] suppose une croissance en ligne droite."
+  },
+  {
+    "id": "qcm-math-03-27",
+    "difficulty": "Intermédiaire",
+    "question": "Les valeurs propres de $A$ sont $-1$ et $-3$. Que font les solutions de $X' = AX$ quand $t \\to +\\infty$ ?",
+    "options": [
+      "Elles tendent toutes vers l'infini",
+      "Elles oscillent",
+      "Elles tendent toutes vers $0$",
+      "Cela dépend de $X(0)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$X(t) = c_1\\,e^{-t}\\,V_1 + c_2\\,e^{-3t}\\,V_2$ : les deux exponentielles tendent vers $0$."
+    ],
+    "trap": "Le système est stable quand toutes les valeurs propres ont une partie réelle strictement négative."
+  },
+  {
+    "id": "qcm-math-03-28",
+    "difficulty": "Type Concours",
+    "question": "On pose $X = \\begin{pmatrix} y \\\\ y' \\end{pmatrix}$. Quelle matrice donne $X' = AX$ pour l'équation $y'' + 3y' + 2y = 0$ ?",
+    "options": [
+      "$\\begin{pmatrix} 0 & 1 \\\\ 2 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 \\\\ -2 & -3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 \\\\ -3 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 \\\\ -2 & -3 \\end{pmatrix}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Première ligne : $(y)' = y'$. Deuxième ligne : $y'' = -2y - 3y'$.",
+      "Les valeurs propres de $A$ sont $-1$ et $-2$, les racines de $r^2 + 3r + 2$."
+    ],
+    "trap": "La réponse [[C]] échange les coefficients de $y$ et de $y'$."
   }
 ]
