@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
 import type { SessionBlock } from "@/lib/agent";
-import type { EnglishData } from "@/lib/english";
+import { partLabel, partOfQuestion, type EnglishData } from "@/lib/english";
 import { getEnglishSeen, getMistakesBook, getSrsRecords, markEnglishSeen } from "@/lib/srs-storage";
 import EnglishSetup from "@/components/english/EnglishSetup";
 import SessionRun, { type SessionSummary } from "@/components/agent/SessionRun";
@@ -11,7 +11,7 @@ import SessionResult from "@/components/agent/SessionResult";
 
 type Step =
   | { name: "setup" }
-  | { name: "run"; blocks: SessionBlock[]; minutes: number }
+  | { name: "run"; blocks: SessionBlock[] }
   | { name: "result"; summary: SessionSummary };
 
 /** Tout l'anglais au même endroit : les trois chapitres, les questions et les articles du format concours. */
@@ -61,12 +61,12 @@ export default function EnglishPage() {
       ) : !data ? (
         <p className="text-sm text-slate-500">Chargement…</p>
       ) : step.name === "setup" ? (
-        <EnglishSetup data={data} onStart={(blocks, minutes) => go({ name: "run", blocks, minutes })} />
+        <EnglishSetup data={data} onStart={(blocks) => go({ name: "run", blocks })} />
       ) : step.name === "run" ? (
         <SessionRun
           blocks={step.blocks}
-          minutes={step.minutes}
-          retryErrors={false}
+          practice
+          groupOf={(item) => partLabel(partOfQuestion(item))}
           onAnswer={markEnglishSeen}
           onEnd={(summary) => go({ name: "result", summary })}
         />

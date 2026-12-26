@@ -1,13 +1,11 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { AlertTriangle, CheckCircle2, Flame, ListChecks, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Flame, XCircle } from "lucide-react";
 import type { QcmQuestion } from "@/types/pedagogy";
 import { correctLetter } from "@/lib/qcm";
 import { isDynamic } from "@/lib/dynamic-qcm";
-import { questionPrompt } from "@/lib/tutor";
 import MathText from "@/components/mdx/MathText";
-import AiLinks from "@/components/pedagogy/AiLinks";
 
 const DIFFICULTY_STYLE: Record<string, string> = {
   "Application directe":
@@ -111,33 +109,22 @@ export default function QuestionCard({ question, selected, onSelect, revealed }:
   );
 }
 
-/** Corrigé détaillé d'une question. */
+/** Explication de la réponse. */
 export function QuestionCorrection({ question, selected }: { question: QcmQuestion; selected: string | null }) {
   const letter = correctLetter(question);
-  const isRight = selected === letter;
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 shadow-sm space-y-5">
-      <p
-        className={`flex items-center gap-2 font-bold text-base ${
-          isRight ? "text-emerald-700 dark:text-emerald-400" : "text-red-600 dark:text-red-400"
-        }`}
-      >
-        {isRight ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <XCircle className="w-5 h-5 shrink-0" />}
-        {isRight ? "Bonne réponse" : `${selected ? "Mauvaise réponse" : "Sans réponse"} : il fallait choisir ${letter}`}
+      {/* Les couleurs du QCM montrent déjà la bonne réponse : ce texte ne sert qu'aux lecteurs d'écran. */}
+      <p role="status" className="sr-only">
+        {selected === letter ? "Bonne réponse." : `Mauvaise réponse. La bonne réponse est ${letter}.`}
       </p>
-
-      <div className="space-y-2">
-        <h4 className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-          <ListChecks className="w-4 h-4" /> Corrigé
-        </h4>
-        <ul className="math-flow space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
-          {question.steps.map((step, index) => (
-            <li key={index}>
-              <MathText text={step} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="math-flow space-y-2.5 text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+        {question.steps.map((step, index) => (
+          <li key={index}>
+            <MathText text={step} />
+          </li>
+        ))}
+      </ul>
 
       {question.keyFormula && (
         <div className="rounded-r-xl border-l-4 border-red-600 bg-red-50/80 dark:bg-red-950/30 p-4">
@@ -158,17 +145,6 @@ export function QuestionCorrection({ question, selected }: { question: QcmQuesti
             <MathText text={question.trap} />
           </div>
         </div>
-      )}
-
-      {!isRight && (
-        <details className="no-print rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-          <summary className="text-sm font-bold text-blue-700 dark:text-sky-300 cursor-pointer">
-            Je ne comprends pas : demander à une IA
-          </summary>
-          <div className="mt-3">
-            <AiLinks prompt={questionPrompt(question, selected)} />
-          </div>
-        </details>
       )}
     </div>
   );

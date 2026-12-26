@@ -13,6 +13,8 @@ export const ENGLISH_PARTS: { id: EnglishPart; label: string }[] = [
   { id: "articles", label: "Articles" },
 ];
 
+export const partLabel = (id: EnglishPart) => ENGLISH_PARTS.find((part) => part.id === id)!.label;
+
 const CHAPTERS: Record<string, EnglishPart> = { "01": "grammaire", "02": "methode", "03": "vocabulaire" };
 
 /** Durées moyennes, en secondes. */
@@ -50,7 +52,7 @@ const compare = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
 export function buildEnglishSession(
   data: EnglishData,
   { parts, total, qcmShare }: { parts: Set<EnglishPart>; total: number; qcmShare: number }
-): { blocks: SessionBlock[]; minutes: number } {
+): SessionBlock[] {
   const counts = splitCounts(data, parts, total, qcmShare);
   const lastSeen = (item: QcmBankItem) => data.seen[item.question.id] ?? 0;
 
@@ -118,5 +120,5 @@ export function buildEnglishSession(
       items: reading.map((item) => ({ kind: "question", item })),
     });
   }
-  return { blocks, minutes: blocks.reduce((sum, block) => sum + block.minutes, 0) };
+  return blocks;
 }

@@ -15,7 +15,7 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 
 interface SessionSetupProps {
   data: AgentData;
-  onStart: (blocks: SessionBlock[], minutes: number) => void;
+  onStart: (blocks: SessionBlock[]) => void;
 }
 
 export default function SessionSetup({ data, onStart }: SessionSetupProps) {
@@ -55,13 +55,13 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
     else next.add(id);
     if (next.size > 0) setSubjects(next);
   };
-  const start = (chosen: SessionBlock[], length: number) => {
+  const start = (chosen: SessionBlock[]) => {
     try {
       localStorage.setItem(CHOICE_KEY, JSON.stringify({ minutes, subjects: [...subjects] }));
     } catch {
       // Stockage bloqué : la séance démarre quand même.
     }
-    onStart(chosen, length);
+    onStart(chosen);
   };
 
   const chip = (active: boolean) =>
@@ -137,7 +137,7 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
         </ol>
         <button
           type="button"
-          onClick={() => start(blocks, isNew ? total : minutes)}
+          onClick={() => start(blocks)}
           className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-base font-bold bg-blue-600 text-white hover:bg-blue-700 cursor-pointer"
         >
           <Play className="w-5 h-5" /> Commencer

@@ -3,20 +3,29 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Eye, PenLine } from "lucide-react";
-import type { QcmQuestion } from "@/types/pedagogy";
+import type { QcmBankItem, QcmDifficulty, QcmQuestion } from "@/types/pedagogy";
 import type { SessionBlock, SessionItem } from "@/lib/agent";
 import { correctLetter, prepareQuestion } from "@/lib/qcm";
-import { markLater, rateFlashcardSrs, recordAnswer, recordQcmMistake, recordQcmSuccess, saveSession, type SrsRating } from "@/lib/srs-storage";
+import { chapterKey, getChapterResults, getSrsRecords, markLater, rateFlashcardSrs, recordAnswer, recordQcmMistake, recordQcmSuccess, saveSession, type SrsRating } from "@/lib/srs-storage";
 import { FlashcardFace, RATINGS } from "@/components/modules/FlashcardDeck";
 import QuestionCard, { ignoreShortcut, QuestionCorrection, useQuestionShortcuts } from "@/components/modules/QuestionCard";
-import { formatTime } from "@/components/modules/useCountdown";
+
+export interface SessionAnswer {
+  /** Nom affiché au bilan : le chapitre, ou la partie d'anglais. */
+  group: string;
+  href: string;
+  difficulty: QcmDifficulty;
+  result: "right" | "wrong" | "skipped";
+}
 
 export interface SessionSummary {
   seconds: number;
   cards: number;
   right: number;
   questions: number;
-  errors: { subjectId: string; chapterId: string; chapter: string; question: QcmQuestion; fixed: boolean }[];
+  /** Une entrée par question posée, dans l'ordre. */
+  answers: SessionAnswer[];
+  errors: { subjectId: string; chapterId: string; chapter: string; question: QcmQuestion }[];
 }
 
 interface Entry {
@@ -29,15 +38,16 @@ const RETRY_AFTER = 4;
 
 export default function SessionRun({
   blocks,
-  minutes,
-  retryErrors = true,
+  practice = false,
+  groupOf,
   onAnswer,
   onEnd,
 }: {
   blocks: SessionBlock[];
-  minutes: number;
-  /** Repose une question ratée un peu plus tard dans la même séance. */
-  retryErrors?: boolean;
+  /** Entraînement simple : une question ratée ne revient pas, et « Passer » ne saute que la question. */
+  practice?: boolean;
+  /** Regroupement du bilan, par chapitre si rien n'est donné. */
+  groupOf?: (item: QcmBankItem) => string;
   /** Appelé à chaque réponse, avec l'identifiant de la question. */
   onAnswer?: (questionId: string) => void;
   onEnd: (summary: SessionSummary) => void;
@@ -48,9 +58,16 @@ export default function SessionRun({
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(false);
-  const [seconds, setSeconds] = useState(0);
   const startedAt = useRef(Date.now());
-  const summary = useRef<SessionSummary>({ seconds: 0, cards: 0, right: 0, questions: 0, errors: [] });
+  const summary = useRef<SessionSummary>({ seconds: 0, cards: 0, right: 0, questions: 0, answers: [], errors: [] });
+  /** Chapitres déjà travaillés avant la séance : on n'y passe qu'une question, pas le chapitre. */
+  const [known] = useState(
+    () =>
+      new Set([
+        ...Object.keys(getChapterResults()),
+        ...Object.values(getSrsRecords()).map((record) => chapterKey(record.subjectId, record.chapterId)),
+      ])
+  );
 
   const entry = queue[index];
   const item = entry?.item;
@@ -59,11 +76,6 @@ export default function SessionRun({
     () => (item?.kind === "question" ? prepareQuestion(item.item.question) : undefined),
     [item]
   );
-
-  useEffect(() => {
-    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - startedAt.current) / 1000)), 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const finish = useCallback(() => {
     const result = { ...summary.current, seconds: Math.floor((Date.now() - startedAt.current) / 1000) };
@@ -87,6 +99,14 @@ export default function SessionRun({
     window.scrollTo({ top: 0 });
   }, [index, queue.length, finish]);
 
+  const note = (source: QcmBankItem, result: SessionAnswer["result"]) =>
+    summary.current.answers.push({
+      group: groupOf?.(source) ?? `${source.subjectTitle}, ${source.chapterTitle}`,
+      href: `/${source.subjectId}/${source.chapterId}/synthese`,
+      difficulty: source.question.difficulty,
+      result,
+    });
+
   const answer = (letter: string) => {
     if (!question || item?.kind !== "question" || selected) return;
     setSelected(letter);
@@ -95,13 +115,12 @@ export default function SessionRun({
     const right = letter === correctLetter(question);
     if (!retry) {
       summary.current.questions++;
+      note(source, right ? "right" : "wrong");
       if (right) summary.current.right++;
       recordAnswer(source.subjectId, source.chapterId, right);
     }
     if (right) {
       recordQcmSuccess(question.id);
-      const known = summary.current.errors.find((error) => error.question.id === question.id);
-      if (known) known.fixed = true;
       return;
     }
     recordQcmMistake(source);
@@ -111,10 +130,9 @@ export default function SessionRun({
         chapterId: source.chapterId,
         chapter: `${source.subjectTitle}, ${source.chapterTitle}`,
         question,
-        fixed: false,
       });
     }
-    if (!retry && retryErrors) {
+    if (!retry && !practice) {
       setQueue((all) => {
         const copy = [...all];
         copy.splice(Math.min(copy.length, index + 1 + RETRY_AFTER), 0, {
@@ -146,10 +164,14 @@ export default function SessionRun({
     [item, entry, queue, index, next]
   );
 
-  /** Chapitre pas encore étudié : il sort de la séance, sans compter d'erreur. */
-  const skipChapter = () => {
+  /** Passe la question. Si le chapitre n'a jamais été travaillé, il sort de la séance, sans compter d'erreur. */
+  const pass = () => {
     if (item?.kind !== "question" && item?.kind !== "read") return;
     const { subjectId, chapterId } = item.kind === "question" ? item.item : item;
+    if (item.kind === "question") {
+      if (!item.retry) note(item.item, "skipped");
+      if (practice || known.has(chapterKey(subjectId, chapterId))) return next();
+    }
     const belongs = ({ item: other }: Entry) => {
       const owner = other.kind === "question" ? other.item : other.kind === "card" ? other.card : other.kind === "read" ? other : null;
       return owner?.subjectId === subjectId && owner?.chapterId === chapterId;
@@ -177,17 +199,16 @@ export default function SessionRun({
   }, [item, flipped, rate]);
 
   if (!entry || !item) return null;
-  const late = seconds > minutes * 60;
   const primary =
     "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 cursor-pointer";
 
   const skip = (
     <button
       type="button"
-      onClick={skipChapter}
+      onClick={pass}
       className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:underline cursor-pointer"
     >
-      Pas encore étudié : passer ce chapitre
+      Passer
     </button>
   );
 
@@ -197,8 +218,8 @@ export default function SessionRun({
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="min-w-0 truncate font-bold text-slate-900 dark:text-white">{entry.block.title}</span>
           <span className="shrink-0 flex items-center gap-3 text-slate-600 dark:text-slate-400">
-            <span className="font-mono" aria-label="Temps passé">
-              {formatTime(seconds)} / {minutes} min
+            <span className="font-mono" aria-label={`Question ${index + 1} sur ${queue.length}`}>
+              {index + 1} / {queue.length}
             </span>
             <button type="button" onClick={finish} className="font-semibold hover:underline cursor-pointer">
               Terminer
@@ -208,11 +229,6 @@ export default function SessionRun({
         <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
           <div className="h-full bg-blue-600" style={{ width: `${(100 * index) / queue.length}%` }} />
         </div>
-        {late && (
-          <p role="status" className="text-xs text-slate-600 dark:text-slate-400">
-            Le temps prévu est passé : tu peux terminer ici, tout est enregistré.
-          </p>
-        )}
       </div>
 
       {item.kind === "card" && (

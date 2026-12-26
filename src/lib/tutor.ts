@@ -109,26 +109,6 @@ export function tutorPrompt(mode: TutorMode, note: string, context: TutorContext
   return parts.join("\n\n");
 }
 
-/** Après une mauvaise réponse à un QCM. */
-export function questionPrompt(question: QcmQuestion, selected: string | null): string {
-  const chosen = question.options.find((option) => option.letter === selected);
-  const right = question.options.find((option) => option.isCorrect);
-  return [
-    "Je suis en prépa ATS ingénierie industrielle et je me suis trompé à cette question. Aide-moi à comprendre pourquoi.",
-    ...(question.context ? [`Texte :\n${question.context.text}`] : []),
-    `Question : ${question.question}\n${question.options.map((option) => `${option.letter}. ${option.text}`).join("\n")}`,
-    `Ma réponse : ${chosen ? `${chosen.letter}. ${chosen.text}` : "je n'ai pas su répondre"}\nBonne réponse : ${right?.letter}. ${right?.text}`,
-    `Corrigé du site : ${question.steps.join(" ")}`,
-    [
-      "Ce que je te demande :",
-      "1. Dis en deux phrases quel raisonnement a pu me conduire à ma réponse, et pourquoi il est faux.",
-      "2. Donne la règle à retenir.",
-      "3. Pose-moi ensuite une question du même type avec d'autres valeurs, et attends ma réponse avant de corriger.",
-      "Pas de calculatrice. Refais chaque calcul avant de l'écrire. Si le corrigé du site te semble faux, dis-le.",
-    ].join("\n"),
-  ].join("\n\n");
-}
-
 /** Correction d'un devoir rédigé sur papier, avec le barème et le corrigé du site. */
 export function homeworkPrompt(subjectTitle: string, title: string, text: string): string {
   return [

@@ -11,7 +11,7 @@ import SessionResult from "@/components/agent/SessionResult";
 
 type Step =
   | { name: "setup" }
-  | { name: "run"; blocks: SessionBlock[]; minutes: number }
+  | { name: "run"; blocks: SessionBlock[] }
   | { name: "result"; summary: SessionSummary };
 
 /** Agent de révision : il choisit le travail, fait passer la séance et retient les résultats. */
@@ -65,11 +65,10 @@ export default function AgentPage() {
       ) : !data ? (
         <p className="text-sm text-slate-500">Chargement…</p>
       ) : step.name === "setup" ? (
-        <SessionSetup data={data} onStart={(blocks, minutes) => go({ name: "run", blocks, minutes })} />
+        <SessionSetup data={data} onStart={(blocks) => go({ name: "run", blocks })} />
       ) : step.name === "run" ? (
         <SessionRun
           blocks={step.blocks}
-          minutes={step.minutes}
           onEnd={(summary) => go({ name: "result", summary })}
         />
       ) : (

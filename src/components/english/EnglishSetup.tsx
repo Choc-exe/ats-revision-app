@@ -20,7 +20,7 @@ const ALL = ENGLISH_PARTS.map((part) => part.id);
 
 interface EnglishSetupProps {
   data: EnglishData;
-  onStart: (blocks: SessionBlock[], minutes: number) => void;
+  onStart: (blocks: SessionBlock[]) => void;
 }
 
 export default function EnglishSetup({ data, onStart }: EnglishSetupProps) {
@@ -67,8 +67,7 @@ export default function EnglishSetup({ data, onStart }: EnglishSetupProps) {
     } catch {
       // Stockage bloqué : la séance démarre quand même.
     }
-    const { blocks, minutes } = buildEnglishSession(data, { parts, total, qcmShare });
-    onStart(blocks, minutes);
+    onStart(buildEnglishSession(data, { parts, total, qcmShare }));
   };
 
   const chip = (active: boolean) =>
@@ -120,7 +119,8 @@ export default function EnglishSetup({ data, onStart }: EnglishSetupProps) {
             value={qcmShare}
             onChange={(event) => setQcmShare(Number(event.target.value))}
             aria-valuetext={`${qcmShare} % de QCM, ${100 - qcmShare} % de cartes`}
-            className="w-full h-8 accent-blue-600 cursor-pointer"
+            style={{ "--range-progress": `${qcmShare}%` } as React.CSSProperties}
+            className="ats-range-slider w-full"
           />
           <div className="flex justify-between text-sm text-slate-700 dark:text-slate-300">
             <span>
