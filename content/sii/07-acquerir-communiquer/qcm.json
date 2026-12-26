@@ -1,6 +1,6 @@
 [
   {
-    "id": "qcm-sii-04-05",
+    "id": "qcm-sii-07-01",
     "difficulty": "Application directe",
     "question": "Dans la chaîne d'acquisition d'un capteur de pression délivrant une tension comprise entre $0\\text{ V}$ et $10\\text{ V}$ ($\\Delta U = 10\\text{ V}$), on souhaite que la résolution analogique (quantum $q$) du Convertisseur Analogique-Numérique (CAN) soit inférieure ou égale à $3{,}0\\text{ mV}$. Quel est le nombre minimal de bits $n$ que doit posséder ce CAN ?",
     "options": [

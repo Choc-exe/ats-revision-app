@@ -1,6 +1,6 @@
 [
   {
-    "id": "fc-sii-04-05",
+    "id": "fc-sii-07-01",
     "category": "Formule Critique",
     "front": "Dans une chaîne d'acquisition numérique, quelle est la condition du théorème de Shannon sur la fréquence d'échantillonnage $f_e$, et quelle est la résolution (quantum $q$) d'un CAN de $n$ bits sur une plage $\\Delta U$ ?",
     "back": "La fréquence d'échantillonnage doit être strictement supérieure au double de la fréquence maximale du signal utile. Un CAN de $n$ bits découpe la plage pleine échelle $\\Delta U$ en $2^n$ intervalles.",
