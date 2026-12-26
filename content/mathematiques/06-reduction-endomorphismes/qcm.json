@@ -403,23 +403,6 @@
     "trap": "La réponse [[A]] oublie de normer le vecteur : son carré vaut le double."
   },
   {
-    "id": "qcm-math-06-24",
-    "difficulty": "Calculatoire",
-    "question": "On applique le procédé de Gram-Schmidt à $u = (1, 1)$ puis $v = (1, 0)$. Quel est le deuxième vecteur obtenu ?",
-    "options": [
-      "$(0, 1)$",
-      "$\\left(\\dfrac{1}{2}, -\\dfrac{1}{2}\\right)$",
-      "$\\dfrac{1}{\\sqrt{2}}(1, -1)$",
-      "$(1, 0)$"
-    ],
-    "correct": 2,
-    "steps": [
-      "$e_1 = \\frac{1}{\\sqrt{2}}(1, 1)$ et $v - \\langle v, e_1\\rangle e_1 = (1, 0) - \\frac{1}{2}(1, 1) = \\left(\\frac{1}{2}, -\\frac{1}{2}\\right)$.",
-      "On norme : la longueur est $\\frac{1}{\\sqrt{2}}$."
-    ],
-    "trap": "La réponse [[B]] oublie la dernière étape, diviser par la norme."
-  },
-  {
     "id": "qcm-math-06-25",
     "difficulty": "Application directe",
     "question": "$\\det A = 5$ pour une matrice $3 \\times 3$. On échange deux lignes, puis on multiplie la troisième par $2$. Quel est le nouveau déterminant ?",

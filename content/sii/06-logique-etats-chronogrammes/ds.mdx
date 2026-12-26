@@ -44,6 +44,7 @@ Fonctionnement : la barrière est en bas. Un ticket valide la fait monter. Une f
    * Montée → Haut : `h`
    * Haut → Temporisation : front descendant de `p`
    * Temporisation → Descente : `after(2 s) [p = 0]`
+   * Temporisation → Haut : `p` (un autre véhicule arrive)
    * Descente → Bas : `b`
    * Descente → Montée : `p`
 3. On regroupe les cinq premiers états dans un **état composite** « Marche normale ». Une seule transition `u` part de son bord vers « Arrêt d'urgence ». Le retour se fait par `r [b = 1]` vers l'état Bas.

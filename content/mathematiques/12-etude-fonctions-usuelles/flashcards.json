@@ -87,12 +87,6 @@
     "tip": "$\\mathrm{ch}' = \\mathrm{sh}$ et $\\mathrm{sh}' = \\mathrm{ch}$. Le programme ne demande pas de connaître ces fonctions : le sujet redonne les définitions."
   },
   {
-    "id": "fc-math-12-13",
-    "category": "Méthode",
-    "front": "Comment étudie-t-on une branche infinie en $+\\infty$ ?",
-    "back": "On calcule $a = \\lim\\frac{f(x)}{x}$. Si $a$ est fini, on calcule $b = \\lim(f(x) - ax)$. Si $b$ est fini, la droite $y = ax + b$ est asymptote."
-  },
-  {
     "id": "fc-math-12-14",
     "category": "Formule Critique",
     "front": "Puissance quelconque",

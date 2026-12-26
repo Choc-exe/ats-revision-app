@@ -84,8 +84,7 @@
     "category": "Formule Critique",
     "front": "Solutions de $y'' - \\omega^2 y = 0$",
     "back": "Racines réelles opposées $\\pm\\omega$.",
-    "formula": "$y(x) = A\\,e^{\\omega x} + B\\,e^{-\\omega x}$",
-    "tip": "On peut aussi écrire $A'\\,\\mathrm{ch}(\\omega x) + B'\\,\\mathrm{sh}(\\omega x)$."
+    "formula": "$y(x) = A\\,e^{\\omega x} + B\\,e^{-\\omega x}$"
   },
   {
     "id": "fc-math-03-13",

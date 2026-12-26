@@ -49,7 +49,7 @@ Soit la courbe $\Gamma$ décrite par $M(t)$ de coordonnées $\big(x(t), y(t)\big
 2. **Réduction** : période, puis symétries.
 3. **Dérivées** $x'$ et $y'$, puis un **seul tableau** avec les variations de $x$ et de $y$.
 4. **Points remarquables** : tangente horizontale ($y' = 0$, $x' \neq 0$), verticale ($x' = 0$, $y' \neq 0$), points stationnaires.
-5. **Branches infinies** s'il y en a.
+5. **Asymptotes** verticales et horizontales s'il y en a.
 6. **Tracé**, en complétant avec les symétries.
 </CriticalFormula>
 
@@ -64,10 +64,10 @@ Soit la courbe $\Gamma$ décrite par $M(t)$ de coordonnées $\big(x(t), y(t)\big
 
 La même lecture marche avec $\pi - t$, $t + \pi$ ou $\frac{\pi}{2} - t$.
 
-### Branches infinies en $t_0$ (ou en $\pm\infty$)
+### Asymptotes en $t_0$ (ou en $\pm\infty$)
 * $x \to a$ et $y \to \pm\infty$ : asymptote verticale $x = a$.
 * $x \to \pm\infty$ et $y \to b$ : asymptote horizontale $y = b$.
-* $x$ et $y \to \pm\infty$ : on cherche $a = \lim\frac{y}{x}$, puis $b = \lim(y - ax)$.
+* $x$ et $y \to \pm\infty$ : l'étude de cette branche est **hors programme**.
 
 ---
 
@@ -87,12 +87,15 @@ $x'(t_0) = y'(t_0) = 0$ ne veut pas dire qu'il n'y a pas de tangente, ni que la 
 ### Tracer une courbe avec Python
 
 ```python
-import numpy as np
+import math
 import matplotlib.pyplot as plt
 
-t = np.linspace(0, 4 * np.pi, 500)
-x = t - np.sin(t)
-y = 1 - np.cos(t)
+x = []
+y = []
+for i in range(0, 501):
+    t = 4 * math.pi * i / 500
+    x.append(t - math.sin(t))
+    y.append(1 - math.cos(t))
 
 plt.plot(x, y)
 plt.axis("equal")

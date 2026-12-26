@@ -96,3 +96,10 @@ Le programme officiel exige la maîtrise des 5 transmetteurs homocinétiques sui
 * **Train d'engrenages simple à axes parallèles** ($k$ contacts extérieurs entre roues dentées de nombres de dents $Z_i$) :
 $$r = \frac{\omega_{\text{sortie}}}{\omega_{\text{entrée}}} = (-1)^k\,\frac{\prod Z_{\text{menantes}}}{\prod Z_{\text{menées}}}$$
 </CriticalFormula>
+
+### Loi de vitesse en trapèze
+Un axe motorisé accélère pendant $t_a$, avance à vitesse constante $V$, puis freine pendant $t_a$. La distance parcourue est l'**aire sous la courbe de vitesse**. Pour une durée totale $T$ :
+
+$$d = V\,(T - t_a) \quad ; \quad a = \frac{V}{t_a}$$
+
+L'accélération et le freinage prennent ensemble la distance $V\,t_a$. Si $d < V\,t_a$, la vitesse $V$ n'est jamais atteinte : la loi devient un **triangle**, avec $d = \frac{V_{\max}\,T}{2}$.

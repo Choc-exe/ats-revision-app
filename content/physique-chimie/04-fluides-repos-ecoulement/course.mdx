@@ -45,31 +45,35 @@ $$\vec{\Pi}_A = -\rho_{\text{fluide}}\,V_{\text{imm}}\,\vec{g}$$
 Dans une atmosphère **isotherme** de gaz parfait, $\rho = \frac{MP}{RT}$ et $\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g$ donnent $P(z) = P_0\,e^{-z/H}$ avec $H = \frac{RT}{Mg}$. Si la température baisse avec l'altitude, la **méthode d'Euler** donne la réponse sans calcul de primitive.
 
 ```python
-import numpy as np
+import math
 import matplotlib.pyplot as plt
 
-R, M, g = 8.314, 0.029, 9.81
-P0, T0 = 101325, 288       # au niveau de la mer
+R = 8.314
+M = 0.029
+g = 9.81
+P0 = 101325                # au niveau de la mer
+T0 = 288
 k = 6.5e-3                 # la température perd 6,5 K par km
 dz = 10                    # pas en mètres
 
-z = np.arange(0, 10001, dz)
-P = np.zeros(len(z))
-P[0] = P0
-for i in range(len(z) - 1):
+z = [0]
+P = [P0]
+isotherme = [P0]
+for i in range(0, 1000):
     T = T0 - k * z[i]
     rho = M * P[i] / (R * T)
-    P[i + 1] = P[i] - rho * g * dz      # dP = -rho g dz
+    P.append(P[i] - rho * g * dz)       # dP = -rho g dz
+    z.append(z[i] + dz)
+    isotherme.append(P0 * math.exp(-M * g * z[i + 1] / (R * T0)))
 
-isotherme = P0 * np.exp(-M * g * z / (R * T0))
 print("Pression à 5 km  :", round(P[500] / 100), "hPa")
-print("Pression à 10 km :", round(P[-1] / 100), "hPa")
-print("Modèle isotherme :", round(isotherme[-1] / 100), "hPa à 10 km")
+print("Pression à 10 km :", round(P[1000] / 100), "hPa")
+print("Modèle isotherme :", round(isotherme[1000] / 100), "hPa à 10 km")
 
-plt.plot(z / 1000, P / 100, label="Euler, T variable")
-plt.plot(z / 1000, isotherme / 100, "--", label="isotherme")
-plt.xlabel("z (km)")
-plt.ylabel("P (hPa)")
+plt.plot(z, P, label="Euler, T variable")
+plt.plot(z, isotherme, "--", label="isotherme")
+plt.xlabel("z (m)")
+plt.ylabel("P (Pa)")
 plt.legend()
 plt.show()
 ```

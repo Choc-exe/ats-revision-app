@@ -1,13 +1,13 @@
-# Fonctions de plusieurs variables (Dérivées partielles, Gradient, Extremums)
+# Fonctions de plusieurs variables
 
-## 1. Dérivées partielles premières, Différentielle et Gradient
+## 1. Dérivées partielles premières et gradient
 
 Soit $f : U \subset \mathbb{R}^2 \to \mathbb{R}$ définie sur un ouvert $U$ du plan. Les **dérivées partielles d'ordre 1** de $f$ au point $(x_0, y_0) \in U$ s'obtiennent en dérivant par rapport à l'une des variables tout en maintenant l'autre constante :
 
 $$\frac{\partial f}{\partial x}(x_0, y_0) = \lim_{h\to 0} \frac{f(x_0 + h, y_0) - f(x_0, y_0)}{h} \quad ; \quad \frac{\partial f}{\partial y}(x_0, y_0) = \lim_{k\to 0} \frac{f(x_0, y_0 + k) - f(x_0, y_0)}{k}$$
 
-<CriticalFormula title="À connaître absolument — Vecteur Gradient, Différentielle totale et Plan tangent">
-Si $f$ est de classe $\mathcal{C}^1$ sur $U$, on définit son **vecteur gradient** et sa **différentielle $\mathrm{d}f$** (utilisée en thermodynamique et en calcul d'incertitudes) par :
+<CriticalFormula title="À connaître absolument — Gradient et plan tangent">
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$, on définit son **vecteur gradient**. En physique, on écrit aussi la petite variation $\mathrm{d}f$ :
 
 $$\overrightarrow{\text{grad}}\,f(x, y) = \nabla f(x, y) = \begin{pmatrix} \dfrac{\partial f}{\partial x}(x, y) \\[8pt] \dfrac{\partial f}{\partial y}(x, y) \end{pmatrix} \quad \text{et} \quad \mathrm{d}f = \frac{\partial f}{\partial x}\,\mathrm{d}x + \frac{\partial f}{\partial y}\,\mathrm{d}y$$
 
@@ -37,11 +37,11 @@ $$\overrightarrow{\text{grad}}\,f = \frac{\partial g}{\partial r}\,\vec{u}_r + \
 
 ---
 
-## 2. Dérivées partielles secondes, Théorème de Schwarz et Matrice Hessienne
+## 2. Dérivées partielles secondes et théorème de Schwarz
 
-Si $f$ est de classe $\mathcal{C}^2$ sur l'ouvert $U$, elle admet quatre dérivées partielles d'ordre 2, regroupées dans la **matrice hessienne** $H_f(x, y)$ :
+Si $f$ est de classe $\mathcal{C}^2$ sur l'ouvert $U$, elle admet quatre dérivées partielles d'ordre 2. On note :
 
-$$H_f(x, y) = \begin{pmatrix} \dfrac{\partial^2 f}{\partial x^2} & \dfrac{\partial^2 f}{\partial x \partial y} \\[10pt] \dfrac{\partial^2 f}{\partial y \partial x} & \dfrac{\partial^2 f}{\partial y^2} \end{pmatrix} = \begin{pmatrix} r & s \\ s & t \end{pmatrix}$$
+$$r = \frac{\partial^2 f}{\partial x^2} \quad ; \quad s = \frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x} \quad ; \quad t = \frac{\partial^2 f}{\partial y^2}$$
 
 <CriticalFormula title="À connaître absolument — Théorème de Schwarz">
 * **Théorème de Schwarz :** Pour toute fonction $f$ de classe $\mathcal{C}^2$ sur un ouvert $U$, l'ordre de dérivation partielle croisée n'a pas d'importance :
@@ -67,7 +67,7 @@ $$\nabla f(x_0, y_0) = \vec{0} \iff \begin{cases} \dfrac{\partial f}{\partial x}
 
 Condition nécessaire : sur un **ouvert**, tout extremum local d'une fonction de classe $\mathcal{C}^1$ est nécessairement un point critique. Pour déterminer la nature d'un point critique $(x_0, y_0)$, on utilise les **notations de Monge** en $(x_0, y_0)$ :
 
-$$r = \frac{\partial^2 f}{\partial x^2}(x_0, y_0) \quad ; \quad s = \frac{\partial^2 f}{\partial x \partial y}(x_0, y_0) \quad ; \quad t = \frac{\partial^2 f}{\partial y^2}(x_0, y_0) \quad \text{et} \quad \det H_f = r\,t - s^2$$
+$$r = \frac{\partial^2 f}{\partial x^2}(x_0, y_0) \quad ; \quad s = \frac{\partial^2 f}{\partial x \partial y}(x_0, y_0) \quad ; \quad t = \frac{\partial^2 f}{\partial y^2}(x_0, y_0)$$
 
 <CriticalFormula title="À connaître absolument — Condition suffisante d'ordre 2 (Critère rt - s² de Monge)">
 En un point critique $(x_0, y_0)$ d'une fonction de classe $\mathcal{C}^2$ sur un ouvert $U$ :

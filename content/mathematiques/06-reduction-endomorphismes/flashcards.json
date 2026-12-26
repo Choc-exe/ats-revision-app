@@ -88,12 +88,6 @@
     "back": "$A = PDP^{-1}$ donne $A^n = PD^nP^{-1}$, et $D^n$ s'obtient en élevant les termes diagonaux à la puissance $n$."
   },
   {
-    "id": "fc-math-06-13",
-    "category": "Méthode",
-    "front": "Procédé de Gram-Schmidt pour deux vecteurs $u$ et $v$",
-    "back": "On garde $e_1 = \\frac{u}{\\|u\\|}$, puis on retire à $v$ son projeté : $v' = v - \\langle v, e_1\\rangle e_1$. Enfin $e_2 = \\frac{v'}{\\|v'\\|}$."
-  },
-  {
     "id": "fc-math-06-14",
     "category": "Formule Critique",
     "front": "Inégalité de Cauchy-Schwarz",

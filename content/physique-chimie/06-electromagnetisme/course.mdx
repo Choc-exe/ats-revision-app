@@ -42,23 +42,37 @@ $$C = \frac{\varepsilon_0\,S}{e} \quad (\text{ou } C = \frac{\varepsilon_0\,\var
 La **densité volumique d'énergie électrostatique** stockée dans le champ électrique vaut **$w_e = \frac{1}{2}\varepsilon_0\,E^2$**.
 
 ### Carte de champ avec Python
-Ce programme trace les lignes de champ de deux charges opposées (doublet).
+Ce programme trace les lignes de champ de deux charges opposées. Il part du voisinage de la charge $+$ et avance par petits pas dans la direction de $\vec{E}$, comme la méthode d'Euler.
 
 ```python
-import numpy as np
+import math
 import matplotlib.pyplot as plt
 
-x, y = np.meshgrid(np.linspace(-3, 3, 120), np.linspace(-2, 2, 80))
-Ex, Ey = np.zeros(x.shape), np.zeros(x.shape)
+def champ(x, y):
+    # charge + en (-1, 0) et charge - en (1, 0), unité arbitraire
+    r1 = math.sqrt((x + 1) ** 2 + y ** 2)
+    r2 = math.sqrt((x - 1) ** 2 + y ** 2)
+    Ex = (x + 1) / r1 ** 3 - (x - 1) / r2 ** 3
+    Ey = y / r1 ** 3 - y / r2 ** 3
+    return Ex, Ey
 
-for q, xq in [(1, -1), (-1, 1)]:          # charge +q à gauche, -q à droite
-    r3 = ((x - xq)**2 + y**2 + 1e-3)**1.5
-    Ex += q * (x - xq) / r3               # E = q r / r^3 (unité arbitraire)
-    Ey += q * y / r3
+h = 0.02                                     # longueur d'un pas
+for k in range(0, 16):
+    angle = 2 * math.pi * (k + 0.5) / 16     # départ autour de la charge +
+    x = [-1 + 0.1 * math.cos(angle)]
+    y = [0.1 * math.sin(angle)]
+    i = 0
+    # on s'arrête au bord du dessin ou à l'arrivée sur la charge -
+    while abs(x[i]) < 3 and abs(y[i]) < 2 and (x[i] - 1) ** 2 + y[i] ** 2 > 0.01:
+        Ex, Ey = champ(x[i], y[i])
+        E = math.sqrt(Ex ** 2 + Ey ** 2)
+        x.append(x[i] + h * Ex / E)
+        y.append(y[i] + h * Ey / E)
+        i = i + 1
+    plt.plot(x, y, "b")
 
-plt.streamplot(x, y, Ex, Ey, density=1.2, linewidth=0.8)
-plt.plot(-1, 0, "ro")
-plt.plot(1, 0, "bo")
+plt.plot([-1], [0], "ro")
+plt.plot([1], [0], "ko")
 plt.axis("equal")
 plt.title("Lignes de champ : du + vers le -")
 plt.show()
@@ -112,7 +126,7 @@ L'amplitude de $e$ est proportionnelle à celle de $i$ : $E_m = M\,\omega\,I_m$.
 ## 4. Lois de l'induction et Couplage électromécanique
 
 ### Loi de Faraday, Loi de Lenz et Auto-induction
-Soit un circuit filiforme fermé orienté $\mathcal{C}$ délimitant une surface $S$ (normale $\vec{n}$ liée au sens du contour par la règle de la main droite). Le flux magnétique à travers le circuit vaut $\Phi = \iint_S \vec{B}\cdot\vec{n}\,\mathrm{d}S$ (soit $\Phi = \vec{B}\cdot\vec{S} = B\,S\cos\theta$ si $\vec{B}$ est uniforme et plan).
+Soit un circuit filiforme fermé orienté $\mathcal{C}$ délimitant une surface $S$ (normale $\vec{n}$ liée au sens du contour par la règle de la main droite). Le flux magnétique à travers le circuit vaut $\Phi = \iint_S \vec{B}\cdot\vec{n}\,\mathrm{d}S$ (soit $\Phi = \vec{B}\cdot\vec{S} = B\,S\cos\theta$ si $\vec{B}$ est uniforme et le circuit plan).
 
 <CriticalFormula title="Loi de Faraday et Loi de modération de Lenz">
 * **Loi de Faraday** : Toute variation temporelle du flux magnétique $\Phi(t)$ à travers un circuit fermé y fait apparaître une **force électromotrice (f.é.m.) induite $e(t)$** (orientée dans le sens choisi pour le contour) donnée par :

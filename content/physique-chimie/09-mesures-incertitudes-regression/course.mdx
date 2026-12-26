@@ -48,19 +48,30 @@ $$u(G) = \sqrt{\left(\frac{\partial f}{\partial X}\right)^2 u(X)^2 + \left(\frac
 Quand la formule est compliquée, on **simule** la mesure : on tire au hasard un grand nombre de valeurs de chaque grandeur, on calcule le résultat à chaque tirage, puis on prend la moyenne et l'écart-type.
 
 ```python
-import numpy as np
+import math
+import random
 
 N = 100000
-rng = np.random.default_rng()
+g = []
+for i in range(0, N):
+    # L : tolérance de 3,5 mm, loi uniforme
+    L = 1.000 + random.uniform(-0.0035, 0.0035)
+    # T : incertitude-type de 0,012 s, loi normale
+    T = random.gauss(2.000, 0.012)
+    g.append(4 * math.pi ** 2 * L / T ** 2)
 
-# L : tolérance de 3,5 mm, loi uniforme. T : incertitude-type de 0,012 s, loi normale.
-L = 1.000 + rng.uniform(-0.0035, 0.0035, N)
-T = rng.normal(2.000, 0.012, N)
+somme = 0
+for val in g:
+    somme = somme + val
+moyenne = somme / N
 
-g = 4 * np.pi**2 * L / T**2
+carres = 0
+for val in g:
+    carres = carres + (val - moyenne) ** 2
+u = math.sqrt(carres / (N - 1))
 
-print("g    =", round(np.mean(g), 2), "m/s2")
-print("u(g) =", round(np.std(g, ddof=1), 2), "m/s2")
+print("g    =", round(moyenne, 2), "m/s2")
+print("u(g) =", round(u, 2), "m/s2")
 ```
 
 On retrouve $g = 9{,}87\ \text{m}\cdot\text{s}^{-2}$ et $u(g) = 0{,}12\ \text{m}\cdot\text{s}^{-2}$, comme avec la formule de propagation.

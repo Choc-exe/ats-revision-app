@@ -165,6 +165,7 @@ const REMOVED = [
   "qcm-info-01-06",
   "qcm-info-01-07",
   "qcm-info-01-08",
+  "fc-math-11-25", "fc-math-06-13", "fc-math-12-13", "qcm-math-06-24",
 ];
 function withoutRemoved<T>(records: Record<string, T>): Record<string, T> {
   for (const id of REMOVED) delete records[id];

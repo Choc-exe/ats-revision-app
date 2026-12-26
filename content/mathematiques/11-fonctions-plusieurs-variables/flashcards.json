@@ -157,14 +157,6 @@
     "formula": "$f(x, y) = g(y)$"
   },
   {
-    "id": "fc-math-11-25",
-    "category": "Définition",
-    "front": "Matrice hessienne",
-    "back": "Elle range les dérivées secondes. Son déterminant est $rt - s^2$.",
-    "formula": "$H = \\begin{pmatrix} r & s \\\\ s & t \\end{pmatrix}$",
-    "tip": "Deux valeurs propres positives : minimum. Deux négatives : maximum. Signes contraires : point col."
-  },
-  {
     "id": "fc-math-11-26",
     "category": "Piège Classique",
     "front": "Que garde-t-on constant dans $\\frac{\\partial f}{\\partial r}$ ?",

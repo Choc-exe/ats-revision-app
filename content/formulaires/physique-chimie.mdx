@@ -1,7 +1,7 @@
 ## Mécanique
 
 * $m\vec{a} = \sum\vec{F}$ ; $\Delta E_c = \sum W$ ; $\dfrac{\mathrm{d}E_m}{\mathrm{d}t} = P_{nc}$ ; $P = \vec{F}\cdot\vec{v}$
-* Mouvement circulaire : $\vec{a} = -\dfrac{v^2}{R}\vec{e}_r + \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_\theta$
+* Mouvement circulaire de rayon $R$ : $v = R\omega$
 * Ressort : $\vec{F} = -k(\ell - \ell_0)\vec{u}$, $E_p = \dfrac{1}{2}k(\ell - \ell_0)^2$
 * Oscillateur : $\ddot{x} + \dfrac{\omega_0}{Q}\dot{x} + \omega_0^2x = 0$, $\omega_0 = \sqrt{\dfrac{k}{m}}$ ; oscillations si $Q > \dfrac{1}{2}$
 
@@ -25,12 +25,12 @@
 
 * $\dfrac{\mathrm{d}p}{\mathrm{d}z} = -\rho g$ (axe vers le haut) ; Archimède : poids du fluide déplacé, vers le haut
 * $D_v = Sv$ ; $D_m = \rho D_v$ ; Bernoulli : $p + \dfrac{1}{2}\rho v^2 + \rho gz = \text{cte}$
-* Avec machine et pertes : $\Delta\left(\dfrac{p}{\rho} + \dfrac{v^2}{2} + gz\right) = \dfrac{P_u}{D_m} - w_{pertes}$ ; $\mathrm{Re} = \dfrac{\rho vD}{\eta}$
+* Avec machine et pertes : $\Delta\left(\dfrac{p}{\rho} + \dfrac{v^2}{2} + gz\right) = \dfrac{P_u}{D_m} - w_{pertes}$
 
 ## Transferts thermiques
 
 * Fourier : $\vec{j} = -\lambda\,\overrightarrow{\mathrm{grad}}\,T$ ; $R_{th} = \dfrac{e}{\lambda S}$ ; surface : $\Phi = hS(T_p - T_f)$, $R = \dfrac{1}{hS}$
-* $\rho c\dfrac{\partial T}{\partial t} = \lambda\dfrac{\partial^2T}{\partial x^2}$ ; durée $\approx \dfrac{L^2}{D}$, $D = \dfrac{\lambda}{\rho c}$
+* Régime quasi stationnaire : $\tau = R_{th}C$, $T(t) = T_{ext} + (T_0 - T_{ext})\,\mathrm{e}^{-t/\tau}$
 * Rayonnement : $\varphi = \sigma T^4$ ; Wien : $\lambda_{max}T \approx 2{,}9 \times 10^{-3}\ \mathrm{m \cdot K}$
 
 ## Électromagnétisme
@@ -42,11 +42,11 @@
 ## Ondes
 
 * $\dfrac{\partial^2y}{\partial x^2} = \dfrac{1}{c^2}\dfrac{\partial^2y}{\partial t^2}$ ; $\lambda = cT = \dfrac{c}{f}$ ; $\omega = kc$ ; corde : $c = \sqrt{\dfrac{T}{\mu}}$
-* Corde fixée aux deux bouts : $f_n = \dfrac{nc}{2L}$ ; niveau sonore : $L = 10\log\dfrac{I}{I_0}$
+* Corde fixée aux deux bouts : $f_n = \dfrac{nc}{2L}$ ; Poynting : $\langle\Pi\rangle = \dfrac{E_0^2}{2\mu_0c}$, $E = cB$
 
 ## Chimie et mesures
 
 * $n = \dfrac{m}{M}$ ; $C = \dfrac{n}{V}$ ; gaz parfait : $n = \dfrac{PV}{RT}$
-* $\Delta_rH° = \sum\nu_i\,\Delta_fH°_i$ ; $\Delta_rH° < 0$ : exothermique
+* Combustion : $Q = m\,\text{PCI}$ ; avancement maximal : plus petit des $\dfrac{n_0}{\nu}$
 * Type A : $u = \dfrac{s}{\sqrt{N}}$ ; type B : $u = \dfrac{a}{\sqrt{3}}$ ; $z = \dfrac{\vert x_1 - x_2\vert}{\sqrt{u_1^2 + u_2^2}} \le 2$ : compatible
 * Produit ou quotient : $\dfrac{u(y)}{y} = \sqrt{\left(\dfrac{u(a)}{a}\right)^2 + \left(\dfrac{u(b)}{b}\right)^2}$

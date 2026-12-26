@@ -8,7 +8,7 @@ description: "Forme algébrique, trigonométrique et exponentielle, formules d'E
 
 # Nombres complexes et trigonométrie
 
-Ce chapitre consolide et approfondit les acquis de BTS/BUT autour de trois axes majeurs : la résolution d'équations algébriques dans $\mathbb{C}$ (second degré, racines $n$-ièmes), l'exponentielle complexe appliquée à la trigonométrie, et l'interprétation géométrique des transformations du plan.
+Ce chapitre consolide et approfondit les acquis de BTS/BUT autour de trois axes majeurs : la résolution d'équations algébriques dans $\mathbb{C}$ (second degré, racines $n$-ièmes), l'exponentielle complexe appliquée à la trigonométrie, et la lecture géométrique du module et de l'argument.
 
 ---
 
@@ -99,15 +99,14 @@ $$z_k = \sqrt[n]{r}\,e^{i\left(\frac{\alpha}{n} + \frac{2k\pi}{n}\right)} \quad 
 
 ---
 
-## 5. Transformations affines du plan complexe
+## 5. Lire géométriquement $z + b$, $\bar{z}$ et $az$
 
-<WarningBox title="Transformations géométriques au programme">
-Vous devez savoir identifier immédiatement l'interprétation géométrique des trois transformations suivantes du plan complexe ($a, b \in \mathbb{C}$) :
+Le module et l'argument suffisent pour comprendre l'effet d'une opération sur l'affixe d'un point $M$ (avec $b \in \mathbb{C}$ et $a = |a|e^{i\theta} \neq 0$) :
+
+* **$z + b$** : le point se déplace du vecteur d'affixe $b$.
+* **$\bar{z}$** : on obtient le symétrique de $M$ par rapport à l'axe réel $(Ox)$.
+* **$az$** : la distance à $O$ est multipliée par $|a|$ et l'argument augmente de $\theta$. Par exemple, multiplier par $i$ fait tourner $M$ de $\frac{\pi}{2}$ autour de $O$ ; multiplier par $2$ double la distance $OM$.
+
+<WarningBox title="Ce que demande le programme">
+Il faut savoir lire $|z - a|$ comme une **distance** et un argument comme un **angle**. L'étude générale des transformations $z \mapsto az + b$ n'est pas au programme : un sujet qui les utilise redonne ce qu'il faut.
 </WarningBox>
-
-* **$z \mapsto z + b$** : **Translation** de vecteur d'affixe $b$.
-* **$z \mapsto \bar{z}$** : **Symétrie orthogonale** par rapport à l'axe réel $(Ox)$.
-* **$z \mapsto a z$** (avec $a = |a|e^{i\theta} \in \mathbb{C}^*$) :
-  * Si $a \in \mathbb{R}^*$, c'est une **homothétie** de centre $O$ et de rapport $a$.
-  * Si $|a| = 1$ ($a = e^{i\theta}$), c'est une **rotation** de centre $O$ et d'angle $\theta$.
-  * Dans le cas général, c'est la composée commutative d'une homothétie de centre $O$ de rapport $|a|$ et d'une rotation de centre $O$ d'angle $\arg(a)$ (similitude directe de centre $O$).

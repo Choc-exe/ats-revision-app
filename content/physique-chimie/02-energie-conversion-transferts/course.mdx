@@ -144,31 +144,41 @@ Avec $a = 9$ et $\gamma = 1{,}4$ : $\eta \approx 0{,}58$. Le rendement réel est
 Ce programme trace le cycle de Beau de Rochas et calcule son rendement à partir de l'aire du cycle.
 
 ```python
-import numpy as np
 import matplotlib.pyplot as plt
 
-gamma, a = 1.4, 9          # rapport des capacités, taux de compression
-P1, V1 = 1e5, 5e-4         # état 1 : 1 bar, 0,5 L
+gamma = 1.4                # rapport des capacités
+a = 9                      # taux de compression
+P1 = 1e5                   # état 1 : 1 bar, 0,5 L
+V1 = 5e-4
 V2 = V1 / a
-P2 = P1 * a**gamma
+P2 = P1 * a ** gamma
 P3 = 3 * P2                # combustion à volume constant
 
-V = np.linspace(V2, V1, 500)
-comp = P1 * (V1 / V)**gamma       # compression 1-2
-det = P3 * (V2 / V)**gamma        # détente 3-4
+n = 500
+V = []
+comp = []                  # compression 1-2
+det = []                   # détente 3-4
+for i in range(0, n + 1):
+    v = V2 + i * (V1 - V2) / n
+    V.append(v)
+    comp.append(P1 * (V1 / v) ** gamma)
+    det.append(P3 * (V2 / v) ** gamma)
 
 # Travail fourni : aire entre les deux courbes (méthode des trapèzes)
-ecart = det - comp
-travail = np.sum((ecart[1:] + ecart[:-1]) / 2 * np.diff(V))
+travail = 0
+for i in range(0, n):
+    ecart = det[i] - comp[i]
+    ecart_suiv = det[i + 1] - comp[i + 1]
+    travail = travail + (V[i + 1] - V[i]) * (ecart + ecart_suiv) / 2
 chaleur = V2 * (P3 - P2) / (gamma - 1)      # Q23 = Cv (T3 - T2)
 
 print("Rendement du programme :", round(travail / chaleur, 3))
-print("Rendement théorique    :", round(1 - 1 / a**(gamma - 1), 3))
+print("Rendement théorique    :", round(1 - 1 / a ** (gamma - 1), 3))
 
-plt.plot(V * 1e3, comp / 1e5, label="compression")
-plt.plot(V * 1e3, det / 1e5, label="détente")
-plt.xlabel("V (L)")
-plt.ylabel("P (bar)")
+plt.plot(V, comp, label="compression")
+plt.plot(V, det, label="détente")
+plt.xlabel("V (m3)")
+plt.ylabel("P (Pa)")
 plt.legend()
 plt.show()
 ```

@@ -55,16 +55,27 @@ On mesure les côtés d'un rectangle : $a = 20{,}0\ \text{cm}$ et $b = 10{,}0\ \
 2. On tire $a$ et $b$ au hasard, on calcule l'aire à chaque fois et on prend l'écart-type :
 
 ```python
-import numpy as np
+import math
+import random
 
-rng = np.random.default_rng()
 N = 100000
-a = rng.normal(20.0, 0.1, N)
-b = rng.normal(10.0, 0.1, N)
-S = a * b
+S = []
+for i in range(0, N):
+    a = random.gauss(20.0, 0.1)
+    b = random.gauss(10.0, 0.1)
+    S.append(a * b)
 
-print("S    =", round(np.mean(S), 1), "cm2")
-print("u(S) =", round(np.std(S, ddof=1), 1), "cm2")
+somme = 0
+for val in S:
+    somme = somme + val
+moyenne = somme / N
+
+carres = 0
+for val in S:
+    carres = carres + (val - moyenne) ** 2
+
+print("S    =", round(moyenne, 1), "cm2")
+print("u(S) =", round(math.sqrt(carres / (N - 1)), 1), "cm2")
 ```
 
 </DsSolution>

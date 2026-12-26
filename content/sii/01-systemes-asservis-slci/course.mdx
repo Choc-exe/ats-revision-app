@@ -89,7 +89,7 @@ Dans le cas particulier d'un **retour unitaire** ($B(p) = 1$), on obtient **$H_{
 ## 4. Modèles de comportement d'ordre 1 et d'ordre 2
 
 <WarningBox title="Limites du programme officiel sur la réponse temporelle">
-Le calcul explicite des transformées de Laplace inverses est **hors programme**. Vous devez uniquement connaître l'expression analytique de la réponse indicielle d'un système du **premier ordre**, ainsi que l'allure graphique des réponses indicielles des systèmes du **premier et du second ordre**.
+Le calcul explicite des transformées de Laplace inverses est **hors programme**. Il faut seulement connaître l'expression analytique de la réponse indicielle d'un système du **premier ordre**, ainsi que l'allure graphique des réponses indicielles des systèmes du **premier et du second ordre**.
 </WarningBox>
 
 ### Système fondamental du premier ordre
@@ -101,7 +101,7 @@ Soumis à un échelon d'amplitude $E_0$, la réponse temporelle $s(t)$ (pour $t 
 $$s(t) = K\,E_0\left(1 - e^{-\frac{t}{\tau}}\right)$$
 * Valeur finale asymptotique : $s_\infty = K\,E_0$.
 * Pente de la tangente à l'origine ($t = 0^+$) : $\dot{s}(0^+) = \frac{K\,E_0}{\tau}$ (la tangente coupe l'asymptote $s_\infty$ en $t = \tau$).
-* À $t = \tau$, la sortie atteint **$63\,\%$** de sa valeur finale ; le **temps de réponse à $5\,\%$** vaut exactement **$t_{r5\%} \approx 3\,\tau$**.
+* À $t = \tau$, la sortie atteint **$63\,\%$** de sa valeur finale ; le **temps de réponse à $5\,\%$** vaut **$t_{r5\%} \approx 3\,\tau$**.
 </CriticalFormula>
 
 ### Système fondamental du second ordre
@@ -129,7 +129,7 @@ Le cahier des charges d'un système asservi évalue trois grandes familles d'exi
 
 ### A. La Stabilité
 * **Critère algébrique (domaine de Laplace)** : Un SLCI est stable si et seulement si **tous les pôles de sa FTBF sont à partie réelle strictement négative** ($\text{Re}(p_i) < 0$). Pour un système d'ordre 1 ou d'ordre 2, cela équivaut à ce que tous les coefficients du dénominateur de la FTBF soient strictement de même signe (le critère de Routh pour les ordres $\ge 3$ est hors programme).
-* **Amortissement et Marges de stabilité** : En temporel, le degré de stabilité se mesure par la limitation du premier dépassement relatif $D_1\%$ (pour $\xi \approx 0{,}7$, $D_1\% \approx 4{,}3\%$). En fréquentiel sur le diagramme de Bode de la FTBO, il se caractérise par la **marge de phase $M_\varphi$** (souvent exigée $> 45^\circ$) et la **marge de gain $M_G$**.
+* **Amortissement et Marges de stabilité** : En temporel, le degré de stabilité se mesure par la limitation du premier dépassement relatif $D_1\%$ (pour $\xi \approx 0{,}7$, $D_1\% \approx 5\%$). En fréquentiel sur le diagramme de Bode de la FTBO, il se caractérise par la **marge de phase $M_\varphi$** (souvent exigée $> 45^\circ$) et la **marge de gain $M_G$**.
 
 ### B. La Précision (en régime permanent)
 La précision en poursuite se quantifie par l'**écart statique** $\varepsilon_\infty = \lim_{t \to +\infty} \varepsilon(t)$ (ou erreur en régime permanent) en réponse à une entrée canonique.
