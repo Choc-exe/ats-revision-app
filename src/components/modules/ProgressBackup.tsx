@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Download, Upload, WifiOff } from "lucide-react";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
-import { exportProgress, importProgress } from "@/lib/srs-storage";
+import { exportProgress, importProgress, PROGRESS_CHANGED } from "@/lib/srs-storage";
+import { useAccount } from "@/components/home/useAccount";
 
 const button =
   "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-blue-500 disabled:opacity-50 cursor-pointer";
@@ -30,6 +31,7 @@ const TOOL_PAGES = [
 /** Sauvegarde de la progression dans un fichier, et téléchargement du site pour réviser sans connexion. */
 export default function ProgressBackup({ onImported }: { onImported: () => void }) {
   const input = useRef<HTMLInputElement>(null);
+  const { account } = useAccount();
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
   const [offline, setOffline] = useState<string | null>(null);
   const [canDownload, setCanDownload] = useState(false);
@@ -67,6 +69,7 @@ export default function ProgressBackup({ onImported }: { onImported: () => void 
       const { cards, mistakes } = importProgress(await file.text());
       setMessage({ text: `Progression ajoutée : ${cards} cartes et ${mistakes} erreurs.` });
       onImported();
+      window.dispatchEvent(new Event(PROGRESS_CHANGED));
     } catch (error) {
       setMessage({ text: (error as Error).message, error: true });
     }
@@ -91,8 +94,9 @@ export default function ProgressBackup({ onImported }: { onImported: () => void 
     <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-3">
       <h2 className="text-base font-bold text-slate-900 dark:text-white">Sauvegarde et hors ligne</h2>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        Ta progression reste dans ce navigateur. Safari l&apos;efface si tu l&apos;utilises 7 jours sans ouvrir ce site :
-        enregistre un fichier de temps en temps.
+        {account
+          ? `Ta progression est dans ce navigateur et sur ton compte ${account.name}. Le fichier sert de copie de secours.`
+          : "Ta progression reste dans ce navigateur. Safari l'efface si tu l'utilises 7 jours sans ouvrir ce site : enregistre un fichier de temps en temps."}
       </p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={save} className={button}>

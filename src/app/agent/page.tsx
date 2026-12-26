@@ -3,7 +3,14 @@
 import React, { useCallback, useEffect, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
 import type { AgentData, SessionBlock } from "@/lib/agent";
-import { getChapterResults, getDsRecords, getLaterChapters, getMistakesBook, getSrsRecords } from "@/lib/srs-storage";
+import {
+  getChapterResults,
+  getDsRecords,
+  getLaterChapters,
+  getMistakesBook,
+  getSrsRecords,
+  PROGRESS_MERGED,
+} from "@/lib/srs-storage";
 import { getProfile, onProfileChange } from "@/lib/profile";
 import SessionSetup from "@/components/agent/SessionSetup";
 import SessionRun, { type SessionSummary } from "@/components/agent/SessionRun";
@@ -43,6 +50,11 @@ export default function AgentPage() {
   useEffect(refresh, [refresh]);
   // Un nouveau profil change aussitôt la séance proposée.
   useEffect(() => onProfileChange(refresh), [refresh]);
+  // De même quand la progression d'un autre appareil arrive.
+  useEffect(() => {
+    window.addEventListener(PROGRESS_MERGED, refresh);
+    return () => window.removeEventListener(PROGRESS_MERGED, refresh);
+  }, [refresh]);
 
   const go = (next: Step) => {
     if (next.name !== "run") refresh();

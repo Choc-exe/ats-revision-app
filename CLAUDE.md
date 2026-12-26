@@ -13,8 +13,10 @@ de diplômes différents, qui passent le concours en 2027 ou en 2028. Le `README
 
 - **Rien de réglé pour une seule personne.** Ce qui dépend de l'élève passe par son profil (`src/lib/profile.ts`,
   `useProfile`) ou par sa session (`src/lib/concours.ts`). Ne pas écrire une année de concours en dur ailleurs.
-- **Aucune donnée personnelle.** Pas de compte ni de serveur : la progression reste dans le navigateur. Toute nouvelle
-  donnée enregistrée doit aussi passer par `exportProgress` et `importProgress`.
+- **Le moins de données possible.** Par défaut, tout le monde est invité : la progression reste dans le navigateur.
+  Quelques comptes fixes (`src/lib/comptes.ts`) la synchronisent entre appareils (`src/lib/sync.ts`) : un prénom, pas
+  d'e-mail, pas d'inscription. Jamais de mot de passe ni d'empreinte dans le dépôt, qui est public.
+- **Toute nouvelle donnée enregistrée** doit passer par `exportProgress`, `importProgress` (fusion) et `PROGRESS_KEYS`.
 - **Ne jamais changer l'`id`** d'une carte ou d'une question publiée : la progression des élèves y est attachée.
 - **Contenu juste avant tout.** Refaire les calculs. Après un changement de fond, faire relire le chapitre par l'agent
   `relecteur-contenu`. Une date ou un coefficient vient de la notice officielle ; sinon, écrire « à confirmer ».

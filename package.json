@@ -5,6 +5,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "comptes": "node scripts/creer-comptes.mjs",
     "verifier": "tsc --noEmit --incremental false && node scripts/verifier-contenu.mjs"
   },
   "dependencies": {

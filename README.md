@@ -25,6 +25,7 @@ npm run build      # vérifie et construit le site
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |
+| Comptes et synchronisation entre appareils | `src/lib/comptes.ts`, `src/lib/sync.ts`, `src/app/compte/` |
 
 Chaque dossier de chapitre contient :
 
@@ -34,6 +35,19 @@ Chaque dossier de chapitre contient :
 - `qcm.json` : les questions ;
 - `exercices.mdx` : les exercices corrigés ;
 - `ds.mdx` : le devoir corrigé. Chaque question porte ses points, `1. **(2 pts)** ...`, et le total doit faire 20.
+
+## Comptes (facultatif)
+
+Sans réglage, tout le monde est invité et la progression reste dans le navigateur. Pour activer des comptes fixes :
+
+1. Dans le projet Vercel, onglet **Storage** : créer une base **Upstash for Redis** (offre gratuite) et la relier au projet.
+2. Sur son PC : `npm run comptes benjamin pablo`. Noter les mots de passe, affichés une seule fois.
+3. Dans Vercel, **Settings > Environment Variables** : créer `ATS_COMPTES` avec la valeur affichée.
+4. Relancer un déploiement. Le lien « Se connecter » apparaît en bas de la barre latérale.
+
+- Ajouter un compte : `npm run comptes marie`, puis coller le résultat à la fin de `ATS_COMPTES`, après un `;`.
+- Changer un mot de passe : refaire la commande pour ce prénom et remplacer sa partie. Ses appareils sont déconnectés.
+- Ne jamais écrire un mot de passe ou la valeur de `ATS_COMPTES` dans le dépôt : il est public.
 
 ## À mettre à jour chaque année
 

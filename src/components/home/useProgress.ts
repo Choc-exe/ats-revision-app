@@ -6,6 +6,7 @@ import {
   getDsRecords,
   getMistakesBook,
   getSrsRecords,
+  PROGRESS_MERGED,
   type ChapterResult,
   type DsRecord,
   type MistakeRecord,
@@ -38,6 +39,10 @@ export function useProgress() {
       results: getChapterResults(),
       ds: getDsRecords(),
     });
-  useEffect(reload, []);
+  useEffect(() => {
+    reload();
+    window.addEventListener(PROGRESS_MERGED, reload);
+    return () => window.removeEventListener(PROGRESS_MERGED, reload);
+  }, []);
   return { ...progress, reload };
 }

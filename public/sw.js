@@ -81,6 +81,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   if (url.hostname === "cdn.jsdelivr.net") event.respondWith(assetFirst(request));
   else if (url.origin !== self.location.origin) return;
+  // La progression d'un compte ne doit jamais être gardée dans le cache des pages.
+  else if (url.pathname.startsWith("/api/compte")) return;
   else if (url.pathname.startsWith("/_next/static/")) event.respondWith(assetFirst(request));
   else event.respondWith(networkFirst(request));
 });

@@ -81,6 +81,15 @@ export function saveProfile(profile: Profile) {
   window.dispatchEvent(new CustomEvent<Profile>(CHANGED, { detail: profile }));
 }
 
+export function clearProfile() {
+  try {
+    localStorage.removeItem(PROFILE_KEY);
+  } catch {
+    // Stockage bloqué : rien n'était enregistré.
+  }
+  window.dispatchEvent(new CustomEvent<Profile>(CHANGED, { detail: {} }));
+}
+
 export function onProfileChange(listener: (profile: Profile) => void): () => void {
   const handle = (event: Event) => listener((event as CustomEvent<Profile>).detail);
   window.addEventListener(CHANGED, handle);

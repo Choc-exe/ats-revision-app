@@ -3,6 +3,7 @@
 import SearchModal from "./SearchModal";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
+import AccountLink from "./AccountLink";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -51,7 +52,7 @@ const DEFAULT_WIDTH = 288; // w-72
 const MAX_WIDTH = 466;
 const COLLAPSED_WIDTH = 68;
 
-export default function Sidebar() {
+export default function Sidebar({ accounts }: { accounts: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -545,11 +546,12 @@ export default function Sidebar() {
         {/* PIED DE BARRE LATÉRALE */}
         <div
           className={`border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 shrink-0 ${
-            isCollapsed && !mobileOpen ? "p-2 flex justify-center" : "p-3.5 space-y-2.5"
+            isCollapsed && !mobileOpen ? "p-2 flex flex-col items-center gap-1" : "p-3.5 space-y-2.5"
           }`}
         >
           {(!isCollapsed || mobileOpen) ? (
             <>
+              {accounts && <AccountLink />}
               <ThemeToggle />
               <div className="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2 truncate">
@@ -565,14 +567,17 @@ export default function Sidebar() {
               </div>
             </>
           ) : (
-            <button
-              type="button"
-              onClick={toggleCollapse}
-              title="Déployer la barre"
-              className="p-2 rounded-lg text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
-            >
-              <PanelLeftOpen className="w-4 h-4" />
-            </button>
+            <>
+              {accounts && <AccountLink compact />}
+              <button
+                type="button"
+                onClick={toggleCollapse}
+                title="Déployer la barre"
+                className="p-2 rounded-lg text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <PanelLeftOpen className="w-4 h-4" />
+              </button>
+            </>
           )}
         </div>
       </aside>
