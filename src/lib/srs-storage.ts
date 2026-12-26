@@ -90,6 +90,19 @@ function write(key: string, value: unknown) {
 
 /** Questions et cartes retirées du site : elles disparaissent aussi de la progression enregistrée. */
 const REMOVED = [
+  "qcm-sii-01-12", "qcm-sii-02-09", "qcm-sii-02-10", "qcm-sii-03-26",
+  "qcm-sii-04-09", "qcm-sii-05-07", "qcm-sii-05-11", "qcm-sii-06-09",
+  "qcm-sii-07-11", "qcm-info-02-10", "qcm-info-02-13", "qcm-phys-03-06",
+  "qcm-phys-03-12", "qcm-phys-04-06", "qcm-phys-04-10", "qcm-phys-04-11",
+  "qcm-phys-06-09", "qcm-phys-08-17", "qcm-math-03-08", "qcm-math-06-07",
+  "qcm-math-10-11", "qcm-math-10-12", "qcm-math-11-28", "qcm-math-12-07",
+  "qcm-math-12-20", "qcm-math-12-21", "qcm-math-12-27", "qcm-math-13-19",
+  "qcm-math-13-25", "qcm-fr-01-05", "qcm-fr-01-11", "qcm-fr-02-09",
+  "qcm-fr-02-10", "qcm-ang-03-14", "qcm-ang-03-15", "qcm-ang-03-58",
+  "fc-sii-04-09", "fc-sii-04-11", "sii-05-fc-02", "fc-math-06-25",
+  "fc-math-11-24", "fc-math-12-17", "fc-math-12-24", "fc-math-12-25",
+  "fc-math-13-13", "fc-math-13-21",
+  "qcm-math-01-10", "qcm-math-01-26", "fc-math-01-13", "fc-math-01-18",
   "qcm-ang-02-02",
   "qcm-ang-02-03",
   "qcm-ang-02-04",

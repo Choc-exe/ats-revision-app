@@ -195,36 +195,6 @@
     ]
   },
   {
-    "id": "qcm-ang-03-14",
-    "difficulty": "Application directe",
-    "question": "Comment dit-on « une éolienne » ?",
-    "options": [
-      "a wind turbine",
-      "a windshield",
-      "a solar panel",
-      "a power line"
-    ],
-    "correct": 0,
-    "steps": [
-      "*Wind* = le vent. *A windshield* est un pare-brise."
-    ]
-  },
-  {
-    "id": "qcm-ang-03-15",
-    "difficulty": "Application directe",
-    "question": "Coal, oil and natural gas are …….",
-    "options": [
-      "fossil fuels",
-      "raw powers",
-      "renewable sources",
-      "greenhouse effects"
-    ],
-    "correct": 0,
-    "steps": [
-      "*Fuel* = combustible. *Fossil fuels* = les combustibles fossiles."
-    ]
-  },
-  {
     "id": "qcm-ang-03-16",
     "difficulty": "Application directe",
     "question": "*“The country will phase out coal.”* What will happen?",
@@ -852,21 +822,6 @@
     "correct": 0,
     "steps": [
       "*By* donne l'écart. De 10 % à 8 %, l'écart est de 2 points ; en pourcentage, la baisse est de 20 %."
-    ]
-  },
-  {
-    "id": "qcm-ang-03-58",
-    "difficulty": "Application directe",
-    "question": "*One in five* households is concerned. That is:",
-    "options": [
-      "20% of them",
-      "5% of them",
-      "15% of them",
-      "50% of them"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\frac{1}{5} = 20\\,\\%$."
     ]
   },
   {

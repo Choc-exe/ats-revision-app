@@ -191,22 +191,6 @@
     ]
   },
   {
-    "id": "qcm-sii-01-12",
-    "difficulty": "Type Concours",
-    "question": "Quel est l'intérêt de la partie intégrale d'un correcteur PI ?",
-    "options": [
-      "Annuler l'erreur statique pour un échelon",
-      "Augmenter la marge de phase",
-      "Supprimer le bruit de mesure",
-      "Rendre stable un système instable"
-    ],
-    "correct": 0,
-    "steps": [
-      "Elle ajoute un intégrateur : la FTBO est de classe $1$ et $\\varepsilon_\\infty = 0$.",
-      "En contrepartie, elle diminue la phase aux basses pulsations."
-    ]
-  },
-  {
     "id": "qcm-sii-01-13",
     "difficulty": "Calculatoire",
     "question": "L'entrée est un échelon de $5\\ \\text{V}$. Quels sont le gain statique et le premier dépassement relatif ?",

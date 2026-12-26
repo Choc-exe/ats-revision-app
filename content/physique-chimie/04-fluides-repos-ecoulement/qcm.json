@@ -97,22 +97,6 @@
     "trap": "La réponse [[A]] ($3{,}0\\text{ kW}$) oublie les pertes de charge. La réponse [[C]] ($2{,}0\\text{ kW}$) soustrait les pertes de charge au lieu de les ajouter : une pompe doit fournir à la fois l'énergie potentielle d'élévation **et** compenser l'énergie dissipée par frottement. La réponse [[D]] oublie de convertir les litres en $\\text{m}^3$ ($1\\text{ m}^3 = 1\\,000\\text{ L}$)."
   },
   {
-    "id": "qcm-phys-04-06",
-    "difficulty": "Application directe",
-    "question": "Quelle est la surpression à $20\\ \\text{m}$ de profondeur dans l'eau ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
-    "options": [
-      "$2{,}0\\ \\text{bar}$",
-      "$3{,}0\\ \\text{bar}$",
-      "$0{,}20\\ \\text{bar}$",
-      "$20\\ \\text{bar}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$P - P_0 = \\rho gh = 1000 \\times 10 \\times 20 = 2 \\times 10^5\\ \\text{Pa}$.",
-      "La pression absolue, elle, vaut environ $3\\ \\text{bar}$."
-    ]
-  },
-  {
     "id": "qcm-phys-04-08",
     "difficulty": "Calculatoire",
     "question": "Un glaçon ($\\rho = 920\\ \\text{kg}\\cdot\\text{m}^{-3}$) flotte sur l'eau. Quelle fraction de son volume est immergée ?",
@@ -143,37 +127,6 @@
     "steps": [
       "Relation de Bernoulli entre la surface ($v \\approx 0$) et la sortie, toutes deux à $P_0$ : $\\rho gh = \\frac{1}{2}\\rho v^2$.",
       "$v = \\sqrt{2gh} = \\sqrt{36} = 6\\ \\text{m}\\cdot\\text{s}^{-1}$ (formule de Torricelli)."
-    ]
-  },
-  {
-    "id": "qcm-phys-04-10",
-    "difficulty": "Calculatoire",
-    "question": "Le diamètre d'une conduite est divisé par $2$. Par combien la vitesse de l'eau est-elle multipliée ?",
-    "options": [
-      "$4$",
-      "$2$",
-      "$\\dfrac{1}{2}$",
-      "$\\dfrac{1}{4}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le débit se conserve : $v_1S_1 = v_2S_2$ et $S = \\frac{\\pi D^2}{4}$.",
-      "Le diamètre est divisé par $2$, la section par $4$, donc la vitesse est multipliée par $4$."
-    ]
-  },
-  {
-    "id": "qcm-phys-04-11",
-    "difficulty": "Type Concours",
-    "question": "Une pompe élève $10\\ \\text{L}\\cdot\\text{s}^{-1}$ d'eau de $15\\ \\text{m}$, sans pertes ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$). Quelle puissance fournit-elle à l'eau ?",
-    "options": [
-      "$1{,}5\\ \\text{kW}$",
-      "$150\\ \\text{W}$",
-      "$15\\ \\text{kW}$",
-      "$1{,}5\\ \\text{MW}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\mathcal{P} = \\rho gD_vh = 1000 \\times 10 \\times 0{,}010 \\times 15 = 1500\\ \\text{W}$."
     ]
   },
   {

@@ -78,7 +78,7 @@
   {
     "id": "fc-math-01-11",
     "category": "Formule Critique",
-    "front": "Racines d'une équation $az^2 + bz + c = 0$ à coefficients complexes",
+    "front": "Racines de $az^2 + bz + c = 0$ à coefficients complexes, avec $a \\neq 0$",
     "back": "$\\delta$ est une racine carrée de $\\Delta = b^2 - 4ac$.",
     "formula": "$z = \\frac{-b \\pm \\delta}{2a}$",
     "tip": "On n'écrit jamais $\\sqrt{\\Delta}$ quand $\\Delta$ n'est pas un réel positif."
@@ -92,23 +92,17 @@
     "tip": "Pratique pour contrôler un calcul."
   },
   {
-    "id": "fc-math-01-13",
-    "category": "Théorème",
-    "front": "Que représente $z' = az + b$ avec $a \\in \\mathbb{C}^*$ ?",
-    "back": "Si $a = 1$ : une translation. Sinon : une similitude directe de rapport $|a|$, d'angle $\\arg a$ et de centre $\\omega = \\frac{b}{1-a}$.",
-    "tip": "Si $|a| = 1$, c'est une rotation. Si $a$ est réel, une homothétie."
-  },
-  {
     "id": "fc-math-01-14",
     "category": "Méthode",
     "front": "Comment calcule-t-on $\\sum_{k=0}^{n} \\cos(kx)$ ?",
-    "back": "C'est la partie réelle de $\\sum_{k=0}^{n} (e^{ix})^k$, une somme géométrique. On factorise ensuite par l'angle moitié."
+    "back": "C'est la partie réelle de $\\sum_{k=0}^{n} (e^{ix})^k$, une somme géométrique. On factorise ensuite par l'angle moitié.",
+    "tip": "Si $x$ est un multiple de $2\\pi$, la raison vaut $1$ : la somme vaut directement $n + 1$."
   },
   {
     "id": "fc-math-01-15",
     "category": "Piège Classique",
     "front": "L'argument de $z$ est-il toujours $\\arctan(y/x)$ ?",
-    "back": "Non : seulement si $x > 0$. Si $x < 0$, il faut ajouter $\\pi$. On contrôle avec les signes du cosinus et du sinus."
+    "back": "Non : seulement si $x > 0$. Si $x < 0$, il faut ajouter $\\pi$. Si $x = 0$, l'argument vaut $\\frac{\\pi}{2}$ quand $y > 0$ et $-\\frac{\\pi}{2}$ quand $y < 0$."
   },
   {
     "id": "fc-math-01-16",
@@ -123,13 +117,6 @@
     "front": "Angle et distance avec les affixes",
     "back": "Points $A(a)$, $B(b)$, $C(c)$ distincts.",
     "formula": "$AB = |b - a|$ et $(\\vec{AB}, \\vec{AC}) = \\arg\\left(\\frac{c - a}{b - a}\\right)$"
-  },
-  {
-    "id": "fc-math-01-18",
-    "category": "Formule Critique",
-    "front": "Rotation de centre $\\Omega(\\omega)$ et d'angle $\\theta$",
-    "back": "On se ramène au centre, on tourne, on revient.",
-    "formula": "$z' = \\omega + e^{i\\theta}(z - \\omega)$"
   },
   {
     "id": "fc-math-01-19",
@@ -182,7 +169,7 @@
     "id": "fc-math-01-26",
     "category": "Définition",
     "front": "Pourquoi utilise-t-on les complexes en électricité ?",
-    "back": "À $\\cos(\\omega t + \\varphi)$ on associe $e^{i(\\omega t + \\varphi)}$. Dériver revient à multiplier par $i\\omega$ (noté $j\\omega$) : les équations différentielles deviennent des équations simples."
+    "back": "En régime sinusoïdal, à $\\cos(\\omega t + \\varphi)$ on associe $e^{i(\\omega t + \\varphi)}$. Dériver revient à multiplier par $i\\omega$ (noté $j\\omega$) : une équation différentielle linéaire devient une simple équation algébrique."
   },
   {
     "id": "fc-math-01-27",

@@ -169,12 +169,6 @@
     "back": "Leur somme doit être la trace, leur produit le déterminant. Si la somme de chaque ligne vaut $s$, alors $s$ est valeur propre avec le vecteur $(1, \\dots, 1)$."
   },
   {
-    "id": "fc-math-06-25",
-    "category": "Méthode",
-    "front": "Trigonaliser une matrice $2 \\times 2$ non diagonalisable",
-    "back": "Valeur propre double $\\lambda$ : on prend un vecteur propre $V_1$, puis n'importe quel vecteur $V_2$ non colinéaire. Dans cette base, la matrice est $\\begin{pmatrix} \\lambda & \\alpha \\\\ 0 & \\lambda \\end{pmatrix}$."
-  },
-  {
     "id": "fc-math-06-26",
     "category": "Piège Classique",
     "front": "Une matrice inversible est-elle diagonalisable ?",

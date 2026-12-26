@@ -98,22 +98,6 @@
     ]
   },
   {
-    "id": "qcm-math-12-07",
-    "difficulty": "Calculatoire",
-    "question": "Que vaut $\\mathrm{ch}^2 x - \\mathrm{sh}^2 x$ ?",
-    "options": [
-      "$1$",
-      "$\\mathrm{ch}(2x)$",
-      "$-1$",
-      "$0$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\mathrm{ch}\\,x + \\mathrm{sh}\\,x = e^x$ et $\\mathrm{ch}\\,x - \\mathrm{sh}\\,x = e^{-x}$.",
-      "Le produit vaut $e^x \\times e^{-x} = 1$."
-    ]
-  },
-  {
     "id": "qcm-math-12-08",
     "difficulty": "Type Concours",
     "question": "Sur quel intervalle suffit-il d'étudier $f(x) = \\cos(2x) + \\cos(x)$ ?",
@@ -342,40 +326,6 @@
     "trap": "La réponse [[C]] ajoute les nombres sous l'arctangente : $\\arctan$ n'est pas linéaire."
   },
   {
-    "id": "qcm-math-12-20",
-    "difficulty": "Calculatoire",
-    "question": "Que vaut $\\mathrm{sh}\\,(\\ln 2)$ ?",
-    "options": [
-      "$\\dfrac{3}{4}$",
-      "$\\dfrac{5}{4}$",
-      "$\\dfrac{3}{2}$",
-      "$0$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\frac{e^{\\ln 2} - e^{-\\ln 2}}{2} = \\frac{2 - \\frac{1}{2}}{2} = \\frac{3}{4}$."
-    ],
-    "keyFormula": "$$\\mathrm{sh}\\, x = \\frac{e^x - e^{-x}}{2}$$",
-    "trap": "La réponse [[B]] est $\\mathrm{ch}\\,(\\ln 2)$."
-  },
-  {
-    "id": "qcm-math-12-21",
-    "difficulty": "Type Concours",
-    "question": "Quelles sont les solutions réelles de $\\mathrm{ch}\\, x = 2$ ?",
-    "options": [
-      "$x = \\ln(2 + \\sqrt{3})$ seulement",
-      "$x = \\pm\\ln 4$",
-      "Aucune",
-      "$x = \\pm\\ln(2 + \\sqrt{3})$"
-    ],
-    "correct": 3,
-    "steps": [
-      "Avec $X = e^x$ : $X + \\frac{1}{X} = 4$, soit $X^2 - 4X + 1 = 0$ et $X = 2 \\pm \\sqrt{3}$.",
-      "$(2 + \\sqrt{3})(2 - \\sqrt{3}) = 1$ : les deux solutions sont opposées."
-    ],
-    "trap": "La réponse [[A]] oublie que $\\mathrm{ch}\\,$ est paire."
-  },
-  {
     "id": "qcm-math-12-22",
     "difficulty": "Application directe",
     "question": "Quel est le domaine de définition de $f(x) = \\sqrt{\\ln x}$ ?",
@@ -454,23 +404,6 @@
       "$g(x) = e^x - 3x$ a un minimum en $\\ln 3$, qui vaut $3 - 3\\ln 3 < 0$.",
       "$g \\to +\\infty$ des deux côtés : elle s'annule une fois de chaque côté de $\\ln 3$."
     ]
-  },
-  {
-    "id": "qcm-math-12-27",
-    "difficulty": "Type Concours",
-    "question": "Quelles valeurs $\\lfloor 2x\\rfloor - 2\\lfloor x\\rfloor$ peut-il prendre ?",
-    "options": [
-      "$0$ seulement",
-      "$0$ et $1$",
-      "$0$, $1$ et $2$",
-      "$-1$, $0$ et $1$"
-    ],
-    "correct": 1,
-    "steps": [
-      "$x = n + r$ avec $0 \\le r < 1$ : $\\lfloor 2x\\rfloor = 2n + \\lfloor 2r\\rfloor$.",
-      "$2r \\in [0, 2[$, donc $\\lfloor 2r\\rfloor$ vaut $0$ ou $1$."
-    ],
-    "trap": "La réponse [[A]] est fausse avec $x = 0{,}5$ : $1 - 0 = 1$."
   },
   {
     "id": "qcm-math-12-28",

@@ -330,29 +330,6 @@
     "trap": "La réponse [[C]] ne passe pas par $(2, 0)$."
   },
   {
-    "id": "qcm-math-13-19",
-    "difficulty": "Intermédiaire",
-    "question": "La courbe est $x = t + \\dfrac{1}{t}$, $y = t - \\dfrac{1}{t}$. Quelle asymptote trouve-t-on quand $t \\to 0^+$ ?",
-    "image": {
-      "src": "/images/mathematiques/qcm/13-hyperbole.svg",
-      "alt": "Courbe en deux branches, passant par (2, 0) et (-2, 0), avec les droites y = x et y = -x pour asymptotes.",
-      "width": 272,
-      "height": 236
-    },
-    "options": [
-      "$y = -x$",
-      "$y = x$",
-      "$x = 0$",
-      "$y = 0$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$x \\to +\\infty$ et $y \\to -\\infty$, avec $\\frac{y}{x} = \\frac{t^2 - 1}{t^2 + 1} \\to -1$.",
-      "$y + x = 2t \\to 0$."
-    ],
-    "trap": "La réponse [[B]] est l'asymptote quand $t \\to +\\infty$."
-  },
-  {
     "id": "qcm-math-13-20",
     "difficulty": "Application directe",
     "question": "Quelle courbe est décrite par $x = 1 + 2\\cos t$, $y = 3 + 2\\sin t$ ?",
@@ -433,24 +410,6 @@
     "steps": [
       "Le point $M(t + \\pi)$ est l'opposé de $M(t)$."
     ]
-  },
-  {
-    "id": "qcm-math-13-25",
-    "difficulty": "Type Concours",
-    "question": "Quelle est l'asymptote de la courbe $x = \\dfrac{t}{t - 1}$, $y = \\dfrac{t^2}{t - 1}$ quand $t \\to 1$ ?",
-    "options": [
-      "$y = x$",
-      "$x = 1$",
-      "$y = x + 1$",
-      "$y = x - 1$"
-    ],
-    "correct": 2,
-    "steps": [
-      "$\\frac{y}{x} = t \\to 1$.",
-      "$y - x = \\frac{t^2 - t}{t - 1} = t \\to 1$."
-    ],
-    "keyFormula": "$$a = \\lim\\frac{y}{x} \\quad ; \\quad b = \\lim(y - ax)$$",
-    "trap": "La réponse [[A]] s'arrête à la direction asymptotique sans chercher $b$."
   },
   {
     "id": "qcm-math-13-26",

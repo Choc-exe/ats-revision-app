@@ -84,7 +84,7 @@
     "front": "Cosinus et sinus hyperboliques",
     "back": "Parties paire et impaire de l'exponentielle.",
     "formula": "$\\mathrm{ch}\\,x = \\frac{e^x + e^{-x}}{2}$ et $\\mathrm{sh}\\,x = \\frac{e^x - e^{-x}}{2}$",
-    "tip": "$\\mathrm{ch}' = \\mathrm{sh}$ et $\\mathrm{sh}' = \\mathrm{ch}$."
+    "tip": "$\\mathrm{ch}' = \\mathrm{sh}$ et $\\mathrm{sh}' = \\mathrm{ch}$. Le programme ne demande pas de connaître ces fonctions : le sujet redonne les définitions."
   },
   {
     "id": "fc-math-12-13",
@@ -111,13 +111,6 @@
     "front": "Axe et centre de symétrie d'une courbe",
     "back": "À vérifier pour tout $h$ tel que $a \\pm h$ soit dans le domaine.",
     "formula": "Axe $x = a$ : $f(a + h) = f(a - h)$. Centre $(a, b)$ : $f(a + h) + f(a - h) = 2b$"
-  },
-  {
-    "id": "fc-math-12-17",
-    "category": "Formule Critique",
-    "front": "Dérivées et valeurs de $\\mathrm{ch}\\,$, $\\mathrm{sh}\\,$, $\\text{th}$",
-    "back": "$\\text{th} = \\frac{\\mathrm{sh}}{\\mathrm{ch}}$, impaire, comprise entre $-1$ et $1$.",
-    "formula": "$\\mathrm{ch}' = \\mathrm{sh}$, $\\mathrm{sh}' = \\mathrm{ch}$, $\\text{th}' = 1 - \\text{th}^2$"
   },
   {
     "id": "fc-math-12-18",
@@ -161,18 +154,6 @@
     "back": "Si $f$ a pour période $T$ et $a > 0$.",
     "formula": "$x \\mapsto f(ax + b)$ a pour période $\\frac{T}{a}$",
     "tip": "Pour une somme, on cherche un multiple commun des périodes."
-  },
-  {
-    "id": "fc-math-12-24",
-    "category": "Méthode",
-    "front": "Résoudre une équation avec $\\mathrm{ch}\\,$ ou $\\mathrm{sh}\\,$",
-    "back": "On pose $X = e^x > 0$ et on obtient une équation du second degré. On ne garde que les solutions positives."
-  },
-  {
-    "id": "fc-math-12-25",
-    "category": "Méthode",
-    "front": "Bien utiliser la partie entière",
-    "back": "On écrit $x = n + r$ avec $n$ entier et $0 \\le r < 1$, ou on part de $\\lfloor x\\rfloor \\le x < \\lfloor x\\rfloor + 1$."
   },
   {
     "id": "fc-math-12-26",

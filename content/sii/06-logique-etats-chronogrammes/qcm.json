@@ -91,21 +91,6 @@
     ]
   },
   {
-    "id": "qcm-sii-06-09",
-    "difficulty": "Type Concours",
-    "question": "Une transition est `bouton [porte fermée]`. On appuie porte ouverte, puis on ferme la porte sans rappuyer. Que se passe-t-il ?",
-    "options": [
-      "Rien, l'état ne change pas",
-      "La transition est franchie à la fermeture de la porte",
-      "La transition est franchie dès l'appui",
-      "Le système passe dans l'état final"
-    ],
-    "correct": 0,
-    "steps": [
-      "La garde est évaluée au moment de l'événement. À l'appui, elle est fausse : l'événement est perdu."
-    ]
-  },
-  {
     "id": "qcm-sii-06-10",
     "difficulty": "Type Concours",
     "question": "Une mémoire vérifie $X = \\overline{a}(m + X)$. On appuie en même temps sur $m$ et $a$. Que vaut $X$ ?",

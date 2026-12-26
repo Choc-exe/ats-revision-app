@@ -129,23 +129,6 @@
     ]
   },
   {
-    "id": "qcm-math-03-08",
-    "difficulty": "Calculatoire",
-    "question": "Quelle est la solution générale réelle de $y'' + 4y' + 13y = 0$ ?",
-    "options": [
-      "$y(x) = e^{-2x}\\left(A\\cos 3x + B\\sin 3x\\right)$",
-      "$y(x) = e^{2x}\\left(A\\cos 3x + B\\sin 3x\\right)$",
-      "$y(x) = e^{-3x}\\left(A\\cos 2x + B\\sin 2x\\right)$",
-      "$y(x) = A\\,e^{-2x} + B\\,e^{-3x}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\Delta = 16 - 52 = -36$, donc $r = \\frac{-4 \\pm 6i}{2} = -2 \\pm 3i$.",
-      "La partie réelle va dans l'exponentielle, la partie imaginaire dans les cosinus et sinus."
-    ],
-    "keyFormula": "r = \\alpha \\pm i\\beta \\Rightarrow y = e^{\\alpha x}(A\\cos\\beta x + B\\sin\\beta x)"
-  },
-  {
     "id": "qcm-math-03-09",
     "difficulty": "Calculatoire",
     "question": "Quelle est la solution de $y' + y = e^{-x}$ avec $y(0) = 1$ ?",

@@ -163,22 +163,6 @@
     "trap": "Contrôle : la somme des racines vaut $2$ et leur produit vaut $5$."
   },
   {
-    "id": "qcm-math-01-10",
-    "difficulty": "Type Concours",
-    "question": "Quelle est la transformation du plan d'écriture complexe $z' = iz + 2$ ?",
-    "options": [
-      "Une rotation d'angle $\\dfrac{\\pi}{2}$ de centre d'affixe $1 + i$",
-      "Une rotation d'angle $\\dfrac{\\pi}{2}$ de centre d'affixe $2$",
-      "Une translation de vecteur d'affixe $2$",
-      "Une homothétie de rapport $i$ et de centre d'affixe $1 - i$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$z' = az + b$ avec $a = i$ : $|a| = 1$ et $a \\neq 1$, c'est une rotation d'angle $\\arg(i) = \\frac{\\pi}{2}$.",
-      "Le centre est le point fixe : $\\omega = i\\omega + 2 \\iff \\omega = \\frac{2}{1-i} = 1 + i$."
-    ]
-  },
-  {
     "id": "qcm-math-01-11",
     "difficulty": "Type Concours",
     "question": "Combien vaut la somme des racines cinquièmes de l'unité ?",
@@ -412,16 +396,16 @@
     "question": "Que vaut $\\cos(3\\theta)$ en fonction de $c = \\cos\\theta$ ?",
     "options": [
       "$4c^3 - 3c$",
-      "$3c - 4c^3$",
-      "$4c^3 + 3c$",
-      "$c^3 - 3c$"
+      "$3c - 2c^3$",
+      "$2c^3 - c$",
+      "$c^3$"
     ],
     "correct": 0,
     "steps": [
       "Moivre : $\\cos(3\\theta) = \\text{Re}\\left[(c + is)^3\\right] = c^3 - 3cs^2$.",
-      "Avec $s^2 = 1 - c^2$ : $4c^3 - 3c$. Test : $\\theta = 0$ donne $1$."
+      "Avec $s^2 = 1 - c^2$ : $4c^3 - 3c$. Test : $\\theta = \\frac{\\pi}{3}$ donne $\\frac{1}{2} - \\frac{3}{2} = -1 = \\cos\\pi$."
     ],
-    "trap": "La réponse [[B]] a la forme de $\\sin(3\\theta) = 3s - 4s^3$."
+    "trap": "La réponse [[B]] oublie que $i^2 = -1$. La réponse [[C]] oublie le coefficient $3$ du binôme."
   },
   {
     "id": "qcm-math-01-24",
@@ -456,24 +440,6 @@
     ],
     "keyFormula": "$$A = \\sqrt{a^2 + b^2}$$",
     "trap": "La réponse [[B]] ajoute les maximums, qui ne sont pas atteints en même temps."
-  },
-  {
-    "id": "qcm-math-01-26",
-    "difficulty": "Calculatoire",
-    "question": "Quelle est l'image du point d'affixe $3 + i$ par la rotation de centre $A(1)$ et d'angle $\\dfrac{\\pi}{2}$ ?",
-    "options": [
-      "$-1 + 3i$",
-      "$2i$",
-      "$2 + 2i$",
-      "$2 - 2i$"
-    ],
-    "correct": 1,
-    "steps": [
-      "$z' - 1 = i(z - 1) = i(2 + i) = -1 + 2i$.",
-      "$z' = 2i$."
-    ],
-    "keyFormula": "$$z' - \\omega = e^{i\\theta}(z - \\omega)$$",
-    "trap": "La réponse [[A]] calcule $iz$ : c'est une rotation de centre $O$."
   },
   {
     "id": "qcm-math-01-27",

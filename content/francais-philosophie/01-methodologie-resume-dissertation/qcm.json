@@ -65,21 +65,6 @@
     ]
   },
   {
-    "id": "qcm-fr-01-05",
-    "difficulty": "Application directe",
-    "question": "Combien de mots le résumé peut-il compter pour une consigne de $120$ mots à $\\pm 10\\,\\%$ ?",
-    "options": [
-      "Entre $108$ et $132$",
-      "Entre $110$ et $130$",
-      "Entre $90$ et $110$",
-      "Entre $100$ et $140$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$10\\,\\%$ de $120$ font $12$ : $120 - 12 = 108$ et $120 + 12 = 132$."
-    ]
-  },
-  {
     "id": "qcm-fr-01-06",
     "difficulty": "Application directe",
     "question": "Sur quoi la dissertation porte-t-elle au concours ATS ?",
@@ -152,21 +137,6 @@
     "correct": 0,
     "steps": [
       "Un problème montre une tension dans le sujet. Les autres questions appellent une liste ou une réponse évidente."
-    ]
-  },
-  {
-    "id": "qcm-fr-01-11",
-    "difficulty": "Type Concours",
-    "question": "Il reste $20$ minutes et la troisième partie n'est pas rédigée. Que faire ?",
-    "options": [
-      "Rédiger l'idée et un exemple par sous-partie, puis la conclusion",
-      "Laisser la copie sans conclusion pour finir la troisième partie",
-      "Écrire le plan de la troisième partie avec des tirets",
-      "Supprimer la troisième partie sans changer l'annonce du plan"
-    ],
-    "correct": 0,
-    "steps": [
-      "Une copie doit être complète et rédigée. Une conclusion déjà écrite au brouillon fait gagner un temps précieux."
     ]
   },
   {

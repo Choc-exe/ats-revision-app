@@ -30,22 +30,6 @@
     ]
   },
   {
-    "id": "qcm-sii-05-07",
-    "difficulty": "Calculatoire",
-    "question": "Une voiture électrique émet $12$ tonnes de $\\text{CO}_2$ à la fabrication puis $20\\ \\text{g}$ par km. Une voiture à essence émet $6$ tonnes, puis $170\\ \\text{g}$ par km. À partir de quelle distance la première est-elle meilleure ?",
-    "options": [
-      "$40\\,000\\ \\text{km}$",
-      "$6\\,000\\ \\text{km}$",
-      "$35\\,000\\ \\text{km}$",
-      "$100\\,000\\ \\text{km}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$12 \\times 10^6 + 20d = 6 \\times 10^6 + 170d$, en grammes.",
-      "$d = \\frac{6 \\times 10^6}{150} = 40\\,000\\ \\text{km}$."
-    ]
-  },
-  {
     "id": "qcm-sii-05-08",
     "difficulty": "Application directe",
     "question": "Que faut-il fixer avant de comparer deux produits par une analyse du cycle de vie ?",
@@ -73,21 +57,6 @@
     "correct": 0,
     "steps": [
       "Le modèle ne généralise pas. On peut le simplifier, ou ajouter des données d'entraînement."
-    ]
-  },
-  {
-    "id": "qcm-sii-05-11",
-    "difficulty": "Type Concours",
-    "question": "Avec la méthode des $3$ plus proches voisins, les voisins d'un point sont, du plus proche au plus lointain : A, B, B. Quelle classe est prédite ?",
-    "options": [
-      "B",
-      "A",
-      "A et B à égalité",
-      "On ne peut pas conclure"
-    ],
-    "correct": 0,
-    "steps": [
-      "On prend la classe majoritaire parmi les $3$ voisins : deux B contre un A."
     ]
   },
   {

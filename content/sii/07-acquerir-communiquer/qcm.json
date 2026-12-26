@@ -149,21 +149,6 @@
     ]
   },
   {
-    "id": "qcm-sii-07-11",
-    "difficulty": "Type Concours",
-    "question": "Les machines `192.168.1.10` et `192.168.2.10` ont le masque `255.255.255.0`. Sont-elles sur le même réseau ?",
-    "options": [
-      "Non, leurs parties réseau sont différentes",
-      "Oui, car elles commencent par `192.168`",
-      "Oui, car leur dernier octet est identique",
-      "Cela dépend de leur débit"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le ET logique donne `192.168.1.0` et `192.168.2.0` : ce sont deux réseaux différents."
-    ]
-  },
-  {
     "id": "qcm-sii-07-12",
     "difficulty": "Type Concours",
     "question": "Un filtre doit atténuer d'au moins $40$ dB à $10$ fois sa fréquence de coupure. Quel ordre minimal faut-il ?",

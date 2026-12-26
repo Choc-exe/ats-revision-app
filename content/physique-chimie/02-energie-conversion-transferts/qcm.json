@@ -442,7 +442,7 @@
       "$\\text{COP} = \\frac{T_C}{T_C - T_F} = \\frac{300}{30} = 10$."
     ],
     "keyFormula": "$$\\text{COP}_{\\text{PAC}} \\le \\frac{T_C}{T_C - T_F}$$",
-    "trap": "La réponse [[D]] prend les températures en degrés Celsius. La réponse [[B]] est l'efficacité en réfrigérateur."
+    "trap": "La réponse [[C]] prend les températures en degrés Celsius. La réponse [[B]] est l'efficacité en réfrigérateur."
   },
   {
     "id": "qcm-phys-02-27",

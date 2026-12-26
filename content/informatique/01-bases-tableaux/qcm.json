@@ -381,7 +381,7 @@
       "`/` donne toujours un `float`, même si la division tombe juste : `6 / 2` vaut `3.0`.",
       "`//` donne le quotient entier, `%` le reste."
     ],
-    "trap": "La réponse [[A]] est importante : `tab[6 / 2]` provoque une erreur, car un indice doit être un `int`. On écrit `tab[6 // 2]`."
+    "trap": "La réponse [[A]] oublie que `6 / 2` est un `float`. C'est important : `tab[6 / 2]` provoque une erreur, car un indice doit être un `int`. On écrit `tab[6 // 2]`."
   },
   {
     "id": "qcm-info-01-27",

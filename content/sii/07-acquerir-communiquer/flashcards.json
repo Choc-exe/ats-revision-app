@@ -8,14 +8,6 @@
     "tip": "Pour garantir le respect de la condition de Shannon avant l'échantillonnage, on place toujours un filtre analogique passe-bas dit **filtre anti-repliement** de fréquence de coupure $f_c \\le f_e / 2$."
   },
   {
-    "id": "sii-05-fc-02",
-    "category": "Formule Critique",
-    "front": "Quelle est la formule du quantum $q$ d'un Convertisseur Analogique-Numérique (CAN) de $N$ bits de pleine échelle $U_{\\text{PE}}$ et la condition de Shannon ?",
-    "back": "Le CAN découpe la plage de tension $U_{\\text{PE}}$ en $2^N$ échelons élémentaires de largeur $q$. Pour éviter le repliement spectral, la fréquence d'échantillonnage $f_e$ doit dépasser le double de la fréquence maximale du signal.",
-    "formula": "q = \\frac{U_{\\text{PE}}}{2^N} \\quad \\text{et} \\quad f_e > 2\\,f_{\\max}",
-    "tip": "Ne pas oublier le filtre passe-bas analogique anti-repliement avant l'échantillonneur."
-  },
-  {
     "id": "sii-05-fc-03",
     "category": "Formule Critique",
     "front": "Quelle est la résolution angulaire d'un codeur optique incrémental à $P$ fentes par tour exploité en quadrature sur les voies A et B ?",

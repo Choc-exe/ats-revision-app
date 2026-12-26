@@ -455,24 +455,6 @@
     "trap": "La réponse [[D]] : la masse augmente l'inertie et le frottement dans le même rapport, elle se simplifie."
   },
   {
-    "id": "qcm-sii-03-26",
-    "difficulty": "Calculatoire",
-    "question": "Une force de $50\\ \\text{N}$ s'applique perpendiculairement au bout d'une clé de $0{,}30\\ \\text{m}$. On remplace la clé par une autre de $0{,}20\\ \\text{m}$. Quelle force donne le même serrage ?",
-    "options": [
-      "$33\\ \\text{N}$",
-      "$50\\ \\text{N}$",
-      "$60\\ \\text{N}$",
-      "$75\\ \\text{N}$"
-    ],
-    "correct": 3,
-    "steps": [
-      "Le moment doit rester le même : $50 \\times 0{,}30 = 15\\ \\text{N}\\cdot\\text{m}$.",
-      "$F = \\frac{15}{0{,}20} = 75\\ \\text{N}$."
-    ],
-    "keyFormula": "$$M = F\\,d$$",
-    "trap": "La réponse [[A]] inverse le rapport des longueurs."
-  },
-  {
     "id": "qcm-sii-03-27",
     "difficulty": "Intermédiaire",
     "question": "On isole un bras en liaison pivot parfaite d'axe $(A, \\vec{z})$ avec le bâti. Quelle équation donne le couple moteur sans faire apparaître les actions inconnues de la pivot ?",

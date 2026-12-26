@@ -155,21 +155,6 @@
     ]
   },
   {
-    "id": "qcm-info-02-10",
-    "difficulty": "Type Concours",
-    "question": "La dichotomie part d'un intervalle de largeur $1$. Combien d'étapes faut-il pour une largeur inférieure à $10^{-3}$ ?",
-    "options": [
-      "$10$",
-      "$3$",
-      "$1000$",
-      "$100$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Après $k$ étapes, la largeur vaut $\\frac{1}{2^k}$. Or $2^{9} = 512$ et $2^{10} = 1024 > 1000$."
-    ]
-  },
-  {
     "id": "qcm-info-02-11",
     "difficulty": "Type Concours",
     "question": "Dans quel cas la méthode de Newton échoue-t-elle dès la première étape ?",
@@ -197,21 +182,6 @@
     "correct": 0,
     "steps": [
       "On ramène l'équation à $f(x) = 0$. Ici $f(0) = 1 > 0$ et $f(1) = \\cos 1 - 1 < 0$ : il y a bien un changement de signe."
-    ]
-  },
-  {
-    "id": "qcm-info-02-13",
-    "difficulty": "Calculatoire",
-    "question": "Une fonction tabulée a $50$ points. Combien de valeurs contient le tableau des dérivées par différence avant ?",
-    "options": [
-      "$49$",
-      "$50$",
-      "$51$",
-      "$48$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le dernier point n'a pas de suivant : on obtient $n - 1$ valeurs."
     ]
   },
   {
@@ -467,7 +437,7 @@
   {
     "id": "qcm-info-02-28",
     "difficulty": "Type Concours",
-    "question": "Ce programme simule un ressort, $x'' = -x$. L'amplitude devrait rester constante. Quel est le défaut du schéma d'Euler tel qu'il est écrit ?\n```python\nh = 0.1\nx = 1\nv = 0\nfor i in range(0, 100):\n    x = x + h * v\n    v = v - h * x\n```",
+    "question": "Ce programme doit appliquer la méthode d'Euler explicite à $x'' = -x$. Quelle erreur contient-il ?\n```python\nh = 0.1\nx = 1\nv = 0\nfor i in range(0, 100):\n    x = x + h * v\n    v = v - h * x\n```",
     "options": [
       "`v` est calculé avec le nouveau `x`, pas l'ancien",
       "Il faut calculer `v` avant la boucle",
@@ -479,7 +449,8 @@
       "Euler avance les deux grandeurs avec les valeurs du même instant $t_i$.",
       "On garde l'ancienne valeur : `ancien = x`, puis `x = x + h * v` et `v = v - h * ancien`. On peut aussi utiliser deux tableaux `X[i]` et `V[i]`."
     ],
-    "keyFormula": "$$x_{i+1} = x_i + h\\,v_i \\quad ; \\quad v_{i+1} = v_i - h\\,x_i$$"
+    "keyFormula": "$$x_{i+1} = x_i + h\\,v_i \\quad ; \\quad v_{i+1} = v_i - h\\,x_i$$",
+    "trap": "Même une fois corrigé, Euler explicite fait un peu grandir l'amplitude à chaque tour : il faut un pas $h$ petit."
   },
   {
     "id": "qcm-info-02-29",

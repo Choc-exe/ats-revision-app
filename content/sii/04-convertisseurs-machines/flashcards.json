@@ -61,27 +61,12 @@
     "back": "Les deux sont nuls : l'énergie stockée dans la bobine et dans le condensateur reprend la même valeur à chaque période."
   },
   {
-    "id": "fc-sii-04-09",
-    "category": "Formule Critique",
-    "front": "Tension moyenne d'un hacheur quatre quadrants",
-    "back": "Commande bipolaire.",
-    "formula": "$\\langle u_s\\rangle = (2\\alpha - 1)\\,U_e$",
-    "tip": "Nulle pour $\\alpha = \\frac{1}{2}$."
-  },
-  {
     "id": "fc-sii-04-10",
     "category": "Formule Critique",
     "front": "Tension moyenne redressée",
     "back": "Pont monophasé, puis pont triphasé.",
     "formula": "$\\frac{2V_m}{\\pi}$ et $\\frac{3U_m}{\\pi}$",
     "tip": "$U_m$ est l'amplitude de la tension composée."
-  },
-  {
-    "id": "fc-sii-04-11",
-    "category": "Formule Critique",
-    "front": "Les quatre équations de la MCC",
-    "back": "Flux constant.",
-    "formula": "$u = e + Ri + L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$, $e = K\\Omega$, $C = Ki$, $J\\frac{\\mathrm{d}\\Omega}{\\mathrm{d}t} = C - C_r$"
   },
   {
     "id": "fc-sii-04-12",
@@ -102,7 +87,7 @@
     "id": "fc-sii-04-14",
     "category": "Formule Critique",
     "front": "Couple de la machine asynchrone près du synchronisme",
-    "back": "Pour un petit glissement.",
+    "back": "Pour un petit glissement. $R$ est la résistance du rotor, ramenée au stator.",
     "formula": "$C_{em} \\approx \\frac{3V^2}{R\\,\\Omega_s}\\,g$",
     "tip": "Proportionnel au glissement et au carré de la tension."
   },

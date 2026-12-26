@@ -108,22 +108,6 @@
     "keyFormula": "\\Delta i = \\frac{\\alpha(1-\\alpha)\\,U_e}{L\\,f}"
   },
   {
-    "id": "qcm-sii-04-09",
-    "difficulty": "Calculatoire",
-    "question": "Une machine asynchrone à $2$ paires de pôles, alimentée en $50\\ \\text{Hz}$, tourne à $1440$ tours par minute. Quel est son glissement ?",
-    "options": [
-      "$4\\,\\%$",
-      "$6\\,\\%$",
-      "$52\\,\\%$",
-      "$96\\,\\%$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$N_s = \\frac{60 \\times 50}{2} = 1500$ tours par minute.",
-      "$g = \\frac{1500 - 1440}{1500} = 0{,}04$."
-    ]
-  },
-  {
     "id": "qcm-sii-04-10",
     "difficulty": "Type Concours",
     "question": "Un moteur triphasé absorbe $20\\ \\text{A}$ en ligne sous $400\\ \\text{V}$ entre phases, avec $\\cos\\varphi = 0{,}80$ ($\\sqrt{3} \\approx 1{,}73$). Quelle puissance active absorbe-t-il ?",

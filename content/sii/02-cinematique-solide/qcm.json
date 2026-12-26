@@ -95,38 +95,6 @@
     "trap": "La réponse [[B]] résulte d'une erreur d'orientation du trièdre lors du calcul de $\\vec{z}_0 \\wedge \\vec{y}_0 = -\\vec{x}_0$ : physiquement, si la roue avance selon $+\\vec{x}_0$ ($v_C > 0$), elle doit tourner dans le sens horaire ($-\\vec{z}_0$, donc $\\omega > 0$)."
   },
   {
-    "id": "qcm-sii-02-09",
-    "difficulty": "Calculatoire",
-    "question": "Un engrenage a un pignon de $20$ dents qui entraîne une roue de $80$ dents. Le pignon tourne à $1200$ tours par minute. À quelle vitesse la roue tourne-t-elle ?",
-    "options": [
-      "$300\\ \\text{tr}\\cdot\\text{min}^{-1}$",
-      "$4800\\ \\text{tr}\\cdot\\text{min}^{-1}$",
-      "$1200\\ \\text{tr}\\cdot\\text{min}^{-1}$",
-      "$60\\ \\text{tr}\\cdot\\text{min}^{-1}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\frac{\\omega_2}{\\omega_1} = \\frac{Z_1}{Z_2} = \\frac{1}{4}$ (en valeur absolue).",
-      "Pour un contact extérieur, le sens de rotation est inversé."
-    ],
-    "keyFormula": "\\frac{\\omega_2}{\\omega_1} = -\\frac{Z_1}{Z_2}"
-  },
-  {
-    "id": "qcm-sii-02-10",
-    "difficulty": "Calculatoire",
-    "question": "Une vis de pas $4\\ \\text{mm}$ tourne à $600$ tours par minute. À quelle vitesse l'écrou avance-t-il ?",
-    "options": [
-      "$40\\ \\text{mm}\\cdot\\text{s}^{-1}$",
-      "$2400\\ \\text{mm}\\cdot\\text{s}^{-1}$",
-      "$150\\ \\text{mm}\\cdot\\text{s}^{-1}$",
-      "$0{,}4\\ \\text{mm}\\cdot\\text{s}^{-1}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$600$ tours par minute font $10$ tours par seconde. L'écrou avance d'un pas par tour : $10 \\times 4 = 40\\ \\text{mm}\\cdot\\text{s}^{-1}$."
-    ]
-  },
-  {
     "id": "qcm-sii-02-11",
     "difficulty": "Type Concours",
     "question": "Une roue de rayon $R$ roule sans glisser à la vitesse $v$ de son centre. Quelle est la vitesse de son point le plus haut, par rapport au sol ?",

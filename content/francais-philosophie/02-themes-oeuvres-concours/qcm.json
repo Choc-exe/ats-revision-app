@@ -123,36 +123,6 @@
     ]
   },
   {
-    "id": "qcm-fr-02-09",
-    "difficulty": "Type Concours",
-    "question": "Ton exemple contredit l'idée de ton paragraphe. Que fais-tu ?",
-    "options": [
-      "Je le garde pour une partie qui défend l'idée contraire",
-      "Je le garde ici sans signaler la contradiction",
-      "Je change la fin de l'histoire",
-      "Je le mets en note en bas de page"
-    ],
-    "correct": 0,
-    "steps": [
-      "Un exemple gênant est souvent un bon argument pour la deuxième partie."
-    ]
-  },
-  {
-    "id": "qcm-fr-02-10",
-    "difficulty": "Application directe",
-    "question": "Que faut-il faire juste après une citation ?",
-    "options": [
-      "L'expliquer et la relier au sujet",
-      "Passer au paragraphe suivant",
-      "En donner une deuxième",
-      "Donner la date de naissance de l'auteur"
-    ],
-    "correct": 0,
-    "steps": [
-      "Une citation ne prouve rien toute seule : c'est ton commentaire qui fait la preuve."
-    ]
-  },
-  {
     "id": "qcm-fr-02-11",
     "difficulty": "Intermédiaire",
     "question": "Tu as oublié les mots exacts d'une citation. Quelle est la bonne solution ?",

@@ -454,22 +454,5 @@
       "Sur le bord, $x^2 = 1 - y^2$ : $f = 1 + y^2$, maximale pour $y = \\pm 1$."
     ],
     "trap": "La réponse [[B]] prend un point hors du disque."
-  },
-  {
-    "id": "qcm-math-11-28",
-    "difficulty": "Type Concours",
-    "question": "$f(x, y) = \\dfrac{xy}{x^2 + y^2}$ a-t-elle une limite en $(0, 0)$ ?",
-    "options": [
-      "Oui, $0$",
-      "Non : la limite dépend de la direction",
-      "Oui, $\\dfrac{1}{2}$",
-      "Oui, $1$"
-    ],
-    "correct": 1,
-    "steps": [
-      "Sur l'axe $y = 0$ : $f = 0$. Sur la droite $y = x$ : $f = \\frac{x^2}{2x^2} = \\frac{1}{2}$.",
-      "Deux limites différentes : il n'y a pas de limite."
-    ],
-    "trap": "La réponse [[A]] ne teste que les axes."
   }
 ]

@@ -96,22 +96,6 @@
     "trap": "La réponse [[A]] ($30\\%$) oublie que l'effet Joule est proportionnel au **carré** de l'intensité efficace ($I_{\\text{eff}}^2$), donc inversement proportionnel au carré du facteur de puissance $\\cos^2\\varphi$."
   },
   {
-    "id": "qcm-phys-03-06",
-    "difficulty": "Application directe",
-    "question": "Quelle est la résistance équivalente à $60\\ \\Omega$ et $30\\ \\Omega$ en parallèle ?",
-    "options": [
-      "$20\\ \\Omega$",
-      "$90\\ \\Omega$",
-      "$45\\ \\Omega$",
-      "$30\\ \\Omega$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$R_{\\text{éq}} = \\frac{R_1R_2}{R_1 + R_2} = \\frac{1800}{90} = 20\\ \\Omega$.",
-      "Elle est toujours plus petite que la plus petite des deux."
-    ]
-  },
-  {
     "id": "qcm-phys-03-07",
     "difficulty": "Application directe",
     "question": "Quelle grandeur est toujours continue dans un condensateur ?",
@@ -189,22 +173,6 @@
     "steps": [
       "À basse fréquence, le condensateur est un interrupteur ouvert : $u_s = u_e$. À haute fréquence, c'est un fil : $u_s = 0$.",
       "$\\underline{H} = \\frac{1}{1 + jRC\\omega}$, de module $\\frac{1}{\\sqrt{2}}$ pour $RC\\omega = 1$."
-    ]
-  },
-  {
-    "id": "qcm-phys-03-12",
-    "difficulty": "Type Concours",
-    "question": "Un circuit RLC série a $Q = 20$ et une fréquence de résonance de $1{,}0\\ \\text{kHz}$. Quelle est la largeur de sa bande passante ?",
-    "options": [
-      "$50\\ \\text{Hz}$",
-      "$20\\ \\text{kHz}$",
-      "$20\\ \\text{Hz}$",
-      "$500\\ \\text{Hz}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\Delta f = \\frac{f_0}{Q} = \\frac{1000}{20} = 50\\ \\text{Hz}$.",
-      "Plus $Q$ est grand, plus le filtre est sélectif."
     ]
   },
   {
@@ -515,7 +483,7 @@
       "$e^{-t/\\tau} = \\frac{1}{2}$ donne $t = \\tau\\ln 2 \\approx 0{,}69\\ \\text{s}$."
     ],
     "keyFormula": "$$t_{1/2} = \\tau\\ln 2$$",
-    "trap": "La réponse [[D]] est la durée au bout de laquelle la tension est divisée par $e$."
+    "trap": "La réponse [[C]] est la durée au bout de laquelle la tension est divisée par $e$."
   },
   {
     "id": "qcm-phys-03-30",

@@ -66,7 +66,7 @@
     "id": "fc-math-13-10",
     "category": "Méthode",
     "front": "Quel est le plan d'étude d'une courbe paramétrée ?",
-    "back": "Domaine, période et symétries, tableau commun des variations de $x$ et de $y$, points à tangente horizontale ou verticale, points stationnaires, branches infinies, tracé."
+    "back": "Domaine, période et symétries, tableau commun des variations de $x$ et de $y$, points à tangente horizontale ou verticale, points stationnaires, asymptotes verticales ou horizontales, tracé."
   },
   {
     "id": "fc-math-13-11",
@@ -80,12 +80,6 @@
     "category": "Méthode",
     "front": "Comment trouve-t-on la tangente en un point stationnaire ?",
     "back": "On calcule $\\vec{f}\\,''(t_0)$ : s'il n'est pas nul, il dirige la tangente. Sinon, on continue avec les dérivées suivantes."
-  },
-  {
-    "id": "fc-math-13-13",
-    "category": "Méthode",
-    "front": "Comment étudie-t-on une branche infinie quand $x$ et $y$ tendent vers l'infini ?",
-    "back": "On cherche $a = \\lim\\frac{y}{x}$, puis $b = \\lim(y - ax)$. Si $a$ et $b$ sont finis, la droite $y = ax + b$ est asymptote."
   },
   {
     "id": "fc-math-13-14",
@@ -132,13 +126,6 @@
     "front": "Vitesse en coordonnées polaires",
     "back": "On dérive $\\vec{OM} = r\\,\\vec{u}_r$.",
     "formula": "$\\vec{v} = r'\\,\\vec{u}_r + r\\theta'\\,\\vec{u}_\\theta$"
-  },
-  {
-    "id": "fc-math-13-21",
-    "category": "Formule Critique",
-    "front": "Paramétrer une branche d'hyperbole",
-    "back": "Avec les fonctions hyperboliques, car $\\mathrm{ch}^2 - \\mathrm{sh}^2 = 1$.",
-    "formula": "$x = a\\,\\mathrm{ch}\\,t$, $y = b\\,\\mathrm{sh}\\,t$ : $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$"
   },
   {
     "id": "fc-math-13-22",

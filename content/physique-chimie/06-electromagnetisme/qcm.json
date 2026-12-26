@@ -126,21 +126,6 @@
     "keyFormula": "B = \\frac{\\mu_0 I}{2\\pi r}"
   },
   {
-    "id": "qcm-phys-06-09",
-    "difficulty": "Calculatoire",
-    "question": "Une spire de surface $10\\ \\text{cm}^2$ est perpendiculaire à un champ $B$ qui passe de $0$ à $0{,}50\\ \\text{T}$ en $10\\ \\text{ms}$. Quelle est la valeur de la f.é.m. induite ?",
-    "options": [
-      "$50\\ \\text{mV}$",
-      "$5{,}0\\ \\text{V}$",
-      "$0{,}50\\ \\text{mV}$",
-      "$500\\ \\text{mV}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$|e| = \\left|\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}\\right| = \\frac{0{,}50 \\times 10 \\times 10^{-4}}{10^{-2}} = 0{,}050\\ \\text{V}$."
-    ]
-  },
-  {
     "id": "qcm-phys-06-10",
     "difficulty": "Calculatoire",
     "question": "Que mesure une pince ampèremétrique fermée autour des deux fils (phase et neutre) d'un appareil qui consomme $10\\ \\text{A}$ ?",

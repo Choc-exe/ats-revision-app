@@ -157,12 +157,6 @@
     "formula": "$f(x, y) = g(y)$"
   },
   {
-    "id": "fc-math-11-24",
-    "category": "Méthode",
-    "front": "Prouver qu'une fonction n'a pas de limite en un point",
-    "back": "On s'approche du point par deux chemins différents, par exemple $y = 0$ et $y = x$. Si les limites sont différentes, il n'y a pas de limite."
-  },
-  {
     "id": "fc-math-11-25",
     "category": "Définition",
     "front": "Matrice hessienne",

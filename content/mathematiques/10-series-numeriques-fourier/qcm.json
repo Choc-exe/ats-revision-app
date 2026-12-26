@@ -156,37 +156,6 @@
     ]
   },
   {
-    "id": "qcm-math-10-11",
-    "difficulty": "Calculatoire",
-    "question": "Que vaut $\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{2^n}{5^{n}}$ ?",
-    "options": [
-      "$\\dfrac{5}{3}$",
-      "$\\dfrac{2}{3}$",
-      "$\\dfrac{5}{2}$",
-      "$\\dfrac{3}{5}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Raison $\\frac{2}{5}$ : $\\frac{1}{1 - 2/5} = \\frac{5}{3}$."
-    ]
-  },
-  {
-    "id": "qcm-math-10-12",
-    "difficulty": "Type Concours",
-    "question": "Un signal vaut $u(t) = 2 + 6\\cos(\\omega t) + 8\\sin(3\\omega t)$. Quelle est sa valeur efficace au carré ?",
-    "options": [
-      "$54$",
-      "$52$",
-      "$104$",
-      "$100$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Formule de Parseval : $\\langle u^2\\rangle = a_0^2 + \\frac{1}{2}\\sum(a_n^2 + b_n^2)$.",
-      "$4 + \\frac{36 + 64}{2} = 54$."
-    ]
-  },
-  {
     "id": "qcm-math-10-13",
     "difficulty": "Intermédiaire",
     "question": "Quel signal n'a que des termes en cosinus, sans composante continue ?",

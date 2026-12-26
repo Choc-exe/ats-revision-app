@@ -299,7 +299,7 @@
     "options": [
       "Les groupes 1, 3 et 4",
       "Les groupes 3 et 4",
-      "Tous sauf le groupe 2",
+      "Les groupes 1 et 3",
       "Le groupe 3 seulement"
     ],
     "correct": 3,

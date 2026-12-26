@@ -112,22 +112,6 @@
     ]
   },
   {
-    "id": "qcm-math-06-07",
-    "difficulty": "Application directe",
-    "question": "$A$ est une matrice $3 \\times 3$ avec $\\det A = 5$. Que vaut $\\det(2A)$ ?",
-    "options": [
-      "$40$",
-      "$10$",
-      "$30$",
-      "$20$"
-    ],
-    "correct": 0,
-    "steps": [
-      "On multiplie chacune des $3$ lignes par $2$ : $\\det(2A) = 2^3 \\det A = 8 \\times 5 = 40$."
-    ],
-    "keyFormula": "\\det(\\lambda A) = \\lambda^n\\det A"
-  },
-  {
     "id": "qcm-math-06-08",
     "difficulty": "Calculatoire",
     "question": "Quelles sont les valeurs propres de $\\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$ ?",
