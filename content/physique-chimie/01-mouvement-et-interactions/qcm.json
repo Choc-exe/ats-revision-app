@@ -211,5 +211,350 @@
       "À la vitesse limite, l'accélération est nulle : $mg = \\beta v_{\\text{lim}}^2$.",
       "$v_{\\text{lim}} = \\sqrt{\\frac{mg}{\\beta}}$ est proportionnelle à $\\sqrt{m}$, donc multipliée par $2$."
     ]
+  },
+  {
+    "id": "qcm-phys-01-13",
+    "difficulty": "Intermédiaire",
+    "question": "La bille part de $x = 2\\ \\text{m}$ avec l'énergie mécanique $E_m = 2{,}25\\ \\text{J}$, sans frottement. Dans quelle zone reste-t-elle ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-double-puits.svg",
+      "alt": "Énergie potentielle en fonction de x : minimums de 0 J en x = -2 m et x = 2 m, maximum de 4 J en x = 0. La droite de l'énergie mécanique est à 2,25 J et coupe la courbe en x = -2,6 m, -1 m, 1 m et 2,6 m.",
+      "width": 353,
+      "height": 232
+    },
+    "options": [
+      "Entre $x \\approx -2{,}6\\ \\text{m}$ et $x \\approx 2{,}6\\ \\text{m}$",
+      "Entre $x = 0$ et $x \\approx 2{,}6\\ \\text{m}$",
+      "Entre $x = 1\\ \\text{m}$ et $x \\approx 2{,}6\\ \\text{m}$",
+      "Entre $x = -1\\ \\text{m}$ et $x = 1\\ \\text{m}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Le mouvement n'est possible que là où $E_p(x) \\le E_m$, car $E_c = E_m - E_p \\ge 0$.",
+      "La bille part de la cuvette de droite. La barrière de $4\\ \\text{J}$ en $x = 0$ dépasse $2{,}25\\ \\text{J}$ : elle ne peut pas passer à gauche."
+    ],
+    "keyFormula": "$$E_c = E_m - E_p(x) \\ge 0$$",
+    "trap": "La réponse [[A]] oublie la barrière : les deux cuvettes sont accessibles pour cette énergie, mais pas l'une depuis l'autre."
+  },
+  {
+    "id": "qcm-phys-01-14",
+    "difficulty": "Calculatoire",
+    "question": "La bille a une masse de $0{,}50\\ \\text{kg}$ et une énergie mécanique $E_m = 2{,}25\\ \\text{J}$. Quelle est sa vitesse maximale ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-double-puits.svg",
+      "alt": "Énergie potentielle en fonction de x : minimums de 0 J en x = -2 m et x = 2 m, maximum de 4 J en x = 0. La droite de l'énergie mécanique est à 2,25 J et coupe la courbe en x = -2,6 m, -1 m, 1 m et 2,6 m.",
+      "width": 353,
+      "height": 232
+    },
+    "options": [
+      "$2{,}1\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$4{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$9{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "La vitesse est maximale au minimum de $E_p$, ici $E_p = 0$ en $x = 2\\ \\text{m}$.",
+      "$\\frac{1}{2}mv^2 = 2{,}25$, donc $v = \\sqrt{\\frac{2 \\times 2{,}25}{0{,}50}} = 3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "trap": "La réponse [[D]] donne $v^2$ : la racine a été oubliée."
+  },
+  {
+    "id": "qcm-phys-01-15",
+    "difficulty": "Application directe",
+    "question": "Quelle énergie mécanique minimale faut-il donner à la bille pour passer d'une cuvette à l'autre ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-double-puits.svg",
+      "alt": "Énergie potentielle en fonction de x : minimums de 0 J en x = -2 m et x = 2 m, maximum de 4 J en x = 0. La droite de l'énergie mécanique est à 2,25 J et coupe la courbe en x = -2,6 m, -1 m, 1 m et 2,6 m.",
+      "width": 353,
+      "height": 232
+    },
+    "options": [
+      "$4\\ \\text{J}$",
+      "$0\\ \\text{J}$",
+      "$2{,}25\\ \\text{J}$",
+      "$6\\ \\text{J}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Il faut franchir le maximum de $E_p$ situé en $x = 0$, qui vaut $4\\ \\text{J}$."
+    ]
+  },
+  {
+    "id": "qcm-phys-01-16",
+    "difficulty": "Intermédiaire",
+    "question": "Un même oscillateur ($m$ et $k$ fixés) est lâché avec trois coefficients de frottement $h_1$, $h_2$ et $h_3$. Comment les classer ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-regimes.svg",
+      "alt": "Trois retours à l'équilibre depuis la même position. La courbe 1 oscille autour de zéro. La courbe 2 revient vite à zéro sans le dépasser. La courbe 3 revient lentement à zéro sans le dépasser.",
+      "width": 373,
+      "height": 209
+    },
+    "options": [
+      "$h_3 < h_2 < h_1$",
+      "$h_2 < h_1 < h_3$",
+      "$h_1 < h_3 < h_2$",
+      "$h_1 < h_2 < h_3$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$Q = \\frac{\\sqrt{km}}{h}$ : plus $h$ est grand, plus $Q$ est petit.",
+      "La courbe 1 oscille ($Q > \\frac{1}{2}$), la 2 est critique ($Q = \\frac{1}{2}$), la 3 est apériodique ($Q < \\frac{1}{2}$)."
+    ],
+    "keyFormula": "$$Q = \\frac{\\sqrt{km}}{h}$$",
+    "trap": "La réponse [[B]] suppose que le retour le plus rapide a le moins de frottement. Le retour le plus rapide sans dépassement est le régime critique."
+  },
+  {
+    "id": "qcm-phys-01-17",
+    "difficulty": "Calculatoire",
+    "question": "Une masse de $200\\ \\text{g}$ est accrochée à un ressort. À partir de l'enregistrement, quelle est la raideur du ressort ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-oscillations.svg",
+      "alt": "Position en fonction du temps : oscillations peu amorties, de 3 cm au départ, avec des maximums à 0 s, 0,4 s, 0,8 s, 1,2 s et 1,6 s.",
+      "width": 371,
+      "height": 227
+    },
+    "options": [
+      "$1{,}3\\ \\text{N}\\cdot\\text{m}^{-1}$",
+      "$3{,}1\\ \\text{N}\\cdot\\text{m}^{-1}$",
+      "$49\\ \\text{N}\\cdot\\text{m}^{-1}$",
+      "$490\\ \\text{N}\\cdot\\text{m}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "On lit la période $T = 0{,}40\\ \\text{s}$. L'amortissement est faible, donc $T \\approx T_0$.",
+      "$k = m\\left(\\frac{2\\pi}{T_0}\\right)^2 = 0{,}20 \\times 15{,}7^2 \\approx 49\\ \\text{N}\\cdot\\text{m}^{-1}$."
+    ],
+    "keyFormula": "$$k = \\frac{4\\pi^2m}{T_0^2}$$",
+    "trap": "La réponse [[A]] oublie le facteur $4\\pi^2$."
+  },
+  {
+    "id": "qcm-phys-01-18",
+    "difficulty": "Calculatoire",
+    "question": "Une bille de masse $0{,}50\\ \\text{kg}$ tombe avec un frottement $\\vec{f} = -h\\vec{v}$. Que vaut $h$ d'après la courbe ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-vitesse-limite.svg",
+      "alt": "Vitesse en fonction du temps : départ à 0, valeur finale 20 m/s. La tangente à l'origine atteint 20 m/s à t = 2 s.",
+      "width": 367,
+      "height": 227
+    },
+    "options": [
+      "$1{,}0\\ \\text{kg}\\cdot\\text{s}^{-1}$",
+      "$0{,}25\\ \\text{kg}\\cdot\\text{s}^{-1}$",
+      "$4{,}0\\ \\text{kg}\\cdot\\text{s}^{-1}$",
+      "$0{,}025\\ \\text{kg}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "La tangente à l'origine coupe l'asymptote à $t = \\tau = 2{,}0\\ \\text{s}$.",
+      "$\\tau = \\frac{m}{h}$, donc $h = \\frac{0{,}50}{2{,}0} = 0{,}25\\ \\text{kg}\\cdot\\text{s}^{-1}$.",
+      "Vérification : $v_{\\text{lim}} = g\\tau \\approx 20\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$\\tau = \\frac{m}{h} \\quad ; \\quad v_{\\text{lim}} = g\\tau$$",
+    "trap": "La réponse [[A]] calcule $m\\tau$ au lieu de $\\frac{m}{\\tau}$."
+  },
+  {
+    "id": "qcm-phys-01-19",
+    "difficulty": "Application directe",
+    "question": "Quel est le travail de la force $F_x$ entre $x = 0$ et $x = 4\\ \\text{m}$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-force.svg",
+      "alt": "Force en fonction de la position : elle monte en ligne droite de 0 N en x = 0 à 10 N en x = 2 m, puis reste à 10 N jusqu'à x = 4 m.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$30\\ \\text{J}$",
+      "$40\\ \\text{J}$",
+      "$20\\ \\text{J}$",
+      "$25\\ \\text{J}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le travail est l'aire sous la courbe $F_x(x)$.",
+      "Triangle : $\\frac{1}{2} \\times 2 \\times 10 = 10\\ \\text{J}$. Rectangle : $2 \\times 10 = 20\\ \\text{J}$. Total : $30\\ \\text{J}$."
+    ],
+    "keyFormula": "$$W = \\int_{x_1}^{x_2} F_x\\,\\mathrm{d}x$$",
+    "trap": "La réponse [[B]] fait $F_{\\max} \\times 4$ : la force n'est pas constante entre $0$ et $2\\ \\text{m}$."
+  },
+  {
+    "id": "qcm-phys-01-20",
+    "difficulty": "Calculatoire",
+    "question": "Un ballon est lancé du sol à $20\\ \\text{m}\\cdot\\text{s}^{-1}$ avec un angle de $30^\\circ$. Sans frottement et avec $g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$, à quelle distance retombe-t-il ?",
+    "options": [
+      "$17\\ \\text{m}$",
+      "$20\\ \\text{m}$",
+      "$40\\ \\text{m}$",
+      "$35\\ \\text{m}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Durée du vol : $z = v_0\\sin(\\alpha)\\,t - \\frac{1}{2}gt^2 = 0$, soit $t = \\frac{2 \\times 10}{10} = 2{,}0\\ \\text{s}$.",
+      "Portée : $x = v_0\\cos(\\alpha)\\,t = 20 \\times 0{,}866 \\times 2{,}0 \\approx 35\\ \\text{m}$."
+    ],
+    "keyFormula": "$$x_{\\text{portée}} = \\frac{v_0^2\\sin(2\\alpha)}{g}$$",
+    "trap": "La réponse [[A]] s'arrête au sommet de la trajectoire, à $t = 1{,}0\\ \\text{s}$."
+  },
+  {
+    "id": "qcm-phys-01-21",
+    "difficulty": "Intermédiaire",
+    "question": "Un projectile est lancé à $v_0$ avec un angle $\\alpha$, sans frottement. Que vaut sa vitesse au sommet de la trajectoire ?",
+    "options": [
+      "$0$",
+      "$v_0\\sin\\alpha$, horizontale",
+      "$v_0\\cos\\alpha$, horizontale",
+      "$v_0$, horizontale"
+    ],
+    "correct": 2,
+    "steps": [
+      "Aucune force n'est horizontale : $v_x = v_0\\cos\\alpha$ reste constant.",
+      "Au sommet, seule la composante verticale $v_z$ s'annule."
+    ],
+    "trap": "La réponse [[A]] n'est vraie que pour un lancer vertical."
+  },
+  {
+    "id": "qcm-phys-01-22",
+    "difficulty": "Calculatoire",
+    "question": "Un pendule de longueur $90\\ \\text{cm}$ est lâché sans vitesse à $60^\\circ$ de la verticale. Quelle est sa vitesse en bas ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$4{,}2\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$2{,}1\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$9{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "La tension du fil ne travaille pas : l'énergie mécanique se conserve.",
+      "Hauteur perdue : $\\ell(1 - \\cos 60^\\circ) = 0{,}45\\ \\text{m}$.",
+      "$v = \\sqrt{2 \\times 10 \\times 0{,}45} = 3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$v = \\sqrt{2g\\ell(1 - \\cos\\theta_0)}$$",
+    "trap": "La réponse [[A]] prend $\\ell$ comme hauteur de chute : ce serait vrai pour un départ à $90^\\circ$."
+  },
+  {
+    "id": "qcm-phys-01-23",
+    "difficulty": "Calculatoire",
+    "question": "Un skieur de $80\\ \\text{kg}$ part du repos et descend un dénivelé de $20\\ \\text{m}$. Il arrive à $15\\ \\text{m}\\cdot\\text{s}^{-1}$. Quel est le travail des frottements ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$-7{,}0\\ \\text{kJ}$",
+      "$-16\\ \\text{kJ}$",
+      "$-9{,}0\\ \\text{kJ}$",
+      "$-25\\ \\text{kJ}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\Delta E_c = \\frac{1}{2} \\times 80 \\times 15^2 = 9{,}0\\ \\text{kJ}$.",
+      "$W(\\vec{P}) = mgh = 16\\ \\text{kJ}$.",
+      "$W_f = \\Delta E_c - W(\\vec{P}) = 9{,}0 - 16 = -7{,}0\\ \\text{kJ}$."
+    ],
+    "keyFormula": "$$\\Delta E_c = W(\\vec{P}) + W_f$$",
+    "trap": "La réponse [[D]] ajoute les deux énergies au lieu de les soustraire."
+  },
+  {
+    "id": "qcm-phys-01-24",
+    "difficulty": "Intermédiaire",
+    "question": "La résistance de l'air sur une voiture est $f = \\beta v^2$. À vitesse constante, on double la vitesse. La puissance à fournir contre l'air est multipliée par :",
+    "options": [
+      "$2$",
+      "$4$",
+      "$16$",
+      "$8$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La puissance vaut $\\mathcal{P} = f\\,v = \\beta v^3$.",
+      "Avec une vitesse double : $2^3 = 8$."
+    ],
+    "keyFormula": "$$\\mathcal{P} = \\vec{F}\\cdot\\vec{v}$$",
+    "trap": "La réponse [[B]] est le facteur sur la force, pas sur la puissance."
+  },
+  {
+    "id": "qcm-phys-01-25",
+    "difficulty": "Calculatoire",
+    "question": "Un ressort de raideur $250\\ \\text{N}\\cdot\\text{m}^{-1}$, comprimé de $4{,}0\\ \\text{cm}$, lance une bille de $100\\ \\text{g}$ sur un plan horizontal sans frottement. Quelle est la vitesse de la bille ?",
+    "options": [
+      "$4{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}40\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{1}{2}kx^2 = \\frac{1}{2}mv^2$, donc $v = x\\sqrt{\\frac{k}{m}}$.",
+      "$v = 0{,}040 \\times \\sqrt{2500} = 2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$v = x\\sqrt{\\frac{k}{m}}$$"
+  },
+  {
+    "id": "qcm-phys-01-26",
+    "difficulty": "Calculatoire",
+    "question": "Un oscillateur amorti a $\\omega_0 = 20\\ \\text{rad}\\cdot\\text{s}^{-1}$ et $Q = 50$. Au bout de combien de temps l'amplitude est-elle divisée par $e$ ?",
+    "options": [
+      "$2{,}5\\ \\text{s}$",
+      "$5{,}0\\ \\text{s}$",
+      "$0{,}40\\ \\text{s}$",
+      "$16\\ \\text{s}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les racines de l'équation caractéristique ont pour partie réelle $-\\frac{\\omega_0}{2Q}$.",
+      "L'amplitude décroît en $e^{-t/\\tau}$ avec $\\tau = \\frac{2Q}{\\omega_0} = \\frac{100}{20} = 5{,}0\\ \\text{s}$."
+    ],
+    "keyFormula": "$$\\tau = \\frac{2Q}{\\omega_0}$$",
+    "trap": "La réponse [[A]] oublie le facteur $2$ : c'est le temps pour l'énergie, qui varie comme le carré de l'amplitude."
+  },
+  {
+    "id": "qcm-phys-01-27",
+    "difficulty": "Calculatoire",
+    "question": "Les coordonnées d'un point sont $x = 2t^2$ et $y = 3t$, en mètres et secondes. Que vaut sa vitesse à $t = 1\\ \\text{s}$ ?",
+    "options": [
+      "$5\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$7\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$4\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$3{,}6\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\dot{x} = 4t = 4\\ \\text{m}\\cdot\\text{s}^{-1}$ et $\\dot{y} = 3\\ \\text{m}\\cdot\\text{s}^{-1}$.",
+      "$v = \\sqrt{4^2 + 3^2} = 5\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$v = \\sqrt{\\dot{x}^2 + \\dot{y}^2}$$",
+    "trap": "La réponse [[B]] additionne les composantes. La réponse [[D]] calcule $\\sqrt{x^2 + y^2}$, la distance à l'origine."
+  },
+  {
+    "id": "qcm-phys-01-28",
+    "difficulty": "Type Concours",
+    "question": "Une masse suspendue à un ressort vertical l'allonge de $10\\ \\text{cm}$ à l'équilibre. Quelle est la période de ses oscillations ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$0{,}10\\ \\text{s}$",
+      "$2{,}0\\ \\text{s}$",
+      "Il manque la masse et la raideur",
+      "$0{,}63\\ \\text{s}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "À l'équilibre : $mg = k\\,\\Delta\\ell$, donc $\\frac{m}{k} = \\frac{\\Delta\\ell}{g}$.",
+      "$T_0 = 2\\pi\\sqrt{\\frac{\\Delta\\ell}{g}} = 2\\pi \\times \\sqrt{0{,}010} \\approx 0{,}63\\ \\text{s}$."
+    ],
+    "keyFormula": "$$T_0 = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{\\Delta\\ell}{g}}$$",
+    "trap": "La réponse [[C]] est tentante, mais l'équilibre donne directement le rapport $\\frac{m}{k}$."
+  },
+  {
+    "id": "qcm-phys-01-29",
+    "difficulty": "Application directe",
+    "question": "Un bloc glisse sans frottement sur un plan incliné de $30^\\circ$. Quelle est son accélération ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$8{,}7\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$10\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$5{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$5{,}8\\ \\text{m}\\cdot\\text{s}^{-2}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "On projette le PFD sur la ligne de plus grande pente : $ma = mg\\sin\\alpha$.",
+      "$a = 10 \\times \\sin 30^\\circ = 5{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$."
+    ],
+    "keyFormula": "$$a = g\\sin\\alpha$$",
+    "trap": "La réponse [[A]] utilise le cosinus, qui donne la réaction du support."
   }
 ]

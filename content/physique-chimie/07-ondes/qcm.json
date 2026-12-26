@@ -201,5 +201,331 @@
     "steps": [
       "C'est l'équation de Maxwell-Faraday : un champ magnétique variable crée un champ électrique. Par intégration sur une surface, elle redonne la loi de Faraday $e = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$."
     ]
+  },
+  {
+    "id": "qcm-phys-07-13",
+    "difficulty": "Calculatoire",
+    "question": "Cette corde a une masse linéique de $5{,}0\\ \\text{g}\\cdot\\text{m}^{-1}$. Quelle est sa tension ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-impulsion.svg",
+      "alt": "Impulsion sur une corde : son maximum est en x = 1,5 m à t = 0 et en x = 3,5 m à t = 10 ms, sans déformation.",
+      "width": 357,
+      "height": 227
+    },
+    "options": [
+      "$200\\ \\text{N}$",
+      "$1{,}0\\ \\text{N}$",
+      "$100\\ \\text{N}$",
+      "$2{,}0\\ \\text{N}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'impulsion avance de $2{,}0\\ \\text{m}$ en $10\\ \\text{ms}$ : $c = 200\\ \\text{m}\\cdot\\text{s}^{-1}$.",
+      "$c = \\sqrt{\\frac{T_0}{\\mu}}$, donc $T_0 = \\mu c^2 = 5{,}0 \\times 10^{-3} \\times 4{,}0 \\times 10^4 = 200\\ \\text{N}$."
+    ],
+    "keyFormula": "$$T_0 = \\mu c^2$$",
+    "trap": "La réponse [[B]] oublie le carré de la célérité."
+  },
+  {
+    "id": "qcm-phys-07-14",
+    "difficulty": "Intermédiaire",
+    "question": "À quel instant le point $x = 5{,}5\\ \\text{m}$ atteint-il son déplacement maximal ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-impulsion.svg",
+      "alt": "Impulsion sur une corde : son maximum est en x = 1,5 m à t = 0 et en x = 3,5 m à t = 10 ms, sans déformation.",
+      "width": 357,
+      "height": 227
+    },
+    "options": [
+      "$10\\ \\text{ms}$",
+      "$27{,}5\\ \\text{ms}$",
+      "$30\\ \\text{ms}$",
+      "$20\\ \\text{ms}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Célérité : $c = \\frac{3{,}5 - 1{,}5}{0{,}010} = 200\\ \\text{m}\\cdot\\text{s}^{-1}$.",
+      "Le maximum part de $1{,}5\\ \\text{m}$ : $t = \\frac{5{,}5 - 1{,}5}{200} = 20\\ \\text{ms}$."
+    ],
+    "keyFormula": "$$s(x, t) = f(x - ct)$$",
+    "trap": "La réponse [[B]] calcule $\\frac{5{,}5}{200}$ : l'impulsion n'est pas partie de $x = 0$."
+  },
+  {
+    "id": "qcm-phys-07-15",
+    "difficulty": "Calculatoire",
+    "question": "Cette corde vibre à $150\\ \\text{Hz}$. Quelle est la célérité des ondes ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-corde.svg",
+      "alt": "Corde fixée en x = 0 et x = 1,2 m, vibrant en trois fuseaux. Les nœuds sont en 0, 0,4 m, 0,8 m et 1,2 m.",
+      "width": 339,
+      "height": 194
+    },
+    "options": [
+      "$60\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$180\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$120\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$360\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Deux nœuds voisins sont distants de $0{,}4\\ \\text{m} = \\frac{\\lambda}{2}$, donc $\\lambda = 0{,}80\\ \\text{m}$.",
+      "$c = \\lambda f = 0{,}80 \\times 150 = 120\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$L = n\\,\\frac{\\lambda}{2}$$",
+    "trap": "La réponse [[A]] prend un fuseau pour une longueur d'onde entière."
+  },
+  {
+    "id": "qcm-phys-07-16",
+    "difficulty": "Application directe",
+    "question": "Ce mode vibre à $150\\ \\text{Hz}$. Quelle est la fréquence du mode fondamental de la corde ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-corde.svg",
+      "alt": "Corde fixée en x = 0 et x = 1,2 m, vibrant en trois fuseaux. Les nœuds sont en 0, 0,4 m, 0,8 m et 1,2 m.",
+      "width": 339,
+      "height": 194
+    },
+    "options": [
+      "$75\\ \\text{Hz}$",
+      "$50\\ \\text{Hz}$",
+      "$150\\ \\text{Hz}$",
+      "$450\\ \\text{Hz}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Il y a trois fuseaux : c'est le mode $n = 3$.",
+      "$f_n = n\\,f_1$, donc $f_1 = \\frac{150}{3} = 50\\ \\text{Hz}$."
+    ],
+    "keyFormula": "$$f_n = \\frac{nc}{2L}$$"
+  },
+  {
+    "id": "qcm-phys-07-17",
+    "difficulty": "Calculatoire",
+    "question": "Voici une même onde sinusoïdale, en un point puis à un instant donné. Quelle est sa célérité ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-double-periodicite.svg",
+      "alt": "En haut, le signal en un point en fonction du temps : maximums à 0,5 ms, 2,5 ms et 4,5 ms. En bas, le signal à un instant en fonction de x : un motif se répète tous les 0,68 m.",
+      "width": 333,
+      "height": 305
+    },
+    "options": [
+      "$340\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$680\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$170\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$1{,}4\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Période : $T = 2{,}0\\ \\text{ms}$. Longueur d'onde : $\\lambda = 0{,}68\\ \\text{m}$.",
+      "$c = \\frac{\\lambda}{T} = \\frac{0{,}68}{2{,}0 \\times 10^{-3}} = 340\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$c = \\frac{\\lambda}{T}$$",
+    "trap": "La réponse [[B]] lit une demi-période."
+  },
+  {
+    "id": "qcm-phys-07-18",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle est la direction du champ $\\vec{B}$ de cette onde plane progressive dans le vide ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-oppm.svg",
+      "alt": "Repère direct : x vers la droite, y vers le haut, z vers le lecteur. Le champ E est dirigé selon y et l'onde se propage selon x.",
+      "width": 286,
+      "height": 200
+    },
+    "options": [
+      "Selon $-\\vec{u}_z$",
+      "Selon $+\\vec{u}_y$",
+      "Selon $+\\vec{u}_x$",
+      "Selon $+\\vec{u}_z$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\vec{B} = \\frac{\\vec{u}\\wedge\\vec{E}}{c}$ avec $\\vec{u} = \\vec{u}_x$ et $\\vec{E}$ selon $\\vec{u}_y$.",
+      "$\\vec{u}_x\\wedge\\vec{u}_y = \\vec{u}_z$."
+    ],
+    "keyFormula": "$$\\vec{B} = \\frac{\\vec{u}\\wedge\\vec{E}}{c}$$",
+    "trap": "La réponse [[A]] calcule $\\vec{E}\\wedge\\vec{u}$ : l'ordre du produit vectoriel compte."
+  },
+  {
+    "id": "qcm-phys-07-19",
+    "difficulty": "Calculatoire",
+    "question": "Cette cellule de $100\\ \\text{cm}^{2}$ reçoit $1000\\ \\text{W}\\cdot\\text{m}^{-2}$. Quel est son rendement maximal ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/07-photovoltaique.svg",
+      "alt": "Caractéristique d'une cellule photovoltaïque : courant de 3,2 A à tension nulle, tension à vide de 0,6 V. Le point de puissance maximale est à 0,5 V et 3,0 A.",
+      "width": 363,
+      "height": 227
+    },
+    "options": [
+      "$19\\,\\%$",
+      "$30\\,\\%$",
+      "$15\\,\\%$",
+      "$1{,}5\\,\\%$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Puissance électrique maximale : $0{,}50 \\times 3{,}0 = 1{,}5\\ \\text{W}$.",
+      "Puissance reçue : $1000 \\times 0{,}010 = 10\\ \\text{W}$. Rendement : $15\\,\\%$."
+    ],
+    "keyFormula": "$$\\eta_{\\max} = \\frac{U_mI_m}{\\varphi_{\\text{inc}}S}$$",
+    "trap": "La réponse [[A]] multiplie la tension à vide par le courant de court-circuit : ces deux valeurs n'existent pas en même temps."
+  },
+  {
+    "id": "qcm-phys-07-20",
+    "difficulty": "Calculatoire",
+    "question": "On envoie une impulsion dans un câble coupé, où $c = 2{,}0 \\times 10^8\\ \\text{m}\\cdot\\text{s}^{-1}$. L'écho revient après $1{,}0\\ \\mu\\text{s}$. À quelle distance est la coupure ?",
+    "options": [
+      "$200\\ \\text{m}$",
+      "$100\\ \\text{m}$",
+      "$50\\ \\text{m}$",
+      "$400\\ \\text{m}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "L'impulsion fait l'aller et le retour : $2d = c\\,\\Delta t = 200\\ \\text{m}$.",
+      "$d = 100\\ \\text{m}$."
+    ],
+    "keyFormula": "$$d = \\frac{c\\,\\Delta t}{2}$$",
+    "trap": "La réponse [[A]] oublie le retour."
+  },
+  {
+    "id": "qcm-phys-07-21",
+    "difficulty": "Intermédiaire",
+    "question": "Dans une onde stationnaire, comment vibrent deux points situés entre deux nœuds voisins ?",
+    "options": [
+      "En phase, avec des amplitudes différentes",
+      "En phase, avec la même amplitude",
+      "Avec un déphasage qui dépend de leur distance",
+      "En opposition de phase"
+    ],
+    "correct": 0,
+    "steps": [
+      "$s(x, t) = 2A\\cos(kx)\\cos(\\omega t)$ : entre deux nœuds, $\\cos(kx)$ garde le même signe.",
+      "Tous les points passent par leur maximum en même temps, avec l'amplitude $2A|\\cos(kx)|$."
+    ],
+    "keyFormula": "$$s(x, t) = 2A\\cos(kx)\\cos(\\omega t)$$",
+    "trap": "La réponse [[C]] décrit une onde progressive. La réponse [[D]] est vraie de part et d'autre d'un nœud."
+  },
+  {
+    "id": "qcm-phys-07-22",
+    "difficulty": "Calculatoire",
+    "question": "Une antenne rayonne $100\\ \\text{W}$ de façon égale dans toutes les directions. Quelle puissance surfacique reçoit-on à $100\\ \\text{m}$ ?",
+    "options": [
+      "$1{,}0\\ \\text{W}\\cdot\\text{m}^{-2}$",
+      "$10\\ \\text{mW}\\cdot\\text{m}^{-2}$",
+      "$3{,}2\\ \\text{mW}\\cdot\\text{m}^{-2}$",
+      "$0{,}80\\ \\text{mW}\\cdot\\text{m}^{-2}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La puissance se répartit sur une sphère de surface $4\\pi r^2 = 1{,}26 \\times 10^5\\ \\text{m}^{2}$.",
+      "$\\langle\\Pi\\rangle = \\frac{100}{1{,}26 \\times 10^5} \\approx 8{,}0 \\times 10^{-4}\\ \\text{W}\\cdot\\text{m}^{-2}$."
+    ],
+    "keyFormula": "$$\\langle\\Pi\\rangle = \\frac{\\mathcal{P}}{4\\pi r^2}$$",
+    "trap": "La réponse [[C]] prend la surface d'un disque $\\pi r^2$."
+  },
+  {
+    "id": "qcm-phys-07-23",
+    "difficulty": "Type Concours",
+    "question": "Dans le vide, $\\vec{E} = E_0\\cos(\\omega t - kx)\\,\\vec{u}_z$. Quel est le champ magnétique ?",
+    "options": [
+      "$\\dfrac{E_0}{c}\\cos(\\omega t - kx)\\,\\vec{u}_y$",
+      "$-\\dfrac{E_0}{c}\\sin(\\omega t - kx)\\,\\vec{u}_y$",
+      "$-\\dfrac{E_0}{c}\\cos(\\omega t - kx)\\,\\vec{u}_y$",
+      "$-cE_0\\cos(\\omega t - kx)\\,\\vec{u}_y$"
+    ],
+    "correct": 2,
+    "steps": [
+      "L'onde se propage selon $+\\vec{u}_x$ : $\\vec{B} = \\frac{\\vec{u}_x\\wedge\\vec{E}}{c}$.",
+      "$\\vec{u}_x\\wedge\\vec{u}_z = -\\vec{u}_y$. Les deux champs sont en phase."
+    ],
+    "keyFormula": "$$\\vec{B} = \\frac{\\vec{u}\\wedge\\vec{E}}{c}$$"
+  },
+  {
+    "id": "qcm-phys-07-24",
+    "difficulty": "Application directe",
+    "question": "Une onde radio a une fréquence de $100\\ \\text{MHz}$ dans le vide. Quelle est la norme de son vecteur d'onde ?",
+    "options": [
+      "$3{,}0\\ \\text{rad}\\cdot\\text{m}^{-1}$",
+      "$2{,}1\\ \\text{rad}\\cdot\\text{m}^{-1}$",
+      "$0{,}33\\ \\text{rad}\\cdot\\text{m}^{-1}$",
+      "$19\\ \\text{rad}\\cdot\\text{m}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\lambda = \\frac{c}{f} = 3{,}0\\ \\text{m}$.",
+      "$k = \\frac{2\\pi}{\\lambda} = \\frac{6{,}28}{3{,}0} \\approx 2{,}1\\ \\text{rad}\\cdot\\text{m}^{-1}$."
+    ],
+    "keyFormula": "$$k = \\frac{2\\pi}{\\lambda} = \\frac{\\omega}{c}$$",
+    "trap": "La réponse [[A]] est la longueur d'onde en mètres."
+  },
+  {
+    "id": "qcm-phys-07-25",
+    "difficulty": "Intermédiaire",
+    "question": "Laquelle de ces fonctions est solution de l'équation de d'Alembert de célérité $c$, avec $\\omega = kc$ ?",
+    "options": [
+      "$A\\cos(kx)\\cos(\\omega t)$",
+      "$A\\,e^{-t/\\tau}\\cos(kx)$",
+      "$A\\cos(\\omega t - kx^2)$",
+      "$A\\,t^2\\cos(kx)$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{\\partial^2s}{\\partial x^2} = -k^2s$ et $\\frac{\\partial^2s}{\\partial t^2} = -\\omega^2s$.",
+      "$-k^2 = -\\frac{\\omega^2}{c^2}$ : l'équation est vérifiée. C'est une onde stationnaire."
+    ],
+    "keyFormula": "$$\\frac{\\partial^2s}{\\partial x^2} = \\frac{1}{c^2}\\frac{\\partial^2s}{\\partial t^2}$$"
+  },
+  {
+    "id": "qcm-phys-07-26",
+    "difficulty": "Application directe",
+    "question": "On multiplie par $4$ la tension d'une corde de guitare. Sa fréquence fondamentale est multipliée par :",
+    "options": [
+      "$4$",
+      "$16$",
+      "$\\sqrt{2}$",
+      "$2$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$f_1 = \\frac{c}{2L} = \\frac{1}{2L}\\sqrt{\\frac{T_0}{\\mu}}$.",
+      "La fréquence varie comme $\\sqrt{T_0}$ : $\\sqrt{4} = 2$."
+    ],
+    "keyFormula": "$$f_1 = \\frac{1}{2L}\\sqrt{\\frac{T_0}{\\mu}}$$"
+  },
+  {
+    "id": "qcm-phys-07-27",
+    "difficulty": "Intermédiaire",
+    "question": "Que signifie l'équation $\\text{div}\\,\\vec{B} = 0$ ?",
+    "options": [
+      "Le champ $\\vec{B}$ est uniforme",
+      "La circulation de $\\vec{B}$ sur tout contour fermé est nulle",
+      "Le flux de $\\vec{B}$ à travers toute surface fermée est nul",
+      "Le champ $\\vec{B}$ ne dépend pas du temps"
+    ],
+    "correct": 2,
+    "steps": [
+      "D'après le théorème d'Ostrogradski, le flux sortant est l'intégrale de la divergence : il est nul.",
+      "Conséquence : les lignes de champ magnétique se referment sur elles-mêmes."
+    ],
+    "keyFormula": "$$\\text{div}\\,\\vec{B} = 0 \\iff \\oiint\\vec{B}\\cdot\\mathrm{d}\\vec{S} = 0$$",
+    "trap": "La réponse [[B]] concerne le rotationnel, pas la divergence."
+  },
+  {
+    "id": "qcm-phys-07-28",
+    "difficulty": "Intermédiaire",
+    "question": "Dans une OPPM dans le vide, comment l'énergie se partage-t-elle entre champ électrique et champ magnétique ?",
+    "options": [
+      "Presque toute électrique, car $E \\gg B$",
+      "Moitié électrique, moitié magnétique",
+      "Presque toute magnétique",
+      "Cela dépend de la fréquence"
+    ],
+    "correct": 1,
+    "steps": [
+      "$w_e = \\frac{1}{2}\\varepsilon_0E^2$ et $w_m = \\frac{B^2}{2\\mu_0}$ avec $B = \\frac{E}{c}$.",
+      "$w_m = \\frac{E^2}{2\\mu_0c^2} = \\frac{1}{2}\\varepsilon_0E^2 = w_e$, car $\\mu_0\\varepsilon_0c^2 = 1$."
+    ],
+    "keyFormula": "$$w_e = w_m = \\frac{1}{2}\\varepsilon_0E^2$$",
+    "trap": "La réponse [[A]] compare des grandeurs qui n'ont pas la même unité."
   }
 ]

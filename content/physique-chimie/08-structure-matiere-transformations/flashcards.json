@@ -95,5 +95,85 @@
     "back": "Environ $20\\,\\%$ de dioxygène et $80\\,\\%$ de diazote, en volume ou en quantité de matière.",
     "formula": "$n(\\text{air}) \\approx 5\\,n(\\text{O}_2)$",
     "tip": "Le diazote ne réagit pas dans la combustion étudiée."
+  },
+  {
+    "id": "fc-phys-08-16",
+    "category": "Méthode",
+    "front": "Remplir un tableau d’avancement",
+    "back": "Une colonne par espèce, trois lignes : départ, pendant ($x$), fin ($x_{\\max}$). Réactif : $n_0 - \\nu x$. Produit : $n_0 + \\nu x$."
+  },
+  {
+    "id": "fc-phys-08-17",
+    "category": "Définition",
+    "front": "Mélange stœchiométrique",
+    "back": "Les réactifs sont dans les proportions des coefficients : ils disparaissent tous en même temps.",
+    "formula": "$\\frac{n_{A,0}}{\\nu_A} = \\frac{n_{B,0}}{\\nu_B}$"
+  },
+  {
+    "id": "fc-phys-08-18",
+    "category": "Méthode",
+    "front": "Trouver $x_{\\max}$ sur un graphe $n(x)$",
+    "back": "C'est l'abscisse où la première courbe de réactif atteint zéro. Cette courbe est celle du réactif limitant. Les pentes sont les coefficients."
+  },
+  {
+    "id": "fc-phys-08-19",
+    "category": "Définition",
+    "front": "Combustion complète, combustion incomplète",
+    "back": "Complète : seulement $\\text{CO}_2$ et $\\text{H}_2\\text{O}$. Incomplète, par manque de $\\text{O}_2$ : $\\text{CO}$ toxique et suie (carbone)."
+  },
+  {
+    "id": "fc-phys-08-20",
+    "category": "Formule Critique",
+    "front": "Lois de conservation d’une réaction nucléaire",
+    "back": "Le nombre de nucléons $A$ et la charge $Z$ se conservent, pas les éléments.",
+    "formula": "$\\sum A_{\\text{avant}} = \\sum A_{\\text{après}}$ et $\\sum Z_{\\text{avant}} = \\sum Z_{\\text{après}}$"
+  },
+  {
+    "id": "fc-phys-08-21",
+    "category": "Formule Critique",
+    "front": "Masse volumique d’un gaz parfait",
+    "back": "$M$ en $\\ \\text{kg}\\cdot\\text{mol}^{-1}$, $T$ en kelvins, $P$ en pascals.",
+    "formula": "$\\rho = \\frac{PM}{RT}$",
+    "tip": "À $P$ et $T$ fixées, un gaz est d'autant plus dense que sa masse molaire est grande."
+  },
+  {
+    "id": "fc-phys-08-22",
+    "category": "Formule Critique",
+    "front": "Volume molaire d’un gaz parfait",
+    "back": "Le même pour tous les gaz, environ $24\\ \\text{L}\\cdot\\text{mol}^{-1}$ à $20^\\circ\\text{C}$ et $1\\ \\text{bar}$.",
+    "formula": "$V_m = \\frac{RT}{P}$"
+  },
+  {
+    "id": "fc-phys-08-23",
+    "category": "Formule Critique",
+    "front": "Masse de $\\text{CO}_2$ par kilogramme de combustible",
+    "back": "$x$ est le nombre d'atomes de carbone par molécule, $M$ la masse molaire du combustible.",
+    "formula": "$\\frac{m_{\\text{CO}_2}}{m} = \\frac{44\\,x}{M}$",
+    "tip": "Méthane : $2{,}75$. Essence : environ $3{,}1$. Dihydrogène : $0$."
+  },
+  {
+    "id": "fc-phys-08-24",
+    "category": "Formule Critique",
+    "front": "Passer du PCI au PCS",
+    "back": "On ajoute l'énergie libérée par la condensation de l'eau formée.",
+    "formula": "$\\text{PCS} = \\text{PCI} + \\frac{m_{\\text{eau}}}{m_{\\text{carb}}}\\,\\ell_v$"
+  },
+  {
+    "id": "fc-phys-08-25",
+    "category": "Piège Classique",
+    "front": "D’où vient la masse du $\\text{CO}_2$ ?",
+    "back": "Un kilogramme d'essence en donne plus de trois : l'oxygène de l'air s'ajoute au carbone du combustible. La masse totale est bien conservée."
+  },
+  {
+    "id": "fc-phys-08-26",
+    "category": "Définition",
+    "front": "Isotopes",
+    "back": "Atomes de même $Z$ et de $A$ différents. Leurs propriétés chimiques sont les mêmes, leur stabilité nucléaire peut différer."
+  },
+  {
+    "id": "fc-phys-08-27",
+    "category": "Définition",
+    "front": "Ordres de grandeur d’énergie par kilogramme",
+    "back": "Combustion : quelques dizaines de $\\ \\text{MJ}$. Fission de l'uranium 235 : environ $8 \\times 10^7\\ \\text{MJ}$, soit un million de fois plus."
   }
 ]

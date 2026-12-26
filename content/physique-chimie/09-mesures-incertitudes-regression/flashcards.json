@@ -95,5 +95,84 @@
     "category": "Piège Classique",
     "front": "Quelle erreur fait-on souvent en arrondissant ?",
     "back": "Arrondir trop tôt. On garde tous les chiffres dans les calculs et on arrondit seulement le résultat final."
+  },
+  {
+    "id": "fc-phys-09-16",
+    "category": "Formule Critique",
+    "front": "Incertitude-type d’une lecture sur une graduation",
+    "back": "Une seule lecture sur une échelle de pas $d$ : la valeur est quelque part dans $\\pm\\frac{d}{2}$.",
+    "formula": "$u = \\frac{d}{2\\sqrt{3}} = \\frac{d}{\\sqrt{12}}$"
+  },
+  {
+    "id": "fc-phys-09-17",
+    "category": "Formule Critique",
+    "front": "Incertitude avec la notice d’un appareil",
+    "back": "La notice donne une limite $\\pm a$. Sans autre information, on prend une loi uniforme.",
+    "formula": "$u = \\frac{a}{\\sqrt{3}}$",
+    "tip": "« $0{,}5\\,\\%$ + 2 digits » : on ajoute les deux termes pour trouver $a$."
+  },
+  {
+    "id": "fc-phys-09-18",
+    "category": "Méthode",
+    "front": "Pourquoi mesurer plusieurs périodes à la fois ?",
+    "back": "L'erreur au chronomètre ne se produit qu'au départ et à l'arrêt. En la répartissant sur $N$ périodes, on divise l'incertitude par $N$.",
+    "formula": "$u(T) = \\frac{u(t)}{N}$"
+  },
+  {
+    "id": "fc-phys-09-19",
+    "category": "Définition",
+    "front": "Fidélité et justesse",
+    "back": "Fidèle : mesures peu dispersées. Juste : moyenne proche de la valeur vraie. Un appareil peut être fidèle sans être juste, s'il est mal étalonné."
+  },
+  {
+    "id": "fc-phys-09-20",
+    "category": "Méthode",
+    "front": "Linéariser une loi de puissance $y = kx^n$",
+    "back": "On trace $\\ln y$ en fonction de $\\ln x$. La pente est l'exposant $n$.",
+    "formula": "$\\ln y = n\\ln x + \\ln k$"
+  },
+  {
+    "id": "fc-phys-09-21",
+    "category": "Méthode",
+    "front": "Linéariser une loi exponentielle",
+    "back": "$y = A\\,e^{-x/x_0}$ : on trace $\\ln y$ en fonction de $x$.",
+    "formula": "Pente $-\\frac{1}{x_0}$, ordonnée à l'origine $\\ln A$"
+  },
+  {
+    "id": "fc-phys-09-22",
+    "category": "Définition",
+    "front": "Résidu d’une régression",
+    "back": "Écart entre la valeur mesurée et la valeur donnée par la droite. Un bon modèle donne des résidus répartis au hasard autour de zéro.",
+    "formula": "$e_i = Y_i - (aX_i + b)$"
+  },
+  {
+    "id": "fc-phys-09-23",
+    "category": "Piège Classique",
+    "front": "Un coefficient $R^2$ proche de 1 suffit-il ?",
+    "back": "Non. Une courbe légèrement arrondie peut donner $R^2 = 0{,}99$. Il faut regarder les résidus et les barres d'incertitude."
+  },
+  {
+    "id": "fc-phys-09-24",
+    "category": "Piège Classique",
+    "front": "Produit ou somme : quelle règle d’incertitude ?",
+    "back": "Somme ou différence : on compose les incertitudes absolues. Produit ou quotient : on compose les incertitudes relatives, multipliées par les exposants."
+  },
+  {
+    "id": "fc-phys-09-25",
+    "category": "Définition",
+    "front": "Que signifie une incertitude-type pour une loi normale ?",
+    "back": "Environ $68\\,\\%$ des mesures sont à moins d'une incertitude-type de la moyenne, et environ $95\\,\\%$ à moins de deux. D'où la limite $z = 2$."
+  },
+  {
+    "id": "fc-phys-09-26",
+    "category": "Méthode",
+    "front": "Quelle grandeur mesurer avec le plus de soin ?",
+    "back": "Celle dont le terme est le plus grand dans l'incertitude relative, exposant compris. Améliorer les autres ne change presque rien."
+  },
+  {
+    "id": "fc-phys-09-27",
+    "category": "Méthode",
+    "front": "Obtenir l’incertitude sur une pente",
+    "back": "Par Monte-Carlo : on tire au hasard des points dans leurs barres d'incertitude, on refait la régression à chaque fois, puis on prend l'écart-type des pentes."
   }
 ]

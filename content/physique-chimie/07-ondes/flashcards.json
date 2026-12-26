@@ -108,5 +108,86 @@
     "category": "Définition",
     "front": "Onde plane, onde progressive, onde monochromatique",
     "back": "Plane : les champs sont uniformes sur tout plan perpendiculaire à la propagation. Progressive : elle se propage dans un seul sens. Monochromatique : une seule fréquence."
+  },
+  {
+    "id": "fc-phys-07-16",
+    "category": "Méthode",
+    "front": "Sens de propagation : comment le lire ?",
+    "back": "On regarde les signes devant $x$ et $t$. Signes contraires, $\\omega t - kx$ : vers les $x$ croissants. Même signe, $\\omega t + kx$ : vers les $x$ décroissants."
+  },
+  {
+    "id": "fc-phys-07-17",
+    "category": "Définition",
+    "front": "Période temporelle et période spatiale",
+    "back": "$T$ se lit sur un enregistrement en un point fixe. $\\lambda$ se lit sur une photo à un instant fixe. L'onde avance de $\\lambda$ pendant $T$.",
+    "formula": "$\\lambda = cT$"
+  },
+  {
+    "id": "fc-phys-07-18",
+    "category": "Formule Critique",
+    "front": "Relation de dispersion dans le vide",
+    "back": "Elle vient de l'équation de d'Alembert, avec une onde sinusoïdale.",
+    "formula": "$k = \\frac{\\omega}{c}$"
+  },
+  {
+    "id": "fc-phys-07-19",
+    "category": "Piège Classique",
+    "front": "Onde progressive ou stationnaire ?",
+    "back": "Progressive : tous les points ont la même amplitude, avec un déphasage. Stationnaire : amplitude variable selon le point, nœuds fixes, pas de transport d'énergie en moyenne."
+  },
+  {
+    "id": "fc-phys-07-20",
+    "category": "Formule Critique",
+    "front": "Position des nœuds et des ventres",
+    "back": "Nœud à nœud : $\\frac{\\lambda}{2}$. Nœud à ventre voisin : $\\frac{\\lambda}{4}$.",
+    "formula": "$s = 2A\\cos(kx)\\cos(\\omega t)$ : nœuds pour $kx = \\frac{\\pi}{2} + n\\pi$"
+  },
+  {
+    "id": "fc-phys-07-21",
+    "category": "Définition",
+    "front": "Ordres de grandeur de longueurs d’onde",
+    "back": "Radio FM : $3\\ \\text{m}$. Wi-Fi : $12\\ \\text{cm}$. Infrarouge thermique : $10\\ \\mu\\text{m}$. Visible : $0{,}4$ à $0{,}8\\ \\mu\\text{m}$. Rayons X : $0{,}1\\ \\text{nm}$."
+  },
+  {
+    "id": "fc-phys-07-22",
+    "category": "Méthode",
+    "front": "Méthode pour une OPPM",
+    "back": "1. Direction de propagation dans la phase. 2. Polarisation : direction de $\\vec{E}$. 3. $\\vec{B}$ par la relation de structure. 4. Puissance avec le vecteur de Poynting, puis moyenne ($\\langle\\cos^2\\rangle = \\frac{1}{2}$)."
+  },
+  {
+    "id": "fc-phys-07-23",
+    "category": "Formule Critique",
+    "front": "Densité volumique d’énergie électromagnétique",
+    "back": "Somme des parts électrique et magnétique, égales dans une OPPM.",
+    "formula": "$w = \\frac{1}{2}\\varepsilon_0E^2 + \\frac{B^2}{2\\mu_0}$"
+  },
+  {
+    "id": "fc-phys-07-24",
+    "category": "Formule Critique",
+    "front": "Puissance à travers une surface",
+    "back": "C'est le flux du vecteur de Poynting.",
+    "formula": "$\\mathcal{P} = \\iint\\vec{\\Pi}\\cdot\\mathrm{d}\\vec{S}$",
+    "tip": "Source isotrope : $\\langle\\Pi\\rangle = \\frac{\\mathcal{P}}{4\\pi r^2}$."
+  },
+  {
+    "id": "fc-phys-07-25",
+    "category": "Méthode",
+    "front": "Démontrer l’équation d’onde de $\\vec{E}$ dans le vide",
+    "back": "On calcule $\\overrightarrow{\\text{rot}}(\\overrightarrow{\\text{rot}}\\,\\vec{E})$ de deux façons : avec Maxwell-Faraday puis Maxwell-Ampère, et avec la formule $\\overrightarrow{\\text{grad}}(\\text{div}\\,\\vec{E}) - \\Delta\\vec{E}$.",
+    "formula": "$\\Delta\\vec{E} = \\mu_0\\varepsilon_0\\frac{\\partial^2\\vec{E}}{\\partial t^2}$"
+  },
+  {
+    "id": "fc-phys-07-26",
+    "category": "Formule Critique",
+    "front": "Rendement d’une cellule photovoltaïque",
+    "back": "$U_m$ et $I_m$ sont les coordonnées du point de puissance maximale.",
+    "formula": "$\\eta = \\frac{U_mI_m}{\\varphi_{\\text{inc}}S}$",
+    "tip": "Ce point se trouve au coude de la caractéristique, pas à ses extrémités."
+  },
+  {
+    "id": "fc-phys-07-27",
+    "category": "Piège Classique",
+    "front": "Pourquoi mesure-t-on toujours une puissance moyenne en optique ?",
+    "back": "La lumière oscille à environ $5 \\times 10^{14}\\ \\text{Hz}$. Aucun capteur ne suit une telle fréquence : il ne voit que la moyenne, d'où le facteur $\\frac{1}{2}$."
   }
 ]

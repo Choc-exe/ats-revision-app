@@ -181,5 +181,335 @@
     "steps": [
       "$\\ln(u_C) = \\ln E - \\frac{t}{\\tau}$ : une droite de pente $-\\frac{1}{\\tau}$."
     ]
+  },
+  {
+    "id": "qcm-phys-09-13",
+    "difficulty": "Calculatoire",
+    "question": "On a tracé $T^2$ en fonction de la longueur d'un pendule. Quelle valeur de $g$ obtient-on ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-pendule.svg",
+      "alt": "Carré de la période d'un pendule en fonction de sa longueur : cinq points alignés avec l'origine, sur une droite qui passe par 4 s² pour 1 m.",
+      "width": 354,
+      "height": 227
+    },
+    "options": [
+      "$4{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$2{,}5\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$9{,}9\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$39\\ \\text{m}\\cdot\\text{s}^{-2}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$T^2 = \\frac{4\\pi^2}{g}L$ : la pente vaut $a = \\frac{4\\pi^2}{g}$.",
+      "On lit $a = 4{,}0\\ \\text{s}^{2}\\cdot\\text{m}^{-1}$, donc $g = \\frac{39{,}5}{4{,}0} \\approx 9{,}9\\ \\text{m}\\cdot\\text{s}^{-2}$."
+    ],
+    "keyFormula": "$$g = \\frac{4\\pi^2}{a}$$",
+    "trap": "La réponse [[A]] confond $g$ et la pente."
+  },
+  {
+    "id": "qcm-phys-09-14",
+    "difficulty": "Calculatoire",
+    "question": "Cette droite vient de la décharge d'un condensateur dans une résistance. Que vaut $\\tau$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-ln-decharge.svg",
+      "alt": "Logarithme de la tension d'un condensateur en décharge en fonction du temps : droite passant par 2 à t = 0 et 0 à t = 4 ms.",
+      "width": 363,
+      "height": 227
+    },
+    "options": [
+      "$0{,}50\\ \\text{ms}$",
+      "$2{,}0\\ \\text{ms}$",
+      "$4{,}0\\ \\text{ms}$",
+      "$1{,}0\\ \\text{ms}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\ln(u_C) = \\ln(E) - \\frac{t}{\\tau}$ : la pente vaut $-\\frac{1}{\\tau}$.",
+      "Pente lue : $\\frac{0 - 2}{4} = -0{,}50\\ \\text{ms}^{-1}$, donc $\\tau = 2{,}0\\ \\text{ms}$."
+    ],
+    "keyFormula": "$$\\tau = -\\frac{1}{a}$$",
+    "trap": "La réponse [[A]] est la valeur absolue de la pente. La réponse [[C]] est l'abscisse où $u_C = 1\\ \\text{V}$, qui n'a rien de spécial."
+  },
+  {
+    "id": "qcm-phys-09-15",
+    "difficulty": "Intermédiaire",
+    "question": "Que valait la tension du condensateur au départ ($u_C$ en volts dans le logarithme) ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-ln-decharge.svg",
+      "alt": "Logarithme de la tension d'un condensateur en décharge en fonction du temps : droite passant par 2 à t = 0 et 0 à t = 4 ms.",
+      "width": 363,
+      "height": 227
+    },
+    "options": [
+      "$7{,}4\\ \\text{V}$",
+      "$2{,}0\\ \\text{V}$",
+      "$100\\ \\text{V}$",
+      "$0{,}69\\ \\text{V}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'ordonnée à l'origine vaut $\\ln(E) = 2{,}0$.",
+      "$E = e^{2{,}0} \\approx 7{,}4\\ \\text{V}$."
+    ],
+    "keyFormula": "$$E = e^b$$",
+    "trap": "La réponse [[B]] oublie le logarithme. La réponse [[C]] utilise le logarithme décimal."
+  },
+  {
+    "id": "qcm-phys-09-16",
+    "difficulty": "Intermédiaire",
+    "question": "Le centre est la valeur vraie. Quelle cible montre des mesures peu dispersées mais avec une erreur systématique ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-cibles.svg",
+      "alt": "Quatre cibles de neuf tirs. Cible 1 : tirs groupés au centre. Cible 2 : tirs groupés loin du centre. Cible 3 : tirs dispersés autour du centre. Cible 4 : tirs dispersés et décalés par rapport au centre.",
+      "width": 301,
+      "height": 321
+    },
+    "options": [
+      "La cible 1",
+      "La cible 3",
+      "La cible 4",
+      "La cible 2"
+    ],
+    "correct": 3,
+    "steps": [
+      "Tirs groupés : faible erreur aléatoire.",
+      "Tous décalés dans le même sens : erreur systématique, par exemple un appareil mal étalonné."
+    ],
+    "trap": "La cible 4 a aussi une erreur systématique, mais ses mesures sont très dispersées."
+  },
+  {
+    "id": "qcm-phys-09-17",
+    "difficulty": "Intermédiaire",
+    "question": "Dans quel cas la moyenne d'un grand nombre de mesures améliore-t-elle vraiment le résultat, qui était mauvais à chaque mesure ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-cibles.svg",
+      "alt": "Quatre cibles de neuf tirs. Cible 1 : tirs groupés au centre. Cible 2 : tirs groupés loin du centre. Cible 3 : tirs dispersés autour du centre. Cible 4 : tirs dispersés et décalés par rapport au centre.",
+      "width": 301,
+      "height": 321
+    },
+    "options": [
+      "La cible 1",
+      "La cible 2",
+      "La cible 3",
+      "Les cibles 2 et 3"
+    ],
+    "correct": 2,
+    "steps": [
+      "La moyenne réduit l'erreur aléatoire : $u = \\frac{s}{\\sqrt{N}}$.",
+      "Elle ne corrige pas un décalage systématique : la moyenne de la cible 2 reste à côté."
+    ],
+    "keyFormula": "$$u(\\bar{x}) = \\frac{s}{\\sqrt{N}}$$",
+    "trap": "La réponse [[D]] oublie que répéter une mesure biaisée donne toujours le même biais."
+  },
+  {
+    "id": "qcm-phys-09-18",
+    "difficulty": "Application directe",
+    "question": "Voici le résultat d'une simulation de Monte-Carlo sur $g$. Quel résultat écris-tu ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-monte-carlo.svg",
+      "alt": "Histogramme en cloche de 4000 valeurs simulées de g, centré sur 9,8 m/s². 68 % des valeurs sont entre 9,6 et 10,0 m/s².",
+      "width": 351,
+      "height": 227
+    },
+    "options": [
+      "$g = 9{,}8\\ \\text{m}\\cdot\\text{s}^{-2}$, $u(g) = 0{,}4\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$g = 9{,}8\\ \\text{m}\\cdot\\text{s}^{-2}$, $u(g) = 0{,}2\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$g = 9{,}6\\ \\text{m}\\cdot\\text{s}^{-2}$, $u(g) = 0{,}4\\ \\text{m}\\cdot\\text{s}^{-2}$",
+      "$g = 9{,}8\\ \\text{m}\\cdot\\text{s}^{-2}$, $u(g) = 0{,}1\\ \\text{m}\\cdot\\text{s}^{-2}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "La meilleure estimation est la moyenne : $9{,}8\\ \\text{m}\\cdot\\text{s}^{-2}$.",
+      "L'incertitude-type est l'écart-type. Pour une loi normale, $68\\,\\%$ des valeurs sont à moins d'un écart-type : $10{,}0 - 9{,}8 = 0{,}2$."
+    ],
+    "keyFormula": "$$u(g) = \\text{écart-type des valeurs simulées}$$",
+    "trap": "La réponse [[A]] prend toute la largeur entre les tirets, soit deux écarts-types."
+  },
+  {
+    "id": "qcm-phys-09-19",
+    "difficulty": "Intermédiaire",
+    "question": "Trois droites ont été tracées à la main sur trois séries de mesures. Quel graphe de résidus montre une loi bien affine, mais une pente mal choisie ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-residus.svg",
+      "alt": "Trois graphes de résidus en fonction de X. Graphe 1 : points répartis au hasard autour de zéro. Graphe 2 : points en forme de parabole. Graphe 3 : points alignés sur une droite croissante qui passe par zéro.",
+      "width": 319,
+      "height": 362
+    },
+    "options": [
+      "Graphe 3",
+      "Graphe 1",
+      "Graphe 2",
+      "Aucun des trois"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les résidus du graphe 3 forment une droite : il reste une variation affine, il suffit d'augmenter la pente.",
+      "Graphe 1 : la droite convient. Graphe 2 : la loi n'est pas affine."
+    ],
+    "keyFormula": "$$e_i = Y_i - (aX_i + b)$$"
+  },
+  {
+    "id": "qcm-phys-09-20",
+    "difficulty": "Calculatoire",
+    "question": "Les barres représentent une incertitude-type de chaque côté. Quels groupes ont un résultat incompatible avec la référence ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-groupes.svg",
+      "alt": "Quatre mesures de g avec une barre d'une incertitude-type de chaque côté. Groupe 1 : 9,75 ± 0,05. Groupe 2 : 9,90 ± 0,08. Groupe 3 : 9,60 ± 0,05. Groupe 4 : 9,70 ± 0,08. Référence : 9,81.",
+      "width": 375,
+      "height": 196
+    },
+    "options": [
+      "Les groupes 1, 3 et 4",
+      "Les groupes 3 et 4",
+      "Tous sauf le groupe 2",
+      "Le groupe 3 seulement"
+    ],
+    "correct": 3,
+    "steps": [
+      "On calcule $z = \\frac{|g - 9{,}81|}{u}$ : $1{,}2$ ; $1{,}1$ ; $4{,}2$ ; $1{,}4$.",
+      "Seul le groupe 3 dépasse $2$."
+    ],
+    "keyFormula": "$$z = \\frac{|g_{\\text{exp}} - g_{\\text{réf}}|}{u(g)} \\le 2$$",
+    "trap": "La réponse [[A]] exige que la barre touche la référence. La limite est à deux incertitudes-types, pas une."
+  },
+  {
+    "id": "qcm-phys-09-21",
+    "difficulty": "Type Concours",
+    "question": "On mesure deux températures, $25{,}0^\\circ\\text{C}$ et $20{,}0^\\circ\\text{C}$, avec $u = 0{,}2^\\circ\\text{C}$ chacune. Quelle est l'incertitude relative sur leur écart ?",
+    "options": [
+      "$1{,}3\\,\\%$",
+      "$8{,}0\\,\\%$",
+      "$5{,}7\\,\\%$",
+      "$4{,}0\\,\\%$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$u(\\Delta T) = \\sqrt{0{,}2^2 + 0{,}2^2} = 0{,}28^\\circ\\text{C}$.",
+      "$\\frac{0{,}28}{5{,}0} \\approx 5{,}7\\,\\%$. Une petite différence entre deux grandes valeurs est toujours peu précise."
+    ],
+    "keyFormula": "$$u(X - Y) = \\sqrt{u(X)^2 + u(Y)^2}$$",
+    "trap": "La réponse [[A]] compose les incertitudes relatives : c'est la règle des produits. La réponse [[B]] additionne les incertitudes."
+  },
+  {
+    "id": "qcm-phys-09-22",
+    "difficulty": "Calculatoire",
+    "question": "On calcule $g = \\dfrac{4\\pi^2L}{T^2}$ avec $\\dfrac{u(L)}{L} = 0{,}3\\,\\%$ et $\\dfrac{u(T)}{T} = 0{,}2\\,\\%$. Quelle est l'incertitude relative sur $g$ ?",
+    "options": [
+      "$0{,}36\\,\\%$",
+      "$0{,}5\\,\\%$",
+      "$0{,}7\\,\\%$",
+      "$0{,}1\\,\\%$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$T$ est au carré : son terme est multiplié par $2$.",
+      "$\\sqrt{0{,}3^2 + (2 \\times 0{,}2)^2} = \\sqrt{0{,}25} = 0{,}5\\,\\%$."
+    ],
+    "keyFormula": "$$\\frac{u(g)}{g} = \\sqrt{\\left(\\frac{u(L)}{L}\\right)^2 + \\left(2\\,\\frac{u(T)}{T}\\right)^2}$$",
+    "trap": "La réponse [[A]] oublie l'exposant $2$. La réponse [[C]] additionne au lieu de composer en quadrature."
+  },
+  {
+    "id": "qcm-phys-09-23",
+    "difficulty": "Intermédiaire",
+    "question": "Un chronomètre donne une incertitude-type de $0{,}2\\ \\text{s}$ sur une durée. On mesure $20$ périodes d'un pendule d'un seul coup. Quelle est l'incertitude-type sur la période ?",
+    "options": [
+      "$0{,}01\\ \\text{s}$",
+      "$0{,}2\\ \\text{s}$",
+      "$0{,}045\\ \\text{s}$",
+      "$4\\ \\text{s}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$T = \\frac{t}{20}$, donc $u(T) = \\frac{u(t)}{20} = 0{,}01\\ \\text{s}$."
+    ],
+    "keyFormula": "$$T = \\frac{t}{N} \\Rightarrow u(T) = \\frac{u(t)}{N}$$",
+    "trap": "La réponse [[C]] divise par $\\sqrt{20}$ : ce serait juste pour $20$ mesures séparées d'une seule période."
+  },
+  {
+    "id": "qcm-phys-09-24",
+    "difficulty": "Application directe",
+    "question": "On veut diviser par $10$ l'incertitude-type sur la moyenne. Par combien faut-il multiplier le nombre de mesures ?",
+    "options": [
+      "$10$",
+      "$\\sqrt{10}$",
+      "$20$",
+      "$100$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$u = \\frac{s}{\\sqrt{N}}$ : il faut multiplier $\\sqrt{N}$ par $10$, donc $N$ par $100$."
+    ],
+    "keyFormula": "$$u(\\bar{x}) = \\frac{s}{\\sqrt{N}}$$"
+  },
+  {
+    "id": "qcm-phys-09-25",
+    "difficulty": "Type Concours",
+    "question": "La notice d'un voltmètre indique une précision de $\\pm(0{,}5\\,\\%$ de la lecture $+\\ 2$ digits$)$. Il affiche $10{,}00\\ \\text{V}$. Quelle est l'incertitude-type, avec une loi uniforme ?",
+    "options": [
+      "$0{,}07\\ \\text{V}$",
+      "$0{,}03\\ \\text{V}$",
+      "$0{,}04\\ \\text{V}$",
+      "$1{,}2\\ \\text{V}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Un digit vaut $0{,}01\\ \\text{V}$. Demi-étendue : $a = 0{,}05 + 0{,}02 = 0{,}07\\ \\text{V}$.",
+      "$u = \\frac{a}{\\sqrt{3}} = \\frac{0{,}07}{1{,}73} \\approx 0{,}04\\ \\text{V}$."
+    ],
+    "keyFormula": "$$u = \\frac{a}{\\sqrt{3}}$$",
+    "trap": "La réponse [[A]] oublie de diviser par $\\sqrt{3}$. La réponse [[B]] oublie les deux digits."
+  },
+  {
+    "id": "qcm-phys-09-26",
+    "difficulty": "Type Concours",
+    "question": "On veut vérifier la loi $PV^\\gamma = \\text{cte}$ et mesurer $\\gamma$ avec une droite. Que faut-il tracer ?",
+    "options": [
+      "$P$ en fonction de $\\dfrac{1}{V}$, pente $\\gamma$",
+      "$\\ln P$ en fonction de $\\ln V$, pente $-\\gamma$",
+      "$\\ln P$ en fonction de $V$, pente $-\\gamma$",
+      "$\\ln P$ en fonction de $\\ln V$, pente $\\gamma$"
+    ],
+    "correct": 1,
+    "steps": [
+      "On prend le logarithme : $\\ln P + \\gamma\\ln V = \\text{cte}$.",
+      "$\\ln P = -\\gamma\\ln V + b$ : c'est une droite de pente $-\\gamma$."
+    ],
+    "keyFormula": "$$\\ln P = -\\gamma\\ln V + b$$",
+    "trap": "La réponse [[C]] convient à une loi exponentielle, pas à une loi de puissance."
+  },
+  {
+    "id": "qcm-phys-09-27",
+    "difficulty": "Calculatoire",
+    "question": "On trace $T^2$ en fonction de la masse accrochée à un ressort. La pente vaut $0{,}40\\ \\text{s}^{2}\\cdot\\text{kg}^{-1}$. Quelle est la raideur ?",
+    "options": [
+      "$99\\ \\text{N}\\cdot\\text{m}^{-1}$",
+      "$2{,}5\\ \\text{N}\\cdot\\text{m}^{-1}$",
+      "$16\\ \\text{N}\\cdot\\text{m}^{-1}$",
+      "$0{,}40\\ \\text{N}\\cdot\\text{m}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$T = 2\\pi\\sqrt{\\frac{m}{k}}$ donne $T^2 = \\frac{4\\pi^2}{k}\\,m$.",
+      "$k = \\frac{4\\pi^2}{0{,}40} \\approx 99\\ \\text{N}\\cdot\\text{m}^{-1}$."
+    ],
+    "keyFormula": "$$k = \\frac{4\\pi^2}{a}$$",
+    "trap": "La réponse [[B]] oublie le facteur $4\\pi^2$."
+  },
+  {
+    "id": "qcm-phys-09-28",
+    "difficulty": "Application directe",
+    "question": "Un calcul donne $m = 1234{,}6\\ \\text{g}$ et $u(m) = 23{,}4\\ \\text{g}$. Quelle écriture est correcte ?",
+    "options": [
+      "$m = 1234{,}6\\ \\text{g}$, $u(m) = 23\\ \\text{g}$",
+      "$m = 1{,}2\\ \\text{kg}$, $u(m) = 0{,}023\\ \\text{kg}$",
+      "$m = 1235\\ \\text{g}$, $u(m) = 23{,}4\\ \\text{g}$",
+      "$m = 1{,}235\\ \\text{kg}$, $u(m) = 0{,}023\\ \\text{kg}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "On garde deux chiffres significatifs sur l'incertitude : $0{,}023\\ \\text{kg}$.",
+      "La valeur s'arrête à la même décimale : $1{,}235\\ \\text{kg}$."
+    ],
+    "trap": "Dans les trois autres réponses, la mesure et l'incertitude ne s'arrêtent pas au même rang."
   }
 ]

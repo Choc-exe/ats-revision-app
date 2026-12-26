@@ -206,5 +206,344 @@
       "La relation de Bernoulli exprime la conservation de l'énergie mécanique : il ne faut ni viscosité, ni machine entre les deux points.",
       "Le régime est permanent et la masse volumique constante."
     ]
+  },
+  {
+    "id": "qcm-phys-04-13",
+    "difficulty": "Calculatoire",
+    "question": "Ce tube en U contient de l'eau. Que vaut $P - P_0$ ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/04-manometre.svg",
+      "alt": "Tube en U rempli d'eau. La branche gauche est reliée à un gaz de pression P, la branche droite est ouverte à l'air. Le niveau d'eau à droite est 20 cm plus haut que le niveau à gauche.",
+      "width": 268,
+      "height": 157
+    },
+    "options": [
+      "$-2{,}0\\ \\text{kPa}$",
+      "$+20\\ \\text{kPa}$",
+      "$+200\\ \\text{Pa}$",
+      "$+2{,}0\\ \\text{kPa}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Même liquide au repos : la pression est la même à la même altitude.",
+      "$P = P_0 + \\rho gh = P_0 + 1000 \\times 10 \\times 0{,}20$, donc $P - P_0 = 2{,}0\\ \\text{kPa}$."
+    ],
+    "keyFormula": "$$P - P_0 = \\rho gh$$",
+    "trap": "Le liquide est repoussé du côté où la pression est la plus forte : ici le gaz fait descendre le niveau de gauche."
+  },
+  {
+    "id": "qcm-phys-04-14",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la masse volumique du liquide 1 ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/04-pression-profondeur.svg",
+      "alt": "Surpression en fonction de la profondeur, pour deux liquides. Droite 1 : 0,5 bar à 4 m et 1 bar à 8 m. Droite 2 : 1 bar à 10 m.",
+      "width": 370,
+      "height": 227
+    },
+    "options": [
+      "$800\\ \\text{kg}\\cdot\\text{m}^{-3}$",
+      "$1000\\ \\text{kg}\\cdot\\text{m}^{-3}$",
+      "$1250\\ \\text{kg}\\cdot\\text{m}^{-3}$",
+      "$125\\ \\text{kg}\\cdot\\text{m}^{-3}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "La pente de $P - P_0 = \\rho gz$ vaut $\\rho g$.",
+      "$\\rho = \\frac{10^5}{10 \\times 8} = 1250\\ \\text{kg}\\cdot\\text{m}^{-3}$."
+    ],
+    "keyFormula": "$$P(z) = P_0 + \\rho gz$$",
+    "trap": "La réponse [[B]] correspond au liquide 2, de l'eau."
+  },
+  {
+    "id": "qcm-phys-04-15",
+    "difficulty": "Type Concours",
+    "question": "La section est divisée par $2$ dans l'étranglement ($S_1 = 2S_2$). Fluide parfait, $g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$. Quelle est la vitesse de l'eau en $S_1$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/04-venturi.svg",
+      "alt": "Conduite horizontale avec un étranglement : section S1 au départ, S2 plus petite au milieu. Deux tubes verticaux montrent le niveau d'eau. Le niveau au-dessus de S1 est 15 cm plus haut que celui au-dessus de S2.",
+      "width": 306,
+      "height": 178
+    },
+    "options": [
+      "$1{,}7\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les niveaux donnent $P_1 - P_2 = \\rho gh = 1000 \\times 10 \\times 0{,}15 = 1500\\ \\text{Pa}$.",
+      "Débit conservé : $v_2 = 2v_1$. Bernoulli : $P_1 - P_2 = \\frac{1}{2}\\rho(v_2^2 - v_1^2) = \\frac{3}{2}\\rho v_1^2$.",
+      "$v_1 = \\sqrt{\\frac{1500}{1500}} = 1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$P_1 - P_2 = \\frac{1}{2}\\rho(v_2^2 - v_1^2)$$",
+    "trap": "La réponse [[A]] applique $\\sqrt{2gh}$ et oublie la vitesse d'arrivée. La réponse [[C]] est $v_2$."
+  },
+  {
+    "id": "qcm-phys-04-16",
+    "difficulty": "Type Concours",
+    "question": "Au point de fonctionnement, quelle puissance la pompe fournit-elle à l'eau ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/04-pompe.svg",
+      "alt": "Hauteur en fonction du débit. La courbe de la pompe descend de 26 m à débit nul. La courbe de l'installation monte depuis 5 m à débit nul. Elles se croisent à 36 mètres cubes par heure et 20 m.",
+      "width": 367,
+      "height": 228
+    },
+    "options": [
+      "$2{,}0\\ \\text{kW}$",
+      "$7{,}2\\ \\text{kW}$",
+      "$0{,}50\\ \\text{kW}$",
+      "$1{,}5\\ \\text{kW}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les deux courbes se croisent à $36\\ \\text{m}^{3}\\cdot\\text{h}^{-1} = 0{,}010\\ \\text{m}^{3}\\cdot\\text{s}^{-1}$ et $H = 20\\ \\text{m}$.",
+      "$\\mathcal{P} = \\rho g H D_v = 1000 \\times 10 \\times 20 \\times 0{,}010 = 2{,}0\\ \\text{kW}$."
+    ],
+    "keyFormula": "$$\\mathcal{P}_u = \\rho g H D_v$$",
+    "trap": "La réponse [[C]] utilise $5\\ \\text{m}$, la seule hauteur à monter : elle oublie les pertes de charge."
+  },
+  {
+    "id": "qcm-phys-04-17",
+    "difficulty": "Intermédiaire",
+    "question": "Que valent les pertes de charge de l'installation au point de fonctionnement ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/04-pompe.svg",
+      "alt": "Hauteur en fonction du débit. La courbe de la pompe descend de 26 m à débit nul. La courbe de l'installation monte depuis 5 m à débit nul. Elles se croisent à 36 mètres cubes par heure et 20 m.",
+      "width": 367,
+      "height": 228
+    },
+    "options": [
+      "$20\\ \\text{m}$ d'eau, soit $2{,}0\\ \\text{bar}$",
+      "$5\\ \\text{m}$ d'eau, soit $0{,}5\\ \\text{bar}$",
+      "$6\\ \\text{m}$ d'eau, soit $0{,}6\\ \\text{bar}$",
+      "$15\\ \\text{m}$ d'eau, soit $1{,}5\\ \\text{bar}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "À débit nul, il n'y a pas de pertes : les $5\\ \\text{m}$ sont la hauteur à monter.",
+      "À $36\\ \\text{m}^{3}\\cdot\\text{h}^{-1}$ : $20 - 5 = 15\\ \\text{m}$ de pertes, soit $\\rho g \\times 15 = 1{,}5 \\times 10^5\\ \\text{Pa}$."
+    ],
+    "keyFormula": "$$H = h_{\\text{géo}} + \\frac{\\Delta P_{\\text{pertes}}}{\\rho g}$$"
+  },
+  {
+    "id": "qcm-phys-04-18",
+    "difficulty": "Calculatoire",
+    "question": "Dans ce modèle d'atmosphère isotherme, que vaut la pression à $16\\ \\text{km}$ d'altitude ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/04-atmosphere.svg",
+      "alt": "Pression en fonction de l'altitude : 1 bar au sol, puis décroissance exponentielle. La tangente à l'origine coupe l'axe des altitudes à 8 km.",
+      "width": 363,
+      "height": 227
+    },
+    "options": [
+      "$0$",
+      "$0{,}25\\ \\text{bar}$",
+      "$0{,}14\\ \\text{bar}$",
+      "$0{,}37\\ \\text{bar}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$P(z) = P_0\\,e^{-z/H}$. La tangente à l'origine coupe l'axe en $z = H = 8\\ \\text{km}$.",
+      "$P = e^{-2} \\approx 0{,}14\\ \\text{bar}$."
+    ],
+    "keyFormula": "$$P(z) = P_0\\,e^{-z/H}$$",
+    "trap": "La réponse [[A]] prolonge la tangente. La réponse [[B]] divise par deux à chaque $H$ au lieu de diviser par $e$."
+  },
+  {
+    "id": "qcm-phys-04-19",
+    "difficulty": "Application directe",
+    "question": "Un vérin hydraulique relie un petit piston de $5\\ \\text{cm}^{2}$ à un grand piston de $200\\ \\text{cm}^{2}$, à la même hauteur. On pousse le petit avec $100\\ \\text{N}$. Quelle force le grand exerce-t-il ?",
+    "options": [
+      "$100\\ \\text{N}$",
+      "$4{,}0\\ \\text{kN}$",
+      "$2{,}5\\ \\text{N}$",
+      "$160\\ \\text{kN}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "La pression est la même : $\\frac{F_1}{S_1} = \\frac{F_2}{S_2}$.",
+      "$F_2 = 100 \\times \\frac{200}{5} = 4000\\ \\text{N}$."
+    ],
+    "keyFormula": "$$F_2 = F_1\\,\\frac{S_2}{S_1}$$",
+    "trap": "L'énergie est conservée : le grand piston se déplace $40$ fois moins."
+  },
+  {
+    "id": "qcm-phys-04-20",
+    "difficulty": "Type Concours",
+    "question": "Un barrage vertical, large de $5{,}0\\ \\text{m}$, retient $4{,}0\\ \\text{m}$ d'eau. Quelle est la force de l'eau due à la surpression ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$400\\ \\text{kN}$",
+      "$800\\ \\text{kN}$",
+      "$200\\ \\text{kN}$",
+      "$1{,}6\\ \\text{MN}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La surpression $\\rho gz$ croît avec la profondeur : on intègre $\\mathrm{d}F = \\rho gz\\,L\\,\\mathrm{d}z$.",
+      "$F = \\frac{1}{2}\\rho gLH^2 = \\frac{1}{2} \\times 10^4 \\times 5{,}0 \\times 16 = 400\\ \\text{kN}$."
+    ],
+    "keyFormula": "$$F = \\frac{1}{2}\\rho gLH^2$$",
+    "trap": "La réponse [[B]] applique la pression du fond sur toute la surface."
+  },
+  {
+    "id": "qcm-phys-04-21",
+    "difficulty": "Application directe",
+    "question": "Un objet de $3{,}0\\ \\text{kg}$ et de volume $1{,}0\\ \\text{L}$ est suspendu à un dynamomètre et plongé dans l'eau. Quelle valeur lit-on ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$30\\ \\text{N}$",
+      "$10\\ \\text{N}$",
+      "$40\\ \\text{N}$",
+      "$20\\ \\text{N}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Poids : $30\\ \\text{N}$. Poussée d'Archimède : $\\rho_{\\text{eau}}Vg = 10\\ \\text{N}$.",
+      "Tension du fil : $30 - 10 = 20\\ \\text{N}$."
+    ],
+    "keyFormula": "$$T = mg - \\rho_fVg$$"
+  },
+  {
+    "id": "qcm-phys-04-22",
+    "difficulty": "Calculatoire",
+    "question": "Une barge à fond plat de $10\\ \\text{m}$ sur $5{,}0\\ \\text{m}$ reçoit une charge de $10$ tonnes. De combien s'enfonce-t-elle en plus dans l'eau douce ?",
+    "options": [
+      "$2{,}0\\ \\text{cm}$",
+      "$50\\ \\text{cm}$",
+      "$20\\ \\text{cm}$",
+      "$2{,}0\\ \\text{m}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "La masse d'eau déplacée en plus est égale à la charge : $\\rho_{\\text{eau}}S\\,\\Delta h = m$.",
+      "$\\Delta h = \\frac{10^4}{1000 \\times 50} = 0{,}20\\ \\text{m}$."
+    ],
+    "keyFormula": "$$\\Delta h = \\frac{m}{\\rho S}$$"
+  },
+  {
+    "id": "qcm-phys-04-23",
+    "difficulty": "Calculatoire",
+    "question": "Un tube de Pitot sur un avion mesure un écart de $1{,}0\\ \\text{kPa}$ entre le point d'arrêt et la pression statique. L'air a une masse volumique de $1{,}25\\ \\text{kg}\\cdot\\text{m}^{-3}$. Quelle est la vitesse ?",
+    "options": [
+      "$28\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$40\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$1{,}6\\ \\text{km}\\cdot\\text{s}^{-1}$",
+      "$20\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Au point d'arrêt, $v = 0$ : $P_A = P + \\frac{1}{2}\\rho v^2$.",
+      "$v = \\sqrt{\\frac{2 \\times 1000}{1{,}25}} = 40\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$v = \\sqrt{\\frac{2\\,\\Delta P}{\\rho}}$$",
+    "trap": "La réponse [[A]] oublie le facteur $2$. La réponse [[C]] oublie la racine."
+  },
+  {
+    "id": "qcm-phys-04-24",
+    "difficulty": "Intermédiaire",
+    "question": "Une conduite de diamètre $d$ se sépare en deux conduites identiques de diamètre $\\dfrac{d}{2}$. L'eau y arrive à la vitesse $v$. Quelle est la vitesse dans chaque branche ?",
+    "options": [
+      "$2v$",
+      "$4v$",
+      "$v$",
+      "$\\dfrac{v}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Chaque branche a une section $\\frac{S}{4}$.",
+      "Débit conservé : $Sv = 2 \\times \\frac{S}{4} \\times v'$, donc $v' = 2v$."
+    ],
+    "keyFormula": "$$\\sum D_{v,\\text{entrée}} = \\sum D_{v,\\text{sortie}}$$",
+    "trap": "La réponse [[B]] oublie que le débit se partage entre deux branches."
+  },
+  {
+    "id": "qcm-phys-04-25",
+    "difficulty": "Intermédiaire",
+    "question": "De l'eau circule dans une conduite horizontale de section constante, avec des pertes de charge. Entre l'entrée et la sortie :",
+    "options": [
+      "la vitesse baisse, la pression est la même",
+      "la pression et la vitesse baissent",
+      "la pression baisse, la vitesse augmente",
+      "la pression baisse, la vitesse est la même"
+    ],
+    "correct": 3,
+    "steps": [
+      "Débit et section constants : $v = \\frac{D_v}{S}$ ne change pas.",
+      "Bernoulli avec pertes, à altitude constante : $P_B = P_A - \\Delta P_{\\text{pertes}}$."
+    ],
+    "keyFormula": "$$P_A - P_B = \\Delta P_{\\text{pertes}}$$",
+    "trap": "La réponse [[A]] est une erreur fréquente : les frottements ne ralentissent pas l'eau, ils font chuter la pression."
+  },
+  {
+    "id": "qcm-phys-04-26",
+    "difficulty": "Calculatoire",
+    "question": "Une pompe de rendement $75\\,\\%$ augmente la pression de l'eau de $3{,}0\\ \\text{bar}$ avec un débit de $20\\ \\text{L}\\cdot\\text{s}^{-1}$. Quelle puissance électrique consomme-t-elle ?",
+    "options": [
+      "$6{,}0\\ \\text{kW}$",
+      "$4{,}5\\ \\text{kW}$",
+      "$8{,}0\\ \\text{kW}$",
+      "$80\\ \\text{kW}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Puissance fournie à l'eau : $\\Delta P\\,D_v = 3{,}0 \\times 10^5 \\times 0{,}020 = 6{,}0\\ \\text{kW}$.",
+      "Puissance électrique : $\\frac{6{,}0}{0{,}75} = 8{,}0\\ \\text{kW}$."
+    ],
+    "keyFormula": "$$\\mathcal{P}_{\\text{élec}} = \\frac{\\Delta P\\,D_v}{\\eta}$$",
+    "trap": "La réponse [[B]] multiplie par le rendement au lieu de diviser."
+  },
+  {
+    "id": "qcm-phys-04-27",
+    "difficulty": "Type Concours",
+    "question": "Un siphon vide une cuve ouverte. Son sommet est $2{,}0\\ \\text{m}$ au-dessus de la surface libre et sa sortie $3{,}0\\ \\text{m}$ en dessous. Quelle est la pression au sommet ($P_0 = 1{,}0\\ \\text{bar}$, $g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$, section constante) ?",
+    "options": [
+      "$0{,}80\\ \\text{bar}$",
+      "$0{,}50\\ \\text{bar}$",
+      "$0{,}70\\ \\text{bar}$",
+      "$1{,}2\\ \\text{bar}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Entre la surface et la sortie : $\\frac{1}{2}\\rho v^2 = \\rho g \\times 3{,}0$.",
+      "Entre la surface et le sommet : $P = P_0 - \\rho g \\times 2{,}0 - \\frac{1}{2}\\rho v^2 = P_0 - \\rho g \\times 5{,}0 = 0{,}50\\ \\text{bar}$."
+    ],
+    "keyFormula": "$$P_{\\text{sommet}} = P_0 - \\rho g(h_1 + h_2)$$",
+    "trap": "La réponse [[A]] oublie la vitesse de l'eau dans le tuyau."
+  },
+  {
+    "id": "qcm-phys-04-28",
+    "difficulty": "Calculatoire",
+    "question": "Une fuite de $1{,}0\\ \\text{cm}^{2}$ s'ouvre à $5{,}0\\ \\text{m}$ sous la surface d'un grand réservoir ouvert. Quel volume d'eau s'échappe en une minute ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$60\\ \\text{L}$",
+      "$1{,}0\\ \\text{L}$",
+      "$6{,}0\\ \\text{L}$",
+      "$600\\ \\text{L}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Torricelli : $v = \\sqrt{2 \\times 10 \\times 5{,}0} = 10\\ \\text{m}\\cdot\\text{s}^{-1}$.",
+      "$D_v = 10 \\times 10^{-4} = 10^{-3}\\ \\text{m}^{3}\\cdot\\text{s}^{-1} = 1{,}0\\ \\text{L}\\cdot\\text{s}^{-1}$, soit $60\\ \\text{L}$ par minute."
+    ],
+    "keyFormula": "$$D_v = S\\sqrt{2gh}$$"
+  },
+  {
+    "id": "qcm-phys-04-29",
+    "difficulty": "Calculatoire",
+    "question": "Un ballon de $1000\\ \\text{m}^{3}$ est gonflé à l'hélium ($0{,}17\\ \\text{kg}\\cdot\\text{m}^{-3}$) dans l'air ($1{,}20\\ \\text{kg}\\cdot\\text{m}^{-3}$). Quelle masse maximale, enveloppe comprise, peut-il soulever ?",
+    "options": [
+      "$1{,}20$ tonne",
+      "$1{,}37$ tonne",
+      "$170\\ \\text{kg}$",
+      "$1{,}03$ tonne"
+    ],
+    "correct": 3,
+    "steps": [
+      "Équilibre : poussée d'Archimède $=$ poids de l'hélium $+$ poids de la charge.",
+      "$m = (\\rho_{\\text{air}} - \\rho_{\\text{He}})V = 1{,}03 \\times 1000 = 1030\\ \\text{kg}$."
+    ],
+    "keyFormula": "$$m = (\\rho_{\\text{air}} - \\rho_{\\text{gaz}})V$$",
+    "trap": "La réponse [[A]] oublie le poids de l'hélium."
   }
 ]

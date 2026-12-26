@@ -203,5 +203,390 @@
       "Dans un conducteur à l'équilibre, les charges se placent en surface. La surface de Gauss de rayon $r < R$ ne contient aucune charge.",
       "L'expression en $r$ vaut pour une boule isolante chargée en volume."
     ]
+  },
+  {
+    "id": "qcm-phys-06-13",
+    "difficulty": "Intermédiaire",
+    "question": "Voici des équipotentielles. Où le champ électrique est-il le plus fort, et dans quel sens est-il dirigé ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-equipotentielles.svg",
+      "alt": "Équipotentielles verticales : 40 V en x = 0, 30 V en x = 1 cm, 20 V en x = 2 cm, 10 V en x = 4 cm, 0 V en x = 6 cm.",
+      "width": 335,
+      "height": 200
+    },
+    "options": [
+      "Entre $0$ et $2\\ \\text{cm}$, vers les $x$ décroissants",
+      "Entre $0$ et $2\\ \\text{cm}$, vers les $x$ croissants",
+      "Entre $2$ et $6\\ \\text{cm}$, vers les $x$ croissants",
+      "Entre $2$ et $6\\ \\text{cm}$, vers les $x$ décroissants"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\vec{E} = -\\overrightarrow{\\text{grad}}\\,V$ : le champ va vers les potentiels décroissants, ici vers les $x$ croissants.",
+      "Il est plus fort là où les équipotentielles sont serrées : $\\frac{10\\ \\text{V}}{1\\ \\text{cm}} = 1000\\ \\text{V}\\cdot\\text{m}^{-1}$, contre $500\\ \\text{V}\\cdot\\text{m}^{-1}$ ensuite."
+    ],
+    "keyFormula": "$$E_x = -\\frac{\\mathrm{d}V}{\\mathrm{d}x}$$"
+  },
+  {
+    "id": "qcm-phys-06-14",
+    "difficulty": "Calculatoire",
+    "question": "Une charge $q = +2{,}0\\ \\mu\\text{C}$ passe de $x = 0$ à $x = 6\\ \\text{cm}$. Quel est le travail de la force électrique ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-equipotentielles.svg",
+      "alt": "Équipotentielles verticales : 40 V en x = 0, 30 V en x = 1 cm, 20 V en x = 2 cm, 10 V en x = 4 cm, 0 V en x = 6 cm.",
+      "width": 335,
+      "height": 200
+    },
+    "options": [
+      "$+80\\ \\mu\\text{J}$",
+      "$-80\\ \\mu\\text{J}$",
+      "$+20\\ \\mu\\text{J}$",
+      "$+4{,}8\\ \\mu\\text{J}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$W = q(V_A - V_B) = 2{,}0 \\times 10^{-6} \\times (40 - 0) = 80\\ \\mu\\text{J}$.",
+      "Il est positif : la charge positive va dans le sens du champ."
+    ],
+    "keyFormula": "$$W_{A \\to B} = q(V_A - V_B)$$",
+    "trap": "La réponse [[B]] calcule $q(V_B - V_A)$, la variation d'énergie potentielle."
+  },
+  {
+    "id": "qcm-phys-06-15",
+    "difficulty": "Intermédiaire",
+    "question": "Une boule de rayon $R$ est chargée uniformément dans tout son volume. Quel graphe représente son champ électrique ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-champ-sphere.svg",
+      "alt": "Quatre graphes du champ E en fonction de r. Graphe 1 : E croît en ligne droite depuis 0 jusqu'à r = R, puis décroît. Graphe 2 : E est nul jusqu'à R, saute, puis décroît. Graphe 3 : E est constant jusqu'à R, puis décroît. Graphe 4 : E est constant jusqu'à R, puis nul.",
+      "width": 405,
+      "height": 290
+    },
+    "options": [
+      "Graphe 2",
+      "Graphe 3",
+      "Graphe 4",
+      "Graphe 1"
+    ],
+    "correct": 3,
+    "steps": [
+      "Dedans : la charge intérieure varie comme $r^3$, donc $E \\times 4\\pi r^2 \\propto r^3$ et $E \\propto r$.",
+      "Dehors : $E = \\frac{Q}{4\\pi\\varepsilon_0r^2}$. Le champ est continu en $r = R$."
+    ],
+    "keyFormula": "$$E(r < R) = \\frac{Q\\,r}{4\\pi\\varepsilon_0R^3}$$",
+    "trap": "La réponse [[A]] correspond à une charge portée uniquement par la surface, comme dans un conducteur."
+  },
+  {
+    "id": "qcm-phys-06-16",
+    "difficulty": "Calculatoire",
+    "question": "Voici le flux magnétique à travers une bobine. Que vaut la f.é.m. induite entre $20$ et $40\\ \\text{ms}$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-flux.svg",
+      "alt": "Flux magnétique en fonction du temps : il monte de 0 à 20 mWb entre 0 et 10 ms, reste à 20 mWb jusqu'à 20 ms, descend à 0 entre 20 et 40 ms, puis reste nul.",
+      "width": 367,
+      "height": 232
+    },
+    "options": [
+      "$-1{,}0\\ \\text{V}$",
+      "$0$",
+      "$+1{,}0\\ \\text{V}$",
+      "$+2{,}0\\ \\text{V}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$e = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$, l'opposé de la pente.",
+      "$e = -\\frac{0 - 20 \\times 10^{-3}}{20 \\times 10^{-3}} = +1{,}0\\ \\text{V}$."
+    ],
+    "keyFormula": "$$e = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$$",
+    "trap": "La réponse [[A]] oublie le signe moins de la loi de Faraday. La réponse [[D]] est la valeur absolue entre $0$ et $10\\ \\text{ms}$."
+  },
+  {
+    "id": "qcm-phys-06-17",
+    "difficulty": "Calculatoire",
+    "question": "La bobine est fermée sur une résistance totale de $4{,}0\\ \\Omega$. Quel courant la parcourt entre $0$ et $10\\ \\text{ms}$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-flux.svg",
+      "alt": "Flux magnétique en fonction du temps : il monte de 0 à 20 mWb entre 0 et 10 ms, reste à 20 mWb jusqu'à 20 ms, descend à 0 entre 20 et 40 ms, puis reste nul.",
+      "width": 367,
+      "height": 232
+    },
+    "options": [
+      "$+0{,}50\\ \\text{A}$",
+      "$-0{,}50\\ \\text{A}$",
+      "$-8{,}0\\ \\text{A}$",
+      "$0$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$e = -\\frac{20 \\times 10^{-3}}{10 \\times 10^{-3}} = -2{,}0\\ \\text{V}$.",
+      "$i = \\frac{e}{R} = -0{,}50\\ \\text{A}$ : le courant s'oppose à l'augmentation du flux."
+    ],
+    "keyFormula": "$$i = \\frac{e}{R}$$"
+  },
+  {
+    "id": "qcm-phys-06-18",
+    "difficulty": "Calculatoire",
+    "question": "D'après ces mesures, combien ce solénoïde long a-t-il de spires par mètre ($\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{H}\\cdot\\text{m}^{-1}$) ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-solenoide.svg",
+      "alt": "Champ magnétique au centre d'un solénoïde en fonction du courant : droite passant par l'origine, 2,5 mT pour 2 A et 5 mT pour 4 A.",
+      "width": 353,
+      "height": 232
+    },
+    "options": [
+      "$1000$",
+      "$1250$",
+      "$10^4$",
+      "$100$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$B = \\mu_0nI$ : la pente vaut $\\frac{5 \\times 10^{-3}}{4} = 1{,}25 \\times 10^{-3}\\ \\text{T}\\cdot\\text{A}^{-1}$.",
+      "$n = \\frac{1{,}25 \\times 10^{-3}}{4\\pi \\times 10^{-7}} \\approx 1000\\ \\text{m}^{-1}$."
+    ],
+    "keyFormula": "$$B = \\mu_0nI$$",
+    "trap": "La réponse [[B]] lit seulement les chiffres de la pente et oublie $\\mu_0$."
+  },
+  {
+    "id": "qcm-phys-06-19",
+    "difficulty": "Type Concours",
+    "question": "On tire la barre vers la droite. Dans quel sens vont le courant induit dans la barre et la force de Laplace sur la barre ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-rails.svg",
+      "alt": "Rails de Laplace vus de dessus. Le champ B sort de la figure. La résistance R ferme le circuit à gauche. La barre, à droite du circuit, se déplace vers la droite.",
+      "width": 335,
+      "height": 156
+    },
+    "options": [
+      "Courant vers le bas de la figure, force vers la droite",
+      "Courant vers le haut de la figure, force vers la gauche",
+      "Courant vers le haut de la figure, force vers la droite",
+      "Courant vers le bas de la figure, force vers la gauche"
+    ],
+    "correct": 3,
+    "steps": [
+      "Loi de Lenz : la force s'oppose au mouvement, elle est donc vers la gauche.",
+      "Le flux sortant augmente : le courant induit crée un champ rentrant, il tourne dans le sens horaire. Dans la barre, à droite du circuit, il descend.",
+      "Vérification : $\\vec{F} = I\\,\\vec{\\ell}\\wedge\\vec{B}$ donne bien une force vers la gauche."
+    ],
+    "keyFormula": "$$\\vec{F}_L = I\\,\\vec{\\ell}\\wedge\\vec{B}$$",
+    "trap": "La réponse [[A]] est impossible : la force accélérerait la barre et créerait de l'énergie."
+  },
+  {
+    "id": "qcm-phys-06-20",
+    "difficulty": "Type Concours",
+    "question": "La barre a une longueur de $50\\ \\text{cm}$ dans un champ de $0{,}50\\ \\text{T}$. Le circuit a une résistance de $0{,}25\\ \\Omega$. Quelle force faut-il exercer pour garder $4{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$, sans frottement ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/06-rails.svg",
+      "alt": "Rails de Laplace vus de dessus. Le champ B sort de la figure. La résistance R ferme le circuit à gauche. La barre, à droite du circuit, se déplace vers la droite.",
+      "width": 335,
+      "height": 156
+    },
+    "options": [
+      "$4{,}0\\ \\text{N}$",
+      "$0{,}25\\ \\text{N}$",
+      "$1{,}0\\ \\text{N}$",
+      "$0$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$|e| = B\\ell v = 0{,}50 \\times 0{,}50 \\times 4{,}0 = 1{,}0\\ \\text{V}$, donc $|i| = 4{,}0\\ \\text{A}$.",
+      "$F = |i|B\\ell = 4{,}0 \\times 0{,}25 = 1{,}0\\ \\text{N}$. Vérification : $Fv = 4{,}0\\ \\text{W} = Ri^2$."
+    ],
+    "keyFormula": "$$F = \\frac{B^2\\ell^2v}{R}$$",
+    "trap": "La réponse [[D]] oublie la force de Laplace, qui freine la barre."
+  },
+  {
+    "id": "qcm-phys-06-21",
+    "difficulty": "Calculatoire",
+    "question": "Des rails de Laplace sont alimentés par $E_0 = 1{,}0\\ \\text{V}$. La barre mesure $20\\ \\text{cm}$, le champ vaut $0{,}50\\ \\text{T}$. Quelle est la vitesse limite sans frottement ?",
+    "options": [
+      "$0{,}10\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$10\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$2{,}5\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "Elle augmente sans limite"
+    ],
+    "correct": 1,
+    "steps": [
+      "À vitesse constante, la force de Laplace est nulle, donc $i = 0$.",
+      "$E_0 - B\\ell v = 0$ donne $v = \\frac{1{,}0}{0{,}50 \\times 0{,}20} = 10\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$v_{\\text{lim}} = \\frac{E_0}{B\\ell}$$",
+    "trap": "La réponse [[D]] oublie la f.é.m. induite, qui finit par compenser $E_0$."
+  },
+  {
+    "id": "qcm-phys-06-22",
+    "difficulty": "Type Concours",
+    "question": "Un condensateur plan est chargé, puis isolé. On double la distance entre ses armatures. Son énergie est :",
+    "options": [
+      "multipliée par $2$",
+      "divisée par $2$",
+      "inchangée",
+      "multipliée par $4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Condensateur isolé : la charge $q$ est constante.",
+      "$C = \\frac{\\varepsilon_0S}{e}$ est divisée par $2$, donc $W = \\frac{q^2}{2C}$ est doublée. L'énergie vient de l'opérateur qui écarte les armatures."
+    ],
+    "keyFormula": "$$W = \\frac{q^2}{2C} = \\frac{1}{2}CU^2$$",
+    "trap": "La réponse [[B]] serait juste à tension constante, si le générateur restait branché."
+  },
+  {
+    "id": "qcm-phys-06-23",
+    "difficulty": "Calculatoire",
+    "question": "Quelle énergie contient un volume de $1{,}0\\ \\text{L}$ où règne un champ magnétique de $1{,}0\\ \\text{T}$ ($\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{H}\\cdot\\text{m}^{-1}$) ?",
+    "options": [
+      "$400\\ \\text{kJ}$",
+      "$800\\ \\text{J}$",
+      "$0{,}40\\ \\text{J}$",
+      "$400\\ \\text{J}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$w_m = \\frac{B^2}{2\\mu_0} = \\frac{1}{8\\pi \\times 10^{-7}} \\approx 4{,}0 \\times 10^5\\ \\text{J}\\cdot\\text{m}^{-3}$.",
+      "Dans $10^{-3}\\ \\text{m}^{3}$ : environ $400\\ \\text{J}$."
+    ],
+    "keyFormula": "$$w_m = \\frac{B^2}{2\\mu_0}$$",
+    "trap": "La réponse [[A]] est l'énergie d'un mètre cube."
+  },
+  {
+    "id": "qcm-phys-06-24",
+    "difficulty": "Application directe",
+    "question": "On double la longueur et le diamètre d'un fil de cuivre. Sa résistance est :",
+    "options": [
+      "inchangée",
+      "multipliée par $2$",
+      "divisée par $2$",
+      "divisée par $4$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$R = \\frac{\\ell}{\\sigma S}$ : $\\ell$ est multipliée par $2$ et $S$ par $4$.",
+      "$R$ est multipliée par $\\frac{2}{4} = \\frac{1}{2}$."
+    ],
+    "keyFormula": "$$R = \\frac{\\ell}{\\sigma S}$$",
+    "trap": "La réponse [[A]] oublie que la section varie comme le carré du diamètre."
+  },
+  {
+    "id": "qcm-phys-06-25",
+    "difficulty": "Type Concours",
+    "question": "Un fil de cuivre est parcouru par $j = 5{,}0\\ \\text{A}\\cdot\\text{mm}^{-2}$. La densité de charges mobiles vaut $1{,}4 \\times 10^{10}\\ \\text{C}\\cdot\\text{m}^{-3}$. Quelle est la vitesse moyenne des électrons ?",
+    "options": [
+      "$0{,}36\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}36\\ \\text{mm}\\cdot\\text{s}^{-1}$",
+      "$3 \\times 10^8\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$2{,}8\\ \\text{mm}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$j = \\rho_mv$ avec $j = 5{,}0 \\times 10^6\\ \\text{A}\\cdot\\text{m}^{-2}$.",
+      "$v = \\frac{5{,}0 \\times 10^6}{1{,}4 \\times 10^{10}} \\approx 3{,}6 \\times 10^{-4}\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$\\vec{j} = \\rho_m\\vec{v}$$",
+    "trap": "La réponse [[C]] est la vitesse de la lumière : le signal va très vite, mais pas les électrons."
+  },
+  {
+    "id": "qcm-phys-06-26",
+    "difficulty": "Calculatoire",
+    "question": "Un fil de $10\\ \\text{cm}$ parcouru par $5{,}0\\ \\text{A}$ fait un angle de $30^\\circ$ avec un champ de $0{,}20\\ \\text{T}$. Quelle est la force de Laplace ?",
+    "options": [
+      "$50\\ \\text{mN}$",
+      "$100\\ \\text{mN}$",
+      "$87\\ \\text{mN}$",
+      "$5{,}0\\ \\text{N}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$F = I\\ell B\\sin\\theta = 5{,}0 \\times 0{,}10 \\times 0{,}20 \\times 0{,}50 = 0{,}050\\ \\text{N}$."
+    ],
+    "keyFormula": "$$F = I\\ell B\\sin\\theta$$",
+    "trap": "La réponse [[B]] suppose le fil perpendiculaire au champ. La réponse [[C]] utilise le cosinus."
+  },
+  {
+    "id": "qcm-phys-06-27",
+    "difficulty": "Intermédiaire",
+    "question": "Un électron entre dans un champ magnétique uniforme, perpendiculairement à lui. Que devient la norme de sa vitesse ?",
+    "options": [
+      "Elle augmente",
+      "Elle diminue",
+      "Elle augmente puis diminue",
+      "Elle reste constante"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\vec{F} = q\\vec{v}\\wedge\\vec{B}$ est perpendiculaire à $\\vec{v}$ : sa puissance $\\vec{F}\\cdot\\vec{v}$ est nulle.",
+      "L'énergie cinétique ne change pas. Seule la direction change : la trajectoire est un cercle."
+    ],
+    "keyFormula": "$$\\mathcal{P} = q(\\vec{v}\\wedge\\vec{B})\\cdot\\vec{v} = 0$$"
+  },
+  {
+    "id": "qcm-phys-06-28",
+    "difficulty": "Intermédiaire",
+    "question": "Un fil rectiligne infini est parcouru par un courant $I$. Que dit la symétrie par rapport à un plan qui contient le fil ?",
+    "options": [
+      "$\\vec{B}$ est contenu dans ce plan",
+      "$\\vec{B}$ est parallèle au fil",
+      "$\\vec{B}$ est perpendiculaire à ce plan",
+      "$\\vec{B}$ est nul dans ce plan"
+    ],
+    "correct": 2,
+    "steps": [
+      "Ce plan est un plan de symétrie des courants. $\\vec{B}$, pseudo-vecteur, lui est perpendiculaire.",
+      "Le champ est donc orthoradial : $\\vec{B} = B(r)\\,\\vec{u}_\\theta$."
+    ],
+    "keyFormula": "$$\\vec{B} \\perp \\Pi^+$$",
+    "trap": "La réponse [[A]] donne la règle du champ électrique, pas celle du champ magnétique."
+  },
+  {
+    "id": "qcm-phys-06-29",
+    "difficulty": "Application directe",
+    "question": "On double le nombre de spires d'un solénoïde, sans changer sa longueur ni sa section. Son inductance est multipliée par :",
+    "options": [
+      "$2$",
+      "$4$",
+      "$\\sqrt{2}$",
+      "$1$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$L = \\frac{\\mu_0N^2S}{\\ell}$ : elle varie comme $N^2$.",
+      "Deux fois plus de champ, et deux fois plus de spires pour le capter."
+    ],
+    "keyFormula": "$$L = \\frac{\\mu_0N^2S}{\\ell}$$"
+  },
+  {
+    "id": "qcm-phys-06-30",
+    "difficulty": "Calculatoire",
+    "question": "Le courant dans une bobine de $50\\ \\text{mH}$ passe de $2{,}0\\ \\text{A}$ à $0$ en $1{,}0\\ \\text{ms}$. Quelle est la valeur de la tension induite ?",
+    "options": [
+      "$100\\ \\text{V}$",
+      "$0{,}10\\ \\text{V}$",
+      "$25\\ \\text{V}$",
+      "$100\\ \\text{mV}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$|e| = L\\left|\\frac{\\mathrm{d}i}{\\mathrm{d}t}\\right| = 0{,}050 \\times \\frac{2{,}0}{1{,}0 \\times 10^{-3}} = 100\\ \\text{V}$.",
+      "C'est pour évacuer cette surtension qu'on place une diode de roue libre."
+    ],
+    "keyFormula": "$$e = -L\\,\\frac{\\mathrm{d}i}{\\mathrm{d}t}$$"
+  },
+  {
+    "id": "qcm-phys-06-31",
+    "difficulty": "Calculatoire",
+    "question": "Une bobine plate de $100$ spires de $10\\ \\text{cm}^{2}$, parcourue par $2{,}0\\ \\text{A}$, est placée dans un champ de $0{,}50\\ \\text{T}$. Quel est le couple maximal qu'elle subit ?",
+    "options": [
+      "$1{,}0 \\times 10^{-3}\\ \\text{N}\\cdot\\text{m}$",
+      "$0{,}20\\ \\text{N}\\cdot\\text{m}$",
+      "$10\\ \\text{N}\\cdot\\text{m}$",
+      "$0{,}10\\ \\text{N}\\cdot\\text{m}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Moment magnétique : $m = NIS = 100 \\times 2{,}0 \\times 10^{-3} = 0{,}20\\ \\text{A}\\cdot\\text{m}^{2}$.",
+      "$\\Gamma_{\\max} = mB = 0{,}10\\ \\text{N}\\cdot\\text{m}$, quand $\\vec{m}$ est perpendiculaire à $\\vec{B}$."
+    ],
+    "keyFormula": "$$\\vec{\\Gamma} = \\vec{m}\\wedge\\vec{B}$$",
+    "trap": "La réponse [[A]] oublie les $100$ spires. La réponse [[B]] est le moment magnétique."
   }
 ]

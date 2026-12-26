@@ -110,5 +110,88 @@
     "back": "Tore de $N$ spires, inductance mutuelle $M$.",
     "formula": "$E_m = M\\omega I_m$ avec $M = \\frac{\\mu NS}{2\\pi R}$",
     "tip": "Elle ne marche pas en continu."
+  },
+  {
+    "id": "fc-phys-06-16",
+    "category": "Formule Critique",
+    "front": "Potentiel créé par une charge ponctuelle",
+    "back": "Avec $V = 0$ à l'infini.",
+    "formula": "$V(r) = \\frac{q}{4\\pi\\varepsilon_0r}$",
+    "tip": "Il varie en $\\frac{1}{r}$, le champ en $\\frac{1}{r^2}$."
+  },
+  {
+    "id": "fc-phys-06-17",
+    "category": "Formule Critique",
+    "front": "Énergie potentielle et travail électrique",
+    "back": "Charge $q$ au potentiel $V$.",
+    "formula": "$E_p = qV$ et $W_{A \\to B} = q(V_A - V_B)$"
+  },
+  {
+    "id": "fc-phys-06-18",
+    "category": "Méthode",
+    "front": "Comment lire une carte d’équipotentielles ?",
+    "back": "Les lignes de champ sont perpendiculaires aux équipotentielles, dirigées vers les potentiels décroissants. Plus les équipotentielles sont serrées, plus le champ est fort."
+  },
+  {
+    "id": "fc-phys-06-19",
+    "category": "Formule Critique",
+    "front": "Champ d’un fil infini chargé",
+    "back": "Charge linéique $\\lambda$, théorème de Gauss sur un cylindre.",
+    "formula": "$E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0r}$"
+  },
+  {
+    "id": "fc-phys-06-20",
+    "category": "Formule Critique",
+    "front": "Champ entre deux plans chargés $+\\sigma$ et $-\\sigma$",
+    "back": "Les champs des deux plans s'ajoutent entre les armatures et s'annulent dehors.",
+    "formula": "$E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{U}{e}$",
+    "tip": "Un seul plan donne $\\frac{\\sigma}{2\\varepsilon_0}$."
+  },
+  {
+    "id": "fc-phys-06-21",
+    "category": "Théorème",
+    "front": "Conservation du flux magnétique",
+    "back": "Le flux de $\\vec{B}$ à travers une surface fermée est toujours nul : il n'existe pas de charge magnétique. Les lignes de champ se referment.",
+    "formula": "$\\oiint \\vec{B}\\cdot\\mathrm{d}\\vec{S} = 0$"
+  },
+  {
+    "id": "fc-phys-06-22",
+    "category": "Méthode",
+    "front": "Comment trouver le sens du courant induit ?",
+    "back": "Le flux augmente : le courant crée un champ opposé à $\\vec{B}$. Le flux diminue : il crée un champ de même sens. On conclut avec la règle de la main droite."
+  },
+  {
+    "id": "fc-phys-06-23",
+    "category": "Piège Classique",
+    "front": "Un circuit immobile dans un champ constant : y a-t-il induction ?",
+    "back": "Non. Il faut que le flux varie : champ variable, surface variable ou rotation du circuit."
+  },
+  {
+    "id": "fc-phys-06-24",
+    "category": "Formule Critique",
+    "front": "F.é.m. d’un alternateur",
+    "back": "Spires $N$, surface $S$, rotation à la vitesse $\\omega$ dans un champ uniforme $B$.",
+    "formula": "$e(t) = NBS\\omega\\,\\sin(\\omega t)$",
+    "tip": "L'amplitude est proportionnelle à la vitesse de rotation."
+  },
+  {
+    "id": "fc-phys-06-25",
+    "category": "Formule Critique",
+    "front": "Vitesse limite de rails de Laplace alimentés",
+    "back": "Sans frottement, le courant et la force s'annulent quand la f.é.m. induite compense le générateur.",
+    "formula": "$v_{\\text{lim}} = \\frac{E_0}{B\\ell}$"
+  },
+  {
+    "id": "fc-phys-06-26",
+    "category": "Définition",
+    "front": "Courants de Foucault",
+    "back": "Courants induits dans un conducteur massif. Utiles : plaque à induction, freinage sans contact. Nuisibles : pertes dans les transformateurs, réduites en feuilletant le noyau."
+  },
+  {
+    "id": "fc-phys-06-27",
+    "category": "Piège Classique",
+    "front": "Conducteur à l’équilibre électrostatique",
+    "back": "Le champ intérieur est nul, le potentiel est le même partout, la charge est uniquement en surface.",
+    "formula": "Juste à l'extérieur : $E = \\frac{\\sigma}{\\varepsilon_0}$"
   }
 ]

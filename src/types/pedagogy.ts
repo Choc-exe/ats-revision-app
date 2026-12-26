@@ -56,6 +56,8 @@ export interface QcmSource {
   steps: string[];
   keyFormula?: string;
   trap?: string;
+  /** Graphique ou schéma à lire pour répondre. « alt » décrit ce qu'on y voit, sans donner la réponse. */
+  image?: { src: string; alt: string; width: number; height: number };
   /** Texte à lire avant de répondre (articles d'anglais). */
   context?: { title: string; text: string };
 }

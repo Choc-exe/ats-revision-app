@@ -210,5 +210,350 @@
       "Du liquide se vaporise et le titre en vapeur augmente."
     ],
     "trap": "$PV = nRT$ s'applique à la vapeur seule, dont la quantité change."
+  },
+  {
+    "id": "qcm-phys-02-13",
+    "difficulty": "Calculatoire",
+    "question": "Quel travail le gaz reçoit-il pendant ce cycle, et quelle est la nature de la machine ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-cycle-rectangle.svg",
+      "alt": "Cycle rectangulaire dans le diagramme (V, P). A : 1 L et 3 bar. B : 3 L et 3 bar. C : 3 L et 1 bar. D : 1 L et 1 bar. Il est parcouru dans l'ordre A, B, C, D.",
+      "width": 357,
+      "height": 232
+    },
+    "options": [
+      "$W = +400\\ \\text{J}$, récepteur",
+      "$W = -400\\ \\text{J}$, moteur",
+      "$W = -600\\ \\text{J}$, moteur",
+      "$W = -4\\ \\text{J}$, moteur"
+    ],
+    "correct": 1,
+    "steps": [
+      "L'aire du cycle vaut $(3 - 1)\\ \\text{L} \\times (3 - 1)\\ \\text{bar} = 2 \\times 10^{-3} \\times 2 \\times 10^5 = 400\\ \\text{J}$.",
+      "Le cycle est parcouru dans le sens horaire : $W < 0$, le gaz fournit du travail."
+    ],
+    "keyFormula": "$$W = -\\oint P\\,\\mathrm{d}V$$",
+    "trap": "La réponse [[D]] garde $\\text{L}\\cdot\\text{bar}$ : $1\\ \\text{L}\\cdot\\text{bar} = 100\\ \\text{J}$. La réponse [[C]] ne compte que le travail de $A \\to B$."
+  },
+  {
+    "id": "qcm-phys-02-14",
+    "difficulty": "Intermédiaire",
+    "question": "Le gaz est parfait et en système fermé. Que vaut le rapport $\\dfrac{T_B}{T_D}$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-cycle-rectangle.svg",
+      "alt": "Cycle rectangulaire dans le diagramme (V, P). A : 1 L et 3 bar. B : 3 L et 3 bar. C : 3 L et 1 bar. D : 1 L et 1 bar. Il est parcouru dans l'ordre A, B, C, D.",
+      "width": 357,
+      "height": 232
+    },
+    "options": [
+      "$9$",
+      "$3$",
+      "$6$",
+      "$1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$T = \\frac{PV}{nR}$, donc $\\frac{T_B}{T_D} = \\frac{P_BV_B}{P_DV_D}$.",
+      "$\\frac{3 \\times 3}{1 \\times 1} = 9$."
+    ],
+    "trap": "La réponse [[B]] ne tient compte que de la pression ou que du volume."
+  },
+  {
+    "id": "qcm-phys-02-15",
+    "difficulty": "Intermédiaire",
+    "question": "Un gaz parfait subit depuis $A$ une détente isotherme et une détente adiabatique, toutes deux réversibles. Quelle courbe est l'adiabatique ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-isotherme-adiabatique.svg",
+      "alt": "Deux détentes depuis le même point A dans le diagramme (V, P). Au même volume, la pression de la courbe 2 est plus basse que celle de la courbe 1.",
+      "width": 339,
+      "height": 209
+    },
+    "options": [
+      "La courbe 1, car le gaz garde sa chaleur",
+      "La courbe 1, car la température augmente",
+      "La courbe 2, car la température reste constante",
+      "La courbe 2, car la température baisse"
+    ],
+    "correct": 3,
+    "steps": [
+      "Dans une détente adiabatique, $\\Delta U = W < 0$ : le gaz refroidit.",
+      "À volume égal, $T$ plus basse donne $P$ plus basse : l'adiabatique passe sous l'isotherme.",
+      "Sa pente est $\\gamma$ fois plus forte."
+    ],
+    "keyFormula": "$$\\left(\\frac{\\mathrm{d}P}{\\mathrm{d}V}\\right)_{\\text{adiab}} = \\gamma\\left(\\frac{\\mathrm{d}P}{\\mathrm{d}V}\\right)_{\\text{isoth}}$$"
+  },
+  {
+    "id": "qcm-phys-02-16",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le titre massique en vapeur du mélange au point $M$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-titre-vapeur.svg",
+      "alt": "Isotherme dans le diagramme (v, P). Le palier va de v = 1 L/kg (liquide) à v = 9 L/kg (vapeur). Le point M est sur le palier, à v = 7 L/kg.",
+      "width": 346,
+      "height": 227
+    },
+    "options": [
+      "$0{,}25$",
+      "$0{,}78$",
+      "$0{,}75$",
+      "$0{,}33$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Règle des moments : $x_v = \\frac{v_M - v_L}{v_V - v_L} = \\frac{7 - 1}{9 - 1} = 0{,}75$."
+    ],
+    "keyFormula": "$$x_v = \\frac{v_M - v_L}{v_V - v_L}$$",
+    "trap": "La réponse [[A]] est le titre en liquide. La réponse [[B]] fait $\\frac{7}{9}$ et oublie le volume du liquide."
+  },
+  {
+    "id": "qcm-phys-02-17",
+    "difficulty": "Calculatoire",
+    "question": "Cette machine sert de pompe à chaleur. Que vaut son COP ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-cycle-ph.svg",
+      "alt": "Cycle d'une machine frigorifique dans le diagramme (h, P). Point 1 : 400 kJ/kg, basse pression. Point 2 : 450 kJ/kg, haute pression. Point 3 : 250 kJ/kg, haute pression. Point 4 : 250 kJ/kg, basse pression.",
+      "width": 349,
+      "height": 227
+    },
+    "options": [
+      "$3{,}0$",
+      "$4{,}0$",
+      "$2{,}0$",
+      "$0{,}25$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Chaleur cédée au condenseur : $h_2 - h_3 = 450 - 250 = 200\\ \\text{kJ}\\cdot\\text{kg}^{-1}$.",
+      "Travail du compresseur : $h_2 - h_1 = 50\\ \\text{kJ}\\cdot\\text{kg}^{-1}$.",
+      "$\\text{COP} = \\frac{200}{50} = 4{,}0$."
+    ],
+    "keyFormula": "$$\\text{COP}_{\\text{PAC}} = \\frac{h_2 - h_3}{h_2 - h_1}$$",
+    "trap": "La réponse [[A]] est l'efficacité en réfrigérateur, avec $h_1 - h_4 = 150\\ \\text{kJ}\\cdot\\text{kg}^{-1}$. Les deux diffèrent toujours de $1$."
+  },
+  {
+    "id": "qcm-phys-02-18",
+    "difficulty": "Type Concours",
+    "question": "Le débit du fluide est de $0{,}10\\ \\text{kg}\\cdot\\text{s}^{-1}$. Quelle puissance thermique la machine prélève-t-elle à la source froide ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-cycle-ph.svg",
+      "alt": "Cycle d'une machine frigorifique dans le diagramme (h, P). Point 1 : 400 kJ/kg, basse pression. Point 2 : 450 kJ/kg, haute pression. Point 3 : 250 kJ/kg, haute pression. Point 4 : 250 kJ/kg, basse pression.",
+      "width": 349,
+      "height": 227
+    },
+    "options": [
+      "$15\\ \\text{kW}$",
+      "$5{,}0\\ \\text{kW}$",
+      "$20\\ \\text{kW}$",
+      "$1{,}5\\ \\text{MW}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'évaporation est l'étape $4 \\to 1$ : $q_F = 400 - 250 = 150\\ \\text{kJ}\\cdot\\text{kg}^{-1}$.",
+      "$\\mathcal{P}_F = D_m\\,q_F = 0{,}10 \\times 150 = 15\\ \\text{kW}$."
+    ],
+    "keyFormula": "$$\\mathcal{P} = D_m\\,\\Delta h$$",
+    "trap": "La réponse [[B]] est la puissance du compresseur, la réponse [[C]] celle cédée à la source chaude."
+  },
+  {
+    "id": "qcm-phys-02-19",
+    "difficulty": "Calculatoire",
+    "question": "On chauffe $200\\ \\text{g}$ de glace avec une puissance constante de $210\\ \\text{W}$. Que vaut la chaleur latente de fusion de la glace ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-fusion-glace.svg",
+      "alt": "Température en fonction du temps : elle monte de -20 °C à 0 °C en 40 s, reste à 0 °C jusqu'à 360 s, puis monte de nouveau.",
+      "width": 380,
+      "height": 227
+    },
+    "options": [
+      "$378\\ \\text{kJ}\\cdot\\text{kg}^{-1}$",
+      "$67\\ \\text{kJ}\\cdot\\text{kg}^{-1}$",
+      "$42\\ \\text{kJ}\\cdot\\text{kg}^{-1}$",
+      "$336\\ \\text{kJ}\\cdot\\text{kg}^{-1}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La fusion est le palier à $0^\\circ\\text{C}$ : il dure $360 - 40 = 320\\ \\text{s}$.",
+      "Énergie reçue : $210 \\times 320 = 67{,}2\\ \\text{kJ}$.",
+      "$\\ell_f = \\frac{67{,}2}{0{,}200} = 336\\ \\text{kJ}\\cdot\\text{kg}^{-1}$."
+    ],
+    "keyFormula": "$$\\ell_f = \\frac{\\mathcal{P}\\,\\Delta t}{m}$$",
+    "trap": "La réponse [[A]] compte $360\\ \\text{s}$ et inclut le chauffage de la glace. La réponse [[B]] oublie de diviser par la masse."
+  },
+  {
+    "id": "qcm-phys-02-20",
+    "difficulty": "Calculatoire",
+    "question": "On mélange $200\\ \\text{g}$ d'eau à $80^\\circ\\text{C}$ et $300\\ \\text{g}$ d'eau à $20^\\circ\\text{C}$ dans un calorimètre parfait. Quelle est la température finale ?",
+    "options": [
+      "$50^\\circ\\text{C}$",
+      "$56^\\circ\\text{C}$",
+      "$44^\\circ\\text{C}$",
+      "$40^\\circ\\text{C}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Bilan : $m_1(T_f - T_1) + m_2(T_f - T_2) = 0$.",
+      "$T_f = \\frac{200 \\times 80 + 300 \\times 20}{500} = 44^\\circ\\text{C}$."
+    ],
+    "keyFormula": "$$\\sum \\Delta H_i = 0$$",
+    "trap": "La réponse [[A]] fait la moyenne sans tenir compte des masses."
+  },
+  {
+    "id": "qcm-phys-02-21",
+    "difficulty": "Calculatoire",
+    "question": "Quelle masse de glace à $0^\\circ\\text{C}$ faut-il faire fondre pour refroidir $1{,}0\\ \\text{kg}$ d'eau de $20$ à $0^\\circ\\text{C}$ ($c = 4{,}2\\ \\text{kJ}\\cdot\\text{kg}^{-1}\\cdot\\text{K}^{-1}$, $\\ell_f = 334\\ \\text{kJ}\\cdot\\text{kg}^{-1}$) ?",
+    "options": [
+      "$1{,}0\\ \\text{kg}$",
+      "$0{,}25\\ \\text{kg}$",
+      "$4{,}0\\ \\text{kg}$",
+      "$0{,}063\\ \\text{kg}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Chaleur à retirer : $1{,}0 \\times 4{,}2 \\times 20 = 84\\ \\text{kJ}$.",
+      "$m = \\frac{84}{334} \\approx 0{,}25\\ \\text{kg}$."
+    ],
+    "keyFormula": "$$m_g\\,\\ell_f = m\\,c\\,\\Delta T$$"
+  },
+  {
+    "id": "qcm-phys-02-22",
+    "difficulty": "Calculatoire",
+    "question": "L'air ($\\gamma = 1{,}4$) d'un moteur Diesel est comprimé de façon adiabatique réversible, avec un volume divisé par $10$. Il part de $300\\ \\text{K}$. Quelle est sa température finale ?",
+    "options": [
+      "$750\\ \\text{K}$",
+      "$3000\\ \\text{K}$",
+      "$580\\ \\text{K}$",
+      "$7500\\ \\text{K}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Loi de Laplace : $TV^{\\gamma-1} = \\text{cte}$.",
+      "$T_2 = 300 \\times 10^{0{,}4} \\approx 750\\ \\text{K}$."
+    ],
+    "keyFormula": "$$T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1}$$",
+    "trap": "La réponse [[B]] applique $T \\propto \\frac{1}{V}$. La réponse [[C]] utilise l'exposant $\\frac{\\gamma-1}{\\gamma}$, qui va avec les pressions."
+  },
+  {
+    "id": "qcm-phys-02-23",
+    "difficulty": "Calculatoire",
+    "question": "On fait fondre $1{,}0\\ \\text{kg}$ de glace à $273\\ \\text{K}$ ($\\ell_f = 334\\ \\text{kJ}\\cdot\\text{kg}^{-1}$). Quelle est la variation d'entropie de l'eau ?",
+    "options": [
+      "$0$",
+      "$-1{,}2\\ \\text{kJ}\\cdot\\text{K}^{-1}$",
+      "$+334\\ \\text{kJ}\\cdot\\text{K}^{-1}$",
+      "$+1{,}2\\ \\text{kJ}\\cdot\\text{K}^{-1}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le changement d'état se fait à température constante : $\\Delta S = \\frac{\\Delta H}{T}$.",
+      "$\\Delta S = \\frac{334}{273} \\approx 1{,}2\\ \\text{kJ}\\cdot\\text{K}^{-1}$, positive car le liquide est plus désordonné."
+    ],
+    "keyFormula": "$$\\Delta S = \\frac{m\\,\\ell_f}{T_f}$$",
+    "trap": "La réponse [[A]] confond température constante et entropie constante."
+  },
+  {
+    "id": "qcm-phys-02-24",
+    "difficulty": "Type Concours",
+    "question": "Une chaleur de $1000\\ \\text{J}$ passe d'un thermostat à $500\\ \\text{K}$ à un thermostat à $250\\ \\text{K}$. Quelle est l'entropie créée ?",
+    "options": [
+      "$0$",
+      "$6{,}0\\ \\text{J}\\cdot\\text{K}^{-1}$",
+      "$2{,}0\\ \\text{J}\\cdot\\text{K}^{-1}$",
+      "$4{,}0\\ \\text{J}\\cdot\\text{K}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Source chaude : $\\Delta S = -\\frac{1000}{500} = -2{,}0\\ \\text{J}\\cdot\\text{K}^{-1}$. Source froide : $+\\frac{1000}{250} = +4{,}0\\ \\text{J}\\cdot\\text{K}^{-1}$.",
+      "Total : $S_{\\text{cre}} = 4{,}0 - 2{,}0 = 2{,}0\\ \\text{J}\\cdot\\text{K}^{-1} > 0$."
+    ],
+    "keyFormula": "$$S_{\\text{cre}} = Q\\left(\\frac{1}{T_F} - \\frac{1}{T_C}\\right)$$",
+    "trap": "La réponse [[D]] ne compte que la source froide."
+  },
+  {
+    "id": "qcm-phys-02-25",
+    "difficulty": "Type Concours",
+    "question": "Un inventeur annonce un moteur qui reçoit $1000\\ \\text{J}$ d'une source à $600\\ \\text{K}$ et fournit $600\\ \\text{J}$, avec une source froide à $300\\ \\text{K}$. Qu'en penses-tu ?",
+    "options": [
+      "Possible : $600 < 1000$, l'énergie est conservée",
+      "Impossible : le rendement dépasse $50\\,\\%$",
+      "Possible si le moteur est réversible",
+      "Impossible : il viole le premier principe"
+    ],
+    "correct": 1,
+    "steps": [
+      "Rendement annoncé : $\\frac{600}{1000} = 0{,}60$.",
+      "Maximum de Carnot : $1 - \\frac{300}{600} = 0{,}50$. Le second principe est violé."
+    ],
+    "keyFormula": "$$\\eta \\le 1 - \\frac{T_F}{T_C}$$",
+    "trap": "La réponse [[A]] ne vérifie que le premier principe, qui est respecté ici."
+  },
+  {
+    "id": "qcm-phys-02-26",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le COP maximal d'une pompe à chaleur entre $-3^\\circ\\text{C}$ dehors et $27^\\circ\\text{C}$ dedans ?",
+    "options": [
+      "$10$",
+      "$9$",
+      "$0{,}9$",
+      "$1{,}1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "En kelvins : $T_F = 270\\ \\text{K}$ et $T_C = 300\\ \\text{K}$.",
+      "$\\text{COP} = \\frac{T_C}{T_C - T_F} = \\frac{300}{30} = 10$."
+    ],
+    "keyFormula": "$$\\text{COP}_{\\text{PAC}} \\le \\frac{T_C}{T_C - T_F}$$",
+    "trap": "La réponse [[D]] prend les températures en degrés Celsius. La réponse [[B]] est l'efficacité en réfrigérateur."
+  },
+  {
+    "id": "qcm-phys-02-27",
+    "difficulty": "Calculatoire",
+    "question": "Une turbine adiabatique reçoit $2{,}0\\ \\text{kg}\\cdot\\text{s}^{-1}$ de vapeur. L'enthalpie massique passe de $3200$ à $2400\\ \\text{kJ}\\cdot\\text{kg}^{-1}$. Quelle puissance fournit-elle ?",
+    "options": [
+      "$800\\ \\text{kW}$",
+      "$400\\ \\text{kW}$",
+      "$6{,}4\\ \\text{MW}$",
+      "$1{,}6\\ \\text{MW}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\Delta h = w_i + q$ avec $q = 0$ : $w_i = -800\\ \\text{kJ}\\cdot\\text{kg}^{-1}$.",
+      "Puissance fournie : $2{,}0 \\times 800 = 1600\\ \\text{kW} = 1{,}6\\ \\text{MW}$."
+    ],
+    "keyFormula": "$$\\mathcal{P} = D_m\\,|\\Delta h|$$"
+  },
+  {
+    "id": "qcm-phys-02-28",
+    "difficulty": "Intermédiaire",
+    "question": "Un gaz parfait se détend dans le vide, dans une enceinte rigide et calorifugée. Que se passe-t-il ?",
+    "options": [
+      "$T$ baisse et $S$ reste constante",
+      "$T$ et $S$ restent constantes",
+      "$T$ reste constante et $S$ augmente",
+      "$T$ baisse et $S$ augmente"
+    ],
+    "correct": 2,
+    "steps": [
+      "Aucun travail ($P_{\\text{ext}} = 0$) et aucune chaleur : $\\Delta U = 0$. Pour un gaz parfait, $T$ est donc constante.",
+      "Le volume augmente : $\\Delta S = nR\\ln\\frac{V_2}{V_1} > 0$. La transformation est irréversible."
+    ],
+    "trap": "La réponse [[A]] applique les lois de Laplace, valables seulement si la transformation est réversible."
+  },
+  {
+    "id": "qcm-phys-02-29",
+    "difficulty": "Calculatoire",
+    "question": "On chauffe une mole de gaz parfait diatomique ($C_{p,m} = \\frac{7}{2}R$) de $100\\ \\text{K}$ à pression constante ($R = 8{,}3\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$). Quelle chaleur reçoit-elle ?",
+    "options": [
+      "$2{,}1\\ \\text{kJ}$",
+      "$2{,}9\\ \\text{kJ}$",
+      "$0{,}83\\ \\text{kJ}$",
+      "$4{,}2\\ \\text{kJ}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "À pression constante, $Q = \\Delta H = C_{p,m}\\,\\Delta T$.",
+      "$Q = 3{,}5 \\times 8{,}3 \\times 100 \\approx 2{,}9\\ \\text{kJ}$."
+    ],
+    "keyFormula": "$$Q_P = \\Delta H = nC_{p,m}\\Delta T$$",
+    "trap": "La réponse [[A]] utilise $C_{v,m} = \\frac{5}{2}R$ : c'est $\\Delta U$. L'écart est le travail fourni à l'extérieur."
   }
 ]

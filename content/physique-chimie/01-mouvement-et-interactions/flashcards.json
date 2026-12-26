@@ -107,5 +107,86 @@
     "category": "Méthode",
     "front": "Quelles sont les étapes d'un exercice de dynamique ?",
     "back": "Système, référentiel galiléen, bilan des forces avec un schéma, loi de Newton, projection sur les axes, résolution avec les conditions initiales."
+  },
+  {
+    "id": "fc-phys-01-16",
+    "category": "Méthode",
+    "front": "Trajectoire dans un champ de pesanteur : comment l’obtenir ?",
+    "back": "PFD : $\\vec{a} = \\vec{g}$. On intègre deux fois avec les conditions initiales, puis on élimine $t$ entre $x(t)$ et $z(t)$.",
+    "formula": "$z = -\\frac{g\\,x^2}{2v_0^2\\cos^2\\alpha} + x\\tan\\alpha$"
+  },
+  {
+    "id": "fc-phys-01-17",
+    "category": "Formule Critique",
+    "front": "Portée et hauteur maximale d’un tir sans frottement",
+    "back": "Départ et arrivée au même niveau, angle $\\alpha$ avec l'horizontale.",
+    "formula": "$x_p = \\frac{v_0^2\\sin 2\\alpha}{g}$ et $z_{\\max} = \\frac{v_0^2\\sin^2\\alpha}{2g}$",
+    "tip": "La portée est maximale pour $\\alpha = 45^\\circ$."
+  },
+  {
+    "id": "fc-phys-01-18",
+    "category": "Méthode",
+    "front": "Comment lire le mouvement sur un graphe de $E_p(x)$ ?",
+    "back": "On trace la droite horizontale $E_m$. Le mouvement n'est possible que là où $E_p \\le E_m$. Aux intersections, la vitesse s'annule : ce sont les points de rebroussement."
+  },
+  {
+    "id": "fc-phys-01-19",
+    "category": "Définition",
+    "front": "État lié, état de diffusion",
+    "back": "Lié : la position reste entre deux points de rebroussement. De diffusion : le point peut partir à l'infini."
+  },
+  {
+    "id": "fc-phys-01-20",
+    "category": "Formule Critique",
+    "front": "Travail du poids",
+    "back": "Il ne dépend que des altitudes de départ et d'arrivée.",
+    "formula": "$W_{A \\to B}(\\vec{P}) = mg(z_A - z_B)$"
+  },
+  {
+    "id": "fc-phys-01-21",
+    "category": "Théorème",
+    "front": "Théorème de l’énergie mécanique",
+    "back": "Dans un référentiel galiléen, la variation d'énergie mécanique est le travail des forces non conservatives.",
+    "formula": "$\\Delta E_m = W_{nc}$"
+  },
+  {
+    "id": "fc-phys-01-22",
+    "category": "Définition",
+    "front": "Force conservative",
+    "back": "Son travail ne dépend pas du chemin suivi. Elle dérive d'une énergie potentielle. Exemples : poids, force de rappel élastique, force électrostatique.",
+    "formula": "$\\vec{F} = -\\overrightarrow{\\text{grad}}\\,E_p$"
+  },
+  {
+    "id": "fc-phys-01-23",
+    "category": "Piège Classique",
+    "front": "Quelles forces ne travaillent jamais ?",
+    "back": "Celles qui restent perpendiculaires au déplacement : tension du fil d'un pendule, réaction normale d'un support fixe, force magnétique sur une charge."
+  },
+  {
+    "id": "fc-phys-01-24",
+    "category": "Formule Critique",
+    "front": "Temps d’amortissement d’un oscillateur",
+    "back": "L'amplitude du régime pseudopériodique décroît en $e^{-t/\\tau}$.",
+    "formula": "$\\tau = \\frac{2Q}{\\omega_0}$",
+    "tip": "On voit environ $Q$ oscillations avant l'arrêt."
+  },
+  {
+    "id": "fc-phys-01-25",
+    "category": "Formule Critique",
+    "front": "Pulsation des petites oscillations autour d’un équilibre stable",
+    "back": "Près de $x_0$, le puits de potentiel ressemble à une parabole.",
+    "formula": "$\\omega_0 = \\sqrt{\\frac{E_p''(x_0)}{m}}$"
+  },
+  {
+    "id": "fc-phys-01-26",
+    "category": "Méthode",
+    "front": "Comment mesurer une constante de temps sur une courbe du premier ordre ?",
+    "back": "La tangente à l'origine coupe l'asymptote à $t = \\tau$. Autre méthode : lire l'instant où $63\\,\\%$ de la variation est faite."
+  },
+  {
+    "id": "fc-phys-01-27",
+    "category": "Piège Classique",
+    "front": "Oscillateur vertical : que change le poids ?",
+    "back": "Il déplace la position d'équilibre de $\\Delta\\ell = \\frac{mg}{k}$. Il ne change ni la pulsation ni la période."
   }
 ]

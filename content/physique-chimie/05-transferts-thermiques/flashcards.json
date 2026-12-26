@@ -105,5 +105,83 @@
     "category": "Piège Classique",
     "front": "La température de surface d'un mur est-elle celle de l'air ?",
     "back": "Non : il y a une résistance de convection entre l'air et la paroi. C'est pourquoi un mur mal isolé est froid et de la buée peut s'y former."
+  },
+  {
+    "id": "fc-phys-05-16",
+    "category": "Formule Critique",
+    "front": "Résistance thermique surfacique",
+    "back": "Elle ne dépend pas de la surface. C'est la valeur $R$ affichée sur les isolants, en $\\ \\text{m}^{2}\\cdot\\text{K}\\cdot\\text{W}^{-1}$.",
+    "formula": "$r_{th} = \\frac{e}{\\lambda}$ et $\\Phi = \\frac{S\\,\\Delta T}{r_{th}}$"
+  },
+  {
+    "id": "fc-phys-05-17",
+    "category": "Définition",
+    "front": "Ordres de grandeur de conductivité",
+    "back": "En $\\ \\text{W}\\cdot\\text{m}^{-1}\\cdot\\text{K}^{-1}$ : air et laine de verre environ $0{,}03$ à $0{,}04$, bois $0{,}15$, béton $1$ à $2$, acier $50$, cuivre $400$."
+  },
+  {
+    "id": "fc-phys-05-18",
+    "category": "Méthode",
+    "front": "Comment trouver la température entre deux couches ?",
+    "back": "On calcule d'abord le flux avec la résistance totale. Puis on repart d'une température connue et on retire la chute de chaque couche, comme un diviseur de tension.",
+    "formula": "$T_i = T_1 - R_1\\,\\Phi$"
+  },
+  {
+    "id": "fc-phys-05-19",
+    "category": "Méthode",
+    "front": "Lire un profil de température dans un mur",
+    "back": "En régime stationnaire, $T(x)$ est une droite dans chaque couche. La pente la plus forte est dans le matériau le plus isolant.",
+    "formula": "$\\frac{\\mathrm{d}T}{\\mathrm{d}x} = -\\frac{\\varphi}{\\lambda}$"
+  },
+  {
+    "id": "fc-phys-05-20",
+    "category": "Formule Critique",
+    "front": "Refroidissement exponentiel",
+    "back": "Corps de capacité $C$, température uniforme, air à $T_{\\text{ext}}$.",
+    "formula": "$T(t) = T_{\\text{ext}} + (T_0 - T_{\\text{ext}})\\,e^{-t/\\tau}$ avec $\\tau = R_{th}C$"
+  },
+  {
+    "id": "fc-phys-05-21",
+    "category": "Formule Critique",
+    "front": "Température d’équilibre d’un appareil qui dissipe une puissance",
+    "back": "En régime permanent, toute la puissance reçue $\\mathcal{P}$ part vers l'air.",
+    "formula": "$T = T_{\\text{ext}} + R_{th}\\,\\mathcal{P}$"
+  },
+  {
+    "id": "fc-phys-05-22",
+    "category": "Formule Critique",
+    "front": "Bilan radiatif d’une surface noire entourée de murs",
+    "back": "Elle émet $\\sigma T^4$ et reçoit $\\sigma T_0^4$. Températures en kelvins.",
+    "formula": "$\\Phi_{\\text{net}} = \\sigma S\\,(T^4 - T_0^4)$"
+  },
+  {
+    "id": "fc-phys-05-23",
+    "category": "Définition",
+    "front": "Corps noir",
+    "back": "Corps qui absorbe tout le rayonnement qu'il reçoit. À l'équilibre, son spectre d'émission ne dépend que de sa température."
+  },
+  {
+    "id": "fc-phys-05-24",
+    "category": "Définition",
+    "front": "Effet de serre en quatre phrases",
+    "back": "L'atmosphère laisse passer la lumière visible du Soleil. Le sol chauffé émet dans l'infrarouge. L'atmosphère absorbe cet infrarouge et en renvoie une partie vers le sol. Le sol est donc plus chaud."
+  },
+  {
+    "id": "fc-phys-05-25",
+    "category": "Piège Classique",
+    "front": "Faut-il convertir les températures en kelvins ?",
+    "back": "Pour un écart, non : $1\\ \\text{K}$ et $1^\\circ\\text{C}$ sont le même intervalle. Pour les lois de Stefan et de Wien, oui, toujours."
+  },
+  {
+    "id": "fc-phys-05-26",
+    "category": "Piège Classique",
+    "front": "Conductivité, conductance, résistance",
+    "back": "$\\lambda$ est une propriété du matériau. $R_{th}$ dépend aussi de la géométrie. La conductance est l'inverse : $G = \\frac{1}{R_{th}}$."
+  },
+  {
+    "id": "fc-phys-05-27",
+    "category": "Piège Classique",
+    "front": "Pourquoi une lame d’air isole-t-elle mal si elle est trop épaisse ?",
+    "back": "L'air immobile est un bon isolant. Au-delà de quelques centimètres, il se met en mouvement et la convection transporte la chaleur."
   }
 ]

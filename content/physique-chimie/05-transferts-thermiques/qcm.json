@@ -204,5 +204,332 @@
     "steps": [
       "$C\\frac{\\mathrm{d}T}{\\mathrm{d}t} = -\\frac{T - T_a}{R_{th}}$, donc $\\tau = R_{th}C = 0{,}50 \\times 2000 = 1000\\ \\text{s}$."
     ]
+  },
+  {
+    "id": "qcm-phys-05-13",
+    "difficulty": "Intermédiaire",
+    "question": "Les deux couches du mur ont la même épaisseur. Que peut-on dire des conductivités, en régime stationnaire ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-profil-mur.svg",
+      "alt": "Température dans un mur de deux couches de 10 cm chacune. Couche A : de 20 °C à 18 °C. Couche B : de 18 °C à 0 °C.",
+      "width": 360,
+      "height": 227
+    },
+    "options": [
+      "$\\lambda_B = 9\\,\\lambda_A$",
+      "$\\lambda_A = 18\\,\\lambda_B$",
+      "$\\lambda_A = 9\\,\\lambda_B$",
+      "$\\lambda_A = \\lambda_B$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Le même flux traverse les deux couches : $\\lambda_A\\frac{\\Delta T_A}{e} = \\lambda_B\\frac{\\Delta T_B}{e}$.",
+      "$\\frac{\\lambda_A}{\\lambda_B} = \\frac{\\Delta T_B}{\\Delta T_A} = \\frac{18}{2} = 9$."
+    ],
+    "keyFormula": "$$\\varphi = \\lambda\\,\\frac{\\Delta T}{e}$$",
+    "trap": "L'isolant est la couche où la température chute le plus. La réponse [[A]] inverse les rôles."
+  },
+  {
+    "id": "qcm-phys-05-14",
+    "difficulty": "Calculatoire",
+    "question": "La couche B est un isolant de conductivité $0{,}040\\ \\text{W}\\cdot\\text{m}^{-1}\\cdot\\text{K}^{-1}$. Quelle puissance traverse chaque mètre carré du mur ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-profil-mur.svg",
+      "alt": "Température dans un mur de deux couches de 10 cm chacune. Couche A : de 20 °C à 18 °C. Couche B : de 18 °C à 0 °C.",
+      "width": 360,
+      "height": 227
+    },
+    "options": [
+      "$8{,}0\\ \\text{W}$",
+      "$7{,}2\\ \\text{W}$",
+      "$0{,}072\\ \\text{W}$",
+      "$4{,}0\\ \\text{W}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Dans la couche B : $\\Delta T = 18\\ \\text{K}$ sur $e = 0{,}10\\ \\text{m}$.",
+      "$\\varphi = 0{,}040 \\times \\frac{18}{0{,}10} = 7{,}2\\ \\text{W}\\cdot\\text{m}^{-2}$."
+    ],
+    "keyFormula": "$$\\varphi = \\lambda\\,\\frac{\\Delta T}{e}$$",
+    "trap": "La réponse [[A]] prend l'écart total de $20\\ \\text{K}$ dans la seule couche B."
+  },
+  {
+    "id": "qcm-phys-05-15",
+    "difficulty": "Calculatoire",
+    "question": "Cet objet a une capacité thermique de $600\\ \\text{J}\\cdot\\text{K}^{-1}$. Quelle est sa résistance thermique avec l'air ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-refroidissement.svg",
+      "alt": "Température en fonction du temps : 80 °C au départ, 42 °C à 10 min, puis la courbe tend vers la température de l'air, 20 °C.",
+      "width": 367,
+      "height": 227
+    },
+    "options": [
+      "$1{,}0\\ \\text{K}\\cdot\\text{W}^{-1}$",
+      "$60\\ \\text{K}\\cdot\\text{W}^{-1}$",
+      "$0{,}017\\ \\text{K}\\cdot\\text{W}^{-1}$",
+      "$0{,}10\\ \\text{K}\\cdot\\text{W}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'écart avec l'air passe de $60$ à $22\\ \\text{K}$, soit $\\frac{60}{e}$, en $\\tau = 10\\ \\text{min} = 600\\ \\text{s}$.",
+      "$R_{th} = \\frac{\\tau}{C} = \\frac{600}{600} = 1{,}0\\ \\text{K}\\cdot\\text{W}^{-1}$."
+    ],
+    "keyFormula": "$$\\tau = R_{th}C$$",
+    "trap": "La réponse [[C]] laisse $\\tau$ en minutes."
+  },
+  {
+    "id": "qcm-phys-05-16",
+    "difficulty": "Type Concours",
+    "question": "Au bout de combien de temps l'objet est-il à moins de $0{,}6^\\circ\\text{C}$ de la température de l'air ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-refroidissement.svg",
+      "alt": "Température en fonction du temps : 80 °C au départ, 42 °C à 10 min, puis la courbe tend vers la température de l'air, 20 °C.",
+      "width": 367,
+      "height": 227
+    },
+    "options": [
+      "Environ $30\\ \\text{min}$",
+      "Environ $1000\\ \\text{min}$",
+      "Environ $20\\ \\text{min}$",
+      "Environ $46\\ \\text{min}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "L'écart de départ est de $60^\\circ\\text{C}$ : il doit être divisé par $100$.",
+      "$e^{-t/\\tau} = \\frac{1}{100}$ donne $t = \\tau\\ln 100 \\approx 4{,}6 \\times 10 = 46\\ \\text{min}$."
+    ],
+    "keyFormula": "$$T(t) = T_{\\text{ext}} + (T_0 - T_{\\text{ext}})\\,e^{-t/\\tau}$$",
+    "trap": "À $3\\tau = 30\\ \\text{min}$, il reste encore $5\\,\\%$ de l'écart, soit $3^\\circ\\text{C}$."
+  },
+  {
+    "id": "qcm-phys-05-17",
+    "difficulty": "Calculatoire",
+    "question": "La courbe 1 correspond à un corps noir à $6000\\ \\text{K}$, la courbe 3 à un corps noir à $4000\\ \\text{K}$. Où est le maximum de la courbe 3 ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-corps-noir.svg",
+      "alt": "Luminance de trois corps noirs en fonction de la longueur d'onde. La courbe 1 a le maximum le plus haut, à 0,48 micromètre. Les courbes 2 puis 3 sont plus basses et leur maximum est plus à droite.",
+      "width": 348,
+      "height": 227
+    },
+    "options": [
+      "$0{,}32\\ \\mu\\text{m}$",
+      "$0{,}48\\ \\mu\\text{m}$",
+      "$0{,}72\\ \\mu\\text{m}$",
+      "$1{,}1\\ \\mu\\text{m}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Loi de Wien : $\\lambda_{\\max}T$ est constant.",
+      "$\\lambda_{\\max} = 0{,}48 \\times \\frac{6000}{4000} = 0{,}72\\ \\mu\\text{m}$."
+    ],
+    "keyFormula": "$$\\lambda_{\\max}\\,T = \\text{cte}$$",
+    "trap": "La réponse [[A]] multiplie par $\\frac{4000}{6000}$ : un corps plus froid rayonne à plus grande longueur d'onde."
+  },
+  {
+    "id": "qcm-phys-05-18",
+    "difficulty": "Calculatoire",
+    "question": "La courbe 1 est à $6000\\ \\text{K}$, la courbe 3 à $4000\\ \\text{K}$. Quel est le rapport des aires sous ces deux courbes ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-corps-noir.svg",
+      "alt": "Luminance de trois corps noirs en fonction de la longueur d'onde. La courbe 1 a le maximum le plus haut, à 0,48 micromètre. Les courbes 2 puis 3 sont plus basses et leur maximum est plus à droite.",
+      "width": 348,
+      "height": 227
+    },
+    "options": [
+      "$1{,}5$",
+      "$5{,}1$",
+      "$2{,}3$",
+      "$7{,}6$"
+    ],
+    "correct": 1,
+    "steps": [
+      "L'aire sous la courbe est proportionnelle à la puissance totale rayonnée : loi de Stefan.",
+      "$\\left(\\frac{6000}{4000}\\right)^4 = 1{,}5^4 \\approx 5{,}1$."
+    ],
+    "keyFormula": "$$\\varphi = \\sigma T^4$$",
+    "trap": "La réponse [[D]] est $1{,}5^5$, le rapport des hauteurs des maximums."
+  },
+  {
+    "id": "qcm-phys-05-19",
+    "difficulty": "Application directe",
+    "question": "On mesure le flux à travers une paroi pour plusieurs écarts de température. Quelle est sa résistance thermique ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/05-flux.svg",
+      "alt": "Flux thermique en fonction de l'écart de température : droite passant par l'origine, 50 W pour 10 K, 250 W pour 50 K.",
+      "width": 367,
+      "height": 227
+    },
+    "options": [
+      "$0{,}20\\ \\text{K}\\cdot\\text{W}^{-1}$",
+      "$5{,}0\\ \\text{K}\\cdot\\text{W}^{-1}$",
+      "$0{,}50\\ \\text{K}\\cdot\\text{W}^{-1}$",
+      "$2{,}0\\ \\text{K}\\cdot\\text{W}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$R_{th} = \\frac{\\Delta T}{\\Phi} = \\frac{50}{250} = 0{,}20\\ \\text{K}\\cdot\\text{W}^{-1}$."
+    ],
+    "keyFormula": "$$R_{th} = \\frac{T_1 - T_2}{\\Phi}$$",
+    "trap": "La réponse [[B]] donne la pente de la droite, qui est l'inverse de la résistance."
+  },
+  {
+    "id": "qcm-phys-05-20",
+    "difficulty": "Type Concours",
+    "question": "Un mur de $10\\ \\text{m}^{2}$ a une épaisseur de $20\\ \\text{cm}$ et $\\lambda = 1{,}0\\ \\text{W}\\cdot\\text{m}^{-1}\\cdot\\text{K}^{-1}$. Les coefficients d'échange valent $10$ (intérieur) et $25\\ \\text{W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-1}$ (extérieur). Quel flux le traverse pour $17\\ \\text{K}$ d'écart entre les airs ?",
+    "options": [
+      "$850\\ \\text{W}$",
+      "$1{,}2\\ \\text{kW}$",
+      "$340\\ \\text{W}$",
+      "$500\\ \\text{W}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$R_{\\text{mur}} = \\frac{0{,}20}{1{,}0 \\times 10} = 0{,}020$, $R_{\\text{int}} = \\frac{1}{100} = 0{,}010$, $R_{\\text{ext}} = \\frac{1}{250} = 0{,}004$, en $\\ \\text{K}\\cdot\\text{W}^{-1}$.",
+      "En série : $0{,}034\\ \\text{K}\\cdot\\text{W}^{-1}$. $\\Phi = \\frac{17}{0{,}034} = 500\\ \\text{W}$."
+    ],
+    "keyFormula": "$$R_{\\text{tot}} = \\frac{1}{h_iS} + \\frac{e}{\\lambda S} + \\frac{1}{h_eS}$$",
+    "trap": "La réponse [[A]] oublie les deux échanges avec l'air."
+  },
+  {
+    "id": "qcm-phys-05-21",
+    "difficulty": "Calculatoire",
+    "question": "On veut une résistance surfacique de $5{,}0\\ \\text{m}^{2}\\cdot\\text{K}\\cdot\\text{W}^{-1}$ avec de la laine de verre ($\\lambda = 0{,}040\\ \\text{W}\\cdot\\text{m}^{-1}\\cdot\\text{K}^{-1}$). Quelle épaisseur faut-il ?",
+    "options": [
+      "$8{,}0\\ \\text{mm}$",
+      "$12\\ \\text{cm}$",
+      "$20\\ \\text{cm}$",
+      "$1{,}25\\ \\text{m}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$r = \\frac{e}{\\lambda}$, donc $e = 5{,}0 \\times 0{,}040 = 0{,}20\\ \\text{m}$."
+    ],
+    "keyFormula": "$$r_{th} = \\frac{e}{\\lambda}$$"
+  },
+  {
+    "id": "qcm-phys-05-22",
+    "difficulty": "Type Concours",
+    "question": "L'air d'une pièce est à $20^\\circ\\text{C}$. Une vitre laisse passer $80\\ \\text{W}\\cdot\\text{m}^{-2}$, avec $h = 10\\ \\text{W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-1}$ côté intérieur. Quelle est la température de la surface intérieure de la vitre ?",
+    "options": [
+      "$20^\\circ\\text{C}$",
+      "$12^\\circ\\text{C}$",
+      "$8^\\circ\\text{C}$",
+      "$28^\\circ\\text{C}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Loi de Newton : $\\varphi = h(T_{\\text{air}} - T_s)$.",
+      "$T_s = 20 - \\frac{80}{10} = 12^\\circ\\text{C}$."
+    ],
+    "keyFormula": "$$T_s = T_{\\text{air}} - \\frac{\\varphi}{h}$$",
+    "trap": "La réponse [[C]] est l'écart de température, pas la température de surface."
+  },
+  {
+    "id": "qcm-phys-05-23",
+    "difficulty": "Intermédiaire",
+    "question": "Un mur a une résistance de $0{,}020\\ \\text{K}\\cdot\\text{W}^{-1}$ et son isolant $0{,}080\\ \\text{K}\\cdot\\text{W}^{-1}$. On double l'épaisseur d'isolant. Le flux est divisé par :",
+    "options": [
+      "$1{,}8$",
+      "$2$",
+      "$1{,}6$",
+      "$4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Avant : $0{,}020 + 0{,}080 = 0{,}100\\ \\text{K}\\cdot\\text{W}^{-1}$. Après : $0{,}020 + 0{,}160 = 0{,}180\\ \\text{K}\\cdot\\text{W}^{-1}$.",
+      "Le flux est divisé par $\\frac{0{,}180}{0{,}100} = 1{,}8$."
+    ],
+    "keyFormula": "$$\\Phi = \\frac{\\Delta T}{R_1 + R_2}$$",
+    "trap": "La réponse [[B]] oublie la résistance du mur, qui ne change pas."
+  },
+  {
+    "id": "qcm-phys-05-24",
+    "difficulty": "Application directe",
+    "question": "Un processeur dégage $60\\ \\text{W}$. Son radiateur a une résistance thermique de $0{,}50\\ \\text{K}\\cdot\\text{W}^{-1}$ avec l'air à $25^\\circ\\text{C}$. Quelle est sa température en régime permanent ?",
+    "options": [
+      "$30^\\circ\\text{C}$",
+      "$145^\\circ\\text{C}$",
+      "$85^\\circ\\text{C}$",
+      "$55^\\circ\\text{C}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$T - T_{\\text{air}} = R_{th}\\,\\Phi = 0{,}50 \\times 60 = 30\\ \\text{K}$.",
+      "$T = 25 + 30 = 55^\\circ\\text{C}$."
+    ],
+    "keyFormula": "$$T = T_{\\text{air}} + R_{th}\\,\\Phi$$",
+    "trap": "La réponse [[A]] est l'écart avec l'air, pas la température."
+  },
+  {
+    "id": "qcm-phys-05-25",
+    "difficulty": "Type Concours",
+    "question": "Une surface noire de $1{,}0\\ \\text{m}^{2}$ à $300\\ \\text{K}$ est entourée de murs noirs à $280\\ \\text{K}$. Quelle puissance nette perd-elle par rayonnement ($\\sigma = 5{,}67 \\times 10^{-8}$ en unités SI) ?",
+    "options": [
+      "$460\\ \\text{W}$",
+      "$810\\ \\text{W}$",
+      "$110\\ \\text{W}$",
+      "$9\\ \\text{mW}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Elle émet $\\sigma \\times 300^4 = 459\\ \\text{W}$ et absorbe $\\sigma \\times 280^4 = 349\\ \\text{W}$.",
+      "Bilan : $459 - 349 = 110\\ \\text{W}$."
+    ],
+    "keyFormula": "$$\\Phi_{\\text{net}} = \\sigma S(T^4 - T_0^4)$$",
+    "trap": "La réponse [[D]] calcule $\\sigma(T - T_0)^4$, qui n'a pas de sens physique."
+  },
+  {
+    "id": "qcm-phys-05-26",
+    "difficulty": "Calculatoire",
+    "question": "Sans effet de serre, le sol absorberait $240\\ \\text{W}\\cdot\\text{m}^{-2}$ et rayonnerait comme un corps noir. Quelle serait sa température ($\\sigma = 5{,}67 \\times 10^{-8}$ en unités SI) ?",
+    "options": [
+      "$288\\ \\text{K}$, soit $15^\\circ\\text{C}$",
+      "$255\\ \\text{K}$, soit $-18^\\circ\\text{C}$",
+      "$303\\ \\text{K}$, soit $30^\\circ\\text{C}$",
+      "$273\\ \\text{K}$, soit $0^\\circ\\text{C}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Équilibre : $\\sigma T^4 = 240$.",
+      "$T = \\left(\\frac{240}{5{,}67 \\times 10^{-8}}\\right)^{1/4} \\approx 255\\ \\text{K}$."
+    ],
+    "keyFormula": "$$T = \\left(\\frac{\\varphi}{\\sigma}\\right)^{1/4}$$",
+    "trap": "La réponse [[A]] est la température moyenne réelle : l'écart de $33^\\circ\\text{C}$ est dû à l'effet de serre."
+  },
+  {
+    "id": "qcm-phys-05-27",
+    "difficulty": "Type Concours",
+    "question": "Une bille de métal refroidit dans l'air, avec un coefficient d'échange $h$ fixé. On double son rayon. Sa constante de temps est multipliée par :",
+    "options": [
+      "$2$",
+      "$4$",
+      "$8$",
+      "$\\dfrac{1}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\tau = R_{th}C = \\frac{C}{hS}$.",
+      "$C$ varie comme $R^3$ et $S$ comme $R^2$ : $\\tau$ varie comme $R$."
+    ],
+    "keyFormula": "$$\\tau = \\frac{\\rho c\\,R}{3h}$$",
+    "trap": "La réponse [[C]] ne tient compte que de la masse."
+  },
+  {
+    "id": "qcm-phys-05-28",
+    "difficulty": "Calculatoire",
+    "question": "Une fenêtre a une résistance thermique de $0{,}25\\ \\text{K}\\cdot\\text{W}^{-1}$. L'écart de température est de $20\\ \\text{K}$ pendant $24\\ \\text{h}$. Quelle énergie est perdue ?",
+    "options": [
+      "$80\\ \\text{Wh}$",
+      "$0{,}12\\ \\text{kWh}$",
+      "$6{,}9\\ \\text{kWh}$",
+      "$1{,}9\\ \\text{kWh}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Flux : $\\Phi = \\frac{20}{0{,}25} = 80\\ \\text{W}$.",
+      "Énergie : $80 \\times 24 = 1920\\ \\text{Wh} \\approx 1{,}9\\ \\text{kWh}$."
+    ],
+    "keyFormula": "$$E = \\Phi\\,\\Delta t$$",
+    "trap": "La réponse [[C]] donne l'énergie en mégajoules avec la mauvaise unité."
   }
 ]

@@ -133,7 +133,8 @@ export function sessionPrompt(errors: { chapter: string; question: QcmQuestion }
     errors
       .map(({ chapter, question }, index) => {
         const right = question.options.find((option) => option.isCorrect)?.text;
-        return `${index + 1}. ${chapter}\n   Question : ${question.question}\n   Bonne réponse : ${right}\n   Corrigé : ${question.steps.join(" ")}`;
+        const figure = question.image ? `\n   Graphique : ${question.image.alt}` : "";
+        return `${index + 1}. ${chapter}\n   Question : ${question.question}${figure}\n   Bonne réponse : ${right}\n   Corrigé : ${question.steps.join(" ")}`;
       })
       .join("\n"),
     "Fais-moi retravailler ces erreurs une par une : demande-moi d'abord d'expliquer la bonne réponse avec mes mots, corrige-moi, puis pose une question du même type avec d'autres valeurs. Une seule question à la fois. Pas de calculatrice. Refais chaque calcul avant de l'écrire. Réponds en français, avec des phrases courtes.",

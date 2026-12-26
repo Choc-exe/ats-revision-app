@@ -110,5 +110,84 @@
     "front": "Effet Venturi",
     "back": "Dans un rétrécissement, la vitesse augmente et la pression diminue.",
     "tip": "Risque : la cavitation, si la pression passe sous la pression de vapeur saturante."
+  },
+  {
+    "id": "fc-phys-04-16",
+    "category": "Méthode",
+    "front": "Où la pression est-elle la même dans un liquide au repos ?",
+    "back": "À la même altitude, dans un même liquide et sans interruption. C'est ce qui permet de traiter un tube en U ou un baromètre."
+  },
+  {
+    "id": "fc-phys-04-17",
+    "category": "Formule Critique",
+    "front": "Force de pression sur une paroi verticale",
+    "back": "Paroi de largeur $L$, hauteur d'eau $H$, air des deux côtés.",
+    "formula": "$F = \\frac{1}{2}\\rho gLH^2$",
+    "tip": "La pression moyenne est celle à mi-hauteur."
+  },
+  {
+    "id": "fc-phys-04-18",
+    "category": "Définition",
+    "front": "Ordres de grandeur de pression",
+    "back": "$1\\ \\text{bar} = 10^5\\ \\text{Pa}$. Dans l'eau, on gagne environ $1\\ \\text{bar}$ tous les $10\\ \\text{m}$. Dans l'air au sol, on perd environ $12\\ \\text{Pa}$ par mètre."
+  },
+  {
+    "id": "fc-phys-04-19",
+    "category": "Formule Critique",
+    "front": "Sonde de Pitot",
+    "back": "L'écart entre la pression au point d'arrêt et la pression statique donne la vitesse.",
+    "formula": "$v = \\sqrt{\\frac{2(P_A - P_B)}{\\rho}}$"
+  },
+  {
+    "id": "fc-phys-04-20",
+    "category": "Formule Critique",
+    "front": "Débitmètre de Venturi",
+    "back": "Bernoulli et conservation du débit entre $S_1$ et $S_2$, conduite horizontale.",
+    "formula": "$D_v = S_2\\sqrt{\\frac{2(P_1 - P_2)}{\\rho\\left(1 - \\frac{S_2^2}{S_1^2}\\right)}}$"
+  },
+  {
+    "id": "fc-phys-04-21",
+    "category": "Formule Critique",
+    "front": "Puissance hydraulique d’une pompe",
+    "back": "Débit volumique $D_v$, surpression $\\Delta P$ ou hauteur $H$.",
+    "formula": "$\\mathcal{P}_u = \\Delta P\\,D_v = \\rho gHD_v$",
+    "tip": "Puissance consommée : on divise par le rendement."
+  },
+  {
+    "id": "fc-phys-04-22",
+    "category": "Définition",
+    "front": "Charge et perte de charge",
+    "back": "La charge s'écrit en pascals ou en mètres. Elle baisse dans le sens de l'écoulement à cause des frottements : pertes régulières (longueur du tuyau) et singulières (coude, vanne).",
+    "formula": "$H = \\frac{P}{\\rho g} + \\frac{v^2}{2g} + z$"
+  },
+  {
+    "id": "fc-phys-04-23",
+    "category": "Méthode",
+    "front": "Comment choisir les deux points pour appliquer Bernoulli ?",
+    "back": "Sur une même ligne de courant, là où on connaît le plus de choses : surface libre ($P = P_0$, $v \\approx 0$), jet à l'air libre ($P = P_0$), et le point cherché."
+  },
+  {
+    "id": "fc-phys-04-24",
+    "category": "Piège Classique",
+    "front": "Pourquoi néglige-t-on la vitesse à la surface d’un réservoir ?",
+    "back": "Le débit est conservé : $v_{\\text{surface}} = \\frac{s}{S}\\,v_{\\text{sortie}}$. Si le trou est très petit devant la surface, cette vitesse est négligeable."
+  },
+  {
+    "id": "fc-phys-04-25",
+    "category": "Définition",
+    "front": "Ligne de courant et trajectoire",
+    "back": "Ligne de courant : tangente au champ des vitesses à un instant donné. Trajectoire : chemin suivi par une particule. Elles sont confondues en régime stationnaire."
+  },
+  {
+    "id": "fc-phys-04-26",
+    "category": "Définition",
+    "front": "Point de fonctionnement d’une pompe",
+    "back": "C'est l'intersection de la courbe de la pompe et de celle de l'installation. La pompe fournit alors exactement la hauteur demandée au débit considéré."
+  },
+  {
+    "id": "fc-phys-04-27",
+    "category": "Piège Classique",
+    "front": "La pression baisse-t-elle toujours là où l’eau va plus vite ?",
+    "back": "Oui à altitude constante et sans pompe ni pertes. Avec un changement d'altitude, il faut garder le terme $\\rho gz$."
   }
 ]

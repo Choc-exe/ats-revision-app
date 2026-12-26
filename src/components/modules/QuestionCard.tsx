@@ -62,6 +62,20 @@ export default function QuestionCard({ question, selected, onSelect, revealed }:
         <MathText text={question.question} />
       </div>
 
+      {question.image && (
+        // Fond blanc aussi en mode sombre : les graphiques sont dessinés pour un fond clair.
+        <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-2 sm:p-3" style={{ backgroundColor: "#fff" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={question.image.src}
+            alt={question.image.alt}
+            width={question.image.width}
+            height={question.image.height}
+            className="mx-auto h-auto w-full max-w-md"
+          />
+        </div>
+      )}
+
       <div className="space-y-3">
         {question.options.map((option) => {
           const isSelected = selected === option.letter;

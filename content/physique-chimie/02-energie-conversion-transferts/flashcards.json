@@ -109,5 +109,87 @@
     "back": "En variables $(T, P)$.",
     "formula": "$\\Delta S = C_p\\ln\\frac{T_2}{T_1} - nR\\ln\\frac{P_2}{P_1}$",
     "tip": "Phase condensée : $\\Delta S = C\\ln\\frac{T_2}{T_1}$."
+  },
+  {
+    "id": "fc-phys-02-16",
+    "category": "Méthode",
+    "front": "Comment lit-on le travail sur un diagramme de Clapeyron ?",
+    "back": "C'est l'aire sous la courbe. Sur un cycle, c'est l'aire intérieure. Sens horaire : $W < 0$, moteur. Sens trigonométrique : $W > 0$, récepteur.",
+    "tip": "$1\\ \\text{L}\\cdot\\text{bar} = 100\\ \\text{J}$."
+  },
+  {
+    "id": "fc-phys-02-17",
+    "category": "Piège Classique",
+    "front": "Adiabatique et isotherme : quelle différence ?",
+    "back": "Adiabatique : $Q = 0$, la température peut changer. Isotherme : $T$ constante, il y a en général un échange de chaleur."
+  },
+  {
+    "id": "fc-phys-02-18",
+    "category": "Formule Critique",
+    "front": "Énergie interne d’un gaz parfait",
+    "back": "Première loi de Joule : $U$ ne dépend que de $T$.",
+    "formula": "$\\Delta U = C_v\\,\\Delta T$ et $\\Delta H = C_p\\,\\Delta T$",
+    "tip": "Ces relations sont vraies même si le volume ou la pression changent."
+  },
+  {
+    "id": "fc-phys-02-19",
+    "category": "Formule Critique",
+    "front": "Variation d’enthalpie d’un changement d’état",
+    "back": "À $T$ et $P$ constantes, $\\ell$ est la chaleur latente massique.",
+    "formula": "$\\Delta H = m\\,\\ell$ et $\\Delta S = \\frac{m\\,\\ell}{T}$"
+  },
+  {
+    "id": "fc-phys-02-20",
+    "category": "Formule Critique",
+    "front": "Variation d’entropie d’une phase condensée",
+    "back": "Liquide ou solide incompressible de capacité $C$. Températures en kelvins.",
+    "formula": "$\\Delta S = C\\ln\\frac{T_2}{T_1}$"
+  },
+  {
+    "id": "fc-phys-02-21",
+    "category": "Théorème",
+    "front": "Inégalité de Clausius pour une machine ditherme",
+    "back": "On écrit le second principe sur un cycle, où $\\Delta S = 0$.",
+    "formula": "$\\frac{Q_C}{T_C} + \\frac{Q_F}{T_F} \\le 0$",
+    "tip": "L'égalité n'est atteinte que par un cycle réversible."
+  },
+  {
+    "id": "fc-phys-02-22",
+    "category": "Méthode",
+    "front": "Comment retrouver le rendement de Carnot ?",
+    "back": "Premier principe : $W + Q_C + Q_F = 0$. Second principe réversible : $\\frac{Q_C}{T_C} + \\frac{Q_F}{T_F} = 0$. On élimine $Q_F$ dans $\\eta = \\frac{-W}{Q_C}$.",
+    "formula": "$\\eta = 1 + \\frac{Q_F}{Q_C} = 1 - \\frac{T_F}{T_C}$"
+  },
+  {
+    "id": "fc-phys-02-23",
+    "category": "Piège Classique",
+    "front": "Pourquoi le COP peut-il dépasser 1 ?",
+    "back": "Le COP n'est pas un rendement : la machine déplace de la chaleur prise dehors, elle ne la fabrique pas. La chaleur prélevée est gratuite.",
+    "formula": "$\\text{COP}_{\\text{PAC}} = \\text{COP}_{\\text{frigo}} + 1$"
+  },
+  {
+    "id": "fc-phys-02-24",
+    "category": "Définition",
+    "front": "Isobare, isochore, monobare, monotherme",
+    "back": "Isobare : $P$ du système constante. Isochore : $V$ constant. Monobare : pression extérieure constante. Monotherme : température extérieure constante."
+  },
+  {
+    "id": "fc-phys-02-25",
+    "category": "Méthode",
+    "front": "Méthode de calorimétrie",
+    "back": "Système isolé à pression constante : $\\sum \\Delta H_i = 0$. On écrit un terme par corps, calorimètre compris, sans oublier les changements d'état."
+  },
+  {
+    "id": "fc-phys-02-26",
+    "category": "Définition",
+    "front": "Lire un diagramme $(P, h)$",
+    "back": "Isobares horizontales, détente isenthalpique verticale. La cloche sépare liquide (à gauche), mélange (dedans) et vapeur (à droite). Les échanges se lisent sur l'axe $h$."
+  },
+  {
+    "id": "fc-phys-02-27",
+    "category": "Formule Critique",
+    "front": "Pente de l’adiabatique",
+    "back": "En un même point du diagramme $(P, V)$, elle est $\\gamma$ fois plus forte que celle de l'isotherme.",
+    "formula": "$\\frac{\\mathrm{d}P}{\\mathrm{d}V} = -\\gamma\\,\\frac{P}{V}$"
   }
 ]

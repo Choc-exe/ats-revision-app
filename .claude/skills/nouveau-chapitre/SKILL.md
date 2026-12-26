@@ -27,6 +27,8 @@ Dossier `content/<matière>/<NN-titre-court>/`, en minuscules, sans accent, avec
 | `exercices.mdx` | Exercices corrigés, du plus simple au niveau concours, corrigés dans `<DsSolution>` |
 | `ds.mdx` | Devoir sur 20, avec `title`, `duration` et `points: 20` en tête |
 
+- Graphique dans une question : `"image": { "src", "alt", "width", "height" }`, fichier SVG à fond blanc dans
+  `public/images/<matière>/qcm/`. `alt` décrit la figure sans donner la réponse.
 - Identifiants : `fc-<matière>-<NN>-01` et `qcm-<matière>-<NN>-01`, uniques dans tout le site.
 - QCM : les mauvais choix correspondent à de vraies erreurs d'élève. Dans `steps`, écrire `[[A]]` pour le premier choix.
 - Pas de calculatrice au concours : choisir des valeurs qui se calculent à la main.

@@ -76,6 +76,10 @@ function checkQuestion(file, question) {
     if (options["ABCDEF".indexOf(letter)] === undefined) report(file, `${where}le corrigé cite [[${letter}]], qui n'existe pas`);
   }
   for (const text of [question.question, ...options, ...explanation]) checkText(file, text, where);
+  if (question.image) {
+    if (!question.image.alt) report(file, `${where}l'image n'a pas de description (alt)`);
+    if (!fs.existsSync(path.join(ROOT, "public", question.image.src ?? ""))) report(file, `${where}image absente : public${question.image.src}`);
+  }
   if (question.keyFormula) {
     if (question.keyFormula.includes("$")) checkText(file, question.keyFormula, where);
     else checkFormula(file, question.keyFormula, where);

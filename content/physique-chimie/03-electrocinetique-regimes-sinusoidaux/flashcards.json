@@ -108,5 +108,88 @@
     "front": "Équation canonique du circuit RLC série",
     "back": "Sur la tension $u_C$, avec un générateur $E$.",
     "formula": "$\\ddot{u}_C + \\frac{\\omega_0}{Q}\\dot{u}_C + \\omega_0^2u_C = \\omega_0^2E$"
+  },
+  {
+    "id": "fc-phys-03-16",
+    "category": "Définition",
+    "front": "ARQS : à quelle condition ?",
+    "back": "Le temps de propagation dans le circuit est négligeable devant la période du signal. Autrement dit, la taille du circuit est très petite devant la longueur d'onde.",
+    "formula": "$\\ell \\ll \\lambda = \\frac{c}{f}$"
+  },
+  {
+    "id": "fc-phys-03-17",
+    "category": "Formule Critique",
+    "front": "Associations de condensateurs et de bobines",
+    "back": "Les bobines s'associent comme les résistances, les condensateurs à l'inverse.",
+    "formula": "Série : $L = L_1 + L_2$ et $\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$. Parallèle : $C = C_1 + C_2$"
+  },
+  {
+    "id": "fc-phys-03-18",
+    "category": "Formule Critique",
+    "front": "Charge et décharge d’un condensateur",
+    "back": "$\\tau = RC$, condensateur vide au départ pour la charge.",
+    "formula": "Charge : $u = E(1 - e^{-t/\\tau})$. Décharge : $u = E\\,e^{-t/\\tau}$",
+    "tip": "$63\\,\\%$ à $\\tau$, $95\\,\\%$ à $3\\tau$, $99\\,\\%$ à $5\\tau$."
+  },
+  {
+    "id": "fc-phys-03-19",
+    "category": "Méthode",
+    "front": "Méthode pour un régime transitoire",
+    "back": "1. Conditions initiales par continuité ($u_C$ ou $i_L$). 2. Loi des mailles et relations des dipôles. 3. Équation différentielle canonique. 4. Solution homogène plus particulière. 5. Constantes avec les conditions initiales."
+  },
+  {
+    "id": "fc-phys-03-20",
+    "category": "Piège Classique",
+    "front": "Quand calcule-t-on les constantes d’une solution du second ordre ?",
+    "back": "À la fin, sur la solution complète, avec la solution particulière déjà ajoutée. Il faut deux conditions : la grandeur et sa dérivée à $t = 0^+$."
+  },
+  {
+    "id": "fc-phys-03-21",
+    "category": "Formule Critique",
+    "front": "Générateur de Thévenin",
+    "back": "Source réelle : f.é.m. $E$ en série avec la résistance interne $r$.",
+    "formula": "$U = E - r\\,I$",
+    "tip": "Sur la caractéristique : $E$ à courant nul, $-r$ est la pente."
+  },
+  {
+    "id": "fc-phys-03-22",
+    "category": "Formule Critique",
+    "front": "Module et argument d’une impédance",
+    "back": "$\\underline{Z} = \\frac{\\underline{u}}{\\underline{i}}$. L'argument est l'avance de la tension sur le courant.",
+    "formula": "$|\\underline{Z}| = \\frac{U_m}{I_m}$ et $\\arg\\underline{Z} = \\varphi_u - \\varphi_i$"
+  },
+  {
+    "id": "fc-phys-03-23",
+    "category": "Méthode",
+    "front": "Déphasage : inductif ou capacitif ?",
+    "back": "Courant en retard sur la tension : inductif. Courant en avance : capacitif. En phase : résistif, ou circuit RLC à la résonance."
+  },
+  {
+    "id": "fc-phys-03-24",
+    "category": "Formule Critique",
+    "front": "Bande passante d’un circuit RLC série",
+    "back": "Intervalle où $I_m \\ge \\frac{I_{\\max}}{\\sqrt{2}}$. La puissance y dépasse la moitié du maximum.",
+    "formula": "$\\Delta f = \\frac{f_0}{Q} = \\frac{R}{2\\pi L}$"
+  },
+  {
+    "id": "fc-phys-03-25",
+    "category": "Définition",
+    "front": "Que se passe-t-il à la résonance d’un RLC série ?",
+    "back": "$\\underline{Z} = R$ : l'impédance est minimale et réelle, le courant est maximal et en phase avec la tension. Les tensions de $L$ et $C$ s'annulent mutuellement.",
+    "formula": "$U_{L,m} = U_{C,m} = Q\\,E_m$"
+  },
+  {
+    "id": "fc-phys-03-26",
+    "category": "Piège Classique",
+    "front": "Peut-on additionner des valeurs efficaces dans une maille ?",
+    "back": "Non, sauf si les tensions sont en phase. La loi des mailles s'écrit avec les valeurs instantanées ou complexes.",
+    "formula": "Pour R et C en série : $U = \\sqrt{U_R^2 + U_C^2}$"
+  },
+  {
+    "id": "fc-phys-03-27",
+    "category": "Formule Critique",
+    "front": "Théorème de Boucherot",
+    "back": "Les puissances actives s'ajoutent, les puissances réactives aussi. Les puissances apparentes ne s'ajoutent pas.",
+    "formula": "$P = \\sum P_i$, $Q = \\sum Q_i$, $S = \\sqrt{P^2 + Q^2}$"
   }
 ]

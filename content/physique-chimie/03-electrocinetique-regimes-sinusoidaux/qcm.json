@@ -206,5 +206,360 @@
       "$\\Delta f = \\frac{f_0}{Q} = \\frac{1000}{20} = 50\\ \\text{Hz}$.",
       "Plus $Q$ est grand, plus le filtre est sélectif."
     ]
+  },
+  {
+    "id": "qcm-phys-03-13",
+    "difficulty": "Calculatoire",
+    "question": "On charge un condensateur à travers $R = 1{,}0\\ \\text{k}\\Omega$. Que vaut sa capacité ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-charge-rc.svg",
+      "alt": "Tension du condensateur en fonction du temps : départ à 0 V, valeur finale 6 V. La tangente à l'origine atteint 6 V à t = 2 ms.",
+      "width": 360,
+      "height": 232
+    },
+    "options": [
+      "$2{,}0\\ \\mu\\text{F}$",
+      "$0{,}50\\ \\mu\\text{F}$",
+      "$12\\ \\mu\\text{F}$",
+      "$2{,}0\\ \\text{mF}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La tangente à l'origine coupe l'asymptote à $t = \\tau = 2{,}0\\ \\text{ms}$.",
+      "$C = \\frac{\\tau}{R} = \\frac{2{,}0 \\times 10^{-3}}{1{,}0 \\times 10^3} = 2{,}0\\ \\mu\\text{F}$."
+    ],
+    "keyFormula": "$$\\tau = RC$$",
+    "trap": "La réponse [[D]] oublie de convertir les millisecondes en secondes."
+  },
+  {
+    "id": "qcm-phys-03-14",
+    "difficulty": "Calculatoire",
+    "question": "Voici la réponse d'un circuit RLC série avec $L = 10\\ \\text{mH}$, peu amorti. Que vaut $C$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-rlc-transitoire.svg",
+      "alt": "Tension du condensateur en fonction du temps : oscillations amorties autour de 5 V, avec des maximums à 0,5 ms, 1,5 ms, 2,5 ms et ainsi de suite.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$100\\ \\mu\\text{F}$",
+      "$16\\ \\mu\\text{F}$",
+      "$0{,}25\\ \\mu\\text{F}$",
+      "$2{,}5\\ \\mu\\text{F}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "On lit la pseudo-période $T = 1{,}0\\ \\text{ms}$. L'amortissement est faible : $T \\approx T_0 = 2\\pi\\sqrt{LC}$.",
+      "$C = \\frac{T^2}{4\\pi^2L} = \\frac{10^{-6}}{39{,}5 \\times 0{,}010} \\approx 2{,}5\\ \\mu\\text{F}$."
+    ],
+    "keyFormula": "$$T_0 = 2\\pi\\sqrt{LC}$$",
+    "trap": "La réponse [[A]] oublie le facteur $4\\pi^2$, la réponse [[B]] oublie le carré sur $2\\pi$."
+  },
+  {
+    "id": "qcm-phys-03-15",
+    "difficulty": "Application directe",
+    "question": "Que valent la tension du condensateur et le courant une fois les oscillations terminées ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-rlc-transitoire.svg",
+      "alt": "Tension du condensateur en fonction du temps : oscillations amorties autour de 5 V, avec des maximums à 0,5 ms, 1,5 ms, 2,5 ms et ainsi de suite.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$u_C = 0$ et $i = 0$",
+      "$u_C = 9\\ \\text{V}$ et $i = 0$",
+      "$u_C = 5\\ \\text{V}$ et $i = 0$",
+      "$u_C = 5\\ \\text{V}$ et $i$ constant non nul"
+    ],
+    "correct": 2,
+    "steps": [
+      "La courbe tend vers $5\\ \\text{V}$, la tension du générateur.",
+      "En régime permanent, $i = C\\frac{\\mathrm{d}u_C}{\\mathrm{d}t} = 0$ : le condensateur se comporte comme un interrupteur ouvert."
+    ]
+  },
+  {
+    "id": "qcm-phys-03-16",
+    "difficulty": "Application directe",
+    "question": "Ces trois circuits RLC série ont les mêmes $L$ et $C$. Lequel a la plus grande résistance ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-resonances.svg",
+      "alt": "Amplitude du courant en fonction de la fréquence réduite f / f0. Les trois courbes ont leur maximum en 1. La courbe 1 est haute et étroite, la 2 est intermédiaire, la 3 est basse et large.",
+      "width": 339,
+      "height": 227
+    },
+    "options": [
+      "Le circuit 1",
+      "Le circuit 3",
+      "Le circuit 2",
+      "Ils ont la même, car $f_0$ est identique"
+    ],
+    "correct": 1,
+    "steps": [
+      "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$ ne dépend pas de $R$.",
+      "$Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$ : la plus grande résistance donne le pic le plus bas et le plus large."
+    ],
+    "keyFormula": "$$I_{\\max} = \\frac{E_m}{R} \\quad ; \\quad \\Delta f = \\frac{R}{2\\pi L}$$"
+  },
+  {
+    "id": "qcm-phys-03-17",
+    "difficulty": "Application directe",
+    "question": "Quel est le facteur de qualité de ce circuit ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-bande-passante.svg",
+      "alt": "Amplitude du courant en fonction de la fréquence : maximum de 10 mA à 1000 Hz. La courbe vaut le maximum divisé par racine de 2 à 950 Hz et à 1050 Hz.",
+      "width": 360,
+      "height": 227
+    },
+    "options": [
+      "$10$",
+      "$20$",
+      "$100$",
+      "$7{,}1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Bande passante à $\\frac{I_{\\max}}{\\sqrt{2}}$ : $\\Delta f = 1050 - 950 = 100\\ \\text{Hz}$.",
+      "$Q = \\frac{f_0}{\\Delta f} = \\frac{1000}{100} = 10$."
+    ],
+    "keyFormula": "$$Q = \\frac{f_0}{\\Delta f}$$",
+    "trap": "La réponse [[B]] ne prend que la moitié de la bande."
+  },
+  {
+    "id": "qcm-phys-03-18",
+    "difficulty": "Type Concours",
+    "question": "L'inductance de ce circuit RLC série vaut $0{,}10\\ \\text{H}$. Que vaut sa résistance totale ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-bande-passante.svg",
+      "alt": "Amplitude du courant en fonction de la fréquence : maximum de 10 mA à 1000 Hz. La courbe vaut le maximum divisé par racine de 2 à 950 Hz et à 1050 Hz.",
+      "width": 360,
+      "height": 227
+    },
+    "options": [
+      "$10\\ \\Omega$",
+      "$630\\ \\Omega$",
+      "$1{,}0\\ \\text{k}\\Omega$",
+      "$63\\ \\Omega$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\Delta\\omega = \\frac{R}{L}$ avec $\\Delta\\omega = 2\\pi\\,\\Delta f = 628\\ \\text{rad}\\cdot\\text{s}^{-1}$.",
+      "$R = L\\,\\Delta\\omega = 0{,}10 \\times 628 \\approx 63\\ \\Omega$."
+    ],
+    "keyFormula": "$$\\Delta\\omega = \\frac{\\omega_0}{Q} = \\frac{R}{L}$$",
+    "trap": "La réponse [[A]] confond fréquence et pulsation. La réponse [[B]] est $L\\omega_0$."
+  },
+  {
+    "id": "qcm-phys-03-19",
+    "difficulty": "Intermédiaire",
+    "question": "Que peut-on dire de ce dipôle, alimenté par $u(t)$ et traversé par $i(t)$ ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-dephasage.svg",
+      "alt": "Tension d'amplitude 10 V et courant d'amplitude 2 A, de période 20 ms. La tension est maximale à 20 ms, le courant est maximal à 22,5 ms.",
+      "width": 376,
+      "height": 227
+    },
+    "options": [
+      "Le courant est en avance de $45^\\circ$ : capacitif",
+      "Le courant est en retard de $90^\\circ$ : bobine pure",
+      "Le courant est en retard de $45^\\circ$ : inductif",
+      "Le courant est en avance de $45^\\circ$ : inductif"
+    ],
+    "correct": 2,
+    "steps": [
+      "Le maximum de $i$ arrive $2{,}5\\ \\text{ms}$ après celui de $u$ : le courant est en retard.",
+      "$\\varphi = \\frac{2{,}5}{20} \\times 360^\\circ = 45^\\circ$. Un courant en retard signe un dipôle inductif."
+    ],
+    "keyFormula": "$$\\varphi = \\frac{2\\pi\\,\\Delta t}{T}$$",
+    "trap": "Sur un graphe temporel, la courbe en retard est celle décalée vers la droite."
+  },
+  {
+    "id": "qcm-phys-03-20",
+    "difficulty": "Calculatoire",
+    "question": "Quelle puissance moyenne ce dipôle reçoit-il ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-dephasage.svg",
+      "alt": "Tension d'amplitude 10 V et courant d'amplitude 2 A, de période 20 ms. La tension est maximale à 20 ms, le courant est maximal à 22,5 ms.",
+      "width": 376,
+      "height": 227
+    },
+    "options": [
+      "$20\\ \\text{W}$",
+      "$7{,}1\\ \\text{W}$",
+      "$14\\ \\text{W}$",
+      "$10\\ \\text{W}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$P = U_{\\text{eff}}I_{\\text{eff}}\\cos\\varphi = \\frac{U_mI_m}{2}\\cos\\varphi$.",
+      "$P = \\frac{10 \\times 2{,}0}{2} \\times \\cos 45^\\circ \\approx 7{,}1\\ \\text{W}$."
+    ],
+    "keyFormula": "$$P = \\frac{1}{2}U_mI_m\\cos\\varphi$$",
+    "trap": "La réponse [[C]] utilise les amplitudes au lieu des valeurs efficaces. La réponse [[D]] oublie le facteur de puissance."
+  },
+  {
+    "id": "qcm-phys-03-21",
+    "difficulty": "Calculatoire",
+    "question": "On branche une résistance de $5{,}0\\ \\Omega$ sur cette pile. Quel courant débite-t-elle ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-source-reelle.svg",
+      "alt": "Tension aux bornes d'une pile en fonction du courant débité : droite passant par 12 V à 0 A, 10 V à 2 A et 8 V à 4 A.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$2{,}0\\ \\text{A}$",
+      "$2{,}4\\ \\text{A}$",
+      "$1{,}6\\ \\text{A}$",
+      "$12\\ \\text{A}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "À courant nul : $E = 12\\ \\text{V}$. Pente : $r = \\frac{12 - 8}{4} = 1{,}0\\ \\Omega$.",
+      "$I = \\frac{E}{R + r} = \\frac{12}{6{,}0} = 2{,}0\\ \\text{A}$. La pile fournit alors $10\\ \\text{V}$."
+    ],
+    "keyFormula": "$$U = E - rI$$",
+    "trap": "La réponse [[B]] oublie la résistance interne."
+  },
+  {
+    "id": "qcm-phys-03-22",
+    "difficulty": "Type Concours",
+    "question": "On charge complètement un condensateur sous une tension $E$ à travers une résistance $R$. On recommence avec une résistance double. L'énergie dissipée par effet Joule :",
+    "options": [
+      "est doublée",
+      "est divisée par $2$",
+      "est multipliée par $4$",
+      "ne change pas"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le générateur fournit $q\\,E = CE^2$. Le condensateur stocke $\\frac{1}{2}CE^2$.",
+      "La résistance dissipe donc $\\frac{1}{2}CE^2$, quelle que soit sa valeur. Seule la durée change."
+    ],
+    "keyFormula": "$$E_{\\text{Joule}} = \\frac{1}{2}CE^2$$"
+  },
+  {
+    "id": "qcm-phys-03-23",
+    "difficulty": "Calculatoire",
+    "question": "Un condensateur déchargé est relié à $t = 0$ à une source $E = 10\\ \\text{V}$ en série avec $R = 2{,}0\\ \\text{k}\\Omega$. Quel est le courant juste après la fermeture ?",
+    "options": [
+      "$0$",
+      "$20\\ \\text{mA}$",
+      "$5{,}0\\ \\text{mA}$",
+      "$1{,}8\\ \\text{mA}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$u_C$ est continue : $u_C(0^+) = 0$.",
+      "Toute la tension est sur $R$ : $i(0^+) = \\frac{10}{2000} = 5{,}0\\ \\text{mA}$."
+    ],
+    "keyFormula": "$$i(0^+) = \\frac{E}{R}$$",
+    "trap": "La réponse [[A]] suppose que le courant est continu. C'est vrai pour une bobine, pas pour un condensateur."
+  },
+  {
+    "id": "qcm-phys-03-24",
+    "difficulty": "Intermédiaire",
+    "question": "Une source continue de $12\\ \\text{V}$ alimente $R_1 = 2\\ \\text{k}\\Omega$ en série avec $R_2 = 4\\ \\text{k}\\Omega$. Un condensateur est en parallèle sur $R_2$. Quelle est sa tension en régime permanent ?",
+    "options": [
+      "$12\\ \\text{V}$",
+      "$8\\ \\text{V}$",
+      "$4\\ \\text{V}$",
+      "$0$"
+    ],
+    "correct": 1,
+    "steps": [
+      "En régime permanent, le condensateur est un interrupteur ouvert.",
+      "Diviseur de tension : $u_C = 12 \\times \\frac{4}{2 + 4} = 8\\ \\text{V}$."
+    ],
+    "keyFormula": "$$u_2 = \\frac{R_2}{R_1 + R_2}\\,E$$"
+  },
+  {
+    "id": "qcm-phys-03-25",
+    "difficulty": "Calculatoire",
+    "question": "Un condensateur de $1{,}0\\ \\mu\\text{F}$ est en série avec une résistance de $1{,}0\\ \\text{k}\\Omega$, à $\\omega = 1000\\ \\text{rad}\\cdot\\text{s}^{-1}$. Que vaut le module de l'impédance ?",
+    "options": [
+      "$1{,}4\\ \\text{k}\\Omega$",
+      "$2{,}0\\ \\text{k}\\Omega$",
+      "$0{,}50\\ \\text{k}\\Omega$",
+      "$1{,}0\\ \\text{k}\\Omega$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{1}{C\\omega} = \\frac{1}{10^{-6} \\times 10^3} = 1{,}0\\ \\text{k}\\Omega$.",
+      "$|\\underline{Z}| = \\sqrt{R^2 + \\frac{1}{C^2\\omega^2}} = \\sqrt{2} \\approx 1{,}4\\ \\text{k}\\Omega$."
+    ],
+    "keyFormula": "$$|\\underline{Z}| = \\sqrt{R^2 + \\frac{1}{(C\\omega)^2}}$$",
+    "trap": "La réponse [[B]] additionne les modules : les tensions ne sont pas en phase."
+  },
+  {
+    "id": "qcm-phys-03-26",
+    "difficulty": "Calculatoire",
+    "question": "Un moteur absorbe $2{,}3\\ \\text{kW}$ et $12{,}5\\ \\text{A}$ sous $230\\ \\text{V}$ efficaces. Quel est son facteur de puissance ?",
+    "options": [
+      "$1{,}25$",
+      "$0{,}60$",
+      "$0{,}57$",
+      "$0{,}80$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Puissance apparente : $S = 230 \\times 12{,}5 = 2875\\ \\text{V}\\cdot\\text{A}$.",
+      "$\\cos\\varphi = \\frac{2300}{2875} = 0{,}80$."
+    ],
+    "keyFormula": "$$\\cos\\varphi = \\frac{P}{U_{\\text{eff}}I_{\\text{eff}}}$$",
+    "trap": "La réponse [[A]] inverse le rapport : un facteur de puissance ne dépasse jamais $1$."
+  },
+  {
+    "id": "qcm-phys-03-27",
+    "difficulty": "Intermédiaire",
+    "question": "Pour transporter la même puissance avec le même facteur de puissance, on multiplie la tension par $10$. Les pertes en ligne sont divisées par :",
+    "options": [
+      "$10$",
+      "$\\sqrt{10}$",
+      "$100$",
+      "$20$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Le courant $I = \\frac{P}{U\\cos\\varphi}$ est divisé par $10$.",
+      "Les pertes $R\\,I^2$ sont divisées par $10^2 = 100$."
+    ],
+    "keyFormula": "$$P_J = \\frac{R\\,P^2}{U^2\\cos^2\\varphi}$$",
+    "trap": "La réponse [[A]] oublie que les pertes varient comme le carré du courant."
+  },
+  {
+    "id": "qcm-phys-03-28",
+    "difficulty": "Type Concours",
+    "question": "Un circuit RLC série de facteur de qualité $20$ est alimenté à la résonance par une tension d'amplitude $5{,}0\\ \\text{V}$. Quelle est l'amplitude de la tension aux bornes du condensateur ?",
+    "options": [
+      "$5{,}0\\ \\text{V}$",
+      "$100\\ \\text{V}$",
+      "$0{,}25\\ \\text{V}$",
+      "$2{,}5\\ \\text{V}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "À la résonance : $I_m = \\frac{E_m}{R}$.",
+      "$U_{C,m} = \\frac{I_m}{C\\omega_0} = \\frac{E_m}{RC\\omega_0} = Q\\,E_m = 100\\ \\text{V}$."
+    ],
+    "keyFormula": "$$U_{C,m} = Q\\,E_m$$",
+    "trap": "La tension peut dépasser largement celle du générateur : les tensions de $L$ et $C$ sont en opposition de phase et se compensent."
+  },
+  {
+    "id": "qcm-phys-03-29",
+    "difficulty": "Calculatoire",
+    "question": "Un condensateur de $100\\ \\mu\\text{F}$ se décharge dans $10\\ \\text{k}\\Omega$. Au bout de combien de temps sa tension est-elle divisée par $2$ ?",
+    "options": [
+      "$0{,}69\\ \\text{s}$",
+      "$0{,}50\\ \\text{s}$",
+      "$1{,}0\\ \\text{s}$",
+      "$2{,}0\\ \\text{s}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\tau = RC = 1{,}0\\ \\text{s}$ et $u = u_0\\,e^{-t/\\tau}$.",
+      "$e^{-t/\\tau} = \\frac{1}{2}$ donne $t = \\tau\\ln 2 \\approx 0{,}69\\ \\text{s}$."
+    ],
+    "keyFormula": "$$t_{1/2} = \\tau\\ln 2$$",
+    "trap": "La réponse [[D]] est la durée au bout de laquelle la tension est divisée par $e$."
   }
 ]

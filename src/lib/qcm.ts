@@ -25,6 +25,7 @@ export function prepareQuestion(source: QcmSource): QcmQuestion {
     steps: source.steps.map(relabel),
     keyFormula: source.keyFormula,
     trap: source.trap ? relabel(source.trap) : undefined,
+    image: source.image,
     context: source.context,
     source,
   };
