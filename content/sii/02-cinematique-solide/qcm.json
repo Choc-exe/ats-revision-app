@@ -95,52 +95,6 @@
     "trap": "La réponse [[B]] résulte d'une erreur d'orientation du trièdre lors du calcul de $\\vec{z}_0 \\wedge \\vec{y}_0 = -\\vec{x}_0$ : physiquement, si la roue avance selon $+\\vec{x}_0$ ($v_C > 0$), elle doit tourner dans le sens horaire ($-\\vec{z}_0$, donc $\\omega > 0$)."
   },
   {
-    "id": "qcm-sii-02-06",
-    "difficulty": "Application directe",
-    "question": "Combien de degrés de liberté une liaison pivot a-t-elle ?",
-    "options": [
-      "$1$",
-      "$2$",
-      "$5$",
-      "$0$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Une seule rotation, autour de l'axe du pivot. Les $5$ autres mouvements sont bloqués."
-    ]
-  },
-  {
-    "id": "qcm-sii-02-07",
-    "difficulty": "Application directe",
-    "question": "Quelle liaison a trois rotations et aucune translation ?",
-    "options": [
-      "La rotule (sphérique)",
-      "L'appui plan",
-      "Le pivot glissant",
-      "La liaison linéaire annulaire"
-    ],
-    "correct": 0,
-    "steps": [
-      "La rotule bloque les trois translations de son centre.",
-      "L'appui plan a deux translations et une rotation."
-    ]
-  },
-  {
-    "id": "qcm-sii-02-08",
-    "difficulty": "Calculatoire",
-    "question": "Un disque de rayon $0{,}20\\ \\text{m}$ tourne à $10\\ \\text{rad}\\cdot\\text{s}^{-1}$ autour de son axe fixe. Quelle est la vitesse d'un point de sa périphérie ?",
-    "options": [
-      "$2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
-      "$50\\ \\text{m}\\cdot\\text{s}^{-1}$",
-      "$20\\ \\text{m}\\cdot\\text{s}^{-1}$",
-      "$0{,}02\\ \\text{m}\\cdot\\text{s}^{-1}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$v = R\\omega = 0{,}20 \\times 10 = 2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
-    ]
-  },
-  {
     "id": "qcm-sii-02-09",
     "difficulty": "Calculatoire",
     "question": "Un engrenage a un pignon de $20$ dents qui entraîne une roue de $80$ dents. Le pignon tourne à $1200$ tours par minute. À quelle vitesse la roue tourne-t-elle ?",
@@ -202,5 +156,315 @@
     "steps": [
       "$\\vec{V}(B) = \\vec{V}(A) + \\vec{BA}\\wedge\\vec{\\Omega}$ : l'égalité est vraie pour tous les points si $\\vec{\\Omega} = \\vec{0}$."
     ]
+  },
+  {
+    "id": "qcm-sii-02-13",
+    "difficulty": "Type Concours",
+    "question": "La manivelle tourne à $\\omega$ constant. Quelle est la vitesse du piston quand $\\theta = 90^\\circ$ ?",
+    "image": {
+      "src": "/images/sii/qcm/02-bielle-manivelle.svg",
+      "alt": "Mécanisme bielle-manivelle : manivelle OA de rayon R qui tourne autour de O, bielle AB de longueur L, piston B guidé horizontalement. Theta est l'angle entre l'horizontale et OA.",
+      "width": 346,
+      "height": 153
+    },
+    "options": [
+      "$0$",
+      "$R\\,\\omega$",
+      "$(R + L)\\,\\omega$",
+      "$\\dfrac{R}{2}\\,\\omega$"
+    ],
+    "correct": 1,
+    "steps": [
+      "En $\\theta = 90^\\circ$, la vitesse de $A$ est horizontale, comme celle de $B$.",
+      "Équiprojectivité sur $(AB)$ : deux vecteurs horizontaux avec la même projection sur une droite non verticale sont égaux. La bielle est en translation à cet instant."
+    ],
+    "keyFormula": "$$\\vec{V}(A)\\cdot\\vec{AB} = \\vec{V}(B)\\cdot\\vec{AB}$$",
+    "trap": "La réponse [[A]] est la vitesse aux deux points morts, $\\theta = 0$ et $\\theta = 180^\\circ$."
+  },
+  {
+    "id": "qcm-sii-02-14",
+    "difficulty": "Calculatoire",
+    "question": "On donne $R = 50\\ \\text{mm}$ et $L = 200\\ \\text{mm}$. Quelle est la course totale du piston ?",
+    "image": {
+      "src": "/images/sii/qcm/02-bielle-manivelle.svg",
+      "alt": "Mécanisme bielle-manivelle : manivelle OA de rayon R qui tourne autour de O, bielle AB de longueur L, piston B guidé horizontalement. Theta est l'angle entre l'horizontale et OA.",
+      "width": 346,
+      "height": 153
+    },
+    "options": [
+      "$100\\ \\text{mm}$",
+      "$50\\ \\text{mm}$",
+      "$400\\ \\text{mm}$",
+      "$250\\ \\text{mm}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$OB$ est maximal quand $O$, $A$, $B$ sont alignés dans cet ordre : $L + R$. Il est minimal quand $A$ est de l'autre côté : $L - R$.",
+      "Course : $(L + R) - (L - R) = 2R = 100\\ \\text{mm}$. Elle ne dépend pas de $L$."
+    ],
+    "keyFormula": "$$\\text{course} = 2R$$",
+    "trap": "La réponse [[D]] est la position extrême $L + R$."
+  },
+  {
+    "id": "qcm-sii-02-15",
+    "difficulty": "Intermédiaire",
+    "question": "Quels sont, dans l'ordre, les nombres de degrés de liberté de ces liaisons ?",
+    "image": {
+      "src": "/images/sii/qcm/02-symboles.svg",
+      "alt": "Trois symboles de liaison vus de côté. Symbole 1 : un axe traverse un rectangle. Symbole 2 : le même, avec un petit trait d'arrêt de chaque côté du rectangle. Symbole 3 : un axe arrive sur un rectangle barré d'une croix.",
+      "width": 434,
+      "height": 114
+    },
+    "options": [
+      "$1$, $1$, $1$",
+      "$1$, $2$, $1$",
+      "$2$, $1$, $0$",
+      "$2$, $1$, $1$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Symbole 1 : pivot glissant, une rotation et une translation suivant l'axe.",
+      "Symbole 2 : les arrêts bloquent la translation, c'est une pivot. Symbole 3 : la croix bloque la rotation, c'est une glissière."
+    ],
+    "trap": "La réponse [[A]] oublie que rien ne bloque l'axe en translation dans le symbole 1."
+  },
+  {
+    "id": "qcm-sii-02-16",
+    "difficulty": "Calculatoire",
+    "question": "La roue 1 tourne à $1200\\ \\text{tr}\\cdot\\text{min}^{-1}$. Que fait la roue 3 ?",
+    "image": {
+      "src": "/images/sii/qcm/02-train.svg",
+      "alt": "Trois roues dentées en ligne, à axes parallèles : la roue 1 (20 dents) entraîne la roue 2 (40 dents), qui entraîne la roue 3 (40 dents). La roue 1 tourne dans le sens horaire.",
+      "width": 360,
+      "height": 178
+    },
+    "options": [
+      "$600\\ \\text{tr}\\cdot\\text{min}^{-1}$, sens inverse",
+      "$300\\ \\text{tr}\\cdot\\text{min}^{-1}$, sens horaire",
+      "$600\\ \\text{tr}\\cdot\\text{min}^{-1}$, sens horaire",
+      "$300\\ \\text{tr}\\cdot\\text{min}^{-1}$, sens inverse"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{\\omega_3}{\\omega_1} = (-1)^2 \\times \\frac{20}{40} \\times \\frac{40}{40} = +\\frac{1}{2}$.",
+      "La roue 2 ne change pas le rapport, elle change seulement le sens. Avec deux contacts extérieurs, la roue 3 tourne comme la roue 1."
+    ],
+    "keyFormula": "$$r = (-1)^k\\,\\frac{\\prod Z_{\\text{menantes}}}{\\prod Z_{\\text{menées}}}$$",
+    "trap": "La réponse [[D]] compte deux fois la réduction $\\frac{20}{40}$ : la roue 2 est menée puis menante."
+  },
+  {
+    "id": "qcm-sii-02-17",
+    "difficulty": "Calculatoire",
+    "question": "Quelle distance ce chariot parcourt-il ?",
+    "image": {
+      "src": "/images/sii/qcm/02-trapeze.svg",
+      "alt": "Vitesse en fonction du temps : elle monte de 0 à 0,4 m/s entre 0 et 0,5 s, reste à 0,4 m/s jusqu'à 2 s, puis redescend à 0 à 2,5 s.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$1{,}0\\ \\text{m}$",
+      "$0{,}80\\ \\text{m}$",
+      "$0{,}60\\ \\text{m}$",
+      "$0{,}90\\ \\text{m}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "C'est l'aire du trapèze : $\\frac{2{,}5 + 1{,}5}{2} \\times 0{,}4 = 0{,}80\\ \\text{m}$.",
+      "Autre écriture : $V(T - t_a) = 0{,}4 \\times (2{,}5 - 0{,}5)$."
+    ],
+    "keyFormula": "$$d = V(T - t_a)$$",
+    "trap": "La réponse [[A]] fait $V \\times T$. La réponse [[C]] oublie les phases d'accélération et de freinage."
+  },
+  {
+    "id": "qcm-sii-02-18",
+    "difficulty": "Type Concours",
+    "question": "On veut parcourir la même distance avec la même accélération, mais une vitesse maximale de $0{,}80\\ \\text{m}\\cdot\\text{s}^{-1}$ au lieu de $0{,}40$. Quelle est la nouvelle durée du mouvement ?",
+    "image": {
+      "src": "/images/sii/qcm/02-trapeze.svg",
+      "alt": "Vitesse en fonction du temps : elle monte de 0 à 0,4 m/s entre 0 et 0,5 s, reste à 0,4 m/s jusqu'à 2 s, puis redescend à 0 à 2,5 s.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$2{,}0\\ \\text{s}$",
+      "$1{,}25\\ \\text{s}$",
+      "$2{,}5\\ \\text{s}$",
+      "$1{,}5\\ \\text{s}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Accélération : $\\frac{0{,}40}{0{,}5} = 0{,}80\\ \\text{m}\\cdot\\text{s}^{-2}$. La phase d'accélération dure maintenant $t_a = 1{,}0\\ \\text{s}$.",
+      "$d = 0{,}80 = 0{,}80(T - 1{,}0)$ donne $T = 2{,}0\\ \\text{s}$. Le palier disparaît : la loi devient un triangle."
+    ],
+    "keyFormula": "$$d = V(T - t_a)$$",
+    "trap": "La réponse [[B]] divise la durée par $2$, sans tenir compte de l'accélération limitée."
+  },
+  {
+    "id": "qcm-sii-02-19",
+    "difficulty": "Type Concours",
+    "question": "Le pied $A$ de l'échelle glisse à $1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$. Quelle est la vitesse du sommet $B$ à cet instant ?",
+    "image": {
+      "src": "/images/sii/qcm/02-echelle.svg",
+      "alt": "Échelle AB appuyée contre un mur, inclinée de 60° par rapport au sol. Le pied A glisse vers la droite, le sommet B glisse vers le bas.",
+      "width": 242,
+      "height": 233
+    },
+    "options": [
+      "$1{,}7\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}50\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}58\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "L'échelle est un solide : les projections de $\\vec{V}_A$ et $\\vec{V}_B$ sur $(AB)$ sont égales.",
+      "$V_A\\cos 60^\\circ = V_B\\cos 30^\\circ$, donc $V_B = \\frac{0{,}50}{0{,}866} = 0{,}58\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$V_A\\cos\\alpha = V_B\\sin\\alpha$$",
+    "trap": "La réponse [[A]] inverse le rapport. La réponse [[C]] oublie de projeter $\\vec{V}_B$."
+  },
+  {
+    "id": "qcm-sii-02-20",
+    "difficulty": "Calculatoire",
+    "question": "Une vis à billes de pas $5{,}0\\ \\text{mm}$ doit déplacer une table à $0{,}25\\ \\text{m}\\cdot\\text{s}^{-1}$. À quelle vitesse faut-il la faire tourner ?",
+    "options": [
+      "$50\\ \\text{tr}\\cdot\\text{min}^{-1}$",
+      "$480\\ \\text{tr}\\cdot\\text{min}^{-1}$",
+      "$3000\\ \\text{tr}\\cdot\\text{min}^{-1}$",
+      "$1250\\ \\text{tr}\\cdot\\text{min}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{0{,}25}{0{,}0050} = 50$ tours par seconde.",
+      "$50 \\times 60 = 3000\\ \\text{tr}\\cdot\\text{min}^{-1}$."
+    ],
+    "keyFormula": "$$v = p \\times N$$",
+    "trap": "La réponse [[A]] oublie de passer des secondes aux minutes. La réponse [[B]] est la même vitesse divisée par $2\\pi$."
+  },
+  {
+    "id": "qcm-sii-02-21",
+    "difficulty": "Calculatoire",
+    "question": "Une vis sans fin à $2$ filets entraîne une roue de $40$ dents. La vis tourne à $1500\\ \\text{tr}\\cdot\\text{min}^{-1}$. Quelle est la vitesse de la roue ?",
+    "options": [
+      "$37{,}5\\ \\text{tr}\\cdot\\text{min}^{-1}$",
+      "$75\\ \\text{tr}\\cdot\\text{min}^{-1}$",
+      "$150\\ \\text{tr}\\cdot\\text{min}^{-1}$",
+      "$30\\,000\\ \\text{tr}\\cdot\\text{min}^{-1}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "À chaque tour, la vis fait avancer la roue de $2$ dents : $r = \\frac{2}{40} = \\frac{1}{20}$.",
+      "$\\frac{1500}{20} = 75\\ \\text{tr}\\cdot\\text{min}^{-1}$."
+    ],
+    "keyFormula": "$$r = \\frac{Z_{\\text{vis}}}{Z_{\\text{roue}}}$$",
+    "trap": "La réponse [[A]] suppose une vis à un seul filet."
+  },
+  {
+    "id": "qcm-sii-02-22",
+    "difficulty": "Type Concours",
+    "question": "Un bras tourne autour d'un axe fixe à $2{,}0\\ \\text{rad}\\cdot\\text{s}^{-1}$. Un chariot s'éloigne de l'axe le long du bras à $0{,}30\\ \\text{m}\\cdot\\text{s}^{-1}$. Quelle est sa vitesse par rapport au sol, à $0{,}20\\ \\text{m}$ de l'axe ?",
+    "options": [
+      "$0{,}50\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}70\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}40\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}30\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Composition : $\\vec{V}(M/0) = \\vec{V}(M/1) + \\vec{V}(M \\in 1/0)$, avec $0{,}30$ le long du bras et $r\\omega = 0{,}40$ perpendiculairement.",
+      "Les deux sont perpendiculaires : $\\sqrt{0{,}30^2 + 0{,}40^2} = 0{,}50\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$\\vec{V}(M/0) = \\dot{r}\\,\\vec{x}_1 + r\\dot{\\theta}\\,\\vec{y}_1$$",
+    "trap": "La réponse [[B]] additionne les normes de deux vecteurs perpendiculaires."
+  },
+  {
+    "id": "qcm-sii-02-23",
+    "difficulty": "Type Concours",
+    "question": "Un robot a deux bras : $\\vec{OA} = a\\,\\vec{x}_1$ et $\\vec{AB} = b\\,\\vec{x}_2$, avec $\\alpha = (\\vec{x}_0, \\vec{x}_1)$ et $\\beta = (\\vec{x}_1, \\vec{x}_2)$. Quelle est la vitesse de $B$ par rapport au bâti ?",
+    "options": [
+      "$a\\dot{\\alpha}\\,\\vec{y}_1 + b\\dot{\\beta}\\,\\vec{y}_2$",
+      "$(a + b)\\dot{\\alpha}\\,\\vec{y}_1 + b\\dot{\\beta}\\,\\vec{y}_2$",
+      "$a\\dot{\\alpha}\\,\\vec{x}_1 + b(\\dot{\\alpha} + \\dot{\\beta})\\,\\vec{x}_2$",
+      "$a\\dot{\\alpha}\\,\\vec{y}_1 + b(\\dot{\\alpha} + \\dot{\\beta})\\,\\vec{y}_2$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{\\mathrm{d}\\vec{x}_1}{\\mathrm{d}t} = \\dot{\\alpha}\\,\\vec{y}_1$.",
+      "$\\vec{x}_2$ tourne par rapport au bâti à $\\dot{\\alpha} + \\dot{\\beta}$, car $\\beta$ est mesuré à partir du premier bras."
+    ],
+    "keyFormula": "$$\\vec{\\Omega}(2/0) = \\vec{\\Omega}(2/1) + \\vec{\\Omega}(1/0)$$",
+    "trap": "La réponse [[A]] oublie que le second bras est aussi entraîné par le premier."
+  },
+  {
+    "id": "qcm-sii-02-24",
+    "difficulty": "Calculatoire",
+    "question": "Un point décrit un cercle de rayon $0{,}50\\ \\text{m}$ à la vitesse angulaire constante de $4{,}0\\ \\text{rad}\\cdot\\text{s}^{-1}$. Que vaut son accélération ?",
+    "options": [
+      "$0$",
+      "$2{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$, vers le centre",
+      "$8{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$, vers le centre",
+      "$8{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$, vers l'extérieur"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\vec{\\Gamma} = R\\ddot{\\theta}\\,\\vec{y}_1 - R\\dot{\\theta}^2\\,\\vec{x}_1$, avec $\\ddot{\\theta} = 0$.",
+      "$R\\dot{\\theta}^2 = 0{,}50 \\times 16 = 8{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$, dirigée vers le centre."
+    ],
+    "keyFormula": "$$\\vec{\\Gamma} = R\\ddot{\\theta}\\,\\vec{y}_1 - R\\dot{\\theta}^2\\,\\vec{x}_1$$",
+    "trap": "La réponse [[B]] oublie le carré : c'est la vitesse, $R\\dot{\\theta}$."
+  },
+  {
+    "id": "qcm-sii-02-25",
+    "difficulty": "Intermédiaire",
+    "question": "Un cylindre est posé sur un plan. Combien de degrés de liberté cette liaison linéaire rectiligne a-t-elle ?",
+    "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$2$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le contact se fait le long d'une ligne. Il bloque la translation normale au plan et la rotation qui soulèverait une extrémité.",
+      "$6 - 2 = 4$ : deux translations et deux rotations."
+    ],
+    "trap": "La réponse [[A]] est l'appui plan, la réponse [[C]] la ponctuelle."
+  },
+  {
+    "id": "qcm-sii-02-26",
+    "difficulty": "Type Concours",
+    "question": "Un disque de rayon $0{,}30\\ \\text{m}$ avance vers la droite : son centre va à $2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$ et il tourne à $10\\ \\text{rad}\\cdot\\text{s}^{-1}$ dans le sens horaire. Que vaut la vitesse de glissement au sol ?",
+    "options": [
+      "$1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$, vers la gauche",
+      "$0$, il roule sans glisser",
+      "$1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$, vers la droite",
+      "$5{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$, vers la droite"
+    ],
+    "correct": 0,
+    "steps": [
+      "Au point de contact, la rotation donne $R\\omega = 3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$ vers la gauche, le centre $2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$ vers la droite.",
+      "$2{,}0 - 3{,}0 = -1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$ : la roue patine, comme au démarrage d'une voiture."
+    ],
+    "keyFormula": "$$V_g = v_C - R\\omega$$",
+    "trap": "La réponse [[B]] demanderait $v_C = R\\omega$, soit $3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+  },
+  {
+    "id": "qcm-sii-02-27",
+    "difficulty": "Calculatoire",
+    "question": "Une courroie relie une poulie motrice de diamètre $40\\ \\text{mm}$ à une poulie de $160\\ \\text{mm}$. Le moteur tourne à $1500\\ \\text{tr}\\cdot\\text{min}^{-1}$. Quelle est la vitesse de la courroie ?",
+    "options": [
+      "$6{,}3\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$0{,}79\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$13\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$3{,}1\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\omega = \\frac{2\\pi \\times 1500}{60} = 157\\ \\text{rad}\\cdot\\text{s}^{-1}$.",
+      "$v = R\\omega = 0{,}020 \\times 157 = 3{,}1\\ \\text{m}\\cdot\\text{s}^{-1}$. Elle est la même sur les deux poulies."
+    ],
+    "keyFormula": "$$v = R_e\\,\\omega_e = R_s\\,\\omega_s$$",
+    "trap": "La réponse [[A]] utilise le diamètre au lieu du rayon."
   }
 ]

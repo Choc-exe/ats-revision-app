@@ -98,22 +98,6 @@
     "trap": "La réponse [[B]] confond le bras de levier $GA = L - x$ entre la coupure $G(x)$ et le point d'application $A(L)$ de la force avec l'abscisse $x$."
   },
   {
-    "id": "qcm-sii-03-06",
-    "difficulty": "Application directe",
-    "question": "Un moteur délivre un couple de $5\\ \\text{N}\\cdot\\text{m}$ à $200\\ \\text{rad}\\cdot\\text{s}^{-1}$. Quelle est sa puissance ?",
-    "options": [
-      "$1{,}0\\ \\text{kW}$",
-      "$40\\ \\text{W}$",
-      "$205\\ \\text{W}$",
-      "$10\\ \\text{kW}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\mathcal{P} = C\\omega = 5 \\times 200 = 1000\\ \\text{W}$."
-    ],
-    "keyFormula": "\\mathcal{P} = C\\,\\omega = F\\,v"
-  },
-  {
     "id": "qcm-sii-03-07",
     "difficulty": "Application directe",
     "question": "Un solide est soumis à deux forces seulement et il est en équilibre. Que peut-on dire de ces forces ?",
@@ -141,21 +125,6 @@
     "correct": 0,
     "steps": [
       "$\\frac{1}{2}mv^2 = \\frac{1}{2}J_{eq}\\omega^2$ avec $v = R\\omega$, donc $J_{eq} = mR^2 = 200 \\times 0{,}01 = 2{,}0\\ \\text{kg}\\cdot\\text{m}^2$."
-    ]
-  },
-  {
-    "id": "qcm-sii-03-09",
-    "difficulty": "Calculatoire",
-    "question": "Une barre de section $50\\ \\text{mm}^2$ est tirée avec $5\\ \\text{kN}$. Quelle est la contrainte ?",
-    "options": [
-      "$100\\ \\text{MPa}$",
-      "$10\\ \\text{MPa}$",
-      "$250\\ \\text{MPa}$",
-      "$1000\\ \\text{MPa}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\sigma = \\frac{N}{S} = \\frac{5000}{50} = 100\\ \\text{N}\\cdot\\text{mm}^{-2} = 100\\ \\text{MPa}$."
     ]
   },
   {
@@ -204,5 +173,321 @@
       "À l'équilibre, $T = mg\\sin\\alpha$ et $N = mg\\cos\\alpha$. L'adhérence demande $T \\le fN$, soit $\\tan\\alpha \\le f$.",
       "La masse n'intervient pas."
     ]
+  },
+  {
+    "id": "qcm-sii-03-13",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est l'action de l'appui $B$ sur cette poutre, dont on néglige le poids ?",
+    "image": {
+      "src": "/images/sii/qcm/03-poutre.svg",
+      "alt": "Poutre AB de 4 m sur deux appuis simples à ses extrémités. Une force F de 1200 N vers le bas est appliquée à 1 m de A.",
+      "width": 357,
+      "height": 142
+    },
+    "options": [
+      "$300\\ \\text{N}$",
+      "$900\\ \\text{N}$",
+      "$600\\ \\text{N}$",
+      "$400\\ \\text{N}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Moments en $A$ : $4 \\times R_B - 1 \\times 1200 = 0$, donc $R_B = 300\\ \\text{N}$.",
+      "L'appui $A$, plus proche de la charge, porte le reste : $900\\ \\text{N}$."
+    ],
+    "keyFormula": "$$R_B = F\\,\\frac{a}{L}$$",
+    "trap": "La réponse [[B]] est l'action en $A$. La réponse [[D]] divise $1200$ par la distance entre la charge et $B$."
+  },
+  {
+    "id": "qcm-sii-03-14",
+    "difficulty": "Calculatoire",
+    "question": "Que vaut le moment fléchissant maximal dans cette poutre, en valeur absolue ?",
+    "image": {
+      "src": "/images/sii/qcm/03-poutre.svg",
+      "alt": "Poutre AB de 4 m sur deux appuis simples à ses extrémités. Une force F de 1200 N vers le bas est appliquée à 1 m de A.",
+      "width": 357,
+      "height": 142
+    },
+    "options": [
+      "$1200\\ \\text{N}\\cdot\\text{m}$",
+      "$300\\ \\text{N}\\cdot\\text{m}$",
+      "$2400\\ \\text{N}\\cdot\\text{m}$",
+      "$900\\ \\text{N}\\cdot\\text{m}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Il est maximal sous la charge.",
+      "À gauche de la charge, seul $R_A = 900\\ \\text{N}$ agit, à $1\\ \\text{m}$ : $M_f = 900\\ \\text{N}\\cdot\\text{m}$. Vérification par la droite : $300 \\times 3 = 900$."
+    ],
+    "keyFormula": "$$|M_f|_{\\max} = \\frac{F\\,a\\,b}{L}$$",
+    "trap": "La réponse [[A]] multiplie la charge par $1\\ \\text{m}$ sans calculer la réaction d'appui."
+  },
+  {
+    "id": "qcm-sii-03-15",
+    "difficulty": "Intermédiaire",
+    "question": "Quel diagramme est celui d'une poutre encastrée en $x = 0$, avec une force ponctuelle à l'extrémité libre ?",
+    "image": {
+      "src": "/images/sii/qcm/03-moments.svg",
+      "alt": "Trois diagrammes de la valeur absolue du moment fléchissant entre 0 et L. Graphe 1 : triangle, maximum au milieu. Graphe 2 : parabole, maximum au milieu. Graphe 3 : droite, maximum en 0 et nul en L.",
+      "width": 319,
+      "height": 305
+    },
+    "options": [
+      "Le graphe 1",
+      "Le graphe 2",
+      "Le graphe 3",
+      "Aucun : le moment est constant"
+    ],
+    "correct": 2,
+    "steps": [
+      "$|M_f(x)| = F(L - x)$ : nul au bout libre, maximal à l'encastrement, linéaire.",
+      "Le graphe 1 est celui de deux appuis avec une charge au milieu. Le graphe 2 celui d'une charge répartie."
+    ]
+  },
+  {
+    "id": "qcm-sii-03-16",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le module d'Young de ce matériau ?",
+    "image": {
+      "src": "/images/sii/qcm/03-traction.svg",
+      "alt": "Essai de traction : la contrainte monte en ligne droite jusqu'à 300 MPa pour un allongement relatif de 0,15 %, puis elle n'augmente presque plus.",
+      "width": 367,
+      "height": 232
+    },
+    "options": [
+      "$2{,}0\\ \\text{GPa}$",
+      "$200\\ \\text{GPa}$",
+      "$300\\ \\text{GPa}$",
+      "$45\\ \\text{GPa}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$E$ est la pente de la partie droite : $\\sigma = E\\,\\varepsilon$.",
+      "$E = \\frac{300}{0{,}0015} = 200\\,000\\ \\text{MPa} = 200\\ \\text{GPa}$."
+    ],
+    "keyFormula": "$$E = \\frac{\\sigma}{\\varepsilon}$$",
+    "trap": "La réponse [[A]] oublie que l'allongement relatif est en pour cent."
+  },
+  {
+    "id": "qcm-sii-03-17",
+    "difficulty": "Calculatoire",
+    "question": "Une tige ronde de ce matériau doit supporter $30\\ \\text{kN}$ avec un coefficient de sécurité de $2$. Quel diamètre standard minimal choisir ?",
+    "image": {
+      "src": "/images/sii/qcm/03-traction.svg",
+      "alt": "Essai de traction : la contrainte monte en ligne droite jusqu'à 300 MPa pour un allongement relatif de 0,15 %, puis elle n'augmente presque plus.",
+      "width": 367,
+      "height": 232
+    },
+    "options": [
+      "$16\\ \\text{mm}$",
+      "$12\\ \\text{mm}$",
+      "$14\\ \\text{mm}$",
+      "$20\\ \\text{mm}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Limite élastique lue : $300\\ \\text{MPa}$. Contrainte admissible : $150\\ \\text{MPa}$.",
+      "$S \\ge \\frac{30\\,000}{150} = 200\\ \\text{mm}^{2}$, donc $d \\ge \\sqrt{\\frac{4 \\times 200}{\\pi}} = 15{,}96\\ \\text{mm}$."
+    ],
+    "keyFormula": "$$\\frac{F}{S} \\le \\frac{R_e}{s}$$",
+    "trap": "La réponse [[B]] oublie le coefficient de sécurité : il suffirait alors de $11{,}3\\ \\text{mm}$. La réponse [[D]] convient, mais n'est pas la plus petite."
+  },
+  {
+    "id": "qcm-sii-03-18",
+    "difficulty": "Calculatoire",
+    "question": "Le moteur entraîne une inertie de $0{,}020\\ \\text{kg}\\cdot\\text{m}^{2}$ avec un couple résistant constant de $1{,}0\\ \\text{N}\\cdot\\text{m}$. Quel couple fournit-il pendant l'accélération ?",
+    "image": {
+      "src": "/images/sii/qcm/03-profil-vitesse.svg",
+      "alt": "Vitesse d'un moteur : elle monte de 0 à 100 rad/s entre 0 et 0,5 s, reste à 100 rad/s jusqu'à 2 s, puis redescend à 0 à 2,5 s.",
+      "width": 367,
+      "height": 227
+    },
+    "options": [
+      "$4{,}0\\ \\text{N}\\cdot\\text{m}$",
+      "$3{,}0\\ \\text{N}\\cdot\\text{m}$",
+      "$2{,}0\\ \\text{N}\\cdot\\text{m}$",
+      "$5{,}0\\ \\text{N}\\cdot\\text{m}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Accélération : $\\frac{100}{0{,}5} = 200\\ \\text{rad}\\cdot\\text{s}^{-2}$.",
+      "$C_m = J\\dot{\\omega} + C_r = 0{,}020 \\times 200 + 1{,}0 = 5{,}0\\ \\text{N}\\cdot\\text{m}$."
+    ],
+    "keyFormula": "$$J\\,\\dot{\\omega} = C_m - C_r$$",
+    "trap": "La réponse [[A]] oublie le couple résistant. La réponse [[B]] le compte dans le mauvais sens."
+  },
+  {
+    "id": "qcm-sii-03-19",
+    "difficulty": "Type Concours",
+    "question": "Avec $J = 0{,}020\\ \\text{kg}\\cdot\\text{m}^{2}$ et un couple résistant de $1{,}0\\ \\text{N}\\cdot\\text{m}$, quel couple le moteur fournit-il pendant le freinage ?",
+    "image": {
+      "src": "/images/sii/qcm/03-profil-vitesse.svg",
+      "alt": "Vitesse d'un moteur : elle monte de 0 à 100 rad/s entre 0 et 0,5 s, reste à 100 rad/s jusqu'à 2 s, puis redescend à 0 à 2,5 s.",
+      "width": 367,
+      "height": 227
+    },
+    "options": [
+      "$-5{,}0\\ \\text{N}\\cdot\\text{m}$",
+      "$-4{,}0\\ \\text{N}\\cdot\\text{m}$",
+      "$-3{,}0\\ \\text{N}\\cdot\\text{m}$",
+      "$+3{,}0\\ \\text{N}\\cdot\\text{m}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\dot{\\omega} = -200\\ \\text{rad}\\cdot\\text{s}^{-2}$ : $C_m = J\\dot{\\omega} + C_r = -4{,}0 + 1{,}0 = -3{,}0\\ \\text{N}\\cdot\\text{m}$.",
+      "Le couple résistant aide à freiner : le moteur a moins d'effort à fournir."
+    ],
+    "keyFormula": "$$C_m = J\\dot{\\omega} + C_r$$",
+    "trap": "La réponse [[A]] suppose que le couple résistant s'oppose au freinage."
+  },
+  {
+    "id": "qcm-sii-03-20",
+    "difficulty": "Type Concours",
+    "question": "La même force de flexion s'applique à ces deux poutres. Que vaut la contrainte maximale dans la poutre 2, par rapport à la poutre 1 ?",
+    "image": {
+      "src": "/images/sii/qcm/03-sections.svg",
+      "alt": "Deux sections rectangulaires de mêmes dimensions, 20 mm et 60 mm. La section 1 est posée debout, la section 2 à plat. La force F est verticale.",
+      "width": 257,
+      "height": 153
+    },
+    "options": [
+      "$9$ fois plus grande",
+      "$3$ fois plus grande",
+      "$3$ fois plus petite",
+      "La même, car les sections sont égales"
+    ],
+    "correct": 1,
+    "steps": [
+      "$I = \\frac{bh^3}{12}$ et $\\sigma = \\frac{M_f}{I} \\times \\frac{h}{2} = \\frac{6M_f}{bh^2}$.",
+      "Poutre 1 : $bh^2 = 20 \\times 60^2$. Poutre 2 : $60 \\times 20^2$. Rapport : $3$."
+    ],
+    "keyFormula": "$$\\sigma_{\\max} = \\frac{6\\,M_f}{b\\,h^2}$$",
+    "trap": "La réponse [[A]] est le rapport des moments quadratiques, donc des flèches."
+  },
+  {
+    "id": "qcm-sii-03-21",
+    "difficulty": "Calculatoire",
+    "question": "Un moteur soulève $100\\ \\text{kg}$ à $0{,}50\\ \\text{m}\\cdot\\text{s}^{-1}$ avec un rendement total de $80\\,\\%$ ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$). Quelle puissance fournit-il ?",
+    "options": [
+      "$625\\ \\text{W}$",
+      "$500\\ \\text{W}$",
+      "$400\\ \\text{W}$",
+      "$600\\ \\text{W}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Puissance utile : $mgv = 500\\ \\text{W}$.",
+      "Puissance fournie : $\\frac{500}{0{,}80} = 625\\ \\text{W}$."
+    ],
+    "keyFormula": "$$\\mathcal{P}_m = \\frac{mgv}{\\eta}$$",
+    "trap": "La réponse [[C]] multiplie par le rendement au lieu de diviser."
+  },
+  {
+    "id": "qcm-sii-03-22",
+    "difficulty": "Type Concours",
+    "question": "Un volant de $2{,}0\\ \\text{kg}\\cdot\\text{m}^{2}$ tourne à $100\\ \\text{rad}\\cdot\\text{s}^{-1}$. On le freine avec un couple constant de $20\\ \\text{N}\\cdot\\text{m}$. Combien de tours fait-il avant de s'arrêter ?",
+    "options": [
+      "Environ $160$",
+      "Environ $500$",
+      "Environ $1000$",
+      "Environ $80$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Énergie cinétique : $\\frac{1}{2} \\times 2{,}0 \\times 100^2 = 10\\ \\text{kJ}$.",
+      "Travail du frein : $C\\,\\theta = 10\\,000$, donc $\\theta = 500\\ \\text{rad}$, soit $\\frac{500}{2\\pi} \\approx 80$ tours."
+    ],
+    "keyFormula": "$$\\frac{1}{2}J\\omega^2 = C\\,\\theta$$",
+    "trap": "La réponse [[B]] oublie de convertir les radians en tours. La réponse [[A]] oublie le facteur $\\frac{1}{2}$."
+  },
+  {
+    "id": "qcm-sii-03-23",
+    "difficulty": "Calculatoire",
+    "question": "Une charge d'inertie $0{,}50\\ \\text{kg}\\cdot\\text{m}^{2}$ est entraînée par un réducteur de rapport $\\dfrac{1}{10}$. Quelle inertie le moteur voit-il ?",
+    "options": [
+      "$0{,}050\\ \\text{kg}\\cdot\\text{m}^{2}$",
+      "$5{,}0\\ \\text{kg}\\cdot\\text{m}^{2}$",
+      "$0{,}0050\\ \\text{kg}\\cdot\\text{m}^{2}$",
+      "$50\\ \\text{kg}\\cdot\\text{m}^{2}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{1}{2}J_{\\text{eq}}\\omega_m^2 = \\frac{1}{2}J\\omega_s^2$ avec $\\omega_s = \\frac{\\omega_m}{10}$.",
+      "$J_{\\text{eq}} = 0{,}50 \\times \\left(\\frac{1}{10}\\right)^2 = 0{,}0050\\ \\text{kg}\\cdot\\text{m}^{2}$."
+    ],
+    "keyFormula": "$$J_{\\text{eq}} = J\\,r^2$$",
+    "trap": "La réponse [[A]] oublie que le rapport est au carré."
+  },
+  {
+    "id": "qcm-sii-03-24",
+    "difficulty": "Calculatoire",
+    "question": "Un frein à disque serre avec $1000\\ \\text{N}$ sur chacune des deux faces, à un rayon moyen de $0{,}10\\ \\text{m}$, avec $f = 0{,}40$. Quel couple de freinage donne-t-il ?",
+    "options": [
+      "$40\\ \\text{N}\\cdot\\text{m}$",
+      "$80\\ \\text{N}\\cdot\\text{m}$",
+      "$100\\ \\text{N}\\cdot\\text{m}$",
+      "$200\\ \\text{N}\\cdot\\text{m}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "En glissement, l'effort tangentiel sur une face vaut $fN = 400\\ \\text{N}$.",
+      "Deux faces : $C = 2 \\times 400 \\times 0{,}10 = 80\\ \\text{N}\\cdot\\text{m}$."
+    ],
+    "keyFormula": "$$C = 2\\,f\\,N\\,R$$",
+    "trap": "La réponse [[A]] oublie la seconde plaquette. La réponse [[C]] oublie le frottement et une des deux faces."
+  },
+  {
+    "id": "qcm-sii-03-25",
+    "difficulty": "Type Concours",
+    "question": "Une voiture freine roues bloquées sur sol sec avec $f = 0{,}8$ depuis $20\\ \\text{m}\\cdot\\text{s}^{-1}$ ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$). Quelle est la distance d'arrêt ?",
+    "options": [
+      "$25\\ \\text{m}$",
+      "$50\\ \\text{m}$",
+      "$20\\ \\text{m}$",
+      "Il manque la masse"
+    ],
+    "correct": 0,
+    "steps": [
+      "$ma = -f\\,mg$ : la décélération vaut $fg = 8\\ \\text{m}\\cdot\\text{s}^{-2}$, sans la masse.",
+      "$d = \\frac{v^2}{2fg} = \\frac{400}{16} = 25\\ \\text{m}$."
+    ],
+    "keyFormula": "$$d = \\frac{v^2}{2fg}$$",
+    "trap": "La réponse [[D]] : la masse augmente l'inertie et le frottement dans le même rapport, elle se simplifie."
+  },
+  {
+    "id": "qcm-sii-03-26",
+    "difficulty": "Calculatoire",
+    "question": "Une force de $50\\ \\text{N}$ s'applique perpendiculairement au bout d'une clé de $0{,}30\\ \\text{m}$. On remplace la clé par une autre de $0{,}20\\ \\text{m}$. Quelle force donne le même serrage ?",
+    "options": [
+      "$33\\ \\text{N}$",
+      "$50\\ \\text{N}$",
+      "$60\\ \\text{N}$",
+      "$75\\ \\text{N}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le moment doit rester le même : $50 \\times 0{,}30 = 15\\ \\text{N}\\cdot\\text{m}$.",
+      "$F = \\frac{15}{0{,}20} = 75\\ \\text{N}$."
+    ],
+    "keyFormula": "$$M = F\\,d$$",
+    "trap": "La réponse [[A]] inverse le rapport des longueurs."
+  },
+  {
+    "id": "qcm-sii-03-27",
+    "difficulty": "Intermédiaire",
+    "question": "On isole un bras en liaison pivot parfaite d'axe $(A, \\vec{z})$ avec le bâti. Quelle équation donne le couple moteur sans faire apparaître les actions inconnues de la pivot ?",
+    "options": [
+      "La résultante, projetée sur $\\vec{z}$",
+      "Le moment au centre de gravité, projeté sur $\\vec{z}$",
+      "Le moment en $A$, projeté sur $\\vec{z}$",
+      "Le moment en $A$, projeté sur $\\vec{x}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Les forces de la pivot passent par l'axe : leur moment en $A$ suivant $\\vec{z}$ est nul.",
+      "Une pivot parfaite ne transmet aucun moment autour de son axe."
+    ],
+    "keyFormula": "$$\\vec{M}_A(\\text{pivot})\\cdot\\vec{z} = 0$$",
+    "trap": "La réponse [[B]] ferait apparaître le moment des forces de la pivot par rapport à $G$."
   }
 ]

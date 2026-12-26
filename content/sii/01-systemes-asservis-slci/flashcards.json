@@ -107,5 +107,85 @@
     "category": "Méthode",
     "front": "Comment règle-t-on un correcteur P pour une marge de phase donnée ?",
     "back": "On cherche la pulsation où la phase vaut $-180^\\circ + M_\\varphi$. On lit le gain $G_1$ à cette pulsation, puis on prend $20\\log K_p = -G_1$."
+  },
+  {
+    "id": "fc-sii-01-16",
+    "category": "Méthode",
+    "front": "Identifier un premier ordre avec retard",
+    "back": "Retard $T_r$ : durée pendant laquelle la sortie ne bouge pas. Gain : valeur finale divisée par l'échelon. $\\tau$ : durée entre le départ et $63\\,\\%$ de la valeur finale.",
+    "formula": "$H(p) = \\frac{K\\,e^{-T_rp}}{1 + \\tau p}$"
+  },
+  {
+    "id": "fc-sii-01-17",
+    "category": "Formule Critique",
+    "front": "Constante de temps d'un premier ordre bouclé",
+    "back": "Correcteur proportionnel et retour unitaire. Le système devient plus rapide.",
+    "formula": "$\\tau_{\\text{BF}} = \\frac{\\tau}{1 + K_{\\text{BO}}}$ et $K_{\\text{BF}} = \\frac{K_{\\text{BO}}}{1 + K_{\\text{BO}}}$"
+  },
+  {
+    "id": "fc-sii-01-18",
+    "category": "Méthode",
+    "front": "Lire un gain et une classe sur un Bode asymptotique",
+    "back": "Pente aux basses pulsations : $0$, $-20$ ou $-40$ dB par décade pour une classe $0$, $1$ ou $2$. Pour une classe $1$, le gain vaut $0$ dB à $\\omega = K$."
+  },
+  {
+    "id": "fc-sii-01-19",
+    "category": "Formule Critique",
+    "front": "Pôles d'un second ordre peu amorti",
+    "back": "Pour $0 < \\xi < 1$. La partie réelle donne la rapidité, la partie imaginaire la pulsation des oscillations.",
+    "formula": "$p_{1{,}2} = -\\xi\\omega_0 \\pm j\\,\\omega_0\\sqrt{1 - \\xi^2}$"
+  },
+  {
+    "id": "fc-sii-01-20",
+    "category": "Formule Critique",
+    "front": "Pseudo-période et instant du premier dépassement",
+    "back": "$\\omega_p$ est la pulsation des oscillations.",
+    "formula": "$\\omega_p = \\omega_0\\sqrt{1 - \\xi^2}$ et $t_{\\text{pic}} = \\frac{\\pi}{\\omega_p}$"
+  },
+  {
+    "id": "fc-sii-01-21",
+    "category": "Méthode",
+    "front": "Calculer l'effet d'une perturbation",
+    "back": "On met l'entrée principale à zéro (superposition), on redessine le schéma avec la perturbation comme entrée, puis on applique la formule de Black.",
+    "tip": "Un intégrateur placé avant la perturbation annule son effet en régime permanent."
+  },
+  {
+    "id": "fc-sii-01-22",
+    "category": "Piège Classique",
+    "front": "Quand peut-on utiliser le théorème de la valeur finale ?",
+    "back": "Seulement si le système est stable. Sinon, le calcul donne un nombre, mais la sortie diverge."
+  },
+  {
+    "id": "fc-sii-01-23",
+    "category": "Méthode",
+    "front": "Simplifier un schéma à plusieurs boucles",
+    "back": "On commence par la boucle la plus intérieure, on la remplace par un seul bloc avec la formule de Black, puis on recommence vers l'extérieur."
+  },
+  {
+    "id": "fc-sii-01-24",
+    "category": "Formule Critique",
+    "front": "Conversion entre gain et décibels",
+    "back": "À connaître : $\\times 2$ vaut $+6$ dB, $\\times 10$ vaut $+20$ dB, $\\div\\sqrt{2}$ vaut $-3$ dB.",
+    "formula": "$G_{\\text{dB}} = 20\\log G$ et $G = 10^{G_{\\text{dB}}/20}$"
+  },
+  {
+    "id": "fc-sii-01-25",
+    "category": "Définition",
+    "front": "Boucle ouverte et boucle fermée : à quoi servent-elles ?",
+    "back": "Boucle ouverte : elle sert à prévoir (marges, classe, écarts). Boucle fermée : c'est le comportement réel du système asservi (pôles, rapidité)."
+  },
+  {
+    "id": "fc-sii-01-26",
+    "category": "Formule Critique",
+    "front": "Réponse d'un premier ordre à une sinusoïde",
+    "back": "Même pulsation en sortie, amplitude multipliée par le module, déphasage égal à l'argument.",
+    "formula": "$|H| = \\frac{K}{\\sqrt{1 + (\\omega\\tau)^2}}$ et $\\varphi = -\\arctan(\\omega\\tau)$"
+  },
+  {
+    "id": "fc-sii-01-27",
+    "category": "Formule Critique",
+    "front": "Retard pur maximal avant l'instabilité",
+    "back": "Marge de phase en radians.",
+    "formula": "$T_{r,\\max} = \\frac{M_\\varphi}{\\omega_{0\\text{dB}}}$"
   }
 ]

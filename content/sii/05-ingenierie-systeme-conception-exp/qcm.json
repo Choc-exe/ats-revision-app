@@ -15,36 +15,6 @@
     ]
   },
   {
-    "id": "qcm-sii-05-02",
-    "difficulty": "Application directe",
-    "question": "Dans quel ordre les fonctions de la chaîne de puissance sont-elles rangées ?",
-    "options": [
-      "Alimenter, moduler, convertir, transmettre",
-      "Alimenter, convertir, moduler, transmettre",
-      "Moduler, alimenter, transmettre, convertir",
-      "Acquérir, traiter, communiquer, convertir"
-    ],
-    "correct": 0,
-    "steps": [
-      "L'énergie vient de l'alimentation. Le préactionneur la module, l'actionneur la convertit, le transmetteur l'adapte à l'effecteur."
-    ]
-  },
-  {
-    "id": "qcm-sii-05-03",
-    "difficulty": "Application directe",
-    "question": "À quelle fonction un variateur (hacheur, onduleur) correspond-il ?",
-    "options": [
-      "Moduler",
-      "Convertir",
-      "Alimenter",
-      "Traiter"
-    ],
-    "correct": 0,
-    "steps": [
-      "Il règle l'énergie envoyée à l'actionneur en suivant les ordres de la partie commande."
-    ]
-  },
-  {
     "id": "qcm-sii-05-04",
     "difficulty": "Application directe",
     "question": "À quoi le lien `satisfy` sert-il dans un diagramme des exigences ?",
@@ -57,36 +27,6 @@
     "correct": 0,
     "steps": [
       "Un essai se relie à une exigence avec `verify`."
-    ]
-  },
-  {
-    "id": "qcm-sii-05-05",
-    "difficulty": "Calculatoire",
-    "question": "Une chaîne a quatre éléments de rendements $0{,}9$, $0{,}8$, $1$ et $0{,}5$. Quel est le rendement global ?",
-    "options": [
-      "$0{,}36$",
-      "$0{,}80$",
-      "$3{,}2$",
-      "$0{,}50$"
-    ],
-    "correct": 0,
-    "steps": [
-      "En cascade, les rendements se multiplient : $0{,}9 \\times 0{,}8 \\times 1 \\times 0{,}5 = 0{,}36$."
-    ]
-  },
-  {
-    "id": "qcm-sii-05-06",
-    "difficulty": "Calculatoire",
-    "question": "Le cahier des charges demande $2{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$. On mesure $1{,}9\\ \\text{m}\\cdot\\text{s}^{-1}$. Quel est l'écart relatif ?",
-    "options": [
-      "$5\\,\\%$",
-      "$0{,}1\\,\\%$",
-      "$10\\,\\%$",
-      "$95\\,\\%$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\frac{|1{,}9 - 2{,}0|}{2{,}0} = 0{,}05$."
     ]
   },
   {
@@ -136,21 +76,6 @@
     ]
   },
   {
-    "id": "qcm-sii-05-10",
-    "difficulty": "Type Concours",
-    "question": "Un contrôle automatique de freins classe des pièces « bonnes » ou « défectueuses ». Quelle erreur est la plus grave ?",
-    "options": [
-      "Une pièce défectueuse déclarée bonne",
-      "Une pièce bonne déclarée défectueuse",
-      "Les deux erreurs ont le même effet",
-      "Une pièce bonne déclarée bonne"
-    ],
-    "correct": 0,
-    "steps": [
-      "C'est un faux négatif (défaut non détecté) : la pièce part chez le client. L'exactitude globale ne suffit pas pour juger le modèle."
-    ]
-  },
-  {
     "id": "qcm-sii-05-11",
     "difficulty": "Type Concours",
     "question": "Avec la méthode des $3$ plus proches voisins, les voisins d'un point sont, du plus proche au plus lointain : A, B, B. Quelle classe est prédite ?",
@@ -166,18 +91,264 @@
     ]
   },
   {
-    "id": "qcm-sii-05-12",
-    "difficulty": "Application directe",
-    "question": "En apprentissage supervisé, que contiennent les données d'entraînement ?",
+    "id": "qcm-sii-05-13",
+    "difficulty": "Calculatoire",
+    "question": "Quel composant de cette chaîne a le plus mauvais rendement ?",
+    "image": {
+      "src": "/images/sii/qcm/05-chaine.svg",
+      "alt": "Chaîne de puissance : la batterie fournit 500 W au variateur, qui fournit 475 W au moteur, qui fournit 380 W au réducteur, qui fournit 342 W en sortie.",
+      "width": 392,
+      "height": 77
+    },
     "options": [
-      "Des exemples et leur bonne réponse",
-      "Des exemples sans réponse",
-      "Seulement les cas difficiles",
-      "Les données qui serviront au test"
+      "Le réducteur, $72\\,\\%$",
+      "Le moteur, $76\\,\\%$",
+      "Le moteur, $80\\,\\%$",
+      "Le variateur, $95\\,\\%$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Variateur : $\\frac{475}{500} = 95\\,\\%$. Moteur : $\\frac{380}{475} = 80\\,\\%$. Réducteur : $\\frac{342}{380} = 90\\,\\%$."
+    ],
+    "keyFormula": "$$\\eta_k = \\frac{\\mathcal{P}_{\\text{sortie}}}{\\mathcal{P}_{\\text{entrée}}}$$",
+    "trap": "Le rendement d'un composant se calcule avec sa propre entrée, pas avec la puissance de la batterie comme dans la réponse [[B]]."
+  },
+  {
+    "id": "qcm-sii-05-14",
+    "difficulty": "Type Concours",
+    "question": "On remplace le moteur par un modèle de rendement $92\\,\\%$. Avec la même puissance de sortie ($342\\ \\text{W}$), quelle puissance la batterie doit-elle fournir ?",
+    "image": {
+      "src": "/images/sii/qcm/05-chaine.svg",
+      "alt": "Chaîne de puissance : la batterie fournit 500 W au variateur, qui fournit 475 W au moteur, qui fournit 380 W au réducteur, qui fournit 342 W en sortie.",
+      "width": 392,
+      "height": 77
+    },
+    "options": [
+      "$460\\ \\text{W}$",
+      "$435\\ \\text{W}$",
+      "$500\\ \\text{W}$",
+      "$393\\ \\text{W}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Nouveau rendement global : $0{,}95 \\times 0{,}92 \\times 0{,}90 = 0{,}787$.",
+      "$\\frac{342}{0{,}787} \\approx 435\\ \\text{W}$ : l'autonomie augmente de $15\\,\\%$."
+    ],
+    "keyFormula": "$$\\mathcal{P}_e = \\frac{\\mathcal{P}_s}{\\eta_1\\eta_2\\eta_3}$$",
+    "trap": "La réponse [[A]] multiplie $500$ par $0{,}92$."
+  },
+  {
+    "id": "qcm-sii-05-15",
+    "difficulty": "Calculatoire",
+    "question": "Quelle proportion des pièces défectueuses ce modèle détecte-t-il ?",
+    "image": {
+      "src": "/images/sii/qcm/05-confusion.svg",
+      "alt": "Matrice de confusion. Pièces réellement défectueuses : 45 prédites défectueuses, 5 prédites bonnes. Pièces réellement bonnes : 10 prédites défectueuses, 140 prédites bonnes.",
+      "width": 268,
+      "height": 175
+    },
+    "options": [
+      "$90\\,\\%$",
+      "$82\\,\\%$",
+      "$92{,}5\\,\\%$",
+      "$97\\,\\%$"
     ],
     "correct": 0,
     "steps": [
-      "Ce sont des données étiquetées. Le jeu de test doit rester à part."
+      "Pièces réellement défectueuses : $45 + 5 = 50$. Détectées : $45$, soit $90\\,\\%$."
+    ],
+    "keyFormula": "$$\\frac{VP}{VP + FN}$$",
+    "trap": "La réponse [[B]] est la part de vraies défectueuses parmi les pièces rejetées ($\\frac{45}{55}$). La réponse [[C]] est l'exactitude ($\\frac{185}{200}$)."
+  },
+  {
+    "id": "qcm-sii-05-16",
+    "difficulty": "Type Concours",
+    "question": "Une pièce défectueuse livrée coûte $1000$ €, une bonne pièce jetée coûte $20$ €. On règle le modèle plus sévèrement : il ne laisse plus passer que $1$ défectueuse, mais jette $40$ bonnes pièces. Faut-il garder ce réglage ?",
+    "image": {
+      "src": "/images/sii/qcm/05-confusion.svg",
+      "alt": "Matrice de confusion. Pièces réellement défectueuses : 45 prédites défectueuses, 5 prédites bonnes. Pièces réellement bonnes : 10 prédites défectueuses, 140 prédites bonnes.",
+      "width": 268,
+      "height": 175
+    },
+    "options": [
+      "Non : l'exactitude baisse de $92{,}5\\,\\%$ à $79{,}5\\,\\%$",
+      "Non : le nombre d'erreurs passe de $15$ à $41$",
+      "Oui : l'exactitude augmente",
+      "Oui : le coût passe de $5200$ € à $1800$ €"
+    ],
+    "correct": 3,
+    "steps": [
+      "Avant : $5 \\times 1000 + 10 \\times 20 = 5200$ €.",
+      "Après : $1 \\times 1000 + 40 \\times 20 = 1800$ €."
+    ],
+    "trap": "Les réponses [[A]] et [[B]] donnent des chiffres justes, mais comptent toutes les erreurs de la même façon. Or un faux négatif coûte $50$ fois plus."
+  },
+  {
+    "id": "qcm-sii-05-17",
+    "difficulty": "Intermédiaire",
+    "question": "On classe le point inconnu avec la méthode des $k$ plus proches voisins. Que prédit-elle pour $k = 1$, puis pour $k = 3$ ?",
+    "image": {
+      "src": "/images/sii/qcm/05-voisins.svg",
+      "alt": "Points de deux classes et un point inconnu. Son voisin le plus proche est de la classe A. Les quatre suivants sont de la classe B.",
+      "width": 301,
+      "height": 232
+    },
+    "options": [
+      "A, puis A",
+      "B, puis B",
+      "A, puis B",
+      "B, puis A"
+    ],
+    "correct": 2,
+    "steps": [
+      "Le voisin le plus proche est un point A.",
+      "Les trois plus proches sont A, B et B : la majorité est B. Un seul point isolé ne suffit plus à décider."
     ]
+  },
+  {
+    "id": "qcm-sii-05-18",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle complexité de modèle faut-il choisir ?",
+    "image": {
+      "src": "/images/sii/qcm/05-surapprentissage.svg",
+      "alt": "Erreur en fonction de la complexité du modèle. L'erreur d'entraînement diminue toujours. L'erreur de test diminue jusqu'à une complexité proche de 7, puis augmente.",
+      "width": 367,
+      "height": 232
+    },
+    "options": [
+      "$12$, car l'erreur d'entraînement est minimale",
+      "Environ $7$",
+      "$1$, car l'écart entre les deux courbes est minimal",
+      "Environ $3$, car les deux erreurs baissent encore"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le but est de bien prédire des données nouvelles : on cherche le minimum de l'erreur de test.",
+      "Au-delà, le modèle apprend le bruit des données d'entraînement."
+    ],
+    "trap": "La réponse [[A]] choisit le modèle qui surapprend le plus."
+  },
+  {
+    "id": "qcm-sii-05-19",
+    "difficulty": "Intermédiaire",
+    "question": "D'après ce diagramme, combien de moteurs le drone a-t-il ?",
+    "image": {
+      "src": "/images/sii/qcm/05-bdd.svg",
+      "alt": "Diagramme de blocs : un drone est composé d'une batterie, de 3 bras et d'un calculateur. Chaque bras est composé de 2 moteurs.",
+      "width": 305,
+      "height": 189
+    },
+    "options": [
+      "$6$",
+      "$2$",
+      "$5$",
+      "$4$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Les multiplicités se multiplient le long d'une composition : $3$ bras, avec $2$ moteurs chacun."
+    ],
+    "trap": "La réponse [[B]] lit seulement le dernier chiffre. La réponse [[C]] additionne les multiplicités."
+  },
+  {
+    "id": "qcm-sii-05-20",
+    "difficulty": "Type Concours",
+    "question": "Un cahier des charges demande un temps de réponse inférieur à $1{,}0\\ \\text{s}$. La simulation donne $0{,}80\\ \\text{s}$, la mesure sur le prototype $1{,}2\\ \\text{s}$. Que faut-il faire en premier ?",
+    "options": [
+      "Valider le système, car la simulation respecte l'exigence",
+      "Refaire la mesure jusqu'à obtenir $0{,}80\\ \\text{s}$",
+      "Modifier l'exigence pour accepter $1{,}2\\ \\text{s}$",
+      "Recaler le modèle, qui ne représente pas le système"
+    ],
+    "correct": 3,
+    "steps": [
+      "Écart simulé-mesuré : $\\frac{0{,}40}{1{,}2} = 33\\,\\%$. Le modèle oublie un phénomène : frottement, saturation, retard.",
+      "Un modèle fiable est nécessaire pour choisir ensuite la bonne correction."
+    ],
+    "keyFormula": "$$\\varepsilon = \\frac{|t_{\\text{simulé}} - t_{\\text{mesuré}}|}{t_{\\text{mesuré}}}$$"
+  },
+  {
+    "id": "qcm-sii-05-21",
+    "difficulty": "Type Concours",
+    "question": "Un modèle classe des pièces à partir de leur masse, en grammes (de $900$ à $1100$), et de leur diamètre, en mètres (de $0{,}010$ à $0{,}020$), avec les $k$ plus proches voisins. Quel problème se pose ?",
+    "options": [
+      "La masse n'a presque aucun effet sur la distance",
+      "Les deux grandeurs ont des unités différentes, la distance est incalculable",
+      "Le diamètre n'a presque aucun effet sur la distance",
+      "Il faut autant de voisins que de grandeurs"
+    ],
+    "correct": 2,
+    "steps": [
+      "Les écarts de masse atteignent $200$, ceux de diamètre $0{,}01$ : la distance ne dépend que de la masse.",
+      "On met d'abord les grandeurs à la même échelle, par exemple entre $0$ et $1$."
+    ],
+    "keyFormula": "$$x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$$"
+  },
+  {
+    "id": "qcm-sii-05-22",
+    "difficulty": "Type Concours",
+    "question": "Sur $1000$ pièces, $10$ sont défectueuses. Un modèle répond toujours « bonne ». Quelle est son exactitude, et combien de défauts détecte-t-il ?",
+    "options": [
+      "$99\\,\\%$ et $10$ défauts",
+      "$99\\,\\%$ et aucun défaut",
+      "$1\\,\\%$ et aucun défaut",
+      "$50\\,\\%$ et $5$ défauts"
+    ],
+    "correct": 1,
+    "steps": [
+      "$990$ prédictions justes sur $1000$ : $99\\,\\%$ d'exactitude.",
+      "Il est pourtant inutile. Quand les catégories sont déséquilibrées, l'exactitude seule ne suffit pas."
+    ]
+  },
+  {
+    "id": "qcm-sii-05-23",
+    "difficulty": "Type Concours",
+    "question": "On compare deux lampes pour $15\\,000\\ \\text{h}$ d'éclairage. La lampe A (LED) émet $10\\ \\text{kg}$ de $\\text{CO}_2$ à la fabrication, consomme $10\\ \\text{W}$ et dure $15\\,000\\ \\text{h}$. La lampe B émet $1\\ \\text{kg}$, consomme $50\\ \\text{W}$ et dure $2000\\ \\text{h}$. L'électricité émet $50\\ \\text{g}$ par $\\ \\text{kWh}$. Quel est le bilan ?",
+    "options": [
+      "A : $17{,}5\\ \\text{kg}$. B : $45{,}5\\ \\text{kg}$",
+      "A : $17{,}5\\ \\text{kg}$. B : $38{,}5\\ \\text{kg}$",
+      "A : $10\\ \\text{kg}$. B : $1\\ \\text{kg}$",
+      "A : $17{,}5\\ \\text{kg}$. B : $6\\ \\text{kg}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "A : $10 + 150\\ \\text{kWh} \\times 0{,}05 = 17{,}5\\ \\text{kg}$.",
+      "B : il faut $8$ lampes, donc $8 + 750 \\times 0{,}05 = 8 + 37{,}5 = 45{,}5\\ \\text{kg}$."
+    ],
+    "trap": "La réponse [[B]] ne compte qu'une lampe B. La réponse [[D]] compare des durées de vie différentes : ce n'est pas la même unité fonctionnelle."
+  },
+  {
+    "id": "qcm-sii-05-24",
+    "difficulty": "Intermédiaire",
+    "question": "On veut savoir quelle grandeur physique circule entre le variateur et le moteur d'un système, et par quel connecteur. Quel diagramme SysML regarder ?",
+    "options": [
+      "Le diagramme de définition de blocs (`bdd`)",
+      "Le diagramme des exigences (`req`)",
+      "Le diagramme d'états (`stm`)",
+      "Le diagramme de blocs internes (`ibd`)"
+    ],
+    "correct": 3,
+    "steps": [
+      "L'`ibd` montre les ports et les flux échangés : énergie, matière, information.",
+      "Le `bdd` montre seulement de quoi le système est composé."
+    ]
+  },
+  {
+    "id": "qcm-sii-05-25",
+    "difficulty": "Calculatoire",
+    "question": "Une batterie de $24\\ \\text{V}$ et $5{,}0\\ \\text{A}\\cdot\\text{h}$ alimente un robot de $60\\ \\text{W}$ utiles, avec une chaîne de rendement $75\\,\\%$. On n'utilise que $80\\,\\%$ de la batterie. Quelle est l'autonomie ?",
+    "options": [
+      "$1{,}5\\ \\text{h}$",
+      "$2{,}0\\ \\text{h}$",
+      "$1{,}2\\ \\text{h}$",
+      "$1{,}6\\ \\text{h}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Énergie disponible : $24 \\times 5{,}0 \\times 0{,}80 = 96\\ \\text{Wh}$.",
+      "Puissance prise à la batterie : $\\frac{60}{0{,}75} = 80\\ \\text{W}$. Autonomie : $\\frac{96}{80} = 1{,}2\\ \\text{h}$."
+    ],
+    "keyFormula": "$$t = \\frac{\\eta\\,U\\,Q}{\\mathcal{P}}$$",
+    "trap": "La réponse [[A]] oublie les $80\\,\\%$. La réponse [[D]] oublie le rendement."
   }
 ]

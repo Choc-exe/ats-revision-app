@@ -1,6 +1,7 @@
 import React from "react";
 import katex from "katex";
 import { frenchSpaces, markIntervals } from "@/lib/text";
+import CodeBlock from "@/components/mdx/CodeBlock";
 
 interface MathTextProps {
   /** Texte avec formules $...$ ou $$...$$, **gras**, *italique*, `code` et blocs ```code```. */
@@ -33,15 +34,8 @@ function renderInline(raw: string, prefix: string): React.ReactNode[] {
     const key = `${prefix}-${index}`;
     if (!part) return null;
     if (part.startsWith("```")) {
-      const code = part.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/, "");
-      return (
-        <code
-          key={key}
-          className="block my-2 p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-[13px] font-normal text-left whitespace-pre overflow-x-auto"
-        >
-          {code}
-        </code>
-      );
+      const [, language, code] = part.match(/^```([a-z]*)\n?([\s\S]*?)\n?```$/i) ?? [];
+      return <CodeBlock key={key} language={language ?? ""} code={code ?? ""} />;
     }
     if (part.length > 4 && part.startsWith("$$") && part.endsWith("$$")) {
       return renderFormula(part.slice(2, -2), true, key);
@@ -79,10 +73,11 @@ function renderInline(raw: string, prefix: string): React.ReactNode[] {
 
 /** Affiche un court texte (question, carte, corrigé) avec ses formules et sa mise en forme. */
 export default function MathText({ text, content, className = "", displayMode = false }: MathTextProps) {
-  const raw = (text ?? content ?? "").trim();
+  // Un bloc de code a déjà ses marges : les retours à la ligne qui l'entourent sont en trop.
+  const raw = (text ?? content ?? "").trim().replace(/\n*(```[\s\S]*?```)\n*/g, "$1");
   if (!raw) return null;
 
-  if (displayMode) {
+  if (displayMode && !raw.includes("`")) {
     const whole = raw.match(/^\$\$?([^$]+)\$\$?$/);
     if (whole) return <span className={className}>{renderFormula(whole[1], true, "f")}</span>;
     if (!raw.includes("$")) {

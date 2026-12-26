@@ -11,7 +11,7 @@
     "category": "Méthode",
     "front": "Comment créer une matrice de $n$ lignes et $p$ colonnes remplie de zéros ?",
     "back": "On crée une liste vide. Pour chaque ligne, on construit une nouvelle liste de $p$ zéros avec `append`, puis on l'ajoute à la matrice.",
-    "formula": "mat = []\nfor i in range(0, n):\n    ligne = []\n    for j in range(0, p):\n        ligne.append(0)\n    mat.append(ligne)",
+    "formula": "```python\nmat = []\nfor i in range(0, n):\n    ligne = []\n    for j in range(0, p):\n        ligne.append(0)\n    mat.append(ligne)\n```",
     "tip": "La liste `ligne` doit être créée dans la boucle. Sinon, toutes les lignes sont le même objet."
   },
   {
@@ -19,7 +19,7 @@
     "category": "Formule Critique",
     "front": "Comment renverser un tableau sur place ?",
     "back": "On parcourt la première moitié du tableau et on échange l'élément d'indice $i$ avec celui d'indice $n - 1 - i$.",
-    "formula": "n = len(tab)\nfor i in range(0, n // 2):\n    temp = tab[i]\n    tab[i] = tab[n - 1 - i]\n    tab[n - 1 - i] = temp",
+    "formula": "```python\nn = len(tab)\nfor i in range(0, n // 2):\n    temp = tab[i]\n    tab[i] = tab[n - 1 - i]\n    tab[n - 1 - i] = temp\n```",
     "tip": "Si la boucle va jusqu'à `n`, chaque paire est échangée deux fois : le tableau revient à son état de départ."
   },
   {
@@ -27,7 +27,7 @@
     "category": "Définition",
     "front": "Pourquoi dit-on que `and` et `or` sont paresseux ?",
     "back": "Python lit de gauche à droite et s'arrête dès que le résultat est connu.",
-    "formula": "while i < len(tab) and tab[i] != cible:",
+    "formula": "```python\nwhile i < len(tab) and tab[i] != cible:\n```",
     "tip": "On écrit donc `i < len(tab)` avant `tab[i] != cible` : pas d'erreur d'indice."
   },
   {
@@ -101,5 +101,92 @@
     "back": "Doubler la taille multiplie la durée par $4$ environ.",
     "formula": "\\frac{n(n-1)}{2} \\approx \\frac{n^2}{2}",
     "tip": "Recherche ou somme : durée proportionnelle à $n$."
+  },
+  {
+    "id": "fc-info-01-16",
+    "category": "Méthode",
+    "front": "Trouver la plus grande série de valeurs égales",
+    "back": "Un compteur qui repart à $1$ à chaque changement, et un record mis à jour à chaque tour.",
+    "formula": "```python\nif tab[i] == tab[i - 1]:\n    n = n + 1\nelse:\n    n = 1\nif n > record:\n    record = n\n```"
+  },
+  {
+    "id": "fc-info-01-17",
+    "category": "Piège Classique",
+    "front": "Où placer le `return` d'une recherche ratée ?",
+    "back": "Après la boucle, au niveau du `for`. Dans un `else` à l'intérieur, la fonction s'arrête dès le premier élément.",
+    "formula": "```python\nfor i in range(0, len(tab)):\n    if tab[i] == x:\n        return i\nreturn -1\n```"
+  },
+  {
+    "id": "fc-info-01-18",
+    "category": "Formule Critique",
+    "front": "Transposer une matrice",
+    "back": "La boucle extérieure parcourt les colonnes de `M`.",
+    "formula": "```python\nT = []\nfor j in range(0, len(M[0])):\n    ligne = []\n    for i in range(0, len(M)):\n        ligne.append(M[i][j])\n    T.append(ligne)\n```"
+  },
+  {
+    "id": "fc-info-01-19",
+    "category": "Méthode",
+    "front": "Faire un histogramme",
+    "back": "La valeur du pixel sert d'indice dans un tableau de compteurs, tous à zéro au départ.",
+    "formula": "```python\ng = img[i][j]\nh[g] = h[g] + 1\n```"
+  },
+  {
+    "id": "fc-info-01-20",
+    "category": "Méthode",
+    "front": "Convertir un entier en binaire",
+    "back": "On garde les restes des divisions par $2$. Le premier reste est le bit de poids faible : on lit à l'envers.",
+    "formula": "```python\nwhile n > 0:\n    bits.append(n % 2)\n    n = n // 2\n```"
+  },
+  {
+    "id": "fc-info-01-21",
+    "category": "Méthode",
+    "front": "Calculer le PGCD de deux entiers",
+    "back": "Algorithme d'Euclide : on remplace le couple par (diviseur, reste) jusqu'à un reste nul.",
+    "formula": "```python\nwhile b != 0:\n    r = a % b\n    a = b\n    b = r\n```"
+  },
+  {
+    "id": "fc-info-01-22",
+    "category": "Définition",
+    "front": "Une fonction peut-elle modifier ses arguments ?",
+    "back": "Un nombre : non, la fonction travaille sur une variable locale. Une liste : oui, si on change ses cases (`tab[0] = ...`) ou si on fait `append`."
+  },
+  {
+    "id": "fc-info-01-23",
+    "category": "Définition",
+    "front": "Que renvoie une fonction sans `return` ?",
+    "back": "`None`. Il ne faut donc pas écrire `tab = trier(tab)` si `trier` travaille sur place."
+  },
+  {
+    "id": "fc-info-01-24",
+    "category": "Définition",
+    "front": "Lire un message d'erreur Python",
+    "back": "`IndexError` : indice trop grand. `TypeError` : types incompatibles. `NameError` : variable non définie. `ZeroDivisionError` : division par zéro. `AssertionError` : condition d'un `assert` fausse."
+  },
+  {
+    "id": "fc-info-01-25",
+    "category": "Méthode",
+    "front": "Reconnaître la complexité avec un chronomètre",
+    "back": "On double $n$. Durée multipliée par $2$ : proportionnelle à $n$. Par $4$ : à $n^2$. Par $8$ : à $n^3$.",
+    "tip": "Deux boucles imbriquées sur le tableau donnent en général $n^2$."
+  },
+  {
+    "id": "fc-info-01-26",
+    "category": "Méthode",
+    "front": "Parcourir un tableau à l'envers",
+    "back": "On part du dernier indice. La borne $-1$ n'est pas atteinte.",
+    "formula": "```python\nfor i in range(len(tab) - 1, -1, -1):\n```"
+  },
+  {
+    "id": "fc-info-01-27",
+    "category": "Méthode",
+    "front": "Tester une fonction",
+    "back": "Un cas normal, puis les cas limites : tableau d'un seul élément, élément absent, valeurs égales, maximum en première ou en dernière position, valeurs négatives."
+  },
+  {
+    "id": "fc-info-01-28",
+    "category": "Formule Critique",
+    "front": "Moyenne glissante sur 3 points",
+    "back": "Elle lisse un signal bruité. Le résultat a $2$ valeurs de moins.",
+    "formula": "```python\nfor i in range(0, len(m) - 2):\n    s = m[i] + m[i + 1] + m[i + 2]\n    lisse.append(s / 3)\n```"
   }
 ]

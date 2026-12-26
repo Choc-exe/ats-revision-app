@@ -96,5 +96,74 @@
     "front": "Matrice de confusion",
     "back": "Tableau qui croise les catégories réelles et les catégories prédites. Les bonnes réponses sont sur la diagonale.",
     "formula": "$\\text{exactitude} = \\frac{\\text{prédictions justes}}{\\text{total}}$"
+  },
+  {
+    "id": "fc-sii-05-16",
+    "category": "Formule Critique",
+    "front": "Lire une matrice de confusion",
+    "back": "$VP$ : défauts détectés. $FN$ : défauts manqués. $FP$ : fausses alertes. $VN$ : bonnes pièces acceptées.",
+    "formula": "Défauts détectés : $\\frac{VP}{VP + FN}$. Alertes justifiées : $\\frac{VP}{VP + FP}$"
+  },
+  {
+    "id": "fc-sii-05-17",
+    "category": "Piège Classique",
+    "front": "Pourquoi l'exactitude peut-elle tromper ?",
+    "back": "Si une catégorie est très rare, un modèle qui ne la prédit jamais a quand même une excellente exactitude. Il faut regarder la matrice de confusion."
+  },
+  {
+    "id": "fc-sii-05-18",
+    "category": "Méthode",
+    "front": "Choisir la complexité d'un modèle",
+    "back": "On trace l'erreur sur des données de test. On prend le minimum. Avant : le modèle est trop simple. Après : il apprend le bruit."
+  },
+  {
+    "id": "fc-sii-05-19",
+    "category": "Méthode",
+    "front": "Pourquoi mettre les données à la même échelle ?",
+    "back": "Une méthode fondée sur des distances est dominée par la grandeur qui a les plus grands nombres.",
+    "formula": "$x' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$"
+  },
+  {
+    "id": "fc-sii-05-20",
+    "category": "Définition",
+    "front": "Classification ou régression ?",
+    "back": "Classification : prédire une catégorie (bonne, défectueuse). Régression : prédire un nombre (durée de vie, température)."
+  },
+  {
+    "id": "fc-sii-05-21",
+    "category": "Méthode",
+    "front": "Que faire quand la simulation et la mesure sont différentes ?",
+    "back": "On cherche ce que le modèle oublie : frottements, retard, saturation, inertie. On le recale, puis on l'utilise pour modifier le système."
+  },
+  {
+    "id": "fc-sii-05-22",
+    "category": "Méthode",
+    "front": "Trouver le composant à améliorer dans une chaîne",
+    "back": "On calcule le rendement de chaque composant avec sa propre entrée et sa propre sortie. On commence par le plus faible : c'est là que le gain est le plus grand."
+  },
+  {
+    "id": "fc-sii-05-23",
+    "category": "Définition",
+    "front": "Losange noir et multiplicités dans un `bdd`",
+    "back": "Le losange noir est du côté de l'ensemble : il signifie « est composé de ». Le nombre à l'autre bout donne la quantité. Les quantités se multiplient d'un niveau à l'autre."
+  },
+  {
+    "id": "fc-sii-05-24",
+    "category": "Définition",
+    "front": "Liens entre exigences : `satisfy`, `verify`, `refine`",
+    "back": "`satisfy` : un composant répond à l'exigence. `verify` : un essai la contrôle. `refine` : un élément la précise."
+  },
+  {
+    "id": "fc-sii-05-25",
+    "category": "Formule Critique",
+    "front": "Autonomie d'un système sur batterie",
+    "back": "$\\eta$ est le rendement de la chaîne, $\\mathcal{P}$ la puissance utile.",
+    "formula": "$t = \\frac{\\eta\\,U\\,Q}{\\mathcal{P}}$"
+  },
+  {
+    "id": "fc-sii-05-26",
+    "category": "Piège Classique",
+    "front": "Comparer deux produits qui n'ont pas la même durée de vie",
+    "back": "On ramène tout au même service rendu : un produit qui dure $5$ fois moins compte $5$ fois à la fabrication."
   }
 ]

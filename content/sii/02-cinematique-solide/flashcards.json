@@ -109,5 +109,77 @@
     "back": "Accélération pendant $t_a$, vitesse constante $V$, puis freinage pendant $t_a$.",
     "formula": "$d = V(T - t_a)$ avec $T$ la durée totale",
     "tip": "La distance est l'aire du trapèze."
+  },
+  {
+    "id": "fc-sii-02-16",
+    "category": "Formule Critique",
+    "front": "Loi en triangle et loi en trapèze",
+    "back": "Même distance $d$ et même accélération $a$. Si la vitesse maximale n'est pas atteinte, la loi est un triangle.",
+    "formula": "Trapèze : $T = \\frac{d}{V} + \\frac{V}{a}$. Triangle : $T = 2\\sqrt{\\frac{d}{a}}$"
+  },
+  {
+    "id": "fc-sii-02-17",
+    "category": "Formule Critique",
+    "front": "Course d'un système bielle-manivelle",
+    "back": "Distance entre les deux points morts. Elle ne dépend pas de la longueur de la bielle.",
+    "formula": "$c = 2R$"
+  },
+  {
+    "id": "fc-sii-02-18",
+    "category": "Méthode",
+    "front": "Trouver une vitesse par équiprojectivité",
+    "back": "On connaît $\\vec{V}(A)$ en entier et la direction de $\\vec{V}(B)$. On projette les deux sur $(AB)$ : les projections sont égales."
+  },
+  {
+    "id": "fc-sii-02-19",
+    "category": "Formule Critique",
+    "front": "Accélération d'un point qui tourne autour d'un axe fixe",
+    "back": "Un terme tangent si la vitesse angulaire change, un terme vers le centre dans tous les cas.",
+    "formula": "$\\vec{\\Gamma} = R\\ddot{\\theta}\\,\\vec{y}_1 - R\\dot{\\theta}^2\\,\\vec{x}_1$"
+  },
+  {
+    "id": "fc-sii-02-20",
+    "category": "Définition",
+    "front": "À quoi sert une roue intermédiaire dans un train d'engrenages ?",
+    "back": "Elle change le sens de rotation de la sortie et éloigne les axes. Elle ne change pas la valeur du rapport."
+  },
+  {
+    "id": "fc-sii-02-21",
+    "category": "Définition",
+    "front": "Liaison appui plan, linéaire rectiligne, ponctuelle",
+    "back": "Contact sur une surface, une ligne, un point. Elles ont $3$, $4$ et $5$ degrés de liberté."
+  },
+  {
+    "id": "fc-sii-02-22",
+    "category": "Piège Classique",
+    "front": "Pivot ou pivot glissant sur un schéma ?",
+    "back": "On regarde s'il y a des arrêts de chaque côté du palier. Avec arrêts : pivot, $1$ degré de liberté. Sans arrêts : pivot glissant, $2$ degrés."
+  },
+  {
+    "id": "fc-sii-02-23",
+    "category": "Formule Critique",
+    "front": "Rapport d'une roue et vis sans fin",
+    "back": "Le nombre de filets joue le rôle du nombre de dents. Grande réduction dans un petit volume.",
+    "formula": "$r = \\frac{Z_{\\text{vis}}}{Z_{\\text{roue}}}$"
+  },
+  {
+    "id": "fc-sii-02-24",
+    "category": "Formule Critique",
+    "front": "Vitesse d'une chaîne de solides en rotation",
+    "back": "Les vitesses angulaires s'ajoutent si chaque angle est mesuré par rapport au solide précédent.",
+    "formula": "$\\vec{\\Omega}(2/0) = \\vec{\\Omega}(2/1) + \\vec{\\Omega}(1/0)$"
+  },
+  {
+    "id": "fc-sii-02-25",
+    "category": "Formule Critique",
+    "front": "Conversions de vitesse de rotation",
+    "back": "À savoir faire sans calculatrice : $3000\\ \\text{tr}\\cdot\\text{min}^{-1}$ valent $314\\ \\text{rad}\\cdot\\text{s}^{-1}$.",
+    "formula": "$\\omega = \\frac{\\pi N}{30}$"
+  },
+  {
+    "id": "fc-sii-02-26",
+    "category": "Piège Classique",
+    "front": "Le point de contact d'une roue qui roule sans glisser",
+    "back": "Sa vitesse est nulle à cet instant, mais son accélération ne l'est pas. À l'instant suivant, c'est un autre point de la roue qui touche le sol."
   }
 ]

@@ -111,5 +111,80 @@
     "back": "Rectangle $b \\times h$ (hauteur $h$ dans le plan de flexion), puis disque de diamètre $d$.",
     "formula": "$I = \\frac{bh^3}{12}$ et $I = \\frac{\\pi d^4}{64}$",
     "tip": "Doubler $h$ multiplie $I$ par $8$."
+  },
+  {
+    "id": "fc-sii-03-16",
+    "category": "Méthode",
+    "front": "Tracer un diagramme de moment fléchissant",
+    "back": "On calcule d'abord les actions d'appui. On coupe à l'abscisse $x$, on garde un seul côté et on écrit les moments en $G(x)$. Une charge ponctuelle donne des droites, une charge répartie une parabole."
+  },
+  {
+    "id": "fc-sii-03-17",
+    "category": "Formule Critique",
+    "front": "Poutre sur deux appuis, charge $F$ à la distance $a$ de $A$",
+    "back": "Portée $L$, avec $b = L - a$.",
+    "formula": "$R_A = F\\,\\frac{b}{L}$, $R_B = F\\,\\frac{a}{L}$ et $|M_f|_{\\max} = \\frac{F\\,a\\,b}{L}$"
+  },
+  {
+    "id": "fc-sii-03-18",
+    "category": "Formule Critique",
+    "front": "Contrainte de flexion d'une section rectangulaire",
+    "back": "$h$ est la hauteur, parallèle à la force. Doubler $h$ divise la contrainte par $4$.",
+    "formula": "$\\sigma_{\\max} = \\frac{6\\,M_f}{b\\,h^2}$"
+  },
+  {
+    "id": "fc-sii-03-19",
+    "category": "Formule Critique",
+    "front": "Loi de Hooke",
+    "back": "Partie droite de l'essai de traction. $\\varepsilon$ est l'allongement relatif, sans unité.",
+    "formula": "$\\sigma = E\\,\\varepsilon$ avec $\\varepsilon = \\frac{\\Delta L}{L}$",
+    "tip": "Acier : $E \\approx 200\\ \\text{GPa}$. Aluminium : $E \\approx 70\\ \\text{GPa}$."
+  },
+  {
+    "id": "fc-sii-03-20",
+    "category": "Formule Critique",
+    "front": "Distance de freinage avec frottement sec",
+    "back": "Roues bloquées, sol horizontal. La masse n'intervient pas.",
+    "formula": "$d = \\frac{v^2}{2fg}$"
+  },
+  {
+    "id": "fc-sii-03-21",
+    "category": "Formule Critique",
+    "front": "Couple d'un frein à disque",
+    "back": "Deux faces frottantes, effort presseur $N$ sur chacune, rayon moyen $R$.",
+    "formula": "$C = 2\\,f\\,N\\,R$"
+  },
+  {
+    "id": "fc-sii-03-22",
+    "category": "Méthode",
+    "front": "Énergie ou dynamique : quelle méthode choisir ?",
+    "back": "Pour une vitesse ou une distance sans connaître le temps : théorème de l'énergie cinétique. Pour une accélération ou une action de liaison : principe fondamental de la dynamique."
+  },
+  {
+    "id": "fc-sii-03-23",
+    "category": "Formule Critique",
+    "front": "Couple moteur pendant une loi de vitesse",
+    "back": "Trois phases, avec un couple résistant $C_r$ constant.",
+    "formula": "Accélération : $C_r + J\\dot{\\omega}$. Palier : $C_r$. Freinage : $C_r - J|\\dot{\\omega}|$"
+  },
+  {
+    "id": "fc-sii-03-24",
+    "category": "Définition",
+    "front": "Arc-boutement, adhérence : que dit le cône de frottement ?",
+    "back": "Il y a équilibre tant que l'action de contact reste dans le cône de demi-angle $\\varphi$, quelle que soit sa valeur.",
+    "formula": "$\\tan\\varphi = f$"
+  },
+  {
+    "id": "fc-sii-03-25",
+    "category": "Méthode",
+    "front": "Quelle équation écrire pour éviter les inconnues de liaison ?",
+    "back": "On projette sur la direction où la liaison laisse un mouvement libre : l'action transmise y est nulle. Glissière : la résultante sur l'axe. Pivot : le moment sur l'axe."
+  },
+  {
+    "id": "fc-sii-03-26",
+    "category": "Formule Critique",
+    "front": "Ramener une masse en translation sur un arbre",
+    "back": "Tambour ou pignon de rayon $R$, sans réducteur, puis avec un réducteur de rapport $r$.",
+    "formula": "$J_{\\text{eq}} = mR^2$ puis $J_{\\text{eq}} = mR^2r^2$"
   }
 ]

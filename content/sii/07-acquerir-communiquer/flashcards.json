@@ -102,5 +102,77 @@
     "category": "Définition",
     "front": "Rôle du masque de sous-réseau",
     "back": "Il sépare l'adresse IP en une partie réseau et une partie machine. Un ET logique avec l'adresse donne l'adresse du réseau."
+  },
+  {
+    "id": "fc-sii-07-16",
+    "category": "Méthode",
+    "front": "Lire une trame série",
+    "back": "Repos à $1$, start à $0$, puis les données en commençant par le bit de poids faible, parité, stop à $1$. On retourne l'ordre des bits avant de convertir."
+  },
+  {
+    "id": "fc-sii-07-17",
+    "category": "Méthode",
+    "front": "Trouver le sens de rotation d'un codeur à deux voies",
+    "back": "On regarde l'état de $B$ au front montant de $A$. $B = 0$ : un sens. $B = 1$ : l'autre sens."
+  },
+  {
+    "id": "fc-sii-07-18",
+    "category": "Formule Critique",
+    "front": "Atténuation d'un filtre passe-bas d'ordre $n$",
+    "back": "Loin de la coupure, valeur asymptotique.",
+    "formula": "$G_{\\text{dB}} \\approx -20\\,n\\log\\frac{f}{f_c}$"
+  },
+  {
+    "id": "fc-sii-07-19",
+    "category": "Méthode",
+    "front": "Deux machines sont-elles dans le même réseau ?",
+    "back": "On fait un ET bit à bit entre chaque adresse et le masque. Résultats identiques : même réseau. Masque `255.255.255.0` : on compare les trois premiers octets."
+  },
+  {
+    "id": "fc-sii-07-20",
+    "category": "Formule Critique",
+    "front": "Nombre d'adresses dans un réseau",
+    "back": "$n$ est le nombre de bits à $0$ dans le masque. On retire l'adresse du réseau et celle de diffusion.",
+    "formula": "$2^n - 2$ machines",
+    "tip": "Masque `255.255.255.192` : $6$ bits à $0$, donc $62$ machines."
+  },
+  {
+    "id": "fc-sii-07-21",
+    "category": "Piège Classique",
+    "front": "Dépassement en complément à deux",
+    "back": "Sur $8$ bits, $127 + 1$ donne $-128$. Si deux nombres positifs donnent un négatif, il y a eu dépassement."
+  },
+  {
+    "id": "fc-sii-07-22",
+    "category": "Formule Critique",
+    "front": "Débit d'un signal numérisé",
+    "back": "Fréquence d'échantillonnage, nombre de bits, nombre de voies.",
+    "formula": "$D = f_e \\times n \\times \\text{voies}$"
+  },
+  {
+    "id": "fc-sii-07-23",
+    "category": "Méthode",
+    "front": "Adapter un capteur à un convertisseur",
+    "back": "On amplifie le signal pour utiliser toute la plage du convertisseur. Sinon, une partie des $2^n$ valeurs est perdue et la résolution est moins bonne."
+  },
+  {
+    "id": "fc-sii-07-24",
+    "category": "Méthode",
+    "front": "Retrouver une grandeur à partir du nombre $N$",
+    "back": "On passe par la tension, puis par la loi du capteur, sans oublier la tension à vide.",
+    "formula": "$u = N\\,q$ puis $x = \\frac{u - u_0}{S}$"
+  },
+  {
+    "id": "fc-sii-07-25",
+    "category": "Définition",
+    "front": "Mot de deux octets : poids fort et poids faible",
+    "back": "Poids fort en premier : `01 F4` vaut $1 \\times 256 + 244 = 500$. Dans l'autre ordre, on lirait $62\\,465$.",
+    "tip": "L'ordre est donné par la documentation du capteur."
+  },
+  {
+    "id": "fc-sii-07-26",
+    "category": "Piège Classique",
+    "front": "Peut-on corriger un repliement après l'échantillonnage ?",
+    "back": "Non. Les échantillons d'un signal à $900\\ \\text{Hz}$ et d'un signal à $100\\ \\text{Hz}$ sont les mêmes : l'information est perdue. Le filtre se place avant."
   }
 ]

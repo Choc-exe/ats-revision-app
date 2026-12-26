@@ -15,7 +15,7 @@
       "2. On initialise ensuite le maximum provisoire avec le premier élément réel du tableau : `val_max = tab[0]`.",
       "3. On compare ensuite `val_max` aux éléments suivants `for i in range(1, len(tab)):`."
     ],
-    "keyFormula": "assert len(tab) > 0 ; val_max = tab[0]",
+    "keyFormula": "```python\nassert len(tab) > 0\nval_max = tab[0]\n```",
     "trap": "Initialiser `val_max = 0` (réponse [[A]]) est une erreur très fréquente : si tous les éléments du tableau sont strictement négatifs, la fonction renverra `0`, une valeur qui n'appartient même pas au tableau !"
   },
   {
@@ -34,13 +34,13 @@
       "2. `M[0]` est la première ligne `[1, 2, 3]`, qui contient $3$ éléments (les $3$ colonnes), donc `len(M[0])` vaut $3$.",
       "3. Comme l'indexation commence à $0$, `M[2]` désigne la 3e ligne `[7, 8, 9]`, et `M[2][1]` désigne le 2e élément de cette ligne, soit `8`."
     ],
-    "keyFormula": "Nombre de lignes = len(M) ; Nombre de colonnes = len(M[0]) ; Élément (ligne i, col j) = M[i][j]",
+    "keyFormula": "Lignes : `len(M)`. Colonnes : `len(M[0])`. Élément de la ligne `i` et de la colonne `j` : `M[i][j]`.",
     "trap": "La réponse [[C]] oublie que les indices débutent à $0$ en Python (elle lit la 2e ligne et la 1re ou 2e colonne). La réponse [[A]] inverse lignes et colonnes."
   },
   {
     "id": "qcm-info-01-03",
     "difficulty": "Type Concours",
-    "question": "Un étudiant écrit la fonction suivante en pensant renverser un tableau `tab` de taille $n$ :\n`for i in range(0, len(tab)):`\n`    temp = tab[i]`\n`    tab[i] = tab[len(tab) - 1 - i]`\n`    tab[len(tab) - 1 - i] = temp`\nQuel est le contenu final de `tab` si l'on appelle cette fonction sur `tab = [10, 20, 30, 40]` ?",
+    "question": "Un étudiant écrit la fonction suivante en pensant renverser un tableau `tab` de taille $n$ :\n```python\nfor i in range(0, len(tab)):\n    temp = tab[i]\n    tab[i] = tab[len(tab) - 1 - i]\n    tab[len(tab) - 1 - i] = temp\n```\nQue contient `tab` à la fin, si l'on part de `tab = [10, 20, 30, 40]` ?",
     "options": [
       "`[40, 30, 20, 10]`",
       "`[10, 20, 30, 40]` (le tableau est resté inchangé)",
@@ -53,7 +53,7 @@
       "2. Mais comme la boucle `range(0, len(tab))` continue pour $i = 2$ et $i = 3$, elle ré-échange $30 \\leftrightarrow 20$ puis $40 \\leftrightarrow 10$.",
       "3. À la fin de la boucle, chaque paire symétrique a été échangée deux fois : le tableau est revenu à son état initial `[10, 20, 30, 40]`."
     ],
-    "keyFormula": "Pour renverser un tableau en place, la boucle doit s'arrêter à la moitié : for i in range(0, len(tab) // 2):",
+    "keyFormula": "```python\nfor i in range(0, len(tab) // 2):\n```",
     "trap": "C'est l'erreur numéro 1 dans l'algorithme de renversement (ou de miroir d'image 2D) : parcourir tout le tableau au lieu de s'arrêter à `len(tab) // 2`."
   },
   {
@@ -92,54 +92,9 @@
     "trap": "La réponse [[B]] ($0{,}8\\text{ s}$) suppose à tort une proportionnalité linéaire ($2 \\times t_1$), qui correspond au parcours simple d'un tableau (somme, recherche du maximum) et non à un tri par sélection."
   },
   {
-    "id": "qcm-info-01-06",
-    "difficulty": "Application directe",
-    "question": "Que vaut `17 // 5` et `17 % 5` ?",
-    "options": [
-      "`3` et `2`",
-      "`3.4` et `2`",
-      "`2` et `3`",
-      "`3` et `0.4`"
-    ],
-    "correct": 0,
-    "steps": [
-      "$17 = 3 \\times 5 + 2$ : le quotient entier vaut $3$, le reste vaut $2$."
-    ]
-  },
-  {
-    "id": "qcm-info-01-07",
-    "difficulty": "Application directe",
-    "question": "Combien de fois le corps de `for i in range(2, 9):` est-il exécuté ?",
-    "options": [
-      "$7$ fois",
-      "$8$ fois",
-      "$9$ fois",
-      "$6$ fois"
-    ],
-    "correct": 0,
-    "steps": [
-      "`i` prend les valeurs $2, 3, \\dots, 8$ : la borne d'arrêt est exclue. Il y a $9 - 2 = 7$ valeurs."
-    ]
-  },
-  {
-    "id": "qcm-info-01-08",
-    "difficulty": "Application directe",
-    "question": "Le tableau `tab` a $n$ éléments. Quel est l'indice du dernier ?",
-    "options": [
-      "$n - 1$",
-      "$n$",
-      "$n + 1$",
-      "$1$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Les indices commencent à $0$. `tab[n]` provoque une erreur `IndexError`."
-    ]
-  },
-  {
     "id": "qcm-info-01-09",
     "difficulty": "Calculatoire",
-    "question": "Que vaut `s` à la fin ?\n`s = 0`\n`for i in range(1, 5):`\n`    s = s + i * i`",
+    "question": "Que vaut `s` à la fin ?\n```python\ns = 0\nfor i in range(1, 5):\n    s = s + i * i\n```",
     "options": [
       "$30$",
       "$55$",
@@ -226,5 +181,375 @@
     "steps": [
       "`and` s'arrête dès que le premier test est faux. On teste donc l'indice avant de s'en servir. En Python, `tab[-1]` ne donne pas d'erreur mais lit le dernier élément."
     ]
+  },
+  {
+    "id": "qcm-info-01-15",
+    "difficulty": "Calculatoire",
+    "question": "Qu'affiche ce programme ?\n```python\na = 84\nb = 30\nn = 0\nwhile b != 0:\n    r = a % b\n    a = b\n    b = r\n    n = n + 1\nprint(a, n)\n```",
+    "options": [
+      "`6 4`",
+      "`0 3`",
+      "`6 3`",
+      "`24 2`"
+    ],
+    "correct": 2,
+    "steps": [
+      "Restes successifs : $84 = 2 \\times 30 + 24$, $30 = 1 \\times 24 + 6$, $24 = 4 \\times 6 + 0$.",
+      "Trois tours : $(84, 30) \\to (30, 24) \\to (24, 6) \\to (6, 0)$. `a` contient alors le PGCD de $84$ et $30$."
+    ],
+    "trap": "La réponse [[A]] compte aussi le test final, qui ne fait pas de tour de plus."
+  },
+  {
+    "id": "qcm-info-01-16",
+    "difficulty": "Type Concours",
+    "question": "Cette fonction provoque l'erreur ci-dessous quand `x` n'est pas dans le tableau. Que faut-il changer ?\n```python\ndef rechercher(tab, x):\n    i = 0\n    while tab[i] != x and i < len(tab):\n        i = i + 1\n    return i\n``````console\n>>> rechercher([4, 7, 9], 5)\nIndexError: list index out of range\n```",
+    "options": [
+      "Remplacer `i < len(tab)` par `i <= len(tab)`",
+      "Échanger les deux conditions du `while`",
+      "Remplacer `and` par `or`",
+      "Commencer à `i = 1`"
+    ],
+    "correct": 1,
+    "steps": [
+      "À `i = 3`, `tab[3]` est lu avant de tester `i < len(tab)`.",
+      "`and` est paresseux : avec `i < len(tab) and tab[i] != x`, `tab[3]` n'est pas lu quand `i` vaut $3$."
+    ],
+    "trap": "La réponse [[A]] garde l'erreur et autorise un indice de plus. La réponse [[C]] continue tant que l'une des deux conditions est vraie : c'est pire."
+  },
+  {
+    "id": "qcm-info-01-17",
+    "difficulty": "Type Concours",
+    "question": "Que renvoie `mystere([3, 3, 5, 5, 5, 2])` ?\n```python\ndef mystere(tab):\n    n = 1\n    record = 1\n    for i in range(1, len(tab)):\n        if tab[i] == tab[i - 1]:\n            n = n + 1\n        else:\n            n = 1\n        if n > record:\n            record = n\n    return record\n```",
+    "options": [
+      "$3$",
+      "$5$",
+      "$2$",
+      "$1$"
+    ],
+    "correct": 0,
+    "steps": [
+      "`n` compte les valeurs égales qui se suivent et repart à $1$ à chaque changement.",
+      "`record` garde la plus grande série : ici `5, 5, 5`, soit $3$."
+    ],
+    "trap": "La réponse [[B]] est la valeur la plus répétée, pas la longueur de la série. La réponse [[D]] est `n` à la fin, pas `record`."
+  },
+  {
+    "id": "qcm-info-01-18",
+    "difficulty": "Calculatoire",
+    "question": "On applique le tri par insertion à `[5, 2, 4, 1, 3]`. Que contient `tab` après le tour `i = 2` ?\n```python\nfor i in range(1, len(tab)):\n    cle = tab[i]\n    j = i - 1\n    while j >= 0 and tab[j] > cle:\n        tab[j + 1] = tab[j]\n        j = j - 1\n    tab[j + 1] = cle\n```",
+    "options": [
+      "`[1, 2, 4, 5, 3]`",
+      "`[2, 5, 4, 1, 3]`",
+      "`[1, 2, 5, 4, 3]`",
+      "`[2, 4, 5, 1, 3]`"
+    ],
+    "correct": 3,
+    "steps": [
+      "`i = 1` : on insère $2$ devant $5$ : `[2, 5, 4, 1, 3]`.",
+      "`i = 2` : on insère $4$ entre $2$ et $5$ : `[2, 4, 5, 1, 3]`. Les trois premières cases sont triées entre elles, pas définitives."
+    ],
+    "trap": "La réponse [[A]] est l'état après `i = 3`. La réponse [[C]] est ce que donne le tri par sélection après deux tours."
+  },
+  {
+    "id": "qcm-info-01-19",
+    "difficulty": "Calculatoire",
+    "question": "Combien de fois l'instruction `c = c + 1` est-elle exécutée ?\n```python\nc = 0\nfor i in range(0, 6):\n    for j in range(i, 6):\n        c = c + 1\n```",
+    "options": [
+      "$36$",
+      "$15$",
+      "$21$",
+      "$30$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Pour `i` fixé, `j` va de `i` à $5$ : $6 - i$ tours.",
+      "$6 + 5 + 4 + 3 + 2 + 1 = 21$."
+    ],
+    "keyFormula": "$$\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$$",
+    "trap": "La réponse [[B]] correspond à `range(i + 1, 6)`, sans le cas `j = i`."
+  },
+  {
+    "id": "qcm-info-01-20",
+    "difficulty": "Type Concours",
+    "question": "Qu'affiche ce programme ?\n```python\nligne = []\nfor j in range(0, 2):\n    ligne.append(0)\nM = []\nfor i in range(0, 3):\n    M.append(ligne)\nM[0][0] = 1\nprint(M)\n```",
+    "options": [
+      "`[[1, 0], [0, 0], [0, 0]]`",
+      "`[[1, 0], [1, 0], [1, 0]]`",
+      "`[[1, 0, 0], [0, 0, 0]]`",
+      "`[[1, 1], [0, 0], [0, 0]]`"
+    ],
+    "correct": 1,
+    "steps": [
+      "`M` contient trois fois la même liste `ligne`, pas trois copies.",
+      "Modifier `M[0][0]` modifie donc les trois lignes. Il faut créer `ligne` à l'intérieur de la boucle sur `i`."
+    ]
+  },
+  {
+    "id": "qcm-info-01-21",
+    "difficulty": "Type Concours",
+    "question": "Que renvoie `rechercher([4, 7, 9], 9)` ?\n```python\ndef rechercher(tab, x):\n    for i in range(0, len(tab)):\n        if tab[i] == x:\n            return i\n        else:\n            return -1\n```",
+    "options": [
+      "$-1$",
+      "$2$",
+      "$0$",
+      "`None`"
+    ],
+    "correct": 0,
+    "steps": [
+      "Au premier tour, `tab[0]` vaut $4 \\neq 9$ : le `else` renvoie $-1$ et la fonction s'arrête.",
+      "Le `return -1` doit être après la boucle, au même niveau que le `for`."
+    ],
+    "trap": "La réponse [[B]] est ce que renverrait la fonction corrigée."
+  },
+  {
+    "id": "qcm-info-01-22",
+    "difficulty": "Type Concours",
+    "question": "Quel effet ce programme a-t-il sur l'image `img` ($n$ lignes, $p$ colonnes) ?\n```python\nfor i in range(0, n):\n    for j in range(0, p // 2):\n        t = img[i][j]\n        img[i][j] = img[i][p - 1 - j]\n        img[i][p - 1 - j] = t\n```",
+    "options": [
+      "Elle échange le haut et le bas",
+      "Elle tourne de $180^\\circ$",
+      "Elle ne change pas",
+      "Elle échange la gauche et la droite"
+    ],
+    "correct": 3,
+    "steps": [
+      "L'indice de ligne `i` ne change pas : les pixels bougent sur leur ligne.",
+      "La colonne `j` est échangée avec la colonne `p - 1 - j` : c'est un miroir d'axe vertical."
+    ],
+    "trap": "La réponse [[C]] serait juste si `j` allait jusqu'à `p` : chaque échange serait fait deux fois."
+  },
+  {
+    "id": "qcm-info-01-23",
+    "difficulty": "Calculatoire",
+    "question": "Le fichier `mesures.csv` contient la seule ligne `1.5;2.5`. Qu'affiche ce programme ?\n```python\nimport csv\nfichier = open(\"mesures.csv\")\nfor ligne in csv.reader(fichier, delimiter=\";\"):\n    print(ligne[0] + ligne[1])\n```",
+    "options": [
+      "`4.0`",
+      "`1.5;2.5`",
+      "`1.52.5`",
+      "`TypeError`"
+    ],
+    "correct": 2,
+    "steps": [
+      "Le module `csv` donne des textes : `+` les met bout à bout.",
+      "Pour les ajouter : `float(ligne[0]) + float(ligne[1])`, qui donne `4.0`."
+    ]
+  },
+  {
+    "id": "qcm-info-01-24",
+    "difficulty": "Calculatoire",
+    "question": "Quelle instruction parcourt les indices d'un tableau de $5$ éléments du dernier au premier ?",
+    "options": [
+      "`range(5, 0, -1)`",
+      "`range(4, -1, -1)`",
+      "`range(4, 0, -1)`",
+      "`range(5, -1, -1)`"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les indices vont de $4$ à $0$. La borne de fin n'est jamais atteinte : il faut donc écrire $-1$."
+    ],
+    "trap": "La réponse [[A]] donne $5, 4, 3, 2, 1$ : l'indice $5$ n'existe pas. La réponse [[C]] oublie l'indice $0$."
+  },
+  {
+    "id": "qcm-info-01-25",
+    "difficulty": "Calculatoire",
+    "question": "Quel appel affiche l'erreur ci-dessous ?\n```python\ndef moyenne(tab, debut, fin):\n    assert 0 <= debut < fin <= len(tab)\n    s = 0\n    for i in range(debut, fin):\n        s = s + tab[i]\n    return s / (fin - debut)\n``````console\nAssertionError\n>>> \n```",
+    "options": [
+      "`moyenne([4, 6, 8], 2, 2)`",
+      "`moyenne([4, 6, 8], 0, 3)`",
+      "`moyenne([4, 6, 8], 2, 3)`",
+      "`moyenne([4, 6, 8], 0, 1)`"
+    ],
+    "correct": 0,
+    "steps": [
+      "`debut < fin` est faux quand les deux valent $2$ : la portion est vide.",
+      "Sans ce test, le programme diviserait par zéro. `fin` peut valoir `len(tab)`, car `range` s'arrête avant."
+    ]
+  },
+  {
+    "id": "qcm-info-01-26",
+    "difficulty": "Calculatoire",
+    "question": "Qu'affiche cette instruction ?\n```python\nprint(7 / 2, 7 // 2, 6 / 2, 7 % 2)\n```",
+    "options": [
+      "`3.5 3 3 1`",
+      "`3 3 3 1`",
+      "`3.5 3.5 3.0 0.5`",
+      "`3.5 3 3.0 1`"
+    ],
+    "correct": 3,
+    "steps": [
+      "`/` donne toujours un `float`, même si la division tombe juste : `6 / 2` vaut `3.0`.",
+      "`//` donne le quotient entier, `%` le reste."
+    ],
+    "trap": "La réponse [[A]] est importante : `tab[6 / 2]` provoque une erreur, car un indice doit être un `int`. On écrit `tab[6 // 2]`."
+  },
+  {
+    "id": "qcm-info-01-27",
+    "difficulty": "Calculatoire",
+    "question": "Que contient `tab` après ce passage ?\n```python\ntab = [5, 1, 4, 2]\nfor i in range(0, len(tab) - 1):\n    if tab[i] > tab[i + 1]:\n        t = tab[i]\n        tab[i] = tab[i + 1]\n        tab[i + 1] = t\n```",
+    "options": [
+      "`[1, 2, 4, 5]`",
+      "`[1, 5, 2, 4]`",
+      "`[1, 4, 2, 5]`",
+      "`[1, 5, 4, 2]`"
+    ],
+    "correct": 2,
+    "steps": [
+      "$5$ est échangé avec $1$, puis avec $4$, puis avec $2$ : il avance jusqu'à la fin.",
+      "Un passage place seulement le maximum. Il faut $n - 1$ passages pour trier : c'est le tri à bulles."
+    ],
+    "trap": "La réponse [[D]] s'arrête au premier échange."
+  },
+  {
+    "id": "qcm-info-01-28",
+    "difficulty": "Type Concours",
+    "question": "Un programme de tri a été chronométré. Quelle durée prévois-tu pour $n = 16\\,000$ ?\n```console\n     n    duree (s)\n  1000      0.05\n  2000      0.20\n  4000      0.80\n```",
+    "options": [
+      "$3{,}2\\ \\text{s}$",
+      "$12{,}8\\ \\text{s}$",
+      "$6{,}4\\ \\text{s}$",
+      "$1{,}6\\ \\text{s}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Quand $n$ double, la durée est multipliée par $4$ : elle varie comme $n^2$.",
+      "De $4000$ à $16\\,000$, $n$ est multiplié par $4$, donc la durée par $16$ : $0{,}80 \\times 16 = 12{,}8\\ \\text{s}$."
+    ],
+    "keyFormula": "$$T(n) \\approx k\\,n^2$$",
+    "trap": "La réponse [[A]] oublie une étape : c'est la durée pour $n = 8000$."
+  },
+  {
+    "id": "qcm-info-01-29",
+    "difficulty": "Type Concours",
+    "question": "Que vaut la somme des éléments de `h` à la fin, pour une image de $20$ lignes et $30$ colonnes ?\n```python\nh = []\nfor k in range(0, 256):\n    h.append(0)\nfor i in range(0, len(img)):\n    for j in range(0, len(img[0])):\n        g = img[i][j]\n        h[g] = h[g] + 1\n```",
+    "options": [
+      "$600$",
+      "$256$",
+      "Cela dépend des niveaux de gris",
+      "$50$"
+    ],
+    "correct": 0,
+    "steps": [
+      "`h[g]` compte les pixels de niveau `g` : c'est l'histogramme de l'image.",
+      "Chaque pixel ajoute $1$ à une seule case : le total est le nombre de pixels, $20 \\times 30 = 600$."
+    ],
+    "trap": "La réponse [[C]] est vraie pour chaque case, pas pour leur somme."
+  },
+  {
+    "id": "qcm-info-01-30",
+    "difficulty": "Calculatoire",
+    "question": "Que renvoie `convertir(13)` ?\n```python\ndef convertir(n):\n    chiffres = []\n    while n > 0:\n        chiffres.append(n % 2)\n        n = n // 2\n    return chiffres\n```",
+    "options": [
+      "`[1, 1, 0, 1]`",
+      "`[1, 3, 6, 13]`",
+      "`[1, 0, 1]`",
+      "`[1, 0, 1, 1]`"
+    ],
+    "correct": 3,
+    "steps": [
+      "$13 \\to 1$, $6 \\to 0$, $3 \\to 1$, $1 \\to 1$, puis `n` vaut $0$.",
+      "Les bits sortent du poids faible au poids fort. Il faut lire le tableau à l'envers : $1101_2 = 13$."
+    ],
+    "trap": "La réponse [[A]] est l'écriture binaire dans le sens habituel."
+  },
+  {
+    "id": "qcm-info-01-31",
+    "difficulty": "Type Concours",
+    "question": "Qu'affiche ce programme, si `trier` trie le tableau sur place et n'a pas de `return` ?\n```python\ntab = [3, 1, 2]\ntab = trier(tab)\nprint(tab)\n```",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[3, 1, 2]`",
+      "`None`",
+      "`[]`"
+    ],
+    "correct": 2,
+    "steps": [
+      "Une fonction sans `return` renvoie `None`. L'affectation remplace le tableau trié par `None`.",
+      "Il faut appeler `trier(tab)` sans affectation."
+    ],
+    "trap": "La réponse [[A]] est le contenu du tableau juste avant l'affectation."
+  },
+  {
+    "id": "qcm-info-01-32",
+    "difficulty": "Type Concours",
+    "question": "Qu'affiche ce programme ?\n```python\ndef modifier(x, tab):\n    x = x + 1\n    tab[0] = tab[0] + 1\n\na = 5\nt = [5]\nmodifier(a, t)\nprint(a, t[0])\n```",
+    "options": [
+      "`6 6`",
+      "`5 6`",
+      "`5 5`",
+      "`6 5`"
+    ],
+    "correct": 1,
+    "steps": [
+      "`x` est une variable locale : lui donner une nouvelle valeur ne change pas `a`.",
+      "`tab` et `t` désignent la même liste : modifier une de ses cases se voit à l'extérieur."
+    ]
+  },
+  {
+    "id": "qcm-info-01-33",
+    "difficulty": "Type Concours",
+    "question": "Combien de valeurs `lisse` contient-il si `mesures` en a $100$, et que vaut son premier élément pour `mesures = [2, 4, 9, ...]` ?\n```python\nlisse = []\nfor i in range(0, len(mesures) - 2):\n    s = 0\n    for k in range(0, 3):\n        s = s + mesures[i + k]\n    lisse.append(s / 3)\n```",
+    "options": [
+      "$98$ valeurs, la première vaut $5$",
+      "$100$ valeurs, la première vaut $5$",
+      "$98$ valeurs, la première vaut $3$",
+      "$97$ valeurs, la première vaut $15$"
+    ],
+    "correct": 0,
+    "steps": [
+      "`i` va de $0$ à $97$ : $98$ tours. La dernière fenêtre utilise les indices $97$, $98$ et $99$.",
+      "Première moyenne : $\\frac{2 + 4 + 9}{3} = 5$."
+    ],
+    "trap": "C'est une moyenne glissante : elle réduit le bruit, mais fait perdre des points aux extrémités."
+  },
+  {
+    "id": "qcm-info-01-34",
+    "difficulty": "Type Concours",
+    "question": "Quel test permet d'éviter l'erreur affichée, sans changer le résultat dans les autres cas ?\n```python\nn = 0\ns = 0\nif s / n > 10:\n    print(\"trop grand\")\n``````console\nZeroDivisionError: division by zero\n>>> \n```",
+    "options": [
+      "`if s / n > 10 and n > 0:`",
+      "`if n > 0 or s / n > 10:`",
+      "`if s / (n + 1) > 10:`",
+      "`if n > 0 and s / n > 10:`"
+    ],
+    "correct": 3,
+    "steps": [
+      "`and` est évalué de gauche à droite et s'arrête dès qu'une condition est fausse.",
+      "Si `n` vaut $0$, `s / n` n'est pas calculé."
+    ],
+    "trap": "La réponse [[A]] calcule la division avant le test. La réponse [[B]] affiche le message dès que `n > 0`. La réponse [[C]] change la moyenne."
+  },
+  {
+    "id": "qcm-info-01-35",
+    "difficulty": "Type Concours",
+    "question": "Que contient `T` si `M = [[1, 2, 3], [4, 5, 6]]` ?\n```python\nT = []\nfor j in range(0, len(M[0])):\n    ligne = []\n    for i in range(0, len(M)):\n        ligne.append(M[i][j])\n    T.append(ligne)\n```",
+    "options": [
+      "`[[1, 2, 3], [4, 5, 6]]`",
+      "`[[4, 1], [5, 2], [6, 3]]`",
+      "`[[1, 4], [2, 5], [3, 6]]`",
+      "`[[1, 4, 2], [5, 3, 6]]`"
+    ],
+    "correct": 2,
+    "steps": [
+      "La boucle extérieure parcourt les colonnes de `M` : chaque colonne devient une ligne de `T`.",
+      "C'est la transposée : $2 \\times 3$ devient $3 \\times 2$."
+    ]
+  },
+  {
+    "id": "qcm-info-01-36",
+    "difficulty": "Type Concours",
+    "question": "Cette fonction doit renvoyer les deux plus grandes valeurs d'un tableau. Que renvoie-t-elle pour `[9, 4, 7]` ?\n```python\ndef deux_max(tab):\n    m1 = tab[0]\n    m2 = tab[0]\n    for i in range(1, len(tab)):\n        if tab[i] > m1:\n            m2 = m1\n            m1 = tab[i]\n        elif tab[i] > m2:\n            m2 = tab[i]\n    return m1, m2\n```",
+    "options": [
+      "`(9, 7)`",
+      "`(9, 9)`",
+      "`(9, 4)`",
+      "`(7, 9)`"
+    ],
+    "correct": 1,
+    "steps": [
+      "`m2` part de $9$, le maximum : aucune valeur ne peut plus le dépasser.",
+      "Il faut initialiser `m1` et `m2` avec les deux premiers éléments, rangés dans le bon ordre."
+    ],
+    "trap": "La réponse [[A]] est le résultat voulu. Un test avec le maximum en première position révèle l'erreur."
   }
 ]

@@ -86,21 +86,6 @@
     ]
   },
   {
-    "id": "qcm-sii-07-06",
-    "difficulty": "Application directe",
-    "question": "Que vaut $1101_2$ en décimal ?",
-    "options": [
-      "$13$",
-      "$11$",
-      "$14$",
-      "$26$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$8 + 4 + 0 + 1 = 13$."
-    ]
-  },
-  {
     "id": "qcm-sii-07-07",
     "difficulty": "Calculatoire",
     "question": "Que vaut $2\\text{F}_{16}$ en décimal ?",
@@ -192,5 +177,317 @@
     "steps": [
       "Un filtre d'ordre $n$ perd $20n$ dB par décade. $20n \\ge 40$ donne $n = 2$."
     ]
+  },
+  {
+    "id": "qcm-sii-07-13",
+    "difficulty": "Calculatoire",
+    "question": "Ce capteur délivre $3{,}4\\ \\text{V}$. Quelle est la pression ?",
+    "image": {
+      "src": "/images/sii/qcm/07-capteur.svg",
+      "alt": "Caractéristique d'un capteur : droite de 1 V à 0 bar jusqu'à 5 V à 10 bar.",
+      "width": 353,
+      "height": 227
+    },
+    "options": [
+      "$6{,}0\\ \\text{bar}$",
+      "$6{,}8\\ \\text{bar}$",
+      "$8{,}5\\ \\text{bar}$",
+      "$5{,}0\\ \\text{bar}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Loi affine : $u = 1 + 0{,}40\\,P$. Sensibilité : $\\frac{5 - 1}{10} = 0{,}40\\ \\text{V}\\cdot\\text{bar}^{-1}$.",
+      "$P = \\frac{3{,}4 - 1}{0{,}40} = 6{,}0\\ \\text{bar}$."
+    ],
+    "keyFormula": "$$P = \\frac{u - u_0}{S}$$",
+    "trap": "La réponse [[C]] oublie la tension à vide de $1\\ \\text{V}$. La réponse [[B]] suppose que $5\\ \\text{V}$ correspondent à $10\\ \\text{bar}$ en partant de zéro."
+  },
+  {
+    "id": "qcm-sii-07-14",
+    "difficulty": "Type Concours",
+    "question": "Un capteur comme celui-ci est relié à un convertisseur $0$ – $5\\ \\text{V}$ de $10$ bits. Quelle est la plus petite variation de pression visible ?",
+    "image": {
+      "src": "/images/sii/qcm/07-capteur.svg",
+      "alt": "Caractéristique d'un capteur : droite de 1 V à 0 bar jusqu'à 5 V à 10 bar.",
+      "width": 353,
+      "height": 227
+    },
+    "options": [
+      "$0{,}0098\\ \\text{bar}$",
+      "$0{,}0049\\ \\text{bar}$",
+      "$0{,}12\\ \\text{bar}$",
+      "$0{,}012\\ \\text{bar}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Quantum : $q = \\frac{5}{1024} = 4{,}9\\ \\text{mV}$.",
+      "Sensibilité $0{,}40\\ \\text{V}\\cdot\\text{bar}^{-1}$ : $\\frac{0{,}0049}{0{,}40} = 0{,}012\\ \\text{bar}$."
+    ],
+    "keyFormula": "$$\\Delta P = \\frac{q}{S}$$",
+    "trap": "La réponse [[A]] divise $10\\ \\text{bar}$ par $1024$ : le capteur n'utilise que $4\\ \\text{V}$ sur les $5$ du convertisseur."
+  },
+  {
+    "id": "qcm-sii-07-15",
+    "difficulty": "Type Concours",
+    "question": "Un compteur ajoute $1$ à chaque front quand $A$ est en avance sur $B$, et retire $1$ dans l'autre sens. Tous les fronts des deux voies sont comptés. Que vaut-il à la fin, s'il partait de $0$ ?",
+    "image": {
+      "src": "/images/sii/qcm/07-quadrature.svg",
+      "alt": "Signaux A et B d'un codeur. A change à 1, 3, 5, 7, 8,5, 10,5, 12,5 et 14,5 ms. B change à 2, 4, 6, 9,5, 11,5 et 13,5 ms.",
+      "width": 334,
+      "height": 172
+    },
+    "options": [
+      "$14$",
+      "$7$",
+      "$0$",
+      "$-1$"
+    ],
+    "correct": 2,
+    "steps": [
+      "De $1$ à $7\\ \\text{ms}$, $A$ est en avance : $7$ fronts, le compteur monte à $7$.",
+      "À $8{,}5\\ \\text{ms}$, $A$ monte alors que $B$ vaut déjà $1$ : le sens a changé. Les $7$ fronts suivants ramènent le compteur à $0$."
+    ],
+    "trap": "La réponse [[A]] compte les fronts sans regarder le sens : une seule voie ne permettrait pas de le connaître."
+  },
+  {
+    "id": "qcm-sii-07-16",
+    "difficulty": "Type Concours",
+    "question": "Dans cette trame, le bit de poids faible $b_0$ est envoyé en premier. Quel octet est transmis ?",
+    "image": {
+      "src": "/images/sii/qcm/07-trame.svg",
+      "alt": "Trame série : repos à 1, bit de start à 0, puis b0 = 1, b1 = 0, b2 = 1, b3 = 1, b4 = 0, b5 = 0, b6 = 1, b7 = 0, bit de parité à 0, bit de stop à 1.",
+      "width": 371,
+      "height": 117
+    },
+    "options": [
+      "$\\text{B}2_{16}$",
+      "$4\\text{D}_{16}$",
+      "$9\\text{A}_{16}$",
+      "$59_{16}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "On relève $b_0$ à $b_7$ : $1, 0, 1, 1, 0, 0, 1, 0$.",
+      "On les range de $b_7$ à $b_0$ : $0100\\,1101$. Par groupes de $4$ : $4$ et D."
+    ],
+    "trap": "La réponse [[A]] lit les bits dans l'ordre d'arrivée, sans les retourner."
+  },
+  {
+    "id": "qcm-sii-07-17",
+    "difficulty": "Intermédiaire",
+    "question": "Un parasite inverse le bit $b_4$ pendant la transmission de cette trame, qui utilise une parité paire. Que voit le récepteur ?",
+    "image": {
+      "src": "/images/sii/qcm/07-trame.svg",
+      "alt": "Trame série : repos à 1, bit de start à 0, puis b0 = 1, b1 = 0, b2 = 1, b3 = 1, b4 = 0, b5 = 0, b6 = 1, b7 = 0, bit de parité à 0, bit de stop à 1.",
+      "width": 371,
+      "height": 117
+    },
+    "options": [
+      "Une erreur de parité, sans savoir quel bit est faux",
+      "Une erreur de parité, et le bit $b_4$ est corrigé",
+      "Rien, car la parité est toujours paire",
+      "Rien, car le bit de stop est correct"
+    ],
+    "correct": 0,
+    "steps": [
+      "La trame contient quatre $1$ dans les données et un bit de parité à $0$ : le total est pair.",
+      "Avec $b_4 = 1$, le total devient impair : l'erreur est détectée, mais elle peut venir de n'importe quel bit."
+    ],
+    "trap": "Deux bits inversés en même temps laisseraient la parité paire : l'erreur ne serait pas vue."
+  },
+  {
+    "id": "qcm-sii-07-18",
+    "difficulty": "Calculatoire",
+    "question": "Cette sinusoïde de $900\\ \\text{Hz}$ est échantillonnée à $1000\\ \\text{Hz}$. À quelle fréquence le système croit-il voir le signal ?",
+    "image": {
+      "src": "/images/sii/qcm/07-repliement.svg",
+      "alt": "Sinusoïde rapide de 900 Hz et ses échantillons pris toutes les millisecondes : les points dessinent une sinusoïde beaucoup plus lente, de période 10 ms.",
+      "width": 346,
+      "height": 227
+    },
+    "options": [
+      "$900\\ \\text{Hz}$",
+      "$1000\\ \\text{Hz}$",
+      "$1900\\ \\text{Hz}$",
+      "$100\\ \\text{Hz}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$f_e < 2f$ : la condition de Shannon n'est pas respectée.",
+      "Fréquence repliée : $|900 - 1000| = 100\\ \\text{Hz}$, soit une période de $10\\ \\text{ms}$, visible sur les points."
+    ],
+    "keyFormula": "$$f_{\\text{vue}} = |f - f_e|$$",
+    "trap": "Un filtre passe-bas placé avant l'échantillonneur évite ce problème. Après, il est trop tard."
+  },
+  {
+    "id": "qcm-sii-07-19",
+    "difficulty": "Type Concours",
+    "question": "Quel est l'ordre minimal d'un filtre passe-bas de coupure $1\\ \\text{kHz}$ qui respecte ce gabarit ? On donne $\\log 4 \\approx 0{,}60$.",
+    "image": {
+      "src": "/images/sii/qcm/07-gabarit.svg",
+      "alt": "Gabarit d'un filtre passe-bas : le gain doit rester au-dessus de -3 dB jusqu'à 1 kHz et en dessous de -40 dB à partir de 4 kHz.",
+      "width": 358,
+      "height": 233
+    },
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$10$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Un filtre d'ordre $n$ perd $20n$ dB par décade. À $4f_c$ : $20n\\log 4 = 12n$ dB.",
+      "$12n \\ge 40$ donne $n \\ge 3{,}3$, donc $n = 4$."
+    ],
+    "keyFormula": "$$G_{\\text{dB}} \\approx -20\\,n\\,\\log\\frac{f}{f_c}$$",
+    "trap": "La réponse [[A]] serait juste pour $-40$ dB à $10f_c$. Avec la réponse [[B]], on n'atteint que $-36$ dB."
+  },
+  {
+    "id": "qcm-sii-07-20",
+    "difficulty": "Calculatoire",
+    "question": "Ce convertisseur reçoit $4{,}7\\ \\text{V}$. Quel nombre donne-t-il, et quelle est l'erreur commise ?",
+    "image": {
+      "src": "/images/sii/qcm/07-can.svg",
+      "alt": "Caractéristique d'un convertisseur : le nombre N augmente de 1 à chaque volt, de 0 à 7.",
+      "width": 353,
+      "height": 228
+    },
+    "options": [
+      "$N = 5$, erreur de $0{,}3\\ \\text{V}$",
+      "$N = 4$, erreur de $0{,}7\\ \\text{V}$",
+      "$N = 4$, erreur de $0{,}3\\ \\text{V}$",
+      "$N = 4{,}7$, sans erreur"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le quantum vaut $1\\ \\text{V}$ : $N = \\lfloor 4{,}7 \\rfloor = 4$.",
+      "$N = 4$ représente $4\\ \\text{V}$ : l'erreur vaut $0{,}7\\ \\text{V}$, toujours inférieure à un quantum."
+    ],
+    "keyFormula": "$$N = \\left\\lfloor\\frac{u}{q}\\right\\rfloor$$",
+    "trap": "La réponse [[A]] arrondit au plus proche, ce que ne fait pas ce convertisseur."
+  },
+  {
+    "id": "qcm-sii-07-21",
+    "difficulty": "Type Concours",
+    "question": "Voici la configuration d'un ordinateur. Lequel de ces appareils est sur le même réseau que lui ?\n```console\nC:\\> ipconfig\nAdresse IPv4 . . . . . . : 192.168.1.130\nMasque de sous-réseau  . : 255.255.255.192\nPasserelle par défaut  . : 192.168.1.129\n```",
+    "options": [
+      "`192.168.1.180`",
+      "`192.168.1.100`",
+      "`192.168.1.200`",
+      "`192.168.2.130`"
+    ],
+    "correct": 0,
+    "steps": [
+      "$192 = 1100\\,0000_2$ : le masque garde les $2$ premiers bits du dernier octet, donc des blocs de $64$ adresses.",
+      "$130$ est dans le bloc de $128$ à $191$. Seul $180$ y est aussi."
+    ],
+    "keyFormula": "$$\\text{réseau} = \\text{adresse ET masque}$$",
+    "trap": "La réponse [[B]] (bloc $64$ – $127$) et la réponse [[C]] (bloc $192$ – $255$) seraient justes avec un masque `255.255.255.0`."
+  },
+  {
+    "id": "qcm-sii-07-22",
+    "difficulty": "Type Concours",
+    "question": "Un technicien relie deux automates au même commutateur. Pourquoi la communication échoue-t-elle ?\n```console\n$ ifconfig        (automate A)\ninet 10.0.5.20  netmask 255.255.255.0\n\n$ ifconfig        (automate B)\ninet 10.0.6.21  netmask 255.255.255.0\n\n$ ping 10.0.6.21  (depuis A)\nNetwork is unreachable\n```",
+    "options": [
+      "Leurs adresses sont trop différentes de $1$ : $20$ et $21$",
+      "Les deux masques devraient être différents",
+      "Une adresse commençant par $10$ n'est pas valable",
+      "Ils ne sont pas dans le même réseau"
+    ],
+    "correct": 3,
+    "steps": [
+      "A : `10.0.5.20` ET `255.255.255.0` donne `10.0.5.0`. B : `10.0.6.0`.",
+      "On peut mettre B en `10.0.5.21`, passer les deux masques à `255.255.0.0`, ou ajouter un routeur."
+    ]
+  },
+  {
+    "id": "qcm-sii-07-23",
+    "difficulty": "Type Concours",
+    "question": "Un capteur envoie ces octets, en hexadécimal. La température est codée sur les deux derniers octets, poids fort en premier, en complément à deux, en dixièmes de degré. Que vaut-elle ?\n```console\n$ lire_capteur\n01 03 02 FF 9C\n```",
+    "options": [
+      "$+6543{,}6^\\circ\\text{C}$",
+      "$+15{,}6^\\circ\\text{C}$",
+      "$-10{,}0^\\circ\\text{C}$",
+      "$-9{,}9^\\circ\\text{C}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\text{FF}9\\text{C}_{16}$ commence par un bit à $1$ : le nombre est négatif.",
+      "On inverse : $0063_{16} = 99$, puis on ajoute $1$ : $100$. La valeur est $-100$ dixièmes, soit $-10{,}0^\\circ\\text{C}$."
+    ],
+    "keyFormula": "$$-x = \\overline{x} + 1$$",
+    "trap": "La réponse [[A]] lit le nombre sans signe ($65\\,436$). La réponse [[D]] oublie d'ajouter $1$. La réponse [[B]] ne lit que le dernier octet."
+  },
+  {
+    "id": "qcm-sii-07-24",
+    "difficulty": "Calculatoire",
+    "question": "Sur $8$ bits signés, un microcontrôleur calcule $100 + 50$. Quel résultat obtient-il ?",
+    "options": [
+      "$150$",
+      "$-106$",
+      "$127$",
+      "$22$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$150 = 1001\\,0110_2$ : le bit de poids fort est à $1$, ce mot représente un nombre négatif.",
+      "$150 - 256 = -106$. Le maximum sur $8$ bits signés est $127$ : il y a dépassement."
+    ],
+    "keyFormula": "$$-2^{n-1} \\le x \\le 2^{n-1} - 1$$",
+    "trap": "La réponse [[C]] suppose que le calcul s'arrête au maximum : ce n'est pas le cas sans protection."
+  },
+  {
+    "id": "qcm-sii-07-25",
+    "difficulty": "Calculatoire",
+    "question": "Un son est échantillonné à $44{,}1\\ \\text{kHz}$ sur $16$ bits, en stéréo. Quel est le débit nécessaire ?",
+    "options": [
+      "$1{,}4\\ \\text{Mbit}\\cdot\\text{s}^{-1}$",
+      "$0{,}71\\ \\text{Mbit}\\cdot\\text{s}^{-1}$",
+      "$88\\ \\text{kbit}\\cdot\\text{s}^{-1}$",
+      "$11\\ \\text{Mbit}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$44\\,100 \\times 16 \\times 2 = 1\\,411\\,200\\ \\text{bit}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$D = f_e \\times n \\times \\text{voies}$$",
+    "trap": "La réponse [[B]] oublie la seconde voie. La réponse [[D]] multiplie encore par $8$ : la valeur est déjà en bits."
+  },
+  {
+    "id": "qcm-sii-07-26",
+    "difficulty": "Calculatoire",
+    "question": "On veut connaître la position d'un arbre à $0{,}1^\\circ$ près avec un codeur absolu. Combien de pistes faut-il au minimum ?",
+    "options": [
+      "$10$",
+      "$11$",
+      "$3600$",
+      "$12$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Il faut au moins $\\frac{360}{0{,}1} = 3600$ positions.",
+      "$2^{11} = 2048 < 3600 \\le 4096 = 2^{12}$."
+    ],
+    "keyFormula": "$$2^n \\ge \\frac{360^\\circ}{\\Delta\\theta}$$",
+    "trap": "La réponse [[C]] est le nombre de positions, pas de pistes."
+  },
+  {
+    "id": "qcm-sii-07-27",
+    "difficulty": "Type Concours",
+    "question": "Un capteur envoie une mesure de $16$ bits toutes les $2{,}0\\ \\text{ms}$ sur une liaison à $9600\\ \\text{bit}\\cdot\\text{s}^{-1}$. Chaque octet est entouré d'un bit de start et d'un bit de stop. La liaison suffit-elle ?",
+    "options": [
+      "Oui : il faut $1{,}7\\ \\text{ms}$ par mesure",
+      "Oui : il faut $1{,}0\\ \\text{ms}$ par mesure",
+      "Non : il faut $2{,}1\\ \\text{ms}$ par mesure",
+      "Non : il faut $17\\ \\text{ms}$ par mesure"
+    ],
+    "correct": 2,
+    "steps": [
+      "$2$ octets de $10$ bits : $20$ bits par mesure.",
+      "$\\frac{20}{9600} = 2{,}08\\ \\text{ms} > 2{,}0\\ \\text{ms}$ : les mesures s'accumulent."
+    ],
+    "keyFormula": "$$T = \\frac{N_{tot}}{D}$$",
+    "trap": "La réponse [[A]] oublie les bits de start et de stop, et conclut à tort que tout va bien."
   }
 ]

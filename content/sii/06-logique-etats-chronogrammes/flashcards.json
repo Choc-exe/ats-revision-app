@@ -96,5 +96,72 @@
     "front": "Portes NAND et NOR",
     "back": "NAND : $\\overline{a \\cdot b}$. NOR : $\\overline{a + b}$. Chacune suffit à fabriquer toutes les autres.",
     "tip": "Exemple : $\\overline{a} = \\overline{a \\cdot a}$."
+  },
+  {
+    "id": "fc-sii-06-16",
+    "category": "Formule Critique",
+    "front": "Mémoire à marche prioritaire",
+    "back": "Si $m$ et $a$ valent $1$ ensemble, la sortie vaut $1$.",
+    "formula": "$X = m + \\overline{a}\\,X$",
+    "tip": "Pour la sécurité, on choisit presque toujours l'arrêt prioritaire."
+  },
+  {
+    "id": "fc-sii-06-17",
+    "category": "Méthode",
+    "front": "Lire une équation par les zéros",
+    "back": "Quand la sortie vaut presque toujours $1$, on écrit l'équation de $\\overline{S}$ avec les lignes à $0$, puis on applique De Morgan."
+  },
+  {
+    "id": "fc-sii-06-18",
+    "category": "Formule Critique",
+    "front": "Fonction majorité : au moins deux entrées sur trois",
+    "back": "Utilisée pour les systèmes de sécurité redondants.",
+    "formula": "$S = ab + ac + bc$"
+  },
+  {
+    "id": "fc-sii-06-19",
+    "category": "Formule Critique",
+    "front": "Détecter un front montant dans un programme",
+    "back": "On garde la valeur précédente et on la met à jour à la fin de chaque tour.",
+    "formula": "```python\nif b == 1 and avant == 0:\n    n = n + 1\navant = b\n```"
+  },
+  {
+    "id": "fc-sii-06-20",
+    "category": "Méthode",
+    "front": "Combien d'états faut-il ?",
+    "back": "On en met un par situation où la suite dépend du passé. Deux situations qui réagissent toujours de la même façon peuvent être un seul état."
+  },
+  {
+    "id": "fc-sii-06-21",
+    "category": "Définition",
+    "front": "Transition d'un état vers lui-même",
+    "back": "On sort de l'état et on y entre de nouveau : les actions `exit` et `entry` sont exécutées, et les durées `after` repartent de zéro."
+  },
+  {
+    "id": "fc-sii-06-22",
+    "category": "Piège Classique",
+    "front": "Que devient un événement qui n'est attendu par aucune transition ?",
+    "back": "Il est perdu. Il n'est pas mémorisé pour plus tard. Même chose si la garde est fausse au moment où il arrive."
+  },
+  {
+    "id": "fc-sii-06-23",
+    "category": "Formule Critique",
+    "front": "Faire toutes les fonctions avec des portes NON-ET",
+    "back": "Une NON-ET avec ses deux entrées reliées donne un inverseur.",
+    "formula": "$\\overline{a} = \\overline{a \\cdot a}$, $ab = \\overline{\\overline{ab}}$ et $a + b = \\overline{\\overline{a}\\cdot\\overline{b}}$"
+  },
+  {
+    "id": "fc-sii-06-24",
+    "category": "Formule Critique",
+    "front": "Propriétés du OU exclusif",
+    "back": "Changer une seule entrée change toujours la sortie. Utile pour un va-et-vient ou un calcul de parité.",
+    "formula": "$a \\oplus 0 = a$, $a \\oplus 1 = \\overline{a}$, $a \\oplus a = 0$"
+  },
+  {
+    "id": "fc-sii-06-25",
+    "category": "Piège Classique",
+    "front": "$a + bc$ est-il égal à $(a + b)c$ ?",
+    "back": "Non. Le OU se distribue sur le ET, ce qui n'existe pas avec les nombres.",
+    "formula": "$a + bc = (a + b)(a + c)$"
   }
 ]

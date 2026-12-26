@@ -205,5 +205,368 @@
       "Elle ajoute un intégrateur : la FTBO est de classe $1$ et $\\varepsilon_\\infty = 0$.",
       "En contrepartie, elle diminue la phase aux basses pulsations."
     ]
+  },
+  {
+    "id": "qcm-sii-01-13",
+    "difficulty": "Calculatoire",
+    "question": "L'entrée est un échelon de $5\\ \\text{V}$. Quels sont le gain statique et le premier dépassement relatif ?",
+    "image": {
+      "src": "/images/sii/qcm/01-second-ordre.svg",
+      "alt": "Réponse à un échelon : la sortie monte jusqu'à 12,5 à t = 0,2 s, redescend un peu sous 9,5 vers 0,4 s, puis se stabilise à 10. Une bande colorée va de 9,5 à 10,5.",
+      "width": 374,
+      "height": 227
+    },
+    "options": [
+      "$K = 2{,}5$ et $D_1 = 25\\,\\%$",
+      "$K = 2$ et $D_1 = 20\\,\\%$",
+      "$K = 2$ et $D_1 = 25\\,\\%$",
+      "$K = 10$ et $D_1 = 2{,}5\\,\\%$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Valeur finale $10$ : $K = \\frac{10}{5} = 2$.",
+      "$D_1 = \\frac{12{,}5 - 10}{10} = 25\\,\\%$, par rapport à la valeur finale."
+    ],
+    "keyFormula": "$$D_1 = \\frac{s_{\\max} - s_\\infty}{s_\\infty}$$",
+    "trap": "La réponse [[A]] calcule le gain avec le maximum. La réponse [[B]] divise par le maximum au lieu de la valeur finale."
+  },
+  {
+    "id": "qcm-sii-01-14",
+    "difficulty": "Intermédiaire",
+    "question": "Quel est le temps de réponse à $5\\,\\%$ de ce système ?",
+    "image": {
+      "src": "/images/sii/qcm/01-second-ordre.svg",
+      "alt": "Réponse à un échelon : la sortie monte jusqu'à 12,5 à t = 0,2 s, redescend un peu sous 9,5 vers 0,4 s, puis se stabilise à 10. Une bande colorée va de 9,5 à 10,5.",
+      "width": 374,
+      "height": 227
+    },
+    "options": [
+      "Environ $0{,}13\\ \\text{s}$",
+      "Environ $0{,}44\\ \\text{s}$",
+      "Environ $0{,}30\\ \\text{s}$",
+      "Environ $0{,}20\\ \\text{s}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "C'est l'instant à partir duquel la courbe ne sort plus de la bande $[9{,}5 ; 10{,}5]$.",
+      "Elle y entre une première fois vers $0{,}13\\ \\text{s}$, ressort par le haut, revient vers $0{,}30\\ \\text{s}$, puis ressort par le bas. Elle y reste après $0{,}44\\ \\text{s}$."
+    ],
+    "trap": "Les réponses [[A]] et [[C]] prennent des passages dans la bande qui ne sont pas définitifs."
+  },
+  {
+    "id": "qcm-sii-01-15",
+    "difficulty": "Type Concours",
+    "question": "L'entrée est un échelon de $2{,}0\\ \\text{V}$. Quelle fonction de transfert modélise ce système ?",
+    "image": {
+      "src": "/images/sii/qcm/01-retard.svg",
+      "alt": "Réponse à un échelon : la sortie reste nulle jusqu'à t = 1 s, passe par 3,8 à t = 3 s et tend vers 6.",
+      "width": 360,
+      "height": 232
+    },
+    "options": [
+      "$\\dfrac{3\\,e^{-p}}{1 + 2p}$",
+      "$\\dfrac{3\\,e^{-p}}{1 + 3p}$",
+      "$\\dfrac{6\\,e^{-p}}{1 + 2p}$",
+      "$\\dfrac{3\\,e^{-2p}}{1 + p}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Gain : $\\frac{6}{2} = 3$. Retard : $1\\ \\text{s}$, donc $e^{-p}$.",
+      "$63\\,\\%$ de $6$ vaut $3{,}8$, atteint à $3\\ \\text{s}$, soit $2\\ \\text{s}$ après le départ : $\\tau = 2\\ \\text{s}$."
+    ],
+    "keyFormula": "$$H(p) = \\frac{K\\,e^{-T_rp}}{1 + \\tau p}$$",
+    "trap": "La réponse [[B]] oublie de retirer le retard. La réponse [[C]] oublie de diviser par l'amplitude de l'échelon."
+  },
+  {
+    "id": "qcm-sii-01-16",
+    "difficulty": "Type Concours",
+    "question": "L'entrée $E$ est nulle et le couple résistant $C_r$ est constant. Quelle vitesse prend le moteur en régime permanent ?",
+    "image": {
+      "src": "/images/sii/qcm/01-perturbation.svg",
+      "alt": "Schéma-bloc : E, comparateur, gain Kp, puis on retranche le couple résistant Cr, puis bloc 1/(f + Jp), sortie oméga. Le retour passe par le gain Kc.",
+      "width": 380,
+      "height": 151
+    },
+    "options": [
+      "$-\\dfrac{C_r}{f}$",
+      "$-\\dfrac{K_p\\,C_r}{f + K_pK_c}$",
+      "$0$",
+      "$-\\dfrac{C_r}{f + K_pK_c}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\Omega = \\frac{1}{f + Jp}\\left(-C_r - K_pK_c\\,\\Omega\\right)$.",
+      "En régime permanent ($p \\to 0$) : $\\Omega(f + K_pK_c) = -C_r$."
+    ],
+    "keyFormula": "$$\\frac{\\Omega(p)}{C_r(p)} = \\frac{-1}{f + Jp + K_pK_c}$$",
+    "trap": "La réponse [[C]] demande un correcteur intégral : un gain $K_p$ réduit l'effet de la perturbation sans l'annuler. La réponse [[A]] est l'écart sans asservissement."
+  },
+  {
+    "id": "qcm-sii-01-17",
+    "difficulty": "Calculatoire",
+    "question": "Quel est le gain $\\dfrac{S}{E}$ de cet ensemble ?",
+    "image": {
+      "src": "/images/sii/qcm/01-boucles-imbriquees.svg",
+      "alt": "Schéma-bloc à deux boucles. Chaîne directe : gain 5, puis gain 10. Une boucle interne entoure le gain 10 avec un retour de gain 0,4. Une boucle externe à retour unitaire entoure l'ensemble.",
+      "width": 380,
+      "height": 129
+    },
+    "options": [
+      "$\\dfrac{50}{51}$",
+      "$\\dfrac{10}{3}$",
+      "$\\dfrac{10}{11}$",
+      "$10$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Boucle interne : $\\frac{10}{1 + 10 \\times 0{,}4} = 2$.",
+      "Chaîne directe : $5 \\times 2 = 10$. Retour unitaire : $\\frac{10}{1 + 10} = \\frac{10}{11}$."
+    ],
+    "keyFormula": "$$\\text{FTBF} = \\frac{A}{1 + AB}$$",
+    "trap": "La réponse [[A]] oublie la boucle interne. La réponse [[D]] oublie la boucle externe."
+  },
+  {
+    "id": "qcm-sii-01-18",
+    "difficulty": "Type Concours",
+    "question": "Quelle fonction de transfert correspond à ce diagramme asymptotique ?",
+    "image": {
+      "src": "/images/sii/qcm/01-bode-asymptotique.svg",
+      "alt": "Diagramme de Bode asymptotique. Gain : droite de -20 dB par décade passant par 20 dB à 1 rad/s, puis -40 dB par décade après 10 rad/s. Phase : -90° avant 10 rad/s, -180° après.",
+      "width": 377,
+      "height": 333
+    },
+    "options": [
+      "$\\dfrac{20}{p(1 + 0{,}1p)}$",
+      "$\\dfrac{10}{p(1 + 0{,}1p)}$",
+      "$\\dfrac{10}{p(1 + 10p)}$",
+      "$\\dfrac{10}{(1 + p)(1 + 0{,}1p)}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Pente de $-20$ dB par décade et phase de $-90^\\circ$ dès les basses pulsations : un intégrateur.",
+      "À $1\\ \\text{rad}\\cdot\\text{s}^{-1}$ : $20\\log K = 20$, donc $K = 10$. Cassure à $10\\ \\text{rad}\\cdot\\text{s}^{-1}$ : $\\tau = \\frac{1}{10} = 0{,}1\\ \\text{s}$."
+    ],
+    "trap": "La réponse [[A]] confond $20\\ \\text{dB}$ et un gain de $20$. La réponse [[C]] place la cassure à $0{,}1\\ \\text{rad}\\cdot\\text{s}^{-1}$."
+  },
+  {
+    "id": "qcm-sii-01-19",
+    "difficulty": "Intermédiaire",
+    "question": "C'est le diagramme de la boucle ouverte d'un asservissement à retour unitaire, stable. Quel est l'écart statique pour un échelon d'entrée ?",
+    "image": {
+      "src": "/images/sii/qcm/01-bode-asymptotique.svg",
+      "alt": "Diagramme de Bode asymptotique. Gain : droite de -20 dB par décade passant par 20 dB à 1 rad/s, puis -40 dB par décade après 10 rad/s. Phase : -90° avant 10 rad/s, -180° après.",
+      "width": 377,
+      "height": 333
+    },
+    "options": [
+      "$0$",
+      "$\\dfrac{1}{11}$",
+      "$\\dfrac{1}{10}$",
+      "$\\dfrac{1}{21}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La pente de $-20$ dB par décade aux basses pulsations montre un intégrateur : classe $1$.",
+      "Pour un échelon, $\\varepsilon_\\infty = 0$ dès que la classe est au moins $1$."
+    ],
+    "keyFormula": "$$\\alpha \\ge 1 \\Rightarrow \\varepsilon_\\infty = 0 \\text{ (échelon)}$$",
+    "trap": "La réponse [[B]] applique $\\frac{1}{1 + K}$, valable seulement pour une classe $0$."
+  },
+  {
+    "id": "qcm-sii-01-20",
+    "difficulty": "Intermédiaire",
+    "question": "Quelles sont les marges de ce système ?",
+    "image": {
+      "src": "/images/sii/qcm/01-marges.svg",
+      "alt": "Diagramme de Bode d'une boucle ouverte. Le gain vaut 0 dB à 20 rad/s, où la phase vaut -150°. La phase vaut -180° vers 48 rad/s, où le gain vaut -14 dB.",
+      "width": 377,
+      "height": 333
+    },
+    "options": [
+      "Phase : $150^\\circ$. Gain : $14\\ \\text{dB}$",
+      "Phase : $30^\\circ$. Gain : $-14\\ \\text{dB}$",
+      "Phase : $-30^\\circ$. Gain : $14\\ \\text{dB}$",
+      "Phase : $30^\\circ$. Gain : $14\\ \\text{dB}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Là où le gain vaut $0$ dB, la phase vaut $-150^\\circ$ : $M_\\varphi = 180 - 150 = 30^\\circ$.",
+      "Là où la phase vaut $-180^\\circ$, le gain vaut $-14$ dB : $M_G = 14\\ \\text{dB}$."
+    ],
+    "keyFormula": "$$M_\\varphi = 180^\\circ + \\varphi(\\omega_{0\\text{dB}}) \\quad ; \\quad M_G = -G_{\\text{dB}}(\\omega_{-180})$$",
+    "trap": "Les deux marges sont positives : le système est stable en boucle fermée."
+  },
+  {
+    "id": "qcm-sii-01-21",
+    "difficulty": "Type Concours",
+    "question": "Par combien peut-on multiplier le gain de cette boucle ouverte avant que le système devienne instable ?",
+    "image": {
+      "src": "/images/sii/qcm/01-marges.svg",
+      "alt": "Diagramme de Bode d'une boucle ouverte. Le gain vaut 0 dB à 20 rad/s, où la phase vaut -150°. La phase vaut -180° vers 48 rad/s, où le gain vaut -14 dB.",
+      "width": 377,
+      "height": 333
+    },
+    "options": [
+      "$14$",
+      "$1{,}5$",
+      "$5$",
+      "$25$"
+    ],
+    "correct": 2,
+    "steps": [
+      "On peut remonter la courbe de gain de $M_G = 14\\ \\text{dB}$ avant l'instabilité.",
+      "$20\\log k = 14$ donne $k = 10^{0{,}7} \\approx 5$."
+    ],
+    "keyFormula": "$$k_{\\max} = 10^{M_G/20}$$",
+    "trap": "La réponse [[A]] lit les décibels comme un facteur. La réponse [[D]] divise par $10$ au lieu de $20$."
+  },
+  {
+    "id": "qcm-sii-01-22",
+    "difficulty": "Type Concours",
+    "question": "Voici les pôles de quatre systèmes du second ordre. Lequel est stable et présente le plus grand dépassement ?",
+    "image": {
+      "src": "/images/sii/qcm/01-poles.svg",
+      "alt": "Pôles de quatre systèmes dans le plan complexe. Système 1 : -2 ± 2j. Système 2 : -1 ± 5j. Système 3 : -6 et -4. Système 4 : 0,6 ± 3j.",
+      "width": 310,
+      "height": 261
+    },
+    "options": [
+      "Le système 1",
+      "Le système 2",
+      "Le système 3",
+      "Le système 4"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le système 4 a des pôles à partie réelle positive : il est instable.",
+      "Le système 3 a des pôles réels : aucun dépassement.",
+      "$\\xi = \\frac{|\\text{Re}|}{|p|}$ : $0{,}71$ pour le système 1 et $0{,}20$ pour le système 2, le moins amorti."
+    ],
+    "keyFormula": "$$p_{1{,}2} = -\\xi\\omega_0 \\pm j\\omega_0\\sqrt{1 - \\xi^2}$$",
+    "trap": "La réponse [[D]] oscille avec une amplitude qui augmente : il n'y a pas de valeur finale."
+  },
+  {
+    "id": "qcm-sii-01-23",
+    "difficulty": "Type Concours",
+    "question": "On applique un échelon unité à $H(p) = \\dfrac{1}{p - 2}$. Le théorème de la valeur finale donne $-\\dfrac{1}{2}$. Que fait la sortie ?",
+    "options": [
+      "Elle diverge",
+      "Elle tend vers $-\\dfrac{1}{2}$",
+      "Elle tend vers $\\dfrac{1}{2}$",
+      "Elle oscille autour de $-\\dfrac{1}{2}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le pôle $p = 2$ est positif : le système est instable.",
+      "Le théorème de la valeur finale ne s'applique qu'à un système stable."
+    ],
+    "trap": "La réponse [[B]] oublie de vérifier la stabilité avant d'utiliser le théorème."
+  },
+  {
+    "id": "qcm-sii-01-24",
+    "difficulty": "Calculatoire",
+    "question": "Un processus $\\dfrac{2}{1 + p}$ est asservi avec un gain $K_p$ et un retour unitaire. On veut un temps de réponse à $5\\,\\%$ de $0{,}30\\ \\text{s}$. Quel $K_p$ faut-il ?",
+    "options": [
+      "$9{,}0$",
+      "$5{,}0$",
+      "$1{,}2$",
+      "$4{,}5$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\tau_{\\text{BF}} = \\frac{0{,}30}{3} = 0{,}10\\ \\text{s}$.",
+      "$\\tau_{\\text{BF}} = \\frac{1}{1 + 2K_p}$, donc $1 + 2K_p = 10$ et $K_p = 4{,}5$."
+    ],
+    "keyFormula": "$$\\tau_{\\text{BF}} = \\frac{\\tau}{1 + K_{\\text{BO}}}$$",
+    "trap": "La réponse [[A]] oublie le gain $2$ du processus. La réponse [[B]] oublie le $1$ du dénominateur."
+  },
+  {
+    "id": "qcm-sii-01-25",
+    "difficulty": "Calculatoire",
+    "question": "Un asservissement à retour unitaire a une boucle ouverte de classe $0$. Quel gain de boucle minimal garantit un écart statique inférieur à $2\\,\\%$ pour un échelon ?",
+    "options": [
+      "$50$",
+      "$98$",
+      "$49$",
+      "$0{,}98$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\frac{1}{1 + K_{\\text{BO}}} \\le 0{,}02$ donne $1 + K_{\\text{BO}} \\ge 50$."
+    ],
+    "keyFormula": "$$\\varepsilon_\\infty = \\frac{E_0}{1 + K_{\\text{BO}}}$$",
+    "trap": "La réponse [[A]] oublie le $1$ du dénominateur."
+  },
+  {
+    "id": "qcm-sii-01-26",
+    "difficulty": "Type Concours",
+    "question": "Un processus $\\dfrac{2}{1 + 0{,}5p}$ est corrigé par un PI de gain $K_p = 5$ avec $T_i = 0{,}5\\ \\text{s}$. Le retour est unitaire. Que vaut le temps de réponse à $5\\,\\%$ en boucle fermée ?",
+    "options": [
+      "$1{,}5\\ \\text{s}$",
+      "$0{,}15\\ \\text{s}$",
+      "$0{,}050\\ \\text{s}$",
+      "$0{,}14\\ \\text{s}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$C(p) = \\frac{5(1 + 0{,}5p)}{0{,}5p}$ : le zéro compense le pôle, la boucle ouverte vaut $\\frac{20}{p}$.",
+      "Boucle fermée : $\\frac{1}{1 + p/20}$, donc $\\tau = 0{,}050\\ \\text{s}$ et $t_{r5\\%} = 3\\tau = 0{,}15\\ \\text{s}$."
+    ],
+    "keyFormula": "$$T_i = \\tau \\Rightarrow \\text{FTBO} = \\frac{K_pK}{T_i\\,p}$$",
+    "trap": "La réponse [[C]] est la constante de temps. La réponse [[D]] est le résultat avec un simple correcteur proportionnel."
+  },
+  {
+    "id": "qcm-sii-01-27",
+    "difficulty": "Calculatoire",
+    "question": "Quels sont $\\omega_0$ et $\\xi$ pour $H(p) = \\dfrac{9}{p^2 + 3p + 9}$ ?",
+    "options": [
+      "$\\omega_0 = 3\\ \\text{rad}\\cdot\\text{s}^{-1}$, $\\xi = 0{,}5$",
+      "$\\omega_0 = 9\\ \\text{rad}\\cdot\\text{s}^{-1}$, $\\xi = 0{,}5$",
+      "$\\omega_0 = 3\\ \\text{rad}\\cdot\\text{s}^{-1}$, $\\xi = 1$",
+      "$\\omega_0 = 3\\ \\text{rad}\\cdot\\text{s}^{-1}$, $\\xi = 1{,}5$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On divise par $9$ : $\\frac{1}{1 + \\frac{p}{3} + \\frac{p^2}{9}}$, donc $\\omega_0 = 3$.",
+      "$\\frac{2\\xi}{\\omega_0} = \\frac{1}{3}$ donne $\\xi = 0{,}5$ : la réponse a un dépassement."
+    ],
+    "keyFormula": "$$H(p) = \\frac{K}{1 + \\frac{2\\xi}{\\omega_0}p + \\frac{p^2}{\\omega_0^2}}$$",
+    "trap": "La réponse [[C]] oublie le facteur $2$ de $2\\xi$."
+  },
+  {
+    "id": "qcm-sii-01-28",
+    "difficulty": "Type Concours",
+    "question": "Une boucle ouverte a une marge de phase de $45^\\circ$ à $\\omega_{0\\text{dB}} = 10\\ \\text{rad}\\cdot\\text{s}^{-1}$. Quel retard pur maximal peut-on tolérer dans la boucle ?",
+    "options": [
+      "$4{,}5\\ \\text{s}$",
+      "$100\\ \\text{ms}$",
+      "$7{,}9\\ \\text{ms}$",
+      "$79\\ \\text{ms}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Le retard ne change pas le gain, il ajoute une phase $-\\omega T_r$.",
+      "Limite : $\\omega_{0\\text{dB}}T_r = 45^\\circ = \\frac{\\pi}{4}$, donc $T_r = \\frac{0{,}785}{10} = 79\\ \\text{ms}$."
+    ],
+    "keyFormula": "$$T_{r,\\max} = \\frac{M_\\varphi}{\\omega_{0\\text{dB}}}$$",
+    "trap": "La réponse [[A]] laisse la marge en degrés : il faut des radians."
+  },
+  {
+    "id": "qcm-sii-01-29",
+    "difficulty": "Calculatoire",
+    "question": "On applique $e(t) = 2\\sin(10t)$ à $H(p) = \\dfrac{10}{1 + 0{,}1p}$. Quelle est l'amplitude de la sortie en régime permanent ?",
+    "options": [
+      "$20$",
+      "$10$",
+      "$14$",
+      "$7{,}1$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\omega\\tau = 10 \\times 0{,}1 = 1$ : on est à la pulsation de cassure.",
+      "$|H| = \\frac{10}{\\sqrt{1 + 1}} = 7{,}1$, donc l'amplitude vaut $2 \\times 7{,}1 \\approx 14$."
+    ],
+    "keyFormula": "$$|H(j\\omega)| = \\frac{K}{\\sqrt{1 + (\\omega\\tau)^2}}$$",
+    "trap": "La réponse [[A]] utilise le gain statique. La réponse [[D]] oublie l'amplitude de l'entrée."
   }
 ]

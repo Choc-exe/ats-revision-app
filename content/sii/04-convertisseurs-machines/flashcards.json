@@ -111,5 +111,78 @@
     "category": "Méthode",
     "front": "Pourquoi garde-t-on $\\frac{V}{f}$ constant ?",
     "back": "Le flux est proportionnel à $\\frac{V}{f}$. En le gardant constant, on conserve le couple maximal sans saturer le circuit magnétique quand la vitesse varie."
+  },
+  {
+    "id": "fc-sii-04-16",
+    "category": "Formule Critique",
+    "front": "Courant de démarrage d'une machine à courant continu",
+    "back": "À l'arrêt, la f.é.m. est nulle : seule la résistance limite le courant.",
+    "formula": "$I_0 = \\frac{U}{R}$",
+    "tip": "C'est pourquoi le variateur limite le courant au démarrage."
+  },
+  {
+    "id": "fc-sii-04-17",
+    "category": "Méthode",
+    "front": "Trouver le quadrant de fonctionnement",
+    "back": "On cherche le signe de la vitesse, puis celui du couple que le moteur doit fournir. Mêmes signes : moteur. Signes contraires : génératrice, la machine freine."
+  },
+  {
+    "id": "fc-sii-04-18",
+    "category": "Formule Critique",
+    "front": "Bilan de puissance d'une machine à courant continu",
+    "back": "Puissance absorbée $UI$, dont on retire les pertes Joule, puis les pertes mécaniques et fer.",
+    "formula": "$UI = RI^2 + EI$ et $EI = C_{em}\\,\\Omega$"
+  },
+  {
+    "id": "fc-sii-04-19",
+    "category": "Formule Critique",
+    "front": "Fréquence des courants dans le rotor d'une machine asynchrone",
+    "back": "Égale à celle du réseau à l'arrêt, très faible en fonctionnement normal.",
+    "formula": "$f_r = g\\,f$"
+  },
+  {
+    "id": "fc-sii-04-20",
+    "category": "Formule Critique",
+    "front": "Fréquence d'alimentation et vitesse d'une machine synchrone",
+    "back": "$p$ paires de pôles, $N$ en tours par minute.",
+    "formula": "$f = \\frac{p\\,N}{60}$"
+  },
+  {
+    "id": "fc-sii-04-21",
+    "category": "Définition",
+    "front": "Pont en H : les combinaisons d'interrupteurs",
+    "back": "Une diagonale fermée : $+E$. L'autre : $-E$. Les deux du haut ou les deux du bas : $0$. Les deux d'un même bras : court-circuit, interdit."
+  },
+  {
+    "id": "fc-sii-04-22",
+    "category": "Formule Critique",
+    "front": "Relever un facteur de puissance",
+    "back": "Les condensateurs fournissent de la puissance réactive. $\\varphi$ avant, $\\varphi'$ après.",
+    "formula": "$Q_C = P(\\tan\\varphi - \\tan\\varphi')$"
+  },
+  {
+    "id": "fc-sii-04-23",
+    "category": "Méthode",
+    "front": "Trouver l'ondulation de courant dans une bobine",
+    "back": "On prend une phase où la tension aux bornes de la bobine est constante.",
+    "formula": "$\\Delta i = \\frac{u_L\\,\\Delta t}{L}$"
+  },
+  {
+    "id": "fc-sii-04-24",
+    "category": "Définition",
+    "front": "Onduleur et modulation de largeur d'impulsion",
+    "back": "L'onduleur fabrique de l'alternatif à partir du continu. En hachant vite, on repousse les harmoniques vers les hautes fréquences, que l'inductance du moteur filtre facilement."
+  },
+  {
+    "id": "fc-sii-04-25",
+    "category": "Piège Classique",
+    "front": "Couple moyen ou couple équivalent thermique ?",
+    "back": "L'échauffement dépend du carré du courant, donc du carré du couple. On utilise la valeur quadratique moyenne. Un couple de freinage chauffe aussi."
+  },
+  {
+    "id": "fc-sii-04-26",
+    "category": "Définition",
+    "front": "Stabilité d'un point de fonctionnement",
+    "back": "On imagine une petite hausse de vitesse. Si le couple de charge dépasse alors le couple moteur, la vitesse redescend : le point est stable."
   }
 ]

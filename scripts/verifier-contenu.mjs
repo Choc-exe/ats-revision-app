@@ -81,7 +81,7 @@ function checkQuestion(file, question) {
     if (!fs.existsSync(path.join(ROOT, "public", question.image.src ?? ""))) report(file, `${where}image absente : public${question.image.src}`);
   }
   if (question.keyFormula) {
-    if (question.keyFormula.includes("$")) checkText(file, question.keyFormula, where);
+    if (/[$`]/.test(question.keyFormula)) checkText(file, question.keyFormula, where);
     else checkFormula(file, question.keyFormula, where);
   }
 }
@@ -93,7 +93,7 @@ function checkCard(file, card) {
   if (!card.front || !card.back) report(file, `${where}recto ou verso vide`);
   for (const text of [card.front, card.back, card.tip]) checkText(file, text, where);
   if (card.formula) {
-    if (card.formula.includes("$")) checkText(file, card.formula, where);
+    if (/[$`]/.test(card.formula)) checkText(file, card.formula, where);
     else checkFormula(file, card.formula, where);
   }
 }

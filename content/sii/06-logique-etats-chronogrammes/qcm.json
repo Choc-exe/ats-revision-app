@@ -1,20 +1,5 @@
 [
   {
-    "id": "qcm-sii-06-01",
-    "difficulty": "Application directe",
-    "question": "Un moteur $M$ tourne si le bouton $b$ est appuyé et si la sécurité $s$ n'est pas active. Quelle est l'équation ?",
-    "options": [
-      "$M = b \\cdot \\overline{s}$",
-      "$M = b + \\overline{s}$",
-      "$M = \\overline{b} \\cdot s$",
-      "$M = \\overline{b \\cdot s}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "« et » se traduit par un produit, « n'est pas » par une barre."
-    ]
-  },
-  {
     "id": "qcm-sii-06-02",
     "difficulty": "Application directe",
     "question": "Que vaut $\\overline{a + b}$ ?",
@@ -58,21 +43,6 @@
     "correct": 0,
     "steps": [
       "$a + \\overline{a}b = (a + \\overline{a})(a + b) = a + b$."
-    ]
-  },
-  {
-    "id": "qcm-sii-06-05",
-    "difficulty": "Calculatoire",
-    "question": "Une fonction de 3 variables a combien de lignes dans sa table de vérité ?",
-    "options": [
-      "$8$",
-      "$3$",
-      "$6$",
-      "$9$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Chaque variable prend $2$ valeurs : $2^3 = 8$ combinaisons."
     ]
   },
   {
@@ -180,5 +150,293 @@
       "C'est le OU exclusif : $a \\oplus b = \\overline{a}b + a\\overline{b}$.",
       "$a + b$ vaut aussi $1$ quand les deux entrées valent $1$."
     ]
+  },
+  {
+    "id": "qcm-sii-06-13",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est l'équation de la sortie de ce logigramme ?",
+    "image": {
+      "src": "/images/sii/qcm/06-logigramme.svg",
+      "alt": "Logigramme : a et b entrent dans une porte NON-ET, c entre dans un inverseur. Les deux résultats entrent dans une porte OU de sortie S.",
+      "width": 306,
+      "height": 172
+    },
+    "options": [
+      "$S = \\overline{a}\\cdot\\overline{b} + \\overline{c}$",
+      "$S = \\overline{a} + \\overline{b} + \\overline{c}$",
+      "$S = \\overline{a + b} + \\overline{c}$",
+      "$S = \\overline{a \\cdot b}\\cdot\\overline{c}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$S = \\overline{a \\cdot b} + \\overline{c}$.",
+      "De Morgan : $\\overline{a \\cdot b} = \\overline{a} + \\overline{b}$. On a aussi $S = \\overline{a \\cdot b \\cdot c}$ : une seule porte NON-ET à trois entrées suffit."
+    ],
+    "keyFormula": "$$\\overline{a \\cdot b} = \\overline{a} + \\overline{b}$$",
+    "trap": "La réponse [[A]] garde le ET en passant la barre sur chaque variable."
+  },
+  {
+    "id": "qcm-sii-06-14",
+    "difficulty": "Type Concours",
+    "question": "Quelle courbe est la sortie d'une mémoire à arrêt prioritaire, avec $m$ pour la marche et $a$ pour l'arrêt ?",
+    "image": {
+      "src": "/images/sii/qcm/06-memoire.svg",
+      "alt": "Chronogrammes. m vaut 1 de 1 à 2 s et de 6 à 7 s. a vaut 1 de 4 à 5 s et de 6 à 8 s. X1 vaut 1 de 1 à 4 s. X2 vaut 1 de 1 à 4 s et de 6 à 7 s. X3 vaut 1 de 1 à 2 s et de 6 à 7 s.",
+      "width": 340,
+      "height": 255
+    },
+    "options": [
+      "$X_1$",
+      "$X_2$",
+      "$X_3$",
+      "Aucune des trois"
+    ],
+    "correct": 0,
+    "steps": [
+      "$X = \\overline{a}\\,(m + X)$ : mise à $1$ par $m$ à $1\\ \\text{s}$, maintenue quand $m$ retombe, remise à $0$ par $a$ à $4\\ \\text{s}$.",
+      "À $6\\ \\text{s}$, $m$ et $a$ valent $1$ ensemble : l'arrêt gagne, $X$ reste à $0$."
+    ],
+    "keyFormula": "$$X = \\overline{a}\\,(m + X)$$",
+    "trap": "$X_2$ est la mémoire à marche prioritaire. $X_3$ recopie $m$ : elle ne mémorise rien."
+  },
+  {
+    "id": "qcm-sii-06-15",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle équation décrit la sortie $X_2$ ?",
+    "image": {
+      "src": "/images/sii/qcm/06-memoire.svg",
+      "alt": "Chronogrammes. m vaut 1 de 1 à 2 s et de 6 à 7 s. a vaut 1 de 4 à 5 s et de 6 à 8 s. X1 vaut 1 de 1 à 4 s. X2 vaut 1 de 1 à 4 s et de 6 à 7 s. X3 vaut 1 de 1 à 2 s et de 6 à 7 s.",
+      "width": 340,
+      "height": 255
+    },
+    "options": [
+      "$X = \\overline{a}\\,(m + X)$",
+      "$X = m\\cdot\\overline{a}$",
+      "$X = m + a\\,X$",
+      "$X = m + \\overline{a}\\,X$"
+    ],
+    "correct": 3,
+    "steps": [
+      "À $6\\ \\text{s}$, $m = 1$ et $a = 1$ donnent $X_2 = 1$ : la marche est prioritaire.",
+      "$m + \\overline{a}X$ vaut $1$ dès que $m = 1$, quel que soit $a$."
+    ],
+    "trap": "La réponse [[A]] donne $0$ quand $m$ et $a$ valent $1$ en même temps."
+  },
+  {
+    "id": "qcm-sii-06-16",
+    "difficulty": "Type Concours",
+    "question": "La porte est fermée. Un badge non autorisé est présenté. Puis ce badge devient autorisé dans la base, sans être présenté de nouveau. Que fait la porte ?",
+    "image": {
+      "src": "/images/sii/qcm/06-etats.svg",
+      "alt": "Diagramme d'états d'une porte. Départ : Fermée. De Fermée à Ouverture : événement badge, garde autorisé. De Ouverture à Ouverte : fin de course. De Ouverte à Fermée : après 5 s, avec un bip.",
+      "width": 369,
+      "height": 189
+    },
+    "options": [
+      "Elle s'ouvre dès que le badge est autorisé",
+      "Elle s'ouvre, puis se referme au bout de $5\\ \\text{s}$",
+      "Elle reste fermée",
+      "Elle s'ouvre au bout de $5\\ \\text{s}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "La garde est évaluée seulement au moment de l'événement `badge`. À cet instant, elle était fausse : l'événement est perdu.",
+      "Il faut un nouvel événement `badge` pour évaluer la garde à nouveau."
+    ],
+    "trap": "La réponse [[A]] traite la garde comme un événement."
+  },
+  {
+    "id": "qcm-sii-06-17",
+    "difficulty": "Intermédiaire",
+    "question": "La porte est dans l'état « Ouverte » depuis $3\\ \\text{s}$ quand un badge autorisé est présenté. Que se passe-t-il ?",
+    "image": {
+      "src": "/images/sii/qcm/06-etats.svg",
+      "alt": "Diagramme d'états d'une porte. Départ : Fermée. De Fermée à Ouverture : événement badge, garde autorisé. De Ouverture à Ouverte : fin de course. De Ouverte à Fermée : après 5 s, avec un bip.",
+      "width": 369,
+      "height": 189
+    },
+    "options": [
+      "Elle passe à l'état « Ouverture »",
+      "Rien, elle se ferme $2\\ \\text{s}$ plus tard",
+      "Le délai repart de zéro : elle se ferme $5\\ \\text{s}$ plus tard",
+      "Elle se ferme tout de suite"
+    ],
+    "correct": 1,
+    "steps": [
+      "Aucune transition ne part de « Ouverte » sur l'événement `badge` : il est ignoré.",
+      "La seule sortie est `after(5 s)`, compté depuis l'entrée dans l'état."
+    ],
+    "trap": "La réponse [[C]] demanderait une transition de « Ouverte » vers elle-même sur l'événement `badge`."
+  },
+  {
+    "id": "qcm-sii-06-18",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la forme la plus simple de $S = ab + a\\overline{b}c + \\overline{a}bc$ ?",
+    "options": [
+      "$ab + ac + bc$",
+      "$ab + c$",
+      "$ab + ac$",
+      "$abc$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$ab + a\\overline{b}c = a(b + \\overline{b}c) = a(b + c) = ab + ac$.",
+      "$ab + \\overline{a}bc = b(a + \\overline{a}c) = ab + bc$. Total : $ab + ac + bc$, soit au moins deux entrées à $1$ sur trois."
+    ],
+    "keyFormula": "$$a + \\overline{a}b = a + b$$",
+    "trap": "La réponse [[B]] vaut $1$ pour $c = 1$ seul, ce qui est faux."
+  },
+  {
+    "id": "qcm-sii-06-19",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle fonction réalise ce montage de portes NON-ET : $S = \\overline{\\overline{a \\cdot b}\\cdot\\overline{c \\cdot d}}$ ?",
+    "options": [
+      "$S = \\overline{ab + cd}$",
+      "$S = (a + b)(c + d)$",
+      "$S = abcd$",
+      "$S = ab + cd$"
+    ],
+    "correct": 3,
+    "steps": [
+      "De Morgan sur la grande barre : $S = \\overline{\\overline{ab}} + \\overline{\\overline{cd}} = ab + cd$.",
+      "Toute somme de produits se réalise donc avec des NON-ET seulement."
+    ],
+    "keyFormula": "$$\\overline{\\overline{x}\\cdot\\overline{y}} = x + y$$"
+  },
+  {
+    "id": "qcm-sii-06-20",
+    "difficulty": "Calculatoire",
+    "question": "Voici la table de vérité d'une fonction. Quelle est son équation la plus simple ?\n```console\na b c | S\n0 0 0 | 1\n0 0 1 | 0\n0 1 0 | 1\n0 1 1 | 0\n1 0 0 | 1\n1 0 1 | 1\n1 1 0 | 1\n1 1 1 | 1\n```",
+    "options": [
+      "$S = a\\cdot\\overline{c}$",
+      "$S = \\overline{a} + c$",
+      "$S = a + \\overline{c}$",
+      "$S = a + b\\overline{c}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$S = 0$ seulement pour $a = 0$ et $c = 1$ : $\\overline{S} = \\overline{a}\\,c$.",
+      "$S = \\overline{\\overline{a}c} = a + \\overline{c}$. Il est plus rapide de lire les zéros quand ils sont peu nombreux."
+    ],
+    "trap": "La réponse [[D]] donne $0$ sur la première ligne, où $S = 1$."
+  },
+  {
+    "id": "qcm-sii-06-21",
+    "difficulty": "Type Concours",
+    "question": "Ce programme compte les appuis sur un bouton. À chaque tour, `b` contient l'état du bouton. Que vaut `n` à la fin ?\n```python\nn = 0\navant = 0\nfor b in [0, 1, 1, 1, 0, 0, 1, 0, 1, 1]:\n    if b == 1 and avant == 0:\n        n = n + 1\n    avant = b\nprint(n)\n```",
+    "options": [
+      "$6$",
+      "$3$",
+      "$2$",
+      "$4$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le test détecte un front montant : le bouton passe de $0$ à $1$.",
+      "Il y en a trois : au 2ᵉ, au 7ᵉ et au 9ᵉ élément."
+    ],
+    "keyFormula": "$$\\uparrow b = b\\cdot\\overline{b_{\\text{avant}}}$$",
+    "trap": "La réponse [[A]] compte tous les $1$ : un appui long serait compté plusieurs fois."
+  },
+  {
+    "id": "qcm-sii-06-22",
+    "difficulty": "Type Concours",
+    "question": "Voici le programme d'un feu piéton. Quelle suite d'états la console affiche-t-elle ?\n```python\ndef suivant(etat, bouton, t):\n    if etat == \"rouge\" and bouton:\n        return \"vert\"\n    if etat == \"vert\" and t >= 3:\n        return \"orange\"\n    if etat == \"orange\":\n        return \"rouge\"\n    return etat\n\netat = \"rouge\"\nt = 0\nfor bouton in [0, 1, 0, 0, 1, 0]:\n    nouveau = suivant(etat, bouton, t)\n    if nouveau != etat:\n        t = 0\n    else:\n        t = t + 1\n    etat = nouveau\n    print(etat)\n```",
+    "options": [
+      "rouge, vert, vert, vert, vert, orange",
+      "rouge, vert, vert, vert, orange, rouge",
+      "rouge, vert, orange, rouge, vert, vert",
+      "rouge, vert, vert, vert, vert, vert"
+    ],
+    "correct": 0,
+    "steps": [
+      "Au 2ᵉ tour, le bouton fait passer au vert et `t` repart de $0$.",
+      "Au début des tours 3, 4, 5 et 6, `t` vaut $0$, $1$, $2$, $3$ : le test `t >= 3` n'est vrai qu'au 6ᵉ tour. Le bouton du 5ᵉ tour est ignoré."
+    ],
+    "trap": "La réponse [[B]] oublie que `t` est augmenté après le test."
+  },
+  {
+    "id": "qcm-sii-06-23",
+    "difficulty": "Calculatoire",
+    "question": "Un distributeur accepte des pièces de $1$ € et $2$ €. Il donne le produit dès que la somme atteint $3$ € ou plus, puis repart de zéro sans rendre la monnaie. Combien faut-il d'états pour mémoriser la somme ?",
+    "options": [
+      "$2$",
+      "$4$",
+      "$5$",
+      "$3$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Il faut distinguer les situations où la suite est différente : $0$ €, $1$ € et $2$ €.",
+      "À $3$ € ou $4$ €, le produit sort et on revient à $0$ € : c'est une action de transition, pas un état de plus."
+    ]
+  },
+  {
+    "id": "qcm-sii-06-24",
+    "difficulty": "Type Concours",
+    "question": "Une alarme $S$ doit sonner si au moins deux détecteurs sur trois ($a$, $b$, $c$) sont actifs, sauf en mode test ($t = 1$). Quelle est l'équation ?",
+    "options": [
+      "$S = \\overline{t}\\,(a + b + c)$",
+      "$S = ab + ac + bc + \\overline{t}$",
+      "$S = \\overline{t}\\,(ab + ac + bc)$",
+      "$S = \\overline{t}\\,abc$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Au moins deux sur trois : $ab + ac + bc$ (le cas des trois à $1$ est compris).",
+      "« Sauf si $t$ » : on multiplie par $\\overline{t}$."
+    ],
+    "trap": "La réponse [[B]] ferait sonner l'alarme en permanence hors du mode test."
+  },
+  {
+    "id": "qcm-sii-06-25",
+    "difficulty": "Intermédiaire",
+    "question": "Un état contient `entry / compteur = 0` et `do / chauffer`. Une transition part de cet état et y revient sur l'événement `appui`. Que se passe-t-il à chaque appui ?",
+    "options": [
+      "Rien, car l'état ne change pas",
+      "Le compteur est remis à zéro",
+      "Le compteur augmente de $1$",
+      "Le chauffage s'arrête définitivement"
+    ],
+    "correct": 1,
+    "steps": [
+      "Une transition vers le même état fait quand même sortir de l'état, puis y entrer de nouveau.",
+      "L'action `entry` est donc exécutée, et l'activité `do` recommence."
+    ],
+    "trap": "La réponse [[A]] : l'état actif est le même avant et après, mais les actions d'entrée et de sortie ont bien lieu."
+  },
+  {
+    "id": "qcm-sii-06-26",
+    "difficulty": "Type Concours",
+    "question": "On veut allumer une lampe avec deux interrupteurs $a$ et $b$, chacun pouvant changer son état à tout moment (va-et-vient). Quelle équation convient ?",
+    "options": [
+      "$L = a\\overline{b} + \\overline{a}b$",
+      "$L = a + b$",
+      "$L = ab$",
+      "$L = \\overline{a}\\,\\overline{b} + a$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Changer une seule entrée doit toujours changer la sortie : c'est la propriété du OU exclusif.",
+      "Avec $a + b$, si $a = 1$, l'interrupteur $b$ n'a plus aucun effet."
+    ],
+    "keyFormula": "$$L = a \\oplus b$$"
+  },
+  {
+    "id": "qcm-sii-06-27",
+    "difficulty": "Calculatoire",
+    "question": "Une fonction de $4$ variables vaut $1$ sur $15$ lignes de sa table de vérité, et $0$ seulement pour $a = 1$, $b = 0$, $c = 1$, $d = 1$. Quelle est son équation ?",
+    "options": [
+      "$S = a\\,\\overline{b}\\,c\\,d$",
+      "$S = \\overline{a}\\,b\\,\\overline{c}\\,\\overline{d}$",
+      "$S = a + \\overline{b} + c + d$",
+      "$S = \\overline{a} + b + \\overline{c} + \\overline{d}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\overline{S} = a\\,\\overline{b}\\,c\\,d$.",
+      "De Morgan : $S = \\overline{a} + b + \\overline{c} + \\overline{d}$."
+    ],
+    "trap": "La réponse [[A]] est l'équation de $\\overline{S}$."
   }
 ]

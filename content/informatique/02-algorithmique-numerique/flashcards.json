@@ -4,7 +4,7 @@
     "category": "Piège Classique",
     "front": "Pourquoi ne faut-il jamais utiliser le test d'égalité `x == y` entre deux nombres de type `float`, et par quelle condition faut-il le remplacer ?",
     "back": "Le codage binaire en virgule flottante sur un nombre fini de bits engendre des erreurs d'arrondi lors des calculs arithmétiques. Deux valeurs théoriquement égales peuvent différer d'environ $10^{-16}$.",
-    "formula": "Condition correcte : abs(x - y) <= eps (avec eps = 1e-9 par exemple)",
+    "formula": "```python\nabs(x - y) <= eps    # eps = 1e-9\n```",
     "tip": "De même, n'utilisez jamais une égalité entre flottants (comme while t != 1.0:) comme condition d'arrêt d'une boucle while, au risque de créer une boucle infinie !"
   },
   {
@@ -12,7 +12,7 @@
     "category": "Formule Critique",
     "front": "Quelle est la convention imposée par le programme ATS pour calculer la dérivée discrète d'une fonction tabulée `(X, Y)` de taille $n$, et quelle est la taille du tableau `dY` obtenu ?",
     "back": "Par convention officielle, la dérivée discrète se calcule par différence avant. Comme le calcul à l'indice $i$ utilise l'indice $i+1$, la boucle s'arrête à $n - 2$ et le tableau `dY` possède une taille égale à $n - 1$.",
-    "formula": "Pour i dans range(0, len(X) - 1) : dY[i] = (Y[i + 1] - Y[i]) / (X[i + 1] - X[i])",
+    "formula": "```python\nfor i in range(0, len(X) - 1):\n    dY.append((Y[i + 1] - Y[i]) / (X[i + 1] - X[i]))\n```",
     "tip": "Si la boucle va jusqu'à len(X) au lieu de len(X) - 1, l'évaluation de X[i + 1] au dernier tour déclenchera immédiatement une erreur IndexError."
   },
   {
@@ -28,7 +28,7 @@
     "category": "Méthode",
     "front": "Dans l'algorithme de **dichotomie** sur $[g, d]$, comment choisit-on le sous-intervalle à conserver après avoir calculé le milieu $m = (g + d) / 2$ ?",
     "back": "On teste le signe du produit $f(g) \\times f(m)$. S'il est négatif ou nul, la fonction change de signe entre $g$ et $m$ (la racine est à gauche, donc $d \\leftarrow m$). Sinon, la racine est à droite ($g \\leftarrow m$).",
-    "formula": "if f(g) * f(m) <= 0:\n    d = m\nelse:\n    g = m",
+    "formula": "```python\nif f(g) * f(m) <= 0:\n    d = m\nelse:\n    g = m\n```",
     "tip": "Après $k$ itérations de la boucle while, la largeur de l'intervalle d'encadrement initial $[a, b]$ est divisée par $2^k$, soit une précision égale à $(b - a) / 2^k$."
   },
   {
@@ -104,5 +104,85 @@
     "category": "Piège Classique",
     "front": "Que faire quand une expérience donne des mesures bruitées ?",
     "back": "On ne dérive pas point à point sans précaution : la dérivée discrète amplifie le bruit. On choisit des points plus éloignés ou on lisse avant."
+  },
+  {
+    "id": "fc-info-02-16",
+    "category": "Méthode",
+    "front": "Écrire une boucle sur des flottants",
+    "back": "On compte les tours avec un entier, et on calcule `x` à partir de l'indice. Les erreurs ne s'accumulent pas.",
+    "formula": "```python\nfor i in range(0, n + 1):\n    x = a + i * h\n```"
+  },
+  {
+    "id": "fc-info-02-17",
+    "category": "Méthode",
+    "front": "Écrire une dichotomie",
+    "back": "On garde la moitié où $f$ change de signe.",
+    "formula": "```python\nwhile b - a > eps:\n    m = (a + b) / 2\n    if f(a) * f(m) <= 0:\n        b = m\n    else:\n        a = m\n```"
+  },
+  {
+    "id": "fc-info-02-18",
+    "category": "Méthode",
+    "front": "Écrire la méthode de Newton",
+    "back": "On limite le nombre de tours, au cas où la suite ne converge pas.",
+    "formula": "```python\nx = x0\nn = 0\nwhile abs(f(x)) > eps and n < 100:\n    x = x - f(x) / df(x)\n    n = n + 1\n```"
+  },
+  {
+    "id": "fc-info-02-19",
+    "category": "Méthode",
+    "front": "Écrire Euler pour un ordre 2",
+    "back": "$x'' = F(x, v)$ : on calcule tout avec les valeurs de l'instant `i`.",
+    "formula": "```python\nfor i in range(0, n):\n    X.append(X[i] + h * V[i])\n    V.append(V[i] + h * F(X[i], V[i]))\n```"
+  },
+  {
+    "id": "fc-info-02-20",
+    "category": "Méthode",
+    "front": "Intégrer des mesures avec les trapèzes",
+    "back": "Le pas est calculé à chaque tour, car il peut changer.",
+    "formula": "```python\nfor i in range(0, len(T) - 1):\n    h = T[i + 1] - T[i]\n    s = s + h * (U[i] + U[i + 1]) / 2\n```"
+  },
+  {
+    "id": "fc-info-02-21",
+    "category": "Piège Classique",
+    "front": "Euler qui oscille et diverge",
+    "back": "Le pas est trop grand. Pour $y' = -ky$, il faut $h < \\frac{2}{k}$, et $h$ nettement plus petit que $\\frac{1}{k}$ pour être précis.",
+    "formula": "$y_{i+1} = (1 - kh)\\,y_i$"
+  },
+  {
+    "id": "fc-info-02-22",
+    "category": "Définition",
+    "front": "Ordre d'une méthode : que devient l'erreur quand le pas est divisé par 2 ?",
+    "back": "Rectangles et Euler : divisée par $2$. Trapèzes : divisée par $4$.",
+    "tip": "Si l'erreur ne diminue plus, les erreurs d'arrondi ont pris le dessus."
+  },
+  {
+    "id": "fc-info-02-23",
+    "category": "Piège Classique",
+    "front": "Rectangles à gauche : résultat trop grand ou trop petit ?",
+    "back": "Fonction croissante : trop petit. Fonction décroissante : trop grand. Avec les rectangles à droite, c'est l'inverse."
+  },
+  {
+    "id": "fc-info-02-24",
+    "category": "Piège Classique",
+    "front": "Trapèzes : résultat trop grand ou trop petit ?",
+    "back": "Fonction convexe : trop grand, car la corde est au-dessus de la courbe. Fonction concave : trop petit."
+  },
+  {
+    "id": "fc-info-02-25",
+    "category": "Définition",
+    "front": "Combien de chiffres garde un `float` ?",
+    "back": "Environ $16$ chiffres significatifs. Ajouter un très petit nombre à un très grand ne change rien : `1e16 + 1 == 1e16` vaut `True`."
+  },
+  {
+    "id": "fc-info-02-26",
+    "category": "Méthode",
+    "front": "Trouver le zéro d'une fonction donnée par des mesures",
+    "back": "On cherche l'indice où $Y$ change de signe, puis on prend le zéro de la droite entre les deux points.",
+    "formula": "$x \\approx X_i - Y_i\\,\\frac{X_{i+1} - X_i}{Y_{i+1} - Y_i}$"
+  },
+  {
+    "id": "fc-info-02-27",
+    "category": "Méthode",
+    "front": "Vérifier un programme de calcul numérique",
+    "back": "On le teste sur un cas dont on connaît la réponse exacte. Puis on divise le pas par $2$ : l'erreur doit diminuer dans le bon rapport."
   }
 ]

@@ -76,38 +76,6 @@
     "trap": "La réponse [[A]] ($4{,}4\\text{ N}\\cdot\\text{m}$) calcule la moyenne arithmétique simple $\\frac{12 \\times 2 + 4 \\times 5}{10}$ au lieu de la moyenne quadratique (or l'effet Joule est proportionnel à $I^2$, donc à $C^2$). La réponse [[D]] oublie de prendre la racine carrée finale."
   },
   {
-    "id": "qcm-sii-04-05",
-    "difficulty": "Application directe",
-    "question": "Un hacheur série alimenté en $48\\ \\text{V}$ a un rapport cyclique de $0{,}25$. Quelle est la tension moyenne en sortie ?",
-    "options": [
-      "$12\\ \\text{V}$",
-      "$36\\ \\text{V}$",
-      "$192\\ \\text{V}$",
-      "$24\\ \\text{V}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\langle u_s\\rangle = \\alpha U_e = 0{,}25 \\times 48 = 12\\ \\text{V}$."
-    ],
-    "keyFormula": "\\langle u_s\\rangle = \\alpha\\,U_e"
-  },
-  {
-    "id": "qcm-sii-04-06",
-    "difficulty": "Application directe",
-    "question": "Que ne faut-il jamais faire avec un circuit contenant une bobine parcourue par un courant ?",
-    "options": [
-      "L'ouvrir brusquement",
-      "Le court-circuiter",
-      "L'alimenter sous une tension continue",
-      "Le relier à une résistance"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le courant dans une bobine est continu. L'ouvrir crée une surtension $L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$ très grande.",
-      "Une diode de roue libre donne un chemin au courant."
-    ]
-  },
-  {
     "id": "qcm-sii-04-07",
     "difficulty": "Calculatoire",
     "question": "Une MCC de constante $0{,}5\\ \\text{V}\\cdot\\text{s}\\cdot\\text{rad}^{-1}$ et de résistance $1\\ \\Omega$ est alimentée en $110\\ \\text{V}$ et absorbe $10\\ \\text{A}$. À quelle vitesse tourne-t-elle ?",
@@ -200,5 +168,321 @@
     "steps": [
       "$P_{Jr} = g\\,P_{tr} = 0{,}04 \\times 5000 = 200\\ \\text{W}$. Il reste $4{,}8\\ \\text{kW}$ de puissance mécanique."
     ]
+  },
+  {
+    "id": "qcm-sii-04-13",
+    "difficulty": "Calculatoire",
+    "question": "Quelle est la tension moyenne en sortie de ce hacheur, et sa fréquence de découpage ?",
+    "image": {
+      "src": "/images/sii/qcm/04-hacheur.svg",
+      "alt": "Hacheur série de période 100 µs. La tension vaut 60 V pendant 40 µs puis 0 V pendant 60 µs. Le courant varie en ligne droite entre 4 A et 6 A.",
+      "width": 377,
+      "height": 290
+    },
+    "options": [
+      "$36\\ \\text{V}$ et $10\\ \\text{kHz}$",
+      "$24\\ \\text{V}$ et $25\\ \\text{kHz}$",
+      "$30\\ \\text{V}$ et $10\\ \\text{kHz}$",
+      "$24\\ \\text{V}$ et $10\\ \\text{kHz}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Période $100\\ \\mu\\text{s}$, donc $f = 10\\ \\text{kHz}$. Rapport cyclique : $\\alpha = \\frac{40}{100} = 0{,}40$.",
+      "$\\langle u_s\\rangle = 0{,}40 \\times 60 = 24\\ \\text{V}$."
+    ],
+    "keyFormula": "$$\\langle u_s\\rangle = \\alpha\\,U_e$$",
+    "trap": "La réponse [[A]] prend la durée à l'état bas. La réponse [[B]] calcule la fréquence avec $40\\ \\mu\\text{s}$."
+  },
+  {
+    "id": "qcm-sii-04-14",
+    "difficulty": "Type Concours",
+    "question": "Que vaut l'inductance de lissage de ce hacheur, si la résistance est négligeable ?",
+    "image": {
+      "src": "/images/sii/qcm/04-hacheur.svg",
+      "alt": "Hacheur série de période 100 µs. La tension vaut 60 V pendant 40 µs puis 0 V pendant 60 µs. Le courant varie en ligne droite entre 4 A et 6 A.",
+      "width": 377,
+      "height": 290
+    },
+    "options": [
+      "$1{,}2\\ \\text{mH}$",
+      "$0{,}36\\ \\text{mH}$",
+      "$0{,}72\\ \\text{mH}$",
+      "$7{,}2\\ \\text{mH}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Pendant $40\\ \\mu\\text{s}$, la bobine reçoit $U_e - \\langle u_s\\rangle = 60 - 24 = 36\\ \\text{V}$.",
+      "$L\\,\\frac{\\Delta i}{\\Delta t} = 36$, donc $L = \\frac{36 \\times 40 \\times 10^{-6}}{2} = 0{,}72\\ \\text{mH}$."
+    ],
+    "keyFormula": "$$\\Delta i = \\frac{\\alpha(1 - \\alpha)U_e}{L\\,f}$$",
+    "trap": "La réponse [[A]] oublie de retrancher la tension moyenne. La réponse [[B]] prend $\\Delta i = 4\\ \\text{A}$."
+  },
+  {
+    "id": "qcm-sii-04-15",
+    "difficulty": "Intermédiaire",
+    "question": "Un treuil descend une charge à vitesse constante, sans frottement. La montée est comptée positive. Où est son point de fonctionnement ?",
+    "image": {
+      "src": "/images/sii/qcm/04-quadrants.svg",
+      "alt": "Plan couple-vitesse : oméga en abscisse, couple électromagnétique en ordonnée. A : les deux sont positifs. B : vitesse négative, couple positif. C : les deux sont négatifs. D : vitesse positive, couple négatif.",
+      "width": 257,
+      "height": 222
+    },
+    "options": [
+      "En $C$, fonctionnement en moteur",
+      "En $B$, fonctionnement en génératrice",
+      "En $D$, fonctionnement en génératrice",
+      "En $B$, fonctionnement en moteur"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le moteur doit toujours retenir la charge : $C_{em} > 0$, à la montée comme à la descente.",
+      "À la descente, $\\Omega < 0$ : c'est le point $B$. La puissance $C_{em}\\Omega$ est négative, la charge entraîne la machine."
+    ],
+    "keyFormula": "$$\\mathcal{P}_{em} = C_{em}\\,\\Omega$$",
+    "trap": "La réponse [[A]] suppose que le couple change de signe avec la vitesse : le poids, lui, tire toujours vers le bas."
+  },
+  {
+    "id": "qcm-sii-04-16",
+    "difficulty": "Type Concours",
+    "question": "Le moteur tourne au point $P$. Une petite perturbation augmente sa vitesse. Que se passe-t-il ensuite ?",
+    "image": {
+      "src": "/images/sii/qcm/04-stabilite.svg",
+      "alt": "Couple d'un moteur asynchrone en fonction de la vitesse, et couple de charge constant de 22 N·m. Les courbes se coupent en P vers 600 tr/min, où le couple moteur augmente, et en Q vers 1415 tr/min, où il diminue fortement.",
+      "width": 360,
+      "height": 232
+    },
+    "options": [
+      "La vitesse augmente jusqu'au point $Q$",
+      "La vitesse revient au point $P$",
+      "Le moteur s'arrête",
+      "La vitesse reste à sa nouvelle valeur"
+    ],
+    "correct": 0,
+    "steps": [
+      "Juste après $P$, le couple moteur dépasse le couple de charge : $J\\dot{\\Omega} = C_m - C_r > 0$.",
+      "La vitesse augmente tant que $C_m > C_r$, donc jusqu'à $Q$. Là, tout écart est corrigé : $Q$ est stable, $P$ est instable."
+    ],
+    "keyFormula": "$$\\text{stable} \\iff \\frac{\\mathrm{d}C_r}{\\mathrm{d}\\Omega} > \\frac{\\mathrm{d}C_m}{\\mathrm{d}\\Omega}$$",
+    "trap": "La réponse [[C]] est ce qui arrive si la perturbation diminue la vitesse."
+  },
+  {
+    "id": "qcm-sii-04-17",
+    "difficulty": "Calculatoire",
+    "question": "Ce moteur est alimenté sous $48\\ \\text{V}$ constants. Quelle est la résistance de son induit ?",
+    "image": {
+      "src": "/images/sii/qcm/04-demarrage.svg",
+      "alt": "Démarrage d'un moteur à courant continu. Le courant part de 24 A et tend vers 3 A. La vitesse part de 0 et tend vers 210 rad/s.",
+      "width": 362,
+      "height": 305
+    },
+    "options": [
+      "$16\\ \\Omega$",
+      "$0{,}50\\ \\Omega$",
+      "$2{,}3\\ \\Omega$",
+      "$2{,}0\\ \\Omega$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Au démarrage, $\\Omega = 0$ donc $E = 0$ : $U = R\\,I_0$.",
+      "$R = \\frac{48}{24} = 2{,}0\\ \\Omega$."
+    ],
+    "keyFormula": "$$I_{\\text{démarrage}} = \\frac{U}{R}$$",
+    "trap": "La réponse [[A]] divise par le courant en régime permanent, sans tenir compte de la f.é.m."
+  },
+  {
+    "id": "qcm-sii-04-18",
+    "difficulty": "Type Concours",
+    "question": "Toujours sous $48\\ \\text{V}$, que vaut la constante de couple de ce moteur ?",
+    "image": {
+      "src": "/images/sii/qcm/04-demarrage.svg",
+      "alt": "Démarrage d'un moteur à courant continu. Le courant part de 24 A et tend vers 3 A. La vitesse part de 0 et tend vers 210 rad/s.",
+      "width": 362,
+      "height": 305
+    },
+    "options": [
+      "$0{,}23\\ \\text{N}\\cdot\\text{m}\\cdot\\text{A}^{-1}$",
+      "$0{,}029\\ \\text{N}\\cdot\\text{m}\\cdot\\text{A}^{-1}$",
+      "$0{,}20\\ \\text{N}\\cdot\\text{m}\\cdot\\text{A}^{-1}$",
+      "$5{,}0\\ \\text{N}\\cdot\\text{m}\\cdot\\text{A}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Au démarrage : $R = \\frac{48}{24} = 2{,}0\\ \\Omega$. En régime permanent : $E = 48 - 2{,}0 \\times 3 = 42\\ \\text{V}$.",
+      "$K = \\frac{E}{\\Omega} = \\frac{42}{210} = 0{,}20$, la même valeur en $\\ \\text{V}\\cdot\\text{s}\\cdot\\text{rad}^{-1}$ et en $\\ \\text{N}\\cdot\\text{m}\\cdot\\text{A}^{-1}$."
+    ],
+    "keyFormula": "$$E = K\\,\\Omega \\quad ; \\quad C_{em} = K\\,I$$",
+    "trap": "La réponse [[A]] oublie la chute de tension $RI$."
+  },
+  {
+    "id": "qcm-sii-04-19",
+    "difficulty": "Calculatoire",
+    "question": "Quel couple équivalent thermique ce cycle de $10\\ \\text{s}$ demande-t-il au moteur ?",
+    "image": {
+      "src": "/images/sii/qcm/04-cycle.svg",
+      "alt": "Couple d'un moteur sur un cycle de 10 s : 10 N·m pendant 1 s, 4 N·m pendant 3 s, -6 N·m pendant 1 s, puis 0 pendant 5 s.",
+      "width": 362,
+      "height": 232
+    },
+    "options": [
+      "$1{,}6\\ \\text{N}\\cdot\\text{m}$",
+      "$4{,}3\\ \\text{N}\\cdot\\text{m}$",
+      "$2{,}8\\ \\text{N}\\cdot\\text{m}$",
+      "$6{,}1\\ \\text{N}\\cdot\\text{m}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\sum C_k^2\\,\\Delta t_k = 100 \\times 1 + 16 \\times 3 + 36 \\times 1 = 184$.",
+      "$\\sqrt{\\frac{184}{10}} \\approx 4{,}3\\ \\text{N}\\cdot\\text{m}$. Le freinage chauffe autant qu'une accélération."
+    ],
+    "keyFormula": "$$C_{\\text{th}} = \\sqrt{\\frac{1}{T}\\sum C_k^2\\,\\Delta t_k}$$",
+    "trap": "La réponse [[A]] est la moyenne du couple. La réponse [[D]] oublie le temps de repos et divise par $5\\ \\text{s}$."
+  },
+  {
+    "id": "qcm-sii-04-20",
+    "difficulty": "Intermédiaire",
+    "question": "Quels interrupteurs faut-il fermer pour avoir $u_s = -E$ ?",
+    "image": {
+      "src": "/images/sii/qcm/04-pont.svg",
+      "alt": "Pont en H alimenté par une source E. K1 en haut et K2 en bas forment le bras gauche, K3 en haut et K4 en bas le bras droit. La charge est entre les deux bras, la flèche de la tension us pointe vers la gauche.",
+      "width": 263,
+      "height": 211
+    },
+    "options": [
+      "$K_2$ et $K_3$",
+      "$K_1$ et $K_4$",
+      "$K_1$ et $K_2$",
+      "$K_1$ et $K_3$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La flèche de $u_s$ pointe vers la gauche : $u_s$ est le potentiel de gauche moins celui de droite.",
+      "$K_2$ met la gauche au potentiel bas, $K_3$ met la droite au potentiel haut : $u_s = 0 - E$."
+    ],
+    "trap": "La réponse [[B]] donne $+E$. La réponse [[D]] donne $0$. La réponse [[C]] met la source en court-circuit."
+  },
+  {
+    "id": "qcm-sii-04-21",
+    "difficulty": "Calculatoire",
+    "question": "Une machine synchrone de $4$ paires de pôles doit tourner à $1500\\ \\text{tr}\\cdot\\text{min}^{-1}$. Quelle fréquence l'onduleur doit-il fournir ?",
+    "options": [
+      "$25\\ \\text{Hz}$",
+      "$200\\ \\text{Hz}$",
+      "$6{,}25\\ \\text{Hz}$",
+      "$100\\ \\text{Hz}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{1500}{60} = 25$ tours par seconde.",
+      "$f = p \\times n = 4 \\times 25 = 100\\ \\text{Hz}$."
+    ],
+    "keyFormula": "$$f = \\frac{p\\,N}{60}$$",
+    "trap": "La réponse [[A]] oublie les paires de pôles. La réponse [[B]] compte les pôles au lieu des paires."
+  },
+  {
+    "id": "qcm-sii-04-22",
+    "difficulty": "Type Concours",
+    "question": "Une installation absorbe $10\\ \\text{kW}$ et $10\\ \\text{kvar}$. On ajoute des condensateurs qui fournissent $6{,}7\\ \\text{kvar}$. Que devient le facteur de puissance ?",
+    "options": [
+      "Il passe de $0{,}50$ à $0{,}75$",
+      "Il passe de $0{,}71$ à $1{,}0$",
+      "Il passe de $0{,}71$ à $0{,}95$",
+      "Il passe de $0{,}71$ à $0{,}51$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Avant : $\\tan\\varphi = 1$, $\\cos\\varphi = 0{,}71$.",
+      "Après : $Q = 3{,}3\\ \\text{kvar}$, $S = \\sqrt{10^2 + 3{,}3^2} = 10{,}5\\ \\text{kV}\\cdot\\text{A}$, donc $\\cos\\varphi = \\frac{10}{10{,}5} = 0{,}95$."
+    ],
+    "keyFormula": "$$\\cos\\varphi = \\frac{P}{\\sqrt{P^2 + Q^2}}$$",
+    "trap": "La réponse [[D]] ajoute la puissance réactive des condensateurs au lieu de la retrancher."
+  },
+  {
+    "id": "qcm-sii-04-23",
+    "difficulty": "Calculatoire",
+    "question": "Un moteur à courant continu absorbe $10\\ \\text{A}$ sous $48\\ \\text{V}$. Son induit a une résistance de $0{,}40\\ \\Omega$, et les autres pertes valent $30\\ \\text{W}$. Quel est son rendement ?",
+    "options": [
+      "$92\\,\\%$",
+      "$85\\,\\%$",
+      "$94\\,\\%$",
+      "$99\\,\\%$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Puissance absorbée : $480\\ \\text{W}$. Pertes Joule : $0{,}40 \\times 10^2 = 40\\ \\text{W}$.",
+      "$\\eta = \\frac{480 - 40 - 30}{480} = \\frac{410}{480} \\approx 85\\,\\%$."
+    ],
+    "keyFormula": "$$\\eta = \\frac{UI - RI^2 - p_c}{UI}$$",
+    "trap": "La réponse [[A]] oublie les autres pertes. La réponse [[C]] oublie les pertes Joule."
+  },
+  {
+    "id": "qcm-sii-04-24",
+    "difficulty": "Calculatoire",
+    "question": "Un variateur garde $\\dfrac{V}{f}$ constant. Le moteur est prévu pour $400\\ \\text{V}$ et $50\\ \\text{Hz}$. Quelle tension faut-il à $30\\ \\text{Hz}$ ?",
+    "options": [
+      "$240\\ \\text{V}$",
+      "$400\\ \\text{V}$",
+      "$667\\ \\text{V}$",
+      "$144\\ \\text{V}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{400}{50} = 8{,}0\\ \\text{V}\\cdot\\text{Hz}^{-1}$.",
+      "$8{,}0 \\times 30 = 240\\ \\text{V}$ : le flux reste constant, donc le couple disponible aussi."
+    ],
+    "keyFormula": "$$V = V_n\\,\\frac{f}{f_n}$$",
+    "trap": "La réponse [[B]] garderait la tension : le flux augmenterait et le circuit magnétique saturerait."
+  },
+  {
+    "id": "qcm-sii-04-25",
+    "difficulty": "Intermédiaire",
+    "question": "Un hacheur quatre quadrants (commande bipolaire) est alimenté en $48\\ \\text{V}$ avec $\\alpha = 0{,}25$. Que fait le moteur, à vide ?",
+    "options": [
+      "Il tourne en sens direct, sous $12\\ \\text{V}$",
+      "Il est à l'arrêt, sous $0\\ \\text{V}$",
+      "Il tourne en sens direct, sous $24\\ \\text{V}$",
+      "Il tourne en sens inverse, sous $-24\\ \\text{V}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\langle u_s\\rangle = (2 \\times 0{,}25 - 1) \\times 48 = -24\\ \\text{V}$."
+    ],
+    "keyFormula": "$$\\langle u_s\\rangle = (2\\alpha - 1)\\,U_e$$",
+    "trap": "La réponse [[A]] applique la formule du hacheur série. L'arrêt correspond à $\\alpha = 0{,}5$."
+  },
+  {
+    "id": "qcm-sii-04-26",
+    "difficulty": "Type Concours",
+    "question": "Un véhicule de $500\\ \\text{kg}$ freine de $20$ à $10\\ \\text{m}\\cdot\\text{s}^{-1}$. Un supercondensateur de $100\\ \\text{F}$, à $40\\ \\text{V}$ au départ, récupère toute l'énergie. Quelle est sa tension finale ?",
+    "options": [
+      "$39\\ \\text{V}$",
+      "$79\\ \\text{V}$",
+      "$56\\ \\text{V}$",
+      "$63\\ \\text{V}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Énergie rendue : $\\frac{1}{2} \\times 500 \\times (20^2 - 10^2) = 75\\ \\text{kJ}$.",
+      "$\\frac{1}{2}C(U_2^2 - U_1^2) = 75\\,000$, donc $U_2^2 = 1600 + 1500 = 3100$ et $U_2 \\approx 56\\ \\text{V}$."
+    ],
+    "keyFormula": "$$\\frac{1}{2}C(U_2^2 - U_1^2) = \\Delta E_c$$",
+    "trap": "La réponse [[A]] oublie l'énergie déjà stockée. La réponse [[B]] ajoute les tensions au lieu des énergies."
+  },
+  {
+    "id": "qcm-sii-04-27",
+    "difficulty": "Calculatoire",
+    "question": "Une machine asynchrone de $2$ paires de pôles, alimentée en $50\\ \\text{Hz}$, a un glissement de $5\\,\\%$. Quelle est la fréquence des courants dans son rotor ?",
+    "options": [
+      "$47{,}5\\ \\text{Hz}$",
+      "$2{,}5\\ \\text{Hz}$",
+      "$50\\ \\text{Hz}$",
+      "$1{,}25\\ \\text{Hz}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Le rotor voit le champ tourner à la vitesse $\\Omega_s - \\Omega = g\\,\\Omega_s$.",
+      "$f_r = g\\,f = 0{,}05 \\times 50 = 2{,}5\\ \\text{Hz}$. Au démarrage ($g = 1$), elle vaut $50\\ \\text{Hz}$."
+    ],
+    "keyFormula": "$$f_r = g\\,f$$",
+    "trap": "La réponse [[A]] confond le glissement et la vitesse restante."
   }
 ]
