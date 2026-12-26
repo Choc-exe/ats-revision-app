@@ -9,7 +9,7 @@ export type EnglishPart = "grammaire" | "vocabulaire" | "methode" | "articles";
 export const ENGLISH_PARTS: { id: EnglishPart; label: string }[] = [
   { id: "grammaire", label: "Grammaire" },
   { id: "vocabulaire", label: "Vocabulaire" },
-  { id: "methode", label: "Méthode et oral" },
+  { id: "methode", label: "Compréhension et oral" },
   { id: "articles", label: "Articles" },
 ];
 
@@ -45,6 +45,8 @@ export function splitCounts(data: EnglishData, parts: Set<EnglishPart>, total: n
 /** Prend autant d'éléments dans chaque partie, en passant à la suivante quand une partie est vide. */
 const pickEvenly = <T,>(lists: T[][], count: number): T[] => interleave(shuffleArray(lists)).slice(0, count);
 
+const compare = (a: number, b: number) => (a === b ? 0 : a < b ? -1 : 1);
+
 export function buildEnglishSession(
   data: EnglishData,
   { parts, total, qcmShare }: { parts: Set<EnglishPart>; total: number; qcmShare: number }
@@ -52,10 +54,15 @@ export function buildEnglishSession(
   const counts = splitCounts(data, parts, total, qcmShare);
   const lastSeen = (item: QcmBankItem) => data.seen[item.question.id] ?? 0;
 
-  // D'abord les erreurs, puis les questions jamais vues, puis les plus anciennes.
-  const rank = (item: QcmBankItem) => (data.mistakes[item.question.id] ? -1 : lastSeen(item));
+  // Un quart d'erreurs au plus, puis les questions jamais vues, puis les plus anciennes.
+  const isMistake = (item: QcmBankItem) => Boolean(data.mistakes[item.question.id]);
+  const oldMistakes = shuffleArray(
+    data.bank.filter((item) => isMistake(item) && partOfQuestion(item) !== "articles" && parts.has(partOfQuestion(item)))
+  ).slice(0, Math.floor(counts.qcm / 4));
+  const chosen = new Set(oldMistakes.map((item) => item.question.id));
+  const rank = (item: QcmBankItem) => (chosen.has(item.question.id) ? -1 : isMistake(item) ? Infinity : lastSeen(item));
   const pool = (part: EnglishPart) =>
-    shuffleArray(data.bank.filter((item) => partOfQuestion(item) === part)).sort((a, b) => rank(a) - rank(b));
+    shuffleArray(data.bank.filter((item) => partOfQuestion(item) === part)).sort((a, b) => compare(rank(a), rank(b)));
 
   const classic = ENGLISH_PARTS.map((part) => part.id).filter((id) => id !== "articles" && parts.has(id));
   const pools = classic.map(pool);

@@ -87,9 +87,28 @@ function write(key: string, value: unknown) {
   }
 }
 
+/** Questions et cartes retirées du site : elles disparaissent aussi de la progression enregistrée. */
+const REMOVED = [
+  "qcm-ang-02-02",
+  "qcm-ang-02-03",
+  "qcm-ang-02-04",
+  "qcm-ang-02-05",
+  "qcm-ang-02-07",
+  "qcm-ang-02-12",
+  "qcm-ang-02-38",
+  "qcm-ang-02-39",
+  "fc-ang-02-02",
+  "fc-ang-02-03",
+  "fc-ang-02-04",
+];
+function withoutRemoved<T>(records: Record<string, T>): Record<string, T> {
+  for (const id of REMOVED) delete records[id];
+  return records;
+}
+
 // ---------------------------------------------------------------- Cartes
 
-export const getSrsRecords = () => read<SrsCardRecord>(SRS_KEY);
+export const getSrsRecords = () => withoutRemoved(read<SrsCardRecord>(SRS_KEY));
 
 export function rateFlashcardSrs(params: {
   cardId: string;
@@ -125,7 +144,7 @@ export function isDue(record: SrsCardRecord | undefined, now = Date.now()): bool
 
 // ---------------------------------------------------------------- Carnet d'erreurs
 
-export const getMistakesBook = () => read<MistakeRecord>(MISTAKES_KEY);
+export const getMistakesBook = () => withoutRemoved(read<MistakeRecord>(MISTAKES_KEY));
 
 export function recordQcmMistake(item: QcmBankItem) {
   const book = getMistakesBook();

@@ -30,11 +30,14 @@ const RETRY_AFTER = 4;
 export default function SessionRun({
   blocks,
   minutes,
+  retryErrors = true,
   onAnswer,
   onEnd,
 }: {
   blocks: SessionBlock[];
   minutes: number;
+  /** Repose une question ratée un peu plus tard dans la même séance. */
+  retryErrors?: boolean;
   /** Appelé à chaque réponse, avec l'identifiant de la question. */
   onAnswer?: (questionId: string) => void;
   onEnd: (summary: SessionSummary) => void;
@@ -111,7 +114,7 @@ export default function SessionRun({
         fixed: false,
       });
     }
-    if (!retry) {
+    if (!retry && retryErrors) {
       setQueue((all) => {
         const copy = [...all];
         copy.splice(Math.min(copy.length, index + 1 + RETRY_AFTER), 0, {

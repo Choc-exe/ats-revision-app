@@ -16,66 +16,6 @@
     ]
   },
   {
-    "id": "qcm-ang-02-02",
-    "difficulty": "Application directe",
-    "question": "Quel est le format de l'écrit d'anglais au concours ATS 2027 ?",
-    "options": [
-      "Un QCM de 2 heures",
-      "Une synthèse et un essai en 3 heures",
-      "Une version et un thème en 2 heures",
-      "Un résumé en français en 4 heures"
-    ],
-    "correct": 0,
-    "steps": [
-      "La notice décrit un QCM d'environ $100$ questions : grammaire et vocabulaire, puis compréhension de $3$ ou $4$ articles."
-    ]
-  },
-  {
-    "id": "qcm-ang-02-03",
-    "difficulty": "Application directe",
-    "question": "Combien de temps as-tu en moyenne par question pour $100$ questions en 2 heures ?",
-    "options": [
-      "$72$ secondes",
-      "$30$ secondes",
-      "$2$ minutes",
-      "$60$ secondes"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\frac{120 \\times 60}{100} = 72$ secondes. Comme il faut lire les articles, vise $40$ secondes en grammaire."
-    ]
-  },
-  {
-    "id": "qcm-ang-02-04",
-    "difficulty": "Application directe",
-    "question": "Que fais-tu quand tu hésites entre deux réponses au QCM ?",
-    "options": [
-      "J'élimine, je choisis, je marque la question et j'avance",
-      "Je reste dessus jusqu'à trouver la bonne réponse",
-      "Je laisse la question vide et je n'y reviens pas",
-      "Je relis tout l'article depuis le début"
-    ],
-    "correct": 0,
-    "steps": [
-      "Une question ne doit pas voler le temps de trois autres. Vérifie sur le sujet si les réponses fausses font perdre des points."
-    ]
-  },
-  {
-    "id": "qcm-ang-02-05",
-    "difficulty": "Application directe",
-    "question": "Quelle est la meilleure première étape devant un article ?",
-    "options": [
-      "Lire le titre, le début et la première phrase de chaque paragraphe",
-      "Traduire chaque phrase dans l'ordre",
-      "Lire les réponses avant les questions",
-      "Compter les mots inconnus"
-    ],
-    "correct": 0,
-    "steps": [
-      "On cherche d'abord le sujet et le plan. On relit ensuite le passage utile pour chaque question."
-    ]
-  },
-  {
     "id": "qcm-ang-02-06",
     "difficulty": "Intermédiaire",
     "question": "Dans un article, on lit : « The plan was shelved. » Le contexte parle d'un projet trop cher. Que veut dire « shelved » ?",
@@ -88,21 +28,6 @@
     "correct": 0,
     "steps": [
       "« Shelf » : étagère. Un projet mis sur l'étagère est abandonné, au moins pour un temps. Le contexte (trop cher) confirme."
-    ]
-  },
-  {
-    "id": "qcm-ang-02-07",
-    "difficulty": "Application directe",
-    "question": "Sur quoi l'oral d'anglais du concours ATS porte-t-il ?",
-    "options": [
-      "Un article de presse d'environ $500$ mots",
-      "Un enregistrement audio de $3$ minutes",
-      "Un extrait de roman",
-      "Un exposé préparé chez soi"
-    ],
-    "correct": 0,
-    "steps": [
-      "On le prépare pendant $25$ minutes, puis on le résume et on le commente avant un entretien."
     ]
   },
   {
@@ -163,21 +88,6 @@
     "correct": 0,
     "steps": [
       "*To play down* : minimiser. Le contraire est *to play up* ou *to exaggerate*."
-    ]
-  },
-  {
-    "id": "qcm-ang-02-12",
-    "difficulty": "Type Concours",
-    "question": "Les réponses proposées contiennent « always », « never », « some » et « all ». Laquelle est la plus prudente quand le texte dit « many experts agree » ?",
-    "options": [
-      "Celle avec « some » ou « many »",
-      "Celle avec « all »",
-      "Celle avec « always »",
-      "Celle avec « never »"
-    ],
-    "correct": 0,
-    "steps": [
-      "Les mots absolus sont souvent des pièges : « many » ne veut pas dire « all ». On vérifie toujours dans le texte."
     ]
   },
   {
@@ -556,36 +466,6 @@
     ]
   },
   {
-    "id": "qcm-ang-02-38",
-    "difficulty": "Application directe",
-    "question": "Que ne faut-il pas mettre dans le résumé de l'article ?",
-    "options": [
-      "Ton opinion",
-      "Le sujet de l'article",
-      "L'idée principale",
-      "La position de l'auteur"
-    ],
-    "correct": 0,
-    "steps": [
-      "L'avis personnel vient dans le commentaire, après le résumé."
-    ]
-  },
-  {
-    "id": "qcm-ang-02-39",
-    "difficulty": "Intermédiaire",
-    "question": "Dans un article, deux réponses te semblent justes. Que fais-tu en premier ?",
-    "options": [
-      "Je relis le passage et je compare chaque mot des deux réponses",
-      "Je choisis la plus longue",
-      "Je choisis celle qui reprend le plus de mots du texte",
-      "Je réponds avec mes connaissances"
-    ],
-    "correct": 0,
-    "steps": [
-      "Un seul mot (*all*, *only*, *always*) rend souvent une réponse fausse. Reprendre les mots du texte n'est pas une preuve."
-    ]
-  },
-  {
     "id": "qcm-ang-02-40",
     "difficulty": "Intermédiaire",
     "question": "Quelle phrase enchaîne correctement vers la deuxième idée du résumé ?",
@@ -598,6 +478,186 @@
     "correct": 0,
     "steps": [
       "*To go on to do* : passer à la suite. On ne répète pas le sujet (*the journalist he*)."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-41",
+    "difficulty": "Type Concours",
+    "question": "*“The reform was meant to ease the housing crisis. If anything, it has made it worse.”* What does the author mean?",
+    "options": [
+      "The reform may well have had the opposite effect.",
+      "The reform has had no effect at all.",
+      "The reform has solved part of the crisis.",
+      "The reform has not been applied yet."
+    ],
+    "correct": 0,
+    "steps": [
+      "*If anything* corrige ce qu'on attendait : « ce serait plutôt l'inverse »."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-42",
+    "difficulty": "Type Concours",
+    "question": "*“Hydrogen is no silver bullet.”* According to the author, hydrogen:",
+    "options": [
+      "will not solve the problem on its own",
+      "is too dangerous to be used",
+      "is the best solution available",
+      "costs less than expected"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A silver bullet* = une solution miracle. L'auteur ne rejette pas l'hydrogène : il en limite la portée."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-43",
+    "difficulty": "Type Concours",
+    "question": "*“Given the small sample, the findings should be treated with caution.”* Why should we be careful?",
+    "options": [
+      "Too few cases were studied.",
+      "The results were falsified.",
+      "The product is dangerous.",
+      "The study is too old."
+    ],
+    "correct": 0,
+    "steps": [
+      "*Given* = étant donné. *A sample* = un échantillon. *Findings* = les résultats d'une étude."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-44",
+    "difficulty": "Type Concours",
+    "question": "*“Electric cars are cleaner, albeit more expensive.”* Which word could replace *albeit*?",
+    "options": [
+      "although",
+      "because",
+      "unless",
+      "therefore"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Albeit* introduit une concession, comme *although*. Il s'emploie sans verbe."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-45",
+    "difficulty": "Type Concours",
+    "question": "*“The ministry stopped short of banning the product.”* The ministry:",
+    "options": [
+      "did not go as far as banning it",
+      "banned it for a short time",
+      "has just banned it",
+      "refused to talk about it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To stop short of doing* : ne pas aller jusqu'à faire."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-46",
+    "difficulty": "Type Concours",
+    "question": "*“Were the subsidies to end, many farms would go bankrupt.”* Which sentence has the same meaning?",
+    "options": [
+      "If the subsidies ended, many farms would go bankrupt.",
+      "The subsidies ended, so many farms went bankrupt.",
+      "Many farms went bankrupt because of the subsidies.",
+      "The subsidies will end when the farms go bankrupt."
+    ],
+    "correct": 0,
+    "steps": [
+      "*Were* + sujet + *to* : hypothèse à la forme inversée, sans *if*. Rien ne s'est encore produit."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-47",
+    "difficulty": "Intermédiaire",
+    "question": "*“The company has been slow to react, to say the least.”* The author thinks that the company:",
+    "options": [
+      "reacted far too slowly",
+      "reacted at the right time",
+      "was the last one to react",
+      "said very little"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To say the least* : « c'est le moins qu'on puisse dire ». La formule renforce la critique."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-48",
+    "difficulty": "Type Concours",
+    "question": "*“What was hailed as a revolution has turned out to be a damp squib.”* The innovation:",
+    "options": [
+      "was a disappointment",
+      "surprised everyone by its success",
+      "caused an explosion",
+      "is still being tested"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To turn out to be* = s'avérer. *A damp squib* : un pétard mouillé, au sens figuré aussi."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-49",
+    "difficulty": "Type Concours",
+    "question": "*“Critics argue that the tax hits the poorest hardest.”* Whose opinion is this?",
+    "options": [
+      "The critics', and not necessarily the journalist's",
+      "The journalist's",
+      "The government's",
+      "The poorest people's"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le journaliste rapporte un avis. *Argue* ne dit pas s'il le partage."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-50",
+    "difficulty": "Type Concours",
+    "question": "*“The plant, whose closure had long been expected, was given a last-minute reprieve.”* What happened?",
+    "options": [
+      "It was saved from closing, at least for now.",
+      "It closed earlier than planned.",
+      "It closed at the last minute.",
+      "It had never been at risk."
+    ],
+    "correct": 0,
+    "steps": [
+      "*A reprieve* = un sursis. *Whose closure* : dont la fermeture."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-51",
+    "difficulty": "Type Concours",
+    "question": "*“Output has more than halved.”* It used to be 100 units. It is now:",
+    "options": [
+      "below 50 units",
+      "exactly 50 units",
+      "between 50 and 100 units",
+      "above 200 units"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To halve* = réduire de moitié. *More than* : la baisse dépasse la moitié."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-52",
+    "difficulty": "Intermédiaire",
+    "question": "*“The engineers had no choice but to shut down the reactor.”* The engineers:",
+    "options": [
+      "were forced to shut it down",
+      "refused to shut it down",
+      "chose not to shut it down",
+      "forgot to shut it down"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To have no choice but to do* : ne pas avoir d'autre choix que de faire."
     ]
   }
 ]

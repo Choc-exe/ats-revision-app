@@ -52,7 +52,7 @@ export default function EnglishPage() {
         <header>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Travailler l&apos;anglais</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Tous les chapitres mélangés. Tes erreurs et les questions jamais vues passent en premier.
+            Tous les chapitres mélangés. Les questions jamais vues passent en premier, avec quelques-unes de tes erreurs.
           </p>
         </header>
       )}
@@ -66,6 +66,7 @@ export default function EnglishPage() {
         <SessionRun
           blocks={step.blocks}
           minutes={step.minutes}
+          retryErrors={false}
           onAnswer={markEnglishSeen}
           onEnd={(summary) => go({ name: "result", summary })}
         />
