@@ -1,30 +1,10 @@
-import { ImageResponse } from 'next/og';
+import { ImageResponse } from "next/og";
+import { logoDataUri } from "@/lib/logo";
 
-export const size = { width: 32, height: 32 };
-export const contentType = 'image/png';
+export const size = { width: 48, height: 48 };
+export const contentType = "image/png";
 
+/** Icône de l'onglet. */
 export default function Icon() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          background: '#dc2626', // Le rouge de notre charte (red-600)
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: '6px',
-          color: 'white',
-          fontWeight: 800,
-          fontSize: '16px',
-          fontFamily: 'sans-serif',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-        }}
-      >
-        A
-      </div>
-    ),
-    { ...size }
-  );
+  return new ImageResponse(<img src={logoDataUri(14)} width={size.width} height={size.height} alt="" />, size);
 }

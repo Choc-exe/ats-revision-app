@@ -2,6 +2,7 @@
 
 import SearchModal from "./SearchModal";
 import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,7 +15,6 @@ import {
   BookMarked,
   ChevronDown,
   ChevronRight,
-  GraduationCap,
   LayoutDashboard,
   Activity,
   Menu,
@@ -273,9 +273,7 @@ export default function Sidebar() {
       {/* 1. BARRE SUPÉRIEURE MOBILE (Visible uniquement sous le breakpoint lg: 1024px) */}
       <header className="no-print lg:hidden fixed top-0 inset-x-0 z-40 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs">
-            <GraduationCap className="w-4 h-4" />
-          </div>
+          <Logo className="w-8 h-8 shrink-0" />
           <span className="font-extrabold text-sm text-slate-900 dark:text-white tracking-tight">
             Prépa ATS
           </span>
@@ -348,9 +346,7 @@ export default function Sidebar() {
         >
           {(!isCollapsed || mobileOpen) && (
             <Link href="/" className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
-                <GraduationCap className="w-5 h-5" />
-              </div>
+              <Logo className="w-9 h-9 shrink-0" />
               <div className="flex flex-col truncate">
                 <span className="font-extrabold text-slate-900 dark:text-white tracking-tight text-[15px] leading-tight flex items-center gap-1.5">
                   Prépa ATS
