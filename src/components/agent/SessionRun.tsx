@@ -30,10 +30,13 @@ const RETRY_AFTER = 4;
 export default function SessionRun({
   blocks,
   minutes,
+  onAnswer,
   onEnd,
 }: {
   blocks: SessionBlock[];
   minutes: number;
+  /** Appelé à chaque réponse, avec l'identifiant de la question. */
+  onAnswer?: (questionId: string) => void;
   onEnd: (summary: SessionSummary) => void;
 }) {
   const [queue, setQueue] = useState<Entry[]>(() =>
@@ -84,6 +87,7 @@ export default function SessionRun({
   const answer = (letter: string) => {
     if (!question || item?.kind !== "question" || selected) return;
     setSelected(letter);
+    onAnswer?.(question.id);
     const { item: source, retry } = item;
     const right = letter === correctLetter(question);
     if (!retry) {

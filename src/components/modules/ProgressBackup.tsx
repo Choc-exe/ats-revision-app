@@ -13,6 +13,7 @@ const TOOL_PAGES = [
   "/agent",
   "/devoirs",
   "/examen",
+  "/entrainement-anglais",
   "/kholle",
   "/annales",
   "/formulaires",

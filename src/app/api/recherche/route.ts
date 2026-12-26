@@ -23,6 +23,7 @@ export async function GET() {
     { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
     { title: "Khôlles", text: "colle oral planche tirage", href: "/kholle" },
     { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },
+    { title: "Travailler l'anglais", text: "entraînement qcm cartes grammaire vocabulaire articles mélange", href: "/entrainement-anglais" },
     { title: "Simulateur de Bode", text: "gain phase filtre réponse indicielle asservissement", href: "/simulateur-bode" },
     { title: "Simulateur de Fourier et de Newton", text: "harmoniques spectre gibbs parseval", href: "/simulateur-fourier" },
     { title: "Cartes du jour et erreurs", text: "carnet d'erreurs flashcards révision sauvegarde progression exporter importer", href: "/cartes-du-jour" },

@@ -39,6 +39,7 @@ const SUBJECT_ICONS: Record<string, React.ReactNode> = {
 
 const TOOL_LINKS = [
   { href: "/", label: "Accueil", Icon: LayoutDashboard },
+  { href: "/entrainement-anglais", label: "Anglais", Icon: Languages },
   { href: "/kholle", label: "Khôlles", Icon: Presentation },
   { href: "/annales", label: "Annales", Icon: Landmark },
   { href: "/simulateur-bode", label: "Simulateur de Bode", Icon: Activity },

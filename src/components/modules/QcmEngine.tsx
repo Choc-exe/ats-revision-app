@@ -27,15 +27,23 @@ interface Session {
 }
 
 const RANDOM_QUESTIONS = 3;
+/** Une grande banque est vue par séries tirées au sort. */
+const SERIES = 15;
 
 export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterTitle, questions }: QcmEngineProps) {
   const [session, setSession] = useState<Session | null>(null);
   const storageKey = `ats-qcm-session:${subjectId}/${chapterId}`;
 
   const newSession = useCallback(
-    (only?: QcmSource[]): Session => ({
+    (only?: QcmSource[], wanted?: string): Session => ({
       questions: shuffleArray(
-        only ?? [...questions, ...drawForChapter(subjectId, chapterId, RANDOM_QUESTIONS)]
+        only ?? [
+          // La question demandée par la recherche fait toujours partie de la série.
+          ...shuffleArray(questions)
+            .sort((a, b) => Number(b.id === wanted) - Number(a.id === wanted))
+            .slice(0, SERIES),
+          ...drawForChapter(subjectId, chapterId, RANDOM_QUESTIONS),
+        ]
       ).map(prepareQuestion),
       answers: {},
       index: 0,
@@ -56,7 +64,7 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
         // Session illisible : on repart de zéro.
       }
     }
-    start ??= newSession();
+    start ??= newSession(undefined, wanted ?? undefined);
     if (wanted) {
       start.questions.sort((a, b) => Number(b.id === wanted) - Number(a.id === wanted));
     }

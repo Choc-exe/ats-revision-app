@@ -8,6 +8,7 @@ const RESULTS_KEY = "ats-results-v1";
 const DS_KEY = "ats-ds-v1";
 const SESSIONS_KEY = "ats-sessions-v1";
 const LATER_KEY = "ats-later-v1";
+const ENGLISH_KEY = "ats-english-seen-v1";
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Une carte revue à 5 jours ou plus est considérée comme sue. */
@@ -200,6 +201,12 @@ export function markLater(subjectId: string, chapterId: string) {
   write(LATER_KEY, { ...getLaterChapters(), [chapterKey(subjectId, chapterId)]: Date.now() });
 }
 
+/** Questions d'anglais déjà posées, avec la date : la séance propose d'abord celles qui n'ont jamais été vues. */
+export const getEnglishSeen = () => read<number>(ENGLISH_KEY);
+export function markEnglishSeen(questionId: string) {
+  write(ENGLISH_KEY, { ...getEnglishSeen(), [questionId]: Date.now() });
+}
+
 /** Séances de l'agent, rangées par date. */
 export const getSessions = () => Object.values(read<SessionRecord>(SESSIONS_KEY)).sort((a, b) => a.date - b.date);
 
@@ -239,6 +246,7 @@ export function exportProgress(): string {
       results: getChapterResults(),
       ds: getDsRecords(),
       sessions: read<SessionRecord>(SESSIONS_KEY),
+      english: getEnglishSeen(),
       profile: getProfile(),
     },
     null,
@@ -291,6 +299,12 @@ export function importProgress(json: string): { cards: number; mistakes: number 
   }
   write(DS_KEY, ds);
   write(SESSIONS_KEY, { ...(data.sessions ?? {}), ...read<SessionRecord>(SESSIONS_KEY) });
+
+  const seen = getEnglishSeen();
+  for (const [id, date] of Object.entries((data.english ?? {}) as Record<string, number>)) {
+    if (typeof date === "number" && date > (seen[id] ?? 0)) seen[id] = date;
+  }
+  write(ENGLISH_KEY, seen);
 
   // Le profil déjà choisi sur cet appareil est gardé.
   const profile = getProfile();
