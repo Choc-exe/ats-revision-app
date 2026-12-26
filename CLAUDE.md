@@ -22,6 +22,13 @@ de diplômes différents, qui passent le concours en 2027 ou en 2028. Le `README
 - Python du programme ATS : pas de récursivité, de numpy, de listes par compréhension, de tranches, de `[0] * n` ni de `.pop()`.
 - Couleurs : bleu pour les actions, rouge pour les formules à savoir. Vérifier le mode sombre et le mobile.
 
+## Économiser les tokens
+
+- Partir du tableau « Où se trouve quoi » du `README.md`, puis chercher avec Grep. Ne lire que la partie utile d'un fichier.
+- Ne pas ouvrir `content/` en entier : seulement le chapitre concerné. Exception : une relecture lit tout le chapitre.
+- Ne pas afficher les longues sorties : garder les erreurs et les dernières lignes.
+- Réponses courtes, sans répéter le code modifié.
+
 ## Fin de session
 
 Quand l'utilisateur a fini et que des fichiers ont changé, utiliser le skill `fin-session`.
