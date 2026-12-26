@@ -116,7 +116,7 @@ export function getContentCounts() {
   };
 }
 
-/** Titres ## et ### d'un cours, pour le sommaire et la recherche. */
+/** Titres ## et ### d'un cours, pour la recherche. */
 export function getSections(source: string) {
   const sections: { level: 2 | 3; title: string; text: string }[] = [];
   let inCode = false;

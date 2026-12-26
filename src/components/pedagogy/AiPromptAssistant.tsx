@@ -374,17 +374,6 @@ export default function AiPromptAssistant({
 
   return (
     <>
-      <button
-        type="button"
-        onMouseDown={(e) => e.preventDefault()}
-        onClick={handleOpen}
-        title="Préparer une question pour une IA"
-        className="no-print shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors cursor-pointer"
-      >
-        <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-        <span>Agent IA</span>
-      </button>
-
       {showFloating && (
         <button
           type="button"

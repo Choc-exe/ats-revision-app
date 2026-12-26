@@ -3,15 +3,14 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import { getSections, type MdxFile } from "@/lib/content-loader";
+import type { MdxFile } from "@/lib/content-loader";
 import CriticalFormula from "./CriticalFormula";
 import WarningBox from "./WarningBox";
 import SchemaPlaceholder from "./SchemaPlaceholder";
 import PythonSandbox from "./PythonSandbox";
 import PrintPdfButton from "./PrintPdfButton";
 import DsSolution from "./DsSolution";
-import TableOfContents from "./TableOfContents";
-import { createSlugger, remarkHeadingIds, remarkFrench } from "./heading-ids";
+import { remarkHeadingIds, remarkFrench } from "./heading-ids";
 
 type Props<T> = React.HTMLAttributes<T>;
 
@@ -131,8 +130,6 @@ interface MdxViewerProps {
 
 export default function MdxViewer({ source, variant, title }: MdxViewerProps) {
   const { label, pdf } = VARIANTS[variant];
-  const slug = createSlugger();
-  const toc = getSections(source).map((section) => ({ ...section, id: slug(`## ${section.title}`) }));
 
   return (
     <article
@@ -145,7 +142,6 @@ export default function MdxViewer({ source, variant, title }: MdxViewerProps) {
         <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{label}</span>
         <PrintPdfButton label={pdf} />
       </div>
-      {variant !== "summary" && <TableOfContents items={toc} />}
       <MDXRemote source={source} components={mdxComponents} options={mdxOptions} />
     </article>
   );

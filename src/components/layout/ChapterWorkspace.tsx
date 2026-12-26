@@ -92,7 +92,8 @@ export default function ChapterWorkspace({
               chapterNumber={chapterNumber}
               chapterTitle={chapterTitle}
               activeTab={activeTab}
-              showFloating={showFloatingAgent}
+              // Les cartes et le QCM tiennent souvent sans défiler : le bouton y reste visible.
+              showFloating={showFloatingAgent || activeTab === "flashcards" || activeTab === "qcm"}
             />
           </div>
 
