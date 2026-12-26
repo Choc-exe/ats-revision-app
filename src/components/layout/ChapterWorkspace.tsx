@@ -1,20 +1,17 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUp,
   BookOpen,
   CheckSquare,
-  ChevronLeft,
-  ChevronRight,
   ClipboardList,
   FileText,
   Layers,
   PenLine,
 } from "lucide-react";
-import { getSubjectById } from "@/lib/curriculum";
 import AiPromptAssistant from "@/components/pedagogy/AiPromptAssistant";
 import { SOURCE_ATTRIBUTE } from "@/lib/selection";
 
@@ -75,13 +72,6 @@ export default function ChapterWorkspace({
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
-  const { previous, next } = useMemo(() => {
-    const chapters = getSubjectById(subjectId)?.chapters ?? [];
-    const index = chapters.findIndex((chapter) => chapter.id === chapterId);
-    return { previous: chapters[index - 1], next: chapters[index + 1] };
-  }, [subjectId, chapterId]);
-  const neighbourTab = activeTab === "exercices" || activeTab === "ds" ? "cours" : activeTab;
-
   return (
     <div className="pb-16">
       <div className="no-print fixed top-0 inset-x-0 lg:left-[var(--sidebar-width,288px)] h-0.5 z-50 pointer-events-none">
@@ -140,41 +130,6 @@ export default function ChapterWorkspace({
 
       <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
         <div {...{ [SOURCE_ATTRIBUTE]: "" }}>{children}</div>
-
-        {(previous || next) && (
-          <div className="no-print mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3">
-            {previous ? (
-              <Link
-                href={`/${subjectId}/${previous.id}/${neighbourTab}`}
-                className="min-w-0 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4 text-slate-400 shrink-0" />
-                <span className="min-w-0">
-                  <span className="text-[11px] font-semibold text-slate-500 block">Chapitre précédent</span>
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate block">
-                    {previous.number}. {previous.title}
-                  </span>
-                </span>
-              </Link>
-            ) : (
-              <span className="hidden sm:block" />
-            )}
-            {next && (
-              <Link
-                href={`/${subjectId}/${next.id}/${neighbourTab}`}
-                className="min-w-0 flex items-center justify-end gap-2.5 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 transition-colors text-right"
-              >
-                <span className="min-w-0">
-                  <span className="text-[11px] font-semibold text-slate-500 block">Chapitre suivant</span>
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate block">
-                    {next.number}. {next.title}
-                  </span>
-                </span>
-                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-              </Link>
-            )}
-          </div>
-        )}
       </div>
 
       {showScrollTop && (
