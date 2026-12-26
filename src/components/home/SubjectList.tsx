@@ -69,9 +69,11 @@ export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) 
               ds
             )
           );
+          // La moyenne ne compte que le programme de l'année préparée.
+          const counted = levels.filter((_, idx) => !subject.chapters[idx].otherYear);
           const avgLevel =
-            levels.length > 0
-              ? Math.round(levels.reduce((a, b) => a + b, 0) / levels.length)
+            counted.length > 0
+              ? Math.round(counted.reduce((a, b) => a + b, 0) / counted.length)
               : 0;
 
           return (

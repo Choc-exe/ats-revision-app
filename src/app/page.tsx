@@ -137,7 +137,7 @@ export default function HomePage() {
             rel="noreferrer"
             className="underline hover:text-blue-600 dark:hover:text-sky-400"
           >
-            notice officielle {CONCOURS.session}
+            notice officielle {CONCOURS.noticeSession}
           </a>
         </span>
       </footer>

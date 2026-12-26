@@ -12,8 +12,8 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import { getChapterById, getSubjectById } from "@/lib/curriculum";
-import { CONCOURS } from "@/lib/concours";
+import { getChapterById, getSubjectById, isInProgram } from "@/lib/curriculum";
+import { CONCOURS, TO_CONFIRM } from "@/lib/concours";
 import { chapterLevel, isDue } from "@/lib/srs-storage";
 import { useProgress, type ChapterCount } from "./useProgress";
 
@@ -45,6 +45,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const due = Object.values(records).filter((record) => isDue(record)).length;
   const errors = Object.keys(mistakes).length;
   const started = chapters
+    .filter((chapter) => isInProgram(chapter.subjectId, chapter.chapterId))
     .map((chapter) => ({
       ...chapter,
       level: chapterLevel(chapter.subjectId, chapter.chapterId, chapter.cards, records, results, ds),
@@ -54,7 +55,9 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const weakestMeta = weakest && getChapterById(weakest.subjectId, weakest.chapterId);
 
   const written = ready ? daysUntil(CONCOURS.writtenStart) : 0;
-  const registration = ready ? daysUntil(CONCOURS.registrationEnd) : -1;
+  // Avant la rentrée, on compte les jours jusqu'à elle ; ensuite, jusqu'aux écrits.
+  const school = ready ? daysUntil(CONCOURS.schoolStart) : 0;
+  const ahead = school > 0;
 
   return (
     <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-5 items-stretch">
@@ -69,10 +72,10 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-sky-950/70 dark:text-sky-300 border border-blue-200/70 dark:border-sky-800/70">
               <Sparkles className="w-3 h-3" />
-              <span>Concours ATS {CONCOURS.session}</span>
+              <span>Objectif concours ATS {CONCOURS.session}</span>
             </span>
             <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-              {!ready ? "…" : written > 0 ? `Écrits dans J-${written}` : written > -3 ? "Écrits en cours" : "Session terminée"}
+              {!ready ? "…" : ahead ? "Préparation avant la rentrée" : written > 0 ? `Écrits dans ${written} j` : written > -3 ? "Écrits en cours" : "Session terminée"}
             </span>
           </div>
 
@@ -140,11 +143,10 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           </div>
           <div>
             <span className="block text-2xl font-extrabold text-slate-900 dark:text-white font-mono">
-              {!ready ? "…" : written > 0 ? `J-${written}` : written > -3 ? "Jour J" : "Fait"}
+              {!ready ? "…" : ahead ? `J-${school}` : written > 0 ? `J-${written}` : written > -3 ? "Jour J" : "Fait"}
             </span>
             <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              Écrits {CONCOURS.writtenLabel}
-              {registration >= 0 && ` • Inscr. J-${registration}`}
+              {ahead ? `Rentrée le ${CONCOURS.schoolStartLabel}` : `Écrits ${CONCOURS.writtenLabel}${TO_CONFIRM}`}
             </span>
           </div>
         </div>

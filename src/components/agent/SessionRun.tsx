@@ -139,7 +139,7 @@ export default function SessionRun({
     [item, entry, queue, index, next]
   );
 
-  /** Chapitre pas encore vu en classe : il sort de la séance, sans compter d'erreur. */
+  /** Chapitre pas encore étudié : il sort de la séance, sans compter d'erreur. */
   const skipChapter = () => {
     if (item?.kind !== "question" && item?.kind !== "read") return;
     const { subjectId, chapterId } = item.kind === "question" ? item.item : item;
@@ -180,7 +180,7 @@ export default function SessionRun({
       onClick={skipChapter}
       className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:underline cursor-pointer"
     >
-      Pas encore vu en classe : passer ce chapitre
+      Pas encore étudié : passer ce chapitre
     </button>
   );
 

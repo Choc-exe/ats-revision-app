@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Play, RefreshCw } from "lucide-react";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
-import { CONCOURS } from "@/lib/concours";
 import { buildDiagnostic, buildSession, chapterStates, weeklyPace, type AgentData, type SessionBlock } from "@/lib/agent";
 import { getSessions, type SessionRecord } from "@/lib/srs-storage";
 
@@ -44,7 +43,7 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, isNew, minutes, subjects, draw]
   );
-  const pace = weeklyPace(states, CONCOURS.writtenStart);
+  const pace = weeklyPace(states);
   const recent = sessions.filter((session) => session.date > Date.now() - WEEK).length;
   const total = blocks.reduce((sum, block) => sum + block.minutes, 0);
 
@@ -145,8 +144,10 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
       {pace.weeks > 0 && (
         <p className="text-sm text-slate-600 dark:text-slate-400">
           {pace.remaining === 0
-            ? "Tous les chapitres sont à 60 % ou plus. Passe aux devoirs et aux annales."
-            : `${pace.remaining} chapitres sur ${states.length} sont sous 60 %. Pour tous les atteindre avant l'écrit : environ ${pace.perWeek} par semaine pendant ${pace.weeks} semaines.`}
+            ? pace.ahead
+              ? "Tout le premier semestre est à 60 % ou plus. Tu peux avancer sur le second."
+              : "Tous les chapitres sont à 60 % ou plus. Passe aux devoirs et aux annales."
+            : `${pace.ahead ? "Objectif avant la rentrée : le premier semestre. " : ""}${pace.remaining} chapitre${pace.remaining > 1 ? "s" : ""} sur ${pace.total} ${pace.remaining > 1 ? "sont" : "est"} sous 60 %. Pour y arriver ${pace.ahead ? "à temps" : "avant l'écrit"} : environ ${pace.perWeek} par semaine pendant ${pace.weeks} semaine${pace.weeks > 1 ? "s" : ""}.`}
           {recent > 0 && ` Cette semaine : ${recent} séance${recent > 1 ? "s" : ""}.`}
         </p>
       )}

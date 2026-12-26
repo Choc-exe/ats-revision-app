@@ -1,5 +1,6 @@
 import type { FlashcardItem, QcmBankItem, SubjectId } from "@/types/pedagogy";
-import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { ATS_CURRICULUM, isInProgram } from "@/lib/curriculum";
+import { CONCOURS, isBeforeSchool } from "@/lib/concours";
 import {
   chapterKey,
   chapterLevel,
@@ -68,13 +69,13 @@ export interface AgentData {
   mistakes: Record<string, MistakeRecord>;
   results: Record<string, ChapterResult>;
   ds: Record<string, DsRecord>;
-  /** Chapitres pas encore vus en classe, avec la date où l'élève l'a dit. */
+  /** Chapitres pas encore étudiés, avec la date où l'élève l'a dit. */
   later: Record<string, number>;
 }
 
 export function chapterStates(data: AgentData, subjects: Set<string>, now = Date.now()): ChapterState[] {
   return ATS_CURRICULUM.filter((subject) => subjects.has(subject.id)).flatMap((subject) =>
-    subject.chapters.map((chapter) => {
+    subject.chapters.filter((chapter) => !chapter.otherYear).map((chapter) => {
       const key = chapterKey(subject.id, chapter.id);
       const own = Object.values(data.records).filter((r) => r.subjectId === subject.id && r.chapterId === chapter.id);
       const cardCount = data.cards.filter((c) => c.subjectId === subject.id && c.chapterId === chapter.id).length;
@@ -200,7 +201,7 @@ export function buildSession(
 
   // 1. Cartes arrivées à échéance, les plus en retard d'abord.
   const due = data.cards
-    .filter((card) => subjects.has(card.subjectId ?? "") && data.records[card.id] && isDue(data.records[card.id], now))
+    .filter((card) => subjects.has(card.subjectId ?? "") && isInProgram(card.subjectId ?? "", card.chapterId ?? "") && data.records[card.id] && isDue(data.records[card.id], now))
     .sort((a, b) => data.records[a.id].dueTimestamp - data.records[b.id].dueTimestamp)
     .slice(0, Math.floor((left * 0.35) / CARD_TIME));
   if (due.length > 0) {
@@ -215,7 +216,7 @@ export function buildSession(
   // 2. Erreurs du carnet, les plus fréquentes d'abord.
   const byId = new Map(data.bank.map((item) => [item.question.id, item]));
   const errors = Object.values(data.mistakes)
-    .filter((record) => subjects.has(record.subjectId))
+    .filter((record) => subjects.has(record.subjectId) && isInProgram(record.subjectId, record.chapterId))
     .sort((a, b) => b.wrongCount - a.wrongCount || a.lastFailedAt - b.lastFailedAt)
     .flatMap((record): QcmBankItem[] => {
       const question = record.question ?? byId.get(record.questionId)?.question;
@@ -307,16 +308,22 @@ export function buildDiagnostic(data: AgentData, subjects: Set<string>): Session
   return [
     block(
       `Faire le point, ${plural(questions.length, "question")}`,
-      "Une question simple par chapitre. Passe celles que tu n'as pas encore vues en classe.",
+      "Une question simple par chapitre. Passe celles que tu n'as pas encore étudiées.",
       questions.length * QUESTION_TIME,
       questions.map((item) => ({ kind: "question", item }))
     ),
   ];
 }
 
-/** Rythme pour amener tous les chapitres à 60 % avant l'écrit. */
-export function weeklyPace(states: ChapterState[], examDate: string, now = Date.now()) {
-  const remaining = states.filter((state) => state.level < 60).length;
-  const weeks = Math.max(0, Math.floor((new Date(examDate).getTime() - now) / (7 * DAY)));
-  return { remaining, weeks, perWeek: weeks > 0 ? Math.ceil(remaining / weeks) : remaining };
+/**
+ * Rythme pour amener les chapitres à 60 %.
+ * Avant la rentrée, l'objectif est le premier semestre ; ensuite, tout le programme avant l'écrit.
+ */
+export function weeklyPace(states: ChapterState[], now = Date.now()) {
+  const ahead = isBeforeSchool(now);
+  const goal = ahead ? states.filter((state) => state.semester === 1) : states;
+  const remaining = goal.filter((state) => state.level < 60).length;
+  const target = new Date(ahead ? CONCOURS.schoolStart : CONCOURS.writtenStart).getTime();
+  const weeks = Math.max(0, Math.floor((target - now) / (7 * DAY)));
+  return { ahead, total: goal.length, remaining, weeks, perWeek: weeks > 0 ? Math.ceil(remaining / weeks) : remaining };
 }

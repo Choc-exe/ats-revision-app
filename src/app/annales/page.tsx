@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
-import { CONCOURS } from "@/lib/concours";
+import { CONCOURS, TO_CONFIRM } from "@/lib/concours";
 
 export const metadata: Metadata = { title: "Annales" };
 
@@ -43,7 +43,7 @@ export default function AnnalesPage() {
       </section>
 
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
-        <h2 className="text-base font-bold text-slate-900 dark:text-white mb-3">Épreuves écrites {CONCOURS.session}</h2>
+        <h2 className="text-base font-bold text-slate-900 dark:text-white mb-3">Épreuves écrites (notice {CONCOURS.noticeSession})</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-slate-700 dark:text-slate-200">
             <thead className="border-b border-slate-200 dark:border-slate-700 text-xs">
@@ -69,9 +69,9 @@ export default function AnnalesPage() {
           </table>
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-3">
-          Oraux {CONCOURS.oralLabel} : maths, physique, SII et anglais, coefficient 2 chacun.{" "}
+          Session {CONCOURS.session} : écrits {CONCOURS.writtenLabel}, oraux {CONCOURS.oralLabel}{TO_CONFIRM}. À l&apos;oral : maths, physique, SII et anglais, coefficient 2 chacun.{" "}
           <a href={CONCOURS.notice} target="_blank" rel="noreferrer" className="underline hover:text-blue-600">
-            Notice officielle {CONCOURS.session}
+            Notice officielle {CONCOURS.noticeSession}
           </a>
         </p>
       </section>

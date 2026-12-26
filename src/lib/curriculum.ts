@@ -4,6 +4,7 @@ import type { ChapterMeta, SubjectMeta } from "@/types/pedagogy";
  * Menu du site. « id » est le nom du dossier dans content/<matière>/.
  * Pour changer l'ordre des chapitres (par exemple selon la progression de la classe),
  * il suffit de déplacer les lignes : les dossiers et la progression enregistrée ne changent pas.
+ * « otherYear » écarte des séances de l'agent un chapitre qui n'est pas au programme de l'année préparée.
  */
 export const ATS_CURRICULUM: SubjectMeta[] = [
   {
@@ -73,7 +74,7 @@ export const ATS_CURRICULUM: SubjectMeta[] = [
     chapters: [
       { id: "01-methodologie-resume-dissertation", number: "01", semester: 1, title: "Méthode du résumé et de la dissertation" },
       { id: "02-themes-oeuvres-concours", number: "02", semester: 1, title: "Utiliser les œuvres dans la dissertation" },
-      { id: "03-arcanes-de-la-creation", number: "03", semester: 1, title: "Thème 2026-2027 : Les arcanes de la création" },
+      { id: "03-arcanes-de-la-creation", number: "03", semester: 1, otherYear: true, title: "Thème 2026-2027 : Les arcanes de la création" },
     ],
   },
   {
@@ -100,6 +101,9 @@ export function getChapterById(subjectId: string, chapterId: string): ChapterMet
     chapters.find((chapter) => chapter.id.slice(0, 3) === chapterId.slice(0, 3))
   );
 }
+
+/** Faux pour un chapitre du programme d'une autre année. */
+export const isInProgram = (subjectId: string, chapterId: string) => !getChapterById(subjectId, chapterId)?.otherYear;
 
 export function getAllChapterParams() {
   return ATS_CURRICULUM.flatMap((subject) =>

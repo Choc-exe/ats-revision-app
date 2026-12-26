@@ -25,7 +25,7 @@ export async function GET() {
     { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },
     { title: "Simulateur de Bode", text: "gain phase filtre réponse indicielle asservissement", href: "/simulateur-bode" },
     { title: "Simulateur de Fourier et de Newton", text: "harmoniques spectre gibbs parseval", href: "/simulateur-fourier" },
-    { title: "Carnet d'erreurs", text: "sauvegarde progression exporter importer", href: "/carnet-erreurs" },
+    { title: "Cartes du jour et erreurs", text: "carnet d'erreurs flashcards révision sauvegarde progression exporter importer", href: "/cartes-du-jour" },
   ].map((page) => ({ ...page, id: page.href, type: "Page", subjectTitle: "Outils", chapterTitle: "" }));
 
   for (const subject of ATS_CURRICULUM) {

@@ -192,7 +192,7 @@ export function saveDsRecord(key: string, record: DsRecord) {
   write(DS_KEY, { ...getDsRecords(), [key]: record });
 }
 
-/** Chapitres pas encore vus en classe : l'agent ne les propose plus pendant deux semaines. */
+/** Chapitres pas encore étudiés : l'agent ne les propose plus pendant deux semaines. */
 export const LATER_DAYS = 14;
 export const getLaterChapters = () => read<number>(LATER_KEY);
 export function markLater(subjectId: string, chapterId: string) {
