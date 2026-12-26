@@ -1,16 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Sparkles,
-  X,
-  Copy,
-  Check,
-  ExternalLink,
-  BookOpen,
-  AlertTriangle,
-  Quote,
-} from "lucide-react";
+import { AlertTriangle, BookOpen, CircleHelp, Quote, Settings2, Sparkles, X } from "lucide-react";
 import {
   chapterLevel,
   getChapterResults,
@@ -20,6 +11,11 @@ import {
   type MistakeRecord,
 } from "@/lib/srs-storage";
 import type { ChapterTabId } from "@/components/layout/ChapterWorkspace";
+import { getSelectedRange, getSource, readHeading, readPassage, type Passage } from "@/lib/selection";
+import { toPlainText } from "@/lib/plain-text";
+import MathText from "@/components/mdx/MathText";
+import AiLinks from "@/components/pedagogy/AiLinks";
+import SelectionButton from "@/components/pedagogy/SelectionButton";
 
 interface AiPromptAssistantProps {
   subjectId: string;
@@ -105,19 +101,19 @@ const HELP_MODES: Array<{
   },
   {
     id: "example",
-    label: "Exemple ATS",
+    label: "Un exercice",
     instruction:
       "Propose un court exercice d'application réaliste de niveau Concours ATS sur ce point précis, suivi de sa correction rédigée.",
   },
   {
     id: "traps",
-    label: "Pièges de khôlle",
+    label: "Pièges",
     instruction:
       "Liste les erreurs classiques sur cette notion (signes, hypothèses, unités, cas limites) et comment les repérer vite.",
   },
   {
     id: "quiz",
-    label: "Quiz / Khôlle",
+    label: "M'interroger",
     instruction:
       "Pose-moi des questions progressives une par une (attends ma réponse avant de corriger) pour tester ma maîtrise de cette partie.",
   },
@@ -157,112 +153,14 @@ const TAB_LABELS: Record<ChapterTabId, string> = {
   ds: "DS Concours",
 };
 
-const AI_PROVIDERS = [
-  { name: "ChatGPT", href: "https://chatgpt.com/" },
-  { name: "Claude", href: "https://claude.ai/new" },
-  { name: "Gemini", href: "https://gemini.google.com/app" },
-  { name: "Mistral", href: "https://chat.mistral.ai/chat" },
-];
-
-const BLOCK_TAGS = new Set([
-  "P",
-  "DIV",
-  "LI",
-  "H1",
-  "H2",
-  "H3",
-  "H4",
-  "H5",
-  "H6",
-  "BLOCKQUOTE",
-  "PRE",
-  "TR",
-  "SECTION",
-  "ARTICLE",
-]);
-
-/**
- * Extrait proprement la sélection DOM de l'utilisateur en reconstituant les formules KaTeX
- * en LaTeX ($...$) au lieu de récupérer les dizaines de retours à la ligne MathML/spans.
- */
-function extractCleanSelectionText(): string {
-  const selection = window.getSelection();
-  if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
-    return "";
-  }
-
-  const rawText = selection.toString().trim();
-  if (!rawText) return "";
-
-  const container = document.createElement("div");
-  for (let i = 0; i < selection.rangeCount; i++) {
-    container.appendChild(selection.getRangeAt(i).cloneContents());
-  }
-
-  // Remplacer chaque rendu KaTeX par son source LaTeX propre
-  container.querySelectorAll(".katex").forEach((katexEl) => {
-    const ann = katexEl.querySelector('annotation[encoding="application/x-tex"]');
-    const tex = ann?.textContent?.trim();
-    if (tex) {
-      const isDisplay = Boolean(katexEl.closest(".katex-display"));
-      const replacement = document.createTextNode(
-        isDisplay ? ` $$${tex}$$ ` : `$${tex}$`
-      );
-      katexEl.replaceWith(replacement);
-    } else {
-      // S'il n'y a pas d'annotation, supprimer le MathML doublon
-      katexEl.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
-    }
-  });
-
-  // Au cas où la sélection ne commencerait qu'à l'intérieur d'un .katex-mathml / .katex-html
-  container.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
-
-  const parts: string[] = [];
-  const walk = (node: Node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      // Collapse internal newlines from JSX/HTML formatting inside inline nodes
-      const text = (node.textContent ?? "").replace(/\s*\r?\n\s*/g, " ");
-      if (text) parts.push(text);
-      return;
-    }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
-    const el = node as Element;
-    if (el.tagName === "BR") {
-      parts.push("\n");
-      return;
-    }
-    const isBlock = BLOCK_TAGS.has(el.tagName);
-    if (isBlock && parts.length > 0 && !parts[parts.length - 1].endsWith("\n")) {
-      parts.push("\n");
-    }
-    el.childNodes.forEach(walk);
-    if (isBlock && parts.length > 0 && !parts[parts.length - 1].endsWith("\n")) {
-      parts.push("\n");
-    }
-  };
-
-  walk(container);
-
-  const cleaned = parts
-    .join("")
-    .replace(/[ \t]+/g, " ")
-    .replace(/ *\n */g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-
-  if (cleaned) return cleaned;
-
-  // Fallback sûr si aucun nœud DOM n'a été capturé
-  return rawText.replace(/\s*\r?\n\s*/g, " ").replace(/[ \t]+/g, " ").trim();
-}
+const WHOLE = "Tout le chapitre";
 
 /**
  * Extrait uniquement la section ciblée du texte du cours lorsqu'un thème précis est sélectionné.
  */
 function extractSectionExcerpt(courseText: string, sectionTitle: string): string {
   if (!courseText) return "";
-  if (!sectionTitle || sectionTitle === "Tout le chapitre") {
+  if (!sectionTitle || sectionTitle === WHOLE) {
     return courseText.slice(0, 3500).trim();
   }
   const normalizedTarget = sectionTitle.replace(/\s+/g, " ").trim().toLowerCase();
@@ -293,69 +191,48 @@ export default function AiPromptAssistant({
 }: AiPromptAssistantProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [sections, setSections] = useState<string[]>([]);
-  const [selectedSection, setSelectedSection] = useState<string>("Tout le chapitre");
+  const [selectedSection, setSelectedSection] = useState<string>(WHOLE);
   const [helpMode, setHelpMode] = useState<HelpMode>("explain");
   const [depth, setDepth] = useState<DepthLevel>("ats");
 
-  // Passage surligné dans le cours (séparé de la question libre pour un prompt 100% clair)
-  const [selectedPassage, setSelectedPassage] = useState("");
+  /** Passage surligné dans la page. */
+  const [passage, setPassage] = useState<Passage | null>(null);
   const [userNote, setUserNote] = useState("");
+  const [showHelp, setShowHelp] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   const [courseText, setCourseText] = useState<string | null>(null);
   const [includeExcerpt, setIncludeExcerpt] = useState(false);
   const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
   const [includeMistakes, setIncludeMistakes] = useState(true);
   const [level, setLevel] = useState<number | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
 
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const previewRef = useRef<HTMLTextAreaElement>(null);
-
-  const handleOpen = () => {
-    if (typeof window !== "undefined") {
-      const cleanSel = extractCleanSelectionText();
-      if (cleanSel.length >= 3 && cleanSel.length <= 1600) {
-        setSelectedPassage(cleanSel);
-        setHelpMode("explain");
-      }
-
-      const headings = Array.from(
-        document.querySelectorAll("article h2, article h3, main h2, main h3")
-      )
-        .filter((el) => !el.closest(".hidden") && !el.closest("[role='dialog']"))
-        .map((el) => el.textContent?.trim() || "")
-        .filter((t) => t.length > 0 && t.length < 110);
-
-      const uniqueHeadings = Array.from(new Set(headings)).slice(0, 20);
-      setSections(uniqueHeadings);
-      if (
-        uniqueHeadings.length > 0 &&
-        selectedSection !== "Tout le chapitre" &&
-        !uniqueHeadings.includes(selectedSection)
-      ) {
-        setSelectedSection("Tout le chapitre");
-      }
-
-      const chapterMistakes = Object.values(getMistakesBook())
-        .filter((m) => m.subjectId === subjectId && m.chapterId === chapterId)
-        .sort((a, b) => b.lastFailedAt - a.lastFailedAt);
-      setMistakes(chapterMistakes);
-
-      const cards = getSrsRecords();
-      const own = Object.values(cards).filter(
-        (r) => r.subjectId === subjectId && r.chapterId === chapterId
-      ).length;
-      const estimated = chapterLevel(
-        subjectId,
-        chapterId,
-        Math.max(own, 15),
-        cards,
-        getChapterResults(),
-        getDsRecords()
-      );
-      setLevel(own > 0 || estimated > 0 ? estimated : null);
+  const open = (selected: Passage | null) => {
+    const headings = [...(getSource()?.querySelectorAll("h2, h3") ?? [])]
+      .map(readHeading)
+      .filter((title) => title.length > 0 && title.length < 110);
+    const unique = [...new Set(headings)].slice(0, 30);
+    setSections(unique);
+    setPassage(selected);
+    if (selected) {
+      setHelpMode("explain");
+      setSelectedSection(selected.section && unique.includes(selected.section) ? selected.section : WHOLE);
+    } else if (!unique.includes(selectedSection)) {
+      setSelectedSection(WHOLE);
     }
 
-    setCopyState("idle");
+    setMistakes(
+      Object.values(getMistakesBook())
+        .filter((m) => m.subjectId === subjectId && m.chapterId === chapterId)
+        .sort((a, b) => b.lastFailedAt - a.lastFailedAt)
+    );
+    const cards = getSrsRecords();
+    const own = Object.values(cards).filter((r) => r.subjectId === subjectId && r.chapterId === chapterId).length;
+    const estimated = chapterLevel(subjectId, chapterId, Math.max(own, 15), cards, getChapterResults(), getDsRecords());
+    setLevel(own > 0 || estimated > 0 ? estimated : null);
+
+    setShowHelp(false);
     setIsOpen(true);
 
     if (courseText === null) {
@@ -366,10 +243,16 @@ export default function AiPromptAssistant({
     }
   };
 
+  /** Bouton « Agent IA » : reprend aussi le passage surligné, s'il y en a un. */
+  const handleOpen = () => {
+    const range = getSelectedRange();
+    open(range && readPassage(range));
+  };
+
   useEffect(() => {
-    setSelectedSection("Tout le chapitre");
+    setSelectedSection(WHOLE);
     setCourseText(null);
-    setSelectedPassage("");
+    setPassage(null);
     setUserNote("");
     setIsOpen(false);
   }, [subjectId, chapterId]);
@@ -381,6 +264,7 @@ export default function AiPromptAssistant({
     };
     window.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
+    dialog.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
@@ -405,17 +289,13 @@ export default function AiPromptAssistant({
       lines.push(`Mon niveau estimé sur ce chapitre : ${level}/100.`);
     }
 
-    if (selectedPassage.trim()) {
-      lines.push(
-        "",
-        "Passage du cours que je veux comprendre :",
-        `« ${selectedPassage.trim()} »`
-      );
+    if (passage) {
+      lines.push("", "Passage qui me pose problème (formules en LaTeX) :", '"""', passage.text, '"""');
     }
 
     if (userNote.trim()) {
       lines.push("", `Ma question : ${userNote.trim()}`);
-    } else if (!selectedPassage.trim()) {
+    } else if (!passage) {
       lines.push(
         "",
         `Ma demande : Aide-moi à maîtriser « ${selectedSection} » dans ce chapitre.`
@@ -464,7 +344,7 @@ export default function AiPromptAssistant({
     selectedSection,
     helpMode,
     depth,
-    selectedPassage,
+    passage,
     userNote,
     level,
     includeMistakes,
@@ -473,27 +353,24 @@ export default function AiPromptAssistant({
     courseText,
   ]);
 
-  const handleCopy = () => {
-    navigator.clipboard
-      .writeText(generatedPrompt)
-      .then(() => {
-        setCopyState("copied");
-        setTimeout(() => setCopyState("idle"), 2400);
-      })
-      .catch(() => {
-        setCopyState("failed");
-        setTimeout(() => previewRef.current?.select(), 50);
-      });
-  };
-
   const placeholder = {
-    explain: "Précise ce qui te bloque sur ce passage ou cette notion...",
-    derivation: "Quelle formule ou étape de démonstration veux-tu détailler ?",
-    hint: "Colle l'énoncé de l'exercice et ce que tu as déjà essayé...",
-    example: "Facultatif : précise le sous-thème sur lequel tu veux t'entraîner",
-    traps: "Facultatif : un point particulier qui te fait hésiter ?",
-    quiz: "Facultatif : une partie précise à réviser",
+    explain: passage ? "Ce que tu ne comprends pas dans ce passage" : "La notion que tu ne comprends pas",
+    derivation: "La formule ou l'étape à détailler",
+    hint: "Colle l'énoncé et ce que tu as déjà essayé",
+    example: "Un sous-thème précis, si tu veux",
+    traps: "Un point qui te fait hésiter, si tu veux",
+    quiz: "Une partie précise à réviser, si tu veux",
   }[helpMode];
+
+  const label = "block text-xs font-bold text-slate-700 dark:text-slate-300";
+  const chip = (active: boolean) =>
+    `rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+      active
+        ? "border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:border-sky-400 dark:text-sky-300"
+        : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+    }`;
+  const iconButton =
+    "p-1.5 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200";
 
   return (
     <>
@@ -501,7 +378,7 @@ export default function AiPromptAssistant({
         type="button"
         onMouseDown={(e) => e.preventDefault()}
         onClick={handleOpen}
-        title="Agent IA : créer un prompt précis adapté à ce thème"
+        title="Préparer une question pour une IA"
         className="no-print shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 transition-colors cursor-pointer"
       >
         <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
@@ -513,7 +390,7 @@ export default function AiPromptAssistant({
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={handleOpen}
-          title="Agent IA : créer un prompt précis adapté à ce thème"
+          title="Préparer une question pour une IA"
           className="no-print fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-blue-600 text-white px-4 py-2.5 text-xs font-bold shadow-lg hover:bg-slate-800 dark:hover:bg-blue-500 transition-all cursor-pointer border border-slate-700 dark:border-blue-400"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
@@ -521,267 +398,186 @@ export default function AiPromptAssistant({
         </button>
       )}
 
+      {!isOpen && <SelectionButton onAsk={open} />}
+
       {isOpen && (
         <div
           className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs sm:p-4"
           onClick={() => setIsOpen(false)}
         >
           <div
+            ref={dialog}
             role="dialog"
             aria-modal="true"
             aria-label="Agent IA"
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4"
+            className="w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4 outline-none!"
           >
-            {/* En-tête */}
-            <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
+                <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
                   <Sparkles className="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0" />
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
-                    Agent IA
-                  </h2>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                    {TAB_LABELS[activeTab]}
-                  </span>
-                </div>
+                  Agent IA
+                </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
                   {chapterNumber}. {chapterTitle}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Fermer"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* 1. Thème ciblé */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                Thème ciblé
-              </label>
-              <select
-                value={selectedSection}
-                onChange={(e) => setSelectedSection(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="Tout le chapitre">Tout le chapitre</option>
-                {sections.map((sec) => (
-                  <option key={sec} value={sec}>
-                    {sec}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* 2. Besoin & 3. Niveau */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="sm:col-span-2 space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                  Besoin
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {HELP_MODES.map((mode) => {
-                    const active = helpMode === mode.id;
-                    return (
-                      <button
-                        key={mode.id}
-                        type="button"
-                        onClick={() => setHelpMode(mode.id)}
-                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                          active
-                            ? "border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:border-sky-400 dark:text-sky-300"
-                            : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-                        }`}
-                      >
-                        {mode.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                  Niveau
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {DEPTH_LEVELS.map((lvl) => {
-                    const active = depth === lvl.id;
-                    return (
-                      <button
-                        key={lvl.id}
-                        type="button"
-                        onClick={() => setDepth(lvl.id)}
-                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                          active
-                            ? "border-slate-900 bg-slate-900 text-white dark:bg-sky-500 dark:border-sky-500 dark:text-slate-950"
-                            : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-                        }`}
-                      >
-                        {lvl.label}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                <button
+                  type="button"
+                  onClick={() => setShowHelp((v) => !v)}
+                  aria-expanded={showHelp}
+                  aria-label="Comment ça marche ?"
+                  title="Comment ça marche ?"
+                  className={`${iconButton} ${showHelp ? "bg-blue-50 text-blue-700 dark:bg-sky-950/60 dark:text-sky-300" : ""}`}
+                >
+                  <CircleHelp className="w-5 h-5" />
+                </button>
+                <button type="button" onClick={() => setIsOpen(false)} aria-label="Fermer" className={iconButton}>
+                  <X className="w-5 h-5" />
+                </button>
               </div>
             </div>
 
-            {/* 4. Passage surligné (si capturé) + Question */}
-            <div className="space-y-2">
-              {selectedPassage && (
-                <div className="rounded-xl border border-blue-200 dark:border-sky-800 bg-blue-50/60 dark:bg-sky-950/30 p-3 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 dark:text-sky-300">
-                      <Quote className="w-3.5 h-3.5" />
-                      <span>Passage sélectionné dans le cours</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPassage("")}
-                      className="text-[11px] font-semibold text-slate-500 hover:text-red-600 cursor-pointer"
-                    >
-                      Retirer
-                    </button>
-                  </div>
-                  <textarea
-                    rows={2}
-                    value={selectedPassage}
-                    onChange={(e) => setSelectedPassage(e.target.value)}
-                    aria-label="Passage sélectionné dans le cours"
-                    className="w-full rounded-lg border border-blue-200/80 dark:border-sky-900 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-              )}
+            {showHelp && (
+              <div className="rounded-xl bg-blue-50 dark:bg-sky-950/40 p-3.5 text-sm text-slate-800 dark:text-slate-200 space-y-2">
+                <ol className="list-decimal pl-5 space-y-1">
+                  <li>
+                    <strong>Surligne</strong> un passage de la page, puis clique sur « Demander à l&apos;IA ».
+                  </li>
+                  <li>
+                    <strong>Choisis</strong> l&apos;aide que tu veux. Le site écrit le message pour toi.
+                  </li>
+                  <li>
+                    <strong>Clique sur ton IA</strong> : le message est copié. Colle-le (Ctrl+V) et envoie.
+                  </li>
+                </ol>
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Tu peux aussi l&apos;ouvrir sans rien surligner. L&apos;IA peut se tromper : vérifie avec le cours.
+                </p>
+              </div>
+            )}
 
-              <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Ta question (optionnel)
-                </label>
-                {userNote && (
-                  <button
-                    type="button"
-                    onClick={() => setUserNote("")}
-                    className="text-[11px] font-semibold text-slate-400 hover:text-red-600 cursor-pointer"
-                  >
-                    Effacer
+            {passage ? (
+              <div className="rounded-xl border-l-4 border-blue-600 dark:border-sky-400 bg-slate-50 dark:bg-slate-800/60 px-3 py-2.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                  <span className="inline-flex items-center gap-1.5 text-blue-700 dark:text-sky-300">
+                    <Quote className="w-3.5 h-3.5" /> Passage surligné
+                  </span>
+                  <button type="button" onClick={() => setPassage(null)} className="text-slate-500 dark:text-slate-400 hover:text-red-600 cursor-pointer">
+                    Retirer
                   </button>
+                </div>
+                <div className="math-flow max-h-32 overflow-y-auto text-sm text-slate-800 dark:text-slate-200">
+                  <MathText text={passage.text} />
+                </div>
+                {passage.cut && (
+                  <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                    Passage trop long : seul le début est gardé.
+                  </p>
                 )}
               </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400">
+                Pour une aide plus précise, surligne d&apos;abord un passage de la page.
+              </p>
+            )}
+
+            <div className="space-y-1.5">
+              <span className={label}>Que veux-tu ?</span>
+              <div className="flex flex-wrap gap-1.5">
+                {HELP_MODES.map((mode) => (
+                  <button key={mode.id} type="button" aria-pressed={helpMode === mode.id} onClick={() => setHelpMode(mode.id)} className={chip(helpMode === mode.id)}>
+                    {mode.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="ai-note" className={label}>
+                Ta question (facultatif)
+              </label>
               <textarea
+                id="ai-note"
                 rows={2}
                 value={userNote}
                 onChange={(e) => setUserNote(e.target.value)}
                 placeholder={placeholder}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => setIncludeExcerpt((v) => !v)}
-                  disabled={courseText === ""}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-40 ${
-                    includeExcerpt
-                      ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-sky-950/50 dark:border-sky-400 dark:text-sky-300"
-                      : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
-                  }`}
-                >
-                  <BookOpen className="w-3 h-3" />
-                  <span>
-                    {includeExcerpt
-                      ? "Extrait du cours inclus"
-                      : "+ Joindre l'extrait du cours"}
-                  </span>
-                </button>
-
-                {mistakes.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setIncludeMistakes((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                      includeMistakes
-                        ? "border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:border-amber-400 dark:text-amber-300"
-                        : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
-                    }`}
-                  >
-                    <AlertTriangle className="w-3 h-3" />
-                    <span>
-                      {includeMistakes
-                        ? `${mistakes.length} erreur${mistakes.length > 1 ? "s" : ""} incluse${mistakes.length > 1 ? "s" : ""}`
-                        : `+ Inclure mes ${mistakes.length} erreur${mistakes.length > 1 ? "s" : ""}`}
-                    </span>
-                  </button>
-                )}
-              </div>
             </div>
 
-            {/* 5. Prompt généré + Copier & Ouvrir */}
-            <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  Prompt prêt à copier
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-                    copyState === "copied"
-                      ? "bg-emerald-600 text-white"
-                      : "bg-blue-600 hover:bg-blue-500 text-white"
-                  }`}
-                >
-                  {copyState === "copied" ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Copié !</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copier le prompt</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <textarea
-                ref={previewRef}
-                readOnly
-                value={generatedPrompt}
-                rows={6}
-                aria-label="Prompt généré"
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 leading-relaxed focus:outline-none"
-              />
-
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  Copier &amp; ouvrir :
-                </span>
-                {AI_PROVIDERS.map(({ name, href }) => (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={handleCopy}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-blue-500 hover:text-blue-600 dark:hover:text-sky-400 transition-colors"
-                  >
-                    <span>{name}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                ))}
-              </div>
-
-              {copyState === "failed" && (
-                <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
-                  Copie automatique bloquée : sélectionnez le texte ci-dessus et faites Ctrl+C.
-                </p>
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowSettings((v) => !v)}
+                aria-expanded={showSettings}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:underline cursor-pointer"
+              >
+                <Settings2 className="w-3.5 h-3.5" /> {showSettings ? "Cacher les réglages" : "Réglages"}
+              </button>
+              {showSettings && (
+                <div className="mt-3 space-y-3">
+                  <div className="space-y-1.5">
+                    <label htmlFor="ai-section" className={label}>
+                      Partie du chapitre
+                    </label>
+                    <select
+                      id="ai-section"
+                      value={selectedSection}
+                      onChange={(e) => setSelectedSection(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                      {[WHOLE, ...sections].map((section) => (
+                        <option key={section} value={section}>
+                          {toPlainText(section)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <span className={label}>Niveau de la réponse</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {DEPTH_LEVELS.map((item) => (
+                        <button key={item.id} type="button" aria-pressed={depth === item.id} onClick={() => setDepth(item.id)} className={chip(depth === item.id)}>
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <span className={label}>Ajouter au message</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        aria-pressed={includeExcerpt}
+                        onClick={() => setIncludeExcerpt((v) => !v)}
+                        disabled={!courseText}
+                        className={`${chip(includeExcerpt)} inline-flex items-center gap-1.5 disabled:opacity-40`}
+                      >
+                        <BookOpen className="w-3 h-3" /> Extrait du cours
+                      </button>
+                      {mistakes.length > 0 && (
+                        <button
+                          type="button"
+                          aria-pressed={includeMistakes}
+                          onClick={() => setIncludeMistakes((v) => !v)}
+                          className={`${chip(includeMistakes)} inline-flex items-center gap-1.5`}
+                        >
+                          <AlertTriangle className="w-3 h-3" /> Mes erreurs ({Math.min(4, mistakes.length)})
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
               )}
+            </div>
+
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
+              <AiLinks prompt={generatedPrompt} />
             </div>
           </div>
         </div>

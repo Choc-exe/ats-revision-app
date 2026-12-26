@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getSubjectById } from "@/lib/curriculum";
 import AiPromptAssistant from "@/components/pedagogy/AiPromptAssistant";
+import { SOURCE_ATTRIBUTE } from "@/lib/selection";
 
 export type ChapterTabId = "cours" | "synthese" | "flashcards" | "qcm" | "exercices" | "ds";
 
@@ -138,7 +139,7 @@ export default function ChapterWorkspace({
       </header>
 
       <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
-        {children}
+        <div {...{ [SOURCE_ATTRIBUTE]: "" }}>{children}</div>
 
         {(previous || next) && (
           <div className="no-print mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3">
