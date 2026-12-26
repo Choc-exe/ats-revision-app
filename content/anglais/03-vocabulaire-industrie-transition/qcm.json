@@ -178,5 +178,905 @@
     "steps": [
       "*Greenwashing* : faire semblant d'être écologique pour son image."
     ]
+  },
+  {
+    "id": "qcm-ang-03-13",
+    "difficulty": "Application directe",
+    "question": "What is *a power outage*?",
+    "options": [
+      "A period without electricity",
+      "A sudden rise in prices",
+      "A very powerful engine",
+      "A place where power is produced"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Outage* : interruption. *A power outage* = une coupure de courant."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-14",
+    "difficulty": "Application directe",
+    "question": "Comment dit-on « une éolienne » ?",
+    "options": [
+      "a wind turbine",
+      "a windshield",
+      "a solar panel",
+      "a power line"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Wind* = le vent. *A windshield* est un pare-brise."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-15",
+    "difficulty": "Application directe",
+    "question": "Coal, oil and natural gas are …….",
+    "options": [
+      "fossil fuels",
+      "raw powers",
+      "renewable sources",
+      "greenhouse effects"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Fuel* = combustible. *Fossil fuels* = les combustibles fossiles."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-16",
+    "difficulty": "Application directe",
+    "question": "*“The country will phase out coal.”* What will happen?",
+    "options": [
+      "Coal will be abandoned step by step",
+      "Coal will be used more and more",
+      "Coal will be banned tomorrow",
+      "Coal will be sold abroad"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To phase out* : abandonner progressivement."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-17",
+    "difficulty": "Application directe",
+    "question": "*A drought* is a long period:",
+    "options": [
+      "without enough rain",
+      "with very heavy rain",
+      "of extreme cold",
+      "of strong winds"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A drought* = une sécheresse. *A flood* = une inondation."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-18",
+    "difficulty": "Intermédiaire",
+    "question": "Comment dit-on « le réchauffement climatique » ?",
+    "options": [
+      "global warming",
+      "global warning",
+      "worldwide heater",
+      "climate heatwave"
+    ],
+    "correct": 0,
+    "steps": [
+      "Attention à l'orthographe : *warming* (réchauffement), *warning* (avertissement)."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-19",
+    "difficulty": "Intermédiaire",
+    "question": "This old building is badly ……, so a lot of heat is lost.",
+    "options": [
+      "insulated",
+      "isolated",
+      "insured",
+      "installed"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Insulated* = isolé contre le froid ou le bruit. *Isolated* = seul, à l'écart."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-20",
+    "difficulty": "Application directe",
+    "question": "*A dam* is:",
+    "options": [
+      "a wall built across a river",
+      "a road under the sea",
+      "a machine that cleans water",
+      "a boat that carries oil"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A dam* = un barrage."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-21",
+    "difficulty": "Intermédiaire",
+    "question": "Engineers want to *harness* the power of the waves. They want to:",
+    "options": [
+      "use it",
+      "stop it",
+      "measure it",
+      "reduce it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To harness* : exploiter, tirer parti de."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-22",
+    "difficulty": "Intermédiaire",
+    "question": "Burning coal …… CO₂ into the atmosphere.",
+    "options": [
+      "releases",
+      "relieves",
+      "removes",
+      "replaces"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To release* : libérer, rejeter. *To relieve* = soulager."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-23",
+    "difficulty": "Application directe",
+    "question": "*A landfill* is a place where:",
+    "options": [
+      "waste is buried",
+      "planes land",
+      "trees are planted",
+      "goods are sold"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A landfill* = une décharge."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-24",
+    "difficulty": "Intermédiaire",
+    "question": "*A by-product* is something that is:",
+    "options": [
+      "produced in addition to the main product",
+      "bought at a low price",
+      "sold by a competitor",
+      "made by hand"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A by-product* = un sous-produit."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-25",
+    "difficulty": "Intermédiaire",
+    "question": "Solar farms produce too much at noon and nothing at night, so …… is essential.",
+    "options": [
+      "storage",
+      "shortage",
+      "outage",
+      "leakage"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Storage* = le stockage. *Shortage* = une pénurie."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-26",
+    "difficulty": "Intermédiaire",
+    "question": "*A sustainable solution* is one that:",
+    "options": [
+      "can last without harming future generations",
+      "is very quick to install",
+      "is supported by the government",
+      "can be sold at a high price"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Sustainable* : durable, au sens du respect de l'avenir."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-27",
+    "difficulty": "Application directe",
+    "question": "Comment dit-on « une chaîne de montage » ?",
+    "options": [
+      "an assembly line",
+      "a mounting chain",
+      "a supply chain",
+      "a production string"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To assemble* = monter. *A supply chain* = une chaîne d'approvisionnement."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-28",
+    "difficulty": "Application directe",
+    "question": "*Raw materials* are materials that:",
+    "options": [
+      "have not been processed yet",
+      "are dangerous",
+      "have been recycled",
+      "are very expensive"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Raw* = brut, cru. *Raw materials* = les matières premières."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-29",
+    "difficulty": "Application directe",
+    "question": "The parts were ……, so they were sent back.",
+    "options": [
+      "faulty",
+      "flawless",
+      "reliable",
+      "available"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Faulty* = défectueux. *Flawless* = sans défaut."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-30",
+    "difficulty": "Application directe",
+    "question": "*“The pump has broken down.”* What happened?",
+    "options": [
+      "It has stopped working",
+      "It has been sold",
+      "It has been installed",
+      "It has become cheaper"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To break down* : tomber en panne."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-31",
+    "difficulty": "Application directe",
+    "question": "*“They carried out tests.”* They:",
+    "options": [
+      "performed them",
+      "cancelled them",
+      "paid for them",
+      "failed them"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To carry out* : réaliser, effectuer."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-32",
+    "difficulty": "Intermédiaire",
+    "question": "*Reshoring* means:",
+    "options": [
+      "bringing production back to the home country",
+      "selling products by the sea",
+      "moving factories abroad",
+      "closing a factory for good"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Reshoring* = la relocalisation. *Offshoring* = la délocalisation."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-33",
+    "difficulty": "Intermédiaire",
+    "question": "Which tool do you use to tighten a nut?",
+    "options": [
+      "a wrench",
+      "a saw",
+      "a hammer",
+      "a ruler"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A wrench* (États-Unis) ou *a spanner* (Royaume-Uni) = une clé. *A nut* = un écrou."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-34",
+    "difficulty": "Type Concours",
+    "question": "*Wear and tear* is:",
+    "options": [
+      "damage caused by normal use",
+      "protective clothing",
+      "a type of accident",
+      "the noise of a machine"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Wear and tear* = l'usure normale."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-35",
+    "difficulty": "Intermédiaire",
+    "question": "The two metal sheets are …… together with intense heat.",
+    "options": [
+      "welded",
+      "wielded",
+      "weighed",
+      "wrapped"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To weld* = souder. *To wield* = manier."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-36",
+    "difficulty": "Intermédiaire",
+    "question": "All products must *comply with* safety standards. They must:",
+    "options": [
+      "respect them",
+      "change them",
+      "ignore them",
+      "write them"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To comply with* : respecter, être conforme à."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-37",
+    "difficulty": "Application directe",
+    "question": "*A deadline* is:",
+    "options": [
+      "the date by which work must be finished",
+      "a dangerous wire",
+      "a line that no longer works",
+      "the end of a contract"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A deadline* = une date limite."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-38",
+    "difficulty": "Application directe",
+    "question": "*“The project is behind schedule.”* The project is:",
+    "options": [
+      "late",
+      "finished early",
+      "too expensive",
+      "secret"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Behind schedule* = en retard. *Ahead of schedule* = en avance."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-39",
+    "difficulty": "Intermédiaire",
+    "question": "When a firm *outsources* its IT support, it:",
+    "options": [
+      "pays another company to do it",
+      "does it entirely by itself",
+      "stops doing it",
+      "moves it to a new office"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To outsource* : externaliser, sous-traiter."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-40",
+    "difficulty": "Intermédiaire",
+    "question": "*A patent* gives an inventor:",
+    "options": [
+      "the exclusive right to use an invention for some years",
+      "a loan from a bank",
+      "a prize for a discovery",
+      "a list of customers"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A patent* = un brevet."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-41",
+    "difficulty": "Application directe",
+    "question": "Comment dit-on « un entrepôt » ?",
+    "options": [
+      "a warehouse",
+      "a greenhouse",
+      "a household",
+      "a workshop"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A warehouse* = un entrepôt. *A workshop* = un atelier. *A greenhouse* = une serre."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-42",
+    "difficulty": "Type Concours",
+    "question": "This steel beam can …… very heavy loads.",
+    "options": [
+      "withstand",
+      "withdraw",
+      "withhold",
+      "withgo"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To withstand* = résister à. *To withdraw* = retirer. *To withhold* = retenir."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-43",
+    "difficulty": "Application directe",
+    "question": "*A data breach* happens when:",
+    "options": [
+      "private data are accessed or stolen",
+      "a computer is too slow",
+      "data are saved twice",
+      "a file is too large"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A data breach* = une fuite de données."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-44",
+    "difficulty": "Application directe",
+    "question": "*A skilled worker* is someone who:",
+    "options": [
+      "has the training needed for the job",
+      "works at night",
+      "has just been hired",
+      "earns very little"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A skill* = une compétence. *Skilled* = qualifié."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-45",
+    "difficulty": "Application directe",
+    "question": "Which verb is the opposite of *to hire*?",
+    "options": [
+      "to dismiss",
+      "to rent",
+      "to apply",
+      "to employ"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To hire* = embaucher. *To dismiss*, *to fire* = licencier."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-46",
+    "difficulty": "Application directe",
+    "question": "The workers went on …… to demand better pay.",
+    "options": [
+      "strike",
+      "struck",
+      "stroke",
+      "streak"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To go on strike* = se mettre en grève."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-47",
+    "difficulty": "Intermédiaire",
+    "question": "The campaign aims to *raise awareness* of water waste. It aims to:",
+    "options": [
+      "make people conscious of the problem",
+      "collect money",
+      "punish people",
+      "increase prices"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To raise awareness* : sensibiliser."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-48",
+    "difficulty": "Application directe",
+    "question": "She applied for a job in a robotics firm. She:",
+    "options": [
+      "asked to be given the job",
+      "refused the job",
+      "lost the job",
+      "created the job"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To apply for* : postuler à."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-49",
+    "difficulty": "Type Concours",
+    "question": "*“The gap between rich and poor is widening.”* This means that:",
+    "options": [
+      "inequality is growing",
+      "everyone is getting richer",
+      "poverty has disappeared",
+      "inequality is falling"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A gap* = un écart. *To widen* = s'élargir."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-50",
+    "difficulty": "Intermédiaire",
+    "question": "The factory cannot *meet the demand*. It:",
+    "options": [
+      "does not produce enough",
+      "has too many workers",
+      "refuses new customers",
+      "sells at a loss"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To meet the demand* : satisfaire la demande."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-51",
+    "difficulty": "Application directe",
+    "question": "*A user-friendly app* is:",
+    "options": [
+      "easy to use",
+      "free to download",
+      "used by friends",
+      "very secure"
+    ],
+    "correct": 0,
+    "steps": [
+      "*User-friendly* : facile à utiliser."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-52",
+    "difficulty": "Type Concours",
+    "question": "Red tape *hampers* innovation. It:",
+    "options": [
+      "makes it more difficult",
+      "encourages it",
+      "pays for it",
+      "explains it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To hamper* = freiner, gêner. *Red tape* = la paperasse, la lourdeur administrative."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-53",
+    "difficulty": "Type Concours",
+    "question": "Tax cuts are supposed to *foster* innovation. They should:",
+    "options": [
+      "encourage it",
+      "slow it down",
+      "replace it",
+      "measure it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To foster* : favoriser, encourager."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-54",
+    "difficulty": "Type Concours",
+    "question": "Some firms use *a loophole* to pay less tax. *A loophole* is:",
+    "options": [
+      "a gap in the law",
+      "a secret bank account",
+      "a tax inspector",
+      "a false invoice"
+    ],
+    "correct": 0,
+    "steps": [
+      "*A loophole* = une faille juridique."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-55",
+    "difficulty": "Application directe",
+    "question": "*“Prices rose slightly.”* They rose:",
+    "options": [
+      "a little",
+      "a lot",
+      "suddenly",
+      "every day"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Slightly* = légèrement. *Sharply* = fortement. *Steadily* = régulièrement."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-56",
+    "difficulty": "Intermédiaire",
+    "question": "*“After a sharp rise, output levelled off.”* What did output do in the end?",
+    "options": [
+      "It became stable",
+      "It collapsed",
+      "It kept rising fast",
+      "It started to fluctuate"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To level off* : se stabiliser."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-57",
+    "difficulty": "Type Concours",
+    "question": "Unemployment went from 10% to 8%. It fell:",
+    "options": [
+      "by two percentage points",
+      "by 2%",
+      "to two percentage points",
+      "of 2%"
+    ],
+    "correct": 0,
+    "steps": [
+      "*By* donne l'écart. De 10 % à 8 %, l'écart est de 2 points ; en pourcentage, la baisse est de 20 %."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-58",
+    "difficulty": "Application directe",
+    "question": "*One in five* households is concerned. That is:",
+    "options": [
+      "20% of them",
+      "5% of them",
+      "15% of them",
+      "50% of them"
+    ],
+    "correct": 0,
+    "steps": [
+      "$\\frac{1}{5} = 20\\,\\%$."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-59",
+    "difficulty": "Intermédiaire",
+    "question": "*A tenfold increase* means that the figure was:",
+    "options": [
+      "multiplied by ten",
+      "increased by 10%",
+      "divided by ten",
+      "increased by ten units"
+    ],
+    "correct": 0,
+    "steps": [
+      "*-fold* indique une multiplication : *twofold* = double, *tenfold* = décuplé."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-60",
+    "difficulty": "Application directe",
+    "question": "Comment écrit-on « 1,5 million » en anglais ?",
+    "options": [
+      "1.5 million",
+      "1,5 million",
+      "1.5 millions",
+      "1,5 millions"
+    ],
+    "correct": 0,
+    "steps": [
+      "Point décimal en anglais, et *million* reste invariable après un nombre."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-61",
+    "difficulty": "Application directe",
+    "question": "*Roughly* 300 people came. That means:",
+    "options": [
+      "about 300",
+      "exactly 300",
+      "more than 300",
+      "fewer than 300"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Roughly* = environ."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-62",
+    "difficulty": "Type Concours",
+    "question": "*The bulk of* the energy comes from gas. That means:",
+    "options": [
+      "most of it",
+      "none of it",
+      "a small part of it",
+      "exactly half of it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*The bulk of* = la majeure partie de."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-63",
+    "difficulty": "Application directe",
+    "question": "*“They set up a company.”* They:",
+    "options": [
+      "created it",
+      "bought it",
+      "closed it",
+      "sued it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To set up* : créer, installer."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-64",
+    "difficulty": "Application directe",
+    "question": "We must *cut down on* waste. We must:",
+    "options": [
+      "reduce it",
+      "burn it",
+      "sort it",
+      "sell it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To cut down on* : réduire sa consommation de."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-65",
+    "difficulty": "Intermédiaire",
+    "question": "She finally *figured out* the problem. She:",
+    "options": [
+      "understood it",
+      "ignored it",
+      "caused it",
+      "wrote it down"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To figure out* : comprendre, trouver la solution."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-66",
+    "difficulty": "Application directe",
+    "question": "They *gave up* the project. They:",
+    "options": [
+      "abandoned it",
+      "presented it",
+      "improved it",
+      "started it again"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To give up* : abandonner."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-67",
+    "difficulty": "Intermédiaire",
+    "question": "Cities must *cope with* more heatwaves. They must:",
+    "options": [
+      "deal with them",
+      "predict them",
+      "cause them",
+      "hide them"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To cope with* : faire face à."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-68",
+    "difficulty": "Application directe",
+    "question": "The plant relies …… imported gas.",
+    "options": [
+      "on",
+      "of",
+      "in",
+      "from"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To rely on* : dépendre de, compter sur."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-69",
+    "difficulty": "Type Concours",
+    "question": "The new law *brought about* major changes. It:",
+    "options": [
+      "caused them",
+      "prevented them",
+      "followed them",
+      "hid them"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To bring about* : provoquer, entraîner."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-70",
+    "difficulty": "Intermédiaire",
+    "question": "The agency will *look into* the accident. It will:",
+    "options": [
+      "investigate it",
+      "forget it",
+      "film it",
+      "repeat it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To look into* : enquêter sur, examiner."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-71",
+    "difficulty": "Type Concours",
+    "question": "The country *fell short of* its target. It:",
+    "options": [
+      "did not reach it",
+      "went beyond it",
+      "changed it",
+      "reached it early"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To fall short of* : ne pas atteindre."
+    ]
+  },
+  {
+    "id": "qcm-ang-03-72",
+    "difficulty": "Intermédiaire",
+    "question": "*To upgrade* a machine means to:",
+    "options": [
+      "improve it with newer parts or software",
+      "sell it",
+      "switch it off",
+      "move it upstairs"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To upgrade* : moderniser, mettre à niveau."
+    ]
   }
 ]

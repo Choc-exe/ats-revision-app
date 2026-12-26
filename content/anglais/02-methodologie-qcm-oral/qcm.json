@@ -179,5 +179,425 @@
     "steps": [
       "Les mots absolus sont souvent des pièges : « many » ne veut pas dire « all ». On vérifie toujours dans le texte."
     ]
+  },
+  {
+    "id": "qcm-ang-02-13",
+    "difficulty": "Intermédiaire",
+    "question": "*“Some experts believe the battery could last twenty years.”* Quelle phrase est fidèle au texte ?",
+    "options": [
+      "Certain specialists think it may last twenty years.",
+      "All experts agree that it lasts twenty years.",
+      "Experts have proved that it lasts twenty years.",
+      "It will last at least twenty years."
+    ],
+    "correct": 0,
+    "steps": [
+      "*Some* et *could* : une partie des experts, et une simple possibilité. Les autres réponses sont trop fortes."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-14",
+    "difficulty": "Type Concours",
+    "question": "*“The scheme has yet to prove its worth.”* Que comprend-on ?",
+    "options": [
+      "On ne sait pas encore si le projet est utile",
+      "Le projet a déjà fait ses preuves",
+      "Le projet a échoué",
+      "Le projet coûte trop cher"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Have yet to do* : ne pas avoir encore fait."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-15",
+    "difficulty": "Type Concours",
+    "question": "*“Far from cutting emissions, the policy increased them.”* What happened?",
+    "options": [
+      "Emissions went up.",
+      "Emissions went down a little.",
+      "Emissions did not change.",
+      "The policy was cancelled."
+    ],
+    "correct": 0,
+    "steps": [
+      "*Far from* + *-ing* : « loin de ». Le résultat est l'inverse de l'objectif."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-16",
+    "difficulty": "Intermédiaire",
+    "question": "*“The mayor conceded that the tramline had cost more than planned.”* Le maire :",
+    "options": [
+      "l'a admis à contrecœur",
+      "l'a nié",
+      "s'en est félicité",
+      "l'a promis"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To concede* : reconnaître quelque chose qui nous dérange."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-17",
+    "difficulty": "Intermédiaire",
+    "question": "*“Few residents objected.”* Que comprend-on ?",
+    "options": [
+      "Presque personne ne s'est opposé",
+      "Quelques habitants ont bloqué le projet",
+      "La plupart ont protesté",
+      "Tous étaient favorables"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Few*, sans *a*, insiste sur le petit nombre. Mais « tous » serait trop fort."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-18",
+    "difficulty": "Type Concours",
+    "question": "*“Sales rose in spite of the campaign, not because of it.”* The author thinks that the campaign:",
+    "options": [
+      "did not help",
+      "was a great success",
+      "was too short",
+      "made sales fall"
+    ],
+    "correct": 0,
+    "steps": [
+      "*In spite of* = malgré. Les ventes ont monté, mais pas grâce à la campagne."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-19",
+    "difficulty": "Intermédiaire",
+    "question": "*“The plant could reopen as early as March.”* March is:",
+    "options": [
+      "the earliest possible date",
+      "the date that has been confirmed",
+      "the latest possible date",
+      "the date when it closed"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Could* : possibilité. *As early as* : dès."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-20",
+    "difficulty": "Type Concours",
+    "question": "*“Hardly a week goes by without a new leak.”* Leaks are:",
+    "options": [
+      "very frequent",
+      "very rare",
+      "always serious",
+      "now under control"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Il ne se passe guère une semaine sans… » : les fuites sont très fréquentes."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-21",
+    "difficulty": "Intermédiaire",
+    "question": "*“The first method is cheap and the second is accurate. The latter is used in hospitals.”* Which method is used in hospitals?",
+    "options": [
+      "The accurate one",
+      "The cheap one",
+      "Both of them",
+      "Neither of them"
+    ],
+    "correct": 0,
+    "steps": [
+      "*The latter* = le second des deux. *The former* = le premier."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-22",
+    "difficulty": "Intermédiaire",
+    "question": "*“It remains to be seen whether drivers will switch to electric cars.”* Que comprend-on ?",
+    "options": [
+      "Personne ne le sait encore",
+      "Ils l'ont déjà fait",
+      "Ils refusent de le faire",
+      "Ils y sont obligés"
+    ],
+    "correct": 0,
+    "steps": [
+      "*It remains to be seen* : cela reste à voir."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-23",
+    "difficulty": "Type Concours",
+    "question": "The author calls the plan *“a sticking plaster on a broken leg”*. He thinks that the plan is:",
+    "options": [
+      "far too weak for the problem",
+      "a clever medical idea",
+      "too expensive",
+      "ready to be launched"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un pansement sur une jambe cassée : la solution n'est pas à la hauteur du problème."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-24",
+    "difficulty": "Intermédiaire",
+    "question": "*“Supporters hail the law as a breakthrough.”* Their attitude is:",
+    "options": [
+      "enthusiastic",
+      "worried",
+      "indifferent",
+      "critical"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To hail* = saluer. *A breakthrough* = une avancée majeure."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-25",
+    "difficulty": "Intermédiaire",
+    "question": "*“The minister dismissed the fears.”* Le ministre :",
+    "options": [
+      "les juge sans fondement",
+      "les partage",
+      "a démissionné",
+      "demande une enquête"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To dismiss* : écarter, rejeter. Avec une personne pour objet : licencier."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-26",
+    "difficulty": "Type Concours",
+    "question": "*“The firm allegedly hid the data.”* Que sait-on ?",
+    "options": [
+      "On l'en accuse, mais ce n'est pas prouvé",
+      "Elle l'a reconnu",
+      "C'est prouvé",
+      "Elle a été condamnée"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Allegedly* : « à ce qu'on prétend ». Le journaliste ne se prononce pas."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-27",
+    "difficulty": "Intermédiaire",
+    "question": "*“The company sold its factories to a rival, which closed them.”* Que désigne *them* ?",
+    "options": [
+      "les usines",
+      "les deux entreprises",
+      "le concurrent",
+      "les employés"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Them* est un pluriel : il reprend *its factories*. *Which* reprend *a rival*."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-28",
+    "difficulty": "Type Concours",
+    "question": "*“Repair cafés were once seen as a hobby for retired people. Today, teenagers queue to fix their phones, and several cities pay for the tools.”* Choose the best title.",
+    "options": [
+      "Repair cafés win new fans",
+      "Why teenagers break their phones",
+      "Cities close repair cafés",
+      "A hobby for retired people"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le bon titre couvre tout le passage : le public s'élargit et des villes aident. Les autres sont faux ou ne reprennent qu'un détail."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-29",
+    "difficulty": "Type Concours",
+    "question": "*“After a two-year study, experts have made a stunning discovery: people prefer trains that arrive on time.”* What is the tone?",
+    "options": [
+      "ironic",
+      "enthusiastic",
+      "angry",
+      "neutral"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le résultat est évident : *stunning discovery* est donc une moquerie."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-30",
+    "difficulty": "Intermédiaire",
+    "question": "*“Since the dam was completed, floods have become rare.”* Quelle phrase est vraie d'après le texte ?",
+    "options": [
+      "Floods were more frequent before the dam.",
+      "There are no floods any more.",
+      "The dam caused several floods.",
+      "The dam is still being built."
+    ],
+    "correct": 0,
+    "steps": [
+      "*Have become rare* : ils étaient plus fréquents avant. « Plus aucune » serait trop fort."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-31",
+    "difficulty": "Application directe",
+    "question": "Quelle phrase est correcte pour présenter le sujet d'un article ?",
+    "options": [
+      "The article deals with water shortages.",
+      "The article deals of water shortages.",
+      "It is question of water shortages.",
+      "The article speaks water shortages."
+    ],
+    "correct": 0,
+    "steps": [
+      "*To deal with* : traiter de. *It is question of* est un calque du français."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-32",
+    "difficulty": "Application directe",
+    "question": "Comment commencer pour donner son avis ?",
+    "options": [
+      "In my opinion,",
+      "According to me,",
+      "At my opinion,",
+      "On my opinion,"
+    ],
+    "correct": 0,
+    "steps": [
+      "*In my opinion*. *According to* s'emploie pour l'avis de quelqu'un d'autre."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-33",
+    "difficulty": "Application directe",
+    "question": "Pendant l'entretien, tu as besoin de quelques secondes. Que dis-tu ?",
+    "options": [
+      "Let me think about that for a second.",
+      "Wait me a second.",
+      "I am thinking since a second.",
+      "Let me to think."
+    ],
+    "correct": 0,
+    "steps": [
+      "*Let* + complément + base verbale sans *to*. Cette phrase évite un silence."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-34",
+    "difficulty": "Intermédiaire",
+    "question": "Tu n'es pas d'accord avec l'examinateur. Quelle réponse est polie et claire ?",
+    "options": [
+      "I see your point, but I'm not fully convinced.",
+      "You are wrong.",
+      "I am not agree with you.",
+      "No, it's false."
+    ],
+    "correct": 0,
+    "steps": [
+      "On reconnaît l'argument, puis on nuance. *I am not agree* est une faute : *I don't agree*."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-35",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle phrase sert à nuancer une idée ?",
+    "options": [
+      "This may be true to some extent.",
+      "This is absolutely true.",
+      "Everybody knows this.",
+      "This is never the case."
+    ],
+    "correct": 0,
+    "steps": [
+      "*To some extent* : dans une certaine mesure."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-36",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle expression introduit une conclusion, sans faute ?",
+    "options": [
+      "To sum up,",
+      "For conclude,",
+      "In conclude,",
+      "To resume,"
+    ],
+    "correct": 0,
+    "steps": [
+      "*To sum up* ou *in conclusion*. Faux ami : *to resume* = reprendre."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-37",
+    "difficulty": "Application directe",
+    "question": "Comment dit-on « 2,5 % » à l'oral ?",
+    "options": [
+      "two point five per cent",
+      "two comma five per cent",
+      "two dot five per cents",
+      "two and five per cent"
+    ],
+    "correct": 0,
+    "steps": [
+      "La virgule décimale se dit *point*. *Per cent* reste invariable."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-38",
+    "difficulty": "Application directe",
+    "question": "Que ne faut-il pas mettre dans le résumé de l'article ?",
+    "options": [
+      "Ton opinion",
+      "Le sujet de l'article",
+      "L'idée principale",
+      "La position de l'auteur"
+    ],
+    "correct": 0,
+    "steps": [
+      "L'avis personnel vient dans le commentaire, après le résumé."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-39",
+    "difficulty": "Intermédiaire",
+    "question": "Dans un article, deux réponses te semblent justes. Que fais-tu en premier ?",
+    "options": [
+      "Je relis le passage et je compare chaque mot des deux réponses",
+      "Je choisis la plus longue",
+      "Je choisis celle qui reprend le plus de mots du texte",
+      "Je réponds avec mes connaissances"
+    ],
+    "correct": 0,
+    "steps": [
+      "Un seul mot (*all*, *only*, *always*) rend souvent une réponse fausse. Reprendre les mots du texte n'est pas une preuve."
+    ]
+  },
+  {
+    "id": "qcm-ang-02-40",
+    "difficulty": "Intermédiaire",
+    "question": "Quelle phrase enchaîne correctement vers la deuxième idée du résumé ?",
+    "options": [
+      "The journalist then goes on to explain that jobs are at risk.",
+      "The journalist continues of explaining that jobs are at risk.",
+      "Then the journalist he explains that jobs are at risk.",
+      "The journalist goes on explain that jobs are at risk."
+    ],
+    "correct": 0,
+    "steps": [
+      "*To go on to do* : passer à la suite. On ne répète pas le sujet (*the journalist he*)."
+    ]
   }
 ]

@@ -180,5 +180,905 @@
     "steps": [
       "Un adverbe négatif en tête (« hardly », « never », « rarely ») entraîne l'inversion : auxiliaire + sujet. « Hardly had… when… » : à peine… que."
     ]
+  },
+  {
+    "id": "qcm-ang-01-13",
+    "difficulty": "Application directe",
+    "question": "Water …… at 100 °C at sea level.",
+    "options": [
+      "boils",
+      "is boiling",
+      "boil",
+      "has boiled"
+    ],
+    "correct": 0,
+    "steps": [
+      "Vérité générale : présent simple, avec *-s* à la 3e personne."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-14",
+    "difficulty": "Application directe",
+    "question": "Be quiet: they …… a test right now.",
+    "options": [
+      "are running",
+      "run",
+      "have run",
+      "ran"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Right now* : action en cours, donc présent en *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-15",
+    "difficulty": "Application directe",
+    "question": "The pump …… down three days ago.",
+    "options": [
+      "broke",
+      "has broken",
+      "had broken",
+      "breaks"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Ago* situe l'action dans un passé terminé : prétérit."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-16",
+    "difficulty": "Intermédiaire",
+    "question": "When we arrived, the meeting …… , so we missed everything.",
+    "options": [
+      "had already finished",
+      "has already finished",
+      "already finishes",
+      "is already finished"
+    ],
+    "correct": 0,
+    "steps": [
+      "La réunion s'est terminée avant notre arrivée, elle-même passée : past perfect."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-17",
+    "difficulty": "Application directe",
+    "question": "I will call you as soon as the results …… ready.",
+    "options": [
+      "are",
+      "will be",
+      "would be",
+      "were"
+    ],
+    "correct": 0,
+    "steps": [
+      "Après *as soon as*, pas de *will*, même si le sens est futur."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-18",
+    "difficulty": "Intermédiaire",
+    "question": "We …… the results yet.",
+    "options": [
+      "haven't received",
+      "didn't received",
+      "don't receive",
+      "hadn't receive"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Yet* dans une phrase négative : bilan présent, donc present perfect."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-19",
+    "difficulty": "Intermédiaire",
+    "question": "This is the first time I …… a wind turbine up close.",
+    "options": [
+      "have seen",
+      "see",
+      "am seeing",
+      "will see"
+    ],
+    "correct": 0,
+    "steps": [
+      "*This is the first time* est suivi du present perfect."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-20",
+    "difficulty": "Intermédiaire",
+    "question": "“How long …… for this company?” “Since 2019.”",
+    "options": [
+      "have you been working",
+      "are you working",
+      "do you work",
+      "did you work"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Since 2019* : l'action dure encore, donc present perfect en *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-21",
+    "difficulty": "Type Concours",
+    "question": "By 2035, the country …… its last coal plant.",
+    "options": [
+      "will have closed",
+      "will have been closed",
+      "has closed",
+      "closes"
+    ],
+    "correct": 0,
+    "steps": [
+      "*By 2035* : l'action sera terminée avant cette date, donc futur antérieur. La forme est active, car *its last coal plant* est complément."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-22",
+    "difficulty": "Type Concours",
+    "question": "While the technician …… the valve, the pressure suddenly dropped.",
+    "options": [
+      "was checking",
+      "is checking",
+      "has checked",
+      "checks"
+    ],
+    "correct": 0,
+    "steps": [
+      "Action en cours dans le passé, coupée par un événement au prétérit : *was* + *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-23",
+    "difficulty": "Application directe",
+    "question": "If you …… this button, the machine stops.",
+    "options": [
+      "press",
+      "will press",
+      "would press",
+      "pressing"
+    ],
+    "correct": 0,
+    "steps": [
+      "Vérité générale : présent dans les deux parties. Pas de *will* après *if*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-24",
+    "difficulty": "Intermédiaire",
+    "question": "What would you do if you …… your job?",
+    "options": [
+      "lost",
+      "would lose",
+      "will lose",
+      "lose"
+    ],
+    "correct": 0,
+    "steps": [
+      "Hypothèse imaginaire : *if* + prétérit, *would* dans l'autre partie."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-25",
+    "difficulty": "Intermédiaire",
+    "question": "…… we act now, the shortage will get worse.",
+    "options": [
+      "Unless",
+      "Whether",
+      "In case",
+      "So that"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Unless* = « sauf si » : la pénurie s'aggravera sauf si nous agissons."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-26",
+    "difficulty": "Type Concours",
+    "question": "If they …… the warning, nobody would have been hurt.",
+    "options": [
+      "had heeded",
+      "heeded",
+      "would have heeded",
+      "have heeded"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Would have been* : hypothèse sur le passé, donc *if* + past perfect. *To heed* = tenir compte de."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-27",
+    "difficulty": "Type Concours",
+    "question": "If she had studied physics, she …… an engineer now.",
+    "options": [
+      "would be",
+      "would have been",
+      "will be",
+      "had been"
+    ],
+    "correct": 0,
+    "steps": [
+      "Condition passée, mais conséquence présente (*now*) : *would* + base verbale."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-28",
+    "difficulty": "Intermédiaire",
+    "question": "You can borrow the device provided that you …… it back on Monday.",
+    "options": [
+      "bring",
+      "will bring",
+      "would bring",
+      "brought"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Provided that* (« à condition que ») se construit comme *if* : présent pour un sens futur."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-29",
+    "difficulty": "Application directe",
+    "question": "You …… smoke near the gas tank: it is forbidden.",
+    "options": [
+      "mustn't",
+      "don't have to",
+      "needn't",
+      "might not"
+    ],
+    "correct": 0,
+    "steps": [
+      "Interdiction : *mustn't*. *Don't have to* signifie « tu n'es pas obligé »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-30",
+    "difficulty": "Application directe",
+    "question": "It's a day off: you …… come to work, but you can if you want.",
+    "options": [
+      "don't have to",
+      "mustn't",
+      "can't",
+      "couldn't"
+    ],
+    "correct": 0,
+    "steps": [
+      "Absence d'obligation : *don't have to*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-31",
+    "difficulty": "Intermédiaire",
+    "question": "He isn't answering. He …… be in a meeting, but I'm not sure.",
+    "options": [
+      "may",
+      "must",
+      "can't",
+      "has to"
+    ],
+    "correct": 0,
+    "steps": [
+      "*I'm not sure* : simple possibilité, donc *may*. *Must* exprimerait une quasi-certitude."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-32",
+    "difficulty": "Type Concours",
+    "question": "The lights were on all night: someone …… to turn them off.",
+    "options": [
+      "must have forgotten",
+      "should have forgotten",
+      "must forget",
+      "can't have forgotten"
+    ],
+    "correct": 0,
+    "steps": [
+      "Déduction sur le passé : *must have* + participe passé."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-33",
+    "difficulty": "Intermédiaire",
+    "question": "You …… have told me earlier: now it's too late.",
+    "options": [
+      "should",
+      "must",
+      "can",
+      "ought"
+    ],
+    "correct": 0,
+    "steps": [
+      "Reproche : *should have* + participe passé. *Ought* demanderait *to*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-34",
+    "difficulty": "Intermédiaire",
+    "question": "After three attempts, they …… to start the engine.",
+    "options": [
+      "were able",
+      "could",
+      "succeeded",
+      "can"
+    ],
+    "correct": 0,
+    "steps": [
+      "Réussite ponctuelle dans le passé : *were able to*. *Succeed* se construit avec *in* + *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-35",
+    "difficulty": "Application directe",
+    "question": "The results …… next week.",
+    "options": [
+      "will be published",
+      "will publish",
+      "are publishing",
+      "will been published"
+    ],
+    "correct": 0,
+    "steps": [
+      "Passif au futur : *will be* + participe passé."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-36",
+    "difficulty": "Intermédiaire",
+    "question": "Two workers …… in the accident yesterday.",
+    "options": [
+      "were injured",
+      "have been injured",
+      "injured",
+      "are injured"
+    ],
+    "correct": 0,
+    "steps": [
+      "Passif, avec une date passée (*yesterday*) : *were* + participe passé."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-37",
+    "difficulty": "Intermédiaire",
+    "question": "Nuclear power …… to produce little CO₂.",
+    "options": [
+      "is said",
+      "says",
+      "is saying",
+      "said"
+    ],
+    "correct": 0,
+    "steps": [
+      "« On dit que » : *is said to* + base verbale."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-38",
+    "difficulty": "Type Concours",
+    "question": "The old bridge needs …….",
+    "options": [
+      "repairing",
+      "to repair",
+      "repaired",
+      "be repaired"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Need* + *-ing* a un sens passif : « a besoin d'être réparé ». On peut aussi dire *needs to be repaired*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-39",
+    "difficulty": "Intermédiaire",
+    "question": "All visitors …… to wear a badge.",
+    "options": [
+      "are required",
+      "require",
+      "are requiring",
+      "have required"
+    ],
+    "correct": 0,
+    "steps": [
+      "Passif : on exige des visiteurs qu'ils portent un badge."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-40",
+    "difficulty": "Application directe",
+    "question": "They avoided …… the question.",
+    "options": [
+      "answering",
+      "to answer",
+      "answer",
+      "to answering"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Avoid* est suivi de *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-41",
+    "difficulty": "Application directe",
+    "question": "The firm can't afford …… new machines.",
+    "options": [
+      "to buy",
+      "buying",
+      "buy",
+      "to buying"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Afford* est suivi de *to* + base verbale."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-42",
+    "difficulty": "Application directe",
+    "question": "Would you mind …… the window?",
+    "options": [
+      "opening",
+      "to open",
+      "open",
+      "opened"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Mind* est suivi de *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-43",
+    "difficulty": "Intermédiaire",
+    "question": "They succeeded …… the leak.",
+    "options": [
+      "in fixing",
+      "to fix",
+      "fixing",
+      "to fixing"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Succeed in* + *-ing*. Avec *to*, on emploie *manage to fix*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-44",
+    "difficulty": "Intermédiaire",
+    "question": "The rain prevented the team …… the work.",
+    "options": [
+      "from finishing",
+      "to finish",
+      "of finishing",
+      "finish"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Prevent somebody from* + *-ing* : empêcher quelqu'un de."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-45",
+    "difficulty": "Type Concours",
+    "question": "Remember …… the power off before you open the panel.",
+    "options": [
+      "to turn",
+      "turning",
+      "turn",
+      "to turning"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Remember to do* : ne pas oublier de faire. *Remember doing* : se souvenir d'avoir fait."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-46",
+    "difficulty": "Application directe",
+    "question": "The manager wants us …… the report today.",
+    "options": [
+      "to finish",
+      "finish",
+      "finishing",
+      "that we finish"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Want somebody to do something* : jamais *want that*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-47",
+    "difficulty": "Application directe",
+    "question": "We need …… about the new rules.",
+    "options": [
+      "some information",
+      "an information",
+      "some informations",
+      "many information"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Information* est indénombrable : ni *an*, ni *-s*, ni *many*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-48",
+    "difficulty": "Application directe",
+    "question": "She gave me …… advice.",
+    "options": [
+      "a piece of",
+      "an",
+      "many",
+      "several"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Advice* est indénombrable : « un conseil » se dit *a piece of advice*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-49",
+    "difficulty": "Intermédiaire",
+    "question": "Every worker …… trained last month.",
+    "options": [
+      "was",
+      "were",
+      "have been",
+      "are"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Every* est suivi du singulier, et *last month* impose le prétérit."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-50",
+    "difficulty": "Intermédiaire",
+    "question": "…… the parts were delivered late, but a few arrived on time.",
+    "options": [
+      "Most of",
+      "Most",
+      "The most",
+      "The most of"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Most of* + *the* + nom. Sans article : *most parts*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-51",
+    "difficulty": "Type Concours",
+    "question": "The number of accidents …… fallen since 2020.",
+    "options": [
+      "has",
+      "have",
+      "is",
+      "are"
+    ],
+    "correct": 0,
+    "steps": [
+      "Le sujet est *the number* : singulier. *A number of accidents* serait suivi du pluriel."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-52",
+    "difficulty": "Application directe",
+    "question": "There isn't …… oil left in the tank.",
+    "options": [
+      "any",
+      "no",
+      "none",
+      "some of"
+    ],
+    "correct": 0,
+    "steps": [
+      "Après une négation : *any*. *No* ferait une double négation."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-53",
+    "difficulty": "Intermédiaire",
+    "question": "Only …… engineers have the skills we need.",
+    "options": [
+      "a few",
+      "a little",
+      "little",
+      "much"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Engineers* est dénombrable : *a few*. *Little* et *much* vont avec un indénombrable."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-54",
+    "difficulty": "Application directe",
+    "question": "This material is …… than steel.",
+    "options": [
+      "lighter",
+      "more light",
+      "lightest",
+      "as light"
+    ],
+    "correct": 0,
+    "steps": [
+      "Adjectif court : *-er than*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-55",
+    "difficulty": "Application directe",
+    "question": "The new process uses …… energy than the old one.",
+    "options": [
+      "less",
+      "fewer",
+      "little",
+      "least"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Energy* est indénombrable : *less*. *Fewer* va avec un nom au pluriel."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-56",
+    "difficulty": "Intermédiaire",
+    "question": "Their results are far …… than ours.",
+    "options": [
+      "better",
+      "best",
+      "more good",
+      "well"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Good* → *better*. *Far* renforce le comparatif : « bien meilleurs »."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-57",
+    "difficulty": "Intermédiaire",
+    "question": "It is one of …… machines in the world.",
+    "options": [
+      "the most accurate",
+      "the more accurate",
+      "most accurate",
+      "the accuratest"
+    ],
+    "correct": 0,
+    "steps": [
+      "Superlatif d'un adjectif long : *the most* + adjectif."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-58",
+    "difficulty": "Intermédiaire",
+    "question": "…… the high cost, the project was approved.",
+    "options": [
+      "Despite",
+      "Although",
+      "Even though",
+      "In spite"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Despite* + nom. *Although* demande un verbe, et *in spite* demande *of*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-59",
+    "difficulty": "Intermédiaire",
+    "question": "The town …… I grew up has changed a lot.",
+    "options": [
+      "where",
+      "which",
+      "whose",
+      "who"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Where* remplace un lieu : *I grew up in this town*. On pourrait aussi dire *in which*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-60",
+    "difficulty": "Type Concours",
+    "question": "Not only …… cheaper, but it is also safer.",
+    "options": [
+      "is it",
+      "it is",
+      "it",
+      "does it"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Not only* en tête de phrase entraîne l'inversion : auxiliaire + sujet."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-61",
+    "difficulty": "Type Concours",
+    "question": "The harder they worked, …… .",
+    "options": [
+      "the better their results were",
+      "better were their results",
+      "the best their results were",
+      "their results were more good"
+    ],
+    "correct": 0,
+    "steps": [
+      "« Plus… plus… » : *the* + comparatif dans les deux parties."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-62",
+    "difficulty": "Intermédiaire",
+    "question": "The new software works …….",
+    "options": [
+      "very well",
+      "very good",
+      "very goodly",
+      "much good"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Well* est l'adverbe qui correspond à l'adjectif *good*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-63",
+    "difficulty": "Application directe",
+    "question": "I haven't seen him …… Monday.",
+    "options": [
+      "since",
+      "for",
+      "ago",
+      "during"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Since* + point de départ. *For* + durée."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-64",
+    "difficulty": "Application directe",
+    "question": "The test was successful, ……?",
+    "options": [
+      "wasn't it",
+      "isn't it",
+      "didn't it",
+      "was it"
+    ],
+    "correct": 0,
+    "steps": [
+      "Phrase affirmative avec *was* : reprise négative *wasn't it*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-65",
+    "difficulty": "Type Concours",
+    "question": "He asked me whether I …… the report.",
+    "options": [
+      "had read",
+      "had I read",
+      "did I read",
+      "do read"
+    ],
+    "correct": 0,
+    "steps": [
+      "Question indirecte : pas d'inversion, et le temps recule d'un cran (*Have you read…?* → *had read*)."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-66",
+    "difficulty": "Application directe",
+    "question": "The meeting is …… Monday …… 9 a.m.",
+    "options": [
+      "on … at",
+      "in … at",
+      "on … in",
+      "at … on"
+    ],
+    "correct": 0,
+    "steps": [
+      "*On* + jour, *at* + heure, *in* + mois ou année."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-67",
+    "difficulty": "Application directe",
+    "question": "The company is famous …… its batteries.",
+    "options": [
+      "for",
+      "of",
+      "by",
+      "at"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Famous for* : célèbre pour."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-68",
+    "difficulty": "Intermédiaire",
+    "question": "The system consists …… three modules.",
+    "options": [
+      "of",
+      "in",
+      "on",
+      "from"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Consist of* : se composer de."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-69",
+    "difficulty": "Intermédiaire",
+    "question": "Many residents object …… the new road.",
+    "options": [
+      "to",
+      "at",
+      "against to",
+      "of"
+    ],
+    "correct": 0,
+    "steps": [
+      "*Object to* : s'opposer à. Il est suivi d'un nom ou de *-ing*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-70",
+    "difficulty": "Application directe",
+    "question": "*“He is actually an engineer.”* Que veut dire *actually* ?",
+    "options": [
+      "En réalité",
+      "Actuellement",
+      "Bientôt",
+      "Activement"
+    ],
+    "correct": 0,
+    "steps": [
+      "Faux ami : *actually* = en réalité. « Actuellement » se dit *currently*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-71",
+    "difficulty": "Intermédiaire",
+    "question": "*“The company eventually accepted.”* Que comprend-on ?",
+    "options": [
+      "Elle a fini par accepter",
+      "Elle acceptera peut-être",
+      "Elle a accepté tout de suite",
+      "Elle a refusé à la fin"
+    ],
+    "correct": 0,
+    "steps": [
+      "Faux ami : *eventually* = finalement. « Éventuellement » se dit *possibly*."
+    ]
+  },
+  {
+    "id": "qcm-ang-01-72",
+    "difficulty": "Intermédiaire",
+    "question": "*“It was a sensible decision.”* La décision était :",
+    "options": [
+      "raisonnable",
+      "sensible",
+      "délicate",
+      "émouvante"
+    ],
+    "correct": 0,
+    "steps": [
+      "Faux ami : *sensible* = raisonnable. « Sensible » se dit *sensitive*."
+    ]
   }
 ]
