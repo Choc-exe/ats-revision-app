@@ -95,22 +95,6 @@
     "trap": "La réponse [[B]] calcule le produit des coefficients diagonaux ($1 \\times (-3) \\times 6 = -18$, qui est le déterminant) au lieu de leur somme (la trace)."
   },
   {
-    "id": "qcm-math-05-06",
-    "difficulty": "Application directe",
-    "question": "Dans $\\mathbb{R}^3$, la famille $\\big((1,0,1), (0,1,1), (1,1,2)\\big)$ est :",
-    "options": [
-      "liée",
-      "libre",
-      "une base de $\\mathbb{R}^3$",
-      "génératrice de $\\mathbb{R}^3$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$(1,0,1) + (0,1,1) = (1,1,2)$ : le troisième vecteur est la somme des deux autres.",
-      "La famille est donc liée, de rang $2$. Elle n'est ni une base ni génératrice de $\\mathbb{R}^3$."
-    ]
-  },
-  {
     "id": "qcm-math-05-07",
     "difficulty": "Application directe",
     "question": "Quelle est la dimension du sous-espace $F = \\{(x, y, z) \\in \\mathbb{R}^3,\\ x + y - 2z = 0\\}$ ?",
@@ -479,19 +463,36 @@
     "trap": "La réponse [[C]] est fausse : la matrice $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ a un carré nul."
   },
   {
-    "id": "qcm-math-05-28",
-    "difficulty": "Intermédiaire",
-    "question": "Dans l'espace des fonctions, que dire de la famille $\\big(1,\\ \\cos^2 x,\\ \\sin^2 x\\big)$ ?",
+    "id": "qcm-math-05-29",
+    "difficulty": "Calculatoire",
+    "question": "Pour quelles valeurs de $m$ la famille $\\big((1, 0, 1), (0, 1, 1), (1, 1, m)\\big)$ est-elle une base de $\\mathbb{R}^3$ ?",
     "options": [
-      "Elle est libre",
-      "C'est une base de l'espace des fonctions",
-      "Elle engendre un espace de dimension $3$",
-      "Elle est liée"
+      "$m = 2$",
+      "$m \\neq 1$",
+      "$m \\neq 2$",
+      "$m \\neq 0$"
     ],
-    "correct": 3,
+    "correct": 2,
     "steps": [
-      "$1 - \\cos^2 x - \\sin^2 x = 0$ pour tout $x$ : c'est une combinaison nulle à coefficients non nuls.",
-      "L'espace engendré est de dimension $2$."
+      "$\\begin{vmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & m \\end{vmatrix} = m - 2$.",
+      "Pour $m = 2$, le troisième vecteur est la somme des deux premiers."
     ]
+  },
+  {
+    "id": "qcm-math-05-30",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la dimension de l'espace engendré par les fonctions $1$, $\\cos^2x$, $\\sin^2x$ et $\\cos 2x$ ?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\cos^2x = \\frac{1 + \\cos 2x}{2}$ et $\\sin^2x = \\frac{1 - \\cos 2x}{2}$ : tout s'écrit avec $1$ et $\\cos 2x$.",
+      "$(1, \\cos 2x)$ est libre : si $a + b\\cos 2x = 0$ pour tout $x$, $x = 0$ et $x = \\frac{\\pi}{2}$ donnent $a = b = 0$."
+    ],
+    "trap": "La réponse [[C]] ne voit que la relation $\\cos^2x + \\sin^2x = 1$."
   }
 ]

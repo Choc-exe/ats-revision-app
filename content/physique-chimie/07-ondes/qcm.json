@@ -96,22 +96,6 @@
     "trap": "La réponse [[B]] oublie de multiplier la puissance surfacique $\\varphi_{\\text{inc}} = 800\\text{ W}\\cdot\\text{m}^{-2}$ par la surface $S = 0{,}01\\text{ m}^2$ de la cellule."
   },
   {
-    "id": "qcm-phys-07-06",
-    "difficulty": "Application directe",
-    "question": "Une onde sonore de fréquence $680\\ \\text{Hz}$ se propage à $340\\ \\text{m}\\cdot\\text{s}^{-1}$. Quelle est sa longueur d'onde ?",
-    "options": [
-      "$0{,}50\\ \\text{m}$",
-      "$2{,}0\\ \\text{m}$",
-      "$5{,}0\\ \\text{m}$",
-      "$0{,}20\\ \\text{m}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\lambda = \\frac{c}{f} = \\frac{340}{680} = 0{,}50\\ \\text{m}$."
-    ],
-    "keyFormula": "\\lambda = \\frac{c}{f} = c\\,T"
-  },
-  {
     "id": "qcm-phys-07-07",
     "difficulty": "Application directe",
     "question": "Que représente $s(x, t) = f\\left(t + \\dfrac{x}{c}\\right)$ ?",
@@ -527,5 +511,23 @@
     ],
     "keyFormula": "$$w_e = w_m = \\frac{1}{2}\\varepsilon_0E^2$$",
     "trap": "La réponse [[A]] compare des grandeurs qui n'ont pas la même unité."
+  },
+  {
+    "id": "qcm-phys-07-29",
+    "difficulty": "Calculatoire",
+    "question": "Un son de $680\\ \\text{Hz}$ passe de l'air ($340\\ \\text{m}\\cdot\\text{s}^{-1}$) à l'eau ($1500\\ \\text{m}\\cdot\\text{s}^{-1}$). Quelle est sa longueur d'onde dans l'eau ?",
+    "options": [
+      "$2{,}2\\ \\text{m}$",
+      "$0{,}50\\ \\text{m}$",
+      "$0{,}11\\ \\text{m}$",
+      "$4{,}4\\ \\text{m}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La fréquence est imposée par la source : elle ne change pas d'un milieu à l'autre.",
+      "$\\lambda = \\frac{c}{f} = \\frac{1500}{680} \\approx 2{,}2\\ \\text{m}$."
+    ],
+    "keyFormula": "$$\\lambda = \\frac{c}{f}$$",
+    "trap": "La réponse [[B]] garde la longueur d'onde de l'air : c'est la fréquence qui se conserve."
   }
 ]

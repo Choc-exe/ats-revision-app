@@ -96,23 +96,6 @@
     "trap": "Ne pas confondre l'expression d'une puissance dissipée ($-h\\,\\dot{x}^2$) avec la forme quadratique d'une énergie cinétique ou potentielle comportant un facteur $1/2$ (réponse [[D]])."
   },
   {
-    "id": "qcm-phys-01-06",
-    "difficulty": "Application directe",
-    "question": "Un corps de masse $2\\ \\text{kg}$ subit une force résultante de $6\\ \\text{N}$. Que vaut la norme de son accélération ?",
-    "options": [
-      "$3\\ \\text{m}\\cdot\\text{s}^{-2}$",
-      "$12\\ \\text{m}\\cdot\\text{s}^{-2}$",
-      "$0{,}33\\ \\text{m}\\cdot\\text{s}^{-2}$",
-      "$6\\ \\text{m}\\cdot\\text{s}^{-2}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Deuxième loi de Newton dans un référentiel galiléen : $m\\vec{a} = \\sum\\vec{F}$.",
-      "$a = \\frac{6}{2} = 3\\ \\text{m}\\cdot\\text{s}^{-2}$."
-    ],
-    "keyFormula": "m\\,\\vec{a} = \\sum\\vec{F}"
-  },
-  {
     "id": "qcm-phys-01-07",
     "difficulty": "Application directe",
     "question": "Quelle est l'expression de l'accélération d'un mouvement circulaire uniforme de rayon $R$ et de vitesse $v$ ?",
@@ -258,51 +241,6 @@
       "$\\frac{1}{2}mv^2 = 2{,}25$, donc $v = \\sqrt{\\frac{2 \\times 2{,}25}{0{,}50}} = 3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
     ],
     "trap": "La réponse [[D]] donne $v^2$ : la racine a été oubliée."
-  },
-  {
-    "id": "qcm-phys-01-15",
-    "difficulty": "Application directe",
-    "question": "Quelle énergie mécanique minimale faut-il donner à la bille pour passer d'une cuvette à l'autre ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/01-double-puits.svg",
-      "alt": "Énergie potentielle en fonction de x : minimums de 0 J en x = -2 m et x = 2 m, maximum de 4 J en x = 0. La droite de l'énergie mécanique est à 2,25 J et coupe la courbe en x = -2,6 m, -1 m, 1 m et 2,6 m.",
-      "width": 353,
-      "height": 232
-    },
-    "options": [
-      "$4\\ \\text{J}$",
-      "$0\\ \\text{J}$",
-      "$2{,}25\\ \\text{J}$",
-      "$6\\ \\text{J}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Il faut franchir le maximum de $E_p$ situé en $x = 0$, qui vaut $4\\ \\text{J}$."
-    ]
-  },
-  {
-    "id": "qcm-phys-01-16",
-    "difficulty": "Intermédiaire",
-    "question": "Un même oscillateur ($m$ et $k$ fixés) est lâché avec trois coefficients de frottement $h_1$, $h_2$ et $h_3$. Comment les classer ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/01-regimes.svg",
-      "alt": "Trois retours à l'équilibre depuis la même position. La courbe 1 oscille autour de zéro. La courbe 2 revient vite à zéro sans le dépasser. La courbe 3 revient lentement à zéro sans le dépasser.",
-      "width": 373,
-      "height": 209
-    },
-    "options": [
-      "$h_3 < h_2 < h_1$",
-      "$h_2 < h_1 < h_3$",
-      "$h_1 < h_3 < h_2$",
-      "$h_1 < h_2 < h_3$"
-    ],
-    "correct": 3,
-    "steps": [
-      "$Q = \\frac{\\sqrt{km}}{h}$ : plus $h$ est grand, plus $Q$ est petit.",
-      "La courbe 1 oscille ($Q > \\frac{1}{2}$), la 2 est critique ($Q = \\frac{1}{2}$), la 3 est apériodique ($Q < \\frac{1}{2}$)."
-    ],
-    "keyFormula": "$$Q = \\frac{\\sqrt{km}}{h}$$",
-    "trap": "La réponse [[B]] suppose que le retour le plus rapide a le moins de frottement. Le retour le plus rapide sans dépassement est le régime critique."
   },
   {
     "id": "qcm-phys-01-17",
@@ -556,5 +494,70 @@
     ],
     "keyFormula": "$$a = g\\sin\\alpha$$",
     "trap": "La réponse [[A]] utilise le cosinus, qui donne la réaction du support."
+  },
+  {
+    "id": "qcm-phys-01-30",
+    "difficulty": "Calculatoire",
+    "question": "Une masse de $2{,}0\\ \\text{kg}$ est suspendue à un fil dans un ascenseur qui accélère vers le haut à $2{,}0\\ \\text{m}\\cdot\\text{s}^{-2}$. Que vaut la tension du fil ($g = 10\\ \\text{m}\\cdot\\text{s}^{-2}$) ?",
+    "options": [
+      "$20\\ \\text{N}$",
+      "$24\\ \\text{N}$",
+      "$16\\ \\text{N}$",
+      "$4{,}0\\ \\text{N}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "PFD dans le référentiel du sol, axe vers le haut : $T - mg = ma$.",
+      "$T = m(g + a) = 2{,}0 \\times 12 = 24\\ \\text{N}$."
+    ],
+    "keyFormula": "$$T = m(g + a)$$",
+    "trap": "La réponse [[A]] suppose l'équilibre. La réponse [[C]] correspond à une accélération vers le bas."
+  },
+  {
+    "id": "qcm-phys-01-31",
+    "difficulty": "Calculatoire",
+    "question": "On lance la bille ($m = 0{,}50\\ \\text{kg}$) depuis le fond de la cuvette de droite. Quelle vitesse minimale lui faut-il pour atteindre l'autre cuvette ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-double-puits.svg",
+      "alt": "Énergie potentielle en fonction de x : minimums de 0 J en x = -2 m et x = 2 m, maximum de 4 J en x = 0. La droite de l'énergie mécanique est à 2,25 J et coupe la courbe en x = -2,6 m, -1 m, 1 m et 2,6 m.",
+      "width": 353,
+      "height": 232
+    },
+    "options": [
+      "$4{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$2{,}8\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$3{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$16\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Il faut franchir la barrière en $x = 0$, haute de $4\\ \\text{J}$ : $\\frac{1}{2}mv^2 \\ge 4$.",
+      "$v = \\sqrt{\\frac{2 \\times 4}{0{,}50}} = 4{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "trap": "La réponse [[C]] utilise la ligne $E_m = 2{,}25\\ \\text{J}$ du graphe, qui ne suffit pas. La réponse [[B]] oublie la masse."
+  },
+  {
+    "id": "qcm-phys-01-32",
+    "difficulty": "Intermédiaire",
+    "question": "Ces trois mouvements ont la même pulsation propre. Quelles peuvent être les valeurs du facteur de qualité pour les courbes 1, 2 et 3 ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/01-regimes.svg",
+      "alt": "Trois retours à l'équilibre depuis la même position. La courbe 1 oscille autour de zéro. La courbe 2 revient vite à zéro sans le dépasser. La courbe 3 revient lentement à zéro sans le dépasser.",
+      "width": 373,
+      "height": 209
+    },
+    "options": [
+      "$4$ ; $1$ ; $0{,}5$",
+      "$0{,}13$ ; $0{,}5$ ; $4$",
+      "$8$ ; $2$ ; $0{,}5$",
+      "$4$ ; $0{,}5$ ; $0{,}13$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La courbe 1 oscille : $Q > \\frac{1}{2}$. La courbe 2 est le régime critique : $Q = \\frac{1}{2}$.",
+      "La courbe 3 revient sans osciller mais plus lentement : régime apériodique, $Q < \\frac{1}{2}$."
+    ],
+    "keyFormula": "$$Q = \\frac{1}{2} : \\text{régime critique}$$",
+    "trap": "Avec la réponse [[A]] ou la réponse [[C]], la courbe 2 dépasserait la position d'équilibre."
   }
 ]

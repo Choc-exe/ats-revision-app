@@ -111,36 +111,6 @@
     "keyFormula": "R_{th} = \\frac{e}{\\lambda S}"
   },
   {
-    "id": "qcm-phys-05-07",
-    "difficulty": "Application directe",
-    "question": "Dans quel mode de transfert thermique aucun milieu matériel n'est nécessaire ?",
-    "options": [
-      "Le rayonnement",
-      "La conduction",
-      "La convection",
-      "Tous les modes en ont besoin"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le rayonnement est une onde électromagnétique : il se propage dans le vide. C'est ainsi que le Soleil chauffe la Terre."
-    ]
-  },
-  {
-    "id": "qcm-phys-05-08",
-    "difficulty": "Calculatoire",
-    "question": "Une fenêtre a une résistance thermique de $0{,}10\\ \\text{K}\\cdot\\text{W}^{-1}$. L'écart de température est de $15\\ \\text{K}$. Quel flux la traverse ?",
-    "options": [
-      "$150\\ \\text{W}$",
-      "$1{,}5\\ \\text{W}$",
-      "$15\\ \\text{W}$",
-      "$1500\\ \\text{W}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\Phi = \\frac{\\Delta T}{R_{th}} = \\frac{15}{0{,}10} = 150\\ \\text{W}$ : c'est l'équivalent de la loi d'Ohm."
-    ]
-  },
-  {
     "id": "qcm-phys-05-09",
     "difficulty": "Calculatoire",
     "question": "Une porte ($R_1 = 0{,}20\\ \\text{K}\\cdot\\text{W}^{-1}$) et une fenêtre ($R_2 = 0{,}20\\ \\text{K}\\cdot\\text{W}^{-1}$) sont sur le même mur. Quelle est leur résistance équivalente ?",
@@ -156,23 +126,6 @@
       "$\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} = 10$, donc $R = 0{,}10\\ \\text{K}\\cdot\\text{W}^{-1}$."
     ],
     "trap": "Deux couches traversées l'une après l'autre sont en série, deux éléments côte à côte sont en parallèle."
-  },
-  {
-    "id": "qcm-phys-05-10",
-    "difficulty": "Calculatoire",
-    "question": "La température absolue d'un corps noir est multipliée par $2$. La puissance qu'il rayonne est multipliée par :",
-    "options": [
-      "$16$",
-      "$2$",
-      "$4$",
-      "$8$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Loi de Stefan : $\\varphi = \\sigma T^4$.",
-      "$2^4 = 16$."
-    ],
-    "keyFormula": "\\varphi = \\sigma\\,T^4"
   },
   {
     "id": "qcm-phys-05-11",
@@ -531,5 +484,59 @@
     ],
     "keyFormula": "$$E = \\Phi\\,\\Delta t$$",
     "trap": "La réponse [[C]] donne l'énergie en mégajoules avec la mauvaise unité."
+  },
+  {
+    "id": "qcm-phys-05-29",
+    "difficulty": "Intermédiaire",
+    "question": "Dans un double vitrage, on remplace la lame d'air par du vide. Quel transfert reste-t-il entre les deux verres, et que devient-il si on double l'épaisseur de la lame ?",
+    "options": [
+      "Le rayonnement, divisé par $2$",
+      "La conduction, divisée par $2$",
+      "Le rayonnement, qui ne change pas",
+      "La convection, qui ne change pas"
+    ],
+    "correct": 2,
+    "steps": [
+      "Sans matière, il n'y a ni conduction ni convection.",
+      "Le bilan $\\sigma S(T_1^4 - T_2^4)$ entre deux grandes plaques face à face ne dépend pas de leur distance."
+    ],
+    "keyFormula": "$$\\Phi_{\\text{net}} = \\sigma S(T_1^4 - T_2^4)$$",
+    "trap": "La réponse [[A]] applique au rayonnement la loi de la conduction, $\\Phi = \\frac{\\lambda S\\,\\Delta T}{e}$."
+  },
+  {
+    "id": "qcm-phys-05-30",
+    "difficulty": "Intermédiaire",
+    "question": "Un radiateur de $2{,}0\\ \\text{kW}$ maintient une maison à $20^\\circ\\text{C}$ quand il fait $0^\\circ\\text{C}$ dehors. Il fait maintenant $-10^\\circ\\text{C}$. À quelle température la maison se stabilise-t-elle avec le même radiateur ?",
+    "options": [
+      "$15^\\circ\\text{C}$",
+      "$10^\\circ\\text{C}$",
+      "$20^\\circ\\text{C}$",
+      "$5^\\circ\\text{C}$"
+    ],
+    "correct": 1,
+    "steps": [
+      "En régime permanent, $T_{\\text{int}} - T_{\\text{ext}} = R_{th}\\,\\Phi$.",
+      "$R_{th}$ et $\\Phi$ ne changent pas : l'écart reste de $20\\ \\text{K}$, donc $T_{\\text{int}} = 10^\\circ\\text{C}$."
+    ],
+    "keyFormula": "$$T_{\\text{int}} = T_{\\text{ext}} + R_{th}\\,\\Phi$$",
+    "trap": "Pour rester à $20^\\circ\\text{C}$, il faudrait $3{,}0\\ \\text{kW}$."
+  },
+  {
+    "id": "qcm-phys-05-31",
+    "difficulty": "Type Concours",
+    "question": "Une planète sans atmosphère rayonne comme un corps noir. Si elle était deux fois plus loin de son étoile, sa température d'équilibre serait divisée par :",
+    "options": [
+      "$\\sqrt{2}$",
+      "$2$",
+      "$4$",
+      "$16$"
+    ],
+    "correct": 0,
+    "steps": [
+      "La puissance reçue varie en $\\frac{1}{d^2}$ : elle est divisée par $4$.",
+      "$\\sigma T^4$ est divisé par $4$, donc $T$ est divisée par $4^{1/4} = \\sqrt{2}$."
+    ],
+    "keyFormula": "$$T \\propto \\frac{1}{\\sqrt{d}}$$",
+    "trap": "La réponse [[C]] oublie la puissance quatrième de la loi de Stefan."
   }
 ]

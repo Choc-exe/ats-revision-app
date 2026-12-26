@@ -20,6 +20,9 @@ de diplômes différents, qui passent le concours en 2027 ou en 2028. Le `README
   `relecteur-contenu`. Une date ou un coefficient vient de la notice officielle ; sinon, écrire « à confirmer ».
 - **Niveau prépa.** Pas de question de bon sens ou de conseil (« Que fais-tu quand tu hésites ? », durée de l'épreuve).
   Une question teste une connaissance, un calcul ou la compréhension d'un texte.
+- **Impossible à deviner sans le cours.** Avant d'ajouter une question, chercher à y répondre par simple logique.
+  Si on y arrive (choix absurdes ou qui se contredisent, réponse visible sur le dessin, une seule opération évidente),
+  la refaire : données à exploiter, plusieurs étapes, mauvais choix tous plausibles.
 - **Textes simples**, en tutoyant l'élève. Commentaires du code en français.
 - Python du programme ATS : pas de récursivité, de numpy, de listes par compréhension, de tranches, de `[0] * n` ni de `.pop()`.
 - Couleurs : bleu pour les actions, rouge pour les formules à savoir. Vérifier le mode sombre et le mobile.

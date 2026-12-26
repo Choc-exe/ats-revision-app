@@ -254,28 +254,6 @@
     ]
   },
   {
-    "id": "qcm-math-04-15",
-    "difficulty": "Application directe",
-    "question": "Ces trois droites forment un système de $3$ équations à $2$ inconnues. Combien a-t-il de solutions ?",
-    "image": {
-      "src": "/images/mathematiques/qcm/04-trois-droites.svg",
-      "alt": "Trois droites du plan qui se coupent deux à deux en trois points différents.",
-      "width": 261,
-      "height": 242
-    },
-    "options": [
-      "Une seule",
-      "Aucune",
-      "Trois",
-      "Une infinité"
-    ],
-    "correct": 1,
-    "steps": [
-      "Une solution est un point commun aux trois droites. Ici, elles se coupent seulement deux à deux."
-    ],
-    "trap": "La réponse [[C]] compte les points d'intersection. Un système linéaire a $0$, $1$ ou une infinité de solutions, jamais $3$."
-  },
-  {
     "id": "qcm-math-04-16",
     "difficulty": "Application directe",
     "question": "Quelle est la matrice de l'application $f$ dans la base $(\\vec{\\imath}, \\vec{\\jmath})$ ?",
@@ -495,5 +473,29 @@
     "steps": [
       "Les colonnes doivent être colinéaires : $(2, m) = 2\\,(1, 2)$."
     ]
+  },
+  {
+    "id": "qcm-math-04-29",
+    "difficulty": "Intermédiaire",
+    "question": "Ces trois droites donnent un système $AX = B$ de $3$ équations à $2$ inconnues. Que peut-on en dire ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/04-trois-droites.svg",
+      "alt": "Trois droites du plan qui se coupent deux à deux en trois points différents.",
+      "width": 261,
+      "height": 242
+    },
+    "options": [
+      "$\\text{rg}(A) = 3$ et le système est incompatible",
+      "$\\text{rg}(A) = 2$ et le système est compatible",
+      "$\\text{rg}(A) = 1$ et le système est incompatible",
+      "$\\text{rg}(A) = 2$ et le système est incompatible"
+    ],
+    "correct": 3,
+    "steps": [
+      "Une solution serait un point commun aux trois droites : il n'y en a pas.",
+      "$A$ a $2$ colonnes, donc $\\text{rg}(A) \\le 2$. Les normales de deux droites sécantes ne sont pas colinéaires : $\\text{rg}(A) = 2$."
+    ],
+    "keyFormula": "$$\\text{compatible} \\iff \\text{rg}(A) = \\text{rg}(A \\mid B)$$",
+    "trap": "La réponse [[A]] donne le rang de la matrice augmentée $(A \\mid B)$."
   }
 ]

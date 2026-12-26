@@ -256,51 +256,6 @@
     "trap": "La réponse [[A]] oublie le facteur $4\\pi^2$, la réponse [[B]] oublie le carré sur $2\\pi$."
   },
   {
-    "id": "qcm-phys-03-15",
-    "difficulty": "Application directe",
-    "question": "Que valent la tension du condensateur et le courant une fois les oscillations terminées ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/03-rlc-transitoire.svg",
-      "alt": "Tension du condensateur en fonction du temps : oscillations amorties autour de 5 V, avec des maximums à 0,5 ms, 1,5 ms, 2,5 ms et ainsi de suite.",
-      "width": 363,
-      "height": 232
-    },
-    "options": [
-      "$u_C = 0$ et $i = 0$",
-      "$u_C = 9\\ \\text{V}$ et $i = 0$",
-      "$u_C = 5\\ \\text{V}$ et $i = 0$",
-      "$u_C = 5\\ \\text{V}$ et $i$ constant non nul"
-    ],
-    "correct": 2,
-    "steps": [
-      "La courbe tend vers $5\\ \\text{V}$, la tension du générateur.",
-      "En régime permanent, $i = C\\frac{\\mathrm{d}u_C}{\\mathrm{d}t} = 0$ : le condensateur se comporte comme un interrupteur ouvert."
-    ]
-  },
-  {
-    "id": "qcm-phys-03-16",
-    "difficulty": "Application directe",
-    "question": "Ces trois circuits RLC série ont les mêmes $L$ et $C$. Lequel a la plus grande résistance ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/03-resonances.svg",
-      "alt": "Amplitude du courant en fonction de la fréquence réduite f / f0. Les trois courbes ont leur maximum en 1. La courbe 1 est haute et étroite, la 2 est intermédiaire, la 3 est basse et large.",
-      "width": 339,
-      "height": 227
-    },
-    "options": [
-      "Le circuit 1",
-      "Le circuit 3",
-      "Le circuit 2",
-      "Ils ont la même, car $f_0$ est identique"
-    ],
-    "correct": 1,
-    "steps": [
-      "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$ ne dépend pas de $R$.",
-      "$Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$ : la plus grande résistance donne le pic le plus bas et le plus large."
-    ],
-    "keyFormula": "$$I_{\\max} = \\frac{E_m}{R} \\quad ; \\quad \\Delta f = \\frac{R}{2\\pi L}$$"
-  },
-  {
     "id": "qcm-phys-03-17",
     "difficulty": "Application directe",
     "question": "Quel est le facteur de qualité de ce circuit ?",
@@ -561,5 +516,54 @@
     ],
     "keyFormula": "$$t_{1/2} = \\tau\\ln 2$$",
     "trap": "La réponse [[D]] est la durée au bout de laquelle la tension est divisée par $e$."
+  },
+  {
+    "id": "qcm-phys-03-30",
+    "difficulty": "Type Concours",
+    "question": "Voici la réponse d'un circuit RLC série avec $L = 10\\ \\text{mH}$. Au départ, le courant est nul et le condensateur déchargé. Que vaut $\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$ juste après la fermeture ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-rlc-transitoire.svg",
+      "alt": "Tension du condensateur en fonction du temps : oscillations amorties autour de 5 V, avec des maximums à 0,5 ms, 1,5 ms, 2,5 ms et ainsi de suite.",
+      "width": 363,
+      "height": 232
+    },
+    "options": [
+      "$0$",
+      "$900\\ \\text{A}\\cdot\\text{s}^{-1}$",
+      "$2{,}0\\ \\text{A}\\cdot\\text{s}^{-1}$",
+      "$500\\ \\text{A}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 3,
+    "steps": [
+      "La valeur finale donne la tension du générateur : $E = 5\\ \\text{V}$.",
+      "À $t = 0^+$ : $u_C = 0$ et $Ri = 0$, donc $L\\frac{\\mathrm{d}i}{\\mathrm{d}t} = E$.",
+      "$\\frac{\\mathrm{d}i}{\\mathrm{d}t} = \\frac{5}{0{,}010} = 500\\ \\text{A}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$E = Ri + L\\frac{\\mathrm{d}i}{\\mathrm{d}t} + u_C$$",
+    "trap": "La réponse [[A]] : $i$ est continue et nulle, mais pas sa dérivée. La réponse [[B]] utilise le maximum de la courbe au lieu de sa valeur finale."
+  },
+  {
+    "id": "qcm-phys-03-31",
+    "difficulty": "Type Concours",
+    "question": "On part du circuit RLC série de la courbe 1. Quelle modification donne la courbe 2 ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/03-resonances.svg",
+      "alt": "Amplitude du courant en fonction de la fréquence réduite f / f0. Les trois courbes ont leur maximum en 1. La courbe 1 est haute et étroite, la 2 est intermédiaire, la 3 est basse et large.",
+      "width": 339,
+      "height": 227
+    },
+    "options": [
+      "Multiplier $L$ par $2{,}6$",
+      "Multiplier $C$ par $2{,}6$",
+      "Multiplier $R$ par $2{,}6$",
+      "Multiplier $L$ par $2{,}6$ et diviser $C$ par $2{,}6$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$ ne change pas : $LC$ est constant, ce qui élimine deux réponses.",
+      "Le maximum $I_{\\max} = \\frac{E_m}{R}$ est plus petit : c'est $R$ qui a augmenté."
+    ],
+    "keyFormula": "$$I_{\\max} = \\frac{E_m}{R} \\quad ; \\quad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$$",
+    "trap": "La réponse [[D]] garde $f_0$, mais aussi le maximum, et rend le pic plus étroit."
   }
 ]

@@ -4,7 +4,7 @@
     "difficulty": "Application directe",
     "question": "Une pompe à chaleur (PAC) assure le chauffage d'un bâtiment en extrayant de la chaleur de l'extérieur, à $T_F = 0^\\circ\\text{C}$. Elle fournit une puissance thermique $\\mathcal{P}_C = 12\\text{ kW}$ à la source chaude ($T_C = 20^\\circ\\text{C}$) tout en consommant une puissance électrique $\\mathcal{P}_e = 3\\text{ kW}$. Quel est le Coefficient de Performance (COP) réel de cette PAC, et respecte-t-elle le théorème de Carnot ?",
     "options": [
-      "$\\text{COP} = 4{,}0$ et elle respecte Carnot (le COP de Carnot est supérieur).",
+      "$\\text{COP} = 4{,}0$ et elle respecte Carnot.",
       "$\\text{COP} = 4{,}0$ et elle viole le théorème de Carnot.",
       "$\\text{COP} = 5{,}0$ et elle respecte Carnot.",
       "$\\text{COP} = 3{,}0$ et elle respecte Carnot."
@@ -58,25 +58,6 @@
     "trap": "Appliquer la loi des gaz parfaits $PV = nRT$ sans tenir compte de la condition adiabatique isentropique (ce qui conduirait à l'expression fausse $\\frac{T_2}{T_1} = \\frac{P_2}{P_1} = 8$)."
   },
   {
-    "id": "qcm-phys-02-04",
-    "difficulty": "Type Concours",
-    "question": "Quelle est la cause principale de la création d'entropie ($S_{\\text{cre}} > 0$) constatée dans les machines thermiques réelles par rapport au cycle de Carnot théorique ?",
-    "options": [
-      "La constance de la pression atmosphérique extérieure.",
-      "Les transferts thermiques avec des écarts de température finis et les frottements mécaniques.",
-      "L'utilisation exclusive de gaz parfaits monoatomiques.",
-      "Le caractère stationnaire des écoulements dans les turbines."
-    ],
-    "correct": 1,
-    "steps": [
-      "1. D'après le second principe, l'entropie créée $S_{\\text{cre}}$ quantifie l'irréversibilité d'une transformation.",
-      "2. Les sources d'irréversibilité dans les machines réelles proviennent des frottements mécaniques (visqueux ou solides) et des transferts thermiques à travers des gradients de température finis ($\\Delta T \\neq 0$ entre le fluide et les sources).",
-      "3. Le cycle de Carnot suppose des transferts infiniment lents et isothermes (sans gradient de température), d'où $S_{\\text{cre}} = 0$."
-    ],
-    "keyFormula": "$S_{\\text{cre}} = \\Delta S - \\int \\frac{\\delta Q}{T} > 0$ (en présence d'irréversibilités)",
-    "trap": "Croire que le premier principe (conservation de l'énergie) est violé dans les machines réelles : l'énergie se conserve toujours, mais sa qualité (exergie/entropie) se dégrade."
-  },
-  {
     "id": "qcm-phys-02-05",
     "difficulty": "Type Concours",
     "question": "Un fluide subit une détente au travers d'un **détendeur adiabatique** en régime stationnaire. En négligeant les variations d'énergie cinétique et potentielle, que peut-on affirmer concernant son enthalpie massique $h$ entre l'entrée (1) et la sortie (2) ?",
@@ -95,23 +76,6 @@
     ],
     "keyFormula": "Détendeur adiabatique : $q_{\\text{ext}} = 0$, $w_{\\text{indiqué}} = 0 \\implies h_2 = h_1$",
     "trap": "Confondre adiabatique réversible (isentropique, $s_2 = s_1$) et détente adiabatique d'un détendeur (isenthalpique, $h_2 = h_1$, avec forte création d'entropie $s_2 > s_1$)."
-  },
-  {
-    "id": "qcm-phys-02-06",
-    "difficulty": "Application directe",
-    "question": "Un gaz reçoit un travail $W = 300\\ \\text{J}$ et cède $100\\ \\text{J}$ de chaleur. Que vaut $\\Delta U$ ?",
-    "options": [
-      "$+200\\ \\text{J}$",
-      "$+400\\ \\text{J}$",
-      "$-200\\ \\text{J}$",
-      "$-400\\ \\text{J}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Premier principe : $\\Delta U = W + Q$, avec les échanges comptés positivement quand le système reçoit.",
-      "$W = +300\\ \\text{J}$ et $Q = -100\\ \\text{J}$, donc $\\Delta U = 200\\ \\text{J}$."
-    ],
-    "keyFormula": "\\Delta U = W + Q"
   },
   {
     "id": "qcm-phys-02-07",
@@ -257,30 +221,6 @@
       "$\\frac{3 \\times 3}{1 \\times 1} = 9$."
     ],
     "trap": "La réponse [[B]] ne tient compte que de la pression ou que du volume."
-  },
-  {
-    "id": "qcm-phys-02-15",
-    "difficulty": "Intermédiaire",
-    "question": "Un gaz parfait subit depuis $A$ une détente isotherme et une détente adiabatique, toutes deux réversibles. Quelle courbe est l'adiabatique ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/02-isotherme-adiabatique.svg",
-      "alt": "Deux détentes depuis le même point A dans le diagramme (V, P). Au même volume, la pression de la courbe 2 est plus basse que celle de la courbe 1.",
-      "width": 339,
-      "height": 209
-    },
-    "options": [
-      "La courbe 1, car le gaz garde sa chaleur",
-      "La courbe 1, car la température augmente",
-      "La courbe 2, car la température reste constante",
-      "La courbe 2, car la température baisse"
-    ],
-    "correct": 3,
-    "steps": [
-      "Dans une détente adiabatique, $\\Delta U = W < 0$ : le gaz refroidit.",
-      "À volume égal, $T$ plus basse donne $P$ plus basse : l'adiabatique passe sous l'isotherme.",
-      "Sa pente est $\\gamma$ fois plus forte."
-    ],
-    "keyFormula": "$$\\left(\\frac{\\mathrm{d}P}{\\mathrm{d}V}\\right)_{\\text{adiab}} = \\gamma\\left(\\frac{\\mathrm{d}P}{\\mathrm{d}V}\\right)_{\\text{isoth}}$$"
   },
   {
     "id": "qcm-phys-02-16",
@@ -555,5 +495,89 @@
     ],
     "keyFormula": "$$Q_P = \\Delta H = nC_{p,m}\\Delta T$$",
     "trap": "La réponse [[A]] utilise $C_{v,m} = \\frac{5}{2}R$ : c'est $\\Delta U$. L'écart est le travail fourni à l'extérieur."
+  },
+  {
+    "id": "qcm-phys-02-30",
+    "difficulty": "Type Concours",
+    "question": "Ces quatre détentes partent de $A$ ($1\\ \\text{L}$ ; $8\\ \\text{bar}$). Laquelle est adiabatique et réversible, pour un gaz parfait avec $\\gamma = 1{,}4$ ? On donne $2^{1{,}4} \\approx 2{,}6$.",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-quatre-detentes.svg",
+      "alt": "Quatre détentes depuis le point A (1 L, 8 bar). À 2 L, les pressions sont d'environ 5,7 bar pour la courbe 1, 4 bar pour la 2, 3 bar pour la 3 et 2 bar pour la 4.",
+      "width": 353,
+      "height": 227
+    },
+    "options": [
+      "La courbe 3",
+      "La courbe 1",
+      "La courbe 2",
+      "La courbe 4"
+    ],
+    "correct": 0,
+    "steps": [
+      "Loi de Laplace : $PV^\\gamma = \\text{cte}$. À $2\\ \\text{L}$ : $P = \\frac{8}{2^{1{,}4}} \\approx 3{,}0\\ \\text{bar}$.",
+      "C'est la courbe 3. La courbe 2 passe par $4\\ \\text{bar}$ : $PV = \\text{cte}$, c'est l'isotherme."
+    ],
+    "keyFormula": "$$PV^\\gamma = \\text{cte}$$",
+    "trap": "L'adiabatique est sous l'isotherme, mais cela ne suffit pas : la réponse [[D]] l'est aussi, avec $PV^2 = \\text{cte}$."
+  },
+  {
+    "id": "qcm-phys-02-31",
+    "difficulty": "Type Concours",
+    "question": "Dans ce cycle, $AB$ est isotherme et $CA$ est adiabatique réversible. Quel est le bilan thermique ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/02-cycle-trois-etapes.svg",
+      "alt": "Cycle A, B, C dans le diagramme (V, P). A : 1 L et 8 bar. De A à B, une courbe descend jusqu'à 4 L et 2 bar. De B à C, la pression baisse à volume constant jusqu'à 1,1 bar. De C à A, une courbe remonte au point de départ.",
+      "width": 353,
+      "height": 227
+    },
+    "options": [
+      "Chaleur reçue sur $AB$ et $CA$, cédée sur $BC$",
+      "Chaleur reçue sur $BC$, cédée sur $AB$",
+      "Chaleur reçue sur $AB$, cédée sur $CA$",
+      "Chaleur reçue sur $AB$, cédée sur $BC$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$AB$ : détente isotherme, $\\Delta U = 0$ et $W < 0$, donc $Q = -W > 0$.",
+      "$BC$ : à volume constant, la pression baisse, donc $T$ baisse et $Q = C_v\\Delta T < 0$. $CA$ : $Q = 0$.",
+      "Rendement du moteur : $\\eta = 1 - \\frac{|Q_{BC}|}{Q_{AB}}$."
+    ],
+    "trap": "La réponse [[A]] confond échauffement et chaleur reçue : sur $CA$, $T$ augmente grâce au travail, sans échange de chaleur."
+  },
+  {
+    "id": "qcm-phys-02-32",
+    "difficulty": "Intermédiaire",
+    "question": "Un gaz va de l'état $A$ à l'état $B$. Par un premier chemin, il reçoit $500\\ \\text{J}$ de chaleur et fournit $200\\ \\text{J}$ de travail. Par un second, il fournit $100\\ \\text{J}$ de travail. Quelle chaleur reçoit-il par le second ?",
+    "options": [
+      "$600\\ \\text{J}$",
+      "$500\\ \\text{J}$",
+      "$400\\ \\text{J}$",
+      "$300\\ \\text{J}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\Delta U = 500 - 200 = 300\\ \\text{J}$. $U$ est une fonction d'état : $\\Delta U$ est le même par les deux chemins.",
+      "$Q_2 = \\Delta U - W_2 = 300 + 100 = 400\\ \\text{J}$."
+    ],
+    "keyFormula": "$$\\Delta U = W + Q$$",
+    "trap": "La réponse [[D]] est $\\Delta U$. La réponse [[B]] suppose que la chaleur ne dépend pas du chemin."
+  },
+  {
+    "id": "qcm-phys-02-33",
+    "difficulty": "Type Concours",
+    "question": "Un compresseur réel est adiabatique mais irréversible. On le compare au compresseur idéal, réversible, entre les mêmes pressions. Que peut-on dire du gaz à la sortie ?",
+    "options": [
+      "Il est plus froid, et son entropie a augmenté",
+      "Il est plus chaud, et son entropie a augmenté",
+      "Il est plus chaud, mais son entropie est constante",
+      "Il est à la même température, mais son entropie a augmenté"
+    ],
+    "correct": 1,
+    "steps": [
+      "Adiabatique : $\\Delta s = s_{\\text{cre}} > 0$ si la transformation est irréversible.",
+      "À pression finale égale, $\\Delta s = c_p\\ln\\frac{T_2}{T_1} - r\\ln\\frac{P_2}{P_1}$ : une entropie plus grande impose $T_2$ plus grande. Il faut donc plus de travail."
+    ],
+    "keyFormula": "$$\\Delta s = s_{\\text{éch}} + s_{\\text{cre}}$$",
+    "trap": "La réponse [[C]] confond adiabatique et isentropique : il faut aussi que la transformation soit réversible."
   }
 ]

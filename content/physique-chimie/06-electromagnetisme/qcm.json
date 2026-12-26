@@ -110,22 +110,6 @@
     ]
   },
   {
-    "id": "qcm-phys-06-07",
-    "difficulty": "Application directe",
-    "question": "Dans quel sens le champ électrostatique est-il dirigé ?",
-    "options": [
-      "Vers les potentiels décroissants",
-      "Vers les potentiels croissants",
-      "Parallèlement aux équipotentielles",
-      "Des charges négatives vers les positives"
-    ],
-    "correct": 0,
-    "steps": [
-      "$\\vec{E} = -\\overrightarrow{\\text{grad}}\\,V$ : le champ est perpendiculaire aux équipotentielles et va vers les potentiels décroissants."
-    ],
-    "keyFormula": "\\vec{E} = -\\overrightarrow{\\text{grad}}\\,V"
-  },
-  {
     "id": "qcm-phys-06-08",
     "difficulty": "Calculatoire",
     "question": "Un fil rectiligne long est parcouru par $10\\ \\text{A}$. Que vaut le champ magnétique à $2{,}0\\ \\text{cm}$ ($\\mu_0 = 4\\pi \\times 10^{-7}\\ \\text{H}\\cdot\\text{m}^{-1}$) ?",
@@ -503,23 +487,6 @@
     "trap": "La réponse [[B]] suppose le fil perpendiculaire au champ. La réponse [[C]] utilise le cosinus."
   },
   {
-    "id": "qcm-phys-06-27",
-    "difficulty": "Intermédiaire",
-    "question": "Un électron entre dans un champ magnétique uniforme, perpendiculairement à lui. Que devient la norme de sa vitesse ?",
-    "options": [
-      "Elle augmente",
-      "Elle diminue",
-      "Elle augmente puis diminue",
-      "Elle reste constante"
-    ],
-    "correct": 3,
-    "steps": [
-      "$\\vec{F} = q\\vec{v}\\wedge\\vec{B}$ est perpendiculaire à $\\vec{v}$ : sa puissance $\\vec{F}\\cdot\\vec{v}$ est nulle.",
-      "L'énergie cinétique ne change pas. Seule la direction change : la trajectoire est un cercle."
-    ],
-    "keyFormula": "$$\\mathcal{P} = q(\\vec{v}\\wedge\\vec{B})\\cdot\\vec{v} = 0$$"
-  },
-  {
     "id": "qcm-phys-06-28",
     "difficulty": "Intermédiaire",
     "question": "Un fil rectiligne infini est parcouru par un courant $I$. Que dit la symétrie par rapport à un plan qui contient le fil ?",
@@ -588,5 +555,41 @@
     ],
     "keyFormula": "$$\\vec{\\Gamma} = \\vec{m}\\wedge\\vec{B}$$",
     "trap": "La réponse [[A]] oublie les $100$ spires. La réponse [[B]] est le moment magnétique."
+  },
+  {
+    "id": "qcm-phys-06-32",
+    "difficulty": "Calculatoire",
+    "question": "Dans une zone de l'espace, le potentiel vaut $V(x, y) = 3x^2 - y$ en unités SI. Que vaut $\\vec{E}$ au point $(1, 0)$ ?",
+    "options": [
+      "$6\\,\\vec{u}_x - \\vec{u}_y$",
+      "$-3\\,\\vec{u}_x$",
+      "$-6\\,\\vec{u}_x + \\vec{u}_y$",
+      "$-6\\,\\vec{u}_x - \\vec{u}_y$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$\\vec{E} = -\\overrightarrow{\\text{grad}}\\,V = -6x\\,\\vec{u}_x + \\vec{u}_y$.",
+      "En $x = 1$ : $-6\\,\\vec{u}_x + \\vec{u}_y$."
+    ],
+    "keyFormula": "$$\\vec{E} = -\\overrightarrow{\\text{grad}}\\,V$$",
+    "trap": "La réponse [[A]] oublie le signe moins : le champ va vers les potentiels décroissants."
+  },
+  {
+    "id": "qcm-phys-06-33",
+    "difficulty": "Intermédiaire",
+    "question": "Un électron au repos est accéléré par une tension de $100\\ \\text{V}$. Il traverse ensuite une zone où règne un champ magnétique de $0{,}10\\ \\text{T}$, sans champ électrique. Quelle est son énergie cinétique à la sortie ?",
+    "options": [
+      "$110\\ \\text{eV}$",
+      "$100\\ \\text{eV}$",
+      "$10\\ \\text{eV}$",
+      "Il faut connaître la longueur de la zone"
+    ],
+    "correct": 1,
+    "steps": [
+      "La tension donne $E_c = eU = 100\\ \\text{eV}$.",
+      "La force magnétique est perpendiculaire à la vitesse : elle ne travaille pas. Elle courbe la trajectoire sans changer $E_c$."
+    ],
+    "keyFormula": "$$\\mathcal{P} = q(\\vec{v}\\wedge\\vec{B})\\cdot\\vec{v} = 0$$",
+    "trap": "La réponse [[D]] : la longueur change la déviation, pas l'énergie."
   }
 ]

@@ -113,21 +113,6 @@
     ]
   },
   {
-    "id": "qcm-phys-04-07",
-    "difficulty": "Application directe",
-    "question": "Que vaut le débit volumique dans un tuyau de section $10\\ \\text{cm}^2$ où l'eau coule à $2\\ \\text{m}\\cdot\\text{s}^{-1}$ ?",
-    "options": [
-      "$2\\ \\text{L}\\cdot\\text{s}^{-1}$",
-      "$20\\ \\text{L}\\cdot\\text{s}^{-1}$",
-      "$0{,}2\\ \\text{L}\\cdot\\text{s}^{-1}$",
-      "$5\\ \\text{L}\\cdot\\text{s}^{-1}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$D_v = vS = 2 \\times 10 \\times 10^{-4} = 2 \\times 10^{-3}\\ \\text{m}^3\\cdot\\text{s}^{-1}$, soit $2\\ \\text{L}\\cdot\\text{s}^{-1}$."
-    ]
-  },
-  {
     "id": "qcm-phys-04-08",
     "difficulty": "Calculatoire",
     "question": "Un glaçon ($\\rho = 920\\ \\text{kg}\\cdot\\text{m}^{-3}$) flotte sur l'eau. Quelle fraction de son volume est immergée ?",
@@ -189,22 +174,6 @@
     "correct": 0,
     "steps": [
       "$\\mathcal{P} = \\rho gD_vh = 1000 \\times 10 \\times 0{,}010 \\times 15 = 1500\\ \\text{W}$."
-    ]
-  },
-  {
-    "id": "qcm-phys-04-12",
-    "difficulty": "Type Concours",
-    "question": "À quelles conditions peut-on écrire $P + \\dfrac{1}{2}\\rho v^2 + \\rho gz = \\text{cte}$ le long d'une ligne de courant ?",
-    "options": [
-      "Écoulement parfait, stationnaire, incompressible",
-      "Écoulement turbulent, stationnaire, incompressible",
-      "Écoulement parfait et compressible, fluide au repos",
-      "Écoulement visqueux dans une conduite horizontale"
-    ],
-    "correct": 0,
-    "steps": [
-      "La relation de Bernoulli exprime la conservation de l'énergie mécanique : il ne faut ni viscosité, ni machine entre les deux points.",
-      "Le régime est permanent et la masse volumique constante."
     ]
   },
   {
@@ -545,5 +514,41 @@
     ],
     "keyFormula": "$$m = (\\rho_{\\text{air}} - \\rho_{\\text{gaz}})V$$",
     "trap": "La réponse [[A]] oublie le poids de l'hélium."
+  },
+  {
+    "id": "qcm-phys-04-30",
+    "difficulty": "Calculatoire",
+    "question": "Un tuyau de diamètre $2{,}0\\ \\text{cm}$ remplit une cuve de $150\\ \\text{L}$ en $8{,}0\\ \\text{min}$. Quelle est la vitesse de l'eau dans le tuyau ?",
+    "options": [
+      "$0{,}25\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$4{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$60\\ \\text{m}\\cdot\\text{s}^{-1}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$D_v = \\frac{0{,}150}{480} = 3{,}1 \\times 10^{-4}\\ \\text{m}^{3}\\cdot\\text{s}^{-1}$.",
+      "$S = \\pi r^2 = 3{,}14 \\times (0{,}010)^2 = 3{,}1 \\times 10^{-4}\\ \\text{m}^{2}$, donc $v = \\frac{D_v}{S} \\approx 1{,}0\\ \\text{m}\\cdot\\text{s}^{-1}$."
+    ],
+    "keyFormula": "$$D_v = v\\,S$$",
+    "trap": "La réponse [[A]] prend le diamètre pour le rayon. La réponse [[D]] laisse le temps en minutes."
+  },
+  {
+    "id": "qcm-phys-04-31",
+    "difficulty": "Intermédiaire",
+    "question": "De l'eau de viscosité négligeable passe par $A$, une pompe, $B$, un élargissement progressif, $C$, une vanne presque fermée, puis $D$. Entre quels points peut-on écrire Bernoulli sans terme supplémentaire ?",
+    "options": [
+      "Entre $A$ et $B$",
+      "Entre $B$ et $C$",
+      "Entre $C$ et $D$",
+      "Entre $A$ et $D$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Entre $A$ et $B$, la pompe apporte de l'énergie. Entre $C$ et $D$, la vanne crée une perte de charge.",
+      "Entre $B$ et $C$, la section change, mais l'écoulement reste parfait : la vitesse baisse et la pression monte."
+    ],
+    "keyFormula": "$$\\Delta\\left(P + \\frac{1}{2}\\rho v^2 + \\rho gz\\right) = \\frac{\\mathcal{P}_u}{D_v} - \\Delta P_{\\text{pertes}}$$",
+    "trap": "Un changement de section n'empêche pas d'utiliser Bernoulli : c'est même son usage le plus courant."
   }
 ]

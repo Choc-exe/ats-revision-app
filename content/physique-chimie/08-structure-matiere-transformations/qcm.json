@@ -30,68 +30,6 @@
     ]
   },
   {
-    "id": "qcm-phys-08-03",
-    "difficulty": "Application directe",
-    "question": "Combien de neutrons le noyau $^{37}_{17}\\text{Cl}$ contient-il ?",
-    "options": [
-      "$20$",
-      "$17$",
-      "$37$",
-      "$54$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$N = A - Z = 37 - 17 = 20$."
-    ]
-  },
-  {
-    "id": "qcm-phys-08-04",
-    "difficulty": "Application directe",
-    "question": "Lesquels de ces noyaux sont isotopes ?",
-    "options": [
-      "$^{35}_{17}\\text{Cl}$ et $^{37}_{17}\\text{Cl}$",
-      "$^{14}_{6}\\text{C}$ et $^{14}_{7}\\text{N}$",
-      "$^{40}_{18}\\text{Ar}$ et $^{40}_{20}\\text{Ca}$",
-      "$^{16}_{8}\\text{O}$ et $^{32}_{16}\\text{S}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Des isotopes ont le même nombre de protons $Z$ et des nombres de neutrons différents.",
-      "$^{14}\\text{C}$ et $^{14}\\text{N}$ ont le même $A$, mais ce sont des éléments différents."
-    ]
-  },
-  {
-    "id": "qcm-phys-08-05",
-    "difficulty": "Application directe",
-    "question": "De quel type est la transformation $^{2}_{1}\\text{H} + {}^{3}_{1}\\text{H} \\rightarrow {}^{4}_{2}\\text{He} + {}^{1}_{0}\\text{n}$ ?",
-    "options": [
-      "Nucléaire",
-      "Chimique",
-      "Physique",
-      "Combustion"
-    ],
-    "correct": 0,
-    "steps": [
-      "Les noyaux changent : de l'hydrogène devient de l'hélium. Une transformation chimique conserve les éléments."
-    ]
-  },
-  {
-    "id": "qcm-phys-08-06",
-    "difficulty": "Calculatoire",
-    "question": "Combien de moles y a-t-il dans $90\\ \\text{g}$ d'eau ($M = 18\\ \\text{g}\\cdot\\text{mol}^{-1}$) ?",
-    "options": [
-      "$5{,}0\\ \\text{mol}$",
-      "$0{,}20\\ \\text{mol}$",
-      "$1620\\ \\text{mol}$",
-      "$9{,}0\\ \\text{mol}$"
-    ],
-    "correct": 0,
-    "steps": [
-      "$n = \\frac{m}{M} = \\frac{90}{18} = 5{,}0\\ \\text{mol}$."
-    ],
-    "keyFormula": "n = \\frac{m}{M}"
-  },
-  {
     "id": "qcm-phys-08-07",
     "difficulty": "Calculatoire",
     "question": "Quels nombres ajustent l'équation $\\text{C}_3\\text{H}_8 + a\\,\\text{O}_2 \\rightarrow b\\,\\text{CO}_2 + c\\,\\text{H}_2\\text{O}$ ?",
@@ -140,22 +78,6 @@
     "trap": "Le volume doit être en $\\text{m}^3$."
   },
   {
-    "id": "qcm-phys-08-10",
-    "difficulty": "Type Concours",
-    "question": "Pourquoi le rendement d'une chaudière à condensation, calculé avec le PCI, peut-il dépasser $100\\,\\%$ ?",
-    "options": [
-      "Elle liquéfie la vapeur d'eau et récupère cette énergie",
-      "Elle crée de l'énergie à partir de l'air extérieur",
-      "La combustion y est plus que complète",
-      "Le PCI tient compte de la condensation de l'eau"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le PCI suppose que l'eau reste vapeur : il sous-estime l'énergie disponible.",
-      "Avec le PCS, le rendement reste inférieur à $100\\,\\%$."
-    ]
-  },
-  {
     "id": "qcm-phys-08-11",
     "difficulty": "Type Concours",
     "question": "On brûle $2\\ \\text{mol}$ de $\\text{H}_2$ avec $2\\ \\text{mol}$ de $\\text{O}_2$ : $2\\,\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\,\\text{H}_2\\text{O}$. Que reste-t-il ?",
@@ -169,21 +91,6 @@
     "steps": [
       "$\\frac{n(\\text{H}_2)}{2} = 1$ et $\\frac{n(\\text{O}_2)}{1} = 2$ : $\\text{H}_2$ est limitant, $x_{\\max} = 1\\ \\text{mol}$.",
       "Il reste $2 - 1 = 1\\ \\text{mol}$ de $\\text{O}_2$ et il s'est formé $2\\ \\text{mol}$ d'eau."
-    ]
-  },
-  {
-    "id": "qcm-phys-08-12",
-    "difficulty": "Type Concours",
-    "question": "Une combustion manque de dioxygène. Quel gaz mortel se forme ?",
-    "options": [
-      "Le monoxyde de carbone $\\text{CO}$",
-      "Le dioxyde de carbone $\\text{CO}_2$",
-      "Le méthane $\\text{CH}_4$",
-      "L'ozone $\\text{O}_3$"
-    ],
-    "correct": 0,
-    "steps": [
-      "La combustion est incomplète : le carbone n'est pas entièrement oxydé. Le $\\text{CO}$ est incolore et inodore."
     ]
   },
   {
@@ -209,30 +116,6 @@
     ],
     "keyFormula": "$$n_i = n_{i,0} \\pm \\nu_i\\,x$$",
     "trap": "La réponse [[A]] lit la quantité initiale de l'espèce 1 au lieu de sa pente."
-  },
-  {
-    "id": "qcm-phys-08-14",
-    "difficulty": "Application directe",
-    "question": "Que reste-t-il des réactifs 1 et 2 à la fin de la réaction ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/08-avancement.svg",
-      "alt": "Quantités de matière de quatre espèces en fonction de l'avancement x, de 0 à 1 mol. Espèce 1 : de 2 à 1 mol. Espèce 2 : de 5 à 0 mol. Espèce 3 : de 0 à 3 mol. Espèce 4 : de 0 à 4 mol.",
-      "width": 353,
-      "height": 227
-    },
-    "options": [
-      "Rien de 1, $1\\ \\text{mol}$ de 2",
-      "Rien, le mélange est stœchiométrique",
-      "$1\\ \\text{mol}$ de 1, rien de 2",
-      "$2\\ \\text{mol}$ de 1, rien de 2"
-    ],
-    "correct": 2,
-    "steps": [
-      "La réaction s'arrête à $x_{\\max} = 1\\ \\text{mol}$, quand la courbe 2 atteint zéro.",
-      "L'espèce 2 est limitante. La courbe 1 indique alors $1\\ \\text{mol}$."
-    ],
-    "keyFormula": "$$x_{\\max} = \\min\\left(\\frac{n_{i,0}}{\\nu_i}\\right)$$",
-    "trap": "Le réactif limitant est ici celui qui était le plus abondant au départ."
   },
   {
     "id": "qcm-phys-08-15",
@@ -496,5 +379,134 @@
       "Il faut $\\frac{3}{2} = 1{,}5\\ \\text{mol}$ de $\\text{O}_2$, contre $2$ pour la combustion complète."
     ],
     "keyFormula": "$$\\text{CH}_4 + \\frac{3}{2}\\,\\text{O}_2 \\rightarrow \\text{CO} + 2\\,\\text{H}_2\\text{O}$$"
+  },
+  {
+    "id": "qcm-phys-08-29",
+    "difficulty": "Intermédiaire",
+    "question": "Le chlore naturel est un mélange de $^{35}\\text{Cl}$ et de $^{37}\\text{Cl}$. Sa masse molaire vaut $35{,}5\\ \\text{g}\\cdot\\text{mol}^{-1}$. Quelle est la proportion de $^{37}\\text{Cl}$ ?",
+    "options": [
+      "$50\\,\\%$",
+      "$75\\,\\%$",
+      "$5\\,\\%$",
+      "$25\\,\\%$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Avec $x$ la proportion de $^{37}\\text{Cl}$ : $35(1 - x) + 37x = 35{,}5$.",
+      "$2x = 0{,}5$, donc $x = 0{,}25$."
+    ],
+    "keyFormula": "$$M = \\sum x_iM_i$$",
+    "trap": "La réponse [[B]] est la proportion de $^{35}\\text{Cl}$."
+  },
+  {
+    "id": "qcm-phys-08-30",
+    "difficulty": "Calculatoire",
+    "question": "Combien d'atomes d'hydrogène y a-t-il dans $9{,}0\\ \\text{g}$ d'eau ($M = 18\\ \\text{g}\\cdot\\text{mol}^{-1}$, $N_A = 6{,}0 \\times 10^{23}\\ \\text{mol}^{-1}$) ?",
+    "options": [
+      "$3{,}0 \\times 10^{23}$",
+      "$1{,}2 \\times 10^{24}$",
+      "$6{,}0 \\times 10^{23}$",
+      "$9{,}0 \\times 10^{23}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$n(\\text{H}_2\\text{O}) = \\frac{9{,}0}{18} = 0{,}50\\ \\text{mol}$.",
+      "Deux atomes d'hydrogène par molécule : $1{,}0\\ \\text{mol}$, soit $6{,}0 \\times 10^{23}$ atomes."
+    ],
+    "trap": "La réponse [[A]] compte les molécules. La réponse [[D]] compte tous les atomes, oxygène compris."
+  },
+  {
+    "id": "qcm-phys-08-31",
+    "difficulty": "Calculatoire",
+    "question": "Combien de neutrons sont libérés dans la fission $^{235}_{92}\\text{U} + {}^{1}_{0}\\text{n} \\rightarrow {}^{94}_{38}\\text{Sr} + {}^{140}_{54}\\text{Xe} + k\\,{}^{1}_{0}\\text{n}$ ?",
+    "options": [
+      "$k = 1$",
+      "$k = 2$",
+      "$k = 3$",
+      "$k = 0$"
+    ],
+    "correct": 1,
+    "steps": [
+      "Conservation des nucléons : $235 + 1 = 94 + 140 + k$, donc $k = 2$.",
+      "La charge est déjà équilibrée : $38 + 54 = 92$."
+    ],
+    "keyFormula": "$$\\sum A_{\\text{avant}} = \\sum A_{\\text{après}}$$",
+    "trap": "La réponse [[A]] oublie le neutron qui déclenche la fission."
+  },
+  {
+    "id": "qcm-phys-08-32",
+    "difficulty": "Calculatoire",
+    "question": "On dissout $11{,}1\\ \\text{g}$ de $\\text{CaCl}_2$ ($M = 111\\ \\text{g}\\cdot\\text{mol}^{-1}$) dans l'eau pour obtenir $250\\ \\text{mL}$ de solution. Quelle est la concentration en ions $\\text{Cl}^-$ ?",
+    "options": [
+      "$0{,}80\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$0{,}40\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$0{,}20\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$0{,}050\\ \\text{mol}\\cdot\\text{L}^{-1}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "$n(\\text{CaCl}_2) = 0{,}100\\ \\text{mol}$, soit $\\frac{0{,}100}{0{,}250} = 0{,}40\\ \\text{mol}\\cdot\\text{L}^{-1}$.",
+      "$\\text{CaCl}_2 \\rightarrow \\text{Ca}^{2+} + 2\\,\\text{Cl}^-$ : la concentration en $\\text{Cl}^-$ est double."
+    ],
+    "trap": "La réponse [[B]] est la concentration en $\\text{Ca}^{2+}$."
+  },
+  {
+    "id": "qcm-phys-08-33",
+    "difficulty": "Type Concours",
+    "question": "Une chaudière à condensation récupère $54\\ \\text{MJ}$ par kilogramme de méthane ($\\text{PCI} = 50$ et $\\text{PCS} = 55{,}5\\ \\text{MJ}\\cdot\\text{kg}^{-1}$). Quel est son rendement calculé avec le PCI, puis avec le PCS ?",
+    "options": [
+      "$97\\,\\%$ et $108\\,\\%$",
+      "$93\\,\\%$ et $103\\,\\%$",
+      "$90\\,\\%$ et $97\\,\\%$",
+      "$108\\,\\%$ et $97\\,\\%$"
+    ],
+    "correct": 3,
+    "steps": [
+      "$\\frac{54}{50} = 1{,}08$ et $\\frac{54}{55{,}5} = 0{,}97$.",
+      "Aucun principe n'est violé : le PCI ne compte pas l'énergie de condensation de l'eau, que cette chaudière récupère."
+    ],
+    "keyFormula": "$$\\eta_{\\text{PCI}} = \\eta_{\\text{PCS}} \\times \\frac{\\text{PCS}}{\\text{PCI}}$$",
+    "trap": "La réponse [[B]] inverse les rapports."
+  },
+  {
+    "id": "qcm-phys-08-34",
+    "difficulty": "Type Concours",
+    "question": "On brûle $1{,}0\\ \\text{mol}$ de $\\text{CH}_4$ avec seulement $1{,}75\\ \\text{mol}$ de $\\text{O}_2$. Le carbone devient $\\text{CO}_2$ ou $\\text{CO}$, l'hydrogène devient $\\text{H}_2\\text{O}$. Quelle quantité de $\\text{CO}$ se forme ?",
+    "options": [
+      "$0{,}25\\ \\text{mol}$",
+      "$0{,}75\\ \\text{mol}$",
+      "$0{,}50\\ \\text{mol}$",
+      "$1{,}0\\ \\text{mol}$"
+    ],
+    "correct": 2,
+    "steps": [
+      "Atomes d'oxygène : $3{,}5\\ \\text{mol}$, dont $2$ pour l'eau. Il en reste $1{,}5$ pour le carbone.",
+      "Avec $y$ moles de $\\text{CO}$ et $1 - y$ de $\\text{CO}_2$ : $2(1 - y) + y = 1{,}5$, donc $y = 0{,}50$."
+    ],
+    "trap": "La réponse [[A]] est le manque de $\\text{O}_2$ ($2 - 1{,}75$). Chaque mole de $\\text{O}_2$ manquante laisse deux moles de $\\text{CO}$."
+  },
+  {
+    "id": "qcm-phys-08-35",
+    "difficulty": "Intermédiaire",
+    "question": "Ces courbes montrent la réaction entre les espèces 1 et 2. On la refait avec $1\\ \\text{mol}$ de l'espèce 1 et $8\\ \\text{mol}$ de l'espèce 2. Que reste-t-il des réactifs à la fin ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/08-avancement.svg",
+      "alt": "Quantités de matière de quatre espèces en fonction de l'avancement x, de 0 à 1 mol. Espèce 1 : de 2 à 1 mol. Espèce 2 : de 5 à 0 mol. Espèce 3 : de 0 à 3 mol. Espèce 4 : de 0 à 4 mol.",
+      "width": 353,
+      "height": 227
+    },
+    "options": [
+      "$7\\ \\text{mol}$ de l'espèce 2",
+      "$3\\ \\text{mol}$ de l'espèce 2",
+      "$0{,}6\\ \\text{mol}$ de l'espèce 1",
+      "$4\\ \\text{mol}$ de l'espèce 2"
+    ],
+    "correct": 1,
+    "steps": [
+      "Les pentes donnent les coefficients : $1$ pour l'espèce 1 et $5$ pour l'espèce 2.",
+      "L'espèce 1 est limitante : $x_{\\max} = \\min\\left(\\frac{1}{1}, \\frac{8}{5}\\right) = 1\\ \\text{mol}$. Il reste $8 - 5 = 3\\ \\text{mol}$ de l'espèce 2."
+    ],
+    "keyFormula": "$$x_{\\max} = \\min\\left(\\frac{n_{i,0}}{\\nu_i}\\right)$$",
+    "trap": "La réponse [[A]] oublie le coefficient $5$."
   }
 ]

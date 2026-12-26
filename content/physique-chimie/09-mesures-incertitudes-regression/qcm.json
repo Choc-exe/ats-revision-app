@@ -138,21 +138,6 @@
     ]
   },
   {
-    "id": "qcm-phys-09-10",
-    "difficulty": "Type Concours",
-    "question": "Les résidus d'une régression linéaire ont une forme de parabole. Qu'en conclut-on ?",
-    "options": [
-      "Le modèle affine n'est pas adapté",
-      "Le modèle affine est validé",
-      "Il faut supprimer les points extrêmes",
-      "Les incertitudes sont trop grandes"
-    ],
-    "correct": 0,
-    "steps": [
-      "Si le modèle est bon, les résidus sont répartis au hasard autour de $0$. Une forme régulière montre que le modèle oublie quelque chose."
-    ]
-  },
-  {
     "id": "qcm-phys-09-11",
     "difficulty": "Type Concours",
     "question": "Que fait-on dans une simulation de Monte-Carlo pour estimer $u(g)$ avec $g = \\dfrac{4\\pi^2L}{T^2}$ ?",
@@ -253,53 +238,6 @@
     ],
     "keyFormula": "$$E = e^b$$",
     "trap": "La réponse [[B]] oublie le logarithme. La réponse [[C]] utilise le logarithme décimal."
-  },
-  {
-    "id": "qcm-phys-09-16",
-    "difficulty": "Intermédiaire",
-    "question": "Le centre est la valeur vraie. Quelle cible montre des mesures peu dispersées mais avec une erreur systématique ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/09-cibles.svg",
-      "alt": "Quatre cibles de neuf tirs. Cible 1 : tirs groupés au centre. Cible 2 : tirs groupés loin du centre. Cible 3 : tirs dispersés autour du centre. Cible 4 : tirs dispersés et décalés par rapport au centre.",
-      "width": 301,
-      "height": 321
-    },
-    "options": [
-      "La cible 1",
-      "La cible 3",
-      "La cible 4",
-      "La cible 2"
-    ],
-    "correct": 3,
-    "steps": [
-      "Tirs groupés : faible erreur aléatoire.",
-      "Tous décalés dans le même sens : erreur systématique, par exemple un appareil mal étalonné."
-    ],
-    "trap": "La cible 4 a aussi une erreur systématique, mais ses mesures sont très dispersées."
-  },
-  {
-    "id": "qcm-phys-09-17",
-    "difficulty": "Intermédiaire",
-    "question": "Dans quel cas la moyenne d'un grand nombre de mesures améliore-t-elle vraiment le résultat, qui était mauvais à chaque mesure ?",
-    "image": {
-      "src": "/images/physique-chimie/qcm/09-cibles.svg",
-      "alt": "Quatre cibles de neuf tirs. Cible 1 : tirs groupés au centre. Cible 2 : tirs groupés loin du centre. Cible 3 : tirs dispersés autour du centre. Cible 4 : tirs dispersés et décalés par rapport au centre.",
-      "width": 301,
-      "height": 321
-    },
-    "options": [
-      "La cible 1",
-      "La cible 2",
-      "La cible 3",
-      "Les cibles 2 et 3"
-    ],
-    "correct": 2,
-    "steps": [
-      "La moyenne réduit l'erreur aléatoire : $u = \\frac{s}{\\sqrt{N}}$.",
-      "Elle ne corrige pas un décalage systématique : la moyenne de la cible 2 reste à côté."
-    ],
-    "keyFormula": "$$u(\\bar{x}) = \\frac{s}{\\sqrt{N}}$$",
-    "trap": "La réponse [[D]] oublie que répéter une mesure biaisée donne toujours le même biais."
   },
   {
     "id": "qcm-phys-09-18",
@@ -511,5 +449,64 @@
       "La valeur s'arrête à la même décimale : $1{,}235\\ \\text{kg}$."
     ],
     "trap": "Dans les trois autres réponses, la mesure et l'incertitude ne s'arrêtent pas au même rang."
+  },
+  {
+    "id": "qcm-phys-09-29",
+    "difficulty": "Type Concours",
+    "question": "Une droite ajuste des mesures de tension avec $u(U) = 0{,}05\\ \\text{V}$. Les résidus sont répartis au hasard autour de zéro, mais vont de $-0{,}4$ à $+0{,}4\\ \\text{V}$. Que peut-on conclure ?",
+    "options": [
+      "Le modèle affine est à rejeter",
+      "Les incertitudes ont été surestimées",
+      "Les incertitudes ont été sous-estimées",
+      "Le modèle et les incertitudes sont cohérents"
+    ],
+    "correct": 2,
+    "steps": [
+      "Pas de structure dans les résidus : rien ne contredit le modèle affine.",
+      "Mais des écarts de $0{,}4\\ \\text{V}$ valent $8$ incertitudes-types, alors qu'on attend au plus $2$ ou $3$."
+    ],
+    "keyFormula": "$$\\text{résidus de l'ordre de } u(Y)$$",
+    "trap": "La réponse [[A]] serait juste si les résidus formaient une courbe."
+  },
+  {
+    "id": "qcm-phys-09-30",
+    "difficulty": "Type Concours",
+    "question": "Le centre est la valeur vraie. Pour quelles cibles l'incertitude $\\dfrac{s}{\\sqrt{N}}$, calculée avec les seules mesures, est-elle trompeuse ?",
+    "image": {
+      "src": "/images/physique-chimie/qcm/09-cibles.svg",
+      "alt": "Quatre cibles de neuf tirs. Cible 1 : tirs groupés au centre. Cible 2 : tirs groupés loin du centre. Cible 3 : tirs dispersés autour du centre. Cible 4 : tirs dispersés et décalés par rapport au centre.",
+      "width": 301,
+      "height": 321
+    },
+    "options": [
+      "Les cibles 3 et 4",
+      "Les cibles 2 et 4",
+      "La cible 4 seulement",
+      "La cible 3 seulement"
+    ],
+    "correct": 1,
+    "steps": [
+      "$\\frac{s}{\\sqrt{N}}$ ne mesure que la dispersion. Elle ignore un décalage commun à toutes les mesures.",
+      "Les cibles 2 et 4 sont décalées : la moyenne reste loin du centre, même avec beaucoup de mesures."
+    ],
+    "trap": "La réponse [[A]] repère les cibles dispersées. Pour la cible 3, la dispersion est grande mais l'incertitude annoncée est honnête."
+  },
+  {
+    "id": "qcm-phys-09-31",
+    "difficulty": "Type Concours",
+    "question": "Un voltmètre mal réglé affiche $0{,}30\\ \\text{V}$ de trop. Chaque mesure a aussi un écart-type aléatoire de $0{,}50\\ \\text{V}$. On fait la moyenne de $100$ mesures. Quel est l'écart typique entre cette moyenne et la valeur vraie ?",
+    "options": [
+      "$0{,}30\\ \\text{V}$",
+      "$0{,}050\\ \\text{V}$",
+      "$0{,}080\\ \\text{V}$",
+      "$0{,}030\\ \\text{V}$"
+    ],
+    "correct": 0,
+    "steps": [
+      "Erreur aléatoire sur la moyenne : $\\frac{0{,}50}{\\sqrt{100}} = 0{,}050\\ \\text{V}$.",
+      "Le décalage de $0{,}30\\ \\text{V}$ est le même à chaque mesure : la moyenne ne le réduit pas, et il domine."
+    ],
+    "keyFormula": "$$u(\\bar{x}) = \\frac{s}{\\sqrt{N}}$$",
+    "trap": "La réponse [[B]] oublie l'erreur systématique. La réponse [[C]] la divise aussi par $\\sqrt{N}$."
   }
 ]

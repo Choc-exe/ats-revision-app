@@ -156,22 +156,6 @@
     ]
   },
   {
-    "id": "qcm-math-07-11",
-    "difficulty": "Calculatoire",
-    "question": "Soit $u_n = \\displaystyle\\sum_{k=1}^{n} \\frac{1}{n + k}$. On montre que $\\dfrac{n}{2n} \\le u_n \\le \\dfrac{n}{n+1}$. Que peut-on en déduire ?",
-    "options": [
-      "Si $u_n$ a une limite, elle est entre $\\dfrac{1}{2}$ et $1$",
-      "$u_n \\to \\dfrac{1}{2}$ d'après le théorème d'encadrement",
-      "$u_n \\to 1$ d'après le théorème d'encadrement",
-      "$u_n \\to 0$, car chaque terme tend vers $0$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Les deux bornes ont des limites différentes : $\\frac{1}{2}$ et $1$. Le théorème d'encadrement ne s'applique pas.",
-      "La limite vaut $\\ln 2 \\approx 0{,}69$ : on l'obtient avec une somme de Riemann."
-    ]
-  },
-  {
     "id": "qcm-math-07-12",
     "difficulty": "Type Concours",
     "question": "La suite $u_n = \\cos(n\\pi)$ :",
@@ -209,28 +193,6 @@
       "Si elle convergeait, sa limite serait un point fixe supérieur à $1{,}1$ : il n'y en a pas."
     ],
     "trap": "La réponse [[B]] : $1$ est bien un point fixe, mais il repousse les suites qui partent à côté."
-  },
-  {
-    "id": "qcm-math-07-14",
-    "difficulty": "Application directe",
-    "question": "D'après cette construction, la suite de premier terme $0{,}9$ est :",
-    "image": {
-      "src": "/images/mathematiques/qcm/07-escalier.svg",
-      "alt": "Courbe de f(x) = x², droite y = x et construction en escalier de la suite de premier terme 0,9 : les marches descendent vers l'origine. Les deux courbes se coupent en 0 et en 1.",
-      "width": 262,
-      "height": 286
-    },
-    "options": [
-      "croissante et tend vers $1$",
-      "décroissante et tend vers $1$",
-      "alternée autour de $1$",
-      "décroissante et tend vers $0$"
-    ],
-    "correct": 3,
-    "steps": [
-      "Entre $0$ et $1$, la courbe est sous la droite $y = x$ : $u_{n+1} < u_n$.",
-      "Décroissante et minorée par $0$, elle converge vers un point fixe plus petit que $0{,}9$ : c'est $0$."
-    ]
   },
   {
     "id": "qcm-math-07-15",
@@ -478,5 +440,45 @@
       "$u_n \\ge \\frac{n}{\\sqrt{n}} = \\sqrt{n} \\to +\\infty$."
     ],
     "trap": "La réponse [[A]] est un piège classique : un terme qui tend vers $0$ ne suffit pas pour que la somme converge."
+  },
+  {
+    "id": "qcm-math-07-29",
+    "difficulty": "Type Concours",
+    "question": "Quelle est la limite de $u_n = \\displaystyle\\sum_{k=1}^{n} \\frac{n}{n^2 + k}$ ?",
+    "options": [
+      "$1$",
+      "$0$",
+      "$\\ln 2$",
+      "$+\\infty$"
+    ],
+    "correct": 0,
+    "steps": [
+      "On encadre chaque terme : $\\frac{n}{n^2 + n} \\le \\frac{n}{n^2 + k} \\le \\frac{n}{n^2 + 1}$.",
+      "Il y a $n$ termes : $\\frac{n^2}{n^2 + n} \\le u_n \\le \\frac{n^2}{n^2 + 1}$, et les deux bornes tendent vers $1$."
+    ],
+    "trap": "La réponse [[B]] : chaque terme tend vers $0$, mais leur nombre augmente. La réponse [[C]] est la limite de $\\sum\\frac{1}{n + k}$."
+  },
+  {
+    "id": "qcm-math-07-30",
+    "difficulty": "Intermédiaire",
+    "question": "La figure montre la suite $u_{n+1} = u_n^2$. Pour quelles valeurs de $u_0 \\ge 0$ converge-t-elle ?",
+    "image": {
+      "src": "/images/mathematiques/qcm/07-escalier.svg",
+      "alt": "Courbe de f(x) = x², droite y = x et construction en escalier de la suite de premier terme 0,9 : les marches descendent vers l'origine. Les deux courbes se coupent en 0 et en 1.",
+      "width": 262,
+      "height": 286
+    },
+    "options": [
+      "$u_0 \\in [0, 1[$",
+      "$u_0 \\in \\{0, 1\\}$",
+      "Pour tout $u_0 \\ge 0$",
+      "$u_0 \\in [0, 1]$"
+    ],
+    "correct": 3,
+    "steps": [
+      "Si $u_0 < 1$, la suite décroît vers $0$. Si $u_0 = 1$, elle est constante, donc elle converge vers $1$.",
+      "Si $u_0 > 1$, elle est croissante et tend vers $+\\infty$ : $u_n = u_0^{2^n}$."
+    ],
+    "trap": "La réponse [[A]] oublie la suite constante égale à $1$. La réponse [[B]] ne garde que les points fixes."
   }
 ]

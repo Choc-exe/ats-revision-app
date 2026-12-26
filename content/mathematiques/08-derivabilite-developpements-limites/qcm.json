@@ -172,22 +172,6 @@
     "trap": "Sur un segment, il faut toujours calculer les valeurs aux bornes."
   },
   {
-    "id": "qcm-math-08-12",
-    "difficulty": "Application directe",
-    "question": "Quelle fonction n'est pas dérivable en $0$ ?",
-    "options": [
-      "$f(x) = |x|$",
-      "$f(x) = x|x|$",
-      "$f(x) = x^3$",
-      "$f(x) = \\cos x$"
-    ],
-    "correct": 0,
-    "steps": [
-      "Le taux d'accroissement de $|x|$ en $0$ vaut $1$ à droite et $-1$ à gauche : pas de limite.",
-      "Pour $x|x|$, le taux vaut $|x|$ et tend vers $0$ : la fonction est dérivable."
-    ]
-  },
-  {
     "id": "qcm-math-08-13",
     "difficulty": "Intermédiaire",
     "question": "Quel développement limité en $0$ correspond à cette courbe et à sa tangente ?",
@@ -493,5 +477,22 @@
       "$f(a + h) = f(a) - \\frac{3}{2}h^2 + o(h^2)$ : près de $a$, $f(a + h) < f(a)$."
     ],
     "keyFormula": "$$f(a+h) - f(a) \\sim \\frac{f''(a)}{2}h^2$$"
+  },
+  {
+    "id": "qcm-math-08-30",
+    "difficulty": "Type Concours",
+    "question": "Laquelle de ces fonctions n'est pas dérivable en $0$ ?",
+    "options": [
+      "$x\\,|x|$",
+      "$|x|^3$",
+      "$\\sqrt{1 - \\cos x}$",
+      "$\\ln(1 + x|x|)$"
+    ],
+    "correct": 2,
+    "steps": [
+      "$1 - \\cos x \\sim \\frac{x^2}{2}$, donc $\\sqrt{1 - \\cos x} \\sim \\frac{|x|}{\\sqrt{2}}$.",
+      "Le taux d'accroissement tend vers $\\frac{1}{\\sqrt{2}}$ à droite et $-\\frac{1}{\\sqrt{2}}$ à gauche."
+    ],
+    "trap": "Une valeur absolue ne suffit pas à empêcher la dérivabilité : $x|x|$ a pour dérivée $2|x|$, nulle en $0$."
   }
 ]
