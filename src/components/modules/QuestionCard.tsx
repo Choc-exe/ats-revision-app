@@ -151,7 +151,7 @@ export function QuestionCorrection({ question, selected }: { question: QcmQuesti
 
       {question.keyFormula && (
         <div className="rounded-r-xl border-l-4 border-red-600 bg-red-50/80 dark:bg-red-950/30 p-4">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-red-600 dark:text-red-400 mb-1">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-red-700 dark:text-red-400 mb-1">
             <Flame className="w-4 h-4" /> À retenir
           </p>
           <div className="text-sm text-slate-900 dark:text-white">

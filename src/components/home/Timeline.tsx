@@ -52,7 +52,7 @@ export default function Timeline({ session, now }: { session: Session; now: numb
           >
             {/* Sur une frise étroite, la date des oraux toucherait celle des écrits */}
             <span className={`block font-bold ${step.position === 100 ? "invisible @lg:visible" : ""}`}>{step.date}</span>
-            <span className="block text-blue-50">{step.label}</span>
+            <span className="block text-white">{step.label}</span>
           </li>
         ))}
       </ol>

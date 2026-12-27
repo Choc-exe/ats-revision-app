@@ -41,12 +41,31 @@ code.inline-code {
   box-decoration-break: clone;
 }
 /* =========================================================
+   MODE CLAIR ADOUCI
+   Fond gris bleuté, cartes blanc cassé : on distingue le cours du fond et l'écran éblouit moins.
+   Les gris suivent d'un cran, et le gris des petits textes fonce pour rester lisible.
+   Rien ne change en mode sombre, ni dans les PDF (fond blanc).
+   ========================================================= */
+@media screen {
+  html:not(.dark) {
+    --page-ground: #dfe5ee;
+    --color-white: #f7f9fc;
+    --color-slate-50: #edf1f7;
+    --color-slate-100: #e4eaf2;
+    --color-slate-200: #d0d9e5;
+    --color-slate-300: #b7c3d3;
+    --color-slate-500: #526179;
+    --color-blue-50: #dfe9fc;
+  }
+}
+
+/* =========================================================
    THÈME SOMBRE AUTOMATIQUE CORRIGÉ (Activé par html.dark)
    ========================================================= */
 
 /* Fond de la page, aussi utilisé par les barres collées en haut ou en bas de l'écran */
 .page-ground {
-  background-color: #f8fafc;
+  background-color: var(--page-ground, #ffffff);
 }
 html.dark .page-ground {
   background-color: #0b0f19;

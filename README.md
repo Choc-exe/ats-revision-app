@@ -23,6 +23,7 @@ npm run build      # vérifie et construit le site
 | Profils (diplômes) et chapitres conseillés pour chacun | `src/lib/profile.ts` |
 | Logo et icônes du site | `src/lib/logo.ts` |
 | Couleur de chaque matière | `src/lib/subject-style.ts` |
+| Couleurs du mode clair et du mode sombre | `src/app/globals.css` (« MODE CLAIR ADOUCI », « THÈME SOMBRE ») |
 | Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.chapter-width`, `html`) |
 | Coupure des grandes formules sur téléphone | `src/components/mdx/formula-lines.ts` |
 | Accueil : séance du jour, frise du concours, programme | `src/components/home/` |

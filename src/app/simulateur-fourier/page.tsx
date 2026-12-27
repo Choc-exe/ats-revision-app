@@ -204,7 +204,7 @@ export default function SimulateurFourierPage() {
         </header>
 
         {/* Sélecteur d'atelier */}
-        <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl shrink-0">
+        <div className="flex items-center gap-2 bg-slate-200/70 dark:bg-slate-800 p-1.5 rounded-xl shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab("fourier")}

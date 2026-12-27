@@ -105,7 +105,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
               {isNew ? "Commence par faire le point" : "Ta séance du jour"}
             </h1>
-            <p className="mt-1.5 text-sm sm:text-base text-blue-50 max-w-sm">
+            <p className="mt-1.5 text-sm sm:text-base text-white max-w-sm">
               {isNew
                 ? "Une question simple par chapitre, pour situer ton niveau."
                 : "L'agent choisit tes cartes, tes erreurs et les chapitres à avancer."}
@@ -115,7 +115,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
             <strong className="block text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">
               {ready ? count : "…"}
             </strong>
-            <span className="block mt-1 text-xs sm:text-sm text-blue-50">{ready ? countLabel : "…"}</span>
+            <span className="block mt-1 text-xs sm:text-sm text-white">{ready ? countLabel : "…"}</span>
           </p>
         </div>
 
