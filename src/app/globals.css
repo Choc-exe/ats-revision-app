@@ -678,6 +678,35 @@ input[type="range"].ats-range-slider:hover::-moz-range-thumb {
   box-shadow: 0 0 0 5px var(--sim-accent-soft), 0 2px 6px rgba(15, 23, 42, 0.28);
 }
 
+/* Curseur épais à deux couleurs : les QCM à gauche, les cartes à droite (page Anglais) */
+input[type="range"].ats-range-mix {
+  --sim-accent: #155dfc;
+  --sim-track: #bedbff;
+  height: 0.75rem;
+  margin: 0.5rem 0;
+}
+html.dark input[type="range"].ats-range-mix {
+  --sim-accent: #38bdf8;
+  --sim-track: #1c398e;
+}
+input[type="range"].ats-range-mix::-webkit-slider-runnable-track {
+  height: 0.75rem;
+}
+input[type="range"].ats-range-mix::-webkit-slider-thumb {
+  width: 1.625rem;
+  height: 1.625rem;
+  margin-top: -0.4375rem;
+}
+input[type="range"].ats-range-mix::-moz-range-track,
+input[type="range"].ats-range-mix::-moz-range-progress {
+  height: 0.75rem;
+}
+input[type="range"].ats-range-mix::-moz-range-thumb {
+  width: 1.625rem;
+  height: 1.625rem;
+  box-sizing: border-box;
+}
+
 /* Encadré Données numériques des sujets de DS officiels */
 .ds-data-box {
   margin: 1rem 0 1.5rem;

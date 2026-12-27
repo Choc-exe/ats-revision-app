@@ -40,6 +40,17 @@ export function splitCounts(data: EnglishData, parts: Set<EnglishPart>, total: n
   return { qcm, cards: Math.min(cards, total - qcm) };
 }
 
+/** Les articles comptent comme une partie parmi celles choisies : ils en prennent une part égale. */
+const articleShareOf = (parts: Set<EnglishPart>, qcm: number) => (parts.has("articles") ? Math.ceil(qcm / parts.size) : 0);
+
+const minutesOf = (seconds: number) => Math.max(1, Math.round(seconds / 60));
+
+/** Durée approximative d'une séance, avant son tirage. */
+export function estimateMinutes(parts: Set<EnglishPart>, { qcm, cards }: { qcm: number; cards: number }) {
+  const reading = articleShareOf(parts, qcm);
+  return minutesOf((qcm - reading) * QUESTION_TIME + reading * ARTICLE_QUESTION_TIME + cards * CARD_TIME);
+}
+
 export function buildEnglishSession(
   data: EnglishData,
   { parts, total, qcmShare }: { parts: Set<EnglishPart>; total: number; qcmShare: number }
@@ -50,7 +61,7 @@ export function buildEnglishSession(
   const classic = ENGLISH_PARTS.map((part) => part.id).filter((id) => id !== "articles" && parts.has(id));
   const pools = classic.map(pool);
   const available = pools.reduce((sum, list) => sum + list.length, 0);
-  const articleShare = parts.has("articles") ? Math.ceil(counts.qcm / (classic.length + 1)) : 0;
+  const articleShare = articleShareOf(parts, counts.qcm);
   // Plus d'article nouveau, alors qu'il reste des questions nouvelles ailleurs : elles prennent la place.
   const tier = questionTier();
   const newOnes = (items: QcmBankItem[]) => items.filter((item) => tier(item) === 0).length;
@@ -87,7 +98,6 @@ export function buildEnglishSession(
     .sort((a, b) => a.at - b.at)
     .map(({ item }) => item);
 
-  const minutesOf = (seconds: number) => Math.max(1, Math.round(seconds / 60));
   const blocks: SessionBlock[] = [];
   if (mixed.length > 0) {
     const minutes = minutesOf(questions.length * QUESTION_TIME + cards.length * CARD_TIME);
