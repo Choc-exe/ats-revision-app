@@ -22,6 +22,15 @@ const TONES = {
   },
 };
 
+/** Trois choix demandent plus de place : ils suivent la largeur de leur carte, pas celle de l'écran. */
+const SIZES = {
+  two: { group: "sm:inline-grid", item: "sm:px-4 sm:text-sm sm:whitespace-nowrap" },
+  three: {
+    group: "@min-[26.5rem]:inline-grid",
+    item: "@min-[26.5rem]:px-4 @min-[26.5rem]:text-sm @min-[26.5rem]:whitespace-nowrap",
+  },
+};
+
 interface ProgramChoiceProps {
   choice: AgentChoice;
   onChange: (choice: AgentChoice) => void;
@@ -39,6 +48,7 @@ export default function ProgramChoice({ choice, onChange, beginner, session, lev
   const chosen = chosenChapters(choice, session);
   const style = TONES[tone];
   const modes: ProgramMode[] = beginner ? ["check", "agent", "chapters"] : ["agent", "chapters"];
+  const size = SIZES[beginner ? "three" : "two"];
 
   const select = (id: ProgramMode) => {
     // Rien de coché pour l'instant : la fenêtre s'ouvre, et le choix change dès la première case.
@@ -48,18 +58,20 @@ export default function ProgramChoice({ choice, onChange, beginner, session, lev
 
   return (
     <div className="space-y-3">
-      <div role="group" aria-label="Programme de la séance" className={`grid auto-cols-fr grid-flow-col sm:inline-grid gap-1 rounded-xl p-1 ${style.group}`}>
-        {modes.map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={mode === id}
-            onClick={() => select(id)}
-            className={`rounded-lg px-1 sm:px-4 py-2 text-[0.8125rem] sm:text-sm font-bold sm:whitespace-nowrap cursor-pointer ${mode === id ? style.active : style.idle}`}
-          >
-            {LABELS[id]}
-          </button>
-        ))}
+      <div className="@container">
+        <div role="group" aria-label="Programme de la séance" className={`grid auto-cols-fr grid-flow-col gap-1 rounded-xl p-1 ${size.group} ${style.group}`}>
+          {modes.map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={mode === id}
+              onClick={() => select(id)}
+              className={`rounded-lg px-1 py-2 text-[0.8125rem] font-bold cursor-pointer ${size.item} ${mode === id ? style.active : style.idle}`}
+            >
+              {LABELS[id]}
+            </button>
+          ))}
+        </div>
       </div>
       <p className={`text-balance text-sm ${tone === "blue" ? "sm:text-base" : ""} ${style.text}`}>
         {mode === "check" && "Douze questions simples pour situer ton niveau, environ 15 min."}

@@ -101,18 +101,19 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
 
   return (
     <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-4">
-      <div className="min-w-0 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
+      <div className="@container min-w-0 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-4 sm:gap-x-8 sm:gap-y-3 items-start">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
             {isNew ? "Ta première séance" : "Ta séance du jour"}
           </h1>
-          <p className="text-right sm:row-span-2">
+          {/* Le choix du programme se met à côté du compte à rebours si la carte est assez large, sinon dessous. */}
+          <p className={`text-right ${isNew ? "@min-[37.5rem]:row-span-2" : "@min-[29rem]:row-span-2"}`}>
             <strong className="block text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">
               {ready ? count : "…"}
             </strong>
             <span className="block mt-1 text-xs sm:text-sm text-white">{ready ? countLabel : "…"}</span>
           </p>
-          <div className="col-span-2 sm:col-span-1">
+          <div className={`col-span-2 ${isNew ? "@min-[37.5rem]:col-span-1" : "@min-[29rem]:col-span-1"}`}>
             <ProgramChoice
               choice={choice}
               onChange={change}
@@ -124,7 +125,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex flex-col @min-[31rem]:flex-row @min-[31rem]:items-center gap-3">
           {mode !== "check" && (
             <div role="group" aria-label="Durée de la séance" className="grid grid-cols-4 gap-1 rounded-xl bg-black/20 p-1">
               {DURATIONS.map((value) => (
@@ -133,7 +134,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
                   type="button"
                   aria-pressed={choice.minutes === value}
                   onClick={() => change({ ...choice, minutes: value })}
-                  className={`px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap cursor-pointer ${
+                  className={`px-1.5 @min-[20rem]:px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap cursor-pointer ${
                     choice.minutes === value ? "bg-[#fff] text-blue-700" : "text-white hover:bg-white/15"
                   }`}
                 >
