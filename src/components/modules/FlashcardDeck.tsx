@@ -123,7 +123,7 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
     }`;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4">
+    <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => start("all", category)} className={chip(mode === "all")}>
           Toutes ({cards.length})
@@ -197,7 +197,7 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
                   className={`flex-1 min-w-0 px-2 py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer ${item.style}`}
                 >
                   {item.label}
-                  <span className="block text-[11px] font-medium opacity-90">{item.hint}</span>
+                  <span className="block text-[0.6875rem] font-medium opacity-90">{item.hint}</span>
                 </button>
               ))
             ) : (
@@ -240,7 +240,7 @@ export function FlashcardFace({
   return (
     <div
       onClick={onFlip}
-      className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-5 sm:p-8 min-h-[280px] flex flex-col cursor-pointer shadow-sm"
+      className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-5 sm:p-8 min-h-[17.5rem] flex flex-col cursor-pointer shadow-sm"
     >
       <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
         <span>

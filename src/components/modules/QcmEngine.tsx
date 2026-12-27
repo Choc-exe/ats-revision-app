@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, RotateCcw, Shuffle, XCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, RotateCcw, Shuffle, XCircle } from "lucide-react";
 import type { QcmQuestion, QcmSource } from "@/types/pedagogy";
 import { correctLetter, prepareQuestion } from "@/lib/qcm";
 import { drawForChapter } from "@/lib/dynamic-qcm";
@@ -10,7 +10,8 @@ import { orderQuestions } from "@/lib/priority";
 import { shuffleArray } from "@/lib/text";
 import { recordQcmMistake, recordQcmSuccess, saveChapterResult } from "@/lib/srs-storage";
 import MathText from "@/components/mdx/MathText";
-import QuestionCard, { QuestionCorrection, useQuestionShortcuts } from "./QuestionCard";
+import ActionBar, { Key } from "./ActionBar";
+import QuestionCard, { QuestionCorrection, showCorrection, useQuestionShortcuts } from "./QuestionCard";
 
 interface QcmEngineProps {
   subjectId: string;
@@ -90,6 +91,7 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
       if (letter === correctLetter(current)) recordQcmSuccess(current.id);
       else recordQcmMistake({ subjectId, subjectTitle, chapterId, chapterTitle, question: current.source });
       setSession((s) => s && { ...s, answers: { ...s.answers, [current.id]: letter } });
+      setTimeout(showCorrection);
     },
     [current, selected, subjectId, subjectTitle, chapterId, chapterTitle]
   );
@@ -119,10 +121,10 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
   if (session.finished) {
     const wrong = session.questions.filter((q) => session.answers[q.id] !== correctLetter(q));
     return (
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm max-w-3xl mx-auto space-y-6">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-6">
         <div className="text-center space-y-1">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">Résultat</h2>
-          <p className="text-4xl font-extrabold text-red-600 dark:text-red-400">
+          <p className="text-4xl font-extrabold tabular-nums text-slate-900 dark:text-white">
             {rightCount} / {total}
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -136,7 +138,7 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
             <button
               type="button"
               onClick={() => setSession(newSession(wrong.map((q) => q.source)))}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" /> Refaire mes erreurs
             </button>
@@ -159,18 +161,27 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
           {session.questions.map((q, index) => {
             const ok = session.answers[q.id] === correctLetter(q);
             return (
-              <li
-                key={q.id}
-                className="math-flow flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-700 dark:text-slate-200"
-              >
-                {ok ? (
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 text-emerald-600 shrink-0" />
-                ) : (
-                  <XCircle className="w-4 h-4 mt-0.5 text-red-600 shrink-0" />
-                )}
-                <span className="min-w-0">
-                  <strong>{index + 1}.</strong> <MathText text={q.question} />
-                </span>
+              <li key={q.id}>
+                {/* Chaque question se rouvre : on relit le corrigé sans refaire la série. */}
+                <details className="group rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                  <summary className="math-flow flex items-start gap-3 p-3 text-sm text-slate-700 dark:text-slate-200 cursor-pointer list-none">
+                    {ok ? (
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-label="Juste" />
+                    ) : (
+                      <XCircle className="w-5 h-5 text-red-600 shrink-0" aria-label="Faux" />
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <strong>{index + 1}.</strong> <MathText text={q.question} />
+                    </span>
+                    <ChevronDown className="w-4 h-4 mt-0.5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="p-3 pt-0 space-y-3">
+                    <p className="math-flow rounded-lg border border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 px-3 py-2 text-sm text-emerald-950 dark:text-emerald-200">
+                      <MathText text={q.options.find((option) => option.isCorrect)?.text} />
+                    </p>
+                    <QuestionCorrection question={q} selected={session.answers[q.id] ?? null} />
+                  </div>
+                </details>
               </li>
             );
           })}
@@ -181,7 +192,7 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
 
   const answered = Object.keys(session.answers).length;
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600 dark:text-slate-400">
         <span>
           Question <strong className="text-slate-900 dark:text-white">{session.index + 1}</strong> sur {total}
@@ -198,25 +209,29 @@ export default function QcmEngine({ subjectId, subjectTitle, chapterId, chapterT
         </button>
       </div>
       <div className="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-        <div className="bg-red-600 h-full" style={{ width: `${((session.index + 1) / total) * 100}%` }} />
+        <div className="bg-blue-600 dark:bg-sky-400 h-full" style={{ width: `${((session.index + 1) / total) * 100}%` }} />
       </div>
 
       <QuestionCard question={current!} selected={selected} onSelect={select} revealed={Boolean(selected)} />
 
-      {selected && (
+      {selected ? (
         <>
           <QuestionCorrection question={current!} selected={selected} />
-          <div className="flex justify-end">
+          <ActionBar hint={<><Key>Entrée</Key> pour continuer</>}>
             <button
               type="button"
               onClick={next}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold text-sm hover:opacity-90 cursor-pointer"
+              className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm cursor-pointer"
             >
               {session.index < total - 1 ? "Question suivante" : "Voir le résultat"}
               <ArrowRight className="w-4 h-4" />
             </button>
-          </div>
+          </ActionBar>
         </>
+      ) : (
+        <p className="hidden lg:block text-xs text-slate-500 dark:text-slate-400">
+          Au clavier : <Key>1</Key> à <Key>{current!.options.length}</Key> pour répondre, puis <Key>Entrée</Key>.
+        </p>
       )}
     </div>
   );

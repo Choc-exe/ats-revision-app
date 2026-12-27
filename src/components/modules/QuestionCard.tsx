@@ -7,16 +7,31 @@ import { correctLetter } from "@/lib/qcm";
 import { isDynamic } from "@/lib/dynamic-qcm";
 import MathText from "@/components/mdx/MathText";
 
-const DIFFICULTY_STYLE: Record<string, string> = {
-  "Application directe":
-    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800",
-  Calculatoire:
-    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
-  Intermédiaire:
-    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
-  "Type Concours":
-    "bg-red-50 text-red-600 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800",
+/** Difficulté en trois barres : le vert et le rouge restent réservés aux réponses justes et fausses. */
+const DIFFICULTY_LEVEL: Record<string, number> = {
+  "Application directe": 1,
+  Calculatoire: 2,
+  Intermédiaire: 2,
+  "Type Concours": 3,
 };
+
+function Difficulty({ name }: { name: string }) {
+  const level = DIFFICULTY_LEVEL[name] ?? 1;
+  return (
+    <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+      <span aria-hidden className="flex items-end gap-0.5">
+        {[1, 2, 3].map((step) => (
+          <span
+            key={step}
+            style={{ height: 4 + step * 3 }}
+            className={`w-1 rounded-full ${step <= level ? "bg-slate-700 dark:bg-slate-200" : "bg-slate-300 dark:bg-slate-600"}`}
+          />
+        ))}
+      </span>
+      {name === "Type Concours" ? "Type concours" : name}
+    </span>
+  );
+}
 
 interface QuestionCardProps {
   question: QcmQuestion;
@@ -30,17 +45,11 @@ interface QuestionCardProps {
 /** Énoncé et choix d'une question de QCM. */
 export default function QuestionCard({ question, selected, onSelect, revealed }: QuestionCardProps) {
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 shadow-sm space-y-5">
-      <div className="flex flex-wrap items-center gap-2">
-        <span
-          className={`px-3 py-1 rounded-full text-xs font-bold border ${DIFFICULTY_STYLE[question.difficulty] ?? ""}`}
-        >
-          {question.difficulty}
-        </span>
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 space-y-5">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <Difficulty name={question.difficulty} />
         {isDynamic(question.id) && (
-          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-sky-950/70 dark:text-sky-300 border border-blue-200 dark:border-sky-800">
-            Valeurs aléatoires
-          </span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">Valeurs aléatoires</span>
         )}
       </div>
 
@@ -76,7 +85,7 @@ export default function QuestionCard({ question, selected, onSelect, revealed }:
         </div>
       )}
 
-      <div className="space-y-3">
+      <div data-choices className="space-y-3 scroll-mt-20 lg:scroll-mt-4">
         {question.options.map((option) => {
           const isSelected = selected === option.letter;
           let style =
@@ -127,7 +136,7 @@ export default function QuestionCard({ question, selected, onSelect, revealed }:
 export function QuestionCorrection({ question, selected }: { question: QcmQuestion; selected: string | null }) {
   const letter = correctLetter(question);
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 shadow-sm space-y-5">
+    <div data-correction className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 space-y-5">
       {/* Les couleurs du QCM montrent déjà la bonne réponse : ce texte ne sert qu'aux lecteurs d'écran. */}
       <p role="status" className="sr-only">
         {selected === letter ? "Bonne réponse." : `Mauvaise réponse. La bonne réponse est ${letter}.`}
@@ -152,16 +161,29 @@ export function QuestionCorrection({ question, selected }: { question: QcmQuesti
       )}
 
       {question.trap && (
-        <div className="rounded-xl border border-red-200 dark:border-red-900/60 p-4 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+        <div className="rounded-xl border border-amber-300 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/25 p-4 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="math-flow min-w-0 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            <strong className="text-red-600 dark:text-red-400 block mb-0.5">Piège classique</strong>
+            <strong className="text-amber-800 block mb-0.5">Piège classique</strong>
             <MathText text={question.trap} />
           </div>
         </div>
       )}
     </div>
   );
+}
+
+/**
+ * Après une réponse : si le corrigé est hors de l'écran (téléphone, énoncé avec graphique), remonte les choix en haut
+ * de la page. La bonne réponse et le début du corrigé se lisent alors ensemble.
+ */
+export function showCorrection() {
+  requestAnimationFrame(() => {
+    const correction = document.querySelector("[data-correction]");
+    if (!correction || correction.getBoundingClientRect().top < window.innerHeight - 220) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector("[data-choices]")?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  });
 }
 
 /** Vrai si la frappe s'adresse à un champ, à un raccourci du navigateur ou à un bouton. */

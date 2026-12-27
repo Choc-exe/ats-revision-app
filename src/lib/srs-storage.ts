@@ -287,6 +287,11 @@ export function removeMistake(questionId: string) {
   write(MISTAKES_KEY, book);
 }
 
+/** Annule un retrait. La date est refaite : une autre copie de la progression ne l'effacera pas à nouveau. */
+export function restoreMistake(record: MistakeRecord) {
+  write(MISTAKES_KEY, { ...getMistakesBook(), [record.questionId]: { ...record, lastFailedAt: Date.now() } });
+}
+
 // ---------------------------------------------------------------- Résultats par chapitre
 
 export const chapterKey = (subjectId: string, chapterId: string) => `${subjectId}/${chapterId}`;
@@ -356,7 +361,7 @@ export function chapterLevel(
 
 const PROGRESS_KEYS = [SRS_KEY, MISTAKES_KEY, RESULTS_KEY, DS_KEY, SESSIONS_KEY, LATER_KEY, SEEN_KEY, CLEARED_KEY];
 /** Travail en cours et derniers réglages : pas synchronisés, mais la personne suivante ne doit pas les trouver. */
-const LOCAL_KEYS = ["ats-exam-current-v1", "ats-agent-v1", "ats-english-choice-v1"];
+const LOCAL_KEYS = ["ats-exam-current-v1", "ats-agent-v1", "ats-english-choice-v1", "ats-last-page-v1"];
 const QCM_SESSION = "ats-qcm-session:";
 
 /** Toute la progression en un seul texte : fichier de sauvegarde ou envoi vers le compte. */

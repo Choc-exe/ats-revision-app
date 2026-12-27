@@ -65,7 +65,7 @@ export default function ExamResult({ exam, onRetry, onNew }: ExamResultProps) {
   const seconds = Math.round(((exam.finishedAt ?? Date.now()) - exam.startedAt) / 1000);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="space-y-5">
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
         <div className="text-center">
           <p className="text-4xl font-extrabold text-slate-900 dark:text-white">{mark} / 20</p>

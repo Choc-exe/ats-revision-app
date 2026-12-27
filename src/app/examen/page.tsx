@@ -77,8 +77,8 @@ export default function ExamPage() {
 
   const running = exam !== null && exam.finishedAt === null;
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5">
-      <header className="max-w-3xl mx-auto">
+    <div className="page-narrow space-y-5">
+      <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
           {exam ? exam.settings.label : "Test chronométré"}
         </h1>
@@ -118,7 +118,7 @@ export default function ExamPage() {
       ) : bank === null ? (
         <p className="text-center text-sm text-slate-500">Chargement…</p>
       ) : (
-        <div className="max-w-3xl mx-auto space-y-5">
+        <div className="space-y-5">
           {paused && (
             <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm font-semibold text-amber-900">

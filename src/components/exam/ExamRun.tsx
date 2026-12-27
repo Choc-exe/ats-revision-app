@@ -48,8 +48,8 @@ export default function ExamRun({ exam, remaining, onChange, onFinish }: ExamRun
     "inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-40 cursor-pointer";
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4">
-      <div className="sticky top-14 lg:top-0 z-20 -mx-3 px-3 sm:mx-0 sm:px-0 py-2 bg-slate-50 dark:bg-[#0b0f19] flex items-center justify-between gap-3 text-sm">
+    <div className="space-y-4">
+      <div className="sticky top-14 lg:top-0 z-20 -mx-3 px-3 sm:mx-0 sm:px-0 py-2 page-ground flex items-center justify-between gap-3 text-sm">
         <span className="text-slate-600 dark:text-slate-400">
           Question <strong className="text-slate-900 dark:text-white">{index + 1}</strong> sur {items.length}
         </span>

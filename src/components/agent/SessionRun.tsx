@@ -8,7 +8,8 @@ import type { SessionBlock, SessionItem } from "@/lib/agent";
 import { correctLetter, prepareQuestion } from "@/lib/qcm";
 import { chapterKey, getChapterResults, getSrsRecords, markLater, rateFlashcardSrs, recordAnswer, recordQcmMistake, recordQcmSuccess, saveSession, type SrsRating } from "@/lib/srs-storage";
 import { FlashcardFace, RATINGS } from "@/components/modules/FlashcardDeck";
-import QuestionCard, { ignoreShortcut, QuestionCorrection, useQuestionShortcuts } from "@/components/modules/QuestionCard";
+import ActionBar, { Key } from "@/components/modules/ActionBar";
+import QuestionCard, { ignoreShortcut, QuestionCorrection, showCorrection, useQuestionShortcuts } from "@/components/modules/QuestionCard";
 
 export interface SessionAnswer {
   /** Nom affiché au bilan : le chapitre, ou la partie d'anglais. */
@@ -107,6 +108,7 @@ export default function SessionRun({
   const answer = (letter: string) => {
     if (!question || item?.kind !== "question" || selected) return;
     setSelected(letter);
+    setTimeout(showCorrection);
     const { item: source, retry } = item;
     const right = letter === correctLetter(question);
     if (!retry) {
@@ -196,7 +198,7 @@ export default function SessionRun({
 
   if (!entry || !item) return null;
   const primary =
-    "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 cursor-pointer";
+    "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer";
 
   const skip = (
     <button
@@ -214,7 +216,7 @@ export default function SessionRun({
         <div className="flex items-center justify-between gap-3 text-sm">
           <span className="min-w-0 truncate font-bold text-slate-900 dark:text-white">{entry.block.title}</span>
           <span className="shrink-0 flex items-center gap-3 text-slate-600 dark:text-slate-400">
-            <span className="font-mono" aria-label={`Question ${index + 1} sur ${queue.length}`}>
+            <span className="tabular-nums" aria-label={`Question ${index + 1} sur ${queue.length}`}>
               {index + 1} / {queue.length}
             </span>
             <button type="button" onClick={finish} className="font-semibold hover:underline cursor-pointer">
@@ -240,7 +242,7 @@ export default function SessionRun({
                   className={`flex-1 min-w-0 px-2 py-2.5 rounded-xl text-sm font-bold text-white cursor-pointer ${option.style}`}
                 >
                   {option.label}
-                  <span className="block text-[11px] font-medium opacity-90">{option.hint}</span>
+                  <span className="block text-[0.6875rem] font-medium opacity-90">{option.hint}</span>
                 </button>
               ))}
             </div>
@@ -266,18 +268,18 @@ export default function SessionRun({
           {selected ? (
             <>
               <QuestionCorrection question={question} selected={selected} />
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <ActionBar hint={<><Key>Entrée</Key> pour continuer</>}>
                 <Link
                   href={`/${item.item.subjectId}/${item.item.chapterId}/synthese`}
                   target="_blank"
-                  className="text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline"
+                  className="shrink-0 px-2 py-3 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline"
                 >
                   Relire la fiche
                 </Link>
-                <button type="button" onClick={next} className={primary}>
+                <button type="button" onClick={next} className={`${primary} flex-1 lg:flex-none`}>
                   Continuer <ArrowRight className="w-4 h-4" />
                 </button>
-              </div>
+              </ActionBar>
             </>
           ) : (
             skip

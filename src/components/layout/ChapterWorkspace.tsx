@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import AiPromptAssistant from "@/components/pedagogy/AiPromptAssistant";
 import { SOURCE_ATTRIBUTE } from "@/lib/selection";
+import { subjectStyle } from "@/lib/subject-style";
+import { saveLastPage } from "@/lib/last-page";
 
 export type ChapterTabId = "cours" | "synthese" | "flashcards" | "qcm" | "exercices" | "ds";
 
@@ -70,20 +72,29 @@ export default function ChapterWorkspace({
   // Un nouvel onglet s'ouvre toujours en haut de la page, sauf si le lien vise un passage précis.
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
-  }, [pathname]);
+    // L'accueil propose de reprendre ici.
+    saveLastPage({ subjectId, chapterId, tab: activeTab });
+  }, [pathname, subjectId, chapterId, activeTab]);
+
+  // Sur les cartes et le QCM, un bouton flottant cacherait les réponses : il se range dans l'en-tête.
+  const docked = activeTab === "flashcards" || activeTab === "qcm";
 
   return (
     <div className="pb-16">
-      <div className="no-print fixed top-0 inset-x-0 lg:left-[var(--sidebar-width,288px)] h-0.5 z-50 pointer-events-none">
+      <div className="no-print fixed top-0 inset-x-0 lg:left-[var(--sidebar-width,18rem)] h-0.5 z-50 pointer-events-none">
         <div className="h-full bg-blue-600 dark:bg-sky-400" style={{ width: `${progress}%` }} />
       </div>
 
-      <header className="no-print bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-8 pt-5 mb-5">
-        <div className="max-w-5xl mx-auto space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400 min-w-0">
-              <span className="uppercase tracking-wider text-red-600 dark:text-red-400 font-bold">{subjectTitle}</span>
-              <span>Chapitre {chapterNumber}</span>
+      <header className="no-print bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 pt-5 mb-5">
+        <div className="chapter-width space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className={`text-sm font-bold ${subjectStyle(subjectId).text}`}>
+                {subjectTitle}, chapitre {Number(chapterNumber)}
+              </p>
+              <h1 className="mt-0.5 text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                {chapterTitle}
+              </h1>
             </div>
             <AiPromptAssistant
               subjectId={subjectId}
@@ -92,15 +103,9 @@ export default function ChapterWorkspace({
               chapterNumber={chapterNumber}
               chapterTitle={chapterTitle}
               activeTab={activeTab}
-              // Les cartes et le QCM tiennent souvent sans défiler : le bouton y reste visible.
-              showFloating={showFloatingAgent || activeTab === "flashcards" || activeTab === "qcm"}
+              button={docked ? "docked" : showFloatingAgent ? "floating" : null}
             />
           </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            <span className="font-mono text-red-600 dark:text-red-400 mr-2">{chapterNumber}.</span>
-            {chapterTitle}
-          </h1>
 
           <nav
             aria-label="Parties du chapitre"
@@ -114,9 +119,9 @@ export default function ChapterWorkspace({
                   key={id}
                   href={`/${subjectId}/${chapterId}/${id}`}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-0.5 sm:px-4 py-2 sm:py-3 text-[11px] sm:text-sm font-bold border-b-2 transition-colors ${
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-0.5 sm:px-4 sm:first:pl-1 py-2 sm:py-3 text-xs sm:text-sm font-bold border-b-[3px] transition-colors ${
                     isActive
-                      ? "border-red-600 text-red-600 dark:border-red-400 dark:text-red-400 bg-red-50/40 dark:bg-red-950/20"
+                      ? "border-blue-600 text-blue-700 dark:border-sky-400 dark:text-sky-300"
                       : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300"
                   }`}
                 >
@@ -129,16 +134,19 @@ export default function ChapterWorkspace({
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div {...{ [SOURCE_ATTRIBUTE]: "" }}>{children}</div>
+      {/* Même largeur que l'en-tête : tous les onglets s'alignent sur le titre. */}
+      <div className="px-3 sm:px-6">
+        <div className="chapter-width" {...{ [SOURCE_ATTRIBUTE]: "" }}>
+          {children}
+        </div>
       </div>
 
-      {showScrollTop && (
+      {showScrollTop && !docked && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Remonter en haut de la page"
-          className="no-print fixed bottom-4 right-32 z-30 p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-md cursor-pointer"
+          className="no-print fixed bottom-4 right-34 z-30 p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-md cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>
