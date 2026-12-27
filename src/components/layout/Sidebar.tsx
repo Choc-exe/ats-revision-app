@@ -1,6 +1,6 @@
 "use client";
 
-import SearchModal from "./SearchModal";
+import SearchModal, { OPEN_SEARCH } from "./SearchModal";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
 import AccountLink from "./AccountLink";
@@ -8,6 +8,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { subjectStyle } from "@/lib/subject-style";
 import {
   Atom,
   Sigma,
@@ -19,6 +20,7 @@ import {
   LayoutDashboard,
   Activity,
   Menu,
+  Search,
   X,
   Waves,
   PanelLeftClose,
@@ -47,10 +49,12 @@ const TOOL_LINKS = [
   { href: "/simulateur-fourier", label: "Fourier et Newton", Icon: Waves },
 ];
 
+// Largeurs en pixels d'un écran ordinaire, converties en rem : la barre grandit avec le site sur un grand écran.
 const MIN_WIDTH = 233;
 const DEFAULT_WIDTH = 288; // w-72
 const MAX_WIDTH = 466;
 const COLLAPSED_WIDTH = 68;
+const inRem = (width: number) => `${width / 16}rem`;
 
 export default function Sidebar({ accounts }: { accounts: boolean }) {
   const pathname = usePathname();
@@ -62,13 +66,11 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
   const [isResizing, setIsResizing] = useState<boolean>(false);
   const sidebarRef = useRef<HTMLElement | null>(null);
 
-  // Par défaut, on ouvre Physique-Chimie et Mathématiques
-  const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>({
-    "physique-chimie": true,
-    mathematiques: true,
-    sii: false,
-    informatique: false,
-    "francais-philosophie": false,
+  // Une seule matière ouverte au départ : celle de la page, pour que son chapitre soit visible sans défiler.
+  const chapterList = useRef<HTMLElement | null>(null);
+  const [openSubjects, setOpenSubjects] = useState<Record<string, boolean>>(() => {
+    const current = ATS_CURRICULUM.find((subject) => pathname.startsWith(`/${subject.id}/`));
+    return { [current?.id ?? ATS_CURRICULUM[0].id]: true };
   });
 
   // Restauration des préférences utilisateur (largeur + état replié)
@@ -96,7 +98,7 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--sidebar-width",
-      `${effectiveWidth}px`
+      inRem(effectiveWidth)
     );
   }, [effectiveWidth]);
 
@@ -113,6 +115,17 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
       );
     }
   }, [pathname]);
+
+  // Amène le chapitre ouvert dans la partie visible de la liste
+  useEffect(() => {
+    const list = chapterList.current;
+    const active = list?.querySelector<HTMLElement>("[aria-current=page]");
+    if (!list || !active) return;
+    const top = active.offsetTop - list.offsetTop;
+    if (top < list.scrollTop + 40 || top + active.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = top - list.clientHeight / 3;
+    }
+  }, [pathname, openSubjects, isCollapsed, mobileOpen]);
 
   // Verrouille le scroll de la page d'arrière-plan quand le menu mobile est ouvert
   useEffect(() => {
@@ -140,8 +153,9 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
     if (!isResizing) return;
 
     const handleMouseMove = (e: MouseEvent) => {
+      const x = (e.clientX * 16) / parseFloat(getComputedStyle(document.documentElement).fontSize);
       // Si l'utilisateur tire complètement à gauche (< 120px), on rétracte automatiquement !
-      if (e.clientX < 120) {
+      if (x < 120) {
         setIsCollapsed(true);
         localStorage.setItem("ats-sidebar-collapsed", "true");
         return;
@@ -149,7 +163,7 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
 
       setIsCollapsed(false);
       localStorage.setItem("ats-sidebar-collapsed", "false");
-      const newWidth = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, e.clientX));
+      const newWidth = Math.round(Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, x)));
       setSidebarWidth(newWidth);
       localStorage.setItem("ats-sidebar-width", String(newWidth));
     };
@@ -209,27 +223,18 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
     setOpenSubjects(nextState);
   };
 
-  // Si la barre est élargie (>= 340px), on autorise le texte des chapitres à s'afficher en entier sur 2 lignes
-  const showFullTitles = sidebarWidth >= 340;
-
   return (
     <>
       {/* Styles CSS injectés pour :
-          1. Adapter automatiquement le décalage (padding-left / margin-left) du layout Desktop (lg:pl-72 / lg:ml-72)
+          1. Décaler la page de la largeur de la barre, même élargie ou repliée (balise main : un nom de classe avec « : » ne passe pas ici)
           2. Remplacer la scrollbar native par une scrollbar fine et discrète */}
       <style jsx global>{`
         @media (min-width: 1024px) {
-          .lg\\:pl-72 {
-            padding-left: var(--sidebar-width, 288px) !important;
+          main {
+            padding-left: var(--sidebar-width, 18rem) !important;
             transition: ${isResizing
               ? "none"
               : "padding-left 200ms cubic-bezier(0.4, 0, 0.2, 1)"};
-          }
-          .lg\\:ml-72 {
-            margin-left: var(--sidebar-width, 288px) !important;
-            transition: ${isResizing
-              ? "none"
-              : "margin-left 200ms cubic-bezier(0.4, 0, 0.2, 1)"};
           }
         }
 
@@ -277,14 +282,24 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
           </span>
         </Link>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center -mr-2">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH))}
+            aria-label="Rechercher"
+            className="p-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            className="p-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </header>
 
       {/* 2. VOILE D'ARRIÈRE-PLAN SUR MOBILE */}
@@ -299,7 +314,7 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
       <aside
         ref={sidebarRef}
         style={{
-          width: mobileOpen ? "288px" : `${effectiveWidth}px`,
+          width: inRem(mobileOpen ? DEFAULT_WIDTH : effectiveWidth),
         }}
         className={`no-print fixed inset-y-0 left-0 z-50 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col select-none ${
           isResizing
@@ -346,13 +361,10 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
             <Link href="/" className="flex items-center gap-3 min-w-0">
               <Logo className="w-9 h-9 shrink-0" />
               <div className="flex flex-col truncate">
-                <span className="font-extrabold text-slate-900 dark:text-white tracking-tight text-[15px] leading-tight flex items-center gap-1.5">
+                <span className="font-extrabold text-slate-900 dark:text-white tracking-tight text-[0.9375rem] leading-tight">
                   Prépa ATS
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-sky-400 animate-pulse" />
                 </span>
-                <span className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider truncate">
-                  Ingénierie Industrielle
-                </span>
+                <span className="text-xs text-slate-600 dark:text-slate-400 truncate">Ingénierie industrielle</span>
               </div>
             </Link>
           )}
@@ -425,23 +437,23 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
 
         {/* ARBORESCENCE DES MATIÈRES ET CHAPITRES (Avec Scrollbar personnalisée élégante) */}
         <nav
+          ref={chapterList}
+          aria-label="Matières et chapitres"
           className={`ats-custom-scroll flex-1 overflow-y-auto overflow-x-hidden ${
             isCollapsed && !mobileOpen ? "p-2 space-y-2" : "p-3 space-y-2.5"
           }`}
         >
           {(!isCollapsed || mobileOpen) && (
             <div className="flex items-center justify-between px-2 pb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Matières ({ATS_CURRICULUM.length})
-              </span>
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Matières</span>
               <button
                 type="button"
                 onClick={toggleAllSubjects}
                 title={allExpanded ? "Tout réduire" : "Tout déplier"}
-                className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400 cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-sky-400 cursor-pointer"
               >
                 <ChevronsUpDown className="w-3 h-3" />
-                <span>{allExpanded ? "Réduire" : "Tout ouvrir"}</span>
+                <span>{allExpanded ? "Tout réduire" : "Tout ouvrir"}</span>
               </button>
             </div>
           )}
@@ -456,7 +468,7 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
                   type="button"
                   onClick={() => toggleSubject(subject.id)}
                   title={`${subject.title} (${subject.chapters.length} chapitres)`}
-                  className={`w-full flex items-center rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`w-full flex items-center rounded-lg text-[0.8125rem] font-bold transition-colors cursor-pointer ${
                     isCollapsed && !mobileOpen
                       ? "justify-center p-2.5"
                       : "justify-between px-3 py-2"
@@ -468,24 +480,12 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <span
-                      className={`shrink-0 ${
-                        isSubjectActive
-                          ? "text-blue-600 dark:text-sky-400"
-                          : "text-blue-600/80 dark:text-sky-400/80"
-                      }`}
+                      className={`shrink-0 ${subjectStyle(subject.id).text}`}
                     >
                       {SUBJECT_ICONS[subject.id] ?? <Atom className="w-4 h-4" />}
                     </span>
                     {(!isCollapsed || mobileOpen) && (
-                      <span
-                        className={
-                          showFullTitles ? "text-left leading-snug" : "truncate"
-                        }
-                      >
-                        {showFullTitles
-                          ? subject.title
-                          : subject.shortTitle ?? subject.title}
-                      </span>
+                      <span className="text-left leading-snug">{subject.shortTitle}</span>
                     )}
                   </span>
                   {(!isCollapsed || mobileOpen) &&
@@ -507,31 +507,21 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
                         <li key={chapter.id}>
                           <Link
                             href={`/${subject.id}/${chapter.id}/cours`}
-                            title={`${chapter.number}. ${chapter.title}`}
-                            className={`group flex items-start gap-2.5 px-2.5 py-2 rounded-lg text-xs transition-colors ${
+                            aria-current={isChapterActive ? "page" : undefined}
+                            className={`flex items-baseline gap-2.5 px-2.5 py-1.5 rounded-lg text-[0.8125rem] leading-snug transition-colors ${
                               isChapterActive
                                 ? "bg-blue-50 text-blue-700 dark:bg-sky-950/70 dark:text-sky-300 font-bold"
-                                : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-950 dark:hover:text-white font-medium"
+                                : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-950 dark:hover:text-white"
                             }`}
                           >
                             <span
-                              className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded shrink-0 mt-0.5 ${
-                                isChapterActive
-                                  ? "bg-blue-600 text-white dark:bg-sky-400 dark:text-slate-950"
-                                  : "bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-300 group-hover:bg-slate-300/80 dark:group-hover:bg-slate-700"
+                              className={`shrink-0 w-4 text-xs font-semibold tabular-nums ${
+                                isChapterActive ? "" : "text-slate-500 dark:text-slate-400"
                               }`}
                             >
-                              {chapter.number}
+                              {Number(chapter.number)}
                             </span>
-                            <span
-                              className={
-                                showFullTitles
-                                  ? "leading-snug break-words"
-                                  : "truncate pt-0.5"
-                              }
-                            >
-                              {chapter.title}
-                            </span>
+                            <span className="min-w-0 break-words">{chapter.title}</span>
                           </Link>
                         </li>
                       );
@@ -543,44 +533,22 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
           })}
         </nav>
 
-        {/* PIED DE BARRE LATÉRALE */}
+        {/* PIED DE BARRE LATÉRALE : une seule ligne, pour laisser la place aux chapitres */}
         <div
-          className={`border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 shrink-0 ${
-            isCollapsed && !mobileOpen ? "p-2 flex flex-col items-center gap-1" : "p-3.5 space-y-2.5"
+          className={`border-t border-slate-200 dark:border-slate-800 shrink-0 p-2 ${
+            isCollapsed && !mobileOpen ? "flex flex-col items-center gap-1" : "space-y-1.5"
           }`}
         >
-          {(!isCollapsed || mobileOpen) ? (
-            <>
-              {accounts && <AccountLink />}
-              <ThemeToggle />
-              <div className="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
-                <div className="flex items-center gap-2 truncate">
-                  <span className="w-2 h-2 rounded-full bg-red-600 shrink-0" />
-                  <span className="truncate">
-                    Encadrés{" "}
-                    <strong className="text-red-600 dark:text-red-400 font-bold">
-                      rouges
-                    </strong>{" "}
-                    = Formules critiques
-                  </span>
-                </div>
-              </div>
-              <Link href="/mentions-legales" className="block text-[11px] text-slate-500 dark:text-slate-400 hover:underline">
-                Mentions légales et confidentialité
-              </Link>
-            </>
+          {accounts && <AccountLink compact={isCollapsed && !mobileOpen} />}
+          {isCollapsed && !mobileOpen ? (
+            <ThemeToggle compact />
           ) : (
-            <>
-              {accounts && <AccountLink compact />}
-              <button
-                type="button"
-                onClick={toggleCollapse}
-                title="Déployer la barre"
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
-              >
-                <PanelLeftOpen className="w-4 h-4" />
-              </button>
-            </>
+            <div className="flex items-center justify-between gap-2">
+              <ThemeToggle />
+              <Link href="/mentions-legales" className="px-2 text-xs text-slate-500 dark:text-slate-400 hover:underline">
+                Mentions légales
+              </Link>
+            </div>
           )}
         </div>
       </aside>

@@ -18,7 +18,22 @@ import {
 import { normalizeText } from "@/lib/text";
 import type { SearchEntry } from "@/types/pedagogy";
 
+/** Ouvre la recherche depuis un autre endroit de la page (barre du haut sur téléphone, page introuvable). */
+export const OPEN_SEARCH = "ats-open-search";
+
 type SearchTypeFilter = "all" | SearchEntry["type"];
+
+/** Les mêmes mots que les onglets d'un chapitre. */
+const TYPE_LABELS: Record<SearchTypeFilter, string> = {
+  all: "Tout",
+  Cours: "Cours",
+  Fiche: "Fiche",
+  Exercices: "Exos",
+  DS: "DS",
+  Flashcard: "Cartes",
+  QCM: "QCM",
+  Page: "Page",
+};
 
 const TYPE_ICONS: Record<SearchEntry["type"], typeof BookOpen> = {
   Cours: BookOpen,
@@ -72,8 +87,13 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
         setIsOpen(false);
       }
     };
+    const open = () => setIsOpen(true);
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener(OPEN_SEARCH, open);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener(OPEN_SEARCH, open);
+    };
   }, []);
 
   // Chargement de l'index à la première ouverture ; la recherche précédente est effacée.
@@ -162,7 +182,7 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
           title="Rechercher (Ctrl+K)"
           className="w-full flex items-center justify-center p-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
         >
-          <Search className="w-4 h-4 text-red-600 dark:text-red-400" />
+          <Search className="w-4 h-4 text-blue-600 dark:text-sky-400" />
         </button>
       ) : (
         <button
@@ -171,10 +191,10 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
           className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition-colors cursor-pointer border border-slate-200/80 dark:border-slate-700"
         >
           <span className="flex items-center gap-2">
-            <Search className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
+            <Search className="w-4 h-4 text-blue-600 dark:text-sky-400" />
             <span>Rechercher</span>
           </span>
-          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 rounded border border-slate-200 dark:border-slate-700">
+          <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[0.625rem] font-mono font-semibold bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 rounded border border-slate-200 dark:border-slate-700">
             Ctrl K
           </kbd>
         </button>
@@ -196,7 +216,7 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
             >
               {/* Champ de saisie */}
               <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
-                <Search className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
+                <Search className="w-5 h-5 text-slate-500 dark:text-slate-400 shrink-0" />
                 <input
                   type="text"
                   autoFocus
@@ -205,7 +225,7 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                   onKeyDown={handleInputKeyDown}
                   placeholder="Ex. : Bernoulli, dérivée, hacheur"
                   aria-label="Rechercher"
-                  className="w-full text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none bg-transparent"
+                  className="no-ring w-full text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none bg-transparent"
                 />
                 <button
                   type="button"
@@ -231,11 +251,11 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                           : "text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800"
                       }`}
                     >
-                      {t === "all" ? "Tout" : t}
+                      {TYPE_LABELS[t]}
                     </button>
                   )
                 )}
-                <span className="ml-auto text-[10px] text-slate-400 hidden sm:inline">
+                <span className="ml-auto text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
                   ↑ ↓ naviguer • Entrée ouvrir
                 </span>
               </div>
@@ -273,15 +293,15 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300">
-<TypeIcon className="w-3 h-3" />
-                              {item.type}
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                              <TypeIcon className="w-3 h-3" />
+                              {TYPE_LABELS[item.type]}
                             </span>
-                            <span className="text-[11px] font-semibold text-slate-400 truncate">
+                            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
                               {[item.subjectTitle, item.chapterTitle].filter(Boolean).join(" · ")}
                             </span>
                           </div>
-                          <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                          <p className="text-sm font-bold text-slate-900 dark:text-white line-clamp-2">
                             <MathText text={item.title} />
                           </p>
                           {snippet && (
@@ -292,7 +312,7 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
                           className={`w-4 h-4 shrink-0 mt-2 transition-colors ${
                             isSelected
                               ? "text-blue-600 dark:text-sky-400"
-                              : "text-slate-400 group-hover:text-red-600"
+                              : "text-slate-400 group-hover:text-blue-600"
                           }`}
                         />
                       </button>
