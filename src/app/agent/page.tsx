@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
-import type { AgentData, SessionBlock } from "@/lib/agent";
+import { buildSession, type AgentData, type SessionBlock } from "@/lib/agent";
+import { readChoice } from "@/lib/agent-choice";
 import {
   getChapterResults,
   getDsRecords,
@@ -56,6 +57,17 @@ export default function AgentPage() {
     return () => window.removeEventListener(PROGRESS_MERGED, refresh);
   }, [refresh]);
 
+  // Depuis l'accueil, la durée est déjà choisie : la séance s'ouvre sans repasser par les réglages.
+  const direct = useRef(false);
+  useEffect(() => {
+    if (!data || direct.current || !new URLSearchParams(window.location.search).has("direct")) return;
+    direct.current = true;
+    window.history.replaceState(null, "", "/agent");
+    const choice = readChoice();
+    const blocks = buildSession(data, { minutes: choice.minutes, subjects: new Set(choice.subjects) });
+    if (blocks.length > 0) setStep({ name: "run", blocks });
+  }, [data]);
+
   const go = (next: Step) => {
     if (next.name !== "run") refresh();
     setStep(next);
@@ -63,7 +75,7 @@ export default function AgentPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+    <div className="page-narrow space-y-5">
       {step.name === "setup" && (
         <header>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Agent de révision</h1>

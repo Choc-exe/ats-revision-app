@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { getChapterById, getSubjectById } from "@/lib/curriculum";
+import { getChapterById } from "@/lib/curriculum";
 import { SESSIONS } from "@/lib/concours";
 import { BACKGROUNDS, getBackground, saveProfile, type BackgroundId } from "@/lib/profile";
 import { useAccount } from "./useAccount";
@@ -16,9 +16,9 @@ function ChapterLinks({ keys, tab }: { keys: string[]; tab: "cours" | "qcm" }) {
         const chapter = getChapterById(subjectId, chapterId);
         return (
           <React.Fragment key={key}>
-            {index > 0 && ", "}
+            {index > 0 && " · "}
             <Link href={`/${key}/${tab}`} className="font-semibold text-blue-700 dark:text-sky-300 hover:underline">
-              {getSubjectById(subjectId)?.shortTitle} {chapter?.number}
+              {chapter?.title}
             </Link>
           </React.Fragment>
         );
@@ -55,7 +55,7 @@ export default function ProfileCard({ onlyIfMissing = false }: { onlyIfMissing?:
           <p className="font-bold text-slate-900 dark:text-white">
             Concours {session.year}, {background!.label.toLowerCase()}
           </p>
-          <button type="button" onClick={() => setEditing(true)} className="shrink-0 text-xs font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
+          <button type="button" onClick={() => setEditing(true)} className="shrink-0 -m-2 p-2 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
             Modifier
           </button>
         </div>

@@ -1,141 +1,105 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { ATS_CURRICULUM, isInProgram } from "@/lib/curriculum";
 import { EXAMS } from "@/lib/concours";
 import { chapterLevel } from "@/lib/srs-storage";
+import { subjectStyle } from "@/lib/subject-style";
 import { useProgress, type ChapterCount } from "./useProgress";
 import { useProfile } from "./useProfile";
 
-const SUBJECT_ACCENTS: Record<
-  string,
-  { bar: string; badge: string }
-> = {
-  "physique-chimie": {
-    bar: "border-t-blue-600 dark:border-t-sky-400",
-    badge: "bg-blue-50 text-blue-700 dark:bg-sky-950/70 dark:text-sky-300",
-  },
-  mathematiques: {
-    bar: "border-t-indigo-600 dark:border-t-indigo-400",
-    badge: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300",
-  },
-  sii: {
-    bar: "border-t-amber-500 dark:border-t-amber-400",
-    badge: "bg-amber-50 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300",
-  },
-  informatique: {
-    bar: "border-t-emerald-600 dark:border-t-emerald-400",
-    badge: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300",
-  },
-  "francais-philosophie": {
-    bar: "border-t-rose-600 dark:border-t-rose-400",
-    badge: "bg-rose-50 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300",
-  },
-  anglais: {
-    bar: "border-t-purple-600 dark:border-t-purple-400",
-    badge: "bg-purple-50 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300",
-  },
-};
+/** Deux colonnes de même hauteur : 19 chapitres chacune. */
+const COLUMNS = [
+  ["physique-chimie", "sii", "francais-philosophie"],
+  ["mathematiques", "informatique", "anglais"],
+];
 
-/** Toutes les matières en grille 3 colonnes équilibrée sur grand écran. */
+/** Tout le programme sur deux colonnes, sans titre coupé ni liste à faire défiler. Sur téléphone, chaque matière se déplie. */
 export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) {
   const { records, results, ds } = useProgress();
   const { session } = useProfile();
+  const [open, setOpen] = useState<string | null>(null);
   const cardCount = new Map(chapters.map((c) => [`${c.subjectId}/${c.chapterId}`, c.cards]));
 
   return (
     <section aria-label="Matières" className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Programme &amp; progression par matière
-        </h2>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          {ATS_CURRICULUM.length} pôles du concours
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start">
-        {ATS_CURRICULUM.map((subject) => {
+      <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Ton programme</h2>
+      <div className="flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-4 md:items-start">
+        {COLUMNS.map((column) => (
+          <div key={column[0]} className="contents md:block md:space-y-4">
+        {ATS_CURRICULUM.filter((subject) => column.includes(subject.id)).map((subject) => {
           const exam = EXAMS[subject.id];
-          const accent = SUBJECT_ACCENTS[subject.id] ?? {
-            bar: "border-t-slate-500",
-            badge: "bg-slate-100 text-slate-700",
-          };
-          const levels = subject.chapters.map((ch) =>
-            chapterLevel(
-              subject.id,
-              ch.id,
-              cardCount.get(`${subject.id}/${ch.id}`) ?? 0,
-              records,
-              results,
-              ds
-            )
+          const style = subjectStyle(subject.id);
+          const levels = subject.chapters.map((chapter) =>
+            chapterLevel(subject.id, chapter.id, cardCount.get(`${subject.id}/${chapter.id}`) ?? 0, records, results, ds)
           );
           // La moyenne ne compte que le programme de la session préparée.
-          const counted = levels.filter((_, idx) => isInProgram(subject.id, subject.chapters[idx].id, session.year));
-          const avgLevel =
-            counted.length > 0
-              ? Math.round(counted.reduce((a, b) => a + b, 0) / counted.length)
-              : 0;
-
+          const counted = levels.filter((_, index) => isInProgram(subject.id, subject.chapters[index].id, session.year));
+          const average = counted.length > 0 ? Math.round(counted.reduce((a, b) => a + b, 0) / counted.length) : 0;
+          const isOpen = open === subject.id;
           return (
             <div
               key={subject.id}
-              className={`min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 ${accent.bar} p-4 sm:p-5 shadow-xs`}
+              // Sur téléphone, les matières reprennent l'ordre du menu.
+              style={{ order: ATS_CURRICULUM.indexOf(subject) }}
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5"
             >
-              <div className="flex items-start justify-between gap-2 mb-3">
-                <div className="min-w-0">
-                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white leading-snug">
-                    {subject.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {[exam.written, exam.oral].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-                <span
-                  className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${accent.badge}`}
-                >
-                  {avgLevel} %
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? null : subject.id)}
+                aria-expanded={isOpen}
+                className="w-full text-left md:pointer-events-none cursor-pointer"
+              >
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className={`text-lg font-extrabold leading-snug ${style.text}`}>{subject.shortTitle}</span>
+                  <span className="shrink-0 inline-flex items-center gap-1.5 text-base font-extrabold tabular-nums text-slate-900 dark:text-white">
+                    {average}&nbsp;%
+                    <ChevronDown className={`md:hidden w-4 h-4 text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                  </span>
                 </span>
-              </div>
+                <span className="block text-xs text-slate-600 dark:text-slate-400">
+                  {[exam.written, exam.oral].filter(Boolean).join(", ").replace("Oral", "oral")}
+                </span>
+                {/* Sur téléphone : une case par chapitre, remplie selon son niveau. */}
+                <span aria-hidden className={`mt-3 flex gap-1 md:hidden ${isOpen ? "hidden" : ""}`}>
+                  {levels.map((level, index) => (
+                    <span key={index} className="flex-1 h-2.5 rounded-xs bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                      <span className={`block h-full ${style.bar}`} style={{ width: `${level}%` }} />
+                    </span>
+                  ))}
+                </span>
+              </button>
 
-              <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-80 overflow-y-auto pr-1 ats-custom-scroll">
-                {subject.chapters.map((chapter, idx) => {
-                  const level = levels[idx] ?? 0;
-                  return (
-                    <li key={chapter.id}>
-                      <Link
-                        href={`/${subject.id}/${chapter.id}/cours`}
-                        className="flex items-center gap-2.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-sky-400 transition-colors"
-                      >
-                        <span className="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0 w-5">
-                          {chapter.number}
+              <ul className={`mt-2 divide-y divide-slate-100 dark:divide-slate-800 md:block ${isOpen ? "" : "hidden"}`}>
+                {subject.chapters.map((chapter, index) => (
+                  <li key={chapter.id}>
+                    <Link
+                      href={`/${subject.id}/${chapter.id}/cours`}
+                      className="flex items-center gap-3 py-2.5 md:py-2 text-sm text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-sky-400"
+                    >
+                      <span className="shrink-0 w-4 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+                        {Number(chapter.number)}
+                      </span>
+                      <span className="min-w-0 flex-1 leading-snug">{chapter.title}</span>
+                      <span className="shrink-0 flex items-center gap-2" title="Moyenne : cartes sues, QCM et devoir noté">
+                        <span className="w-14 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                          <span className={`block h-full ${style.bar}`} style={{ width: `${levels[index]}%` }} />
                         </span>
-                        <span className="min-w-0 flex-1 truncate" title={chapter.title}>
-                          {chapter.title}
+                        <span className="w-9 text-right text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-400">
+                          {levels[index] > 0 ? <>{levels[index]}&nbsp;%</> : <span className="sr-only">pas commencé</span>}
                         </span>
-                        <span
-                          className="shrink-0 flex items-center gap-1.5"
-                          title="Moyenne : cartes sues, QCM et DS noté"
-                        >
-                          <span className="hidden sm:block w-12 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                            <span
-                              className="block h-full bg-emerald-600 dark:bg-emerald-500"
-                              style={{ width: `${level}%` }}
-                            />
-                          </span>
-                          <span className="w-8 text-right text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                            {level}%
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           );
         })}
+          </div>
+        ))}
       </div>
     </section>
   );

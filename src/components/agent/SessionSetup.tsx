@@ -6,11 +6,10 @@ import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { getSession } from "@/lib/concours";
 import { buildDiagnostic, buildSession, chapterStates, weeklyPace, type AgentData, type SessionBlock } from "@/lib/agent";
 import { getSessions, type SessionRecord } from "@/lib/srs-storage";
+import { DURATIONS, readChoice, saveChoice } from "@/lib/agent-choice";
 import ProfileCard from "@/components/home/ProfileCard";
 
-const DURATIONS = [10, 20, 40, 60];
 const ALL = ATS_CURRICULUM.map((subject) => subject.id as string);
-const CHOICE_KEY = "ats-agent-v1";
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
 interface SessionSetupProps {
@@ -27,14 +26,9 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
   // Le temps et les matières choisis la dernière fois sont repris.
   useEffect(() => {
     setSessions(getSessions());
-    try {
-      const saved = JSON.parse(localStorage.getItem(CHOICE_KEY) ?? "{}");
-      if (DURATIONS.includes(saved.minutes)) setMinutes(saved.minutes);
-      const known = (Array.isArray(saved.subjects) ? saved.subjects : []).filter((id: string) => ALL.includes(id));
-      if (known.length > 0) setSubjects(new Set(known));
-    } catch {
-      // Choix illisible : on garde les réglages de départ.
-    }
+    const saved = readChoice();
+    setMinutes(saved.minutes);
+    setSubjects(new Set(saved.subjects));
   }, []);
 
   const states = useMemo(() => chapterStates(data, new Set(ALL)), [data]);
@@ -56,11 +50,7 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
     if (next.size > 0) setSubjects(next);
   };
   const start = (chosen: SessionBlock[]) => {
-    try {
-      localStorage.setItem(CHOICE_KEY, JSON.stringify({ minutes, subjects: [...subjects] }));
-    } catch {
-      // Stockage bloqué : la séance démarre quand même.
-    }
+    saveChoice({ minutes, subjects: [...subjects] });
     onStart(chosen);
   };
 

@@ -1,22 +1,17 @@
 "use client";
 
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Bot,
-  Brain,
-  CalendarClock,
-  Layers,
-  PenLine,
-  Presentation,
-  Sparkles,
-  Target,
-} from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ChevronRight, Play } from "lucide-react";
 import { getChapterById, getSubjectById, isInProgram } from "@/lib/curriculum";
-import { toConfirm } from "@/lib/concours";
 import { chapterLevel, isDue } from "@/lib/srs-storage";
+import { DURATIONS, readChoice, saveChoice, type AgentChoice } from "@/lib/agent-choice";
+import { getLastPage, TAB_NAMES, type LastPage } from "@/lib/last-page";
+import { subjectStyle } from "@/lib/subject-style";
 import { useProgress, type ChapterCount } from "./useProgress";
 import { useProfile } from "./useProfile";
+import Timeline from "./Timeline";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -30,23 +25,49 @@ function daysUntil(date: string): number {
 
 interface DashboardProps {
   chapters: ChapterCount[];
-  totals: {
-    chapterCount: number;
-    qcm: number;
-    cards: number;
-    ds: number;
-    kholles: number;
-  };
+  totals: { chapterCount: number; qcm: number; cards: number; ds: number; kholles: number };
 }
 
-/** Cockpit d'accueil : hero de lancement à gauche + 4 tuiles de pilotage à droite. */
+/** Une ligne du volet de droite : un nombre, ce qu'il compte, et où le travailler. */
+function Row({ figure, title, detail, href, color }: { figure: string; title: string; detail?: string; href?: string; color?: string }) {
+  const content = (
+    <>
+      <span className={`w-16 shrink-0 whitespace-nowrap text-2xl font-extrabold tabular-nums ${color ?? "text-slate-900 dark:text-white"}`}>{figure}</span>
+      <span className="min-w-0 flex-1 leading-snug">
+        <span className="block text-sm font-bold text-slate-900 dark:text-white">{title}</span>
+        {detail && <span className="block text-sm text-slate-600 dark:text-slate-400">{detail}</span>}
+      </span>
+    </>
+  );
+  const box = "flex-1 flex items-center gap-3 px-4 sm:px-5 py-3";
+  return (
+    <li className="flex-1 flex">
+      {href ? (
+        <Link href={href} className={`${box} hover:bg-slate-50 dark:hover:bg-slate-800/60`}>
+          {content}
+          <ChevronRight className="w-4 h-4 shrink-0 text-slate-400" />
+        </Link>
+      ) : (
+        <span className={box}>{content}</span>
+      )}
+    </li>
+  );
+}
+
+/** Accueil : la séance du jour et le calendrier du concours à gauche, ce qui attend à droite. */
 export default function Dashboard({ chapters, totals }: DashboardProps) {
+  const router = useRouter();
   const { ready: progressReady, records, mistakes, results, ds } = useProgress();
   const { ready: profileReady, session } = useProfile();
-  const ready = progressReady && profileReady;
+  const [choice, setChoice] = useState<AgentChoice | null>(null);
+  const [last, setLast] = useState<LastPage | null>(null);
+  const ready = progressReady && profileReady && choice !== null;
 
-  const due = Object.values(records).filter((record) => isDue(record)).length;
-  const errors = Object.keys(mistakes).length;
+  useEffect(() => {
+    setChoice(readChoice());
+    setLast(getLastPage());
+  }, []);
+
   const started = chapters
     .filter((chapter) => isInProgram(chapter.subjectId, chapter.chapterId, session.year))
     .map((chapter) => ({
@@ -55,169 +76,124 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
     }))
     .filter((chapter) => chapter.level > 0);
   const weakest = [...started].sort((a, b) => a.level - b.level)[0];
-  const weakestMeta = weakest && getChapterById(weakest.subjectId, weakest.chapterId);
+  const due = Object.values(records).filter((record) => isDue(record)).length;
+  const errors = Object.keys(mistakes).length;
+  const isNew = ready && started.length === 0 && due === 0 && errors === 0;
 
-  const written = ready ? daysUntil(session.writtenStart) : 0;
-  // Avant la rentrée, on compte les jours jusqu'à elle ; ensuite, jusqu'aux écrits.
   const school = ready ? daysUntil(session.schoolStart) : 0;
-  const registration = ready && session.registrationEnd ? daysUntil(session.registrationEnd) : -1;
-  const ahead = school > 0;
+  const written = ready ? daysUntil(session.writtenStart) : 0;
+  const [count, countLabel] =
+    school > 0
+      ? [String(school), "jours avant la rentrée"]
+      : written > 0
+        ? [String(written), written > 1 ? "jours avant les écrits" : "jour avant les écrits"]
+        : written > -3
+          ? ["Jour J", "les écrits ont commencé"]
+          : ["Fait", "les écrits sont passés"];
+
+  const start = () => {
+    if (choice) saveChoice(choice);
+    // La séance s'ouvre directement ; la première fois, l'agent demande d'abord le profil et les matières.
+    router.push(isNew ? "/agent" : "/agent?direct");
+  };
 
   return (
-    <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-5 items-stretch">
-      {/* Colonne gauche : Hero Cockpit (ratio Fibonacci 8:5) */}
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 flex flex-col justify-between gap-5 shadow-xs">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-blue-500/10 dark:bg-sky-400/10 blur-2xl"
-        />
-
-        <div className="relative space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 dark:bg-sky-950/70 dark:text-sky-300 border border-blue-200/70 dark:border-sky-800/70">
-              <Sparkles className="w-3 h-3" />
-              <span>Concours ATS {ready ? session.year : "…"}</span>
-            </span>
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-              {!ready ? "…" : ahead ? "Préparation avant la rentrée" : written > 0 ? `Écrits dans ${written} j` : written > -3 ? "Écrits en cours" : "Session terminée"}
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Révisions Prépa ATS
-          </h1>
-
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-            Tout le programme officiel pour s&apos;entraîner efficacement chaque jour : cours, fiches, répétition espacée et sujets type concours.
-          </p>
-
-          {/* Chiffres clés compacts */}
-          <div className="flex flex-wrap gap-2 pt-1">
-            {[
-              `${totals.chapterCount} chapitres`,
-              `${totals.qcm} QCM`,
-              `${totals.cards} cartes`,
-              `${totals.ds} devoirs`,
-              `${totals.kholles} khôlles`,
-            ].map((stat) => (
-              <span
-                key={stat}
-                className="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300"
-              >
-                {stat}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Actions principales */}
-        <div className="relative flex flex-wrap items-center gap-2.5 pt-2">
-          <Link
-            href="/agent"
-            className="inline-flex items-center gap-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-sm font-bold shadow-xs transition-colors"
-          >
-            <Bot className="w-4 h-4 shrink-0" />
-            <span>Commencer ma séance</span>
-            <ArrowRight className="w-4 h-4 shrink-0" />
-          </Link>
-
-          <Link
-            href="/devoirs"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-500 dark:hover:border-sky-400 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 transition-colors"
-          >
-            <PenLine className="w-4 h-4 text-blue-600 dark:text-sky-400" />
-            <span>Devoirs surveillés</span>
-          </Link>
-
-          <Link
-            href="/kholle"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-blue-500 dark:hover:border-sky-400 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 transition-colors"
-          >
-            <Presentation className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>Khôlles</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* Colonne droite : Grille 2x2 des indicateurs du jour */}
-      <div className="grid grid-cols-2 gap-3.5">
-        <div className="min-w-0 flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs">
-          <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-sky-950/60 text-blue-600 dark:text-sky-400 flex items-center justify-center">
-            <CalendarClock className="w-4 h-4" />
-          </div>
-          <div>
-            <span className="block text-2xl font-extrabold text-slate-900 dark:text-white font-mono">
-              {!ready ? "…" : ahead ? `J-${school}` : written > 0 ? `J-${written}` : written > -3 ? "Jour J" : "Fait"}
-            </span>
-            <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              {!ready
-                ? "…"
-                : ahead
-                  ? `Rentrée le ${session.schoolStartLabel}`
-                  : `Écrits ${session.writtenLabel}${toConfirm(session)}`}
-              {registration > 0 && `. Fin des inscriptions dans ${registration} j`}
-            </span>
-          </div>
-        </div>
-
-        <Link
-          href="/cartes-du-jour"
-          className="min-w-0 flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500 dark:hover:border-amber-400 p-4 shadow-xs transition-colors group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-            <Layers className="w-4 h-4" />
-          </div>
-          <div>
-            <span className="block text-2xl font-extrabold text-slate-900 dark:text-white font-mono group-hover:text-amber-600 dark:group-hover:text-amber-400">
-              {ready ? due : "…"}
-            </span>
-            <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              carte{due > 1 ? "s" : ""} à revoir aujourd&apos;hui
-            </span>
-          </div>
-        </Link>
-
-        <Link
-          href="/cartes-du-jour#erreurs"
-          className="min-w-0 flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-red-500 dark:hover:border-red-400 p-4 shadow-xs transition-colors group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center">
-            <Brain className="w-4 h-4" />
-          </div>
-          <div>
-            <span className="block text-2xl font-extrabold text-slate-900 dark:text-white font-mono group-hover:text-red-600 dark:group-hover:text-red-400">
-              {ready ? errors : "…"}
-            </span>
-            <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              erreur{errors > 1 ? "s" : ""} à corriger
-            </span>
-          </div>
-        </Link>
-
-        <Link
-          href={
-            weakest
-              ? `/${weakest.subjectId}/${weakest.chapterId}/synthese`
-              : "/mathematiques/00-raisonnement-calculs-base/cours"
-          }
-          className="min-w-0 flex flex-col justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500 dark:hover:border-emerald-400 p-4 shadow-xs transition-colors group"
-        >
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <Target className="w-4 h-4" />
-          </div>
+    <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-4">
+      <div className="min-w-0 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <span className="flex items-center gap-1 text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-              {weakestMeta ? "À renforcer" : "Démarrer"}
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </span>
-            <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-2">
-              {weakestMeta
-                ? `${getSubjectById(weakest.subjectId)?.shortTitle} ${weakestMeta.number} (${weakest.level} %)`
-                : "Maths 00 : bases de calcul"}
-            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
+              {isNew ? "Commence par faire le point" : "Ta séance du jour"}
+            </h1>
+            <p className="mt-1.5 text-sm sm:text-base text-blue-50 max-w-sm">
+              {isNew
+                ? "Une question simple par chapitre, pour situer ton niveau."
+                : "L'agent choisit tes cartes, tes erreurs et les chapitres à avancer."}
+            </p>
           </div>
-        </Link>
+          <p className="shrink-0 text-right">
+            <strong className="block text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">
+              {ready ? count : "…"}
+            </strong>
+            <span className="block mt-1 text-xs sm:text-sm text-blue-50">{ready ? countLabel : "…"}</span>
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          {!isNew && (
+            <div role="group" aria-label="Durée de la séance" className="grid grid-cols-4 gap-1 rounded-xl bg-black/20 p-1">
+              {DURATIONS.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={choice?.minutes === value}
+                  onClick={() => setChoice((current) => current && { ...current, minutes: value })}
+                  className={`px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap cursor-pointer ${
+                    choice?.minutes === value ? "bg-[#fff] text-blue-700" : "text-white hover:bg-white/15"
+                  }`}
+                >
+                  {value} min
+                </button>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={start}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fff] text-blue-700 hover:bg-blue-50 px-6 py-3 text-base font-extrabold cursor-pointer"
+          >
+            <Play className="w-5 h-5" /> Commencer
+          </button>
+        </div>
+
+        <Timeline session={session} now={ready ? Date.now() : 0} />
       </div>
+
+      <ul className="min-w-0 flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-800 overflow-hidden">
+        {isNew ? (
+          <>
+            <Row figure={String(totals.chapterCount)} title="chapitres" detail="cours, fiche, exercices et devoir corrigés" />
+            <Row figure={totals.qcm.toLocaleString("fr-FR")} title="questions de QCM" />
+            <Row figure={totals.cards.toLocaleString("fr-FR")} title="cartes de révision" />
+            <Row figure={String(totals.kholles)} title="sujets de khôlle" href="/kholle" />
+          </>
+        ) : (
+          <>
+            <Row figure={ready ? String(due) : "…"} title={due > 1 ? "cartes à revoir" : "carte à revoir"} detail="aujourd'hui" href="/cartes-du-jour" />
+            <Row figure={ready ? String(errors) : "…"} title={errors > 1 ? "erreurs à refaire" : "erreur à refaire"} detail="questions de QCM ratées" href="/cartes-du-jour#erreurs" />
+            {weakest && (
+              <Row
+                figure={`${weakest.level}\u00a0%`}
+                title={getChapterById(weakest.subjectId, weakest.chapterId)?.title ?? ""}
+                detail="ton chapitre le plus fragile"
+                href={`/${weakest.subjectId}/${weakest.chapterId}/synthese`}
+                color={subjectStyle(weakest.subjectId).text}
+              />
+            )}
+            {last && (
+              <li className="flex-1 flex">
+                <Link
+                  href={`/${last.subjectId}/${last.chapterId}/${last.tab}`}
+                  className="flex-1 flex items-center gap-3 px-4 sm:px-5 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                >
+                  <span className="w-16 shrink-0">
+                    <Play className={`w-6 h-6 ${subjectStyle(last.subjectId).text}`} />
+                  </span>
+                  <span className="min-w-0 flex-1 leading-snug">
+                    <span className="block text-sm font-bold text-slate-900 dark:text-white">
+                      Reprendre : {TAB_NAMES[last.tab]}
+                    </span>
+                    <span className="block text-sm text-slate-600 dark:text-slate-400">
+                      {getSubjectById(last.subjectId)?.shortTitle}, {getChapterById(last.subjectId, last.chapterId)?.title}
+                    </span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 shrink-0 text-slate-400" />
+                </Link>
+              </li>
+            )}
+          </>
+        )}
+      </ul>
     </section>
   );
 }

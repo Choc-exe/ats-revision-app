@@ -22,58 +22,50 @@ const TOOLS = [
   {
     href: "/devoirs",
     title: "Devoirs surveillés",
-    text: "Sujets notés sur 20 avec chrono",
+    text: "Notés sur 20, avec chrono",
     Icon: PenLine,
-    iconBox: "bg-blue-50 text-blue-600 dark:bg-sky-950/70 dark:text-sky-400",
   },
   {
     href: "/annales",
     title: "Annales",
     text: "Sujets et rapports officiels",
     Icon: Landmark,
-    iconBox: "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400",
   },
   {
     href: "/kholle",
     title: "Khôlles",
-    text: "Oral 20 min + correction guidée",
+    text: "Sujets d'oral corrigés",
     Icon: Presentation,
-    iconBox: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400",
   },
   {
     href: "/examen",
     title: "Test chronométré",
-    text: "QCM ciblés & format concours",
+    text: "QCM au choix ou format concours",
     Icon: Timer,
-    iconBox: "bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400",
   },
   {
     href: "/formulaires",
     title: "Formulaires A4",
     text: "Fiches prêtes à imprimer",
     Icon: FileDown,
-    iconBox: "bg-purple-50 text-purple-600 dark:bg-purple-950/70 dark:text-purple-400",
   },
   {
     href: "/simulateur-bode",
-    title: "Simulateur Bode",
-    text: "Bode & réponse indicielle",
+    title: "Simulateur de Bode",
+    text: "Et réponse à un échelon",
     Icon: Activity,
-    iconBox: "bg-cyan-50 text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-400",
   },
   {
     href: "/simulateur-fourier",
-    title: "Fourier & Newton",
+    title: "Fourier et Newton",
     text: "Harmoniques et zéros",
     Icon: Waves,
-    iconBox: "bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400",
   },
   {
     href: "/cartes-du-jour",
     title: "Cartes du jour",
-    text: "Flashcards dues & erreurs",
+    text: "Et tes erreurs de QCM",
     Icon: Layers,
-    iconBox: "bg-red-50 text-red-600 dark:bg-red-950/70 dark:text-red-400",
   },
 ];
 
@@ -85,7 +77,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+    <div className="page-wide space-y-7">
       <ProfileCard onlyIfMissing />
 
       <Dashboard
@@ -100,29 +92,21 @@ export default function HomePage() {
       />
 
       <section aria-label="Outils" className="space-y-3">
-        <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Outils &amp; simulateurs
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-          {TOOLS.map(({ href, title, text, Icon, iconBox }) => (
+        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Outils</h2>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          {TOOLS.map(({ href, title, text, Icon }) => (
             <Link
               key={href}
               href={href}
-              className="group min-w-0 flex items-center gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 p-4 shadow-xs transition-all"
+              className="group min-w-0 flex items-center gap-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-sky-400 px-3.5 py-3"
             >
-              <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconBox}`}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 truncate">
+              <Icon className="w-5 h-5 shrink-0 text-blue-600 dark:text-sky-400" />
+              <span className="min-w-0">
+                <span className="block text-sm font-bold leading-snug text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-300">
                   {title}
                 </span>
-                <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
-                  {text}
-                </span>
-              </div>
+                <span className="hidden sm:block text-xs text-slate-600 dark:text-slate-400">{text}</span>
+              </span>
             </Link>
           ))}
         </div>

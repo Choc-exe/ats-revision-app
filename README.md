@@ -22,6 +22,10 @@ npm run build      # vérifie et construit le site
 | Sessions du concours : rentrée, dates, durées, notice | `src/lib/concours.ts` |
 | Profils (diplômes) et chapitres conseillés pour chacun | `src/lib/profile.ts` |
 | Logo et icônes du site | `src/lib/logo.ts` |
+| Couleur de chaque matière | `src/lib/subject-style.ts` |
+| Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.chapter-width`, `html`) |
+| Coupure des grandes formules sur téléphone | `src/components/mdx/formula-lines.ts` |
+| Accueil : séance du jour, frise du concours, programme | `src/components/home/` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |

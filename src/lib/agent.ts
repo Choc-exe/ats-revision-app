@@ -257,7 +257,7 @@ export function buildSession(
     const seconds = SHEET_TIME + cards.length * CARD_TIME;
     left -= seconds;
     blocks.push(
-      block(`Nouveau : ${fresh.label}`, `${fresh.title}. Lis la fiche, puis vérifie ce que tu as retenu.`, seconds, [
+      block(`Nouveau : ${fresh.title}`, `${fresh.label}. Lis la fiche, puis vérifie ce que tu as retenu.`, seconds, [
         { kind: "read", subjectId: fresh.subjectId, chapterId: fresh.chapterId, label: `${fresh.label}, ${fresh.title}` },
         ...cards.map((card): SessionItem => ({ kind: "card", card })),
       ])
@@ -269,9 +269,9 @@ export function buildSession(
     const share = Math.ceil(count / focus.length);
     const questions = interleave(focus.map((state) => pickQuestions(state, data.bank, share, avoid))).slice(0, count);
     if (questions.length > 0) {
-      const names = focus.map((s) => `${s.label} (${s.started ? `niveau ${s.level} %` : "nouveau"})`).join(", ");
+      const names = focus.map((s) => `${s.title} (${s.started ? `niveau ${s.level}\u00a0%` : "nouveau"})`).join(", ");
       blocks.push(
-        block(plural(questions.length, "question"), `Mélangées, comme au concours : ${names}.`, questions.length * QUESTION_TIME,
+        block(plural(questions.length, "question"), `Mélangées, comme au concours. ${names}.`, questions.length * QUESTION_TIME,
           questions.map((item) => ({ kind: "question", item })))
       );
     }
