@@ -57,9 +57,9 @@ export default function CodeBlock({ code, language }: { code: string; language: 
   return (
     <span className="block my-3 rounded-xl bg-slate-950 border border-slate-700 overflow-hidden text-left font-normal">
       {title && lines.length > 1 && (
-        <span className="block px-3 py-1 text-[11px] font-semibold text-slate-400 border-b border-slate-800">{title}</span>
+        <span className="block px-3 py-1 text-[0.6875rem] font-semibold text-slate-400 border-b border-slate-800">{title}</span>
       )}
-      <code className="block p-3 font-mono text-[12.5px] sm:text-[13.5px] leading-relaxed text-slate-100 whitespace-pre overflow-x-auto">
+      <code className="block p-3 font-mono text-[0.78125rem] sm:text-[0.84375rem] leading-relaxed text-slate-100 whitespace-pre overflow-x-auto">
         {lines.map((line, index) => (
           <span key={index} className="block min-h-[1.4em]">
             {numbered && (

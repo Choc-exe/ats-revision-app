@@ -36,7 +36,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+      <body className="page-ground text-slate-900 dark:text-slate-100 antialiased min-h-screen">
         <Sidebar accounts={accounts} />
         {/* 0px de marge à gauche sur mobile/tablette + 56px en haut pour la barre mobile ; 288px à gauche sur Desktop (lg:) */}
         <main className="lg:pl-72 pt-14 lg:pt-0 min-h-screen min-w-0">

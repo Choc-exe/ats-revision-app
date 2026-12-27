@@ -41,7 +41,7 @@ export default function DsSolution({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {points && (
-            <span className="px-2 py-0.5 rounded-sm text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 tabular-nums">
+            <span className="px-2 py-0.5 rounded-sm text-[0.6875rem] font-mono font-semibold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 tabular-nums">
               {points}
             </span>
           )}

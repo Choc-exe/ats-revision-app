@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SimulateurBodePage() {
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5">
+    <div className="page-wide space-y-5">
       <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Réponse à un échelon et diagrammes de Bode</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">

@@ -33,7 +33,7 @@ export default async function FormulaSheetPage({ params }: PageProps) {
   const meta = getSubjectById(subject);
   if (!sheet || !meta) notFound();
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-4">
+    <div className="page-wide space-y-4">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <Link href="/formulaires" className="text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline">
           Tous les formulaires

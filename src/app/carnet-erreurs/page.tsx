@@ -129,7 +129,7 @@ export default function MistakesPage() {
   const due = Object.values(records).filter((record) => isDue(record)).length;
 
   return (
-    <div className="max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+    <div className="page-narrow space-y-5">
       <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Carnet d&apos;erreurs</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">

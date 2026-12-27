@@ -18,7 +18,7 @@ const EXAMS = [
 export default function AnnalesPage() {
   const cell = "px-3 py-2 align-top";
   return (
-    <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
+    <div className="page-narrow space-y-6">
       <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Annales du concours ATS</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">

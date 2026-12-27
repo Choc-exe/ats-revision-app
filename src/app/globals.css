@@ -8,6 +8,18 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Grand écran (plus de 1536 px de large) : la colonne de lecture s'élargit et tout le site grossit un peu, comme un zoom.
+   Sans ça, la page paraît étroite. Une ligne de cours fait 80 caractères, et 90 environ sur un grand écran.
+   Rien ne change sur un écran plus petit ni dans les PDF. */
+:root {
+  --reading-width: clamp(48rem, 48rem + (100vw - 1536px) * 0.17, 54rem);
+}
+@media screen and (min-width: 1536px) {
+  html {
+    font-size: clamp(100%, min(59.5% + 0.39vw, 2vh), 125%);
+  }
+}
+
 /* 2. Supprime le contour noir au clic souris, mais garde un anneau bleu propre au clavier (Tab) */
 *:focus:not(:focus-visible) {
   outline: none !important;
@@ -17,6 +29,9 @@
 *:focus-visible {
   outline: 2px solid #2563eb !important;
   outline-offset: 2px !important;
+}
+.no-ring:focus-visible {
+  outline: none !important;
 }
 
 /* 3. Évite les coupures sèches sur les éléments inline qui passent à la ligne */
@@ -29,9 +44,43 @@ code.inline-code {
    THÈME SOMBRE AUTOMATIQUE CORRIGÉ (Activé par html.dark)
    ========================================================= */
 
+/* Fond de la page, aussi utilisé par les barres collées en haut ou en bas de l'écran */
+.page-ground {
+  background-color: #f8fafc;
+}
+html.dark .page-ground {
+  background-color: #0b0f19;
+}
+
 html.dark body {
-  background-color: #0b0f19 !important;
   color: #e2e8f0 !important;
+}
+
+/* Deux largeurs de page seulement : lecture et exercices, ou vue d'ensemble. Les titres s'alignent d'une page à l'autre. */
+.page-narrow,
+.page-wide {
+  max-width: 49.5rem;
+  margin-inline: auto;
+  padding: 1.25rem 0.75rem;
+}
+.page-wide {
+  max-width: 70.5rem;
+}
+@media (min-width: 640px) {
+  .page-narrow,
+  .page-wide {
+    max-width: calc(var(--reading-width) + 3rem);
+    padding: 2rem 1.5rem;
+  }
+  .page-wide {
+    max-width: 72rem;
+  }
+}
+
+/* Largeur d'un chapitre : le titre, les onglets et le contenu partagent le même bord */
+.chapter-width {
+  max-width: var(--reading-width);
+  margin-inline: auto;
 }
 
 /* Conteneurs principaux : Cartes, Sidebar, Header */
@@ -148,6 +197,17 @@ html.dark .katex {
   color: #f8fafc !important;
 }
 
+/* Les textes d'un schéma suivent déjà la taille du dessin : ils ne grandissent pas une deuxième fois */
+.schema-canvas svg .text-xs {
+  font-size: 12px;
+}
+.schema-canvas svg .text-sm {
+  font-size: 14px;
+}
+.schema-canvas svg .text-lg {
+  font-size: 18px;
+}
+
 /* CORRECTION DES SCHÉMAS : Le canevas garde un fond papier clair pour un contraste optimal */
 html.dark .schema-canvas {
   background-color: #f8fafc !important;
@@ -173,6 +233,18 @@ html.dark .schema-canvas {
 .math-flow span.katex {
   white-space: normal;
 }
+.math-flow .glue span.katex {
+  white-space: nowrap;
+}
+
+/* Formule et ponctuation collées : la ligne peut se couper dans la formule, pas entre elle et son « . » ou sa « ) » */
+.glue,
+.glue span.katex {
+  white-space: nowrap;
+}
+.glue wbr {
+  white-space: normal;
+}
 
 /* Grande formule ($$...$$) : centrée, et défilable au doigt si elle est plus large que l'écran */
 .katex-display,
@@ -185,12 +257,25 @@ html.dark .schema-canvas {
   margin: 0.85em 0 !important;
   padding: 0.35em 0 !important;
 }
-/* Garde la formule centrée quand elle tient, alignée à gauche quand elle déborde */
+/* Trop longue pour l'écran, la formule passe à la ligne à un grand espace, sinon devant un « = » (voir formula-lines.ts) */
 .katex-display > .katex {
-  display: table !important;
-  width: auto;
-  margin: 0 auto;
-  white-space: nowrap !important;
+  display: block !important;
+  text-align: center;
+  white-space: normal !important;
+}
+.formula-group,
+.formula-part {
+  display: inline-block;
+  max-width: 100%;
+}
+.katex-display .formula-part > .katex-base,
+.katex-display .katex-html > .katex-base {
+  margin-block: 0.22em;
+}
+
+/* Ce qui dépasse encore (matrices, schémas, tableaux) s'efface au bord : on voit qu'il faut faire glisser */
+[data-more] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
 }
 
 /* Rien ne doit élargir la page sur téléphone */
@@ -277,6 +362,10 @@ html.dark .schema-canvas {
     margin: 0 auto !important;
   }
 
+  [data-more] {
+    mask-image: none !important;
+  }
+
   /* 4. Typographie compacte pour tenir sur un minimum de pages (3 à 4 pages au lieu de 7) */
   h1 {
     font-size: 16pt !important;
@@ -302,6 +391,19 @@ html.dark .schema-canvas {
     color: #1e293b !important;
     margin-top: 8pt !important;
     margin-bottom: 3pt !important;
+  }
+
+  /* Les tailles agrandies pour l'écran ne doivent pas allonger le PDF */
+  .print-article {
+    font-size: 10pt !important;
+  }
+  .print-keep-together,
+  .print-keep-together > div {
+    font-size: 10.5pt !important;
+  }
+  /* L'espace ajouté entre les lignes d'une formule coupée ne sert qu'à l'écran */
+  .katex-display .katex-base {
+    margin-block: 0 !important;
   }
 
   p,
@@ -626,6 +728,10 @@ html.dark .ds-data-box {
 }
 .formula-sheet p {
   margin: 0 0 0.25rem;
+}
+/* Deux lignes de fractions l'une sous l'autre ne se touchent plus */
+.formula-sheet .katex-html > .katex-base {
+  margin-block: 0.12em;
 }
 .formula-sheet ul {
   list-style: none;

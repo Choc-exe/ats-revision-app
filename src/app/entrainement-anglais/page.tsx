@@ -38,7 +38,7 @@ export default function EnglishPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+    <div className="page-narrow space-y-5">
       {step.name === "setup" && (
         <header>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Travailler l&apos;anglais</h1>

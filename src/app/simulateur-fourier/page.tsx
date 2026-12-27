@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from "react";
 import {
-  Waves,
   Sliders,
   Sparkles,
   Activity,
@@ -195,25 +194,14 @@ export default function SimulateurFourierPage() {
     .join(" ");
 
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
-      {/* EN-TÊTE DU LABO */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-            <Waves className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-sky-400">
-              Maths et Python
-            </span>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              Séries de Fourier et méthode de Newton
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Somme de Fourier, égalité de Parseval et méthode de Newton.
-            </p>
-          </div>
-        </div>
+    <div className="page-wide space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <header>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Séries de Fourier et méthode de Newton</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Ajoute des harmoniques et regarde la somme approcher le signal, puis suis les tangentes de Newton.
+          </p>
+        </header>
 
         {/* Sélecteur d'atelier */}
         <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-xl shrink-0">
@@ -250,13 +238,14 @@ export default function SimulateurFourierPage() {
           {/* Panneau de contrôle */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-xs">
             <div className="md:col-span-5 space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+              <label htmlFor="signal" className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Sliders className="w-3.5 h-3.5 text-blue-600" />
                 <span>
                   Signal <MathText text="$2\pi$" />-périodique étudié
                 </span>
               </label>
               <select
+                id="signal"
                 value={signalType}
                 onChange={(e) => setSignalType(e.target.value as SignalType)}
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white"
@@ -287,6 +276,7 @@ export default function SimulateurFourierPage() {
               </div>
               <input
                 type="range"
+                aria-label="Rang maximal d'harmonique"
                 min={1}
                 max={25}
                 value={harmonicsCount}
@@ -294,10 +284,10 @@ export default function SimulateurFourierPage() {
                 style={{ "--range-progress": `${(((harmonicsCount - 1) / 24) * 100).toFixed(1)}%` } as React.CSSProperties}
                 className="ats-range-slider"
               />
-              <div className="flex justify-between text-xs font-mono text-slate-400">
-                <span>N = 1 (Fondamental)</span>
-                <span>N = 13</span>
-                <span>N = 25</span>
+              <div className="flex justify-between text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                <span>1 (fondamental)</span>
+                <span>13</span>
+                <span>25</span>
               </div>
             </div>
 
@@ -310,7 +300,7 @@ export default function SimulateurFourierPage() {
                 {fourierData.energyRatioPct.toFixed(2).replace(".", ",")} %
               </span>
               <span className="block text-xs font-mono text-slate-500 mt-0.5">
-                P_N = {fourierData.partialParseval.toFixed(4).replace(".", ",")} /{" "}
+                <MathText text="$P_N$" /> = {fourierData.partialParseval.toFixed(4).replace(".", ",")} /{" "}
                 {fourierData.exactParsevalPower.toFixed(4).replace(".", ",")}
               </span>
             </div>
@@ -319,7 +309,7 @@ export default function SimulateurFourierPage() {
           {/* Oscilloscope SVG : Signal exact vs Somme partielle de Fourier S_N(t) */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
+              <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Activity className="w-4 h-4 text-blue-600" />
                 <span>
                   Signal et somme de Fourier sur <MathText text="$[-\pi, \pi]$" />
@@ -345,7 +335,7 @@ export default function SimulateurFourierPage() {
             <div className="w-full overflow-x-auto">
               <svg
                 viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="w-full max-w-[610px] mx-auto aspect-[610/377] h-auto bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800"
+                className="w-full max-w-[38.125rem] mx-auto aspect-[610/377] h-auto bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800"
               >
                 {/* Axes */}
                 <line
@@ -472,7 +462,7 @@ export default function SimulateurFourierPage() {
 
           {/* Tableau des itérations et vitesse de convergence quadratique */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-xs">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-blue-600" />
               Pas à pas : le nombre de décimales exactes double environ à chaque étape
             </h3>
@@ -481,11 +471,11 @@ export default function SimulateurFourierPage() {
               <table className="w-full text-left border-collapse text-xs font-mono">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                    <th className="py-2 px-3">Itération k</th>
-                    <th className="py-2 px-3">Approximation x_k</th>
-                    <th className="py-2 px-3">f(x_k)</th>
-                    <th className="py-2 px-3">Tangente x_(k+1)</th>
-                    <th className="py-2 px-3">Erreur |x_k - α|</th>
+                    <th className="py-2 px-3">Étape <MathText text="$k$" /></th>
+                    <th className="py-2 px-3"><MathText text="$x_k$" /></th>
+                    <th className="py-2 px-3"><MathText text="$f(x_k)$" /></th>
+                    <th className="py-2 px-3"><MathText text="$x_{k+1}$" /></th>
+                    <th className="py-2 px-3">Erreur <MathText text="$|x_k - \alpha|$" /></th>
                   </tr>
                 </thead>
                 <tbody>

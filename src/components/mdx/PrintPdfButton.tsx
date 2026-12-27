@@ -56,7 +56,7 @@ export default function PrintPdfButton({
   return (
     <button
       onClick={handlePrint}
-      className="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-red-600 transition-colors cursor-pointer shadow-xs"
+      className="no-print inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:border-blue-500 hover:text-blue-700 dark:hover:text-sky-300 transition-colors cursor-pointer"
       title="Générer un polycopié PDF A4 vectoriel propre"
     >
       <Printer className="w-4 h-4" />

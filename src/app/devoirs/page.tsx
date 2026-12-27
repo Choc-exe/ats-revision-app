@@ -27,7 +27,7 @@ export default function HomeworkPage() {
     }),
   }));
   return (
-    <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5">
+    <div className="page-narrow space-y-5">
       <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Devoirs surveillés</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">

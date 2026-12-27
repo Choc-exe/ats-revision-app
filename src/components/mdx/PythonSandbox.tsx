@@ -60,7 +60,7 @@ export default function PythonSandbox({ initialCode }: { initialCode: string }) 
             <Square className="w-3.5 h-3.5" /> Arrêter
           </button>
         ) : (
-          <button type="button" onClick={run} className={`${button} bg-emerald-600 hover:bg-emerald-700 text-white`}>
+          <button type="button" onClick={run} className={`${button} bg-emerald-700 hover:bg-emerald-800 text-white`}>
             <Play className="w-3.5 h-3.5" /> Exécuter
           </button>
         )}
@@ -115,7 +115,7 @@ export default function PythonSandbox({ initialCode }: { initialCode: string }) 
           className="block w-full p-4 bg-slate-950 text-emerald-300 font-mono text-base sm:text-sm leading-relaxed whitespace-pre overflow-x-auto resize-y"
         />
       ) : (
-        <pre className="p-4 overflow-x-auto text-emerald-300 font-mono text-[13px] sm:text-sm leading-relaxed">
+        <pre className="p-4 overflow-x-auto text-emerald-300 font-mono text-[0.8125rem] sm:text-sm leading-relaxed">
           <code>{code}</code>
         </pre>
       )}
@@ -128,7 +128,7 @@ export default function PythonSandbox({ initialCode }: { initialCode: string }) 
           </p>
           {result && (
             <pre
-              className={`font-mono text-[13px] whitespace-pre-wrap break-words ${
+              className={`font-mono text-[0.8125rem] whitespace-pre-wrap break-words ${
                 result.hasError ? "text-red-300" : "text-slate-100"
               }`}
             >

@@ -47,13 +47,19 @@ interface PlotProps {
   hidden?: boolean;
 }
 
-/** Graphique dessiné à la largeur réelle de l'écran : les textes gardent la même taille sur téléphone. */
+/**
+ * Graphique dessiné à la largeur réelle de l'écran : les textes gardent la même taille sur téléphone.
+ * Sur un grand écran, le dessin grandit avec le reste du site.
+ */
 function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, curves, marks = [], band, hidden }: PlotProps) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(560);
   useEffect(() => {
     if (!box.current) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(260, entry.contentRect.width)));
+    const observer = new ResizeObserver(([entry]) => {
+      const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+      setWidth(Math.max(260, entry.contentRect.width / scale));
+    });
     observer.observe(box.current);
     return () => observer.disconnect();
   }, []);
@@ -69,7 +75,13 @@ function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, curves, marks = [
     <figure className={`space-y-1 ${hidden ? "max-lg:hidden" : ""}`}>
       <figcaption className="text-sm font-bold text-slate-900 dark:text-white">{title}</figcaption>
       <div ref={box} className="schema-canvas rounded-xl bg-white border border-slate-200 overflow-hidden">
-        <svg width={width} height={height} role="img" aria-label={title} className="block">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          style={{ height: `${height / 16}rem` }}
+          role="img"
+          aria-label={title}
+          className="block w-full"
+        >
           {band && (
             <rect
               x={left}

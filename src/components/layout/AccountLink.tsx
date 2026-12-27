@@ -29,7 +29,7 @@ export default function AccountLink({ compact }: { compact?: boolean }) {
     >
       <Icon className={`w-4 h-4 shrink-0 ${account?.error ? "text-amber-600" : "text-blue-600 dark:text-sky-400"}`} />
       <span className={`truncate ${account ? "capitalize" : ""}`}>{label}</span>
-      <span className="ml-auto shrink-0 text-[11px] font-medium text-slate-500 dark:text-slate-400">{state}</span>
+      <span className="ml-auto shrink-0 text-[0.6875rem] font-medium text-slate-500 dark:text-slate-400">{state}</span>
     </Link>
   );
 }
