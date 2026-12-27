@@ -40,12 +40,15 @@ const RETRY_AFTER = 4;
 export default function SessionRun({
   blocks,
   practice = false,
+  chosen = false,
   groupOf,
   onEnd,
 }: {
   blocks: SessionBlock[];
   /** Entraînement simple : une question ratée ne revient pas, et « Passer » ne saute que la question. */
   practice?: boolean;
+  /** Chapitres cochés par l'élève : « Passer » ne saute que la question ou la fiche, jamais tout le chapitre. */
+  chosen?: boolean;
   /** Regroupement du bilan, par chapitre si rien n'est donné. */
   groupOf?: (item: QcmBankItem) => string;
   onEnd: (summary: SessionSummary) => void;
@@ -170,6 +173,7 @@ export default function SessionRun({
       if (!item.retry) note(item.item, "skipped");
       if (practice || known.has(chapterKey(subjectId, chapterId))) return next();
     }
+    if (chosen) return next();
     const belongs = ({ item: other }: Entry) => {
       const owner = other.kind === "question" ? other.item : other.kind === "card" ? other.card : other.kind === "read" ? other : null;
       return owner?.subjectId === subjectId && owner?.chapterId === chapterId;

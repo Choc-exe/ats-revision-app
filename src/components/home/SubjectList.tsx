@@ -3,18 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { ATS_CURRICULUM, isInProgram } from "@/lib/curriculum";
+import { ATS_CURRICULUM, isInProgram, SUBJECT_COLUMNS } from "@/lib/curriculum";
 import { EXAMS } from "@/lib/concours";
 import { chapterLevel } from "@/lib/srs-storage";
 import { subjectStyle } from "@/lib/subject-style";
 import { useProgress, type ChapterCount } from "./useProgress";
 import { useProfile } from "./useProfile";
-
-/** Deux colonnes de même hauteur : 19 chapitres chacune. */
-const COLUMNS = [
-  ["physique-chimie", "sii", "francais-philosophie"],
-  ["mathematiques", "informatique", "anglais"],
-];
 
 /** Tout le programme sur deux colonnes, sans titre coupé ni liste à faire défiler. Sur téléphone, chaque matière se déplie. */
 export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) {
@@ -27,9 +21,9 @@ export default function SubjectList({ chapters }: { chapters: ChapterCount[] }) 
     <section aria-label="Matières" className="space-y-3">
       <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Ton programme</h2>
       <div className="flex flex-col gap-3 md:grid md:grid-cols-2 md:gap-4 md:items-start">
-        {COLUMNS.map((column) => (
-          <div key={column[0]} className="contents md:block md:space-y-4">
-        {ATS_CURRICULUM.filter((subject) => column.includes(subject.id)).map((subject) => {
+        {SUBJECT_COLUMNS.map((column) => (
+          <div key={column[0].id} className="contents md:block md:space-y-4">
+        {column.map((subject) => {
           const exam = EXAMS[subject.id];
           const style = subjectStyle(subject.id);
           const levels = subject.chapters.map((chapter) =>

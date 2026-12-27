@@ -29,6 +29,7 @@ npm run build      # vérifie et construit le site
 | Mise en page des PDF (marges, encadrés, sauts de page) | `src/app/globals.css` (« SUR PAPIER »), `src/components/mdx/PrintPdfButton.tsx` |
 | Accueil : séance du jour, frise du concours, programme | `src/components/home/` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
+| Programme de la séance : faire le point, l'agent, chapitres cochés | `src/lib/agent-choice.ts`, `src/components/agent/ProgramChoice.tsx` |
 | Bilan de fin de séance : anneau, barres, animation | `src/components/agent/ResultCharts.tsx` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |

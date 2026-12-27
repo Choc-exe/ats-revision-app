@@ -1,6 +1,7 @@
 import type { FlashcardItem, QcmBankItem, SubjectId } from "@/types/pedagogy";
 import { ATS_CURRICULUM, isInProgram } from "@/lib/curriculum";
 import { getSession, type Session } from "@/lib/concours";
+import { modeOf, type AgentChoice, type ProgramMode } from "@/lib/agent-choice";
 import { getBackground, type Profile } from "@/lib/profile";
 import {
   chapterKey,
@@ -76,10 +77,10 @@ export interface AgentData {
   profile: Profile;
 }
 
-export function chapterStates(data: AgentData, subjects: Set<string>, now = Date.now()): ChapterState[] {
+export function chapterStates(data: AgentData, now = Date.now()): ChapterState[] {
   const session = getSession(data.profile.session, now).year;
   const familiar = getBackground(data.profile)?.familiar ?? [];
-  return ATS_CURRICULUM.filter((subject) => subjects.has(subject.id)).flatMap((subject) =>
+  return ATS_CURRICULUM.flatMap((subject) =>
     subject.chapters.filter((chapter) => isInProgram(subject.id, chapter.id, session)).map((chapter) => {
       const key = chapterKey(subject.id, chapter.id);
       const own = Object.values(data.records).filter((r) => r.subjectId === subject.id && r.chapterId === chapter.id);
@@ -108,18 +109,22 @@ export function chapterStates(data: AgentData, subjects: Set<string>, now = Date
   );
 }
 
+const keyOf = (state: ChapterState) => chapterKey(state.subjectId, state.chapterId);
+/** Vrai tant qu'aucun chapitre n'a été travaillé. */
+export const isBeginner = (states: ChapterState[]) => states.every((state) => !state.started);
+
 /** Prochain chapitre à découvrir dans chaque matière : le second semestre attend février. */
 function nextNewChapters(states: ChapterState[], { later, profile }: AgentData, now: number): ChapterState[] {
   const month = new Date(now).getMonth();
   const secondSemester = month >= 1 && month <= 7;
   const bySubject = new Map<string, ChapterState>();
   const fresh = states.filter(
-    (s) => !s.started && !(now - (later[chapterKey(s.subjectId, s.chapterId)] ?? 0) < LATER_DAYS * DAY)
+    (s) => !s.started && !(now - (later[keyOf(s)] ?? 0) < LATER_DAYS * DAY)
   );
   // Dans un semestre : d'abord ce que le diplôme aborde peu, en dernier ce qui lui est familier.
   const background = getBackground(profile);
   const rank = (s: ChapterState) => {
-    const key = chapterKey(s.subjectId, s.chapterId);
+    const key = keyOf(s);
     return s.semester * 10 + (background?.first.includes(key) ? 0 : background?.familiar.includes(key) ? 2 : 1);
   };
   const ordered = [...fresh].sort((a, b) => rank(a) - rank(b));
@@ -146,7 +151,7 @@ function pickQuestions(state: ChapterState, bank: QcmBankItem[], count: number, 
   const model = own[0];
   // Une question à valeurs aléatoires par chapitre, quand il en existe : on ne peut pas l'apprendre par cœur.
   const random = model
-    ? drawForSelection(new Set([chapterKey(state.subjectId, state.chapterId)]), 1).map(({ question }) => ({ ...model, question }))
+    ? drawForSelection(new Set([keyOf(state)]), 1).map(({ question }) => ({ ...model, question }))
     : [];
   const picked = [...own.slice(0, Math.max(0, count - random.length)), ...random].slice(0, count);
   picked.forEach((item) => avoid.add(item.question.id));
@@ -184,6 +189,23 @@ function pickFocus(candidates: ChapterState[], count: number): ChapterState[] {
   return focus;
 }
 
+/**
+ * Chapitres cochés par l'élève : ils passent tous, même déjà sus ou jamais ouverts.
+ * S'il y en a trop pour le temps choisi, un tirage retient surtout ceux qui en ont besoin.
+ */
+function pickChosen(states: ChapterState[], minutes: number): ChapterState[] {
+  const room = Math.max(2, Math.floor(minutes / 5));
+  const drawn = states.map((state) => ({ state, ticket: Math.random() ** (1 / Math.max(0.01, state.need)) }));
+  const kept = states.length <= room ? drawn : drawn.sort((a, b) => b.ticket - a.ticket).slice(0, room);
+  return kept.map(({ state }) => state).sort((a, b) => b.need - a.need);
+}
+
+/** « Ondes (niveau 40 %), Mécanique du point (nouveau) et 3 autres ». */
+function nameStates(states: ChapterState[]): string {
+  const names = states.map((s) => `${s.title} (${s.started ? `niveau ${s.level}\u00a0%` : "nouveau"})`);
+  return names.length > 4 ? `${names.slice(0, 3).join(", ")} et ${names.length - 3} autres chapitres` : names.join(", ");
+}
+
 const block = (title: string, reason: string, seconds: number, items: SessionItem[]): SessionBlock => ({
   title,
   reason,
@@ -194,12 +216,20 @@ const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? "s" : ""}`;
 
 export function buildSession(
   data: AgentData,
-  options: { minutes: number; subjects: Set<string>; now?: number }
+  options: {
+    minutes: number;
+    /** Seulement ces chapitres. Sans ce choix, l'agent pioche dans tout le programme. */
+    chapters?: string[];
+    now?: number;
+  }
 ): SessionBlock[] {
-  const { minutes, subjects, now = Date.now() } = options;
+  const { minutes, chapters, now = Date.now() } = options;
   const blocks: SessionBlock[] = [];
   const session = getSession(data.profile.session, now).year;
-  const states = chapterStates(data, subjects, now);
+  const chosen = chapters && new Set(chapters);
+  const wanted = (subjectId = "", chapterId = "") =>
+    isInProgram(subjectId, chapterId, session) && (!chosen || chosen.has(chapterKey(subjectId, chapterId)));
+  const states = chapterStates(data, now).filter((state) => wanted(state.subjectId, state.chapterId));
   const avoid = new Set<string>();
   let left = minutes * 60;
 
@@ -209,7 +239,7 @@ export function buildSession(
 
   // 1. Cartes arrivées à échéance, les plus en retard d'abord.
   const due = data.cards
-    .filter((card) => subjects.has(card.subjectId ?? "") && isInProgram(card.subjectId ?? "", card.chapterId ?? "", session) && data.records[card.id] && isDue(data.records[card.id], now))
+    .filter((card) => wanted(card.subjectId, card.chapterId) && data.records[card.id] && isDue(data.records[card.id], now))
     .sort((a, b) => data.records[a.id].dueTimestamp - data.records[b.id].dueTimestamp)
     .slice(0, Math.floor((left * 0.35) / CARD_TIME));
   if (due.length > 0) {
@@ -224,7 +254,7 @@ export function buildSession(
   // 2. Erreurs du carnet, les plus fréquentes d'abord.
   const byId = new Map(data.bank.map((item) => [item.question.id, item]));
   const errors = Object.values(data.mistakes)
-    .filter((record) => subjects.has(record.subjectId) && isInProgram(record.subjectId, record.chapterId, session))
+    .filter((record) => wanted(record.subjectId, record.chapterId))
     .sort((a, b) => b.wrongCount - a.wrongCount || a.lastFailedAt - b.lastFailedAt)
     .flatMap((record): QcmBankItem[] => {
       const question = record.question ?? byId.get(record.questionId)?.question;
@@ -243,14 +273,17 @@ export function buildSession(
     );
   }
 
-  // 3. Deux ou trois matières, un chapitre dans chacune, avec au plus un chapitre nouveau.
-  const focus = pickFocus(
-    [...states.filter((s) => s.started && s.level < 90), ...nextNewChapters(states, data, now)],
-    minutes <= 20 ? 2 : 3
-  );
+  // 3. Les chapitres cochés, ou deux ou trois matières : un chapitre dans chacune, avec au plus un chapitre nouveau.
+  const focus = chosen
+    ? pickChosen(states, minutes)
+    : pickFocus(
+        [...states.filter((s) => s.started && s.level < 90), ...nextNewChapters(states, data, now)],
+        minutes <= 20 ? 2 : 3
+      );
 
-  const fresh = focus.find((state) => !state.started);
-  if (fresh && left >= SHEET_TIME) {
+  // Une fiche à lire par tranche de vingt minutes : le reste du temps va aux questions.
+  for (const fresh of focus.filter((state) => !state.started).slice(0, Math.max(1, Math.floor(minutes / 20)))) {
+    if (left < SHEET_TIME) break;
     const cards = orderCards(
       data.cards.filter((card) => card.subjectId === fresh.subjectId && card.chapterId === fresh.chapterId)
     ).slice(0, 5);
@@ -269,9 +302,9 @@ export function buildSession(
     const share = Math.ceil(count / focus.length);
     const questions = interleave(focus.map((state) => pickQuestions(state, data.bank, share, avoid))).slice(0, count);
     if (questions.length > 0) {
-      const names = focus.map((s) => `${s.title} (${s.started ? `niveau ${s.level}\u00a0%` : "nouveau"})`).join(", ");
+      const mixed = focus.length > 1 ? "Mélangées, comme au concours. " : "";
       blocks.push(
-        block(plural(questions.length, "question"), `Mélangées, comme au concours. ${names}.`, questions.length * QUESTION_TIME,
+        block(plural(questions.length, "question"), `${mixed}${nameStates(focus)}.`, questions.length * QUESTION_TIME,
           questions.map((item) => ({ kind: "question", item })))
       );
     }
@@ -299,8 +332,8 @@ export function buildSession(
 }
 
 /** Première utilisation : une question facile dans douze chapitres du premier semestre, pour situer le niveau. */
-export function buildDiagnostic(data: AgentData, subjects: Set<string>): SessionBlock[] {
-  const states = chapterStates(data, subjects).filter((state) => state.semester === 1);
+export function buildDiagnostic(data: AgentData): SessionBlock[] {
+  const states = chapterStates(data).filter((state) => state.semester === 1);
   const lists = ATS_CURRICULUM.map((subject) => states.filter((state) => state.subjectId === subject.id));
   const questions = interleave(lists)
     .slice(0, 12)
@@ -321,6 +354,13 @@ export function buildDiagnostic(data: AgentData, subjects: Set<string>): Session
       questions.map((item) => ({ kind: "question", item }))
     ),
   ];
+}
+
+/** La séance qui correspond aux réglages de l'élève. */
+export function sessionFor(data: AgentData, choice: AgentChoice): { mode: ProgramMode; blocks: SessionBlock[] } {
+  const mode = modeOf(choice, isBeginner(chapterStates(data)), getSession(data.profile.session).year);
+  const chapters = mode === "chapters" ? choice.chapters : undefined;
+  return { mode, blocks: mode === "check" ? buildDiagnostic(data) : buildSession(data, { minutes: choice.minutes, chapters }) };
 }
 
 /**

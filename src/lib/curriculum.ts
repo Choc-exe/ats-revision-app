@@ -102,6 +102,12 @@ export function getChapterById(subjectId: string, chapterId: string): ChapterMet
   );
 }
 
+/** Le programme sur deux colonnes de même hauteur : 19 chapitres chacune. */
+export const SUBJECT_COLUMNS = [
+  ["physique-chimie", "sii", "francais-philosophie"],
+  ["mathematiques", "informatique", "anglais"],
+].map((ids) => ATS_CURRICULUM.filter((subject) => ids.includes(subject.id)));
+
 /** Faux si le chapitre n'est pas au programme de cette session. */
 export const isInProgram = (subjectId: string, chapterId: string, session: number) =>
   getChapterById(subjectId, chapterId)?.sessions?.includes(session) ?? true;

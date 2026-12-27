@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, Play } from "lucide-react";
 import { getChapterById, getSubjectById, isInProgram } from "@/lib/curriculum";
-import { chapterLevel, isDue } from "@/lib/srs-storage";
-import { DURATIONS, readChoice, saveChoice, type AgentChoice } from "@/lib/agent-choice";
+import { chapterKey, chapterLevel, isDue } from "@/lib/srs-storage";
+import { DURATIONS, modeOf, readChoice, saveChoice, type AgentChoice } from "@/lib/agent-choice";
 import { getLastPage, TAB_NAMES, type LastPage } from "@/lib/last-page";
 import { subjectStyle } from "@/lib/subject-style";
 import { useProgress, type ChapterCount } from "./useProgress";
 import { useProfile } from "./useProfile";
+import ProgramChoice from "@/components/agent/ProgramChoice";
 import Timeline from "./Timeline";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -59,9 +60,9 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const router = useRouter();
   const { ready: progressReady, records, mistakes, results, ds } = useProgress();
   const { ready: profileReady, session } = useProfile();
-  const [choice, setChoice] = useState<AgentChoice | null>(null);
+  const [choice, setChoice] = useState<AgentChoice>({ minutes: 20, chapters: [] });
   const [last, setLast] = useState<LastPage | null>(null);
-  const ready = progressReady && profileReady && choice !== null;
+  const ready = progressReady && profileReady;
 
   useEffect(() => {
     setChoice(readChoice());
@@ -79,6 +80,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const due = Object.values(records).filter((record) => isDue(record)).length;
   const errors = Object.keys(mistakes).length;
   const isNew = ready && started.length === 0 && due === 0 && errors === 0;
+  const mode = modeOf(choice, isNew, session.year);
 
   const school = ready ? daysUntil(session.schoolStart) : 0;
   const written = ready ? daysUntil(session.writtenStart) : 0;
@@ -91,45 +93,48 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           ? ["Jour J", "les écrits ont commencé"]
           : ["Fait", "les écrits sont passés"];
 
-  const start = () => {
-    if (choice) saveChoice(choice);
-    // La séance s'ouvre directement ; la première fois, l'agent demande d'abord le profil et les matières.
-    router.push(isNew ? "/agent" : "/agent?direct");
+  // Enregistré à chaque changement : les chapitres cochés sont encore là à la prochaine visite.
+  const change = (next: AgentChoice) => {
+    setChoice(next);
+    saveChoice(next);
   };
 
   return (
     <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-4">
       <div className="min-w-0 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
-              {isNew ? "Commence par faire le point" : "Ta séance du jour"}
-            </h1>
-            <p className="mt-1.5 text-sm sm:text-base text-white max-w-sm">
-              {isNew
-                ? "Une question simple par chapitre, pour situer ton niveau."
-                : "L'agent choisit tes cartes, tes erreurs et les chapitres à avancer."}
-            </p>
-          </div>
-          <p className="shrink-0 text-right">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-4 sm:gap-x-8 sm:gap-y-3 items-start">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
+            {isNew ? "Ta première séance" : "Ta séance du jour"}
+          </h1>
+          <p className="text-right sm:row-span-2">
             <strong className="block text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">
               {ready ? count : "…"}
             </strong>
             <span className="block mt-1 text-xs sm:text-sm text-white">{ready ? countLabel : "…"}</span>
           </p>
+          <div className="col-span-2 sm:col-span-1">
+            <ProgramChoice
+              choice={choice}
+              onChange={change}
+              beginner={isNew}
+              session={session.year}
+              levels={new Map(started.map((chapter) => [chapterKey(chapter.subjectId, chapter.chapterId), chapter.level]))}
+              tone="blue"
+            />
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          {!isNew && (
+          {mode !== "check" && (
             <div role="group" aria-label="Durée de la séance" className="grid grid-cols-4 gap-1 rounded-xl bg-black/20 p-1">
               {DURATIONS.map((value) => (
                 <button
                   key={value}
                   type="button"
-                  aria-pressed={choice?.minutes === value}
-                  onClick={() => setChoice((current) => current && { ...current, minutes: value })}
+                  aria-pressed={choice.minutes === value}
+                  onClick={() => change({ ...choice, minutes: value })}
                   className={`px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap cursor-pointer ${
-                    choice?.minutes === value ? "bg-[#fff] text-blue-700" : "text-white hover:bg-white/15"
+                    choice.minutes === value ? "bg-[#fff] text-blue-700" : "text-white hover:bg-white/15"
                   }`}
                 >
                   {value} min
@@ -139,7 +144,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           )}
           <button
             type="button"
-            onClick={start}
+            onClick={() => router.push("/agent?direct")}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fff] text-blue-700 hover:bg-blue-50 px-6 py-3 text-base font-extrabold cursor-pointer"
           >
             <Play className="w-5 h-5" /> Commencer

@@ -2,8 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
-import { buildSession, type AgentData, type SessionBlock } from "@/lib/agent";
-import { readChoice } from "@/lib/agent-choice";
+import { sessionFor, type AgentData, type SessionBlock } from "@/lib/agent";
+import { readChoice, type ProgramMode } from "@/lib/agent-choice";
 import {
   getChapterResults,
   getDsRecords,
@@ -19,7 +19,7 @@ import SessionResult from "@/components/agent/SessionResult";
 
 type Step =
   | { name: "setup" }
-  | { name: "run"; blocks: SessionBlock[] }
+  | { name: "run"; mode: ProgramMode; blocks: SessionBlock[] }
   | { name: "result"; summary: SessionSummary };
 
 /** Agent de révision : il choisit le travail, fait passer la séance et retient les résultats. */
@@ -57,15 +57,14 @@ export default function AgentPage() {
     return () => window.removeEventListener(PROGRESS_MERGED, refresh);
   }, [refresh]);
 
-  // Depuis l'accueil, la durée est déjà choisie : la séance s'ouvre sans repasser par les réglages.
+  // Depuis l'accueil, le programme et la durée sont déjà choisis : la séance s'ouvre sans repasser par les réglages.
   const direct = useRef(false);
   useEffect(() => {
     if (!data || direct.current || !new URLSearchParams(window.location.search).has("direct")) return;
     direct.current = true;
     window.history.replaceState(null, "", "/agent");
-    const choice = readChoice();
-    const blocks = buildSession(data, { minutes: choice.minutes, subjects: new Set(choice.subjects) });
-    if (blocks.length > 0) setStep({ name: "run", blocks });
+    const session = sessionFor(data, readChoice());
+    if (session.blocks.length > 0) setStep({ name: "run", ...session });
   }, [data]);
 
   const go = (next: Step) => {
@@ -80,7 +79,7 @@ export default function AgentPage() {
         <header>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Agent de révision</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Dis-lui ton temps. Il choisit quoi réviser selon ton profil, tes résultats, tes oublis et les coefficients.
+            Il choisit quoi réviser selon ton profil, tes résultats, tes oublis et les coefficients. Tu peux aussi cocher tes chapitres.
           </p>
         </header>
       )}
@@ -89,10 +88,11 @@ export default function AgentPage() {
       ) : !data ? (
         <p className="text-sm text-slate-500">Chargement…</p>
       ) : step.name === "setup" ? (
-        <SessionSetup data={data} onStart={(blocks) => go({ name: "run", blocks })} />
+        <SessionSetup data={data} onStart={(mode, blocks) => go({ name: "run", mode, blocks })} />
       ) : step.name === "run" ? (
         <SessionRun
           blocks={step.blocks}
+          chosen={step.mode === "chapters"}
           onEnd={(summary) => go({ name: "result", summary })}
         />
       ) : (
