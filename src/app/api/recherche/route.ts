@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { getFlashcardsData, getMdxContent, getQcmData, getSections, type MdxFile } from "@/lib/content-loader";
 import { createSlugger } from "@/components/mdx/heading-ids";
+import { SCHOOLS } from "@/lib/ecoles";
 import { toPlainText } from "@/lib/plain-text";
 import type { SearchEntry } from "@/types/pedagogy";
 
@@ -24,6 +25,11 @@ export async function GET() {
     { title: "Khôlles", text: "colle oral planche tirage", href: "/kholle" },
     { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },
     { title: "Travailler l'anglais", text: "entraînement qcm cartes grammaire vocabulaire articles mélange", href: "/entrainement-anglais" },
+    {
+      title: "Après la prépa ATS : écoles et autres voies",
+      text: `orientation écoles d'ingénieurs places frais public privé apprentissage vœux université licence ${SCHOOLS.map((school) => school.name).join(" ")}`,
+      href: "/orientation",
+    },
     { title: "Simulateur de Bode", text: "gain phase filtre réponse indicielle asservissement", href: "/simulateur-bode" },
     { title: "Simulateur de Fourier et de Newton", text: "harmoniques spectre gibbs parseval", href: "/simulateur-fourier" },
     { title: "Cartes du jour et erreurs", text: "carnet d'erreurs flashcards révision sauvegarde progression exporter importer", href: "/cartes-du-jour" },

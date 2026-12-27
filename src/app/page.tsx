@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { NOTICE } from "@/lib/concours";
 import { getContentCounts } from "@/lib/content-loader";
+import { SCHOOLS } from "@/lib/ecoles";
 import { KHOLLES } from "@/lib/kholles";
 import Dashboard from "@/components/home/Dashboard";
 import ProfileCard from "@/components/home/ProfileCard";
@@ -10,11 +11,11 @@ import SubjectList from "@/components/home/SubjectList";
 import {
   Activity,
   FileDown,
+  GraduationCap,
   Landmark,
   Layers,
   PenLine,
   Presentation,
-  Timer,
   Waves,
 } from "lucide-react";
 
@@ -38,10 +39,10 @@ const TOOLS = [
     Icon: Presentation,
   },
   {
-    href: "/examen",
-    title: "Test chronométré",
-    text: "QCM au choix ou format concours",
-    Icon: Timer,
+    href: "/orientation",
+    title: "Après la prépa",
+    text: `${SCHOOLS.length} écoles, un test pour choisir`,
+    Icon: GraduationCap,
   },
   {
     href: "/formulaires",

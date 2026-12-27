@@ -17,6 +17,7 @@ const TOOL_PAGES = [
   "/entrainement-anglais",
   "/kholle",
   "/annales",
+  "/orientation",
   "/formulaires",
   "/carnet-erreurs",
   "/cartes-du-jour",

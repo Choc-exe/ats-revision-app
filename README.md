@@ -30,6 +30,8 @@ npm run build      # vérifie et construit le site
 | Accueil : séance du jour, frise du concours, programme | `src/components/home/` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Programme de la séance : faire le point, l'agent, chapitres cochés | `src/lib/agent-choice.ts`, `src/components/agent/ProgramChoice.tsx` |
+| Écoles après l'ATS : places, frais, villes, autres voies | `src/lib/ecoles.ts` |
+| Tri des écoles et questionnaire d'orientation (règles de classement) | `src/lib/orientation.ts`, `src/components/orientation/` |
 | Bilan de fin de séance : anneau, barres, animation | `src/components/agent/ResultCharts.tsx` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |
@@ -80,6 +82,9 @@ Sans réglage, tout le monde est invité et la progression reste dans le navigat
   `sessions: [année du concours]` dans `src/lib/curriculum.ts`. Si le thème est reconduit, ajouter l'année à l'ancien.
 - **À la sortie de la notice** : corriger la session dans `src/lib/concours.ts` (dates, `confirmed: true`),
   vérifier `NOTICE`, `EXAMS` et les coefficients de `src/lib/agent.ts`, puis ajouter la session suivante.
+  Reprendre aussi les places et les frais de chaque école dans `src/lib/ecoles.ts`, et les dates de `WISHES`.
+- **À la sortie du rapport du jury** (automne) : `JURY_REPORT` dans `src/lib/concours.ts`, puis les élèves entrés et les
+  rangs (`last`) dans `src/lib/ecoles.ts`.
 
 ## Outils Claude Code
 

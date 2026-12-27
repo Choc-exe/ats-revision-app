@@ -6,6 +6,22 @@ export const NOTICE = {
   url: "https://www.concoursats.fr/pdfs/ats/NOTICE_ATS_2027.pdf",
 };
 
+/** Dernier rapport du jury : élèves entrés dans chaque école (`src/lib/ecoles.ts`) et bilan de la session. */
+export const JURY_REPORT = {
+  year: 2026,
+  url: "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf",
+  /** Présents à tous les écrits, puis classés dans au moins une école. */
+  present: 965,
+  ranked: 485,
+};
+
+/** Liste de vœux et écoles sur dossier, d'après la notice. */
+export const WISHES = {
+  period: "du 1er mars au 1er juillet 2027 à midi",
+  polytech: "du 13 janvier au 2 avril 2027",
+  registration: "avant le 28 janvier 2027",
+};
+
 export interface Session {
   year: number;
   /** Rentrée des élèves en classe ATS, l'année du concours. */

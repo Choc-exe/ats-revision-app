@@ -333,6 +333,23 @@ html.dark .schema-canvas {
   }
 }
 /* =========================================================
+   QUESTIONNAIRE D'ORIENTATION : la question suivante arrive par la droite
+   ========================================================= */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+}
+.step-in {
+  animation: step-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: none;
+  }
+}
+/* =========================================================
    MODE IMPRESSION / EXPORT PDF A4 — PLEINE LARGEUR & ZÉRO URL
    ========================================================= */
 @media print {
