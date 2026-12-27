@@ -34,6 +34,27 @@ function PythonLine({ line }: { line: string }) {
   );
 }
 
+/**
+ * Programme d'un cours. À l'écran, rien de particulier. Sur papier : mots-clés en gras, commentaires en italique,
+ * et saut de page seulement entre deux blocs séparés par une ligne vide.
+ */
+export function ProgramText({ code }: { code: string }) {
+  return code.split(/\n\n(?=[^\n])/).map((chunk, i, chunks) => (
+    <span key={i} className="code-chunk">
+      {`${chunk}${i < chunks.length - 1 ? "\n\n" : ""}`.split(PYTHON).map((token, j) => {
+        const name = j % 2 === 0 ? "" : token.startsWith("#") ? "code-comment" : KEYWORDS.has(token) ? "code-keyword" : "";
+        return name ? (
+          <span key={j} className={name}>
+            {token}
+          </span>
+        ) : (
+          token
+        );
+      })}
+    </span>
+  ));
+}
+
 /** Console : l'invite de commande est en vert, les erreurs Python en rouge. */
 function ConsoleLine({ line }: { line: string }) {
   const prompt = line.match(/^(>>>|\.\.\.|[A-Z]:\\[^>]*>|\$)(\s?)/);

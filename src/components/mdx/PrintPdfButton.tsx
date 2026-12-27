@@ -5,11 +5,36 @@ import { Printer } from "lucide-react";
 
 interface PrintPdfButtonProps {
   label?: string;
+  /** Rappel imprimé en haut des pages suivantes : matière et chapitre. */
+  running?: string;
+}
+
+/** Les schémas plus bas dans la page ne sont pas encore chargés : on les attend, trois secondes au plus. */
+async function loadFigures() {
+  const images = [...document.querySelectorAll<HTMLImageElement>(".print-article img")];
+  images.forEach((image) => {
+    image.loading = "eager";
+  });
+  await Promise.race([
+    Promise.allSettled(images.map((image) => image.decode())),
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]);
 }
 
 export default function PrintPdfButton({
   label = "Imprimer / Exporter en PDF (A4)",
+  running,
 }: PrintPdfButtonProps) {
+  // Lu par « @page » dans globals.css. JSON.stringify ajoute les guillemets attendus par « content ».
+  useEffect(() => {
+    if (!running) return;
+    const { style } = document.documentElement;
+    style.setProperty("--print-running", JSON.stringify(running));
+    return () => {
+      style.removeProperty("--print-running");
+    };
+  }, [running]);
+
   // Sécurité supplémentaire : intercepte aussi le raccourci clavier Ctrl+P / Cmd+P
   useEffect(() => {
     let wasDark = false;
@@ -36,7 +61,8 @@ export default function PrintPdfButton({
     };
   }, []);
 
-  const handlePrint = () => {
+  const handlePrint = async () => {
+    await loadFigures();
     const htmlEl = document.documentElement;
     const isCurrentlyDark = htmlEl.classList.contains("dark");
 

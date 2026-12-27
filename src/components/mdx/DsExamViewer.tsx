@@ -4,7 +4,8 @@ import type { DsItem } from "@/lib/ds";
 import DsGrader from "./DsGrader";
 import DsToolbar from "./DsToolbar";
 import ScrollHints from "./ScrollHints";
-import { extractText, mdxComponents, mdxOptions } from "./MdxViewer";
+import { extractText } from "./extract-text";
+import { mdxComponents, mdxOptions } from "./MdxViewer";
 
 interface DsExamViewerProps {
   chapter: { subjectId: string; chapterId: string };
@@ -200,7 +201,7 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
       : fallback;
 
   return (
-    <article className="print-article min-w-0 bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm p-4 sm:p-8 md:p-12">
+    <article className="print-article print-exam min-w-0 bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm p-4 sm:p-8 md:p-12">
       <div className="mb-8 border-2 border-slate-800 dark:border-slate-300">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 border-b border-slate-800 dark:border-slate-300 bg-slate-50 dark:bg-slate-800/70 text-xs font-bold text-slate-800 dark:text-slate-200">
           <span>Devoir d&apos;entraînement – {subjectTitle}</span>

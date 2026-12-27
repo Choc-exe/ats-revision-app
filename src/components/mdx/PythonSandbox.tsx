@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, Loader2, Pencil, Play, RotateCcw, Square, Terminal } from "lucide-react";
+import { ProgramText } from "./CodeBlock";
 
 interface Result {
   output: string;
@@ -9,6 +10,9 @@ interface Result {
   timeMs: number;
   figures: string[];
 }
+
+/** Nombre de lignes à partir duquel un programme imprimé peut continuer sur la page suivante. */
+const LONG_PROGRAM = 24;
 
 /** Programme Python modifiable et exécutable dans la page. */
 export default function PythonSandbox({ initialCode }: { initialCode: string }) {
@@ -115,8 +119,12 @@ export default function PythonSandbox({ initialCode }: { initialCode: string }) 
           className="block w-full p-4 bg-slate-950 text-emerald-300 font-mono text-base sm:text-sm leading-relaxed whitespace-pre overflow-x-auto resize-y"
         />
       ) : (
-        <pre className="p-4 overflow-x-auto text-emerald-300 font-mono text-[0.8125rem] sm:text-sm leading-relaxed">
-          <code>{code}</code>
+        <pre
+          className={`${code.split("\n").length >= LONG_PROGRAM ? "print-split " : ""}p-4 overflow-x-auto text-emerald-300 font-mono text-[0.8125rem] sm:text-sm leading-relaxed`}
+        >
+          <code>
+            <ProgramText code={code} />
+          </code>
         </pre>
       )}
 

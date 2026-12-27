@@ -100,10 +100,16 @@ function gluePunctuation(parent: HastNode) {
   }
 }
 
+/** Une formule plus courte que cela reste sur une seule ligne à l'impression (« g = 4π²/a » coupé après « = »). */
+const SHORT_FORMULA = 24;
+
 export function rehypeFormulaLines() {
   const visit = (node: HastNode, display: boolean) => {
     const inside = display || has(node, "katex-display");
     if (inside && has(node, "katex-html")) return splitFormula(node);
+    if (has(node, "katex-html") && textOf(node).length < SHORT_FORMULA) {
+      node.properties = { ...node.properties, className: [...classesOf(node), "formula-short"] };
+    }
     node.children?.forEach((child) => visit(child, inside));
     if (!inside) gluePunctuation(node);
   };

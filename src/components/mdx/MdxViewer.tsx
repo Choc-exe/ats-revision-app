@@ -11,18 +11,21 @@ import PythonSandbox from "./PythonSandbox";
 import PrintPdfButton from "./PrintPdfButton";
 import DsSolution from "./DsSolution";
 import ScrollHints from "./ScrollHints";
+import { extractText } from "./extract-text";
 import { remarkHeadingIds, remarkFrench } from "./heading-ids";
 import { rehypeFormulaLines } from "./formula-lines";
+import { getChapterById, getSubjectById } from "@/lib/curriculum";
+import { subjectInk } from "@/lib/subject-style";
 
 type Props<T> = React.HTMLAttributes<T>;
 
-export function extractText(node: React.ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(extractText).join("");
-  if (React.isValidElement(node)) {
-    return extractText((node.props as { children?: React.ReactNode }).children);
-  }
-  return "";
+/**
+ * Sauts de page à l'impression : un texte qui annonce la suite (« : ») reste avec elle,
+ * et une phrase qui continue une formule (« où γ est… ») reste avec la formule.
+ */
+function printBreaks(children: React.ReactNode): string {
+  const text = extractText(children).trim();
+  return `${/^(?:[a-zà-ÿ]|Avec )/.test(text) ? "keep-previous" : ""} ${text.endsWith(":") ? "keep-next" : ""}`;
 }
 
 /** Mise en forme commune aux cours, fiches, exercices et devoirs. */
@@ -49,7 +52,9 @@ export const mdxComponents = {
   strong: (props: Props<HTMLElement>) => (
     <strong className="font-bold text-slate-900 dark:text-white" {...props} />
   ),
-  p: (props: Props<HTMLParagraphElement>) => <p className="text-slate-700 leading-[1.75] mb-4" {...props} />,
+  p: (props: Props<HTMLParagraphElement>) => (
+    <p className={`text-slate-700 leading-[1.75] mb-4 ${printBreaks(props.children)}`} {...props} />
+  ),
   ul: (props: Props<HTMLUListElement>) => (
     <ul className="list-disc list-outside pl-5 sm:pl-6 space-y-2 mb-5 text-slate-700 leading-[1.75]" {...props} />
   ),
@@ -117,30 +122,41 @@ export const mdxOptions = {
   },
 } as React.ComponentProps<typeof MDXRemote>["options"];
 
-const VARIANTS: Record<Exclude<MdxFile, "ds">, { label: string; pdf: string }> = {
-  course: { label: "Cours complet", pdf: "Cours en PDF" },
-  summary: { label: "Fiche de synthèse", pdf: "Fiche en PDF" },
-  exercices: { label: "Exercices corrigés, du plus simple au niveau concours", pdf: "Exercices en PDF" },
+const VARIANTS: Record<Exclude<MdxFile, "ds">, { label: string; pdf: string; print: string }> = {
+  course: { label: "Cours complet", pdf: "Cours en PDF", print: "Cours" },
+  summary: { label: "Fiche de synthèse", pdf: "Fiche en PDF", print: "Fiche" },
+  exercices: { label: "Exercices corrigés, du plus simple au niveau concours", pdf: "Exercices en PDF", print: "Exercices" },
 };
 
 interface MdxViewerProps {
   source: string;
   variant: Exclude<MdxFile, "ds">;
-  /** Titre imprimé en haut du PDF (à l'écran, il est déjà dans l'en-tête). */
-  title: string;
+  subjectId: string;
+  chapterId: string;
 }
 
-export default function MdxViewer({ source, variant, title }: MdxViewerProps) {
-  const { label, pdf } = VARIANTS[variant];
+export default function MdxViewer({ source, variant, subjectId, chapterId }: MdxViewerProps) {
+  const { label, pdf, print } = VARIANTS[variant];
+  const chapter = getChapterById(subjectId, chapterId);
+  const place = `${getSubjectById(subjectId)?.title}, chapitre ${Number(chapter?.number)}`;
 
   return (
     <article
+      data-print={variant}
+      style={{ "--subject-ink": subjectInk(subjectId) } as React.CSSProperties}
       className="print-article min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-10 text-base sm:text-[1.0625rem]"
     >
-      <h1 className="print-title hidden">{title}</h1>
+      {/* Titre imprimé en haut du PDF : à l'écran, il est déjà dans l'en-tête. */}
+      <div className="print-title hidden">
+        <p className="print-place">
+          <span>{place}</span>
+          <span>{print}</span>
+        </p>
+        <h1>{chapter?.title}</h1>
+      </div>
       <div className="no-print flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
         <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{label}</span>
-        <PrintPdfButton label={pdf} />
+        <PrintPdfButton label={pdf} running={`${place} : ${chapter?.title}`} />
       </div>
       <MDXRemote source={source} components={mdxComponents} options={mdxOptions} />
       <ScrollHints />

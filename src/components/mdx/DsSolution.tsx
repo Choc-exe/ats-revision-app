@@ -28,7 +28,9 @@ export default function DsSolution({
   }, []);
 
   return (
-    <div className="my-5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/30">
+    <div
+      className={`${open ? "" : "no-print "}my-5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/30`}
+    >
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

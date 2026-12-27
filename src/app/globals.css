@@ -790,6 +790,300 @@ html.dark .ds-data-box {
   break-inside: avoid;
   margin-bottom: 0.2rem;
 }
+/* =========================================================
+   COURS, FICHES ET EXERCICES SUR PAPIER
+   Fond blanc partout (moins d'encre) et traits lisibles en noir et blanc. Le cours a en plus des marges à perforer,
+   un rappel du chapitre et des numéros de page (Chrome et Edge depuis fin 2024 ; ignorés ailleurs).
+   ========================================================= */
+@media print {
+  @page cours {
+    margin: 16mm 16mm 15mm !important;
+    @top-left {
+      content: var(--print-running, "");
+      font: 500 8.5pt var(--font-inter), sans-serif;
+      color: #475569;
+    }
+    @bottom-left {
+      content: "Prépa ATS";
+      font: 500 8.5pt var(--font-inter), sans-serif;
+      color: #475569;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font: 600 8.5pt var(--font-inter), sans-serif;
+      color: #334155;
+    }
+  }
+  /* Sans texte en haut, le navigateur peut imprimer la date et l'adresse : un texte vide les remplace. */
+  @page cours:first {
+    margin-top: 13mm !important;
+    @top-left {
+      content: "";
+    }
+  }
+  @page devoir {
+    @top-left {
+      content: "";
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font: 600 8.5pt var(--font-inter), sans-serif;
+      color: #334155;
+    }
+  }
+  .print-article[data-print="course"] {
+    page: cours;
+  }
+  .print-exam {
+    page: devoir;
+  }
+
+  /* ---- Titre du document ---- */
+  .print-article[data-print] .print-title {
+    border-bottom: 1.5pt solid var(--subject-ink) !important;
+    padding-bottom: 6pt !important;
+    margin-bottom: 10pt !important;
+  }
+  .print-article[data-print] .print-place {
+    display: flex !important;
+    justify-content: space-between;
+    margin: 0 0 4pt !important;
+    color: var(--subject-ink) !important;
+    font-size: 9.5pt !important;
+    font-weight: 700;
+    line-height: 1.3 !important;
+  }
+  .print-article[data-print] .print-title h1 {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 17pt !important;
+    line-height: 1.2 !important;
+    text-wrap: balance;
+  }
+
+  /* ---- Titres de partie : barre à la couleur de la matière, pas de trait de séparation ---- */
+  .print-article[data-print] hr {
+    display: none !important;
+  }
+  .print-article[data-print] h2 {
+    line-height: 1.4 !important;
+  }
+  .print-article[data-print] h2 > span:first-child {
+    height: 0.82em !important;
+    margin-top: 0.29em !important;
+    background: var(--subject-ink) !important;
+  }
+
+  /* ---- Encadrés : cadre fin sans fond. Filet épais pour les formules, tirets pour les pièges ----
+     Le cheveu de marge à droite évite que le trait soit rogné par le bord de la zone imprimée. */
+  .print-article[data-print] .print-keep-together {
+    margin: 8pt 1.5px 8pt 0 !important;
+    padding: 6pt 9pt !important;
+    background: #ffffff !important;
+    border: 0.75pt solid #dc2626 !important;
+    border-left-width: 3pt !important;
+    border-radius: 3pt !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .print-article[data-print] .print-keep-together > div:first-child {
+    gap: 6pt !important;
+    margin-bottom: 3pt !important;
+  }
+  .print-article[data-print] .print-keep-together > div:first-child:not(:last-child) {
+    break-after: avoid;
+  }
+  .print-article[data-print] .print-keep-together > div:last-child > *:last-child {
+    margin-bottom: 0 !important;
+  }
+  .print-article[data-print] .print-warning {
+    border: 1pt dashed #b45309 !important;
+  }
+  /* L'icône reste à côté du titre, le texte prend toute la largeur en dessous */
+  .print-article[data-print] .print-warning > div {
+    display: block !important;
+    margin: 0 !important;
+  }
+  .print-article[data-print] .print-warning > div > div:first-child {
+    float: left;
+    margin: 0 6pt 0 0 !important;
+  }
+  .print-article[data-print] .print-warning > div > div:last-child > p {
+    margin: 0 0 2pt !important;
+    color: #92400e !important;
+    font-size: 10.5pt !important;
+  }
+  .print-article[data-print] .print-warning > div > div:last-child > div {
+    clear: left;
+  }
+  .print-article[data-print] .print-warning > div > div:last-child > div > *:last-child {
+    margin-bottom: 0 !important;
+  }
+  .print-article[data-print] blockquote {
+    margin: 7pt 0 !important;
+    padding: 1pt 0 1pt 9pt !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-left: 2pt solid #94a3b8 !important;
+    border-radius: 0 !important;
+  }
+
+  /* ---- Texte : listes serrées, liens discrets, pas de mot seul sur la dernière ligne ---- */
+  .print-article[data-print] :is(p, li, figcaption) {
+    text-wrap: pretty;
+  }
+  .print-article[data-print] li {
+    margin-block: 0 2.5pt !important;
+  }
+  .print-article[data-print] li > :is(p, ul, ol):last-child {
+    margin-bottom: 0 !important;
+  }
+  .print-article[data-print] a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  .print-article[data-print] .formula-short:not(td *) {
+    white-space: nowrap;
+  }
+  .print-article[data-print] .formula-short:not(td *) > wbr {
+    display: none;
+  }
+
+  /* ---- Tableaux : traits fins, en-tête souligné et répété si le tableau continue sur la page suivante ---- */
+  .print-article[data-print] .table-scroll {
+    margin: 7pt 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .print-article[data-print] table {
+    margin: 0 !important;
+  }
+  .print-article[data-print] :is(th, td) {
+    padding: 2.5pt 6pt !important;
+    border: 0 !important;
+    border-bottom: 0.5pt solid #94a3b8 !important;
+    line-height: 1.35 !important;
+  }
+  .print-article[data-print] th {
+    border-bottom: 1pt solid #0f172a !important;
+  }
+  .print-article[data-print] .print-keep-together tbody tr:last-child td {
+    border-bottom: 0 !important;
+  }
+
+  /* ---- Programmes : un filet à gauche, mots-clés en gras, commentaires en italique ---- */
+  .print-article[data-print] div:has(> pre) {
+    margin: 7pt 0 !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .print-article[data-print] pre {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.34 !important;
+  }
+  .print-article[data-print] pre code {
+    background: #ffffff !important;
+    font-weight: 400 !important;
+  }
+  .print-article[data-print] :is(.code-chunk, pre:not(:has(.code-chunk))) {
+    display: block;
+    padding-left: 9pt !important;
+    border-left: 2pt solid #94a3b8 !important;
+    break-inside: avoid;
+  }
+  .code-keyword {
+    font-weight: 700;
+  }
+  .code-comment {
+    color: #475569;
+    font-style: italic;
+  }
+  .print-article[data-print] code.inline-code:not(pre code) {
+    background: #ffffff !important;
+    border: 0.5pt solid #b6c2d1 !important;
+    font-size: 0.88em !important;
+    font-weight: 600 !important;
+  }
+
+  /* ---- Schémas : sans cadre, tous à une taille lisible ---- */
+  .print-article[data-print] figure {
+    margin: 8pt 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .print-article[data-print] figure :is(svg, img) {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 54mm !important;
+    margin: 0 auto !important;
+  }
+  .print-article[data-print] figure [role="img"] > svg {
+    width: 100% !important;
+  }
+  .print-article[data-print] figcaption {
+    margin-top: 3pt !important;
+    color: #334155 !important;
+    font-size: 8.8pt !important;
+  }
+
+  /* ---- Sauts de page : un paragraphe, une puce, une formule ou une ligne de tableau ne sont jamais coupés ---- */
+  .print-article :is(p, tr, .katex-display, li:not(:has(li, figure, p + p))) {
+    break-inside: avoid;
+  }
+  .print-article[data-print] :is(.keep-next, p:has(+ :is(ul, ol, .table-scroll), + div > pre), .code-chunk:first-child:not(:last-child)) {
+    break-after: avoid;
+  }
+  .print-article[data-print] :is(.keep-previous, .katex-display, li > :is(ul, ol) > li:first-child),
+  .print-article[data-print] .code-chunk:last-child:not(:first-child) {
+    break-before: avoid;
+  }
+  /* Seuls les très longs encadrés, programmes et tableaux peuvent être coupés, entre deux blocs */
+  .print-article[data-print] :is(.print-split, div:has(> .print-split), .print-keep-together:has(.print-split)),
+  .print-article[data-print] table:has(tbody > tr:nth-child(10)) {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  /* Pas de feuille vide à la fin : la marge du dernier bloc ne compte pas */
+  :root:root .print-article > :last-child,
+  :root:root .print-article > :last-child > :last-child,
+  :root:root .print-article > :last-child > :last-child > :last-child,
+  :root:root .print-article > :has(+ .no-print:last-child),
+  :root:root .print-article > :has(+ .no-print + .no-print:last-child) {
+    margin-bottom: 0 !important;
+  }
+
+  /* ---- Le cours : texte un peu plus grand, formules bien lisibles ---- */
+  .print-article[data-print="course"] :is(p, li, td, th) {
+    font-size: 10pt !important;
+  }
+  .print-article[data-print="course"] :is(p, ul, ol) {
+    margin-bottom: 5pt !important;
+  }
+  .print-article[data-print="course"] .katex-display {
+    margin: 5pt 0 !important;
+  }
+  .print-article[data-print="course"] h2 {
+    margin: 12pt 0 4pt !important;
+    font-size: 13.5pt !important;
+  }
+  .print-article[data-print="course"] h3 {
+    margin: 10pt 0 3pt !important;
+    font-size: 11pt !important;
+  }
+  .print-article[data-print="course"] .katex {
+    font-size: 1.08em !important;
+  }
+}
+
 @media print {
   /* Marges réduites pour les formulaires seulement */
   @page formulaire {

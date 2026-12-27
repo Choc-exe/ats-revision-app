@@ -12,7 +12,7 @@ export default function WarningBox({
   children,
 }: WarningBoxProps) {
   return (
-    <div className="print-keep-together my-6 rounded-xl border border-amber-300 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/25 p-4 sm:p-5">
+    <div className="print-keep-together print-warning my-6 rounded-xl border border-amber-300 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/25 p-4 sm:p-5">
       <div className="flex items-start gap-3">
         <div className="text-amber-600 shrink-0 mt-0.5">
           <AlertTriangle className="w-5 h-5" />

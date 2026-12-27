@@ -13,4 +13,15 @@ export const SUBJECT_STYLE: Record<SubjectId, { text: string; bar: string }> = {
   anglais: { text: "text-[#45556c] dark:text-slate-300", bar: "bg-slate-600 dark:bg-slate-300" },
 };
 
+/** La même couleur, assez foncée pour rester lisible sur papier, même en noir et blanc. */
+const SUBJECT_INK: Record<SubjectId, string> = {
+  "physique-chimie": "#0e7490",
+  mathematiques: "#6d28d9",
+  sii: "#b45309",
+  informatique: "#15803d",
+  "francais-philosophie": "#be185d",
+  anglais: "#475569",
+};
+export const subjectInk = (id: string) => SUBJECT_INK[id as SubjectId] ?? SUBJECT_INK.anglais;
+
 export const subjectStyle = (id: string) => SUBJECT_STYLE[id as SubjectId] ?? SUBJECT_STYLE.anglais;
