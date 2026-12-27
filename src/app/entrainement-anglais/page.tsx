@@ -61,7 +61,7 @@ export default function EnglishPage() {
           onEnd={(summary) => go({ name: "result", summary })}
         />
       ) : (
-        <SessionResult summary={step.summary} onRestart={() => go({ name: "setup" })} />
+        <SessionResult summary={step.summary} onRestart={() => go({ name: "setup" })} groupTitle="Par partie" />
       )}
     </div>
   );
