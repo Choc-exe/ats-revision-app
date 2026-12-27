@@ -1,5 +1,5 @@
 /**
- * Crée un ou plusieurs comptes : npm run comptes benjamin pablo
+ * Crée un ou plusieurs comptes : npm run comptes alice bob
  * Le mot de passe est tiré au hasard et affiché une seule fois. Rien n'est écrit sur le disque.
  */
 import { randomBytes, randomInt, scryptSync } from "node:crypto";
@@ -17,8 +17,8 @@ const names = process.argv.slice(2).map((name) =>
     .toLowerCase()
 );
 if (names.length === 0 || names.some((name) => !/^[a-z0-9-]+$/.test(name)) || new Set(names).size < names.length) {
-  console.error("Utilisation : npm run comptes benjamin pablo");
-  console.error("Un prénom par compte, tous différents, avec des lettres, des chiffres ou des tirets.");
+  console.error("Utilisation : npm run comptes alice bob");
+  console.error("Un prénom ou un surnom par compte, tous différents, avec des lettres, des chiffres ou des tirets.");
   process.exit(1);
 }
 

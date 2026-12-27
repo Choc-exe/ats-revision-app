@@ -1,8 +1,22 @@
 /*
  * Exécute les programmes Python dans un fil séparé (Web Worker) :
  * une boucle infinie ne bloque plus la page et peut être arrêtée.
+ *
+ * Un élève peut coller un programme écrit par quelqu'un d'autre. Ce programme ne doit atteindre ni son compte,
+ * ni les fichiers du site gardés sur l'appareil :
+ * - le réseau est limité à Pyodide par l'en-tête envoyé avec ce fichier (next.config.ts, même adresse et même version) ;
+ * - ce que le site partage entre ses pages est retiré ci-dessous, avant de démarrer Python.
  */
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
+
+function remove(target, names) {
+  for (let object = target; object && object !== Object.prototype; object = Object.getPrototypeOf(object)) {
+    for (const name of names) delete object[name];
+  }
+}
+remove(self, ["caches", "indexedDB", "BroadcastChannel", "Worker", "SharedWorker"]);
+remove(self.navigator, ["storage", "locks", "serviceWorker"]);
+if (self.caches || self.indexedDB) throw new Error("Le bac à sable n'est pas isolé.");
 
 const RUNNER = String.raw`
 import sys, io, ast, time, math

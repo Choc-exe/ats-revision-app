@@ -31,12 +31,16 @@ export default function PythonSandbox({ initialCode }: { initialCode: string }) 
     setResult(null);
     setStatus("Démarrage de Python (quelques secondes la première fois)…");
     if (!worker.current) worker.current = new Worker("/python-worker.js");
-    worker.current.onmessage = (event) => {
-      if (event.data.type === "status") setStatus(event.data.text);
-      else {
-        setStatus(null);
-        setResult(event.data);
-      }
+    worker.current.onmessage = ({ data }) => {
+      // Le programme peut envoyer lui-même un message : on n'affiche que du texte et des images PNG.
+      if (data?.type === "status") return setStatus(String(data.text));
+      setStatus(null);
+      setResult({
+        output: String(data?.output ?? ""),
+        hasError: Boolean(data?.hasError),
+        timeMs: Number(data?.timeMs) || 0,
+        figures: Array.isArray(data?.figures) ? data.figures.map(String) : [],
+      });
     };
     worker.current.onerror = () => {
       stop();

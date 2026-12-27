@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getChapterById, getSubjectById } from "@/lib/curriculum";
 import { SESSIONS } from "@/lib/concours";
 import { BACKGROUNDS, getBackground, saveProfile, type BackgroundId } from "@/lib/profile";
+import { useAccount } from "./useAccount";
 import { useProfile } from "./useProfile";
 
 function ChapterLinks({ keys, tab }: { keys: string[]; tab: "cours" | "qcm" }) {
@@ -32,6 +33,7 @@ function ChapterLinks({ keys, tab }: { keys: string[]; tab: "cours" | "qcm" }) {
  */
 export default function ProfileCard({ onlyIfMissing = false }: { onlyIfMissing?: boolean }) {
   const { ready, profile, session } = useProfile();
+  const { account } = useAccount();
   const [editing, setEditing] = useState(false);
   const background = getBackground(profile);
   const complete = profile.session === session.year && Boolean(background);
@@ -83,7 +85,8 @@ export default function ProfileCard({ onlyIfMissing = false }: { onlyIfMissing?:
       <div>
         <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Adapte le site à ta situation</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Le compte à rebours et les séances de l&apos;agent en dépendent. Rien ne quitte ton navigateur.
+          Le compte à rebours et les séances de l&apos;agent en dépendent.{" "}
+          {account ? "Ton choix est enregistré avec ton compte." : "Rien ne quitte ton navigateur."}
         </p>
       </div>
       <div className="space-y-2">

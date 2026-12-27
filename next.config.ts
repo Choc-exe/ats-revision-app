@@ -1,9 +1,79 @@
 import type { NextConfig } from "next";
 
+const dev = process.env.NODE_ENV !== "production";
+
+/** Python s'exécute dans la page : même adresse et même version que dans public/python-worker.js. */
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
+
+const csp = (rules: Record<string, string>) => ({
+  key: "Content-Security-Policy",
+  value: Object.entries(rules).map(([name, value]) => `${name} ${value}`).join("; "),
+});
+
+/**
+ * Ce qu'une page a le droit de charger et de contacter : ce site, et rien d'autre.
+ * Une nouvelle adresse externe (image, police, service) doit être ajoutée ici, sinon le navigateur la bloque.
+ * scripts/proteger-pages.mjs ajoute à chaque page l'empreinte de ses propres scripts.
+ */
+const PAGE_RULES = csp({
+  "default-src": "'self'",
+  // Le mode développement de Next.js a besoin de eval et d'une connexion WebSocket.
+  "script-src": `'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src": "'self' 'unsafe-inline'",
+  "img-src": "'self' data:",
+  "connect-src": `'self'${dev ? " ws:" : ""}`,
+  "frame-src": "'none'",
+  "object-src": "'none'",
+  "base-uri": "'none'",
+  "form-action": "'self'",
+  // Aucun autre site ne peut afficher celui-ci dans un cadre pour piéger les clics.
+  "frame-ancestors": "'none'",
+});
+
 const nextConfig: NextConfig = {
   experimental: { optimizePackageImports: ["lucide-react"] },
 
   poweredByHeader: false,
+
+  // Le site n'utilise pas next/image : son service de conversion d'images reste fermé.
+  images: { unoptimized: true },
+
+  async headers() {
+    return [
+      // Une seule règle par fichier : si deux s'appliquaient, le navigateur garderait la plus stricte et bloquerait Python.
+      { source: "/:path((?!python-worker\\.js$|sw\\.js$).*)", headers: [PAGE_RULES] },
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=()" },
+        ],
+      },
+      {
+        // Un programme Python ne peut contacter que le serveur de Pyodide : ni le compte de l'élève, ni un autre site.
+        source: "/python-worker.js",
+        headers: [
+          csp({
+            "default-src": "'none'",
+            "script-src": `${PYODIDE} 'wasm-unsafe-eval'`,
+            "connect-src": PYODIDE,
+          }),
+        ],
+      },
+      {
+        source: "/sw.js",
+        headers: [csp({ "default-src": "'none'", "connect-src": "'self' https://cdn.jsdelivr.net/pyodide/" })],
+      },
+      {
+        source: "/api/compte/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+    ];
+  },
 
   // L'ancien chapitre d'anglais (synthèse et essai) n'existe plus : le concours est un QCM.
   async redirects() {

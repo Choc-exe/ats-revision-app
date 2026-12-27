@@ -66,6 +66,7 @@ export default function ProgressBackup({ onImported }: { onImported: () => void 
 
   const restore = async (file: File) => {
     try {
+      if (file.size > 10_000_000) throw new Error("Ce fichier est trop gros pour être une sauvegarde du site.");
       const { cards, mistakes } = importProgress(await file.text());
       setMessage({ text: `Progression ajoutée : ${cards} cartes et ${mistakes} erreurs.` });
       onImported();

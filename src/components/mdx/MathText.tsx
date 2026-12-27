@@ -18,6 +18,8 @@ function renderFormula(latex: string, display: boolean, key: React.Key) {
     displayMode: display,
     throwOnError: false,
     strict: false,
+    // Une formule venue d'un fichier importé ne peut pas couvrir la page.
+    maxSize: 50,
   });
   return display ? (
     <span key={key} className="math-scroll block my-2" dangerouslySetInnerHTML={{ __html: html }} />

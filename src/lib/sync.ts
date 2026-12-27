@@ -58,6 +58,8 @@ export function onAccountChange(listener: () => void): () => void {
 // ---------------------------------------------------------------- Échanges
 
 const API = "/api/compte/progression";
+/** Le compte affiché ici. Le serveur refuse si le cookie est celui d'un autre : deux progressions ne se mélangent pas. */
+const asAccount = (name: string) => ({ "X-Compte": encodeURIComponent(name) });
 let applying = false;
 
 class SyncError extends Error {}
@@ -78,39 +80,39 @@ async function errorOf(response: Response): Promise<SyncError> {
 }
 
 async function exchange() {
-  const account = getAccount();
-  if (!account) return;
+  let account = getAccount();
+  // Si un autre appareil écrit en même temps, on fusionne et on recommence.
+  for (let turn = 0; account && turn < 5; turn++) {
+    const { version, pending } = account;
+    const headers = asAccount(account.name);
+    // Une seule demande par échange : si la version en ligne a changé, l'envoi est refusé (409) et la rapporte.
+    const response = pending
+      ? await fetch(API, {
+          method: "PUT",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ base: version, data: exportProgress() }),
+        })
+      : await fetch(`${API}?version=${encodeURIComponent(version)}`, { headers, cache: "no-store" });
+    if (response.status === 204) break;
+    if (!response.ok && response.status !== 409) throw await errorOf(response);
+    const online = await response.json();
 
-  // 1. Recevoir ce que les autres appareils ont envoyé.
-  const received = await fetch(`${API}?version=${encodeURIComponent(account.version)}`, { cache: "no-store" });
-  if (received.status !== 204) {
-    if (!received.ok) throw await errorOf(received);
-    const online = await received.json();
-    if (account.version && online.version.startsWith(ERASED)) {
+    if (pending && response.ok) {
+      // Envoyé. Un changement fait pendant l'envoi reste à envoyer.
+      const latest = getAccount()?.pending;
+      update({ version: online.version, pending: latest === pending ? 0 : latest });
+    } else if (version && online.version.startsWith(ERASED)) {
       // Effacée depuis un autre appareil : on ne la renvoie pas, celui-ci repasse en invité avec sa copie.
       await fetch("/api/compte", { method: "DELETE" });
       setAccount(null);
       return;
-    }
-    apply(online.data);
-    // Base vidée ou neuve : cet appareil renvoie sa copie.
-    update({ version: online.version, ...(online.data ? {} : { pending: Date.now() }) });
-  }
-
-  // 2. Envoyer ce qui a changé ici. Si un autre appareil écrit en même temps, on fusionne et on recommence.
-  for (let tries = 0; tries < 4; tries++) {
-    const { version, pending } = getAccount() ?? { version: "", pending: 0 };
-    if (!pending) break;
-    const sent = await fetch(API, { method: "PUT", body: JSON.stringify({ base: version, data: exportProgress() }) });
-    if (sent.status === 409) {
-      const online = await sent.json();
+    } else {
       apply(online.data);
-      update({ version: online.version });
-      continue;
+      // Base vidée ou neuve : cet appareil renvoie sa copie.
+      update({ version: online.version, ...(online.data ? {} : { pending: Date.now() }) });
     }
-    if (!sent.ok) throw await errorOf(sent);
-    // Un changement fait pendant l'envoi reste à envoyer.
-    update({ version: (await sent.json()).version, pending: getAccount()?.pending === pending ? 0 : getAccount()?.pending });
+    account = getAccount();
+    if (!account?.pending) break;
   }
   update({ syncedAt: Date.now(), error: undefined });
 }
@@ -202,14 +204,18 @@ export async function logIn(identifiant: string, motDePasse: string, keepGuest: 
   await syncNow();
 }
 
-/** Ferme le compte sur cet appareil, seulement si tout a été envoyé. L'appareil repasse en invité. */
-export async function logOut(): Promise<void> {
+/**
+ * Ferme le compte sur cet appareil, seulement si tout a été envoyé. L'appareil repasse en invité.
+ * `everywhere` déconnecte aussi tous les autres appareils (téléphone perdu, ordinateur partagé).
+ */
+export async function logOut(everywhere = false): Promise<void> {
   if (getAccount()?.pending && !(await syncNow())) {
     throw new Error(`Une partie de ta progression n'est pas encore envoyée. ${getAccount()?.error ?? "Réessaie."}`);
   }
-  await fetch("/api/compte", { method: "DELETE" }).catch(() => {
+  const response = await fetch(`/api/compte${everywhere ? "?partout=1" : ""}`, { method: "DELETE" }).catch(() => {
     throw new Error("Pas de connexion internet.");
   });
+  if (!response.ok) throw await errorOf(response);
   setAccount(null);
   clearProgress();
   const guest = localStorage.getItem(GUEST_KEY);
@@ -221,7 +227,8 @@ export async function logOut(): Promise<void> {
 
 /** Efface la progression en ligne, puis ferme le compte en gardant la copie de cet appareil. */
 export async function deleteOnline(): Promise<void> {
-  const response = await fetch(API, { method: "DELETE" }).catch(() => {
+  const headers = asAccount(getAccount()?.name ?? "");
+  const response = await fetch(API, { method: "DELETE", headers }).catch(() => {
     throw new Error("Pas de connexion internet.");
   });
   if (!response.ok) throw await errorOf(response);

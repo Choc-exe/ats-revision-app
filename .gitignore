@@ -16,8 +16,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Variables d'environnement locales (si vous en utilisez)
-.env*.local
+# Variables d'environnement : mots de passe et clés, jamais dans le dépôt
+.env*
+.vercel
 
 # Sauvegardes
 /sauvegarde-*.zip
+progression-ats-*.json

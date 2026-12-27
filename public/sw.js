@@ -3,8 +3,10 @@
  * - Pages et données : réseau d'abord, copie enregistrée si le réseau manque.
  * - Fichiers de style, de code et polices : leur nom change à chaque version, la copie suffit.
  */
-const PAGES = "ats-pages-v1";
-const ASSETS = "ats-fichiers-v1";
+// Changer de numéro efface les anciennes copies de tous les appareils.
+const PAGES = "ats-pages-v2";
+const ASSETS = "ats-fichiers-v2";
+const PYTHON = "https://cdn.jsdelivr.net/pyodide/";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
@@ -79,7 +81,7 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET") return;
-  if (url.hostname === "cdn.jsdelivr.net") event.respondWith(assetFirst(request));
+  if (url.href.startsWith(PYTHON)) event.respondWith(assetFirst(request));
   else if (url.origin !== self.location.origin) return;
   // La progression d'un compte ne doit jamais être gardée dans le cache des pages.
   else if (url.pathname.startsWith("/api/compte")) return;

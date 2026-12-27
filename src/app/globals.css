@@ -164,7 +164,7 @@ html.dark .schema-canvas {
 
 /* Une petite formule dans le texte ($PV = nRT$) n'est pas coupée en fin de ligne (une longue, si)... */
 @media (min-width: 640px) {
-  span.katex:not(:has(.katex-html > .base:nth-child(5))) {
+  span.katex:not(:has(.katex-html > .katex-base:nth-child(5))) {
     white-space: nowrap;
   }
 }

@@ -26,6 +26,9 @@ npm run build      # vérifie et construit le site
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |
 | Comptes et synchronisation entre appareils | `src/lib/comptes.ts`, `src/lib/sync.ts`, `src/app/compte/` |
+| Contrôle d'une progression reçue (fichier ou compte) | `src/lib/clean-progress.ts` |
+| Adresses externes autorisées et en-têtes de sécurité | `next.config.ts`, `scripts/proteger-pages.mjs` |
+| Mentions légales, confidentialité et contact affiché | `src/app/mentions-legales/page.tsx`, `src/lib/site.ts` |
 
 Chaque dossier de chapitre contient :
 
@@ -40,14 +43,28 @@ Chaque dossier de chapitre contient :
 
 Sans réglage, tout le monde est invité et la progression reste dans le navigateur. Pour activer des comptes fixes :
 
-1. Dans le projet Vercel, onglet **Storage** : créer une base **Upstash for Redis** (offre gratuite) et la relier au projet.
-2. Sur son PC : `npm run comptes benjamin pablo`. Noter les mots de passe, affichés une seule fois.
+1. Dans le projet Vercel, onglet **Storage** : créer une base **Upstash for Redis** (offre gratuite), région **Frankfurt**
+   (les données restent en Europe, à côté du serveur choisi dans `vercel.json`), et la relier au projet.
+2. Sur son PC : `npm run comptes alice bob`. Noter les mots de passe, affichés une seule fois. Un surnom suffit.
 3. Dans Vercel, **Settings > Environment Variables** : créer `ATS_COMPTES` avec la valeur affichée.
 4. Relancer un déploiement. Le lien « Se connecter » apparaît en bas de la barre latérale.
 
-- Ajouter un compte : `npm run comptes marie`, puis coller le résultat à la fin de `ATS_COMPTES`, après un `;`.
+- Ajouter un compte : `npm run comptes carole`, puis coller le résultat à la fin de `ATS_COMPTES`, après un `;`.
 - Changer un mot de passe : refaire la commande pour ce prénom et remplacer sa partie. Ses appareils sont déconnectés.
+- Supprimer un compte : retirer sa partie de `ATS_COMPTES`, relancer un déploiement, puis effacer la clé
+  `ats:progression:prénom` dans la console d'Upstash (**Data Browser**).
+- Une connexion dure 180 jours. La progression en ligne est effacée un an après la dernière connexion.
+- L'offre gratuite de la base donne 500 000 commandes par mois (compteur dans la console d'Upstash). Au-delà, les
+  comptes ne se synchronisent plus, mais chaque appareil garde sa copie. Si un élève en abuse : retirer son compte.
 - Ne jamais écrire un mot de passe ou la valeur de `ATS_COMPTES` dans le dépôt : il est public.
+
+## Sécurité
+
+- Le navigateur bloque tout ce qui n'est pas autorisé dans `next.config.ts`. Si une image, une police ou un service externe
+  ne s'affiche pas, c'est là qu'il faut ajouter son adresse.
+- Changer de version de Pyodide : même adresse dans `public/python-worker.js` et `next.config.ts`.
+- Une fois par mois, et quand GitHub signale une faille : `npm audit`, `npm audit fix`, puis `npm run build`.
+- Next.js 15 reçoit des correctifs de sécurité jusqu'au 31 janvier 2027. Passer à la version 16 avant cette date.
 
 ## À mettre à jour chaque année
 

@@ -142,6 +142,10 @@ export default function HomePage() {
           >
             notice officielle {NOTICE.year}
           </a>
+          {" · "}
+          <Link href="/mentions-legales" className="underline hover:text-blue-600 dark:hover:text-sky-400">
+            Mentions légales et confidentialité
+          </Link>
         </span>
       </footer>
     </div>

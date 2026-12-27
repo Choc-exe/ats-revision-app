@@ -565,6 +565,9 @@ export default function Sidebar({ accounts }: { accounts: boolean }) {
                   </span>
                 </div>
               </div>
+              <Link href="/mentions-legales" className="block text-[11px] text-slate-500 dark:text-slate-400 hover:underline">
+                Mentions légales et confidentialité
+              </Link>
             </>
           ) : (
             <>

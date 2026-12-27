@@ -17,6 +17,7 @@ import {
   isDue,
   recordQcmMistake,
   recordQcmSuccess,
+  refreshMistake,
   removeMistake,
   SUCCESSES_TO_CLEAR,
   type MistakeRecord,
@@ -180,19 +181,16 @@ export default function DueCardsPage() {
 
   const mistakeList = useMemo(
     () =>
-      Object.values(mistakes).sort(
-        (a, b) => b.wrongCount - a.wrongCount || b.lastFailedAt - a.lastFailedAt
-      ),
-    [mistakes]
+      Object.values(mistakes)
+        // La version du site passe avant celle enregistrée avec l'erreur, qui peut manquer ou dater.
+        .map((record) => refreshMistake(record, bank.get(record.questionId)))
+        .sort((a, b) => b.wrongCount - a.wrongCount || b.lastFailedAt - a.lastFailedAt),
+    [mistakes, bank]
   );
 
   const playableMistakes = useMemo(
-    () =>
-      mistakeList.flatMap((record) => {
-        const source = record.question ?? bank.get(record.questionId)?.question;
-        return source ? [{ record, source }] : [];
-      }),
-    [mistakeList, bank]
+    () => mistakeList.flatMap((record) => (record.question ? [{ record, source: record.question }] : [])),
+    [mistakeList]
   );
 
   if (redo) {

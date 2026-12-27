@@ -14,8 +14,12 @@ de diplômes différents, qui passent le concours en 2027 ou en 2028. Le `README
 - **Rien de réglé pour une seule personne.** Ce qui dépend de l'élève passe par son profil (`src/lib/profile.ts`,
   `useProfile`) ou par sa session (`src/lib/concours.ts`). Ne pas écrire une année de concours en dur ailleurs.
 - **Le moins de données possible.** Par défaut, tout le monde est invité : la progression reste dans le navigateur.
-  Quelques comptes fixes (`src/lib/comptes.ts`) la synchronisent entre appareils (`src/lib/sync.ts`) : un prénom, pas
-  d'e-mail, pas d'inscription. Jamais de mot de passe ni d'empreinte dans le dépôt, qui est public.
+  Quelques comptes fixes (`src/lib/comptes.ts`) la synchronisent entre appareils (`src/lib/sync.ts`) : un prénom ou un
+  surnom, pas d'e-mail, pas d'inscription. Jamais de mot de passe ni d'empreinte dans le dépôt, qui est public.
+  Ce que le serveur enregistre est décrit dans `src/app/mentions-legales/page.tsx` : à mettre à jour en même temps.
+- **Sécurité : certains visiteurs ont de mauvaises intentions.** Une donnée venue d'un fichier ou du compte passe par
+  `src/lib/clean-progress.ts`. Une route qui modifie un compte vérifie `fromThisSite` et la session. Une adresse externe
+  s'ajoute dans `next.config.ts`, sinon le navigateur la bloque. Pas de `dangerouslySetInnerHTML` hors KaTeX.
 - **Toute nouvelle donnée enregistrée** doit passer par `exportProgress`, `importProgress` (fusion) et `PROGRESS_KEYS`.
 - **Ne jamais changer l'`id`** d'une carte ou d'une question publiée : la progression des élèves y est attachée.
 - **Contenu juste avant tout.** Refaire les calculs. Après un changement de fond, faire relire le chapitre par l'agent

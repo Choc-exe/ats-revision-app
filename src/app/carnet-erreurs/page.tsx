@@ -10,6 +10,7 @@ import {
   isDue,
   recordQcmMistake,
   recordQcmSuccess,
+  refreshMistake,
   removeMistake,
   SUCCESSES_TO_CLEAR,
   type MistakeRecord,
@@ -109,7 +110,7 @@ export default function MistakesPage() {
   const [redo, setRedo] = useState<RedoItem[] | null>(null);
   const [open, setOpen] = useState<string | null>(null);
 
-  // Les erreurs enregistrées avant la mise à jour n'ont pas la question complète : on la retrouve ici.
+  // La version du site passe avant celle enregistrée avec l'erreur, qui peut manquer ou dater.
   useEffect(() => {
     fetch("/api/questions")
       .then((response) => response.json())
@@ -118,13 +119,13 @@ export default function MistakesPage() {
   }, []);
 
   const list = useMemo(
-    () => Object.values(mistakes).sort((a, b) => b.wrongCount - a.wrongCount || b.lastFailedAt - a.lastFailedAt),
-    [mistakes]
+    () =>
+      Object.values(mistakes)
+        .map((record) => refreshMistake(record, bank.get(record.questionId)))
+        .sort((a, b) => b.wrongCount - a.wrongCount || b.lastFailedAt - a.lastFailedAt),
+    [mistakes, bank]
   );
-  const playable = list.flatMap((record) => {
-    const source = record.question ?? bank.get(record.questionId)?.question;
-    return source ? [{ record, source }] : [];
-  });
+  const playable = list.flatMap((record) => (record.question ? [{ record, source: record.question }] : []));
   const due = Object.values(records).filter((record) => isDue(record)).length;
 
   return (

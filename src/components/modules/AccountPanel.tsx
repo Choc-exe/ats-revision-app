@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Eye, EyeOff, LogIn, LogOut, RefreshCw, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { Eye, EyeOff, LogIn, LogOut, MonitorSmartphone, RefreshCw, Trash2 } from "lucide-react";
 import { useAccount } from "@/components/home/useAccount";
 import { deleteOnline, logIn, logOut, syncNow, type Account } from "@/lib/sync";
 import { hasProgress } from "@/lib/srs-storage";
@@ -13,6 +14,14 @@ const primary =
   "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 cursor-pointer";
 const secondary =
   "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-blue-500 disabled:opacity-50 cursor-pointer";
+
+function DataLink() {
+  return (
+    <Link href="/mentions-legales#donnees" className="font-semibold text-blue-700 dark:text-sky-300 hover:underline">
+      Ce que le site enregistre
+    </Link>
+  );
+}
 
 export default function AccountPanel() {
   const { ready, account } = useAccount();
@@ -106,7 +115,7 @@ function LoginForm({ account, onDone }: { account: Account | null; onDone: () =>
       </form>
       <p className="text-sm text-slate-600 dark:text-slate-400">
         Pas de compte ? Rien ne change pour toi : tout le site marche en invité et ta progression reste dans ce
-        navigateur. Les comptes sont créés par la personne qui gère le site.
+        navigateur. Les comptes sont créés par la personne qui gère le site. <DataLink />
       </p>
     </>
   );
@@ -156,8 +165,20 @@ function OpenAccount({ account, onAgain }: { account: Account; onAgain: () => vo
               <RefreshCw className={`w-4 h-4 ${busy ? "animate-spin" : ""}`} /> Synchroniser
             </button>
           )}
-          <button type="button" disabled={busy} onClick={() => run(logOut)} className={secondary}>
+          <button type="button" disabled={busy} onClick={() => run(() => logOut())} className={secondary}>
             <LogOut className="w-4 h-4" /> Me déconnecter
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              if (window.confirm("Déconnecter tous tes appareils ? Ta progression reste sur ton compte. Il faudra te reconnecter partout.")) {
+                run(() => logOut(true));
+              }
+            }}
+            className={secondary}
+          >
+            <MonitorSmartphone className="w-4 h-4" /> Déconnecter tous mes appareils
           </button>
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -169,7 +190,8 @@ function OpenAccount({ account, onAgain }: { account: Account; onAgain: () => vo
       <section className={box}>
         <h2 className="text-base font-bold text-slate-900 dark:text-white">Mes données en ligne</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Le compte contient ton prénom, tes cartes, tes erreurs, tes notes et ton profil. Rien d&apos;autre.
+          Le compte contient ton identifiant, tes cartes, tes erreurs, tes notes, tes séances et ton profil. Il est vidé
+          un an après ta dernière connexion. <DataLink />
         </p>
         <button
           type="button"

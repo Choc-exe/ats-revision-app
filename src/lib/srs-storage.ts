@@ -1,4 +1,5 @@
 import type { QcmBankItem, QcmSource } from "@/types/pedagogy";
+import { cleanProgress } from "@/lib/clean-progress";
 import { cleanProfile, clearProfile, getProfile, saveProfile } from "@/lib/profile";
 
 /** Toute la progression est gardée dans le navigateur (localStorage), sous ces clés. */
@@ -249,6 +250,16 @@ export function recordQcmMistake(item: QcmBankItem) {
   write(MISTAKES_KEY, book);
 }
 
+/**
+ * Remet la version du site dans une erreur enregistrée. Sa copie peut dater d'avant une correction,
+ * ou venir d'un fichier importé dont les réponses ont été changées.
+ */
+export function refreshMistake(record: MistakeRecord, item: QcmBankItem | undefined): MistakeRecord {
+  if (!item) return record;
+  const { question } = item;
+  return { ...record, question, questionText: question.question, correctAnswerText: question.options[question.correct] };
+}
+
 /** Bonne réponse à une question du carnet : elle en sort après deux réussites de suite. */
 export function recordQcmSuccess(questionId: string): "removed" | "kept" | "absent" {
   markSeen(questionId);
@@ -344,6 +355,9 @@ export function chapterLevel(
 // ---------------------------------------------------------------- Sauvegarde et fusion
 
 const PROGRESS_KEYS = [SRS_KEY, MISTAKES_KEY, RESULTS_KEY, DS_KEY, SESSIONS_KEY, LATER_KEY, SEEN_KEY, CLEARED_KEY];
+/** Travail en cours et derniers réglages : pas synchronisés, mais la personne suivante ne doit pas les trouver. */
+const LOCAL_KEYS = ["ats-exam-current-v1", "ats-agent-v1", "ats-english-choice-v1"];
+const QCM_SESSION = "ats-qcm-session:";
 
 /** Toute la progression en un seul texte : fichier de sauvegarde ou envoi vers le compte. */
 export function exportProgress(): string {
@@ -368,21 +382,17 @@ export const hasProgress = () => PROGRESS_KEYS.some((key) => Object.keys(read(ke
 /** Vide la progression de cet appareil (déconnexion d'un compte). */
 export function clearProgress() {
   try {
-    for (const key of PROGRESS_KEYS) localStorage.removeItem(key);
+    for (const key of [...PROGRESS_KEYS, ...LOCAL_KEYS]) localStorage.removeItem(key);
+    for (const key of Object.keys(sessionStorage)) if (key.startsWith(QCM_SESSION)) sessionStorage.removeItem(key);
   } catch {
     // Stockage bloqué : il n'y avait rien d'enregistré.
   }
   clearProfile();
 }
 
-const entriesOf = <T>(value: unknown) =>
-  Object.entries((value && typeof value === "object" ? value : {}) as Record<string, T>);
-
 /** Garde la date la plus récente pour chaque clé. */
-function mergeDates(current: Record<string, number>, added: unknown): Record<string, number> {
-  for (const [id, date] of entriesOf<number>(added)) {
-    if (typeof date === "number" && date > (current[id] ?? 0)) current[id] = date;
-  }
+function mergeDates(current: Record<string, number>, added: Record<string, number>): Record<string, number> {
+  for (const [id, date] of Object.entries(added)) current[id] = Math.max(date, current[id] ?? 0);
   return current;
 }
 
@@ -400,44 +410,39 @@ export function importProgress(json: string): { cards: number; mistakes: number 
   if (data?.app !== "prepa-ats" || typeof data.cards !== "object" || typeof data.mistakes !== "object") {
     throw new Error("Ce fichier n'est pas une sauvegarde du site.");
   }
+  // Le fichier a pu être modifié par quelqu'un d'autre : on ne garde que des valeurs contrôlées.
+  const added = cleanProgress(data);
 
   // Cartes : l'enregistrement le plus travaillé ; à égalité, celui qui fait revenir la carte le plus tôt.
   const cards = getSrsRecords();
-  let cardCount = 0;
-  for (const [id, record] of entriesOf<SrsCardRecord>(data.cards)) {
-    if (typeof record?.dueTimestamp !== "number") continue;
+  for (const [id, record] of Object.entries(added.cards)) {
     const own = cards[id];
-    const more = (record.reviews ?? 0) - (own?.reviews ?? 0);
+    const more = record.reviews - (own?.reviews ?? 0);
     if (!own || more > 0 || (more === 0 && record.dueTimestamp < own.dueTimestamp)) cards[id] = record;
-    cardCount++;
   }
 
   // Erreurs : la plus récente ; à égalité, celle qui a le plus de réussites. Une erreur effacée ne revient pas.
-  const cleared = mergeDates(read<number>(CLEARED_KEY), data.cleared);
+  const cleared = mergeDates(read<number>(CLEARED_KEY), added.cleared);
   const mistakes = getMistakesBook();
-  let mistakeCount = 0;
-  for (const [id, record] of entriesOf<MistakeRecord>(data.mistakes)) {
-    if (typeof record?.questionText !== "string" || typeof record.lastFailedAt !== "number") continue;
+  for (const [id, record] of Object.entries(added.mistakes)) {
     const own = mistakes[id];
     const later = record.lastFailedAt - (own?.lastFailedAt ?? 0);
     if (!own || later > 0 || (later === 0 && (record.successes ?? 0) > (own.successes ?? 0))) mistakes[id] = record;
-    mistakeCount++;
   }
   for (const [id, record] of Object.entries(mistakes)) {
     if ((cleared[id] ?? 0) >= record.lastFailedAt) delete mistakes[id];
   }
 
   const results = getChapterResults();
-  for (const [key, result] of entriesOf<ChapterResult>(data.results)) {
-    if (typeof result?.last !== "number" || typeof result.date !== "number") continue;
+  for (const [key, result] of Object.entries(added.results)) {
     const own = results[key];
     const latest = !own || result.date > own.date ? result : own;
-    results[key] = { ...latest, best: Math.max(result.best ?? 0, own?.best ?? 0) };
+    results[key] = { ...latest, best: Math.max(result.best, own?.best ?? 0) };
   }
 
   const ds = getDsRecords();
-  for (const [key, record] of entriesOf<DsRecord>(data.ds)) {
-    if (typeof record?.score === "number" && (!ds[key] || record.date > ds[key].date)) ds[key] = record;
+  for (const [key, record] of Object.entries(added.ds)) {
+    if (!ds[key] || record.date > ds[key].date) ds[key] = record;
   }
 
   // Le profil déjà choisi sur cet appareil est gardé.
@@ -451,13 +456,13 @@ export function importProgress(json: string): { cards: number; mistakes: number 
     write(MISTAKES_KEY, mistakes);
     write(RESULTS_KEY, results);
     write(DS_KEY, ds);
-    write(SESSIONS_KEY, { ...Object.fromEntries(entriesOf(data.sessions)), ...read<SessionRecord>(SESSIONS_KEY) });
-    write(SEEN_KEY, mergeDates(getSeenQuestions(), data.seen ?? data.english));
-    write(LATER_KEY, mergeDates(getLaterChapters(), data.later));
+    write(SESSIONS_KEY, { ...added.sessions, ...read<SessionRecord>(SESSIONS_KEY) });
+    write(SEEN_KEY, mergeDates(getSeenQuestions(), added.seen));
+    write(LATER_KEY, mergeDates(getLaterChapters(), added.later));
     saveProfile({ session: profile.session ?? saved.session, background: profile.background ?? saved.background });
   } finally {
     merging = false;
   }
   window.dispatchEvent(new Event(PROGRESS_MERGED));
-  return { cards: cardCount, mistakes: mistakeCount };
+  return { cards: Object.keys(added.cards).length, mistakes: Object.keys(added.mistakes).length };
 }
