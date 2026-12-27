@@ -37,7 +37,8 @@ function feesText(school: School): string {
     school.grant,
   ]
     .filter(Boolean)
-    .join(" ");
+    .join(" ")
+    .replaceAll(" €", "\u00a0€");
 }
 
 /** « À Calais, étudiant » ; la ville n'est pas répétée si le nom de la formation la donne déjà. */

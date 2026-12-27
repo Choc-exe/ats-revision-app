@@ -4,7 +4,7 @@ import { REGIONS, ZONES, type RegionId, type ZoneId } from "./france-map";
 /** Choix des écoles après l'ATS : filtres, tri et questionnaire. Rien n'est envoyé au serveur. */
 
 export const regionOf = (city: City): RegionId => CITIES[city];
-export const euros = (amount: number) => `${amount.toLocaleString("fr-FR")} €`;
+export const euros = (amount: number) => `${amount.toLocaleString("fr-FR")}\u00a0€`;
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
 export const placesOf = (programs: Program[]) => sum(programs.map((program) => program.places));
@@ -65,7 +65,15 @@ export function matching(school: School, filters: Filters): Program[] {
     if (filters.budget !== null && costOf(school, program, filters.rhythm) > filters.budget) return false;
     if (words.length === 0) return true;
     const text = plain(
-      [school.name, school.owner ?? "", school.about, program.label, ...program.cities, ...program.cities.map((city) => REGIONS[regionOf(city)].name)].join(" ")
+      [
+        school.name,
+        school.owner ?? "",
+        school.about,
+        program.label,
+        ...DOMAINS.filter(({ id }) => program.domains.includes(id)).map(({ label }) => label),
+        ...program.cities,
+        ...program.cities.map((city) => REGIONS[regionOf(city)].name),
+      ].join(" ")
     );
     return words.every((word) => text.includes(word));
   });
@@ -113,8 +121,6 @@ export function sortResults(results: Result[], key: SortKey, reverse: boolean, r
 
 /* ---------- Questionnaire ---------- */
 
-export type Priority = "domaine" | "lieu" | "places" | "prix";
-
 export interface Answers {
   domains: DomainId[];
   /** Attiré par la recherche ou l'enseignement. */
@@ -124,14 +130,13 @@ export interface Answers {
   budget: number | null;
   /** Liste vide : partout en France. */
   zones: ZoneId[] | null;
-  first: Priority | null;
 }
 
-export const NO_ANSWER: Answers = { domains: [], research: false, rhythm: null, budget: null, zones: null, first: null };
+export const NO_ANSWER: Answers = { domains: [], research: false, rhythm: null, budget: null, zones: null };
 export const MAX_DOMAINS = 3;
 export const BUDGETS = [1000, 5000, 0];
 
-export type Question = "domaines" | "rythme" | "budget" | "lieu" | "priorite";
+export type Question = "domaines" | "rythme" | "budget" | "lieu";
 
 /** Un apprenti ne paie pas ses études : la question des frais ne lui est pas posée. */
 export const questionsFor = (answers: Answers): Question[] => [
@@ -139,7 +144,6 @@ export const questionsFor = (answers: Answers): Question[] => [
   "rythme",
   ...(answers.rhythm === "apprenti" ? [] : (["budget"] as const)),
   "lieu",
-  "priorite",
 ];
 
 export function isAnswered(answers: Answers, question: Question): boolean {
@@ -152,20 +156,10 @@ export function isAnswered(answers: Answers, question: Question): boolean {
       return answers.budget !== null;
     case "lieu":
       return answers.zones !== null;
-    case "priorite":
-      return answers.first !== null;
   }
 }
 
 export const isComplete = (answers: Answers) => questionsFor(answers).every((question) => isAnswered(answers, question));
-
-/** Ce qui peut compter le plus : ni le lieu si tout convient, ni le prix pour un apprenti. */
-export const prioritiesFor = (answers: Answers): Priority[] => [
-  "domaine",
-  ...(answers.zones?.length ? (["lieu"] as const) : []),
-  "places",
-  ...(answers.rhythm === "apprenti" ? [] : (["prix"] as const)),
-];
 
 export interface Reason {
   /** Faux : un point à connaître avant de choisir. */
@@ -198,7 +192,7 @@ function domainScore(program: Program, chosen: DomainId[]): number {
   const found = chosen.filter((id) => id !== "generaliste" && program.domains.includes(id)).length;
   if (found === 0) return 0;
   // Dans une école généraliste, le domaine n'est qu'une option parmi d'autres.
-  return (general ? 0.6 : 0.85) + 0.15 * (found / chosen.length);
+  return (general ? 0.35 : 0.6) + 0.4 * (found / chosen.length);
 }
 
 const inZones = (program: Program, zones: ZoneId[]) => program.cities.filter((city) => zones.includes(REGIONS[regionOf(city)].zone));
@@ -257,7 +251,8 @@ function explain(school: School, programs: Program[], answers: Answers): Reason[
   return reasons;
 }
 
-const WEIGHTS: Record<Priority, number> = { domaine: 5, lieu: 3, places: 1.5, prix: 1 };
+/** Poids de chaque critère : d'abord les domaines choisis, puis la région. Les places et le prix départagent. */
+const WEIGHTS = { domain: 8, zone: 5, places: 1.5, price: 1 };
 
 /** Places de ces formations, ou élèves entrés à la dernière session s'ils étaient plus nombreux. */
 function intake(school: School, programs: Program[]): number {
@@ -271,8 +266,6 @@ function intake(school: School, programs: Program[]): number {
  * Le rythme et le budget éliminent ; le domaine, le lieu, les places et le prix classent.
  */
 export function suggest(answers: Answers): Suggestion[] {
-  const weight = { ...WEIGHTS };
-  if (answers.first) weight[answers.first] += 3;
   const wanted = answers.rhythm ?? "tous";
   // Un apprenti ne paie rien ou presque : un ancien choix de budget ne compte plus.
   const budget = wanted === "apprenti" ? null : answers.budget;
@@ -292,9 +285,9 @@ export function suggest(answers: Answers): Suggestion[] {
     const programs = (kept.some(({ near }) => near) ? kept.filter(({ near }) => near) : kept).map(({ program }) => program);
     const cost = Math.min(...programs.map((program) => cheapest(school, program, wanted)));
     const score =
-      Math.max(...kept.map(({ fit, near }) => weight.domaine * fit + weight.lieu * near)) +
-      weight.places * Math.min(1, intake(school, programs) / 25) +
-      weight.prix * (1 - Math.min(1, cost / 10000)) +
+      Math.max(...kept.map(({ fit, near }) => WEIGHTS.domain * fit + WEIGHTS.zone * near)) +
+      WEIGHTS.places * Math.min(1, intake(school, programs) / 25) +
+      WEIGHTS.price * (1 - Math.min(1, cost / 10000)) +
       (school.id === RESEARCH_SCHOOL && answers.research ? 6 : 0);
     return [{ school, programs, score, reasons: explain(school, programs, { ...answers, budget }) }];
   }).sort((a, b) => b.score - a.score || a.school.name.localeCompare(b.school.name, "fr"));
@@ -326,7 +319,6 @@ export function readAnswers(): Answers {
       rhythm: oneOf(saved.rhythm, ["etudiant", "apprenti", "tous"]),
       budget: BUDGETS.includes(saved.budget) ? saved.budget : null,
       zones: Array.isArray(saved.zones) ? ZONES.map(({ id }) => id).filter((id) => saved.zones.includes(id)) : null,
-      first: oneOf(saved.first, ["domaine", "lieu", "places", "prix"]),
     };
   } catch {
     return NO_ANSWER;

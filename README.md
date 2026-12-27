@@ -25,7 +25,7 @@ npm run build      # vérifie et construit le site
 | Couleur de chaque matière | `src/lib/subject-style.ts` |
 | Couleurs du mode clair et du mode sombre | `src/app/globals.css` (« MODE CLAIR ADOUCI », « THÈME SOMBRE ») |
 | Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.chapter-width`, `html`) |
-| Boutons de choix avec la pastille qui glisse | `src/components/layout/Segmented.tsx` |
+| Boutons de choix avec la pastille qui glisse, fenêtres | `src/components/layout/Segmented.tsx`, `Dialog.tsx` |
 | Flèche des listes déroulantes | `src/app/globals.css` (« Listes déroulantes ») |
 | Coupure des grandes formules sur téléphone | `src/components/mdx/formula-lines.ts` |
 | Mise en page des PDF (marges, encadrés, sauts de page) | `src/app/globals.css` (« SUR PAPIER »), `src/components/mdx/PrintPdfButton.tsx` |
@@ -33,7 +33,7 @@ npm run build      # vérifie et construit le site
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Réglages de la séance (programme, chapitres, durée), après le clic sur l'accueil | `src/components/agent/SessionSetup.tsx`, `ProgramChoice.tsx`, `src/lib/agent-choice.ts` |
 | Écoles après l'ATS : places, frais, villes, autres voies | `src/lib/ecoles.ts` |
-| Tri des écoles et questionnaire d'orientation (règles de classement) | `src/lib/orientation.ts`, `src/components/orientation/` |
+| Tri des écoles, et test facultatif pour choisir (règles de classement) | `src/lib/orientation.ts`, `src/components/orientation/` |
 | Bilan de fin de séance : anneau, barres, animation | `src/components/agent/ResultCharts.tsx` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |

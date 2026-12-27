@@ -41,7 +41,7 @@ const TOOLS = [
   {
     href: "/orientation",
     title: "Après la prépa",
-    text: `${SCHOOLS.length} écoles, un test pour choisir`,
+    text: `${SCHOOLS.length} écoles à comparer`,
     Icon: GraduationCap,
   },
   {

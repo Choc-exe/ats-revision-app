@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { getFlashcardsData, getMdxContent, getQcmData, getSections, type MdxFile } from "@/lib/content-loader";
 import { createSlugger } from "@/components/mdx/heading-ids";
-import { SCHOOLS } from "@/lib/ecoles";
+import { DOMAINS, SCHOOLS } from "@/lib/ecoles";
 import { toPlainText } from "@/lib/plain-text";
 import type { SearchEntry } from "@/types/pedagogy";
 
@@ -27,7 +27,7 @@ export async function GET() {
     { title: "Travailler l'anglais", text: "entraînement qcm cartes grammaire vocabulaire articles mélange", href: "/entrainement-anglais" },
     {
       title: "Après la prépa ATS : écoles et autres voies",
-      text: `orientation écoles d'ingénieurs places frais public privé apprentissage vœux université licence ${SCHOOLS.map((school) => school.name).join(" ")}`,
+      text: `orientation écoles d'ingénieurs places frais public privé apprentissage vœux université licence ${[...DOMAINS.map((domain) => domain.label), ...SCHOOLS.map((school) => school.name)].join(" ")}`,
       href: "/orientation",
     },
     { title: "Simulateur de Bode", text: "gain phase filtre réponse indicielle asservissement", href: "/simulateur-bode" },

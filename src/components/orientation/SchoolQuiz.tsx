@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   Bot,
   Building2,
@@ -16,6 +16,7 @@ import {
   Minus,
   Plane,
   RotateCcw,
+  ShieldCheck,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -30,17 +31,16 @@ import {
   MAX_DOMAINS,
   NO_ANSWER,
   otherRoutes,
-  prioritiesFor,
   questionsFor,
   readAnswers,
   saveAnswers,
   suggest,
   type Answers,
-  type Priority,
   type Question,
   type RhythmChoice,
   type Suggestion,
 } from "@/lib/orientation";
+import Dialog from "@/components/layout/Dialog";
 import FranceMap from "./FranceMap";
 import SchoolDetails from "./SchoolDetails";
 
@@ -51,6 +51,7 @@ const ICONS: Record<DomainId, LucideIcon> = {
   mecanique: Cog,
   electronique: CircuitBoard,
   informatique: CodeXml,
+  cybersecurite: ShieldCheck,
   robotique: Bot,
   energie: Zap,
   production: Factory,
@@ -65,7 +66,6 @@ const TITLES: Record<Question, { title: string; help: string }> = {
   rythme: { title: "Étudiant ou apprenti ?", help: "Le diplôme est le même." },
   budget: { title: "Combien peux-tu payer par an ?", help: "Pour un boursier, la plupart des écoles publiques sont gratuites." },
   lieu: { title: "Où veux-tu étudier ?", help: "Une ou plusieurs régions." },
-  priorite: { title: "Qu'est-ce qui compte le plus ?", help: "Ce choix pèse plus que les autres dans le classement." },
 };
 
 const RHYTHMS: { id: RhythmChoice; label: string; detail: string; short: string }[] = [
@@ -80,19 +80,16 @@ const BUDGET_OPTIONS = [
   { value: 0, label: "Plus de 5 000 €", detail: "Les écoles privées aussi, de 8 000 à 12 000 €" },
 ];
 
-const PRIORITIES: Record<Priority, { label: string; detail: string; short: string }> = {
-  domaine: { label: "Le domaine", detail: "Étudier ce que j'aime", short: "Le domaine d'abord" },
-  lieu: { label: "Le lieu", detail: "Rester dans mes régions", short: "Le lieu d'abord" },
-  places: { label: "Le nombre de places", detail: "Avoir plus de chances d'entrer", short: "Les places d'abord" },
-  prix: { label: "Le prix", detail: "Payer le moins possible", short: "Le prix d'abord" },
-};
-
 const zoneRegions = (zone: ZoneId) =>
   Object.values(REGIONS)
     .filter((region) => region.zone === zone && region.name !== "Corse")
     .map((region) => region.name);
 
-/** Une réponse à cocher, sur la carte bleue. */
+/** Une nouvelle question prend le focus : le lecteur d'écran la lit, et la fenêtre remonte jusqu'à elle. */
+const focusOnArrival = (node: HTMLElement | null) => node?.focus();
+
+const textButton = "inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer";
+
 function Choice({ active, onClick, Icon, label, detail, disabled }: { active: boolean; onClick: () => void; Icon?: LucideIcon; label: string; detail?: string; disabled?: boolean }) {
   return (
     <button
@@ -100,15 +97,17 @@ function Choice({ active, onClick, Icon, label, detail, disabled }: { active: bo
       aria-pressed={active}
       disabled={disabled}
       onClick={onClick}
-      className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left enabled:cursor-pointer disabled:opacity-60 ${
-        active ? "border-[#fff] bg-[#fff] text-blue-700" : "border-white/25 bg-black/15 text-white enabled:hover:bg-black/30"
+      className={`flex items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left transition-colors enabled:cursor-pointer disabled:opacity-50 ${
+        active
+          ? "border-blue-600 dark:border-sky-400 bg-blue-50/60 dark:bg-sky-950/40"
+          : "border-slate-200 dark:border-slate-700 enabled:hover:border-blue-500 dark:enabled:hover:border-sky-400"
       }`}
     >
       {/* Sur un très petit téléphone, l'icône prendrait la place du texte. */}
-      {Icon && <Icon className="hidden min-[390px]:block w-5 h-5 shrink-0" />}
+      {Icon && <Icon className={`hidden min-[390px]:block w-5 h-5 shrink-0 ${active ? "text-blue-600 dark:text-sky-400" : "text-slate-500 dark:text-slate-400"}`} />}
       <span className="min-w-0 flex-1">
-        <span className="block text-sm sm:text-[0.9375rem] font-bold leading-snug">{label}</span>
-        {detail && <span className="block text-[0.8125rem] leading-snug">{detail}</span>}
+        <span className="block text-sm font-bold leading-snug">{label}</span>
+        {detail && <span className="block text-xs text-slate-600 dark:text-slate-400">{detail}</span>}
       </span>
     </button>
   );
@@ -123,9 +122,9 @@ function ResultRow({ suggestion, rank }: { suggestion: Suggestion; rank: number 
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="w-full grid grid-cols-[2rem_minmax(0,1fr)_auto] md:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1.7fr)_1.25rem] gap-x-2 sm:gap-x-4 gap-y-2 items-start px-4 sm:px-6 py-4 text-left cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60"
+        className="w-full grid grid-cols-[1.5rem_minmax(0,1fr)_auto] md:grid-cols-[1.5rem_minmax(0,1fr)_minmax(0,1.7fr)_1.25rem] gap-x-2 sm:gap-x-4 gap-y-2 items-start px-4 sm:px-6 py-3.5 text-left cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60"
       >
-        <span className="text-2xl font-extrabold leading-none tabular-nums text-blue-600 dark:text-sky-400">{rank}</span>
+        <span className="text-lg font-extrabold leading-snug tabular-nums text-blue-600 dark:text-sky-400">{rank}</span>
         <span className="min-w-0">
           <span className="block text-base font-extrabold leading-snug text-slate-900 dark:text-white">{school.name}</span>
           <span className="block text-sm text-slate-600 dark:text-slate-400">École {school.isPublic ? "publique" : "privée"}</span>
@@ -148,7 +147,7 @@ function ResultRow({ suggestion, rank }: { suggestion: Suggestion; rank: number 
         <ChevronDown aria-hidden="true" className={`row-start-1 col-start-3 md:col-start-4 w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="px-4 sm:px-6 md:pl-[5rem] pt-2 pb-6">
+        <div className="px-4 sm:px-6 md:pl-16 pt-2 pb-6">
           <SchoolDetails school={school} programs={programs} />
         </div>
       )}
@@ -156,46 +155,27 @@ function ResultRow({ suggestion, rank }: { suggestion: Suggestion; rank: number 
   );
 }
 
-/** Questionnaire : cinq questions au plus, puis les écoles classées, avec les raisons de chaque choix. */
-export default function SchoolQuiz() {
-  const [answers, setAnswers] = useState<Answers>(NO_ANSWER);
+/** Quatre questions au plus, puis les écoles classées, avec les raisons de chaque choix. */
+function QuizDialog({ onClose }: { onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [answers, setAnswers] = useState<Answers>(readAnswers);
   const [question, setQuestion] = useState<Question>("domaines");
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(() => isComplete(answers));
   // Une seule réponse à changer depuis le résultat : on y revient aussitôt.
   const [editing, setEditing] = useState(false);
   const [shown, setShown] = useState(PAGE);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const moved = useRef(false);
-
-  useEffect(() => {
-    const saved = readAnswers();
-    setAnswers(saved);
-    setDone(isComplete(saved));
-  }, []);
-
-  // Le lecteur d'écran lit la nouvelle question ; rien ne bouge à l'ouverture de la page.
-  useEffect(() => {
-    if (!moved.current) return;
-    heading.current?.focus({ preventScroll: true });
-    // Le haut de la carte revient à l'écran s'il était passé au-dessus.
-    const card = heading.current?.closest("section");
-    if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
-  }, [question, done]);
 
   const suggestions = useMemo(() => (done ? suggest(answers) : []), [answers, done]);
   const questions = questionsFor(answers);
   const index = questions.indexOf(question);
+  const zones = answers.zones ?? [];
 
   /** Passe à la suite avec ces réponses : question suivante, ou résultat. */
   const advance = (next: Answers) => {
-    moved.current = true;
+    setAnswers(next);
+    saveAnswers(next);
     const list = questionsFor(next);
-    // Une priorité qui n'a plus de sens est à choisir de nouveau.
-    const clean = next.first && !prioritiesFor(next).includes(next.first) ? { ...next, first: null } : next;
-    setAnswers(clean);
-    saveAnswers(clean);
-    const missing = list.find((item) => !isAnswered(clean, item));
-    const following = editing ? missing : list[list.indexOf(question) + 1];
+    const following = editing ? list.find((item) => !isAnswered(next, item)) : list[list.indexOf(question) + 1];
     if (following) setQuestion(following);
     else {
       setDone(true);
@@ -205,14 +185,12 @@ export default function SchoolQuiz() {
   };
 
   const edit = (target: Question) => {
-    moved.current = true;
     setQuestion(target);
     setEditing(true);
     setDone(false);
   };
 
   const restart = () => {
-    moved.current = true;
     setAnswers(NO_ANSWER);
     saveAnswers(NO_ANSWER);
     setQuestion("domaines");
@@ -224,7 +202,6 @@ export default function SchoolQuiz() {
     const kept = answers.domains.includes(id) ? answers.domains.filter((item) => item !== id) : [...answers.domains, id];
     if (kept.length <= MAX_DOMAINS) setAnswers({ ...answers, domains: kept });
   };
-  const zones = answers.zones ?? [];
   const toggleZone = (id: ZoneId) => setAnswers({ ...answers, zones: zones.includes(id) ? zones.filter((item) => item !== id) : [...zones, id] });
 
   if (done) {
@@ -235,95 +212,111 @@ export default function SchoolQuiz() {
         ? []
         : ([["budget", BUDGET_OPTIONS.find(({ value }) => value === answers.budget)!.label]] as [Question, string][])),
       ["lieu", zones.length === 0 ? "Partout en France" : ZONES.filter(({ id }) => zones.includes(id)).map(({ label }) => label).join(", ")],
-      ["priorite", PRIORITIES[answers.first!].short],
     ];
-    const routes = otherRoutes(answers);
+    const next = Math.min(PAGE, suggestions.length - shown);
     return (
-      <section aria-labelledby="titre-test" className="scroll-mt-[4.25rem] lg:scroll-mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
-        <div className="p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-            <h2 id="titre-test" ref={heading} tabIndex={-1} className="no-ring text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Les écoles qui te vont le mieux
-            </h2>
-            <button type="button" onClick={restart} className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
-              <RotateCcw className="w-4 h-4" /> Refaire le test
-            </button>
-          </div>
-          <ul className="flex flex-wrap gap-2">
-            {recap.map(([target, text]) => (
-              <li key={target}>
-                <button
-                  type="button"
-                  onClick={() => edit(target)}
-                  title="Changer cette réponse"
-                  className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500 dark:hover:border-sky-400 cursor-pointer"
-                >
-                  {text}
-                </button>
-              </li>
-            ))}
-          </ul>
+      <Dialog dialog={dialog} title="Quelle école te va le mieux ?" onClose={onClose} className="max-w-4xl" bodyClassName="pt-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+          <h3 ref={focusOnArrival} tabIndex={-1} className="no-ring text-base font-bold">
+            D&apos;après tes réponses
+          </h3>
+          <button type="button" onClick={restart} className={textButton}>
+            <RotateCcw className="w-4 h-4" /> Refaire le test
+          </button>
         </div>
+        <ul className="mt-2 mb-5 flex flex-wrap gap-2">
+          {recap.map(([target, text]) => (
+            <li key={target}>
+              <button
+                type="button"
+                onClick={() => edit(target)}
+                title="Changer cette réponse"
+                className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-left text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500 dark:hover:border-sky-400 cursor-pointer"
+              >
+                {text}
+              </button>
+            </li>
+          ))}
+        </ul>
 
-        <ol>
+        <ol className="-mx-4 sm:-mx-6">
           {suggestions.slice(0, shown).map((suggestion, position) => (
             <ResultRow key={suggestion.school.id} suggestion={suggestion} rank={position + 1} />
           ))}
         </ol>
-        {shown < suggestions.length && (
-          <button
-            type="button"
-            onClick={() => setShown(shown + PAGE)}
-            className="w-full border-t border-slate-200 dark:border-slate-800 p-4 text-sm font-bold text-blue-700 dark:text-sky-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
-          >
-            Voir {Math.min(PAGE, suggestions.length - shown) > 1 ? `${Math.min(PAGE, suggestions.length - shown)} écoles` : "une école"} de plus
-          </button>
-        )}
-
-        <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 sm:p-6 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-          <h3 className="font-bold text-slate-900 dark:text-white">Regarde aussi, sans passer par le classement du concours</h3>
-          <ul className="space-y-1.5">
-            {routes.map(({ id, title, text }) => (
-              <li key={id}>
-                <a href={`#voie-${id}`} className="font-bold text-blue-700 dark:text-sky-300 hover:underline">
-                  {title}
-                </a>
-                {" : "}
-                {text.charAt(0).toLowerCase() + text.slice(1)}
-              </li>
-            ))}
-          </ul>
+        <div className="-mx-4 sm:-mx-6 border-t border-slate-200 dark:border-slate-800">
+          {next > 0 && (
+            <button
+              type="button"
+              onClick={() => setShown(shown + PAGE)}
+              className="w-full border-b border-slate-200 dark:border-slate-800 p-4 text-sm font-bold text-blue-700 dark:text-sky-300 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer"
+            >
+              Voir {next > 1 ? `${next} écoles` : "une école"} de plus
+            </button>
+          )}
+          <div className="px-4 sm:px-6 py-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+            <h3 className="font-bold text-slate-900 dark:text-white">Regarde aussi, sans passer par le classement du concours</h3>
+            <ul className="space-y-1.5">
+              {otherRoutes(answers).map(({ id, title, text }) => (
+                <li key={id}>
+                  {/* La fenêtre se ferme, et la page descend jusqu'à cette voie. */}
+                  <a href={`#voie-${id}`} onClick={() => dialog.current?.close()} className="font-bold text-blue-700 dark:text-sky-300 hover:underline">
+                    {title}
+                  </a>
+                  {" : "}
+                  {text.charAt(0).toLowerCase() + text.slice(1)}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </section>
+      </Dialog>
     );
   }
 
-  const several = question === "domaines" || question === "lieu";
   const { title, help } = TITLES[question];
+  const answered = isAnswered(answers, question);
   return (
-    <section aria-labelledby="titre-test" className="scroll-mt-[4.25rem] lg:scroll-mt-4 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col gap-5 sm:min-h-[25rem]">
-      <div className="flex items-center justify-between gap-4 text-sm font-semibold">
-        <p>Quelle école te va le mieux ?</p>
-        <p className="flex items-center gap-3 tabular-nums">
-          <span aria-hidden="true" className="hidden sm:flex gap-1">
-            {questions.map((item, position) => (
-              <span key={item} className={`h-1.5 w-7 rounded-full ${position <= index ? "bg-[#fff]" : "bg-white/30"}`} />
-            ))}
-          </span>
-          Question {index + 1} sur {questions.length}
-        </p>
-      </div>
-
-      <div key={question} className="step-in flex-1 space-y-5">
+    <Dialog
+      dialog={dialog}
+      title="Quelle école te va le mieux ?"
+      help={`Question ${index + 1} sur ${questions.length}`}
+      onClose={onClose}
+      className="max-w-4xl"
+      bodyClassName="py-5 sm:min-h-[23rem]"
+      footer={
+        <>
+          {index > 0 && !editing ? (
+            <button type="button" onClick={() => setQuestion(questions[index - 1])} className="rounded-xl px-4 py-3 -ml-4 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+              Retour
+            </button>
+          ) : (
+            <p className="text-xs text-slate-600 dark:text-slate-400">Tes réponses restent dans ton navigateur.</p>
+          )}
+          {/* Un choix unique fait avancer tout seul : le bouton ne sert qu'à garder une réponse déjà donnée. */}
+          {(question === "domaines" || question === "lieu" || answered) && (
+            <button
+              type="button"
+              disabled={!answered}
+              onClick={() => advance(answers)}
+              className="shrink-0 px-6 py-3 rounded-xl text-sm font-bold bg-blue-600 text-white enabled:hover:bg-blue-700 enabled:cursor-pointer disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-400"
+            >
+              {editing ? "Voir le résultat" : "Suivant"}
+            </button>
+          )}
+        </>
+      }
+    >
+      <div key={question} className="step-in space-y-4">
         <div>
-          <h2 id="titre-test" ref={heading} tabIndex={-1} className="no-ring text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
+          <h3 ref={focusOnArrival} tabIndex={-1} className="no-ring text-base font-bold">
             {title}
-          </h2>
-          <p className="mt-1 text-sm sm:text-base">{help}</p>
+          </h3>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{help}</p>
         </div>
 
         {question === "domaines" && (
-          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-2.5">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-2.5">
             {DOMAINS.map(({ id, label }) => {
               const active = answers.domains.includes(id);
               return (
@@ -358,7 +351,7 @@ export default function SchoolQuiz() {
         )}
 
         {question === "lieu" && (
-          <div className="sm:grid sm:grid-cols-[minmax(0,1fr)_13rem] lg:grid-cols-[minmax(0,1fr)_15rem] sm:gap-8 items-start">
+          <div className="sm:grid sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-8 items-start">
             <div className="grid md:grid-cols-2 gap-2.5">
               <Choice label="Partout en France" active={answers.zones !== null && zones.length === 0} onClick={() => setAnswers({ ...answers, zones: [] })} />
               {ZONES.map(({ id, label }) => (
@@ -373,50 +366,30 @@ export default function SchoolQuiz() {
             </div>
             <FranceMap
               className="hidden sm:block w-full"
-              color={(id) => (zones.includes(REGIONS[id].zone) || (answers.zones !== null && zones.length === 0) ? "fill-[#fff]" : "fill-black/20")}
+              color={(id) =>
+                zones.includes(REGIONS[id].zone) || (answers.zones !== null && zones.length === 0) ? "fill-blue-600 dark:fill-sky-500" : "fill-slate-200 dark:fill-slate-700"
+              }
               selected={() => false}
-              outline={{ idle: "stroke-blue-600 dark:stroke-blue-900 [stroke-width:2]", selected: "" }}
+              outline={{ idle: "stroke-white dark:stroke-slate-900 [stroke-width:2]", selected: "" }}
               title={(id) => REGIONS[id].name}
               onSelect={(id) => toggleZone(REGIONS[id].zone)}
             />
           </div>
         )}
-
-        {question === "priorite" && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            {prioritiesFor(answers).map((id) => (
-              <Choice key={id} label={PRIORITIES[id].label} detail={PRIORITIES[id].detail} active={answers.first === id} onClick={() => advance({ ...answers, first: id })} />
-            ))}
-          </div>
-        )}
       </div>
+    </Dialog>
+  );
+}
 
-      <div className="flex items-center justify-between gap-4">
-        {index > 0 && !editing ? (
-          <button
-            type="button"
-            onClick={() => {
-              moved.current = true;
-              setQuestion(questions[index - 1]);
-            }}
-            className="rounded-xl px-4 py-3 -ml-4 text-sm font-bold hover:bg-white/15 cursor-pointer"
-          >
-            Retour
-          </button>
-        ) : (
-          <p className="text-sm">{index === 0 && !editing && "Une minute, et tes réponses restent dans ton navigateur."}</p>
-        )}
-        {several && (
-          <button
-            type="button"
-            disabled={!isAnswered(answers, question)}
-            onClick={() => advance(answers)}
-            className="rounded-xl bg-[#fff] text-blue-700 px-6 py-3 text-base font-extrabold enabled:hover:bg-blue-50 enabled:cursor-pointer disabled:opacity-60"
-          >
-            {editing ? "Voir le résultat" : "Suivant"}
-          </button>
-        )}
-      </div>
-    </section>
+/** Test facultatif : un simple lien à côté de la liste des écoles, qui ouvre une fenêtre. */
+export default function SchoolQuiz() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className={textButton}>
+        <Compass className="w-4 h-4" /> Tu hésites ? Fais le test
+      </button>
+      {open && <QuizDialog onClose={() => setOpen(false)} />}
+    </>
   );
 }

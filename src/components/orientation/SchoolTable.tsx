@@ -2,7 +2,7 @@
 
 import React, { useId, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, Search } from "lucide-react";
-import { DOMAINS } from "@/lib/ecoles";
+import { DOMAINS, type DomainId } from "@/lib/ecoles";
 import { REGION_IDS, REGIONS, type RegionId } from "@/lib/france-map";
 import {
   capital,
@@ -23,6 +23,7 @@ import {
 import Segmented from "@/components/layout/Segmented";
 import FranceMap from "./FranceMap";
 import SchoolDetails from "./SchoolDetails";
+import SchoolQuiz from "./SchoolQuiz";
 
 /** Lignes affichées avant « Afficher les autres écoles ». */
 const FIRST_ROWS = 12;
@@ -92,11 +93,14 @@ export default function SchoolTable() {
 
   return (
     <section id="ecoles" aria-labelledby="titre-ecoles" className="space-y-4 scroll-mt-20 lg:scroll-mt-6">
-      <div>
-        <h2 id="titre-ecoles" className="text-lg font-extrabold text-slate-900 dark:text-white">
-          Toutes les écoles du concours
-        </h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">Filtre, trie, puis ouvre une ligne pour voir les formations.</p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+        <div>
+          <h2 id="titre-ecoles" className="text-lg font-extrabold text-slate-900 dark:text-white">
+            Toutes les écoles du concours
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Filtre, trie, puis ouvre une ligne pour voir les formations.</p>
+        </div>
+        <SchoolQuiz />
       </div>
 
       <div className="grid xl:grid-cols-[18.5rem_minmax(0,1fr)] gap-4 items-start">
@@ -225,7 +229,7 @@ export default function SchoolTable() {
                         key={key}
                         scope="col"
                         aria-sort={active ? (rising ? "ascending" : "descending") : undefined}
-                        className={`px-4 py-2 font-semibold ${right ? "text-right" : ""}`}
+                        className={`px-3 first:pl-4 py-2 font-semibold ${right ? "text-right" : ""}`}
                       >
                         <button
                           type="button"
@@ -242,7 +246,7 @@ export default function SchoolTable() {
                     return key === "statut"
                       ? [
                           head,
-                          <th key="domaines" scope="col" className="hidden lg:table-cell px-4 py-2 font-semibold">
+                          <th key="domaines" scope="col" className="hidden lg:table-cell px-3 first:pl-4 py-2 font-semibold">
                             Domaines
                           </th>,
                         ]
@@ -260,9 +264,11 @@ export default function SchoolTable() {
                   const cities = citiesOf(programs);
                   const total = placesOf(school.programs);
                   const shown = placesOf(programs);
-                  const domains = DOMAINS.map(({ id }) => id).filter((id) => programs.some((program) => program.domains.includes(id)));
-                  // La généraliste passe en premier ; au-delà de trois domaines, la fiche donne la suite.
-                  const names = domains.includes("generaliste") ? ["generaliste" as const, ...domains.filter((id) => id !== "generaliste")] : domains;
+                  // « Généraliste » passe devant, puis le domaine filtré. Au-delà de quatre domaines, la fiche donne la suite.
+                  const ahead = (id: DomainId) => (id === "generaliste" ? 2 : id === filters.domain ? 1 : 0);
+                  const names = DOMAINS.map(({ id }) => id)
+                    .filter((id) => programs.some((program) => program.domains.includes(id)))
+                    .sort((a, b) => ahead(b) - ahead(a));
                   const text = names.length > 4 ? `${names.slice(0, 3).map(domainName).join(", ")}…` : listOf(names.map(domainName));
                   return (
                     <React.Fragment key={school.id}>
@@ -272,7 +278,7 @@ export default function SchoolTable() {
                           isOpen ? "bg-slate-50 dark:bg-slate-800/60" : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
                         }`}
                       >
-                        <td className="px-4 py-3">
+                        <td className="px-3 first:pl-4 py-3">
                           <button
                             type="button"
                             aria-expanded={isOpen}
@@ -287,9 +293,9 @@ export default function SchoolTable() {
                           </span>
                           <span className="block lg:hidden text-slate-600 dark:text-slate-400">{capital(text)}</span>
                         </td>
-                        <td className="hidden md:table-cell px-4 py-3 text-slate-700 dark:text-slate-300">{school.isPublic ? "Publique" : "Privée"}</td>
-                        <td className="hidden lg:table-cell px-4 py-3 text-slate-700 dark:text-slate-300">{capital(text)}</td>
-                        <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
+                        <td className="hidden md:table-cell px-3 first:pl-4 py-3 text-slate-700 dark:text-slate-300">{school.isPublic ? "Publique" : "Privée"}</td>
+                        <td className="hidden lg:table-cell px-3 first:pl-4 py-3 text-slate-700 dark:text-slate-300">{capital(text)}</td>
+                        <td className="px-3 first:pl-4 py-3 text-right tabular-nums whitespace-nowrap">
                           <span className="block text-[0.9375rem] font-bold text-slate-900 dark:text-white">
                             {shown}
                             <span className="md:hidden font-normal text-sm"> place{shown > 1 ? "s" : ""}</span>
@@ -297,7 +303,7 @@ export default function SchoolTable() {
                           {shown < total && <span className="block text-xs text-slate-600 dark:text-slate-400">sur {total}</span>}
                           <span className="block md:hidden text-slate-600 dark:text-slate-400">{feesLabel(result, filters)}</span>
                         </td>
-                        <td className="hidden md:table-cell px-4 py-3 text-right tabular-nums text-slate-900 dark:text-white">{feesLabel(result, filters)}</td>
+                        <td className="hidden md:table-cell px-3 first:pl-4 py-3 text-right tabular-nums text-slate-900 dark:text-white">{feesLabel(result, filters)}</td>
                         <td className="py-3 pr-3">
                           <ChevronDown aria-hidden="true" className={`w-4 h-4 mt-0.5 text-slate-500 dark:text-slate-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                         </td>

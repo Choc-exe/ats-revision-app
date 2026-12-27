@@ -8,6 +8,8 @@ import type { RegionId } from "./france-map";
  * - Élèves entrés et rang du dernier : rapport du jury (`JURY_REPORT`), partie 2.1.
  * - Sites, et frais marqués `toConfirm` : base de l'ATS Newton, octobre 2026.
  * - École publique ou privée : notice, site de l'école, liste des écoles privées d'intérêt général.
+ * - Cybersécurité : notice, complétée par les sites des écoles et par Onisep (CentraleSupélec, IG2I, ENSEIRB-Matméca, ESEO,
+ *   Polytech Dijon et Nancy).
  *
  * Chaque année, à la sortie de la notice : reprendre les places et les frais, école par école.
  */
@@ -17,6 +19,7 @@ export const DOMAINS = [
   { id: "mecanique", label: "Mécanique", short: "mécanique" },
   { id: "electronique", label: "Électronique, systèmes embarqués", short: "électronique" },
   { id: "informatique", label: "Informatique, réseaux, IA", short: "informatique" },
+  { id: "cybersecurite", label: "Cybersécurité", short: "cybersécurité" },
   { id: "robotique", label: "Robotique, automatique", short: "robotique" },
   { id: "energie", label: "Énergie, électricité", short: "énergie" },
   { id: "production", label: "Production, logistique", short: "production" },
@@ -130,7 +133,7 @@ const OWN_ORAL = "Oral propre à l'école";
 const FREE = "Gratuit pour les boursiers.";
 const NON_PROFIT = "association ou fondation à but non lucratif";
 
-const polytech = (slug: string, name: string, about: string, programs: Program[]): School => ({
+const polytech = (slug: string, name: string, about: string, programs: Program[], note = ""): School => ({
   id: `polytech-${slug}`,
   name: `Polytech ${name}`,
   isPublic: true,
@@ -138,7 +141,7 @@ const polytech = (slug: string, name: string, about: string, programs: Program[]
   programs,
   fees: 630,
   grant: FREE,
-  note: "D'autres spécialités et l'apprentissage se demandent sur dossier.",
+  note: `${note && `${note} `}D'autres spécialités et l'apprentissage se demandent sur dossier.`,
   url: `https://www.polytech-reseau.org/polytech-${slug}/`,
 });
 
@@ -180,13 +183,14 @@ export const SCHOOLS: School[] = [
         label: "IG2I : informatique et informatique industrielle",
         places: 5,
         cities: ["Lens"],
-        domains: ["informatique"],
+        domains: ["informatique", "cybersecurite"],
         rhythms: ["etudiant"],
         last: { entered: 1, rank: 34 },
       },
     ],
     fees: 2572,
     grant: FREE,
+    note: "À l'IG2I, l'IA et la cybersécurité font partie des cours communs.",
     url: "https://ecole.centralelille.fr/",
   },
   {
@@ -281,13 +285,14 @@ export const SCHOOLS: School[] = [
         label: "Ingénieur généraliste, campus de Rennes",
         places: 7,
         cities: ["Rennes"],
-        domains: ["generaliste"],
+        domains: ["generaliste", "cybersecurite"],
         rhythms: ["apprenti"],
         last: { entered: 4, rank: 7 },
       },
     ],
     fees: 0,
     feesLabel: "gratuit",
+    note: "La cybersécurité est une spécialisation possible en dernière année, à Rennes.",
     url: "https://www.centralesupelec.fr/",
   },
   {
@@ -362,7 +367,7 @@ export const SCHOOLS: School[] = [
         label: "Ingénieur généraliste",
         places: 10,
         cities: ["La Rochelle"],
-        domains: ["generaliste", "mecanique", "robotique", "energie", "production", "informatique", "construction"],
+        domains: ["generaliste", "mecanique", "robotique", "energie", "production", "informatique", "cybersecurite", "construction"],
         rhythms: ["etudiant", "apprenti"],
         last: { entered: 13, rank: 123 },
       },
@@ -396,6 +401,7 @@ export const SCHOOLS: School[] = [
       },
     ],
     fees: 630,
+    note: "Sa spécialité cybersécurité, à Amiens, ne fait pas partie des places du concours.",
     url: "https://eijv.u-picardie.fr/",
   },
   {
@@ -503,13 +509,13 @@ export const SCHOOLS: School[] = [
     about: "Une école du numérique, avec une place dans chacune de ses quatre filières.",
     programs: [
       { label: "Électronique", places: 1, cities: ["Bordeaux"], domains: ["electronique"], rhythms: ["etudiant"] },
-      { label: "Informatique", places: 1, cities: ["Bordeaux"], domains: ["informatique"], rhythms: ["etudiant"] },
+      { label: "Informatique", places: 1, cities: ["Bordeaux"], domains: ["informatique", "cybersecurite"], rhythms: ["etudiant"] },
       { label: "Mathématique et mécanique", places: 1, cities: ["Bordeaux"], domains: ["mecanique"], rhythms: ["etudiant"] },
       { label: "Télécommunications", places: 1, cities: ["Bordeaux"], domains: ["informatique", "electronique"], rhythms: ["etudiant"] },
     ],
     fees: 630,
     grant: FREE,
-    note: "Deux filières en alternance recrutent à part.",
+    note: "La filière informatique propose la cybersécurité en dernière année. Deux filières en alternance recrutent à part.",
     url: "https://enseirb-matmeca.bordeaux-inp.fr/",
   },
   {
@@ -666,27 +672,28 @@ export const SCHOOLS: School[] = [
         label: "Campus d'Angers",
         places: 10,
         cities: ["Angers"],
-        domains: ["informatique", "electronique", "energie"],
+        domains: ["informatique", "cybersecurite", "electronique", "energie"],
         rhythms: ["etudiant", "apprenti"],
       },
       {
         label: "Campus de Dijon",
         places: 10,
         cities: ["Dijon"],
-        domains: ["informatique", "electronique", "energie"],
+        domains: ["informatique", "cybersecurite", "electronique", "energie"],
         rhythms: ["etudiant", "apprenti"],
       },
       {
         label: "Campus de Paris-Vélizy",
         places: 10,
         cities: ["Vélizy"],
-        domains: ["informatique", "electronique", "energie"],
+        domains: ["informatique", "cybersecurite", "electronique", "energie"],
         rhythms: ["etudiant", "apprenti"],
       },
     ],
     last: [{ label: "les trois campus", entered: 6, rank: 36 }],
     fees: 9390,
     oral: OWN_ORAL,
+    note: "Une des options porte sur le cloud, les systèmes et la sécurité.",
     url: "https://eseo.fr/",
   },
   {
@@ -721,7 +728,7 @@ export const SCHOOLS: School[] = [
         label: "Cycle ingénieur",
         places: 20,
         cities: ["Ivry-sur-Seine", "Laval"],
-        domains: ["informatique", "electronique"],
+        domains: ["informatique", "cybersecurite", "electronique"],
         rhythms: ["etudiant"],
         last: { entered: 0 },
       },
@@ -737,13 +744,13 @@ export const SCHOOLS: School[] = [
     name: "ESIEE Paris",
     isPublic: true,
     owner: "université Gustave Eiffel",
-    about: "Une année commune, puis neuf filières : informatique, IA, systèmes embarqués, industrie, énergie ou santé.",
+    about: "Une année commune, puis neuf filières : informatique, cybersécurité, IA, systèmes embarqués, industrie, énergie ou santé.",
     programs: [
       {
         label: "Ingénieur généraliste",
         places: 10,
         cities: ["Noisy-le-Grand"],
-        domains: ["generaliste", "informatique", "electronique", "production", "energie"],
+        domains: ["generaliste", "informatique", "cybersecurite", "electronique", "production", "energie"],
         rhythms: ["etudiant"],
         last: { entered: 4, rank: 68 },
       },
@@ -764,7 +771,7 @@ export const SCHOOLS: School[] = [
         label: "Ingénieur généraliste",
         places: 15,
         cities: ["Rouen", "Poitiers"],
-        domains: ["generaliste", "electronique", "informatique", "robotique", "energie", "transports", "production"],
+        domains: ["generaliste", "electronique", "informatique", "cybersecurite", "robotique", "energie", "transports", "production"],
         rhythms: ["etudiant", "mixte"],
         last: { entered: 8, rank: 89 },
       },
@@ -882,7 +889,7 @@ export const SCHOOLS: School[] = [
     name: "Icam Strasbourg-Europe",
     isPublic: false,
     owner: NON_PROFIT,
-    about: "Une formation généraliste, et une autre en apprentissage sur l'industrie connectée.",
+    about: "Une formation généraliste, et une autre en apprentissage : industrie connectée, IA et cybersécurité.",
     programs: [
       {
         label: "Ingénieur généraliste",
@@ -896,7 +903,7 @@ export const SCHOOLS: School[] = [
         label: "Systèmes numériques industriels",
         places: 10,
         cities: ["Strasbourg"],
-        domains: ["informatique", "robotique", "production"],
+        domains: ["informatique", "cybersecurite", "robotique", "production"],
         rhythms: ["apprenti"],
         last: { entered: 1, rank: 5 },
       },
@@ -1034,7 +1041,7 @@ export const SCHOOLS: School[] = [
       label: "Informatique et réseaux",
       places: 2,
       cities: ["Dijon"],
-      domains: ["informatique"],
+      domains: ["informatique", "cybersecurite"],
       rhythms: ["etudiant"],
       last: { entered: 1, rank: 201 },
     },
@@ -1054,7 +1061,7 @@ export const SCHOOLS: School[] = [
       rhythms: ["etudiant"],
       last: { entered: 0 },
     },
-  ]),
+  ], "En informatique, une option porte sur la sécurité des réseaux."),
   polytech("grenoble", "Grenoble", "La gestion des risques et l'électronique embarquée.", [
     {
       label: "Gestion des risques, qualité et sécurité",
@@ -1128,7 +1135,7 @@ export const SCHOOLS: School[] = [
       label: "Informatique, automatique, robotique, réseaux",
       places: 1,
       cities: ["Nancy"],
-      domains: ["informatique", "robotique"],
+      domains: ["informatique", "cybersecurite", "robotique"],
       rhythms: ["etudiant"],
       last: { entered: 1, rank: 56 },
     },
@@ -1140,7 +1147,7 @@ export const SCHOOLS: School[] = [
       rhythms: ["etudiant"],
       last: { entered: 1, rank: 197 },
     },
-  ]),
+  ], "En informatique, un parcours couvre les réseaux et la cybersécurité."),
   polytech("nantes", "Nantes", "L'électronique à Nantes, le génie électrique à Saint-Nazaire.", [
     {
       label: "Électronique et technologies numériques",
@@ -1285,7 +1292,7 @@ export const SCHOOLS: School[] = [
         label: "Ingénieur à dominante numérique",
         places: 4,
         cities: ["Palaiseau"],
-        domains: ["informatique", "electronique"],
+        domains: ["informatique", "cybersecurite", "electronique"],
         rhythms: ["mixte"],
         last: { entered: 2, rank: 9 },
       },

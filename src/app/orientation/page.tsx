@@ -4,12 +4,11 @@ import { ExternalLink } from "lucide-react";
 import { JURY_REPORT, NOTICE, WISHES } from "@/lib/concours";
 import { ROUTES, SCHOOLS, type Route } from "@/lib/ecoles";
 import { placesOf } from "@/lib/orientation";
-import SchoolQuiz from "@/components/orientation/SchoolQuiz";
 import SchoolTable from "@/components/orientation/SchoolTable";
 
 export const metadata: Metadata = {
   title: "Après la prépa ATS",
-  description: "Les écoles du concours ATS : places, frais, villes, public ou privé, apprentissage, et un test pour trouver celle qui te va.",
+  description: "Les écoles du concours ATS à comparer : places, frais, villes, domaines, public ou privé, apprentissage. Et les autres voies, sur dossier.",
 };
 
 const GROUPS: { id: Route["group"]; title: string }[] = [
@@ -45,7 +44,7 @@ export default function OrientationPage() {
     <div className="page-wide space-y-8">
       <header>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Après la prépa ATS</h1>
-        <p className="mt-1 max-w-[44rem] text-slate-600 dark:text-slate-400">
+        <p className="mt-1 max-w-[52rem] text-pretty text-slate-600 dark:text-slate-400">
           {SCHOOLS.length} écoles recrutent sur le concours en {NOTICE.year}, pour {places} places.{" "}
           <a href="#autres-voies" className={link}>
             D&apos;autres voies
@@ -53,8 +52,6 @@ export default function OrientationPage() {
           passent par un dossier.
         </p>
       </header>
-
-      <SchoolQuiz />
 
       <SchoolTable />
 
