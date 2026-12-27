@@ -1061,6 +1061,28 @@ html.dark .ds-data-box {
     margin-bottom: 0 !important;
   }
 
+  /* ---- Devoirs : en-tête et titres de partie moins hauts, pour ne pas finir sur une feuille presque vide ---- */
+  .print-exam > div:first-child {
+    margin-bottom: 12pt !important;
+  }
+  .print-exam > div:first-child > div:last-child {
+    padding-block: 9pt !important;
+  }
+  .print-exam h2 {
+    margin: 0 !important;
+  }
+  .print-exam > div:first-child p {
+    margin: 3pt 0 0 !important;
+  }
+  .print-exam > div:has(> h2) {
+    margin: 16pt 0 7pt !important;
+    padding: 0 0 4pt !important;
+    break-after: avoid;
+  }
+  .print-exam > p:has(+ :is(ol, ul)) {
+    break-after: avoid;
+  }
+
   /* ---- Le cours : texte un peu plus grand, formules bien lisibles ---- */
   .print-article[data-print="course"] :is(p, li, td, th) {
     font-size: 10pt !important;
