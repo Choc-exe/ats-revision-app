@@ -10,7 +10,9 @@ import SchemaPlaceholder from "./SchemaPlaceholder";
 import PythonSandbox from "./PythonSandbox";
 import PrintPdfButton from "./PrintPdfButton";
 import DsSolution from "./DsSolution";
+import ScrollHints from "./ScrollHints";
 import { remarkHeadingIds, remarkFrench } from "./heading-ids";
+import { rehypeFormulaLines } from "./formula-lines";
 
 type Props<T> = React.HTMLAttributes<T>;
 
@@ -47,12 +49,12 @@ export const mdxComponents = {
   strong: (props: Props<HTMLElement>) => (
     <strong className="font-bold text-slate-900 dark:text-white" {...props} />
   ),
-  p: (props: Props<HTMLParagraphElement>) => <p className="text-slate-700 leading-7 mb-4" {...props} />,
+  p: (props: Props<HTMLParagraphElement>) => <p className="text-slate-700 leading-[1.75] mb-4" {...props} />,
   ul: (props: Props<HTMLUListElement>) => (
-    <ul className="list-disc list-outside pl-5 sm:pl-6 space-y-2 mb-5 text-slate-700 leading-7" {...props} />
+    <ul className="list-disc list-outside pl-5 sm:pl-6 space-y-2 mb-5 text-slate-700 leading-[1.75]" {...props} />
   ),
   ol: (props: Props<HTMLOListElement>) => (
-    <ol className="list-decimal list-outside pl-5 sm:pl-6 space-y-2 mb-5 text-slate-700 leading-7" {...props} />
+    <ol className="list-decimal list-outside pl-5 sm:pl-6 space-y-2 mb-5 text-slate-700 leading-[1.75]" {...props} />
   ),
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a className="font-semibold text-blue-700 dark:text-sky-300 underline underline-offset-2" {...props} />
@@ -80,13 +82,13 @@ export const mdxComponents = {
   },
   code: (props: Props<HTMLElement>) => (
     <code
-      className="inline-code font-mono text-[13px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-semibold break-words"
+      className="inline-code font-mono text-[0.8125rem] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-semibold break-words"
       {...props}
     />
   ),
 
   table: (props: React.TableHTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+    <div className="table-scroll my-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
       <table className="w-full border-collapse text-left text-xs sm:text-sm" {...props} />
     </div>
   ),
@@ -111,7 +113,7 @@ export const mdxComponents = {
 export const mdxOptions = {
   mdxOptions: {
     remarkPlugins: [remarkGfm, remarkMath, remarkFrench, remarkHeadingIds],
-    rehypePlugins: [[rehypeKatex, { strict: false }]],
+    rehypePlugins: [[rehypeKatex, { strict: false }], rehypeFormulaLines],
   },
 } as React.ComponentProps<typeof MDXRemote>["options"];
 
@@ -133,9 +135,7 @@ export default function MdxViewer({ source, variant, title }: MdxViewerProps) {
 
   return (
     <article
-      className={`print-article min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 md:p-10 ${
-        variant === "summary" ? "border-t-4 border-t-blue-600" : ""
-      }`}
+      className="print-article min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-10 text-base sm:text-[1.0625rem]"
     >
       <h1 className="print-title hidden">{title}</h1>
       <div className="no-print flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
@@ -143,6 +143,7 @@ export default function MdxViewer({ source, variant, title }: MdxViewerProps) {
         <PrintPdfButton label={pdf} />
       </div>
       <MDXRemote source={source} components={mdxComponents} options={mdxOptions} />
+      <ScrollHints />
     </article>
   );
 }

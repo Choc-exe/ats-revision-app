@@ -3,6 +3,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import type { DsItem } from "@/lib/ds";
 import DsGrader from "./DsGrader";
 import DsToolbar from "./DsToolbar";
+import ScrollHints from "./ScrollHints";
 import { extractText, mdxComponents, mdxOptions } from "./MdxViewer";
 
 interface DsExamViewerProps {
@@ -127,7 +128,7 @@ const dsComponents = {
     const { content, points } = splitTrailingPoints(props.children);
     return (
       <div className="mt-10 mb-5 pt-2 border-b-2 border-slate-800 dark:border-slate-300 pb-2 flex items-baseline justify-between gap-4">
-        <h2 className="font-serif text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900 dark:text-white">
+        <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
           {content}
         </h2>
         {points && (
@@ -141,7 +142,7 @@ const dsComponents = {
 
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
-      className="text-sm font-bold text-slate-900 dark:text-slate-100 mt-5 mb-2 uppercase tracking-wide"
+      className="text-base font-bold text-slate-900 dark:text-slate-100 mt-5 mb-2"
       {...props}
     />
   ),
@@ -155,7 +156,7 @@ const dsComponents = {
 
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
     <p
-      className="text-[15px] text-slate-800 dark:text-slate-200 leading-7 mb-3.5"
+      className="text-base text-slate-800 dark:text-slate-200 leading-7 mb-3.5"
       {...props}
     />
   ),
@@ -163,14 +164,14 @@ const dsComponents = {
   // Listes numérotées de questions d'épreuve
   ol: (props: React.OlHTMLAttributes<HTMLOListElement>) => (
     <ol
-      className="list-decimal list-outside pl-6 space-y-3.5 my-4 text-[15px] text-slate-800 dark:text-slate-200 marker:font-bold marker:text-slate-900 dark:marker:text-slate-100"
+      className="list-decimal list-outside pl-6 space-y-3.5 my-4 text-base text-slate-800 dark:text-slate-200 marker:font-bold marker:text-slate-900 dark:marker:text-slate-100"
       {...props}
     />
   ),
 
   ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
-      className="list-disc list-outside pl-5 space-y-2 my-3 text-[15px] text-slate-800 dark:text-slate-200"
+      className="list-disc list-outside pl-5 space-y-2 my-3 text-base text-slate-800 dark:text-slate-200"
       {...props}
     />
   ),
@@ -182,14 +183,11 @@ const dsComponents = {
     }
     return (
       <li className="leading-7 pl-1">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0 flex-1 [&>p:last-child]:mb-0">
-            {cleanedChildren}
-          </div>
-          <span className="no-break shrink-0 mt-1 font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-2 py-0.5 rounded-sm tabular-nums">
-            {points}
-          </span>
-        </div>
+        {/* Le barème flotte à droite : l'énoncé garde toute la largeur sous la première ligne. */}
+        <span className="no-break float-right ms-3 mt-1 text-xs font-semibold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-2 py-0.5 leading-snug rounded-sm tabular-nums">
+          {points}
+        </span>
+        <div className="min-w-0 [&>p:last-child]:mb-0">{cleanedChildren}</div>
       </li>
     );
   },
@@ -225,6 +223,7 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
 
       <DsToolbar minutes={minutes} />
       <MDXRemote source={source} components={dsComponents} options={mdxOptions} />
+      <ScrollHints />
       <DsGrader {...chapter} scale={scale} subjectTitle={subjectTitle} title={text("title", "Devoir surveillé")} />
     </article>
   );

@@ -29,7 +29,7 @@ Une matrice est dite **échelonnée en lignes** (schéma « en escalier ») si l
 * **Rang d'un système** : Le rang $r$ d'un système linéaire est égal au **nombre de pivots** obtenus après échelonnement ($r \le \min(n, p)$).
 * **Inconnues principales et secondaires** : Les $r$ inconnues correspondant aux colonnes des pivots sont les **inconnues principales** ; les $p - r$ autres inconnues sont les **inconnues secondaires** (ou paramètres libres, qui correspondent au nombre de degrés de liberté en mécanique). Si une ligne de la forme $(0 \; \dots \; 0 \mid b)$ avec $b \neq 0$ apparaît, le système est **incompatible** ($S = \emptyset$) ; sinon il est **compatible**.
 
-<CriticalFormula title="Caractérisation d'une famille libre ou génératrice de p vecteurs dans R^n">
+<CriticalFormula title="Caractérisation d'une famille libre ou génératrice de $p$ vecteurs dans $\mathbb{R}^n$">
 Soit $A \in \mathcal{M}_{n,p}(\mathbb{R})$ la matrice dont les colonnes sont les coordonnées de $p$ vecteurs $(u_1, \dots, u_p)$ de $\mathbb{R}^n$ :
 * **Famille libre** : $(u_1, \dots, u_p)$ est libre $\iff$ le système homogène $A\,X = 0$ admet pour unique solution $X = 0$ $\iff$ **le nombre de pivots est égal à $p$** (nombre de colonnes).
 * **Famille génératrice** : $(u_1, \dots, u_p)$ engendre $\mathbb{R}^n$ $\iff$ pour tout second membre $B$, le système $A\,X = B$ est compatible $\iff$ **le nombre de pivots est égal à $n$** (nombre de lignes).

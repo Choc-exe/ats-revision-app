@@ -25,6 +25,13 @@ export function frenchSpaces(value: string): string {
   return value.replace(/ (?=[;:!?»])/g, "\u00a0").replace(/« /g, "«\u00a0").replace(/(\d) (?=%)/g, "$1\u00a0");
 }
 
+/**
+ * Le navigateur peut couper la ligne entre une formule et la ponctuation qui la touche : un « . » ou une « ) » se
+ * retrouve alors seul sur sa ligne. Ce qui correspond à ces motifs est rangé avec la formule (classe « glue »).
+ */
+export const BEFORE_FORMULA = /[([«]\u00a0?$/;
+export const AFTER_FORMULA = /^(?:-\p{L}+|[\u00a0\u202f]?[).,;:?!»\]]+)/u;
+
 /** Mélange de Fisher-Yates, sans modifier le tableau de départ. */
 export function shuffleArray<T>(items: T[]): T[] {
   const copy = [...items];
