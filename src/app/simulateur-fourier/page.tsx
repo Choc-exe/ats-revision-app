@@ -9,9 +9,15 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import MathText from "@/components/mdx/MathText";
+import Segmented from "@/components/layout/Segmented";
 import "katex/dist/katex.min.css";
 
 type SignalType = "square" | "triangle" | "sawtooth" | "rectified";
+
+const WORKSHOPS = [
+  { id: "fourier", label: "Somme de Fourier" },
+  { id: "newton", label: "Méthode de Newton" },
+] as const;
 
 export default function SimulateurFourierPage() {
   const [activeTab, setActiveTab] = useState<"fourier" | "newton">("fourier");
@@ -203,31 +209,7 @@ export default function SimulateurFourierPage() {
           </p>
         </header>
 
-        {/* Sélecteur d'atelier */}
-        <div className="flex items-center gap-2 bg-slate-200/70 dark:bg-slate-800 p-1.5 rounded-xl shrink-0">
-          <button
-            type="button"
-            onClick={() => setActiveTab("fourier")}
-            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              activeTab === "fourier"
-                ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-sky-400 shadow-xs"
-                : "text-slate-600 dark:text-slate-300"
-            }`}
-          >
-            1. Somme de Fourier
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("newton")}
-            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              activeTab === "newton"
-                ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-sky-400 shadow-xs"
-                : "text-slate-600 dark:text-slate-300"
-            }`}
-          >
-            2. Méthode de Newton
-          </button>
-        </div>
+        <Segmented tabs label="Simulateur" options={WORKSHOPS} value={activeTab} onChange={setActiveTab} className="shrink-0 sm:w-88" />
       </div>
 
       {/* =====================================================================

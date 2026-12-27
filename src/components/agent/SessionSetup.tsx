@@ -7,6 +7,7 @@ import { chapterStates, isBeginner, sessionFor, weeklyPace, type AgentData, type
 import { chapterKey, getSessions, type SessionRecord } from "@/lib/srs-storage";
 import { DURATIONS, readChoice, saveChoice, type AgentChoice, type ProgramMode } from "@/lib/agent-choice";
 import ProfileCard from "@/components/home/ProfileCard";
+import Segmented from "@/components/layout/Segmented";
 import ProgramChoice from "./ProgramChoice";
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -71,23 +72,13 @@ export default function SessionSetup({ data, onStart }: SessionSetupProps) {
         {mode !== "check" && (
           <div className={`${line} p-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`}>
             <h2 className={title}>Combien de temps as-tu ?</h2>
-            <div role="group" aria-label="Durée de la séance" className="grid grid-cols-4 gap-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
-              {DURATIONS.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={choice.minutes === value}
-                  onClick={() => change({ ...choice, minutes: value })}
-                  className={`rounded-lg px-1.5 sm:px-4 py-2 text-sm font-bold tabular-nums whitespace-nowrap cursor-pointer ${
-                    choice.minutes === value
-                      ? "bg-white dark:bg-slate-950 text-blue-700 dark:text-sky-300"
-                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  {value} min
-                </button>
-              ))}
-            </div>
+            <Segmented
+              label="Durée de la séance"
+              options={DURATIONS.map((value) => ({ id: value, label: `${value}\u00a0min` }))}
+              value={choice.minutes}
+              onChange={(minutes) => change({ ...choice, minutes })}
+              className="sm:w-80"
+            />
           </div>
         )}
 

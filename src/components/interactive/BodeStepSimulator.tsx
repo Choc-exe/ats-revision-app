@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
+import Segmented from "@/components/layout/Segmented";
 
 const RED = "#dc2626";
 const GREEN = "#16a34a";
@@ -218,7 +219,7 @@ function Slider({ id, label, unit, value, min, max, log, onChange, presets = [] 
               onClick={() => onChange(preset)}
               className={`px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
                 Math.abs(value - preset) < 1e-3
-                  ? "border-blue-600 bg-blue-50 text-blue-800"
+                  ? "border-blue-600 dark:border-sky-400 bg-blue-50 dark:bg-sky-950 text-blue-800 dark:text-sky-300"
                   : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
               }`}
             >
@@ -232,6 +233,12 @@ function Slider({ id, label, unit, value, min, max, log, onChange, presets = [] 
 }
 
 const DEFAULTS = { K: 1, E0: 1, tau: 0.5, w0: 10, xi: 0.35 };
+const ORDERS = [
+  { id: 1, label: "1er ordre" },
+  { id: 2, label: "2e ordre" },
+] as const;
+/** Sur téléphone, une seule courbe à la fois. */
+const VIEWS = ["Échelon", "Gain", "Phase"].map((label, id) => ({ id, label }));
 
 /** Réponse indicielle d'un deuxième ordre, pour les trois régimes. */
 function secondOrderStep(t: number, w0: number, xi: number): number {
@@ -333,21 +340,7 @@ export default function BodeStepSimulator() {
     <div className="grid lg:grid-cols-[20rem_minmax(0,1fr)] gap-5 items-start">
       <section className="order-2 lg:order-1 lg:sticky lg:top-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
         <div className="flex items-center gap-2">
-          {([1, 2] as const).map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={order === n}
-              onClick={() => setOrder(n)}
-              className={`flex-1 px-3 py-2 rounded-xl text-sm font-bold border cursor-pointer ${
-                order === n
-                  ? "bg-blue-600 border-blue-600 text-white"
-                  : "border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200"
-              }`}
-            >
-              {n === 1 ? "1er ordre" : "2e ordre"}
-            </button>
-          ))}
+          <Segmented label="Ordre du système" options={ORDERS} value={order} onChange={setOrder} className="flex-1" />
           <button
             type="button"
             onClick={() => setParams(DEFAULTS)}
@@ -382,21 +375,7 @@ export default function BodeStepSimulator() {
       </section>
 
       <div className="order-1 lg:order-2 min-w-0 space-y-4 max-lg:sticky max-lg:top-14 max-lg:z-10 max-lg:bg-slate-50 max-lg:dark:bg-[#0b0f19] max-lg:pb-2">
-        <div className="lg:hidden flex rounded-xl border border-slate-300 dark:border-slate-700 overflow-hidden">
-          {["Échelon", "Gain", "Phase"].map((name, i) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={view === i}
-              onClick={() => setView(i)}
-              className={`flex-1 py-2 text-sm font-bold cursor-pointer ${
-                view === i ? "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900" : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
-              }`}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+        <Segmented label="Courbe affichée" options={VIEWS} value={view} onChange={setView} className="lg:hidden" />
         <Plot
           hidden={view !== 0}
           title="Réponse à un échelon s(t), avec la bande à ±5 %"

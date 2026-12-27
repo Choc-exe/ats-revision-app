@@ -20,6 +20,7 @@ import {
   type Result,
   type SortKey,
 } from "@/lib/orientation";
+import Segmented from "@/components/layout/Segmented";
 import FranceMap from "./FranceMap";
 import SchoolDetails from "./SchoolDetails";
 
@@ -98,25 +99,9 @@ export default function SchoolTable() {
         <p className="text-sm text-slate-600 dark:text-slate-400">Filtre, trie, puis ouvre une ligne pour voir les formations.</p>
       </div>
 
-      <div className="grid xl:grid-cols-[17.5rem_minmax(0,1fr)] gap-4 items-start">
+      <div className="grid xl:grid-cols-[18.5rem_minmax(0,1fr)] gap-4 items-start">
         <div className="xl:sticky xl:top-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
-          <div role="group" aria-label="Public ou privé" className="grid grid-cols-3 gap-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
-            {STATUSES.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={filters.status === id}
-                onClick={() => update({ status: id })}
-                className={`rounded-lg px-1 py-2 text-sm font-bold cursor-pointer ${
-                  filters.status === id
-                    ? "bg-white dark:bg-slate-950 text-blue-700 dark:text-sky-300"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <Segmented label="Public ou privé" options={STATUSES} value={filters.status} onChange={(status) => update({ status })} />
 
           <div className="md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:gap-6 xl:block xl:space-y-4">
             <FranceMap

@@ -16,6 +16,7 @@ import {
 } from "@/lib/english";
 import { cardTier, questionTier } from "@/lib/priority";
 import { subjectStyle } from "@/lib/subject-style";
+import Segmented from "@/components/layout/Segmented";
 
 const LENGTHS = [10, 20, 30, 50];
 const CHOICE_KEY = "ats-english-choice-v1";
@@ -202,26 +203,16 @@ export default function EnglishSetup({ data, onStart }: EnglishSetupProps) {
         <div className={`${line} p-4 sm:p-6 grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-10`}>
           <div className="space-y-3">
             <h2 className={title}>Longueur de la séance</h2>
-            <div className="grid grid-cols-4 sm:inline-grid gap-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
-              {LENGTHS.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={total === value}
-                  onClick={() => {
-                    setTotal(value);
-                    setTooMany(false);
-                  }}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-bold tabular-nums cursor-pointer ${
-                    total === value
-                      ? "bg-white dark:bg-slate-950 text-blue-700 dark:text-sky-300"
-                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  {value}
-                </button>
-              ))}
-            </div>
+            <Segmented
+              label="Longueur de la séance"
+              options={LENGTHS.map((value) => ({ id: value, label: value }))}
+              value={total}
+              onChange={(value) => {
+                setTotal(value);
+                setTooMany(false);
+              }}
+              className="sm:w-56"
+            />
           </div>
 
           <div className="space-y-2">

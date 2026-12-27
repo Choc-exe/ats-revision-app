@@ -25,6 +25,8 @@ npm run build      # vérifie et construit le site
 | Couleur de chaque matière | `src/lib/subject-style.ts` |
 | Couleurs du mode clair et du mode sombre | `src/app/globals.css` (« MODE CLAIR ADOUCI », « THÈME SOMBRE ») |
 | Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.chapter-width`, `html`) |
+| Boutons de choix avec la pastille qui glisse | `src/components/layout/Segmented.tsx` |
+| Flèche des listes déroulantes | `src/app/globals.css` (« Listes déroulantes ») |
 | Coupure des grandes formules sur téléphone | `src/components/mdx/formula-lines.ts` |
 | Mise en page des PDF (marges, encadrés, sauts de page) | `src/app/globals.css` (« SUR PAPIER »), `src/components/mdx/PrintPdfButton.tsx` |
 | Accueil : séance du jour, frise du concours, programme | `src/components/home/` |

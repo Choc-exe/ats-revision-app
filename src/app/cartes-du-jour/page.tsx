@@ -17,6 +17,7 @@ import {
   type MistakeRecord,
 } from "@/lib/srs-storage";
 import { useProgress } from "@/components/home/useProgress";
+import Segmented from "@/components/layout/Segmented";
 import MathText from "@/components/mdx/MathText";
 import FlashcardDeck from "@/components/modules/FlashcardDeck";
 import ActionBar, { Key } from "@/components/modules/ActionBar";
@@ -221,10 +222,15 @@ export default function DueCardsPage() {
   }
 
   const view: View = chosen ?? (ready && dueCardsCount === 0 && mistakeList.length > 0 ? "erreurs" : "cartes");
-  const views: { id: View; label: string; count: number }[] = [
-    { id: "cartes", label: "Cartes à revoir", count: dueCardsCount },
-    { id: "erreurs", label: "Erreurs à refaire", count: mistakeList.length },
-  ];
+  const tab = (id: View, label: string, count: number) => ({
+    id,
+    label: (
+      <>
+        {label} <span>{ready ? count : "…"}</span>
+      </>
+    ),
+  });
+  const views = [tab("cartes", "Cartes à revoir", dueCardsCount), tab("erreurs", "Erreurs à refaire", mistakeList.length)];
   const action =
     "inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer";
 
@@ -232,25 +238,7 @@ export default function DueCardsPage() {
     <div className="page-narrow space-y-5">
       <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">À revoir aujourd&apos;hui</h1>
 
-      <div role="tablist" aria-label="Que revoir ?" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
-        {views.map(({ id, label, count }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={view === id}
-            onClick={() => setChosen(id)}
-            className={`flex items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sm font-bold cursor-pointer ${
-              view === id
-                ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
-                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-            }`}
-          >
-            {label}
-            <span className={`tabular-nums ${view === id ? "text-blue-700 dark:text-sky-300" : ""}`}>{ready ? count : "…"}</span>
-          </button>
-        ))}
-      </div>
+      <Segmented tabs label="Que revoir ?" options={views} value={view} onChange={setChosen} />
 
       {view === "erreurs" ? (
         <section aria-label="Erreurs à refaire" className="space-y-3">
