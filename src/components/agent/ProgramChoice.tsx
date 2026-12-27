@@ -1,35 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import { Gauge, ListChecks, Sparkles, type LucideIcon } from "lucide-react";
 import { chosenChapters, modeOf, nameChapters, type AgentChoice, type ProgramMode } from "@/lib/agent-choice";
 import ChapterPicker from "./ChapterPicker";
 
-const LABELS: Record<ProgramMode, string> = {
-  check: "Faire le point",
-  agent: "L'agent choisit",
-  chapters: "Mes chapitres",
+const PROGRAMS: Record<ProgramMode, { label: string; text: string; Icon: LucideIcon }> = {
+  check: { label: "Faire le point", text: "Douze questions simples pour situer ton niveau", Icon: Gauge },
+  agent: { label: "L'agent choisit", text: "Tes cartes à revoir, tes erreurs et les chapitres à avancer", Icon: Sparkles },
+  chapters: { label: "Mes chapitres", text: "La séance ne porte que sur les chapitres que tu coches", Icon: ListChecks },
 };
-
-/** Sur la carte bleue de l'accueil, ou sur un panneau blanc. */
-const TONES = {
-  blue: { group: "bg-black/20", active: "bg-[#fff] text-blue-700", idle: "text-white hover:bg-white/15", text: "text-white", link: "text-white" },
-  plain: {
-    group: "bg-slate-200/70 dark:bg-slate-800",
-    active: "bg-white dark:bg-slate-950 text-blue-700 dark:text-sky-300",
-    idle: "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white",
-    text: "text-slate-600 dark:text-slate-400",
-    link: "text-blue-700 dark:text-sky-300",
-  },
-};
-
-/** Trois choix demandent plus de place : ils suivent la largeur de leur carte, pas celle de l'écran. */
-const SIZES = {
-  two: { group: "sm:inline-grid", item: "sm:px-4 sm:text-sm sm:whitespace-nowrap" },
-  three: {
-    group: "@min-[26.5rem]:inline-grid",
-    item: "@min-[26.5rem]:px-4 @min-[26.5rem]:text-sm @min-[26.5rem]:whitespace-nowrap",
-  },
-};
+/** La première fois, il n'y a encore ni carte à revoir ni erreur. */
+const FIRST_AGENT = "Un chapitre à découvrir : la fiche, des cartes, puis des questions";
 
 interface ProgramChoiceProps {
   choice: AgentChoice;
@@ -38,56 +20,64 @@ interface ProgramChoiceProps {
   beginner: boolean;
   session: number;
   levels: Map<string, number>;
-  tone: keyof typeof TONES;
 }
 
 /** Programme de la séance : faire le point (la première fois), laisser l'agent choisir, ou cocher ses chapitres. */
-export default function ProgramChoice({ choice, onChange, beginner, session, levels, tone }: ProgramChoiceProps) {
+export default function ProgramChoice({ choice, onChange, beginner, session, levels }: ProgramChoiceProps) {
   const [picking, setPicking] = useState(false);
   const mode = modeOf(choice, beginner, session);
   const chosen = chosenChapters(choice, session);
-  const style = TONES[tone];
   const modes: ProgramMode[] = beginner ? ["check", "agent", "chapters"] : ["agent", "chapters"];
-  const size = SIZES[beginner ? "three" : "two"];
 
   const select = (id: ProgramMode) => {
-    // Rien de coché pour l'instant : la fenêtre s'ouvre, et le choix change dès la première case.
-    if (id === "chapters" && chosen.length === 0) setPicking(true);
+    // Rien de coché, ou deuxième clic : la fenêtre s'ouvre. Le choix change dès la première case.
+    if (id === "chapters" && (chosen.length === 0 || mode === id)) setPicking(true);
     else onChange({ ...choice, mode: id });
   };
 
   return (
-    <div className="space-y-3">
-      <div className="@container">
-        <div role="group" aria-label="Programme de la séance" className={`grid auto-cols-fr grid-flow-col gap-1 rounded-xl p-1 ${size.group} ${style.group}`}>
-          {modes.map((id) => (
+    <div className="space-y-2.5">
+      <div role="group" aria-label="Programme de la séance" className={`grid gap-2.5 ${beginner ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+        {modes.map((id) => {
+          const active = mode === id;
+          const { label, text, Icon } = PROGRAMS[id];
+          return (
             <button
               key={id}
               type="button"
-              aria-pressed={mode === id}
+              aria-pressed={active}
               onClick={() => select(id)}
-              className={`rounded-lg px-1 py-2 text-[0.8125rem] font-bold cursor-pointer ${size.item} ${mode === id ? style.active : style.idle}`}
+              className={`relative flex items-start gap-3 rounded-xl border-2 p-3.5 pr-11 text-left cursor-pointer transition-colors ${
+                active
+                  ? "border-blue-600 dark:border-sky-400 bg-blue-50/60 dark:bg-sky-950/40"
+                  : "border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-sky-400"
+              } ${beginner ? "sm:flex-col sm:gap-2 sm:pr-3.5" : ""}`}
             >
-              {LABELS[id]}
+              <Icon className={`w-5 h-5 mt-px shrink-0 ${active ? "text-blue-600 dark:text-sky-400" : "text-slate-400 dark:text-slate-500"}`} />
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-slate-900 dark:text-white">{label}</span>
+                <span className="block text-xs text-slate-600 dark:text-slate-400">{id === "agent" && beginner ? FIRST_AGENT : text}</span>
+              </span>
+              <span
+                aria-hidden="true"
+                className={`absolute right-3.5 top-3.5 w-5 h-5 rounded-full border flex items-center justify-center ${
+                  active ? "bg-blue-600 border-blue-600" : "border-slate-400 dark:border-slate-500"
+                }`}
+              >
+                {active && <span className="w-2 h-2 rounded-full bg-[#fff]" />}
+              </span>
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
-      <p className={`text-balance text-sm ${tone === "blue" ? "sm:text-base" : ""} ${style.text}`}>
-        {mode === "check" && "Douze questions simples pour situer ton niveau, environ 15 min."}
-        {mode === "agent" &&
-          (beginner
-            ? "Il te fait découvrir un chapitre : la fiche, des cartes, puis des questions."
-            : "Il prend tes cartes à revoir, tes erreurs et les chapitres à avancer.")}
-        {mode === "chapters" && (
-          <>
-            {nameChapters(chosen, session)}.{" "}
-            <button type="button" onClick={() => setPicking(true)} className={`font-bold underline underline-offset-2 cursor-pointer ${style.link}`}>
-              Modifier
-            </button>
-          </>
-        )}
-      </p>
+      {mode === "chapters" && (
+        <div className="flex items-start justify-between gap-4 rounded-xl bg-slate-100 dark:bg-slate-800 px-3.5 py-3 text-sm">
+          <p className="min-w-0 text-slate-700 dark:text-slate-300">{nameChapters(chosen, session)}</p>
+          <button type="button" onClick={() => setPicking(true)} className="shrink-0 font-bold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
+            Modifier
+          </button>
+        </div>
+      )}
       {picking && (
         <ChapterPicker
           chosen={chosen}

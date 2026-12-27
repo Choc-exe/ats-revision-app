@@ -2,16 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ChevronRight, Play } from "lucide-react";
+import { ArrowRight, ChevronRight, Play } from "lucide-react";
 import { getChapterById, getSubjectById, isInProgram } from "@/lib/curriculum";
-import { chapterKey, chapterLevel, isDue } from "@/lib/srs-storage";
-import { DURATIONS, modeOf, readChoice, saveChoice, type AgentChoice } from "@/lib/agent-choice";
+import { chapterLevel, isDue } from "@/lib/srs-storage";
 import { getLastPage, TAB_NAMES, type LastPage } from "@/lib/last-page";
 import { subjectStyle } from "@/lib/subject-style";
 import { useProgress, type ChapterCount } from "./useProgress";
 import { useProfile } from "./useProfile";
-import ProgramChoice from "@/components/agent/ProgramChoice";
 import Timeline from "./Timeline";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -57,17 +54,12 @@ function Row({ figure, title, detail, href, color }: { figure: string; title: st
 
 /** Accueil : la séance du jour et le calendrier du concours à gauche, ce qui attend à droite. */
 export default function Dashboard({ chapters, totals }: DashboardProps) {
-  const router = useRouter();
   const { ready: progressReady, records, mistakes, results, ds } = useProgress();
   const { ready: profileReady, session } = useProfile();
-  const [choice, setChoice] = useState<AgentChoice>({ minutes: 20, chapters: [] });
   const [last, setLast] = useState<LastPage | null>(null);
   const ready = progressReady && profileReady;
 
-  useEffect(() => {
-    setChoice(readChoice());
-    setLast(getLastPage());
-  }, []);
+  useEffect(() => setLast(getLastPage()), []);
 
   const started = chapters
     .filter((chapter) => isInProgram(chapter.subjectId, chapter.chapterId, session.year))
@@ -80,7 +72,6 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
   const due = Object.values(records).filter((record) => isDue(record)).length;
   const errors = Object.keys(mistakes).length;
   const isNew = ready && started.length === 0 && due === 0 && errors === 0;
-  const mode = modeOf(choice, isNew, session.year);
 
   const school = ready ? daysUntil(session.schoolStart) : 0;
   const written = ready ? daysUntil(session.writtenStart) : 0;
@@ -93,64 +84,29 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
           ? ["Jour J", "les écrits ont commencé"]
           : ["Fait", "les écrits sont passés"];
 
-  // Enregistré à chaque changement : les chapitres cochés sont encore là à la prochaine visite.
-  const change = (next: AgentChoice) => {
-    setChoice(next);
-    saveChoice(next);
-  };
-
   return (
     <section aria-label="Tableau de bord" className="grid grid-cols-1 lg:grid-cols-[8fr_5fr] gap-4">
-      <div className="@container min-w-0 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-4 sm:gap-x-8 sm:gap-y-3 items-start">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">
-            {isNew ? "Ta première séance" : "Ta séance du jour"}
-          </h1>
-          {/* Le choix du programme se met à côté du compte à rebours si la carte est assez large, sinon dessous. */}
-          <p className={`text-right ${isNew ? "@min-[37.5rem]:row-span-2" : "@min-[29rem]:row-span-2"}`}>
-            <strong className="block text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">
-              {ready ? count : "…"}
-            </strong>
-            <span className="block mt-1 text-xs sm:text-sm text-white">{ready ? countLabel : "…"}</span>
-          </p>
-          <div className={`col-span-2 ${isNew ? "@min-[37.5rem]:col-span-1" : "@min-[29rem]:col-span-1"}`}>
-            <ProgramChoice
-              choice={choice}
-              onChange={change}
-              beginner={isNew}
-              session={session.year}
-              levels={new Map(started.map((chapter) => [chapterKey(chapter.subjectId, chapter.chapterId), chapter.level]))}
-              tone="blue"
-            />
+      {/* Toute la carte mène à la séance : le programme et la durée se choisissent sur sa page. */}
+      <div className="group relative min-w-0 rounded-2xl bg-blue-600 dark:bg-blue-900 text-white p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">{isNew ? "Ta première séance" : "Ta séance du jour"}</h1>
+            <p className="mt-1.5 text-sm sm:text-base max-w-sm">
+              {isNew ? "Fais le point sur ton niveau, ou travaille les chapitres de ton choix." : "Laisse l'agent choisir, ou travaille les chapitres de ton choix."}
+            </p>
           </div>
+          <p className="shrink-0 text-right">
+            <strong className="block text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">{ready ? count : "…"}</strong>
+            <span className="block mt-1 text-xs sm:text-sm">{ready ? countLabel : "…"}</span>
+          </p>
         </div>
 
-        <div className="flex flex-col @min-[31rem]:flex-row @min-[31rem]:items-center gap-3">
-          {mode !== "check" && (
-            <div role="group" aria-label="Durée de la séance" className="grid grid-cols-4 gap-1 rounded-xl bg-black/20 p-1">
-              {DURATIONS.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={choice.minutes === value}
-                  onClick={() => change({ ...choice, minutes: value })}
-                  className={`px-1.5 @min-[20rem]:px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap cursor-pointer ${
-                    choice.minutes === value ? "bg-[#fff] text-blue-700" : "text-white hover:bg-white/15"
-                  }`}
-                >
-                  {value} min
-                </button>
-              ))}
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => router.push("/agent?direct")}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#fff] text-blue-700 hover:bg-blue-50 px-6 py-3 text-base font-extrabold cursor-pointer"
-          >
-            <Play className="w-5 h-5" /> Commencer
-          </button>
-        </div>
+        <Link
+          href="/agent"
+          className="sm:self-start inline-flex items-center justify-center gap-2 rounded-xl bg-[#fff] text-blue-700 group-hover:bg-blue-50 px-6 py-3 text-base font-extrabold after:absolute after:inset-0 after:z-10 after:rounded-2xl"
+        >
+          Choisir ma séance <ArrowRight className="w-5 h-5" />
+        </Link>
 
         <Timeline session={session} now={ready ? Date.now() : 0} />
       </div>

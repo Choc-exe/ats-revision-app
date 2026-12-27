@@ -1,7 +1,7 @@
 import { ATS_CURRICULUM, getChapterById, isInProgram } from "@/lib/curriculum";
 import { chapterKey } from "@/lib/srs-storage";
 
-/** Réglages de la dernière séance : repris par l'accueil et par la page de l'agent. */
+/** Réglages de la dernière séance, repris à la suivante. */
 export const DURATIONS = [10, 20, 40, 60];
 const CHOICE_KEY = "ats-agent-v1";
 

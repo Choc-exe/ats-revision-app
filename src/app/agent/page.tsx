@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
-import { sessionFor, type AgentData, type SessionBlock } from "@/lib/agent";
-import { readChoice, type ProgramMode } from "@/lib/agent-choice";
+import type { AgentData, SessionBlock } from "@/lib/agent";
+import type { ProgramMode } from "@/lib/agent-choice";
 import {
   getChapterResults,
   getDsRecords,
@@ -57,16 +57,6 @@ export default function AgentPage() {
     return () => window.removeEventListener(PROGRESS_MERGED, refresh);
   }, [refresh]);
 
-  // Depuis l'accueil, le programme et la durée sont déjà choisis : la séance s'ouvre sans repasser par les réglages.
-  const direct = useRef(false);
-  useEffect(() => {
-    if (!data || direct.current || !new URLSearchParams(window.location.search).has("direct")) return;
-    direct.current = true;
-    window.history.replaceState(null, "", "/agent");
-    const session = sessionFor(data, readChoice());
-    if (session.blocks.length > 0) setStep({ name: "run", ...session });
-  }, [data]);
-
   const go = (next: Step) => {
     if (next.name !== "run") refresh();
     setStep(next);
@@ -77,10 +67,8 @@ export default function AgentPage() {
     <div className="page-narrow space-y-5">
       {step.name === "setup" && (
         <header>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Agent de révision</h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Il choisit quoi réviser selon ton profil, tes résultats, tes oublis et les coefficients. Tu peux aussi cocher tes chapitres.
-          </p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Ta séance du jour</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Choisis quoi travailler et combien de temps.</p>
         </header>
       )}
       {failed ? (
