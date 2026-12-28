@@ -80,6 +80,12 @@ const TALK: OralPhase = {
   advice: "Explique à voix haute, comme devant un jury. Commence par l'exercice que tu as le mieux préparé.",
 };
 
+/** Avec un seul exercice, la moitié du temps. */
+const ALONE: OralPhase[] = [
+  { ...PREPARE, minutes: 15, advice: "Cherche l'exercice au brouillon. Le corrigé s'ouvrira après ton passage." },
+  { ...TALK, minutes: 12, advice: "Explique à voix haute, comme devant un jury, en écrivant les étapes du calcul." },
+];
+
 /** L'oral de chaque matière, d'après la notice (`NOTICE`, dans concours.ts). */
 export const ORALS: OralFormat[] = [
   {
@@ -135,6 +141,12 @@ export const ORALS: OralFormat[] = [
 
 export const oralOf = (id: string) => ORALS.find((oral) => oral.id === id) ?? ORALS[0];
 
+/** L'oral avec ce nombre d'exercices. En anglais, un seul document fait tout l'oral. */
+export function oralWith(id: string, exercises: number): OralFormat {
+  const oral = oralOf(id);
+  return exercises === 1 && id !== "anglais" ? { ...oral, phases: ALONE } : oral;
+}
+
 /** La note de chaque exercice est rangée avec celles des devoirs : « kholle/math-suite-racine ». */
 export const oralKey = (exerciseId: string) => `kholle/${exerciseId}`;
 
@@ -149,6 +161,12 @@ function chances(exercise: OralSummary, records: Record<string, DsRecord>): numb
 function pick(items: OralSummary[], records: Record<string, DsRecord>): OralSummary | undefined {
   let left = Math.random() * items.reduce((sum, item) => sum + chances(item, records), 0);
   return items.find((item) => (left -= chances(item, records)) < 0) ?? items[items.length - 1];
+}
+
+/** Combien d'exercices le tirage peut donner : deux, ou un seul si les chapitres choisis n'en ont pas assez. */
+export function drawSize(subjectId: SubjectId, pool: OralSummary[]): number {
+  const halves = subjectId === "sii" ? oralOf(subjectId).parts.map((part) => pool.filter((exercise) => exercise.part === part)) : [pool];
+  return Math.min(2, Math.max(...halves.map((half) => half.length)));
 }
 
 /** Même tirage qu'au concours. Il manque un exercice si les chapitres choisis n'en ont pas assez. */

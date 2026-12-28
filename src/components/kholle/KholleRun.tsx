@@ -240,7 +240,7 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
               <Dices className="w-4 h-4" /> Autre tirage
             </button>
             <button type="button" onClick={() => go(oral.phases.length)} disabled={!rolled} className={`${plain} disabled:opacity-50 disabled:cursor-default`}>
-              <Eye className="w-4 h-4" /> Voir les corrigés
+              <Eye className="w-4 h-4" /> {exercises.length > 1 ? "Voir les corrigés" : "Voir le corrigé"}
             </button>
           </div>
         </section>

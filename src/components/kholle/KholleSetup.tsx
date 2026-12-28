@@ -9,7 +9,7 @@ import { nameChapters } from "@/lib/agent-choice";
 import { getChapterById } from "@/lib/curriculum";
 import { formatScore } from "@/lib/ds";
 import type { KholleChoice } from "@/lib/kholle-choice";
-import { oralKey, oralOf, ORALS, PART_LABELS, type OralSummary } from "@/lib/kholles";
+import { drawSize, oralKey, oralOf, oralWith, ORALS, PART_LABELS, type OralSummary } from "@/lib/kholles";
 import type { DsRecord } from "@/lib/srs-storage";
 import { subjectStyle } from "@/lib/subject-style";
 import OralTimeline from "./OralTimeline";
@@ -68,7 +68,8 @@ function ExerciseList({ title, exercises, records, onOpen }: { title?: string; e
 export default function KholleSetup({ choice, onChange, pool, records, current, onDraw, onOpen, onResume }: KholleSetupProps) {
   const { session } = useProfile();
   const [picking, setPicking] = useState(false);
-  const oral = oralOf(choice.subject);
+  const size = drawSize(oralOf(choice.subject).id, pool);
+  const oral = oralWith(choice.subject, size);
   const own = choice.chapters.filter((key) => key.startsWith(`${oral.id}/`));
   const minutes = oral.phases.reduce((sum, phase) => sum + phase.minutes, 0);
   const parts = oral.parts.filter((part) => pool.some((exercise) => exercise.part === part));
@@ -114,6 +115,7 @@ export default function KholleSetup({ choice, onChange, pool, records, current, 
             <p className="min-w-0 text-sm text-slate-700 dark:text-slate-300">
               <strong className="block font-bold text-slate-900 dark:text-white">Chapitres du tirage</strong>
               {own.length === 0 ? "Tout le programme" : nameChapters(own, session.year)}
+              {size === 1 && <span className="block">Il n'y a qu'un exercice à tirer ici : l'oral dure la moitié du temps.</span>}
             </p>
             <button
               type="button"

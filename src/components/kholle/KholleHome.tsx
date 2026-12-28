@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useProgress } from "@/components/home/useProgress";
 import { NOTICE } from "@/lib/concours";
 import { readKholle, saveKholle, type KholleChoice, type RunState } from "@/lib/kholle-choice";
-import { drawOral, oralOf, ORALS, replaceExercise, type OralExercise, type OralSummary } from "@/lib/kholles";
+import { drawOral, oralWith, ORALS, replaceExercise, type OralExercise, type OralSummary } from "@/lib/kholles";
 import type { SubjectId } from "@/types/pedagogy";
 import DocumentChoice from "./DocumentChoice";
 import KholleRun from "./KholleRun";
@@ -126,7 +126,7 @@ export default function KholleHome({ exercises }: { exercises: OralSummary[] }) 
         ) : (
           <KholleRun
             key={open.key}
-            oral={oralOf(subject)}
+            oral={oralWith(subject, chosen.length)}
             exercises={chosen}
             drawn={open.drawn}
             pool={pool}
