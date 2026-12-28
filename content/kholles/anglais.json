@@ -4,31 +4,39 @@
     "chapterId": "02-methodologie-qcm-oral",
     "part": "article",
     "title": "Night trains are back, but who will pay for them?",
-    "context": "Ten years ago, Europe's night trains seemed to be heading for a museum. Low-cost airlines offered the same journeys for the price of a sandwich, and national railways closed one sleeper service after another. Today the trend has turned. New routes open every year, and on popular dates berths sell out months in advance.\n\nThe most obvious explanation is the climate. A passenger who crosses the continent by rail is responsible for only a small fraction of the emissions of a flight. But when travellers are asked about their choice, few of them start with the planet. They mention the hours saved by moving while they sleep, the hotel night they do not have to pay for, and the pleasure of waking up in the centre of a city rather than in an airport car park.\n\nPopularity, however, does not mean profit. A sleeping car carries about thirty people, where an ordinary carriage carries eighty. Staff must be paid at night rates, and each country charges its own fees for the use of its tracks. Carriages are the biggest problem: hardly any were built for two decades, and a new train costs millions and takes years to deliver. As a result, most lines survive thanks to public money.\n\nIs that fair? Airlines complain that their competitors are subsidised. Rail companies reply that jet fuel is hardly taxed on international flights, which is a subsidy under another name. Economists point out that the real question is not who gets help, but what society wants to encourage.\n\nMeanwhile, passengers are discovering old difficulties. Snoring neighbours and missed connections have not disappeared with the new paint. \"It was not comfortable, and I arrived two hours late,\" one traveller wrote on a railway forum last winter. \"I have already booked the next one.\"",
+    "context": "Ten years ago, Europe's night trains seemed to be heading for a museum. Low-cost airlines offered the same journeys for the price of a sandwich, and national railways closed one sleeper service after another. Today the trend has turned. New routes open every year, and on popular dates berths sell out months in advance.\n\nThe most obvious explanation is the climate. A passenger who crosses the continent by rail is responsible for only a small fraction of the emissions of a flight. But when travellers are asked about their choice, few of them start with the planet. They mention the hours saved by moving while they sleep, the hotel night they do not have to pay for, and the pleasure of waking up in the centre of a city rather than in an airport car park.\n\nThe effects are also felt far from the capitals. In the mountain resort of Valdorn, the sleeper had been cancelled because hardly anybody used it in winter. Since it came back, hotel owners say that visitors stay longer, because they no longer lose a day on the road. The town council has even agreed to pay part of the bill. \"We were going to spend that money on a new car park,\" the mayor explains. \"Nobody would ever have come here to admire a car park.\"\n\nPopularity, however, does not mean profit. A sleeping car carries about thirty people, where an ordinary carriage carries eighty. Staff must be paid at night rates, and each country charges its own fees for the use of its tracks. Carriages are the biggest problem: hardly any were built for two decades, and a new train costs millions and takes years to deliver. As a result, most lines survive thanks to public money.\n\nIs that fair? Airlines complain that their competitors are subsidised. Rail companies reply that jet fuel is hardly taxed on international flights, which is a subsidy under another name. Economists point out that the real question is not who gets help, but what society wants to encourage.\n\nEngineers are trying to make the figures add up. New carriages offer small private cabins with a lock instead of compartments with six bunks, so that the same train can attract both students and business travellers. One manufacturer is testing cars that have seats by day and beds by night, because a train that earns money around the clock is much easier to pay for.\n\nMeanwhile, passengers are discovering old difficulties. Snoring neighbours and missed connections have not disappeared with the new paint. \"It was not comfortable, and I arrived two hours late,\" one traveller wrote on a railway forum last winter. \"I have already booked the next one.\"\n\n*Article written for this site. The people and the places are invented.*",
     "questions": [
       {
         "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
-        "hint": "Introduction (sujet, idée générale), puis deux ou trois idées dans tes mots. Pas d'avis personnel.",
-        "solution": "*This article deals with the return of night trains in Europe and with the question of who should pay for them.*\n*First, the journalist explains that these trains, which had almost disappeared because of cheap flights, are now very popular. Travellers like them mainly for practical reasons: they save time and a hotel night.*\n*The author then points out that they are hard to run at a profit. There are few beds per carriage, night staff are expensive and new trains are rare.*\n*Finally, the article presents the debate about public money: airlines say it is unfair, whereas rail companies answer that jet fuel is hardly taxed.*"
+        "hint": "Introduction (nature du document, sujet, idée générale), puis trois ou quatre idées dans tes mots. Pas d'avis personnel ici.",
+        "solution": "This article deals with the return of night trains in Europe and with the question of who should pay for them.\n\nFirst, the journalist explains that these trains, which had almost disappeared because of cheap flights, have become very popular. Travellers like them mainly for practical reasons: they save time and a hotel night. Small towns benefit from them too, as the example of a mountain resort shows.\n\nThe author then points out that they are hard to run at a profit. There are few beds per carriage, night staff are expensive and new trains are rare. This is why most lines depend on public money.\n\nThe article also presents the debate about this money: airlines say that it is unfair, whereas rail companies answer that jet fuel is hardly taxed.\n\nFinally, it mentions technical solutions, such as private cabins or cars that can be used by day and by night. The last quotation sums up the paradox: the journey was uncomfortable, but the passenger wants to do it again.\n\n**Mots utiles.** *A berth* : une couchette ; *to sell out* : être complet ; *a subsidy, to subsidise* : une subvention, subventionner ; *around the clock* : jour et nuit."
       },
       {
-        "prompt": "Commente l'article en quatre à cinq minutes.",
-        "hint": "Une question, deux arguments avec des exemples, une nuance, une réponse.",
-        "solution": "*This raises the question of whether governments should support cleaner means of transport.*\n*On the one hand, public money can be justified. Night trains replace flights, and the market alone will not build them. The same thing is done for schools or roads.*\n*On the other hand, money is limited. A daily commuter train takes far more cars off the road than a sleeper used by a few tourists.*\n*To my mind, the best solution would be to make each means of transport pay for its pollution. Then travellers could compare real prices. In France, for instance, some short flights have been restricted when a fast train exists.*"
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This text raises the following question: should public money pay for cleaner ways of travelling?\n\n**First, there are good reasons to support night trains.** They replace flights, and the market alone will not build them, because a new train costs millions. We already accept this idea for roads and schools: nobody expects a school to make a profit. In France, several high-speed lines would never have been built without public money.\n\n**However, money is limited, so it has to go where it is most useful.** A commuter train takes thousands of cars off the road every day. A sleeper is used by a few hundred people, and many of them are tourists who could afford the real price. We should also ask whether a better daytime train would not do the same job.\n\n**To my mind, the best solution would be to make each means of transport pay for its pollution.** If jet fuel were taxed like petrol, travellers could compare real prices, and night trains might need less help. In the meantime, I think that subsidies make sense, provided that they are reviewed every few years."
       }
     ],
     "asks": [
       {
-        "prompt": "*Would you take a night train yourself?*",
-        "solution": "*I would, especially to go abroad. I am a light sleeper, so I might not rest much, but I would save a day. I would hesitate if it cost twice as much as a flight.*"
+        "prompt": "Would you take a night train yourself?",
+        "solution": "I would, especially to go abroad. I am a light sleeper, so I might not rest much, but I would save a day and a hotel room. I would hesitate if it cost twice as much as a flight."
       },
       {
-        "prompt": "*Do you think people really change their habits for the environment?*",
-        "solution": "*Some do, but most people change when the greener choice is also cheaper or easier. That is precisely what the article suggests.*"
+        "prompt": "Do you think people really change their habits for the environment?",
+        "solution": "Some do, but most people change when the greener choice is also cheaper or easier. That is precisely what the article suggests: travellers first talk about time and money. So if we want people to change, we should make the right choice the simple one."
       },
       {
-        "prompt": "*As a future engineer, how could you improve these trains?*",
-        "solution": "*I would work on lighter carriages and better insulation against noise. Smaller private cabins could also attract business travellers.*"
+        "prompt": "As a future engineer, how could you improve these trains?",
+        "solution": "I would work on lighter carriages and better insulation against noise. I would also design a bed that can be turned into a seat in a few seconds, so that the train could run by day. The hardest part would be to keep it safe and easy to clean."
+      },
+      {
+        "prompt": "The mayor of Valdorn preferred a train to a car park. Do you agree with him?",
+        "solution": "Yes, I do. A car park is only useful if people drive, and it brings traffic to the town. A train brings visitors who stay longer. However, the council takes a risk: if the line were closed again, the money would be lost."
+      },
+      {
+        "prompt": "Have low-cost airlines changed the way people travel?",
+        "solution": "They have changed it completely. Thirty years ago, flying was expensive, and many people had never taken a plane. Now a weekend abroad seems normal. It has given many people the chance to travel, but it has also made us forget the real cost of a flight."
       }
     ]
   },
@@ -37,31 +45,350 @@
     "chapterId": "02-methodologie-qcm-oral",
     "part": "article",
     "title": "The factory that hired its critics",
-    "context": "When a battery plant was announced near the town of Orrin, Paula Reyes organised the protest. She feared for the river, the traffic and the quiet valley where she had grown up. Two years later she goes through the factory gates every Monday morning, with a badge that reads \"independent observer\". The company pays for her time, but it cannot end her contract: only the town council can.\n\nThe idea came from the plant's director, who had seen a similar project collapse abroad after months of anger. Instead of holding a single public meeting, he invited eight residents, including the loudest opponents, to follow the construction and to read every environmental report. They may bring in an expert of their choice, and they publish what they find, whether the company likes it or not.\n\nThe results have surprised both sides. The observers forced the company to change its water system, which now takes almost half as much from the river as in the first design. The engineers, for their part, discovered that the residents knew things that no study had mentioned, such as the exact field that floods every tenth spring.\n\nNot everyone is convinced. Some of Reyes's former allies accuse her of having been bought. A few investors think that the company is taking a dangerous risk by paying people to find its faults. And eight observers cannot answer the larger question: does the world need more batteries, or fewer cars?\n\nReyes does not pretend that they can. \"I haven't become a supporter,\" she says. \"I have become a better opponent. Before, I was shouting at a wall. Now I know which door to knock on.\"",
+    "context": "When a battery plant was announced near the town of Orrin, Paula Reyes organised the protest. She feared for the river, the traffic and the quiet valley where she had grown up. Two years later she goes through the factory gates every Monday morning, with a badge that reads \"independent observer\". The company pays for her time, but it cannot end her contract: only the town council can.\n\nThe idea came from the plant's director, who had seen a similar project collapse abroad after months of anger. Instead of holding a single public meeting, he invited eight residents, including the loudest opponents, to follow the construction and to read every environmental report. They may bring in an expert of their choice, and they publish what they find, whether the company likes it or not.\n\nThe results have surprised both sides. The observers forced the company to change its water system, which now takes almost half as much from the river as in the first design. The engineers, for their part, discovered that the residents knew things that no study had mentioned, such as the exact field that floods every tenth spring.\n\nThe group meets once a month in the town library, and anyone may attend. At first, two hundred people came to every meeting; now there are about thirty. Some see this as a sign of trust, others as a sign of boredom.\n\nThe method has a price. Construction started seven months later than planned, and the company had to pay for studies that the law did not require. The director says that he does not regret it. \"Seven months is what we would have lost in court,\" he argues, \"and we would have lost our neighbours as well.\"\n\nNot everyone is convinced. Some of Reyes's former allies accuse her of having been bought. A few investors think that the company is taking a dangerous risk by paying people to find its faults. And eight observers cannot answer the larger question: does the world need more batteries, or fewer cars?\n\nSince the plant opened, delegations from three other towns have visited Orrin, and a wind-farm developer has copied the system. He did not copy everything, however: his observers may read the reports, but they are not allowed to publish them. When he asked Reyes to join, she refused. \"An observer who cannot speak is a decoration,\" she told him.\n\nReyes does not pretend to have all the answers. \"I haven't become a supporter,\" she says. \"I have become a better opponent. Before, I was shouting at a wall. Now I know which door to knock on.\"\n\n*Article written for this site. The people and the places are invented.*",
     "questions": [
       {
         "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
-        "hint": "Introduction (sujet, idée générale), puis deux ou trois idées dans tes mots. Pas d'avis personnel.",
-        "solution": "*This article is about a battery factory which decided to work with the people who were protesting against it.*\n*First, the journalist tells the story of Paula Reyes, a former protester who is now an independent observer. She is paid by the company, but only the town council can dismiss her.*\n*The author then explains the results: the factory now takes much less water from the river, and the engineers have learnt from local people.*\n*However, the article also mentions criticism. Some activists think that she has been bought, and some investors find the method risky.*"
+        "hint": "Introduction (nature du document, sujet, idée générale), puis trois ou quatre idées dans tes mots. Pas d'avis personnel ici.",
+        "solution": "This article is about a battery factory which decided to work with the people who were protesting against it.\n\nFirst, the journalist tells the story of Paula Reyes, a former protester who has become an independent observer. She is paid by the company, but only the town council can dismiss her. With seven other residents, she follows the project and can publish what she finds.\n\nThe author then explains the results: the factory now takes much less water from the river, and the engineers have learnt from local people. Construction started seven months late, but the director thinks that a court case would have been worse.\n\nHowever, the article also mentions criticism. Some activists think that she has been bought, and some investors find the method risky.\n\nFinally, we learn that other towns are interested in the idea, but that a developer has copied it without its main rule, the right to publish. Paula Reyes says that she is still an opponent, but a better one.\n\n**Mots utiles.** *A plant* : une usine ; *a resident* : un habitant ; *to dismiss someone* : renvoyer quelqu'un ; *a fault* : un défaut ; *a developer* : un promoteur."
       },
       {
-        "prompt": "Commente l'article en quatre à cinq minutes.",
-        "hint": "Une question, deux arguments avec des exemples, une nuance, une réponse.",
-        "solution": "*This raises the question of how citizens should take part in industrial projects.*\n*On the one hand, involving residents makes projects better. They know the area, as the example of the flooded field shows. It also creates trust, which saves time in the long run.*\n*On the other hand, there is a risk that such a group is only used for communication. If the observers can only improve details, the main decision is never discussed.*\n*I would argue that independence is the key. The observers can publish everything and choose their own expert: without these two rules, it would just be public relations.*"
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This text leads us to ask how citizens should take part in industrial projects.\n\n**First, listening to residents makes projects better.** They know the area, as the example of the flooded field shows. They also ask simple questions which experts sometimes forget to ask. In France, a public inquiry is held before most big projects, but people often feel that everything has already been decided. In Orrin, on the contrary, their remarks have changed the design.\n\n**However, there is a risk that such groups are only used for public relations.** If observers can only improve details, the main decision is never discussed. The wind-farm developer who does not let his observers publish is a good example: he wants the image without the control. It is also difficult to stay critical when you are paid by the company.\n\n**I would argue that independence makes all the difference.** The observers can publish everything, choose their own expert, and cannot be dismissed by the director. Without these three rules, the group would only be there for show. If I managed a project one day, I would rather meet my critics at the beginning than in court."
       }
     ],
     "asks": [
       {
-        "prompt": "*Has Paula Reyes betrayed her friends?*",
-        "solution": "*I don't think so. She has not changed her goal, she has changed her method. She obtained a new water system, which the protest alone had not achieved.*"
+        "prompt": "Has Paula Reyes betrayed her friends?",
+        "solution": "I don't think so. She has not changed her goal, she has changed her method. She has obtained a new water system, which the protest alone had not achieved. But I understand why her friends are worried: money always creates doubt."
       },
       {
-        "prompt": "*Would you like a factory to be built near your home?*",
-        "solution": "*It would depend on the risks and on the jobs. I would want to read independent reports before making up my mind.*"
+        "prompt": "Would you like a factory to be built near your home?",
+        "solution": "It would depend on the risks and on the jobs. I would want to read independent reports before making up my mind. If nobody accepts a factory near their home, then we have to accept that everything is made on the other side of the world."
       },
       {
-        "prompt": "*Do we need more batteries or fewer cars?*",
-        "solution": "*Probably both. We need batteries for the vehicles that remain, but lighter cars and better public transport would reduce the demand.*"
+        "prompt": "Do we need more batteries or fewer cars?",
+        "solution": "Probably both. We need batteries for the vehicles that remain, but lighter cars and better public transport would reduce the demand. The cleanest battery is the one we do not have to make."
+      },
+      {
+        "prompt": "Is an expert always right?",
+        "solution": "An expert knows more than I do about one subject, so I should listen first. But experts can miss something, like the field that floods in the article. They can also disagree with one another. That is why we need several opinions and public data."
+      },
+      {
+        "prompt": "As an engineer, how would you explain a technical project to the public?",
+        "solution": "I would use drawings and models rather than figures. I would also say clearly what we do not know yet. If you hide a problem and people find it later, they will never trust you again."
+      }
+    ]
+  },
+  {
+    "id": "anglais-dechets-espace",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "article",
+    "title": "Who will clean up the sky?",
+    "context": "On a clear night, a satellite crossing the sky looks peaceful. It is in fact travelling at more than seven kilometres per second, and it is not alone. For over sixty years, countries and companies have launched rockets, satellites and probes without asking what would happen to them afterwards. Today tens of thousands of pieces of debris larger than a fist are circling the Earth: dead satellites, empty rocket stages, lost tools. Millions of smaller fragments cannot even be tracked.\n\nAt that speed, size hardly matters: a small bolt can destroy a satellite. Astronauts have had to shelter in their capsules several times, and engineers regularly move satellites out of the way. Each collision creates new debris, which makes the next collision more likely. Some researchers fear a chain reaction that would make certain orbits unusable for generations. That would not only be a problem for scientists. Weather forecasts, maps on our phones and rescue services all depend on satellites. If a few key orbits became too dangerous, daily life on the ground would change within hours.\n\nThe solutions sound like science fiction. One team is building a robot whose arms will grab a dead satellite and drag it down until both burn up in the atmosphere. Others have tried a net, a harpoon, or a sail that opens at the end of the mission and slows the satellite down. The technology is difficult, but the bill is the real obstacle. Removing a single object costs tens of millions of euros, and nobody earns anything by doing it.\n\n\"Everybody agrees that the street should be swept,\" says Ines Falk, an engineer who designs clean-up missions. \"But everybody is looking at the neighbour's broom.\"\n\nThe law does not help. An object in space remains under the authority of the country that launched it, even when it has been silent for thirty years, so nobody may touch it without permission. And a machine that can catch a dead satellite could also catch a living one, which makes the military nervous.\n\nRules are slowly changing. In some countries, new satellites must now come down within five years of the end of their mission. Economists suggest going further: operators would pay a deposit before each launch and get it back only when their satellite had been removed, as with a glass bottle.\n\nMeanwhile, the traffic keeps growing. Companies are launching thousands of small satellites to bring the internet to places that cables will never reach. For a village school in the middle of a desert, that is excellent news. \"I don't want fewer satellites,\" says Falk. \"I want people to remember that what goes up has to come down.\"\n\n*Article written for this site. The people and the places are invented.*",
+    "questions": [
+      {
+        "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
+        "hint": "Introduction (nature du document, sujet, idée générale), puis trois ou quatre idées dans tes mots. Pas d'avis personnel ici.",
+        "solution": "This article deals with space debris, that is to say the waste that human beings have left around the Earth.\n\nThe journalist first describes the problem. Tens of thousands of large objects are travelling at more than seven kilometres per second, so even a small piece can destroy a satellite. Each collision makes new debris, and some researchers fear a chain reaction.\n\nThe author then presents possible solutions, such as a robot, a net or a sail. They are technically difficult, but the main problem is money, because nobody is paid to clean the sky.\n\nThere is also a legal problem: an object remains under the authority of the country that launched it, and the same machines could be used as weapons.\n\nFinally, the article explains that rules are changing. Some countries demand that satellites come down within five years, and economists would like operators to pay a deposit. This is urgent, because more and more satellites are being launched, often for good reasons.\n\n**Mots utiles.** *Debris* (indénombrable) : des débris ; *to track* : suivre à la trace ; *to sweep, a broom* : balayer, un balai ; *a deposit* : une caution, une consigne ; *a bolt* : un boulon."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This article raises a more general question: who should look after a place that belongs to everyone?\n\n**First, space shows what happens when nobody is responsible.** Everybody uses it, but nobody wants to pay. The image of the broom is very clear. We can see the same thing with plastic in the oceans or with greenhouse gases: each country waits for the others. A company which cleaned the sky alone would spend a fortune, and its competitors would benefit from it for free.\n\n**However, this does not mean that nothing can be done.** Clear rules work. In the 1980s, countries agreed to phase out the gases that were destroying the ozone layer, and the layer is recovering. For satellites, a deposit is a clever idea, because the operator gains something by doing the right thing. Engineers can help as well, by designing satellites which come down by themselves.\n\n**In my opinion, we should first stop making the problem worse.** It is much cheaper to plan the end of a satellite before its launch than to catch it thirty years later. This is true of any product: a good engineer should think about the end of its life on the first day."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Is it worth spending so much money on space?",
+        "solution": "I think it is. Satellites are used for weather forecasts, maps and rescue services, and most people use them every day without knowing it. But I would give priority to missions that help us on Earth rather than to space tourism."
+      },
+      {
+        "prompt": "Who should pay to remove old satellites?",
+        "solution": "The countries that launched them, because they have used space for free for decades. It would be unfair to make countries pay when they have never launched anything. For new satellites, the operator should pay in advance."
+      },
+      {
+        "prompt": "What do you think of launching thousands of small satellites for the internet?",
+        "solution": "I have mixed feelings. It is a real chance for isolated villages, and it can save lives after an earthquake. But astronomers complain that it is getting harder to observe the sky. The number of satellites should be decided by countries together, not by one company."
+      },
+      {
+        "prompt": "Can you give another example of something designed without thinking about its end?",
+        "solution": "Yes, wind turbine blades. They are made of materials which are very strong but hard to recycle, and the first ones are now being replaced. Engineers are working on blades which can be taken apart. If the end of these blades had been planned from the start, this work would already be done."
+      },
+      {
+        "prompt": "Would you like to work in the space industry?",
+        "solution": "I would love to, because everything has to be light, reliable and tested many times. What attracts me is the teamwork: a satellite is built by people from many countries. On the other hand, a project can last ten years, so you have to be patient."
+      }
+    ]
+  },
+  {
+    "id": "anglais-robot-visiteur",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "article",
+    "title": "A visitor with wheels",
+    "context": "Every afternoon at four, Mrs Albright puts on her glasses and waits for her visitor. He is ninety centimetres tall, rolls on three wheels and never takes off his coat, because it is painted on. His name is Toby, and he is the newest member of staff at Hollybank, a care home for sixty elderly residents.\n\nToby does not lift residents or give out medicine. He reminds people to drink, plays the songs of their youth and asks how they slept. If somebody does not answer, or answers strangely, he calls a nurse. The manager, Daniel Osei, bought him after a winter in which he could not fill nine jobs out of forty. \"I would have preferred nine people,\" he says. \"They didn't apply.\"\n\nThe first results are better than he had expected. Residents drink more, which means fewer falls and fewer trips to hospital. Nurses spend less time walking from door to door with a checklist, and some of them say that they finally have time to sit down and talk. As for the residents, they quickly made up their minds. A few refuse to let the machine in. Most treat it like a pet: they know exactly what it is, and they are pleased to see it.\n\nThis is precisely what worries Helen Marsh, who teaches ethics at a medical school. \"A robot can say that it is happy to see you,\" she explains. \"It isn't. With people who are losing their memory, that is close to a lie.\" She is also afraid that a temporary solution will become a permanent excuse. If a machine can keep a lonely person company for the price of a second-hand car, why would anyone pay for a nurse?\n\nFamilies are divided too. Mrs Albright's son was angry when he first heard about Toby. Then he noticed that his mother had started telling him about her day again. He also discovered something that nobody had told him: the robot recorded what it heard. The home has since changed the settings, and every family now signs an agreement about who may listen to what.\n\nOsei does not think that he has found the answer to the shortage of staff. He has asked the manufacturer for one change only: a button which lets residents send the robot away. \"It is the most popular feature,\" he laughs. \"People like being able to say no to someone.\"\n\nAnd Mrs Albright? When we ask her whether Toby is a friend, she looks at us as if we had lost our minds. \"Don't be silly,\" she says. \"He's a machine. But he is on time, and he lets me finish my sentences.\"\n\n*Article written for this site. The people and the places are invented.*",
+    "questions": [
+      {
+        "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
+        "hint": "Introduction (nature du document, sujet, idée générale), puis trois ou quatre idées dans tes mots. Pas d'avis personnel ici.",
+        "solution": "This article is about a small robot which visits elderly people in a care home.\n\nFirst, the journalist describes what the robot, called Toby, can do. It does not replace nurses for medical care: it reminds residents to drink, talks to them and calls for help if something is wrong. The manager bought it because he could not find enough staff.\n\nThe author then gives the first results, which are rather positive. Residents drink more, there are fewer accidents, and nurses have more time to talk.\n\nHowever, the article also presents doubts. A specialist in ethics thinks that a machine which pretends to have feelings is almost lying. She fears that robots will become an excuse not to hire people. There was also a problem of privacy, as the robot recorded conversations.\n\nFinally, the last words are given to a resident, Mrs Albright. She knows very well that Toby is only a machine, but she enjoys its visits. Her last sentence suggests that human visitors are often in a hurry.\n\n**Mots utiles.** *A care home* : une maison de retraite médicalisée ; *staff* : le personnel ; *a shortage* : une pénurie ; *to remind someone to do something* : rappeler à quelqu'un de faire quelque chose ; *privacy* : la vie privée."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "The question I would like to discuss is whether machines should take care of people.\n\n**On the one hand, robots can be a real help.** Our populations are getting older, and many jobs in care homes are not filled, because they are tiring and badly paid. If a machine reminds residents to drink, a nurse can do what a machine cannot do: listen, comfort, make a decision. We already accept this for other tasks. Nobody is shocked by an automatic blood pressure monitor.\n\n**On the other hand, care is not only a list of tasks.** The danger is that we get used to treating it that way. If a robot is cheaper, a manager may be tempted to buy a second one instead of raising wages. There is also the question of truth and of privacy: elderly people who are losing their memory cannot always give their consent. The story of the recordings shows how easily this point is forgotten.\n\n**For my part, I would accept such a robot under three conditions:** it should never replace a member of staff, it should always say that it is a machine, and the residents should be able to refuse it. That is why I like the button in the article. It is a very simple feature, but it respects people."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Would you accept such a robot for your own grandparents?",
+        "solution": "Yes, if they agreed. I would ask them first, and I would keep visiting them just as often. I would not want the robot to become an excuse for me. What would worry me most is the recording of private conversations."
+      },
+      {
+        "prompt": "Do robots destroy jobs?",
+        "solution": "They destroy some and create others, but not in the same places, and not for the same people. In this article, the robot does work that nobody applied for. The real question is whether the people whose jobs disappear are trained for new ones."
+      },
+      {
+        "prompt": "Why do so few people want to work in care homes?",
+        "solution": "The work is physically hard, the hours are long and the pay is low. During the pandemic, everyone said that these jobs were essential, but not much has changed. Better wages, and fewer residents for each member of staff, would certainly help."
+      },
+      {
+        "prompt": "What should a machine never do, in your opinion?",
+        "solution": "It should never make a serious decision alone, for example stop a treatment or refuse someone a job. A machine can give information or advice, but a person must be able to explain the decision and to answer for it."
+      },
+      {
+        "prompt": "What did you learn from talking with older people?",
+        "solution": "My grandfather was a mechanic, and he taught me to listen to an engine before taking it apart. I have learnt that older people remember how things were done with very few tools. We should ask them more questions while we can."
+      }
+    ]
+  },
+  {
+    "id": "anglais-ile-billet",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "article",
+    "title": "A ticket for the island",
+    "context": "Until last spring, nobody needed a ticket to visit Saint Orla. The island has one harbour, three hundred inhabitants and a colony of seabirds that attracts photographers from all over the world. On a sunny Saturday in August, four thousand visitors could step off the ferries before lunch. They stayed for three hours on average, left their bottles on the cliffs and spent, according to the island's only baker, \"about the price of one coffee, shared between two\".\n\nSince April, visitors have had to book in advance. Only eight hundred people a day may land, and each of them pays a small fee, which is used to repair the paths and to employ two wardens. The birds were the first to benefit: they have returned to a cliff which they had avoided for ten years.\n\nThe islanders' opinions are less simple. Families who rent out rooms are delighted, because guests who have to plan their trip tend to stay for the night. The owner of the souvenir shop has lost half of his customers and talks about closing. Young people, who had been leaving because every house was being turned into a holiday home, hope that prices will finally stop rising. One ferry company now runs fewer boats in summer, but it offers guided tours in spring and autumn, when the harbour used to be empty.\n\nOn the mainland, the decision has caused an argument. \"Nature belongs to everyone,\" says Colin Dray, who runs one of the ferry companies. \"With these tickets, it belongs to people who own a computer and plan their holidays in February.\" He points out that families from the town across the bay used to come on the spur of the moment, when the weather was fine. Now the good days are sold out weeks ahead.\n\nThe mayor, Aileen Roy, admits that he has a point. This summer, one ticket in ten is given free of charge to local schools and charities, and a few places are kept for people who turn up on the day. \"We didn't want to build a wall,\" she says. \"We wanted to build a door.\"\n\nOther places are watching closely. Several cities have already limited cruise ships or introduced an entrance fee. Experts doubt that tickets alone will solve the problem, since the visitors who are turned away simply go somewhere else. The number of travellers keeps growing, but the number of islands does not.\n\nBack in the harbour, a notice on the ticket office sums up the new rules in three languages. Underneath, somebody has added a line by hand: \"The birds say thank you.\"\n\n*Article written for this site. The people and the places are invented.*",
+    "questions": [
+      {
+        "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
+        "hint": "Introduction (nature du document, sujet, idée générale), puis trois ou quatre idées dans tes mots. Pas d'avis personnel ici.",
+        "solution": "This article deals with mass tourism, through the example of a small island which now limits the number of its visitors.\n\nFirst, the journalist describes the situation before the change. Up to four thousand people could arrive in one morning. They left litter on the cliffs, stayed for a few hours and spent very little.\n\nSince April, only eight hundred people a day have been allowed to land, and they have to pay a small fee. Nature has already recovered, as the birds have come back.\n\nThe author then shows that opinions are divided. People who rent out rooms are happy, whereas the owner of the souvenir shop has lost half of his customers. A ferry owner thinks that the system is unfair to people who cannot plan their trips.\n\nIn response, the mayor has kept some free tickets for schools and charities. Finally, the article reminds us that other places have the same problem, and that visitors who cannot come go somewhere else.\n\n**Mots utiles.** *A cliff* : une falaise ; *a warden* : un gardien ; *a fee* : un droit d'entrée ; *on the spur of the moment* : sur un coup de tête ; *a charity* : une association caritative."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This text raises an interesting question: is it fair to limit access to beautiful places?\n\n**First, limits are sometimes necessary.** Four thousand visitors in one morning destroy what they have come to see. The return of the birds proves that the ticket works. In France, some places have made the same choice: you have to book to visit the calanque of Sugiton, near Marseille, in summer. The aim is not to make money, but to protect the soil and the trees.\n\n**However, a limit always leaves someone outside.** If the price is high, only rich people can come. Even if it is low, as on Saint Orla, those who book first are often those who have time, internet access and regular holidays. The ferry owner has a financial interest in this debate, but his argument is serious.\n\n**I believe that a limit can be fair if it is not based on money.** Free tickets for schools, or a draw, are good solutions. We could also show people other places, so that they do not all go to the same island on the same day. After all, it is often a few famous pictures that make everybody want to go to the same place."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Have you ever visited a place that was too crowded?",
+        "solution": "Yes, I went to Mont Saint-Michel in August, and I mostly saw other people's backs. I would have enjoyed it more in the evening, when the day visitors had left. Since then, I have tried to travel outside the busiest weeks."
+      },
+      {
+        "prompt": "Are social networks responsible for mass tourism?",
+        "solution": "Partly. A single picture can send thousands of people to the same spot, just to take the same photo. But cheap flights and online rentals play a bigger role. Social networks tell people where to go; low prices allow them to get there."
+      },
+      {
+        "prompt": "Is tourism good for a region?",
+        "solution": "It creates jobs, and it can save old buildings or traditional skills. But a region which relies only on tourism is fragile, as the pandemic showed. The best situation is a mix of activities, with visitors who come all year round."
+      },
+      {
+        "prompt": "Would you be ready to travel less?",
+        "solution": "I would be ready to fly less. I would rather take one long journey than four short weekends. It is easy to say when you are a student without much money, but I hope I will keep this habit later."
+      },
+      {
+        "prompt": "How could technology help the island?",
+        "solution": "A simple app could show how many people are already there and suggest another day or another walk. Sensors could count visitors on the paths, without recording who they are. But the island would still need wardens: a phone cannot pick up a bottle."
+      }
+    ]
+  },
+  {
+    "id": "anglais-usine-verte",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "image",
+    "title": "Going green",
+    "context": "*Cartoon. Document créé pour ce site.*",
+    "image": {
+      "src": "/images/kholles/an-usine-verte.svg",
+      "alt": "Dessin humoristique. Une usine dont trois cheminées crachent une épaisse fumée grise. Un peintre, sur une nacelle, couvre une cheminée de feuilles vertes. Un tuyau rejette un liquide marron dans une rivière, où flotte un poisson mort. Une banderole dit « We are going green! ». Au premier plan, un homme en costume dit au peintre : « Perfect! Now add a few birds to the smoke. »",
+      "width": 900,
+      "height": 620
+    },
+    "questions": [
+      {
+        "prompt": "Présente le document, puis décris-le en deux ou trois minutes.",
+        "hint": "Commence par la nature et le sujet. Décris ensuite ce qu'on voit, de l'ensemble aux détails. Termine par le message.",
+        "solution": "This document is a cartoon about companies which claim to protect the environment.\n\nIn the centre, we can see a factory with three chimneys. Thick grey smoke is coming out of them. On the right, a pipe is pouring a brown liquid into a river, where a dead fish is floating.\n\nA painter is standing on a platform. He is painting green leaves on one of the chimneys. A banner hanging on the wall says \"We are going green!\".\n\nIn the foreground, a man in a suit, who is probably the director, is pointing at the painter. He seems satisfied, and he says: \"Perfect! Now add a few birds to the smoke.\"\n\nThe cartoon is funny because the man has understood nothing, or pretends not to understand. The factory has only changed its colour, not the way it works. The cartoonist denounces what is called *greenwashing*.\n\n**Mots utiles.** *A chimney* : une cheminée ; *smoke* : la fumée ; *a banner* : une banderole ; *in the foreground / background* : au premier plan / à l'arrière-plan ; *to claim* : prétendre."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This cartoon leads us to a question: can we trust companies when they say that they are green?\n\n**First, the cartoonist is right to be suspicious.** Looking green helps to sell. We see leaves and blue skies in advertisements for cars, planes or bottled water. Very often, a company talks a lot about a small improvement and says nothing about the rest. The smoke and the brown river are still there, but the eye is attracted by the leaves.\n\n**However, not everything is a lie.** Some companies have really changed. Some steelworks, for example, are trying to replace coal with hydrogen, which costs a lot of money. If we laugh at every effort, those who are making a real effort will be discouraged. We need a way to tell the difference.\n\n**In my opinion, the answer is figures rather than pictures.** A company should publish its emissions every year, and an independent organisation should check them. As consumers, we can also ask a simple question: what has changed in the factory? In the cartoon, the answer would be \"nothing, except the paint\"."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Have you ever seen an example of greenwashing?",
+        "solution": "Yes, I remember an advertisement for a large car driving through a forest, as if it were good for the trees. There was not a single figure about its consumption. The picture did all the work."
+      },
+      {
+        "prompt": "What is the role of the engineer in this cartoon?",
+        "solution": "He is missing! There is a painter and a director, but nobody is working on the smoke. An engineer would have put a filter on the chimneys, treated the water and reduced the energy needed. It is less visible, but it is what matters."
+      },
+      {
+        "prompt": "Should misleading green advertising be banned?",
+        "solution": "I think so. If a company says that a product is good for the planet, it should be able to prove it. In France and in the European Union, rules on this subject are becoming stricter. The fine should be higher than the cost of the campaign."
+      },
+      {
+        "prompt": "Can humour change people's minds?",
+        "solution": "It can make us think, because we understand the message in two seconds and remember it. But a cartoon does not explain how to solve the problem. It opens the door, then we need articles, figures and debates."
+      },
+      {
+        "prompt": "Do you pay attention to the environment when you buy something?",
+        "solution": "I try to. I buy second-hand clothes, and I kept my last phone for five years. But I do not always have the time or the money to choose. It would be easier if the information were clear on the label."
+      }
+    ]
+  },
+  {
+    "id": "anglais-guichet-humain",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "image",
+    "title": "Talk to a human",
+    "context": "*Cartoon. Document créé pour ce site.*",
+    "image": {
+      "src": "/images/kholles/an-guichet-humain.svg",
+      "alt": "Dessin humoristique dans un hall d'accueil. À gauche, quatre bornes automatiques avec un visage souriant, sous le panneau « No waiting! » : personne ne les utilise. À droite, une employée est assise derrière un guichet, sous le panneau « Talk to a human ». Une longue file de personnes attend devant elle. Une femme dit à son voisin : « Two hours! But it's worth it. »",
+      "width": 960,
+      "height": 600
+    },
+    "questions": [
+      {
+        "prompt": "Présente le document, puis décris-le en deux ou trois minutes.",
+        "hint": "Commence par la nature et le sujet. Décris ensuite ce qu'on voit, de l'ensemble aux détails. Termine par le message.",
+        "solution": "This document is a cartoon about automatic services.\n\nThe scene takes place in a hall, perhaps in a bank, a station or a public office. On the left, there are four machines with a smiling face on the screen. The sign above them says \"No waiting!\", but nobody is using them.\n\nOn the right, a woman is sitting behind a desk. She is the only employee. Above her, we can read \"Talk to a human\". A long queue of people is waiting to speak to her.\n\nOne of the customers says: \"Two hours! But it's worth it.\" She does not seem angry.\n\nThe contrast between the two sides is surprising. We would expect people to choose the faster solution, but they prefer to wait for a real person. The cartoonist suggests that human contact has become rare, and therefore precious.\n\n**Mots utiles.** *A queue, to queue* : une file, faire la queue ; *a screen* : un écran ; *a desk* : un bureau, un guichet ; *a customer* : un client ; *it's worth it* : ça vaut la peine."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This cartoon raises the following question: can machines replace people who deal with the public?\n\n**On the one hand, automatic services are useful.** They are open day and night, they are quick for simple tasks, and some people like not having to talk to anyone. I would not go back to queueing at a desk to buy a train ticket. For a company, they also cost less than an employee.\n\n**On the other hand, they only answer the questions they were designed for.** When your problem is unusual, you go round in circles and repeat \"speak to an adviser\". Elderly people, or people who do not read easily, may simply give up. In France, millions of people find it hard to use online public services. In this case, saving money means that some people lose access to their rights.\n\n**In my view, we should not have to choose.** Machines should do the simple part, so that employees have more time for complicated cases. The cartoon shows the opposite: there is only one human left, and she has to deal with everybody. If two of the machines were replaced by people, the queue would disappear."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Which side of the hall would you choose?",
+        "solution": "It depends on what I need. To print a document, I would go to the machine. If I had a problem with my contract, I would join the queue. What matters is to have the choice."
+      },
+      {
+        "prompt": "Have you ever had a bad experience with an automatic service?",
+        "solution": "Yes, I once spent forty minutes with a chatbot because a parcel had been delivered to the wrong address. It kept asking for a number that I did not have. In the end, a neighbour brought me the parcel."
+      },
+      {
+        "prompt": "Could artificial intelligence make these machines better?",
+        "solution": "Certainly. They will understand questions much better, and they can already translate. But they can also give a wrong answer with great confidence. For important decisions, a person should check, and the customer should know who is speaking."
+      },
+      {
+        "prompt": "Do machines make us less sociable?",
+        "solution": "I would say that they remove small conversations, with a cashier or a ticket inspector. We do not notice it, but for a lonely person, it may be the only conversation of the day. Some supermarkets have opened slow checkouts for this reason."
+      },
+      {
+        "prompt": "Which jobs will never be done by a machine?",
+        "solution": "I am careful with the word 'never'. But I think that jobs based on trust, such as teaching, nursing or judging, will always need people. We accept a mistake from a person more easily than from a machine, because a person can explain it and apologise."
+      }
+    ]
+  },
+  {
+    "id": "anglais-ciel-etoile",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "image",
+    "title": "Switch off. Look up.",
+    "context": "*Poster for a campaign called Dark Nights Week. Document créé pour ce site.*",
+    "image": {
+      "src": "/images/kholles/an-ciel-etoile.svg",
+      "alt": "Affiche en deux moitiés. À gauche, une ville de nuit très éclairée, avec des lampadaires et des enseignes, sous un ciel orange sans étoiles. À droite, la même ville avec peu de lumières, sous un ciel sombre rempli d'étoiles ; une personne et un enfant regardent vers le haut. Texte : « Last night, you missed 3,000 stars. Switch off. Look up. Dark Nights Week, 12-18 November. »",
+      "width": 640,
+      "height": 860
+    },
+    "questions": [
+      {
+        "prompt": "Présente le document, puis décris-le en deux ou trois minutes.",
+        "hint": "Commence par la nature et le sujet. Décris ensuite ce qu'on voit, de l'ensemble aux détails. Termine par le message.",
+        "solution": "This document is a poster for an event called Dark Nights Week. Its aim is to make people aware of light pollution.\n\nThe poster is divided into two parts. On the left, we can see a city at night. Street lamps, windows and shop signs are all lit. The sky is orange and completely empty.\n\nOn the right, we recognise the same buildings, but most of the lights are off. The sky is dark blue and full of stars. In front of the buildings, an adult and a child are looking up, and the child is pointing at the sky.\n\nThe main sentence is \"Last night, you missed 3,000 stars\". It speaks directly to the reader, as if something had been stolen from us. Below, two short orders tell us what to do: \"Switch off. Look up.\"\n\nThe poster is effective because it does not blame people. It does not talk about bills or laws: it shows what we could gain, which is a beautiful sky.\n\n**Mots utiles.** *A poster* : une affiche ; *light pollution* : la pollution lumineuse ; *a street lamp* : un lampadaire ; *to be aware of* : être conscient de ; *to miss* : manquer, rater."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "Looking at this poster, we may ask ourselves whether cities should switch off their lights at night.\n\n**First, there are strong arguments for it.** Light which goes up into the sky is wasted energy, and somebody pays for it. It also disturbs animals: insects die around street lamps, and birds lose their way. It may even affect our sleep. Since energy prices went up, many French towns have switched off their street lamps in the middle of the night, and many residents have got used to it.\n\n**On the other hand, light also makes people feel safe.** Someone who walks home alone at midnight may not want to admire the stars. Shops and tourism need light as well: it is hard to imagine some city centres without their signs. If everything went dark, some people would simply stay at home.\n\n**I think that the choice is not between light and darkness.** Engineers can now design lamps which only light the ground, or which get brighter when someone comes near. With such lamps, we could keep the streets safe and see the stars again. The poster asks us to switch off, but I would add: switch off what is useless."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Can you see the stars where you live?",
+        "solution": "Only the brightest ones, because I live near a large town. Last summer, I went camping in the mountains, and I was surprised to see the Milky Way. I had only seen it in books. It made me understand what the poster means."
+      },
+      {
+        "prompt": "Would you feel safe if street lamps were switched off?",
+        "solution": "Not everywhere. In my street, yes, because I know it well. In a city centre at night, I would prefer some light. Several towns have noticed that crime did not increase, but the feeling of safety matters too."
+      },
+      {
+        "prompt": "Is a poster still a good way to convince people in the age of the internet?",
+        "solution": "I think it is. You cannot skip a poster at a bus stop. It has only a few seconds to work, so the message must be simple. This one could also be shared online, because the picture is strong."
+      },
+      {
+        "prompt": "What technical solution would you suggest?",
+        "solution": "I would use shielded LED lamps, so that no light goes up. I would add motion sensors and a control system which dims the lights after eleven. The town would measure the energy saved and publish the result."
+      },
+      {
+        "prompt": "Name another kind of pollution that people do not notice.",
+        "solution": "Noise. We get used to traffic or to ventilation, but our bodies do not. It affects sleep and concentration. Like light, it can be reduced quickly: when the source stops, the pollution stops."
+      }
+    ]
+  },
+  {
+    "id": "anglais-ia-devoirs",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "image",
+    "title": "Homework and AI",
+    "context": "*Bar chart. The survey and the college are fictional. Document créé pour ce site.*",
+    "image": {
+      "src": "/images/kholles/an-ia-devoirs.svg",
+      "alt": "Diagramme en barres. Pour chaque usage de l'IA, la part des élèves qui le déclarent et la part imaginée par les professeurs. Vérifier l'orthographe : 62 % et 30 %. Comprendre une leçon : 55 % et 18 %. Trouver des idées : 48 % et 35 %. Écrire tout le devoir : 14 % et 58 %. Ne jamais l'utiliser : 17 % et 5 %.",
+      "width": 900,
+      "height": 640
+    },
+    "questions": [
+      {
+        "prompt": "Présente le document, puis décris-le en deux ou trois minutes.",
+        "hint": "Commence par la nature et le sujet. Décris ensuite ce qu'on voit, de l'ensemble aux détails. Termine par le message.",
+        "solution": "This document is a bar chart about the use of artificial intelligence for homework. It compares the answers of students with what their teachers imagine. The survey was carried out at a fictional college, with 1,000 students and 200 teachers.\n\nAccording to the students, the most common use is to check spelling and grammar: 62 per cent of them say that they do it. More than half also use AI to understand a lesson, whereas teachers put the figure at only 18 per cent.\n\nThe largest gap concerns writing the whole essay. Teachers estimate that 58 per cent of students ask a machine to do it, but only 14 per cent of students admit it. This is about a quarter of the teachers' estimate.\n\nFinally, 17 per cent of students say that they never use AI, which is far more than teachers expect.\n\nTo sum up, teachers think that students cheat, while students say that they learn. Of course, some students may not have told the truth.\n\n**Mots utiles.** *A survey* : une enquête ; *a gap* : un écart ; *spelling* : l'orthographe ; *to cheat* : tricher ; *to admit* : reconnaître ; *an estimate, to estimate* : une estimation, estimer ; *a quarter* : un quart."
+      },
+      {
+        "prompt": "Commente le document en quatre ou cinq minutes, autour d'une question que tu annonces.",
+        "hint": "Une question, deux parties avec des exemples précis, puis une réponse personnelle.",
+        "solution": "This chart leads us to ask whether artificial intelligence helps students to learn.\n\n**First, it can be an excellent tool.** If I do not understand a lesson, I can ask for another explanation or for an exercise, at any time and without feeling stupid. Private lessons used to be reserved for families who could pay for them. The figures show that this is what many students do: more than half of them use AI to understand.\n\n**However, there is a difference between help and replacement.** If the machine writes the essay, the student learns nothing, except how to ask. And the machine makes mistakes, which you can only see if you already know the subject. We must also be careful with the figures: students know what they are supposed to answer, so 14 per cent is probably too low.\n\n**In my opinion, AI helps students only if it does not do the work for them, and this requires trust.** Today, as the chart shows, teachers and students do not see the same thing. They should agree on clear rules, for example: you may use AI to check your work, but you must say so. Teachers could also ask questions about the essay in class. If you have really written it, you can explain it."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Do you use artificial intelligence to study?",
+        "solution": "Yes, mainly to check my English or to find another method for an exercise. I always try to do it on my own first. If I read the solution too early, I have the feeling that I understand, but I cannot do it again the next day."
+      },
+      {
+        "prompt": "Do you believe the students' answers?",
+        "solution": "Not completely. Such a survey ought to be anonymous, but we do not know whether it was. Some students may also not realise that they have done more than 'getting ideas'. On the other hand, teachers mostly notice the cases which go wrong."
+      },
+      {
+        "prompt": "Should AI be banned at school?",
+        "solution": "I don't think that a ban would work, because students have it on their phones. It would be better to teach them how it works and when it is wrong. But some exams should still be taken with a pen and nothing else."
+      },
+      {
+        "prompt": "How should homework change?",
+        "solution": "It could be shorter and more personal. For example, students could film an experiment, or explain a result to the class. A machine can write a page, but it cannot stand in front of thirty people and answer their questions."
+      },
+      {
+        "prompt": "Will engineers still need to learn how to calculate or to write code?",
+        "solution": "Yes. A tool gives an answer, but the engineer is responsible for it. If you cannot estimate a result, you will not see that the machine is wrong by a factor of ten. We learnt to count before we used calculators, for the same reason."
       }
     ]
   }
