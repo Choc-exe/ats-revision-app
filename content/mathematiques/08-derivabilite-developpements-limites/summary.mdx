@@ -18,4 +18,11 @@ $$\sin x = x - \frac{x^3}{6} + o(x^4) \quad ; \quad \cos x = 1 - \frac{x^2}{2} +
 | :--- | :--- |
 | **Parité** | Fonction paire $\implies$ uniquement des puissances paires dans son $\text{DL}(0)$ |
 | **Primitivation** | On intègre terme à terme le polynôme et le reste passe de $o(x^n)$ à $o(x^{n+1})$ |
+| **Composition** | L'intérieur doit tendre vers $0$ : $\mathrm{e}^{\cos x} = \mathrm{e} \times \mathrm{e}^{\cos x - 1}$ |
 | **Dérivation** | Uniquement si l'on sait à l'avance que $f'$ admet un DL (ex. $f$ de classe $\mathcal{C}^{n+1}$) ; l'ordre baisse de 1 |
+
+**Limite :** on augmente l'ordre jusqu'à obtenir, après simplification, un premier terme non nul.
+
+**Classe $\mathcal{C}^1$ en $x_0$ :** $f$ continue, puis taux d'accroissement, puis $f'(x) \to f'(x_0)$.
+
+**Extremum en un point intérieur :** $f'(x_0) = 0$ est nécessaire, mais pas suffisant. On regarde le signe de $f'$ de chaque côté, ou le premier terme non nul de $f(x_0 + h) - f(x_0)$.

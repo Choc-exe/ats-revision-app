@@ -179,5 +179,24 @@
     "front": "Dérivées $n$-ièmes de $\\sin$ et de $\\frac{1}{1-x}$",
     "back": "On les trouve sur les premiers rangs, puis on les prouve par récurrence.",
     "formula": "$\\sin^{(n)}(x) = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$ et $\\left(\\frac{1}{1-x}\\right)^{(n)} = \\frac{n!}{(1-x)^{n+1}}$"
+  },
+  {
+    "id": "fc-math-08-28",
+    "category": "Définition",
+    "front": "Point anguleux et tangente verticale : que vaut le taux d'accroissement ?",
+    "back": "Point anguleux : deux limites finies différentes à gauche et à droite, comme $|x|$ en $0$. Tangente verticale : $f$ est continue et le taux tend vers l'infini, comme pour $\\sqrt{x}$ en $0$. Dans les deux cas, $f$ n'est pas dérivable."
+  },
+  {
+    "id": "fc-math-08-29",
+    "category": "Méthode",
+    "front": "Comment montrer qu'une fonction prolongée en $x_0$ est de classe $\\mathcal{C}^1$ ?",
+    "back": "1. $f$ est continue en $x_0$. 2. Le taux d'accroissement a une limite finie : c'est $f'(x_0)$. 3. $f'(x) \\to f'(x_0)$ quand $x \\to x_0$.",
+    "tip": "La formule trouvée pour $f'(x)$ quand $x \\neq x_0$ ne s'applique pas en $x_0$."
+  },
+  {
+    "id": "fc-math-08-30",
+    "category": "Piège Classique",
+    "front": "Comment développer $\\mathrm{e}^{\\cos x}$ en $0$ ?",
+    "back": "L'exposant tend vers $1$, pas vers $0$. On écrit $\\mathrm{e}^{\\cos x} = \\mathrm{e} \\times \\mathrm{e}^{\\cos x - 1}$ et on développe avec $u = \\cos x - 1$ : $\\mathrm{e}\\left(1 - \\frac{x^2}{2} + o(x^2)\\right)$."
   }
 ]
