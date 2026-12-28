@@ -1,51 +1,290 @@
 ---
-title: "Devoir — Robot de tri de déchets"
-duration: "1h"
-points: 20
+title: "DS — Robot de tri de déchets"
+duration: "4h"
+points: 120
+program: "analyse des systèmes, SysML, chaînes d'information et de puissance, écarts, cycle de vie, apprentissage supervisé. Révisions : cinématique, systèmes asservis, bases de dynamique et d'énergie."
 ---
 
-Un robot trie des déchets sur un tapis roulant. Une caméra les photographie, un programme reconnaît la matière, puis un bras saisit l'objet et le dépose dans le bon bac.
+Dans un centre de tri, des objets mélangés défilent sur un tapis. Une caméra et un ordinateur reconnaissent leur matière. Un robot à trois axes les saisit avec une ventouse et les dépose dans le bon bac.
 
-## Partie I — Analyse du système (8 points)
+<SchemaPlaceholder src="/images/sii/ds/05-robot.svg" alt="Robot vu de face : une poutre horizontale porte un chariot, un axe vertical et une ventouse au-dessus du tapis ; bacs métal, verre et plastique de part et d'autre" caption="Figure 1 — Le robot, vu de face. Le tapis avance suivant y, perpendiculaire à la figure." />
 
-1. **(2 pts)** Donner deux acteurs extérieurs et le service principal rendu par le système.
-2. **(3 pts)** Compléter les deux chaînes avec les composants : caméra, ordinateur, écran de supervision, réseau électrique, variateur, moteur synchrone, réducteur, pince.
-3. **(3 pts)** Rédiger deux exigences chiffrées pour ce robot, avec un critère, un niveau et une tolérance. Pour l'une d'elles, proposer un essai de vérification.
+<SchemaPlaceholder src="/images/sii/ds/05-exigences.svg" alt="Diagramme des exigences : trier les déchets (1), qui contient cadence d'au moins 30 objets par minute (1.1), qualité du tri avec exactitude d'au moins 90 % et au plus 2 % de verre manqué (1.2), masse jusqu'à 2,0 kg avec un coefficient de sécurité d'au moins 2 (1.3), axe horizontal avec un temps de réponse d'au plus 0,15 s et un dépassement d'au plus 10 % (1.4), énergie d'au plus 0,25 kWh pour 1000 objets (1.5). Un essai sur 1000 objets vérifie 1.2, la ventouse satisfait 1.3" caption="Figure 2 — Diagramme des exigences." />
 
-<DsSolution title="Corrigé de la partie I" points="8 pts">
+**Données générales** : $g = 10\ \text{m}\cdot\text{s}^{-2}$ ; $1\ \text{kWh} = 3{,}6 \times 10^6\ \text{J}$ ; vitesse du tapis : $0{,}50\ \text{m}\cdot\text{s}^{-1}$.
 
-1. Acteurs : l'opérateur du centre de tri, le tapis roulant (ou les déchets), le réseau électrique. Service : séparer les déchets par matière.
-2. Information : caméra (acquérir), ordinateur (traiter), écran (communiquer). Puissance : réseau électrique (alimenter), variateur (moduler), moteur (convertir), réducteur (transmettre), pince (agir).
-3. Exemples : « Le robot trie au moins $40$ objets par minute, à $5\,\%$ près » ; « le taux d'erreur de tri est inférieur à $3\,\%$ ». Essai pour la seconde : faire passer $1000$ objets de matière connue et compter les erreurs.
+## Partie I — Lire les diagrammes (16 points)
+
+<SchemaPlaceholder src="/images/sii/ds/05-cas.svg" alt="Diagramme des cas d'utilisation du robot de tri : les acteurs tapis et bacs sont reliés à « Trier les objets par matière », le technicien à « Régler le robot », le superviseur à « Signaler un défaut »" caption="Figure 3 — Diagramme des cas d'utilisation." />
+
+1. **(2 pts)** Sur la figure 3, que représentent le cadre, les ellipses et les personnages ? Le tapis fait-il partie du système étudié ?
+2. **(3 pts)** Pour chaque question, donner le diagramme SysML à consulter : a) De quels composants l'axe horizontal est-il fait ? b) Quelle énergie circule entre le variateur et le moteur ? c) Que fait le robot si un objet tombe pendant le transport ? d) Quelle précision le client demande-t-il ? e) Qui règle le robot ? f) Quel essai prouve que la cadence est tenue ?
+3. **(3 pts)** Placer les composants suivants dans la chaîne d'information et dans la chaîne de puissance de l'axe horizontal, avec leur fonction : ordinateur, réseau électrique, réducteur et courroie, caméra, variateur, écran de supervision, moteur, chariot.
+4. **(2 pts)** Pour les liaisons réseau–variateur, moteur–réducteur et courroie–chariot, donner les deux grandeurs dont le produit, à chaque instant, est la puissance transmise.
+5. **(2 pts)** Sur la figure 2, quelle est la différence de sens entre les liens « verify » et « satisfy » ?
+
+<SchemaPlaceholder src="/images/sii/ds/05-etats.svg" alt="Diagramme d'états : Attente, Approche (objet, si porte fermée), Saisie (contact), Transport (après 0,15 s), retour en Attente (dépose), Défaut (chute), retour en Attente (acquit), et de l'Approche à l'Attente (perdu)" caption="Figure 4 — Diagramme d'états du robot." />
+
+6. **(2 pts)** Le robot est dans l'état Attente. Les événements suivants arrivent : objet (porte ouverte) ; objet (porte fermée) ; contact ; fin des $0{,}15\ \text{s}$ ; chute ; objet (porte fermée) ; acquit. Donner l'état actif après chacun.
+7. **(2 pts)** Le client veut qu'une ouverture de la porte arrête le robot, quel que soit l'état en cours. Que faut-il ajouter au diagramme ? L'événement « objet [porte fermée] » suffit-il ?
+
+<DsSolution title="Corrigé de la partie I" points="16 pts">
+
+1. Le cadre est la frontière du système. Les ellipses sont les services qu'il rend. Les personnages sont les acteurs : des personnes ou des systèmes **extérieurs** qui échangent avec lui. Le tapis est un acteur : il est à l'extérieur du système étudié.
+
+2. a) définition de blocs (`bdd`) ; b) blocs internes (`ibd`) ; c) états (`stm`) ; d) exigences (`req`) ; e) cas d'utilisation (`uc`) ; f) exigences (`req`), avec un lien « verify ».
+
+3. Chaîne d'information : caméra (acquérir), ordinateur (traiter), écran de supervision (communiquer). Chaîne de puissance : réseau électrique (alimenter), variateur (moduler), moteur (convertir), réducteur et courroie (transmettre), chariot (agir).
+
+4. Réseau–variateur : tension et courant (V et A). Moteur–réducteur : couple et vitesse angulaire ($\text{N}\cdot\text{m}$ et $\text{rad}\cdot\text{s}^{-1}$). Courroie–chariot : force et vitesse (N et $\text{m}\cdot\text{s}^{-1}$).
+
+5. « verify » relie un **essai** à l'exigence qu'il permet de contrôler : l'essai sur 1000 objets contrôle la qualité du tri. « satisfy » relie un **composant** à l'exigence qu'il permet d'atteindre : la ventouse assure le port de la charge.
+
+6. Attente (la garde est fausse) ; Approche ; Saisie ; Transport ; Défaut ; Défaut (cet événement ne fait rien dans cet état) ; Attente.
+
+7. Il faut regrouper les états de travail dans un état composite et ajouter une transition « ouverture de la porte » qui part de son bord et mène à Défaut. La garde existante ne suffit pas : elle n'est lue qu'au moment où un objet arrive en Attente. Une porte ouverte pendant l'Approche ou le Transport n'aurait aucun effet. (On peut aussi dessiner une transition vers Défaut depuis chacun des quatre autres états.)
 
 </DsSolution>
 
-## Partie II — Bilan de puissance (6 points)
+## Partie II — La cadence (14 points)
 
-Le bras soulève $2{,}0\ \text{kg}$ à $1{,}5\ \text{m}\cdot\text{s}^{-1}$ ($g = 10\ \text{m}\cdot\text{s}^{-2}$). Les rendements sont : variateur $0{,}95$, moteur $0{,}80$, réducteur $0{,}75$.
+Un cycle comprend, l'un après l'autre : un déplacement horizontal aller de $0{,}60\ \text{m}$ en moyenne (des bacs vers l'objet), une descente de $0{,}15\ \text{m}$, la saisie ($0{,}15\ \text{s}$), une montée de $0{,}15\ \text{m}$, un déplacement horizontal retour de $0{,}60\ \text{m}$ et le lâcher ($0{,}15\ \text{s}$). Les accélérations et les freinages valent $10\ \text{m}\cdot\text{s}^{-2}$. La vitesse maximale est de $2{,}0\ \text{m}\cdot\text{s}^{-1}$ à l'horizontale et de $1{,}0\ \text{m}\cdot\text{s}^{-1}$ à la verticale.
 
-1. **(2 pts)** Calculer la puissance utile et le rendement global.
-2. **(2 pts)** Calculer la puissance absorbée.
-3. **(2 pts)** On mesure $60\ \text{W}$. Calculer l'écart relatif avec le modèle et proposer une explication.
+8. **(3 pts)** Tracer la loi de vitesse d'un déplacement horizontal. Calculer la durée de chaque phase et la durée totale.
+9. **(2 pts)** Vérifier que la vitesse maximale est atteinte pendant une descente. Calculer sa durée.
+10. **(2 pts)** Calculer la durée d'un cycle et la cadence. Conclure sur l'exigence 1.1.
+11. **(3 pts)** Le robot n'atteint un objet que sur une zone de $1{,}0\ \text{m}$ le long du tapis. Dans le pire des cas, un objet entre dans cette zone à l'instant où le robot commence un cycle pour un autre objet. Le robot a-t-il le temps de le saisir ? Sinon, quelle vitesse de tapis faudrait-il ?
+12. **(2 pts)** On fait commencer la descente $0{,}10\ \text{s}$ avant la fin du déplacement aller, et le déplacement retour $0{,}10\ \text{s}$ avant la fin de la montée. Quelle est la nouvelle cadence ?
+13. **(2 pts)** Pendant la saisie, de combien l'objet avance-t-il ? Écrire la composition des vitesses pour que la ventouse reste immobile par rapport à lui. À quelle vitesse le troisième axe doit-il se déplacer ?
 
-<DsSolution title="Corrigé de la partie II" points="6 pts">
+<DsSolution title="Corrigé de la partie II" points="14 pts">
 
-1. $\mathcal{P}_u = mgv = 30\ \text{W}$. $\eta = 0{,}95 \times 0{,}80 \times 0{,}75 = 0{,}57$.
-2. $\frac{30}{0{,}57} \approx 53\ \text{W}$.
-3. $\frac{60 - 53}{60} \approx 12\,\%$ par rapport à la mesure. Le modèle oublie sans doute la masse du bras lui-même, l'électronique de commande ou des frottements.
+8. Trapèze. Accélération : $\frac{2{,}0}{10} = 0{,}20\ \text{s}$ sur $0{,}20\ \text{m}$. Freinage : idem. Il reste $0{,}20\ \text{m}$ à $2{,}0\ \text{m}\cdot\text{s}^{-1}$, soit $0{,}10\ \text{s}$. Durée totale : $0{,}20 + 0{,}10 + 0{,}20 = 0{,}50\ \text{s}$. La courbe passe par $(0\,;\,0)$, $(0{,}20\,;\,2{,}0)$, $(0{,}30\,;\,2{,}0)$ et $(0{,}50\,;\,0)$.
+
+9. Il faut $\frac{V^2}{a} = \frac{1{,}0}{10} = 0{,}10\ \text{m}$ pour accélérer puis freiner : c'est moins que $0{,}15\ \text{m}$, donc la vitesse maximale est atteinte. Durée : $\frac{0{,}15}{1{,}0} + \frac{1{,}0}{10} = 0{,}25\ \text{s}$.
+
+10. $2 \times 0{,}50 + 2 \times 0{,}25 + 2 \times 0{,}15 = 1{,}80\ \text{s}$. Cadence : $\frac{60}{1{,}80} \approx 33$ objets par minute. L'exigence 1.1 est respectée.
+
+11. L'objet reste $\frac{1{,}0}{0{,}50} = 2{,}0\ \text{s}$ dans la zone. Le robot finit son cycle ($1{,}80\ \text{s}$), puis fait l'aller, la descente et la saisie ($0{,}50 + 0{,}25 + 0{,}15 = 0{,}90\ \text{s}$) : il lui faut $2{,}70\ \text{s}$. L'objet est manqué. Il faudrait ralentir le tapis à $\frac{1{,}0}{2{,}70} \approx 0{,}37\ \text{m}\cdot\text{s}^{-1}$ au plus (ou allonger la zone).
+
+12. On gagne $2 \times 0{,}10\ \text{s}$ : le cycle dure $1{,}60\ \text{s}$, soit $\frac{60}{1{,}60} = 37{,}5$ objets par minute.
+
+13. L'objet avance de $0{,}50 \times 0{,}15 = 0{,}075\ \text{m}$, soit $7{,}5\ \text{cm}$. $\vec{V}(\text{ventouse/bâti}) = \vec{V}(\text{ventouse/objet}) + \vec{V}(\text{objet/bâti})$. On veut $\vec{V}(\text{ventouse/objet}) = \vec{0}$, donc la ventouse doit se déplacer à $0{,}50\ \text{m}\cdot\text{s}^{-1}$ suivant $\vec{y}$, comme le tapis.
 
 </DsSolution>
 
-## Partie III — Reconnaissance et environnement (6 points)
+## Partie III — La chaîne de puissance (24 points)
 
-1. **(2 pts)** Pour entraîner le programme, on dispose de $10\,000$ photos étiquetées. Comment les utiliser ? Pourquoi ne pas tout prendre pour l'entraînement ?
-2. **(2 pts)** Le programme confond souvent verre et plastique transparent. Proposer deux améliorations.
-3. **(2 pts)** Le robot émet $5{,}0$ tonnes de $\text{CO}_2$ à la fabrication et $0{,}5$ tonne par an. Il permet de recycler des déchets et évite $3{,}0$ tonnes par an. Au bout de combien de temps son bilan est-il positif ?
+On étudie le déplacement horizontal avec un objet. Le moteur entraîne, par un réducteur de rapport $r = \frac{1}{4}$, une poulie de rayon $R_p = 25\ \text{mm}$ et une courroie qui tire le chariot. On donne :
 
-<DsSolution title="Corrigé de la partie III" points="6 pts">
+* masse déplacée : $M = 10\ \text{kg}$ ; force de frottement : $20\ \text{N}$ ; accélération : $10\ \text{m}\cdot\text{s}^{-2}$ ; vitesse maximale : $2{,}0\ \text{m}\cdot\text{s}^{-1}$ ;
+* rendement du réducteur et de la courroie : $\eta = 0{,}80$ ; on compte toutes ces pertes dans le réducteur ;
+* moment d'inertie du rotor : $J_m = 1{,}8 \times 10^{-4}\ \text{kg}\cdot\text{m}^2$ ; les autres inerties en rotation sont négligées.
 
-1. On garde par exemple $8000$ photos pour l'entraînement et $2000$ pour le test. Le test sur des photos jamais vues mesure la vraie performance et révèle un surapprentissage.
-2. Ajouter des photos de ces deux matières sous des éclairages variés, ou ajouter une information (capteur infrarouge, masse de l'objet).
-3. Gain net par an : $3{,}0 - 0{,}5 = 2{,}5$ tonnes. $\frac{5{,}0}{2{,}5} = 2$ ans.
+14. **(2 pts)** Calculer la force que la courroie exerce sur le chariot pendant l'accélération.
+15. **(2 pts)** Calculer la vitesse angulaire de la poulie, puis celle du moteur, à la vitesse maximale.
+16. **(2 pts)** Calculer la puissance reçue par le chariot à la fin de l'accélération, puis la puissance que doit fournir le moteur (on néglige ici l'inertie du rotor).
+17. **(3 pts)** Calculer le couple sur la poulie, puis le couple moteur, à partir du rapport de réduction et du rendement. Vérifier avec la question 16.
+18. **(3 pts)** Exprimer le moment d'inertie équivalent $J_{eq}$ du rotor et de la masse $M$, ramené à l'arbre du moteur. Le calculer. Par combien l'inertie du rotor seul est-elle multipliée ?
+19. **(3 pts)** À chaque freinage, l'énergie cinétique du chariot est perdue en chaleur. L'axe vertical demande $16\ \text{J}$ d'énergie mécanique par cycle. Calculer l'énergie mécanique d'un cycle, puis l'énergie électrique correspondante. On garde $M = 10\ \text{kg}$ pour les deux déplacements horizontaux, on néglige l'énergie cinétique du rotor et on prend $0{,}80$ comme rendement global.
+20. **(3 pts)** L'ordinateur et la caméra consomment en permanence $250\ \text{W}$, la pompe à vide $100\ \text{W}$. Avec le cycle de la question 10, calculer l'énergie électrique totale par objet, puis pour 1000 objets, en kWh. Conclure sur l'exigence 1.5.
+21. **(2 pts)** Quelle est la part de l'ordinateur et de la caméra ? Pourquoi raccourcir le cycle réduit-il la consommation par objet ?
+22. **(3 pts)** La pompe crée sous la ventouse une dépression de $0{,}60 \times 10^5\ \text{Pa}$. L'objet de $2{,}0\ \text{kg}$ est soulevé avec une accélération de $10\ \text{m}\cdot\text{s}^{-2}$. Calculer la surface minimale de la ventouse pour respecter l'exigence 1.3, puis son diamètre. On donne $\sqrt{\frac{53}{\pi}} \approx 4{,}1$.
+23. **(1 pt)** Le catalogue propose des ventouses de diamètre $30$, $40$, $50$ et $60\ \text{mm}$. Laquelle choisir ?
+
+<DsSolution title="Corrigé de la partie III" points="24 pts">
+
+14. Chariot isolé, en projection sur la direction du mouvement : $F - 20 = Ma$, donc $F = 10 \times 10 + 20 = 120\ \text{N}$.
+
+15. $\omega_p = \frac{V}{R_p} = \frac{2{,}0}{0{,}025} = 80\ \text{rad}\cdot\text{s}^{-1}$. $\omega_m = 4 \times 80 = 320\ \text{rad}\cdot\text{s}^{-1}$.
+
+16. $P_u = F V = 120 \times 2{,}0 = 240\ \text{W}$. Le moteur fournit $\frac{240}{0{,}80} = 300\ \text{W}$.
+
+17. Poulie : $C_p = F R_p = 120 \times 0{,}025 = 3{,}0\ \text{N}\cdot\text{m}$. $C_p = \frac{\eta}{r}\,C_m$, donc $C_m = \frac{r}{\eta}\,C_p = \frac{3{,}0}{4 \times 0{,}80} \approx 0{,}94\ \text{N}\cdot\text{m}$. Contrôle : $0{,}94 \times 320 \approx 300\ \text{W}$.
+
+18. $E_c = \frac{1}{2}J_m\omega_m^2 + \frac{1}{2}MV^2$, donc $J_{eq} = J_m + M\left(\frac{V}{\omega_m}\right)^2$. $\frac{V}{\omega_m} = \frac{2{,}0}{320} = 6{,}25 \times 10^{-3}\ \text{m}$, son carré vaut $3{,}9 \times 10^{-5}\ \text{m}^2$. $J_{eq} = 1{,}8 \times 10^{-4} + 3{,}9 \times 10^{-4} = 5{,}7 \times 10^{-4}\ \text{kg}\cdot\text{m}^2$. C'est environ **3,2 fois** l'inertie du rotor seul.
+
+19. Énergie cinétique perdue à chaque déplacement : $\frac{1}{2} \times 10 \times 2{,}0^2 = 20\ \text{J}$, donc $40\ \text{J}$ pour deux. Frottements avant le freinage : $20 \times 0{,}40 = 8\ \text{J}$ par déplacement, donc $16\ \text{J}$ (pendant le freinage, c'est l'énergie cinétique, déjà comptée, qui les compense). Axe vertical : $16\ \text{J}$. Total mécanique : $40 + 16 + 16 = 72\ \text{J}$. Énergie électrique : $\frac{72}{0{,}80} = 90\ \text{J}$.
+
+20. $(250 + 100) \times 1{,}80 = 630\ \text{J}$. Total : $630 + 90 = 720\ \text{J}$ par objet. Pour 1000 objets : $7{,}2 \times 10^5\ \text{J} = \frac{7{,}2 \times 10^5}{3{,}6 \times 10^6} = 0{,}20\ \text{kWh}$. C'est moins que $0{,}25\ \text{kWh}$ : l'exigence 1.5 est respectée.
+
+21. $250 \times 1{,}80 = 450\ \text{J}$, soit $\frac{450}{720} \approx 63\,\%$. L'ordinateur, la caméra et la pompe consomment une **puissance** constante : leur énergie par objet est proportionnelle à la durée du cycle.
+
+22. Objet isolé : la ventouse doit exercer $m(g + a) = 2{,}0 \times 20 = 40\ \text{N}$. Avec un coefficient 2 : $80\ \text{N}$. $S = \frac{80}{0{,}60 \times 10^5} \approx 1{,}33 \times 10^{-3}\ \text{m}^2 = 13{,}3\ \text{cm}^2$. $S = \frac{\pi d^2}{4}$ donne $d = \sqrt{\frac{4 \times 13{,}3}{\pi}} \approx 4{,}1\ \text{cm}$.
+
+23. La ventouse de $40\ \text{mm}$ est trop petite : il faut celle de **50 mm**.
+
+</DsSolution>
+
+## Partie IV — Reconnaître la matière (20 points)
+
+24. **(1 pt)** On dispose de $12\,000$ photos étiquetées. On en garde 20 % pour le test. Combien de photos servent à l'entraînement ? Pourquoi ne pas tester le modèle sur ces mêmes photos ?
+25. **(2 pts)** Sur l'image, un pixel correspond à $1{,}0\ \text{mm}$ sur le tapis. Quel temps de pose ne faut-il pas dépasser pour que l'objet bouge de moins d'un pixel ?
+
+On teste d'abord la méthode des $k$ plus proches voisins, avec deux grandeurs mesurées sur l'image et ramenées entre 0 et 1. Voici huit objets connus :
+
+| Objet | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Brillance | 0,50 | 0,40 | 0,40 | 0,65 | 0,65 | 0,20 | 0,80 | 0,90 |
+| Transparence | 0,40 | 0,55 | 0,40 | 0,50 | 0,60 | 0,60 | 0,80 | 0,60 |
+| Matière | verre | plastique | plastique | verre | verre | plastique | métal | métal |
+
+26. **(3 pts)** Un nouvel objet a une brillance de $0{,}50$ et une transparence de $0{,}50$. Quelle matière la méthode lui attribue-t-elle pour $k = 1$, $k = 3$ et $k = 5$ ? On comparera les carrés des distances.
+27. **(2 pts)** La brillance était au départ un nombre entre 0 et 255. Que se serait-il passé si on ne l'avait pas ramenée entre 0 et 1 ?
+
+On utilise finalement un réseau de neurones. La figure 5 donne son erreur en fonction de sa complexité.
+
+<SchemaPlaceholder src="/images/sii/ds/05-erreur.svg" alt="Erreur en fonction du nombre de paramètres : sur le jeu d'entraînement elle diminue toujours ; sur le jeu de test elle diminue jusqu'à 40 milliers de paramètres puis remonte" caption="Figure 5 — Erreur du réseau de neurones." />
+
+28. **(2 pts)** Quelle complexité faut-il choisir ? Comment s'appelle ce qui se passe au-delà ?
+
+Le modèle choisi est essayé sur 1000 objets. Chaque ligne du tableau est la vraie matière, chaque colonne la matière annoncée.
+
+| Vraie matière | annoncé plastique | annoncé métal | annoncé verre |
+| :--- | :---: | :---: | :---: |
+| plastique | 570 | 18 | 12 |
+| métal | 10 | 235 | 5 |
+| verre | 9 | 3 | 138 |
+
+29. **(3 pts)** Calculer l'exactitude de ce modèle. Quelle serait celle d'un programme qui répondrait toujours « plastique » ? Que faut-il en retenir ?
+30. **(2 pts)** Calculer la part du verre qui n'est pas reconnue. Conclure sur l'exigence 1.2.
+31. **(3 pts)** On règle le modèle pour qu'il annonce plus facilement « verre ». Le même essai donne alors les lignes (534, 18, 48), (10, 228, 12) et (2, 1, 147). L'exigence 1.2 est-elle respectée ? Quel est le prix à payer ?
+32. **(2 pts)** On prend trois photos de chaque objet et on garde la réponse majoritaire. Chaque photo est bien classée avec une probabilité de $0{,}90$, indépendamment des autres. Quelle est la probabilité qu'au moins deux photos sur trois soient bien classées ?
+
+<DsSolution title="Corrigé de la partie IV" points="20 pts">
+
+24. $80\,\%$ de $12\,000$ : $9600$ photos. Le modèle peut avoir appris ces photos par cœur : il les réussirait sans savoir classer un objet nouveau.
+
+25. L'objet bouge de $1{,}0\ \text{mm}$ en $\frac{1{,}0 \times 10^{-3}}{0{,}50} = 2{,}0 \times 10^{-3}\ \text{s}$. Temps de pose maximal : $2{,}0\ \text{ms}$.
+
+26. Carrés des distances au point $(0{,}50\,;\,0{,}50)$ : objet 1 : $0{,}0100$ ; objet 2 : $0{,}0125$ ; objet 3 : $0{,}0200$ ; objet 4 : $0{,}0225$ ; objet 5 : $0{,}0325$ ; objet 6 : $0{,}10$ ; objet 7 : $0{,}18$ ; objet 8 : $0{,}17$.
+
+    * $k = 1$ : objet 1, **verre**.
+
+    * $k = 3$ : objets 1, 2 et 3, deux plastiques contre un verre : **plastique**.
+
+    * $k = 5$ : objets 1 à 5, trois verres contre deux plastiques : **verre**.
+
+    La réponse dépend de $k$ : cet objet est à la limite entre deux matières.
+
+27. Les écarts de brillance auraient été des centaines de fois plus grands que les écarts de transparence. La distance n'aurait dépendu que de la brillance : la transparence n'aurait servi à rien.
+
+28. Environ $40\,000$ paramètres : l'erreur sur le jeu de **test** y est la plus faible (environ 6 %). Au-delà, l'erreur d'entraînement baisse encore mais l'erreur de test remonte : c'est le **surapprentissage**.
+
+29. $\frac{570 + 235 + 138}{1000} = 94{,}3\,\%$. Il y a 600 plastiques sur 1000 : le programme qui répond toujours « plastique » aurait $60\,\%$ d'exactitude sans rien reconnaître. L'exactitude seule ne suffit pas pour juger un modèle : il faut regarder chaque catégorie.
+
+30. $9 + 3 = 12$ objets en verre sur 150 ne sont pas reconnus : $8\,\%$. L'exactitude est bonne, mais la limite est de $2\,\%$ : l'exigence 1.2 n'est pas respectée.
+
+31. Exactitude : $\frac{534 + 228 + 147}{1000} = 90{,}9\,\% \ge 90\,\%$. Verre manqué : $\frac{3}{150} = 2\,\%$. L'exigence 1.2 est respectée, de justesse. En échange, $48 + 12 = 60$ objets sont jetés à tort dans le bac à verre au lieu de 17, et l'exactitude baisse.
+
+32. Trois bonnes : $0{,}90^3 = 0{,}729$. Deux bonnes exactement : $3 \times 0{,}90^2 \times 0{,}10 = 0{,}243$. Total : $0{,}972$. L'erreur passe de 10 % à moins de 3 %.
+
+</DsSolution>
+
+## Partie V — Une pince à la place de la ventouse (14 points)
+
+Certains objets poreux ne tiennent pas sous une ventouse. On étudie une pince à deux doigts symétriques. La tige 2 d'un vérin se déplace suivant $\vec{z}$ dans le corps 1. Son axe $B$ glisse dans une rainure du doigt 3, articulé en $A$ sur le corps. Le bas du doigt est perpendiculaire à la rainure : il est vertical quand $\varphi = 0$.
+
+<SchemaPlaceholder src="/images/sii/ds/05-pince.svg" alt="Pince : la tige 2 porte deux axes B qui glissent dans les rainures des doigts 3, articulés en A sur le corps 1 ; e est la distance horizontale entre A et B, z la hauteur de B au-dessus de A, phi l'angle de la rainure avec l'horizontale" caption="Figure 6 — La pince. On donne e = 30 mm ; la partie du doigt sous A mesure L = 60 mm." />
+
+33. **(3 pts)** Nommer les liaisons entre 1 et 2, puis entre 1 et 3. Entre 2 et 3, en $B$, donner les mouvements possibles dans le plan de la figure.
+34. **(2 pts)** Par une fermeture géométrique, montrer que $z = e\,\tan\varphi$.
+35. **(2 pts)** La tige monte de $z = 0$ à $z = 22{,}5\ \text{mm}$. Calculer $\sin\varphi$ à la fin, puis le déplacement horizontal du bout de chaque doigt.
+36. **(2 pts)** Exprimer $\dot{\varphi}$ en fonction de $\dot{z}$. Calculer $\dot{\varphi}$ et la vitesse du bout du doigt au début du mouvement, avec $\dot{z} = 0{,}15\ \text{m}\cdot\text{s}^{-1}$.
+37. **(3 pts)** Par composition des vitesses en $B$, montrer que l'axe $B$ glisse dans la rainure à la vitesse $\dot{z}\,\sin\varphi$. La calculer à la fin du mouvement.
+38. **(2 pts)** Le vérin tire la tige vers le haut avec $F = 200\ \text{N}$ et le rendement de la pince vaut $0{,}90$. L'objet est large : les doigts le touchent dès $\varphi = 0$. Par un bilan de puissance dans cette position, calculer la force $N$ qu'exerce chaque doigt sur l'objet.
+
+<DsSolution title="Corrigé de la partie V" points="14 pts">
+
+33. Entre 1 et 2 : glissière de direction $\vec{z}$. Entre 1 et 3 : pivot d'axe $(A, \vec{y})$. Entre 2 et 3 : une rotation autour de $(B, \vec{y})$ et une translation le long de la rainure, soit deux degrés de liberté dans le plan.
+
+34. En notant $\lambda = AB$, la rainure fait l'angle $\varphi$ avec l'horizontale : $\lambda\cos\varphi = e$ et $\lambda\sin\varphi = z$. On divise : $\tan\varphi = \frac{z}{e}$.
+
+35. $\tan\varphi = \frac{22{,}5}{30} = \frac{3}{4}$, donc $\sin\varphi = \frac{3}{5} = 0{,}60$ (triangle 3-4-5). Le bas du doigt, vertical au départ, a tourné de $\varphi$ : son bout s'est déplacé de $L\sin\varphi = 60 \times 0{,}60 = 36\ \text{mm}$.
+
+36. On dérive $z = e\tan\varphi$ : $\dot{z} = \dfrac{e\,\dot{\varphi}}{\cos^2\varphi}$, donc $\dot{\varphi} = \dfrac{\dot{z}\cos^2\varphi}{e}$. Au début, $\varphi = 0$ : $\dot{\varphi} = \frac{0{,}15}{0{,}030} = 5{,}0\ \text{rad}\cdot\text{s}^{-1}$. Bout du doigt : $L\dot{\varphi} = 0{,}060 \times 5{,}0 = 0{,}30\ \text{m}\cdot\text{s}^{-1}$.
+
+37. $\vec{V}(B \in 2/1) = \vec{V}(B \in 2/3) + \vec{V}(B \in 3/1)$. $\vec{V}(B \in 3/1)$ est perpendiculaire à la rainure (rotation autour de $A$). $\vec{V}(B \in 2/3)$ est dirigée suivant la rainure : c'est donc la projection de $\dot{z}\,\vec{z}$ sur la rainure, soit $\dot{z}\sin\varphi$. À la fin : $0{,}15 \times 0{,}60 = 0{,}090\ \text{m}\cdot\text{s}^{-1}$.
+
+38. $\eta\,F\,\dot{z} = 2 \times N \times L\dot{\varphi}$, avec $\dot{\varphi} = \frac{\dot{z}}{e}$ : $N = \dfrac{\eta F e}{2L} = \dfrac{0{,}90 \times 200 \times 30}{2 \times 60} = 45\ \text{N}$.
+
+</DsSolution>
+
+## Partie VI — Attendu, simulé, mesuré (18 points)
+
+L'axe horizontal est asservi en position. On impose un échelon de $100\ \text{mm}$. La figure 7 compare la simulation, faite avant la construction, et la mesure sur le robot réel, avec la même masse déplacée que dans la partie III.
+
+<SchemaPlaceholder src="/images/sii/ds/05-ecarts.svg" alt="Deux réponses à un échelon de 100 mm : la simulation dépasse à peine la consigne et se stabilise en 0,03 s ; la mesure monte jusqu'à 125 mm vers 0,07 s puis oscille" caption="Figure 7 — Réponse simulée et réponse mesurée." />
+
+39. **(2 pts)** Relever le premier dépassement (en %) et le temps de réponse à 5 % de chaque courbe.
+40. **(3 pts)** Pour ces deux grandeurs, calculer l'écart de performance (entre le mesuré et l'attendu) et l'écart de modèle (entre le simulé et le mesuré).
+41. **(1 pt)** Conclure sur l'exigence 1.4, puis sur la simulation.
+
+La boucle de position est à retour unitaire, avec $\text{FTBO}(p) = \dfrac{K}{p\,(1 + \tau\,p)}$.
+
+<SchemaPlaceholder src="/images/sii/ds/abaque-second-ordre.svg" alt="À gauche, temps de réponse réduit en fonction de l'amortissement, avec un minimum vers 0,7. À droite, premier dépassement en pourcentage, qui décroît quand l'amortissement augmente" caption="Figure 8 — Abaques d'un second ordre soumis à un échelon." />
+
+42. **(3 pts)** À partir de la mesure, déterminer le coefficient d'amortissement $\xi$ avec la figure 8, puis la pulsation propre $\omega_0$. On rappelle que le premier maximum est atteint à $t_1 = \dfrac{\pi}{\omega_0\sqrt{1 - \xi^2}}$. On donne $\sqrt{0{,}75} \approx 0{,}87$, $\sqrt{0{,}84} \approx 0{,}92$ et $\sqrt{0{,}91} \approx 0{,}95$.
+43. **(3 pts)** Exprimer $\omega_0$ et $\xi$ en fonction de $K$ et $\tau$. En déduire $K$ et $\tau$ pour le robot réel.
+44. **(2 pts)** La simulation avait utilisé le même $K$, mais $\tau = 0{,}0080\ \text{s}$. Cette constante de temps est proportionnelle à l'inertie ramenée à l'arbre du moteur. Avec la question 18, trouver l'oubli probable.
+45. **(3 pts)** Par combien faut-il diviser le gain $K$ pour obtenir $\xi = \frac{\sqrt{2}}{2}$ ? Calculer le nouveau temps de réponse.
+46. **(1 pt)** L'exigence 1.4 est-elle alors respectée ?
+
+<DsSolution title="Corrigé de la partie VI" points="18 pts">
+
+39. Simulation : dépassement d'environ 4 %, $t_{r5\%} \approx 0{,}033\ \text{s}$. Mesure : dépassement d'environ 25 %, $t_{r5\%} \approx 0{,}15\ \text{s}$ (dernière entrée dans la bande à ± 5 %).
+
+40. Dépassement : écart de performance $\frac{|25 - 10|}{10} = 150\,\%$ ; écart de modèle $\frac{|4 - 25|}{25} = 84\,\%$. Temps de réponse : écart de performance $\frac{|0{,}15 - 0{,}15|}{0{,}15} \approx 0\,\%$ ; écart de modèle $\frac{|0{,}033 - 0{,}15|}{0{,}15} \approx 78\,\%$.
+
+41. Le temps de réponse est à la limite, mais le dépassement est bien trop grand : l'exigence 1.4 n'est pas respectée. Les écarts de modèle sont très supérieurs à 5 % : la simulation ne représente pas le robot réel, il faut la corriger.
+
+42. Pour un dépassement de 25 %, on lit $\xi \approx 0{,}4$, donc $\sqrt{1 - \xi^2} = \sqrt{0{,}84}$. Le maximum est atteint vers $t_1 \approx 0{,}068\ \text{s}$ : $\omega_0 = \dfrac{\pi}{0{,}92 \times 0{,}068} \approx 50\ \text{rad}\cdot\text{s}^{-1}$.
+
+43. $\text{FTBF}(p) = \dfrac{1}{1 + \frac{1}{K}p + \frac{\tau}{K}p^2}$, donc $\omega_0 = \sqrt{\frac{K}{\tau}}$ et $\xi = \frac{\omega_0}{2K}$. On en tire $K = \frac{\omega_0}{2\xi} = \frac{50}{0{,}80} \approx 63\ \text{s}^{-1}$ et $\tau = \frac{K}{\omega_0^2} = \frac{62{,}5}{2500} = 0{,}025\ \text{s}$.
+
+44. $\frac{0{,}025}{0{,}0080} \approx 3{,}1$. C'est presque le facteur 3,2 de la question 18, entre l'inertie du rotor seul et l'inertie totale : la simulation avait oublié la **masse en translation** (chariot, axe vertical et objet).
+
+45. $\xi = \dfrac{1}{2\sqrt{K\tau}}$ (en remplaçant $\omega_0$). $\xi = \frac{1}{\sqrt{2}}$ demande $K\tau = \frac{1}{2}$, donc $K = \frac{0{,}50}{0{,}025} = 20\ \text{s}^{-1}$ : il faut diviser le gain par environ 3. Alors $\omega_0 = \sqrt{\frac{20}{0{,}025}} \approx 28\ \text{rad}\cdot\text{s}^{-1}$ et $t_{r5\%} \approx \frac{3}{28} \approx 0{,}11\ \text{s}$.
+
+46. $0{,}11 < 0{,}15\ \text{s}$ et le dépassement est d'environ 5 % : oui.
+
+</DsSolution>
+
+## Partie VII — Quel robot pollue le moins ? (14 points)
+
+Un constructeur propose deux robots de même cadence : 30 objets par minute, 16 heures par jour, 250 jours par an.
+
+| | Robot A (standard) | Robot B (basse consommation) |
+| :--- | :---: | :---: |
+| Fabrication, transport et fin de vie | $2000\ \text{kg}$ de $\text{CO}_2$e | $2432\ \text{kg}$ de $\text{CO}_2$e |
+| Consommation pour 1000 objets | $0{,}20\ \text{kWh}$ | $0{,}10\ \text{kWh}$ |
+
+L'électricité utilisée émet $0{,}060\ \text{kg}$ de $\text{CO}_2$e par kWh.
+
+47. **(2 pts)** Citer les étapes du cycle de vie d'un produit. Proposer une unité fonctionnelle pour comparer les deux robots.
+48. **(2 pts)** Combien de millions d'objets un robot trie-t-il en un an ?
+49. **(3 pts)** On note $N$ le nombre de millions d'objets triés. Exprimer les émissions totales $E_A(N)$ et $E_B(N)$, en kg. Tracer les deux droites.
+50. **(2 pts)** À partir de combien d'objets, puis d'années, le robot B devient-il préférable ?
+51. **(2 pts)** Même question dans un pays où l'électricité émet $0{,}40\ \text{kg}$ par kWh.
+52. **(1 pt)** Les robots sont remplacés au bout de 8 ans. Lequel choisir dans chacun des deux pays ?
+53. **(2 pts)** Avec l'électricité à $0{,}060\ \text{kg}$ par kWh, on répare le robot A pour le garder 16 ans au lieu de 8 (on néglige les émissions de la réparation). Comparer les émissions par million d'objets triés. On donne $\frac{2000}{57{,}6} \approx 35$.
+
+<DsSolution title="Corrigé de la partie VII" points="14 pts">
+
+47. Extraction des matières premières, fabrication, transport, utilisation, fin de vie. Unité fonctionnelle : « trier un million d'objets » (le service rendu, chiffré).
+
+48. $30 \times 60 \times 16 \times 250 = 7{,}2 \times 10^6$ : $7{,}2$ millions d'objets par an.
+
+49. Un million d'objets consomme $1000 \times 0{,}20 = 200\ \text{kWh}$ avec A, donc $200 \times 0{,}060 = 12\ \text{kg}$ ; $6\ \text{kg}$ avec B. $E_A(N) = 2000 + 12N$ et $E_B(N) = 2432 + 6N$.
+
+<SchemaPlaceholder src="/images/sii/ds/05-emissions-corrige.svg" alt="Deux droites : le robot A part de 2000 kg et monte plus vite, le robot B part de 2432 kg ; elles se coupent à 72 millions d'objets" caption="Émissions totales des deux robots." />
+
+50. $2000 + 12N = 2432 + 6N$ donne $N = \frac{432}{6} = 72$ millions d'objets, soit $\frac{72}{7{,}2} = 10$ ans.
+
+51. Les émissions par million d'objets deviennent $80$ et $40\ \text{kg}$ : $N = \frac{432}{40} = 10{,}8$ millions, soit $1{,}5$ an.
+
+52. Dans le premier pays, 8 ans ne suffisent pas à rembourser la fabrication du robot B : on choisit A. Dans le second, on choisit B.
+
+53. En 8 ans, A trie $57{,}6$ millions d'objets : $\frac{2000}{57{,}6} + 12 \approx 47\ \text{kg}$ par million. En 16 ans : $\frac{2000}{115{,}2} + 12 \approx 29\ \text{kg}$ par million, soit près de 40 % de moins. À titre de comparaison, le robot B gardé 8 ans émet $\frac{2432}{57{,}6} + 6 \approx 48\ \text{kg}$ par million : ici, faire durer le robot A est bien plus efficace que changer de modèle.
 
 </DsSolution>
