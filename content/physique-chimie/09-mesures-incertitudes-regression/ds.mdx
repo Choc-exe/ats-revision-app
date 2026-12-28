@@ -1,125 +1,213 @@
 ---
-title: "DS n°9 — Mesures, Incertitudes-types, Écart normalisé et Régression linéaire"
-subject: "physique-chimie"
-chapter: "09-mesures-incertitudes-regression"
-duration: "1h30"
-points: 20
+title: "DS n°9 — Contrôler un radar routier"
+duration: "3h"
+points: 80
+program: "mesures, incertitudes-types, écart normalisé, régression linéaire, méthode de Monte-Carlo. Révisions : mécanique du point, circuit RC, Python."
 ---
 
-# DS n°9 — Mesures Expérimentales et Incertitudes (Type Concours ATS)
+Un laboratoire vérifie les radars routiers avant leur mise en service. Il compare leur mesure à celle d'un appareil de référence, étudie leur électronique et la distance d'arrêt des véhicules. Les parties sont indépendantes, sauf les questions 24 à 27 qui utilisent la partie I.
 
-<div className="ds-data-box">
+Quand une notice donne une tolérance $\pm a$, on suppose que toutes les valeurs de cet intervalle sont équiprobables. On donne $\dfrac{1}{\sqrt{3}} \approx 0{,}58$. On prendra $g = 9{,}8\ \text{m}\cdot\text{s}^{-2}$.
 
-**Données :**
-- Valeur théorique locale de l'accélération de la pesanteur : $g_{\text{réf}} = 9{,}81\,\text{m}\cdot\text{s}^{-2}$.
-- Valeurs numériques : $\sqrt{3} \approx 1{,}73$ ; $\sqrt{6} \approx 2{,}45$ ; $\sqrt{0{,}00084} \approx 0{,}029$ ; $\pi^2 \approx 9{,}87$ ; $\sqrt{148} \approx 12{,}2$.
-- On étudie un pendule simple de longueur $L$ oscillant avec de faibles amplitudes ($\theta_{\max} < 10^\circ$), dont la période théorique est :
-  $$T = 2\pi\sqrt{\frac{L}{g}}$$
+## Partie I — La mesure de référence (16 points)
 
-</div>
+L'appareil de référence chronomètre le passage d'un véhicule entre deux faisceaux laser parallèles, distants de $L$.
 
----
+<SchemaPlaceholder src="/images/physique-chimie/ds/09-cibles.svg" alt="Quatre cibles avec huit impacts chacune. Série 1 : impacts serrés au centre. Série 2 : impacts serrés, en haut à droite du centre. Série 3 : impacts très dispersés autour du centre. Série 4 : impacts dispersés, en bas à droite du centre" caption="Figure 1 — Quatre séries de mesures ; la vraie valeur est au centre de la cible." />
 
-## Partie I — Évaluation de type A et de type B d'une incertitude (6 points)
+1. **(2 pts)** Associer à chaque série de la figure 1 les mots *juste* ou *non juste*, *fidèle* ou *non fidèle*. Quel type d'erreur ne diminue pas quand on répète les mesures ?
+2. **(3 pts)** On fait passer cinq fois un chariot lancé à la même vitesse. Les durées mesurées sont, en millisecondes : $80{,}0$ ; $80{,}4$ ; $79{,}8$ ; $80{,}2$ ; $79{,}6$. Calculer la durée moyenne et son incertitude-type. On donne $\sqrt{0{,}020} \approx 0{,}14$.
+3. **(2 pts)** La distance entre les faisceaux est $L = 2{,}000\ \text{m}$, avec une tolérance de $\pm 4{,}0\ \text{mm}$. Calculer son incertitude-type.
+4. **(2 pts)** Calculer la vitesse du chariot, en $\text{m}\cdot\text{s}^{-1}$ puis en $\text{km}\cdot\text{h}^{-1}$.
+5. **(3 pts)** Calculer l'incertitude-type relative de cette vitesse, puis son incertitude-type. Écrire correctement le résultat en $\text{km}\cdot\text{h}^{-1}$. On donne $\sqrt{4{,}4} \approx 2{,}1$.
+6. **(1 pt)** Quelle grandeur faut-il mesurer plus précisément pour améliorer le plus ce résultat ? Justifier.
+7. **(3 pts)** Un radar placé au même endroit mesure aussi la vitesse de ce chariot : il affiche $91{,}0\ \text{km}\cdot\text{h}^{-1}$, avec une incertitude-type de $0{,}40\ \text{km}\cdot\text{h}^{-1}$. Calculer l'écart normalisé. On donne $\sqrt{0{,}196} \approx 0{,}44$. Que conclut le laboratoire ?
 
-Pour une longueur fixée $L$, un étudiant mesure $N = 6$ fois de suite la période $T$ d'oscillation (en secondes) à l'aide d'un chronomètre automatique :
+<DsSolution title="Corrigé de la partie I" points="16 pts">
 
-| Mesure $i$ | 1 | 2 | 3 | 4 | 5 | 6 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| $T_i$ ($\text{s}$) | $1{,}98$ | $2{,}02$ | $1{,}99$ | $2{,}04$ | $2{,}01$ | $1{,}96$ |
+1. Série 1 : juste et fidèle. Série 2 : fidèle, non juste. Série 3 : juste, non fidèle. Série 4 : ni juste, ni fidèle. L'erreur **systématique**, qui rend la mesure non juste, ne diminue pas quand on répète les mesures.
 
-Par ailleurs, la longueur du fil mesurée au réglet vaut $L = 1{,}000\,\text{m}$. La tolérance de lecture/alignement est estimée à $\pm \Delta L = \pm 3{,}5\,\text{mm}$ suivant une loi uniforme (rectangulaire).
+2. Moyenne : $\bar{t} = 80{,}0\ \text{ms}$. Écarts : $0$ ; $0{,}4$ ; $-0{,}2$ ; $0{,}2$ ; $-0{,}4$. Somme des carrés : $0{,}16 + 0{,}04 + 0{,}04 + 0{,}16 = 0{,}40$. $s_{n-1} = \sqrt{\frac{0{,}40}{4}} = \sqrt{0{,}10}$. $u(\bar{t}) = \frac{\sqrt{0{,}10}}{\sqrt{5}} = \sqrt{0{,}020} \approx 0{,}14\ \text{ms}$.
 
-1. **(2,5 pts)** Calculer la moyenne empirique $\bar{T}$, l'écart-type expérimental $s_{n-1}(T)$ et l'incertitude-type de répétabilité $u_A(\bar{T})$ associée à la moyenne des 6 mesures.
-2. **(1,5 pt)** Calculer l'incertitude-type $u_B(L)$ sur la longueur $L$ liée à une loi uniforme de demi-largeur $\Delta L = 3{,}5\,\text{mm}$.
-3. **(2 pts)** On suppose l'incertitude de type B du chronomètre négligeable devant $u_A(\bar{T})$. Écrire proprement les résultats de mesure de $\bar{T}$ et de $L$ avec leur incertitude-type normalisée à **2 chiffres significatifs**.
+3. Évaluation de type B, avec $u = \frac{a}{\sqrt{3}}$ : $u(L) = \frac{4{,}0}{\sqrt{3}} \approx 2{,}3\ \text{mm}$.
 
-<DsSolution title="Corrigé — Partie I : Incertitudes de type A et B" points="6 pts">
+4. $v = \frac{L}{\bar{t}} = \frac{2{,}000}{0{,}0800} = 25{,}0\ \text{m}\cdot\text{s}^{-1} = 90{,}0\ \text{km}\cdot\text{h}^{-1}$.
 
-1. **Évaluation de type A sur la période** (2,5 pts) :
-   - Moyenne : $\bar{T} = \frac{1{,}98 + 2{,}02 + 1{,}99 + 2{,}04 + 2{,}01 + 1{,}96}{6} = \frac{12{,}00}{6} = 2{,}000\,\text{s}$.
-   - Écarts à la moyenne $(T_i - \bar{T})$ : $-0{,}02$ ; $+0{,}02$ ; $-0{,}01$ ; $+0{,}04$ ; $+0{,}01$ ; $-0{,}04$.
-   - Somme des carrés : $\sum (T_i - \bar{T})^2 = 0{,}0004 + 0{,}0004 + 0{,}0001 + 0{,}0016 + 0{,}0001 + 0{,}0016 = 0{,}0042\,\text{s}^2$.
-   - Écart-type expérimental :
-     $$s_{n-1}(T) = \sqrt{\frac{0{,}0042}{6 - 1}} = \sqrt{0{,}00084} \approx 0{,}029\,\text{s}$$
-   - Incertitude-type sur la moyenne :
-     $$u_A(\bar{T}) = \frac{s_{n-1}(T)}{\sqrt{6}} = \frac{0{,}029}{2{,}45} \approx 0{,}012\,\text{s}$$
+5. $\frac{u(L)}{L} = \frac{2{,}3}{2000} \approx 1{,}15 \times 10^{-3}$ et $\frac{u(\bar{t})}{\bar{t}} = \frac{0{,}14}{80} = 1{,}75 \times 10^{-3}$. $\frac{u(v)}{v} = \sqrt{1{,}15^2 + 1{,}75^2} \times 10^{-3} = \sqrt{1{,}3 + 3{,}1} \times 10^{-3} \approx 2{,}1 \times 10^{-3}$. $u(v) = 90 \times 2{,}1 \times 10^{-3} \approx 0{,}19\ \text{km}\cdot\text{h}^{-1}$. $v = (90{,}00 \pm 0{,}19)\ \text{km}\cdot\text{h}^{-1}$.
 
-2. **Évaluation de type B sur la longueur** (1,5 pt) :
-   - Loi uniforme sur $[-\Delta L, +\Delta L]$ : $u_B(L) = \frac{\Delta L}{\sqrt{3}} = \frac{3{,}5 \times 10^{-3}}{\sqrt{3}} = 2{,}02 \times 10^{-3}\,\text{m}$.
+6. La **durée** : son incertitude relative est la plus grande, et les incertitudes s'ajoutent en carrés.
 
-3. **Écriture normalisée** (2 pts) :
-   - Avec 2 chiffres significatifs sur l'incertitude-type : $u(T) = 0{,}012\,\text{s}$ et $u(L) = 0{,}0020\,\text{m}$.
-   - D'où :
-     $$\bar{T} = (2{,}000 \pm 0{,}012)\,\text{s} \qquad \text{et} \qquad L = (1{,}0000 \pm 0{,}0020)\,\text{m}$$
+7. $z = \dfrac{|91{,}0 - 90{,}0|}{\sqrt{0{,}19^2 + 0{,}40^2}} = \dfrac{1{,}0}{\sqrt{0{,}196}} \approx \dfrac{1{,}0}{0{,}44} \approx 2{,}3 > 2$. Les deux mesures ne sont pas compatibles : le radar a probablement une erreur systématique, il faut le régler.
 
 </DsSolution>
 
----
+## Partie II — L'étalonnage par effet Doppler (17 points)
 
-## Partie II — Propagation des incertitudes et écart normalisé (7 points)
+Un radar envoie une onde de fréquence $f_0$ sur un véhicule. L'onde réfléchie revient avec une fréquence décalée de $\Delta f = \dfrac{2f_0}{c}\,v$, où $c = 3{,}00 \times 10^8\ \text{m}\cdot\text{s}^{-1}$. Le constructeur annonce $f_0 = 24{,}125\ \text{GHz}$.
 
-À partir des valeurs $\bar{T} = (2{,}000 \pm 0{,}012)\,\text{s}$ et $L = (1{,}0000 \pm 0{,}0020)\,\text{m}$, on détermine expérimentalement l'intensité de la pesanteur :
-$$g_{\text{exp}} = \frac{4\pi^2 L}{\bar{T}^2}$$
+8. **(2 pts)** On mesure $\Delta f$ pour huit vitesses de référence, puis on trace $\Delta f$ en fonction de $v$. Quelle pente (valeur et unité) et quelle ordonnée à l'origine attend-on ? Justifier.
 
-1. **(2,5 pts)** Établir l'expression littérale de l'incertitude-type relative $\frac{u(g_{\text{exp}})}{g_{\text{exp}}}$ en fonction de $\frac{u(L)}{L}$ et $\frac{u(\bar{T})}{\bar{T}}$ (variables supposées indépendantes).
-2. **(2,5 pts)** Calculer $g_{\text{exp}}$, l'incertitude-type $u(g_{\text{exp}})$, identifier la source d'erreur dominante et écrire le résultat final sous forme normalisée.
-3. **(2 pts)** Calculer l'écart normalisé (score $z$) entre $g_{\text{exp}}$ et $g_{\text{réf}} = 9{,}81\,\text{m}\cdot\text{s}^{-2}$. Conclure sur la compatibilité de l'expérience avec la valeur de référence.
+La figure 2 montre les mesures du radar A avec la droite calculée par un logiciel, puis les résidus de deux radars. Pour le radar A, le logiciel donne une pente $a = (161{,}2 \pm 0{,}4)\ \text{Hz}\cdot\text{m}^{-1}\cdot\text{s}$ et une ordonnée à l'origine $b = (-6 \pm 9)\ \text{Hz}$.
 
-<DsSolution title="Corrigé — Partie II : Propagation et écart normalisé" points="7 pts">
+<SchemaPlaceholder src="/images/physique-chimie/ds/09-doppler.svg" alt="À gauche, décalage de fréquence du radar A en fonction de la vitesse, points alignés sur une droite. Au centre, résidus du radar A, dispersés autour de zéro. À droite, résidus du radar B : positifs aux petites vitesses, négatifs aux vitesses moyennes, positifs aux grandes vitesses" caption="Figure 2 — Étalonnage de deux radars. Les barres représentent l'incertitude-type." />
 
-1. **Formule de propagation des incertitudes** (2,5 pts) :
-   - $g$ étant de la forme $c \cdot L^1 \cdot \bar{T}^{-2}$, pour des grandeurs indépendantes :
-     $$\frac{u(g_{\text{exp}})}{g_{\text{exp}}} = \sqrt{\left(\frac{u(L)}{L}\right)^2 + \left(2\,\frac{u(\bar{T})}{\bar{T}}\right)^2}$$
+9. **(3 pts)** Pour le radar A, l'ordonnée à l'origine est-elle compatible avec la théorie ? Calculer $f_0$ et son incertitude-type à partir de la pente.
+10. **(2 pts)** Cette valeur est-elle compatible avec celle du constructeur ?
+11. **(3 pts)** Comparer les résidus des deux radars. Le modèle affine est-il validé pour chacun ? Le coefficient de corrélation du radar B vaut pourtant $0{,}9999$ : qu'en penser ?
+12. **(3 pts)** En pratique, le radar est au bord de la route. Il mesure seulement la composante de la vitesse suivant sa direction de visée, qui fait un angle $\theta$ avec la route. Exprimer la vitesse réelle $v$ en fonction de la vitesse mesurée $v_m$. L'installateur a réglé l'appareil pour $25^\circ$, mais l'angle vaut en réalité $28^\circ$ : quelle erreur relative cela crée-t-il ? On donne $\cos 25^\circ \approx 0{,}906$ et $\cos 28^\circ \approx 0{,}883$.
+13. **(4 pts)** Avec un réglage soigné, l'angle est connu à $\pm 1{,}0^\circ$ près. Montrer que $\dfrac{u(v)}{v} = \tan\theta \times u(\theta)$ si l'on ne tient compte que de l'angle, avec $u(\theta)$ en radians. Calculer $u(v)$ pour un véhicule à $90\ \text{km}\cdot\text{h}^{-1}$ et $\theta = 25^\circ$. On donne $\tan 25^\circ \approx 0{,}47$ et $1^\circ \approx 0{,}0175\ \text{rad}$.
 
-2. **Calcul de $g_{\text{exp}}$ et $u(g_{\text{exp}})$** (2,5 pts) :
-   - $g_{\text{exp}} = \frac{4\pi^2 \times 1{,}0000}{2{,}000^2} = \pi^2 = 9{,}870\,\text{m}\cdot\text{s}^{-2}$.
-   - Termes relatifs : $\frac{u(L)}{L} = 0{,}0020 = 0{,}20\,\%$ ; $2\,\frac{u(\bar{T})}{\bar{T}} = 2 \times \frac{0{,}012}{2{,}000} = 0{,}012 = 1{,}20\,\%$.
-   - La mesure du temps $\bar{T}$ est très largement dominante (facteur 6 en amplitude, facteur 36 en variance) à cause du facteur 2 lié à l'exposant $-2$.
-   - $\frac{u(g_{\text{exp}})}{g_{\text{exp}}} = \sqrt{0{,}0020^2 + 0{,}012^2} = 10^{-3}\sqrt{148} \approx 0{,}0122 \implies u(g_{\text{exp}}) = 9{,}87 \times 0{,}0122 \approx 0{,}12\,\text{m}\cdot\text{s}^{-2}$.
-   - Écriture normalisée (2 CS sur $u$) : $g_{\text{exp}} = (9{,}87 \pm 0{,}12)\,\text{m}\cdot\text{s}^{-2}$.
+<DsSolution title="Corrigé de la partie II" points="17 pts">
 
-3. **Écart normalisé (Score $z$)** (2 pts) :
-   - $z = \frac{|g_{\text{exp}} - g_{\text{réf}}|}{u(g_{\text{exp}})} = \frac{|9{,}870 - 9{,}81|}{0{,}120} = 0{,}50$.
-   - Comme $z < 2$, l'écart entre la mesure expérimentale et la valeur de référence est **statistiquement compatible** (aucun biais systématique significatif détecté).
+8. $\Delta f$ est proportionnelle à $v$ : on attend une droite qui passe par l'origine. Pente : $\frac{2f_0}{c} = \frac{2 \times 24{,}125 \times 10^9}{3{,}00 \times 10^8} \approx 161\ \text{Hz}\cdot\text{m}^{-1}\cdot\text{s}$. Ordonnée à l'origine **nulle** : un véhicule arrêté ne décale pas la fréquence.
+
+9. $|b| = 6 \le 2 \times 9$ : $b$ est compatible avec 0. $f_0 = \frac{a\,c}{2} = \frac{161{,}2 \times 3{,}00 \times 10^8}{2} \approx 24{,}18 \times 10^9\ \text{Hz}$. $u(f_0) = \frac{0{,}4 \times 3{,}00 \times 10^8}{2} = 0{,}06 \times 10^9\ \text{Hz}$. $f_0 = (24{,}18 \pm 0{,}06)\ \text{GHz}$.
+
+10. $z = \frac{|24{,}18 - 24{,}125|}{0{,}06} \approx 0{,}9 \le 2$ : oui.
+
+11. Radar A : les résidus sont répartis au hasard de part et d'autre de zéro et la plupart des barres le touchent : modèle **validé**. Radar B : les résidus dessinent un « U », ils sont positifs, puis négatifs, puis positifs : la relation n'est pas affine, modèle **invalidé**. Un coefficient de corrélation proche de 1 ne suffit pas : il ne montre pas une courbure faible devant l'étendue des mesures.
+
+12. $v_m = v\cos\theta$, donc $v = \dfrac{v_m}{\cos\theta}$. Le radar reçoit $v\cos 28^\circ$ et divise par $\cos 25^\circ$ : il affiche $v \times \frac{0{,}883}{0{,}906} \approx 0{,}975\,v$. Erreur : environ $-2{,}5\,\%$. C'est une erreur systématique, en faveur du conducteur.
+
+13. Un seul paramètre : $u(v) = \left|\dfrac{\mathrm{d}v}{\mathrm{d}\theta}\right|u(\theta)$ avec $v = v_m(\cos\theta)^{-1}$. $\dfrac{\mathrm{d}v}{\mathrm{d}\theta} = \dfrac{v_m\sin\theta}{\cos^2\theta} = v\tan\theta$. Donc $\dfrac{u(v)}{v} = \tan\theta \times u(\theta)$.
+
+    $u(\theta) = 0{,}58 \times 0{,}0175 \approx 0{,}010\ \text{rad}$. $\frac{u(v)}{v} \approx 0{,}47 \times 0{,}010 = 0{,}47\,\%$ : $u(v) \approx 0{,}42\ \text{km}\cdot\text{h}^{-1}$.
 
 </DsSolution>
 
----
+## Partie III — La distance d'arrêt (14 points)
 
-## Partie III — Linéarisation et régression linéaire (7 points)
+Un véhicule roule à la vitesse $v$ sur une route horizontale. Son conducteur voit un obstacle, réagit au bout d'une durée $t_r$, puis freine roues presque bloquées : la route exerce alors une force horizontale $\mu m g$ constante, où $\mu$ est le coefficient de frottement.
 
-Afin d'affiner la mesure sans hypothèse a priori sur d'éventuels décalages systématiques, on fait varier la longueur $L$ du pendule et on relève la période $T$ correspondante :
+14. **(3 pts)** Avec le théorème de l'énergie cinétique, montrer que la distance d'arrêt totale vaut $D = v\,t_r + \dfrac{v^2}{2\mu g}$.
+15. **(2 pts)** On mesure $D$ pour plusieurs vitesses. Montrer qu'en portant $\dfrac{D}{v}$ en fonction de $v$, on obtient une droite. Exprimer sa pente et son ordonnée à l'origine.
 
-| $L$ ($\text{m}$) | $0{,}400$ | $0{,}600$ | $0{,}800$ | $1{,}000$ | $1{,}200$ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| $T^2$ ($\text{s}^2$) | $1{,}62$ | $2{,}41$ | $3{,}22$ | $4{,}02$ | $4{,}83$ |
+<SchemaPlaceholder src="/images/physique-chimie/ds/09-freinage.svg" alt="Cinq points avec barres d'incertitude, à peu près alignés : le rapport D sur v augmente avec la vitesse, de 10 à 30 m/s" caption="Figure 3 — Mesures sur une piste d'essai. Les barres représentent l'incertitude-type." />
 
-1. **(1,5 pt)** Quelle grandeur tracer en ordonnée en fonction de $L$ en abscisse pour obtenir une droite affine ? Exprimer la pente théorique $a$ de cette droite en fonction de $g$.
-2. **(2,5 pts)** Déterminer par la méthode des moindres carrés les paramètres $a$ et $b$ du modèle $T^2 = a L + b$ (avec $\bar{L} = 0{,}800\,\text{m}$ et $\overline{T^2} = 3{,}220\,\text{s}^2$).
-3. **(1,5 pt)** En déduire la valeur expérimentale de $g$ obtenue par cette régression linéaire.
-4. **(1,5 pt)** Calculer les résidus $r_i = T_i^2 - (a L_i + b)$ aux points extrêmes $L_1 = 0{,}400\,\text{m}$ et $L_5 = 1{,}200\,\text{m}$. Expliquer comment l'analyse graphique des résidus permet de valider un modèle linéaire.
+16. **(4 pts)** Tracer la droite qui s'ajuste le mieux aux points de la figure 3. En déduire le temps de réaction et le coefficient de frottement.
+17. **(3 pts)** Un logiciel donne une incertitude-type de $0{,}0040\ \text{s}^2\cdot\text{m}^{-1}$ sur la pente. Calculer l'incertitude-type de $\mu$. La valeur de référence de cette piste est $\mu = 0{,}70$, avec une incertitude-type de $0{,}02$. Les deux valeurs sont-elles compatibles ? On donne $\sqrt{23} \approx 4{,}8$.
+18. **(2 pts)** Calculer la distance d'arrêt à $90\ \text{km}\cdot\text{h}^{-1}$ avec les valeurs trouvées. Que devient-elle si le conducteur regarde son téléphone et réagit en $2{,}0\ \text{s}$ ?
 
-<DsSolution title="Corrigé — Partie III : Régression linéaire et résidus" points="7 pts">
+<DsSolution title="Corrigé de la partie III" points="14 pts">
 
-1. **Linéarisation** (1,5 pt) :
-   - En élevant $T = 2\pi\sqrt{L/g}$ au carré, on obtient $T^2 = \frac{4\pi^2}{g} L$.
-   - On trace $y = T^2$ en fonction de $x = L$. La pente théorique vaut $a = \frac{4\pi^2}{g}$ et l'ordonnée à l'origine théorique est $b = 0$.
+14. Pendant $t_r$, le véhicule parcourt $v\,t_r$. Pendant le freinage, sur la distance $d$ : $0 - \frac{1}{2}mv^2 = -\mu mg\,d$ (le poids et la réaction normale ne travaillent pas), donc $d = \frac{v^2}{2\mu g}$. $D$ est la somme des deux.
 
-2. **Moindres carrés** (2,5 pts) :
-   - Écarts $x_i - \bar{x}$ : $-0{,}400$ ; $-0{,}200$ ; $0$ ; $+0{,}200$ ; $+0{,}400$.
-   - $\sum (x_i - \bar{x})^2 = 0{,}16 + 0{,}04 + 0 + 0{,}04 + 0{,}16 = 0{,}400\,\text{m}^2$.
-   - Écarts $y_i - \bar{y}$ : $-1{,}60$ ; $-0{,}81$ ; $0{,}00$ ; $+0{,}80$ ; $+1{,}61$.
-   - $\sum (x_i - \bar{x})(y_i - \bar{y}) = (-0{,}4)(-1{,}60) + (-0{,}2)(-0{,}81) + 0 + (0{,}2)(0{,}80) + (0{,}4)(1{,}61) = 0{,}640 + 0{,}162 + 0{,}160 + 0{,}644 = 1{,}606$.
-   - Pente : $a = \frac{1{,}606}{0{,}400} = 4{,}015\,\text{s}^2\cdot\text{m}^{-1}$.
-   - Ordonnée à l'origine : $b = \bar{y} - a\bar{x} = 3{,}220 - 4{,}015 \times 0{,}800 = 0{,}008\,\text{s}^2 \approx 0$.
+15. $\dfrac{D}{v} = t_r + \dfrac{1}{2\mu g}\,v$ : fonction affine de $v$, de pente $\dfrac{1}{2\mu g}$ et d'ordonnée à l'origine $t_r$.
 
-3. **Détermination de $g$** (1,5 pt) :
-   - $g = \frac{4\pi^2}{a} = \frac{39{,}48}{4{,}015} \approx 9{,}83\,\text{m}\cdot\text{s}^{-2}$ (en très bon accord avec $9{,}81\,\text{m}\cdot\text{s}^{-2}$).
+16. La droite passe dans les barres d'incertitude. Elle coupe l'axe vertical vers $1{,}0\ \text{s}$ : $t_r \approx 1{,}0\ \text{s}$. Entre $v = 5$ et $v = 30\ \text{m}\cdot\text{s}^{-1}$, elle monte d'environ $1{,}70\ \text{s}$ : pente $\frac{1{,}70}{25} = 0{,}068\ \text{s}^2\cdot\text{m}^{-1}$. $\mu = \frac{1}{2 \times 9{,}8 \times 0{,}068} \approx 0{,}75$.
 
-4. **Résidus et validation du modèle** (1,5 pt) :
-   - Pour $L_1 = 0{,}400\,\text{m}$ : modèle $= 4{,}015 \times 0{,}400 + 0{,}008 = 1{,}614 \implies r_1 = 1{,}62 - 1{,}614 = +0{,}006\,\text{s}^2$.
-   - Pour $L_5 = 1{,}200\,\text{m}$ : modèle $= 4{,}015 \times 1{,}200 + 0{,}008 = 4{,}826 \implies r_5 = 4{,}83 - 4{,}826 = +0{,}004\,\text{s}^2$.
-   - Un modèle linéaire est validé si les résidus sont faibles devant les incertitudes et **répartis aléatoirement autour de zéro** (sans forme parabolique ou tendance systématique).
+<SchemaPlaceholder src="/images/physique-chimie/ds/09-freinage-corrige.svg" alt="Droite passant par 1,0 s à vitesse nulle et par 3,04 s à 30 m/s, avec le triangle de pente : 1,70 s pour 25 m/s" caption="Lecture de la pente et de l'ordonnée à l'origine." />
+
+17. $\mu$ est inversement proportionnel à la pente : $\frac{u(\mu)}{\mu} = \frac{u(a)}{a} = \frac{0{,}0040}{0{,}068} \approx 5{,}9\,\%$, donc $u(\mu) \approx 0{,}044$. $z = \dfrac{|0{,}75 - 0{,}70|}{\sqrt{0{,}044^2 + 0{,}020^2}} \approx \dfrac{0{,}05}{\sqrt{23} \times 10^{-2}} \approx 1{,}0 \le 2$ : elles sont compatibles.
+
+18. $90\ \text{km}\cdot\text{h}^{-1} = 25\ \text{m}\cdot\text{s}^{-1}$. $D = 25 \times (1{,}0 + 0{,}068 \times 25) = 25 \times 2{,}7 \approx 68\ \text{m}$. Avec $t_r = 2{,}0\ \text{s}$ : $25\ \text{m}$ de plus, soit environ $93\ \text{m}$.
+
+</DsSolution>
+
+## Partie IV — Le condensateur du capteur (13 points)
+
+Dans l'électronique du radar, un condensateur $C$ se décharge dans une résistance $R$. À $t = 0$, la tension vaut $E = 5{,}0\ \text{V}$.
+
+19. **(2 pts)** Donner l'expression de $u(t)$ sans démonstration. Montrer que $\ln u$ est une fonction affine du temps ; exprimer sa pente et son ordonnée à l'origine.
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/09-decharge.svg" alt="Logarithme de la tension en fonction du temps de 0 à 5 ms : onze points alignés, de 1,6 à environ -0,55" caption="Figure 4 — Décharge du condensateur." />
+
+20. **(3 pts)** Calculer la pente de la droite de la figure 4, avec deux points éloignés. En déduire la constante de temps $\tau$.
+21. **(3 pts)** La résistance vaut $10{,}0\ \text{k}\Omega$, avec une tolérance de $\pm 1{,}0\,\%$. L'incertitude-type relative de $\tau$ est de $1{,}5\,\%$. On prend $\tau = 2{,}30\ \text{ms}$. Calculer $C$ et son incertitude-type. On donne $\sqrt{2{,}6} \approx 1{,}6$.
+22. **(3 pts)** Le fabricant annonce $220\ \text{nF}$ à $\pm 10\,\%$. La mesure est-elle compatible ? On donne $\sqrt{177} \approx 13{,}3$.
+23. **(2 pts)** Le voltmètre a une précision de $\pm(0{,}5\,\%$ de la lecture $+ 2$ unités du dernier chiffre$)$. Il affiche $2{,}470\ \text{V}$. Calculer l'incertitude-type sur cette tension.
+
+<DsSolution title="Corrigé de la partie IV" points="13 pts">
+
+19. $u(t) = E\,\mathrm{e}^{-t/\tau}$ avec $\tau = RC$. $\ln u = \ln E - \frac{t}{\tau}$ : fonction affine de $t$, de pente $-\frac{1}{\tau}$ et d'ordonnée à l'origine $\ln E$.
+
+20. La droite passe par $1{,}6$ à $t = 0$ (c'est bien $\ln 5$) et par environ $-0{,}56$ à $t = 5\ \text{ms}$ : pente $\frac{-0{,}56 - 1{,}6}{5} \approx -0{,}43\ \text{ms}^{-1}$, donc $\tau \approx 2{,}3\ \text{ms}$.
+
+21. $C = \frac{\tau}{R} = \frac{2{,}30 \times 10^{-3}}{10{,}0 \times 10^3} = 2{,}30 \times 10^{-7}\ \text{F} = 230\ \text{nF}$. $\frac{u(R)}{R} = 0{,}58 \times 1{,}0\,\% = 0{,}58\,\%$. $\frac{u(C)}{C} = \sqrt{1{,}5^2 + 0{,}58^2}\,\% = \sqrt{2{,}6}\,\% \approx 1{,}6\,\%$, donc $u(C) \approx 3{,}7\ \text{nF}$. $C = (230{,}0 \pm 3{,}7)\ \text{nF}$.
+
+22. Tolérance de $\pm 22\ \text{nF}$ : incertitude-type $0{,}58 \times 22 \approx 12{,}8\ \text{nF}$. $z = \dfrac{|230 - 220|}{\sqrt{3{,}7^2 + 12{,}8^2}} \approx \dfrac{10}{13{,}3} \approx 0{,}75 \le 2$ : compatible.
+
+23. $a = 0{,}005 \times 2{,}470 + 2 \times 0{,}001 = 0{,}01235 + 0{,}002 = 0{,}01435\ \text{V}$. $u = 0{,}58 \times 0{,}01435 \approx 0{,}0083\ \text{V} = 8{,}3\ \text{mV}$.
+
+</DsSolution>
+
+## Partie V — Calculer, simuler, décider (20 points)
+
+24. **(4 pts)** Écrire une fonction Python `moyenne(x)` qui renvoie la moyenne d'une liste, puis une fonction `incertitude(x)` qui renvoie l'incertitude-type de type A de cette moyenne. On suppose que `math` est importé. Les seules fonctions autorisées sont `len`, `range` et `math.sqrt`. Que renvoie `incertitude` pour les cinq durées de la question 2 ?
+25. **(4 pts)** On simule la mesure de vitesse de la partie I par la méthode de Monte-Carlo. `random.uniform(a, b)` tire un nombre au hasard entre `a` et `b` ; `random.gauss(m, s)` tire un nombre selon une loi normale de moyenne `m` et d'écart-type `s`. Compléter les trois lignes marquées `...` et écrire la fin du programme, qui affiche la vitesse moyenne et son incertitude-type. Attention : l'incertitude-type est ici l'écart-type des tirages.
+
+```python
+import math, random
+N = 100000
+v = []
+for i in range(N):
+    L = ...     # en mètres, loi uniforme
+    t = ...     # en secondes, loi normale
+    v.append(...)
+```
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/09-histo.svg" alt="Histogramme en cloche des vitesses simulées, centré sur 25,00 m/s ; l'intervalle qui contient 95 % des tirages va d'environ 24,895 à 25,105 m/s" caption="Figure 5 — Résultat de la simulation." />
+
+26. **(3 pts)** À l'aide de la figure 5, déterminer la vitesse et son incertitude-type. Est-ce en accord avec la question 5 ? Dans quel cas la simulation est-elle plus utile que la formule de propagation ?
+27. **(2 pts)** Combien de passages du chariot aurait-il fallu mesurer, au lieu de cinq, pour diviser par trois l'incertitude-type sur la durée ?
+28. **(2 pts)** Sur une route limitée à $80\ \text{km}\cdot\text{h}^{-1}$, la loi retire $5\ \text{km}\cdot\text{h}^{-1}$ à la vitesse mesurée par le radar. L'incertitude-type du radar vaut $0{,}45\ \text{km}\cdot\text{h}^{-1}$. De combien d'incertitudes-types le radar devrait-il se tromper pour sanctionner à tort un conducteur qui roule exactement à $80\ \text{km}\cdot\text{h}^{-1}$ ? Conclure.
+29. **(5 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Un promeneur lâche une pierre dans un puits et entend le choc $2{,}60\ \text{s}$ plus tard, avec une incertitude-type de $0{,}10\ \text{s}$. Le son se propage à $340\ \text{m}\cdot\text{s}^{-1}$. Il dispose d'une corde de $30\ \text{m}$ : peut-il affirmer qu'elle touche le fond ? Que peut-il faire, avec le même chronomètre, pour connaître la profondeur à $0{,}5\ \text{m}$ près (incertitude-type) ?
+
+<DsSolution title="Corrigé de la partie V" points="20 pts">
+
+24. On applique les deux formules du cours :
+
+    ```python
+    def moyenne(x):
+        s = 0
+        for val in x:
+            s = s + val
+        return s / len(x)
+
+    def incertitude(x):
+        n = len(x)
+        m = moyenne(x)
+        s = 0
+        for val in x:
+            s = s + (val - m) ** 2
+        return math.sqrt(s / (n - 1)) / math.sqrt(n)
+    ```
+
+    Pour les cinq durées, elle renvoie environ `0.14` (en ms).
+
+25. $L$ est uniforme entre $1{,}996$ et $2{,}004\ \text{m}$ ; $t$ a pour moyenne $0{,}0800\ \text{s}$ et pour écart-type $0{,}00014\ \text{s}$ :
+
+    ```python
+        L = random.uniform(1.996, 2.004)
+        t = random.gauss(0.0800, 0.00014)
+        v.append(L / t)
+
+    m = 0
+    for val in v:
+        m = m + val
+    m = m / N
+    s = 0
+    for val in v:
+        s = s + (val - m) ** 2
+    print(m, math.sqrt(s / (N - 1)))
+    ```
+
+    On ne divise pas par $\sqrt{N}$ : chaque tirage simule une mesure complète, et c'est la dispersion de ces mesures qui nous intéresse.
+
+26. L'histogramme est centré sur $25{,}00\ \text{m}\cdot\text{s}^{-1}$. 95 % des tirages sont entre $24{,}895$ et $25{,}105$ : cet intervalle a une demi-largeur de $2u$, donc $u \approx \frac{0{,}105}{2} \approx 0{,}052\ \text{m}\cdot\text{s}^{-1}$, soit $0{,}19\ \text{km}\cdot\text{h}^{-1}$ : c'est le résultat de la question 5. La simulation est utile quand la formule est compliquée ou quand les dérivées sont difficiles à calculer.
+
+27. $u = \frac{s}{\sqrt{N}}$ : pour diviser par 3, il faut 9 fois plus de mesures, soit **45**.
+
+28. $\frac{5}{0{,}45} \approx 11$ incertitudes-types. 95 % des mesures sont à moins de 2 incertitudes-types : un écart de 11 ne se produit pratiquement jamais. La marge protège le conducteur, même si le radar a en plus une petite erreur systématique.
+
+29. **Modèle** : la pierre tombe en chute libre pendant $t_1 = \sqrt{\frac{2h}{g}}$, puis le son remonte pendant $t_2 = \frac{h}{340}$ ; $t_1 + t_2 = 2{,}60\ \text{s}$.
+
+    **Profondeur** : sans le son, $h = \frac{1}{2} \times 9{,}8 \times 2{,}60^2 \approx 33\ \text{m}$. Le son met alors $\frac{33}{340} \approx 0{,}10\ \text{s}$ : la chute dure plutôt $2{,}50\ \text{s}$, d'où $h \approx 4{,}9 \times 2{,}50^2 \approx 31\ \text{m}$. Encore une fois : $\frac{31}{340} \approx 0{,}09\ \text{s}$, $t_1 \approx 2{,}51\ \text{s}$ et $h \approx 4{,}9 \times 2{,}51^2 \approx 30{,}9\ \text{m}$.
+
+    **Incertitude** : $h$ varie à peu près comme $t^2$, donc $\frac{u(h)}{h} \approx 2 \times \frac{0{,}10}{2{,}60} \approx 7{,}7\,\%$ et $u(h) \approx 2{,}4\ \text{m}$. $h = (30{,}9 \pm 2{,}4)\ \text{m}$.
+
+    **Réponse** : l'intervalle à 95 % va d'environ 26 à 36 m : il contient 30 m, on ne peut rien affirmer.
+
+    **Amélioration** : il faut diviser l'incertitude par $\frac{2{,}4}{0{,}5} \approx 5$, donc répéter la mesure environ $5^2 = 25$ fois et prendre la moyenne. Il faut alors tenir compte du son, sinon l'erreur systématique ($2\ \text{m}$) dépasse l'incertitude. Répéter ne corrige pas non plus l'effet de l'air sur la pierre : il faudrait l'estimer à part.
 
 </DsSolution>
