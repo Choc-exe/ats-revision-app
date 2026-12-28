@@ -51,7 +51,47 @@ On calcule `m` une seule fois, avant la boucle. Écrire `if val > moyenne(tab)` 
 
 </DsSolution>
 
-## Exercice 3 — Deuxième plus grande valeur
+## Exercice 3 — Jouer avec les entiers
+
+1. Écrire `somme_chiffres(n)`, qui renvoie la somme des chiffres d'un entier `n` positif ou nul. Exemple : `somme_chiffres(2027)` vaut `11`.
+2. Écrire `est_premier(n)`, qui renvoie `True` si l'entier `n` n'a pas d'autre diviseur que $1$ et lui-même. On rappelle que $0$ et $1$ ne sont pas premiers.
+3. On peut arrêter la recherche des diviseurs quand leur carré dépasse `n`. Pourquoi ?
+4. Combien de divisions au plus faut-il pour tester $n = 10\,007$ avec cette idée ? Et en essayant tous les entiers de $2$ à $n - 1$ ?
+
+<DsSolution title="Corrigé">
+
+1. `n % 10` donne le dernier chiffre et `n // 10` l'enlève.
+
+```python
+def somme_chiffres(n):
+    assert n >= 0
+    total = 0
+    while n > 0:
+        total = total + n % 10
+        n = n // 10
+    return total
+```
+
+2. On sort de la fonction dès qu'on trouve un diviseur.
+
+```python
+def est_premier(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d = d + 1
+    return True
+```
+
+3. Si $n = d \times q$ avec $d \le q$, alors $d^2 \le n$. Un nombre qui a un diviseur en a donc toujours un dont le carré ne dépasse pas $n$.
+4. $100^2 = 10\,000 \le 10\,007 < 101^2$ : on essaie $d$ de $2$ à $100$, soit $99$ divisions au plus. Sans cette idée, il en faudrait $10\,005$.
+
+</DsSolution>
+
+## Exercice 4 — Deuxième plus grande valeur
 
 Écrire `deuxieme(tab)`, qui renvoie la deuxième plus grande valeur d'un tableau d'au moins deux nombres tous différents, avec un seul parcours et sans trier.
 
@@ -81,7 +121,40 @@ print(deuxieme([3, 11, 7, 9]))
 
 </DsSolution>
 
-## Exercice 4 — Contraste d'une image
+## Exercice 5 — Une vague de chaleur
+
+La liste `T` contient la température maximale de chaque jour d'un été.
+1. Écrire `plus_longue_serie(T, s)`, qui renvoie la longueur de la plus longue suite de jours consécutifs où la température est supérieure ou égale à `s`. Exemple : pour `[31, 34, 36, 29, 33, 35, 36, 30]` et `s = 33`, on obtient `3`.
+2. Compléter la fonction pour qu'elle renvoie aussi le numéro du premier jour de cette suite, ou `-1` s'il n'y en a pas. Le premier jour de la liste a le numéro $0$.
+3. Donner les valeurs successives de la variable qui compte la série en cours, dans l'exemple.
+4. Combien de comparaisons de températures fait-on pour un été de $92$ jours ? Le temps de calcul double-t-il pour deux étés ?
+
+<DsSolution title="Corrigé">
+
+1. et 2. `serie` compte les jours chauds de suite. On garde la meilleure valeur au passage.
+
+```python
+def plus_longue_serie(T, s):
+    serie = 0
+    meilleure = 0
+    debut = -1
+    for i in range(0, len(T)):
+        if T[i] >= s:
+            serie = serie + 1
+            if serie > meilleure:
+                meilleure = serie
+                debut = i - serie + 1
+        else:
+            serie = 0
+    return meilleure, debut
+```
+
+3. `0, 1, 2, 0, 1, 2, 3, 0`. La meilleure série vaut $3$ et commence au jour numéro $4$.
+4. Une seule par jour : $92$. L'algorithme est linéaire, donc oui, le temps double pour une liste deux fois plus longue.
+
+</DsSolution>
+
+## Exercice 6 — Contraste d'une image
 
 Une image est un tableau 2D de pixels entre $0$ (noir) et $255$ (blanc). Écrire `seuil(img, s)`, qui renvoie une **nouvelle** image : $255$ si le pixel est supérieur ou égal à `s`, $0$ sinon.
 
@@ -105,5 +178,145 @@ print(seuil(photo, 128))
 ```
 
 La ligne est recréée à chaque tour de la première boucle. L'image de départ n'est pas modifiée.
+
+</DsSolution>
+
+## Exercice 7 — La propagation d'un feu de forêt (niveau DS)
+
+Une forêt est représentée par un tableau 2D : `0` pour une case vide, `1` pour un arbre, `2` pour un arbre en feu, `3` pour une case brûlée. À chaque minute, un arbre prend feu si une des quatre cases voisines (haut, bas, gauche, droite) est en feu. Un arbre en feu devient une case brûlée la minute suivante.
+1. Écrire `voisin_en_feu(F, i, j)`, qui renvoie `True` si une des cases voisines de la case `(i, j)` est en feu. Attention aux bords.
+2. Écrire `etape(F)`, qui renvoie une **nouvelle** forêt, une minute plus tard. Pourquoi ne faut-il pas modifier `F` directement ?
+3. Appliquer deux fois `etape` à la main à la forêt suivante :
+
+```python
+F = [[2, 1, 1],
+     [0, 1, 0],
+     [1, 0, 1]]
+```
+
+4. Écrire `compte(F, valeur)`, qui renvoie le nombre de cases égales à `valeur`.
+5. Écrire `duree(F)`, qui renvoie le nombre de minutes avant la fin du feu.
+6. La forêt a $n$ lignes et $n$ colonnes. Comment évolue la durée du calcul de `etape` quand `n` est multiplié par $10$ ?
+
+<DsSolution title="Corrigé">
+
+1. On teste d'abord que la case voisine existe. Comme `and` est paresseux, `F[i - 1][j]` n'est pas lu si `i` vaut `0`.
+
+```python
+def voisin_en_feu(F, i, j):
+    if i > 0 and F[i - 1][j] == 2:
+        return True
+    if i < len(F) - 1 and F[i + 1][j] == 2:
+        return True
+    if j > 0 and F[i][j - 1] == 2:
+        return True
+    if j < len(F[0]) - 1 and F[i][j + 1] == 2:
+        return True
+    return False
+```
+
+2. Si on modifiait `F` pendant le parcours, un arbre qui vient de prendre feu enflammerait tout de suite ses voisins de droite et du bas : le feu avancerait de plusieurs cases en une minute.
+
+```python
+def etape(F):
+    G = []
+    for i in range(0, len(F)):
+        ligne = []
+        for j in range(0, len(F[0])):
+            if F[i][j] == 2:
+                ligne.append(3)
+            elif F[i][j] == 1 and voisin_en_feu(F, i, j):
+                ligne.append(2)
+            else:
+                ligne.append(F[i][j])
+        G.append(ligne)
+    return G
+```
+
+3. Après une minute : `[[3, 2, 1], [0, 1, 0], [1, 0, 1]]`. Après deux minutes : `[[3, 3, 2], [0, 2, 0], [1, 0, 1]]`. Les deux arbres du bas sont isolés : ils ne brûleront jamais.
+4. Deux boucles imbriquées et un compteur.
+
+```python
+def compte(F, valeur):
+    total = 0
+    for i in range(0, len(F)):
+        for j in range(0, len(F[0])):
+            if F[i][j] == valeur:
+                total = total + 1
+    return total
+```
+
+5. On avance tant qu'il reste une case en feu.
+
+```python
+def duree(F):
+    minutes = 0
+    while compte(F, 2) > 0:
+        F = etape(F)
+        minutes = minutes + 1
+    return minutes
+```
+
+   Pour l'exemple, elle renvoie `3`.
+
+6. `etape` parcourt les $n^2$ cases, avec au plus quatre tests de voisins par case : la durée est multipliée par $100$.
+
+</DsSolution>
+
+## Exercice 8 — Compresser une image (niveau DS)
+
+Dans une image en noir et blanc, une ligne contient souvent beaucoup de pixels identiques à la suite. On peut écrire seulement la **longueur** de chaque suite. Par convention, la première longueur compte des `0`, la suivante des `1`, et ainsi de suite. Exemple : `[0, 0, 0, 1, 1, 0]` devient `[3, 2, 1]`, et `[1, 1, 0]` devient `[0, 2, 1]`.
+1. Compresser à la main la ligne `[1, 1, 1, 1, 0, 0, 1]`.
+2. Écrire `compresse(ligne)`, qui renvoie la liste des longueurs.
+3. Écrire `decompresse(L)`, qui refait la ligne à partir des longueurs.
+4. Une image a $1000$ lignes de $1000$ pixels, codés sur $1$ bit chacun. Chaque longueur est codée sur $10$ bits. Une page de texte donne en moyenne $24$ longueurs par ligne. Par combien la taille est-elle divisée ?
+5. À partir de combien de longueurs par ligne cette compression ne sert-elle plus à rien ? Donner un exemple de ligne pour laquelle le résultat est très mauvais.
+6. Écrire `taille(img)`, qui renvoie le nombre de bits de l'image compressée.
+
+<DsSolution title="Corrigé">
+
+1. Il n'y a aucun `0` au début : `[0, 4, 2, 1]`.
+2. On garde la valeur attendue dans `couleur` et la longueur en cours dans `n`.
+
+```python
+def compresse(ligne):
+    L = []
+    couleur = 0
+    n = 0
+    for i in range(0, len(ligne)):
+        if ligne[i] == couleur:
+            n = n + 1
+        else:
+            L.append(n)
+            couleur = ligne[i]
+            n = 1
+    L.append(n)
+    return L
+```
+
+3. La couleur change après chaque longueur.
+
+```python
+def decompresse(L):
+    ligne = []
+    couleur = 0
+    for k in range(0, len(L)):
+        for i in range(0, L[k]):
+            ligne.append(couleur)
+        couleur = 1 - couleur
+    return ligne
+```
+
+4. Une ligne prenait $1000$ bits, elle en prend $240$ : la taille est divisée par $4$ environ.
+5. À partir de $100$ longueurs, car $100 \times 10 = 1000$ bits. Une ligne où les pixels alternent, `[0, 1, 0, 1, …]`, donne $1000$ longueurs : le résultat est dix fois plus gros que l'original.
+6. On compresse chaque ligne et on additionne.
+
+```python
+def taille(img):
+    total = 0
+    for i in range(0, len(img)):
+        total = total + 10 * len(compresse(img[i]))
+    return total
+```
 
 </DsSolution>
