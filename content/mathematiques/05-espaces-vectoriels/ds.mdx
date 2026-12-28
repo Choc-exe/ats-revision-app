@@ -1,55 +1,193 @@
 ---
-title: "Devoir — Espaces vectoriels et applications linéaires"
-duration: "1h15"
-points: 20
+title: "DS n°5 — Espaces vectoriels et applications linéaires"
+duration: "3h"
+points: 80
+program: "sous-espaces, familles, bases, dimension, sommes directes, applications linéaires, théorème du rang, changement de base. Révisions : systèmes linéaires, matrices, polynômes, intégrales, suites, Python."
 ---
 
-Soit $f$ l'endomorphisme de $\mathbb{R}^3$ de matrice $A = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}$ dans la base canonique $\mathcal{B}$.
+Le devoir comporte quatre exercices indépendants. $\mathbb{R}_2[X]$ désigne l'espace des polynômes à coefficients réels de degré inférieur ou égal à $2$, et $I$ une matrice identité.
 
-## Partie I — Noyau et image (8 points)
+## Exercice 1 — Deux sous-espaces de R⁴ (20 points)
 
-1. **(2 pts)** Déterminer $\ker f$ et sa dimension.
-2. **(2 pts)** En déduire le rang de $f$. $f$ est-il bijectif ?
-3. **(2 pts)** Montrer que $\mathrm{Im} f$ est le plan d'équation $x + y + z = 0$.
-4. **(2 pts)** Montrer que $\mathbb{R}^3 = \ker f \oplus \mathrm{Im} f$.
+Dans $\mathbb{R}^4$, on pose $F = \{(x, y, z, t),\ x + y + z + t = 0 \text{ et } x - y + z - t = 0\}$ et $G = \text{Vect}\big((1, 1, 1, 1),\ (1, 2, 1, 2),\ (2, 3, 2, 3)\big)$.
 
-<DsSolution title="Corrigé de la partie I" points="8 pts">
+1. **(2 pts)** Montrer que $F$ est un sous-espace vectoriel de $\mathbb{R}^4$. En donner une base et la dimension.
+2. **(2 pts)** Déterminer une base et la dimension de $G$.
+3. **(1,5 pt)** Déterminer un système d'équations de $G$.
+4. **(2 pts)** Montrer que $F$ et $G$ sont supplémentaires dans $\mathbb{R}^4$.
+5. **(2 pts)** Décomposer le vecteur $w = (1, 2, 3, 4)$ comme somme d'un vecteur de $F$ et d'un vecteur de $G$.
+6. **(3 pts)** Soit $p$ la projection sur $F$ parallèlement à $G$. Déterminer la matrice $M$ de $p$ dans la base canonique. Vérifier que $M^2 = M$. Comparer la trace de $M$ et le rang de $p$.
+7. **(2 pts)** Soit $s$ l'application définie par $s(v) = 2p(v) - v$. Écrire sa matrice $S$ dans la base canonique et calculer $S^2$. Donner une interprétation géométrique de $s$.
+8. **(2,5 pts)** On pose $H = \{(x, y, z, t),\ x + y + z + t = 0\}$. Donner la dimension de $H$, puis celles de $G \cap H$ et de $G + H$. Les sous-espaces $G$ et $H$ sont-ils supplémentaires ?
+9. **(1,5 pt)** Montrer que $\big((1, 0, -1, 0), (0, 1, 0, -1), (1, 1, 1, 1), (1, 2, 1, 2)\big)$ est une base de $\mathbb{R}^4$ et donner les coordonnées du vecteur $(1, 0, 0, 0)$ dans cette base.
+10. **(1,5 pt)** L'ensemble $\{(x, y, z, t) \in \mathbb{R}^4,\ xy = 0\}$ est-il un sous-espace vectoriel ? Et l'ensemble $\{(x, y, z, t) \in \mathbb{R}^4,\ x + y = 1\}$ ?
 
-1. $2x - y - z = 0$ et $-x + 2y - z = 0$ donnent par différence $3x - 3y = 0$, donc $x = y$, puis $z = x$. La troisième équation est vérifiée. $\ker f = \mathrm{Vect}\big((1, 1, 1)\big)$, de dimension $1$.
-2. $\mathrm{rg}(f) = 3 - 1 = 2$. Le noyau n'est pas nul : $f$ n'est pas bijectif.
-3. La somme des coordonnées de chaque colonne vaut $0$, donc $\mathrm{Im} f$ est inclus dans le plan $x + y + z = 0$. Les deux ont pour dimension $2$ : ils sont égaux.
-4. $(1, 1, 1)$ ne vérifie pas $x + y + z = 0$, donc $\ker f \cap \mathrm{Im} f = \{0\}$. Les dimensions ont pour somme $3$ : les deux sous-espaces sont supplémentaires.
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. On additionne et on soustrait les deux équations : $x + z = 0$ et $y + t = 0$. Donc $F = \{(x, y, -x, -y)\} = \text{Vect}\big((1, 0, -1, 0), (0, 1, 0, -1)\big)$ : c'est un sous-espace vectoriel. Ces deux vecteurs ne sont pas colinéaires : ils forment une base de $F$, et $\dim F = 2$.
+
+2. Le troisième vecteur est la somme des deux premiers, qui ne sont pas colinéaires : $\big((1, 1, 1, 1), (1, 2, 1, 2)\big)$ est une base de $G$, et $\dim G = 2$.
+
+3. Un vecteur de $G$ s'écrit $(a + b, a + 2b, a + b, a + 2b)$ : il vérifie $x = z$ et $y = t$. Ces deux équations indépendantes définissent un sous-espace de dimension $2$ qui contient $G$ : c'est $G$.
+
+4. $F \cap G$ : $x + z = 0$ et $x = z$ donnent $x = z = 0$ ; de même $y = t = 0$. Donc $F \cap G = \{0\}$. De plus, $\dim F + \dim G = 4 = \dim\mathbb{R}^4$ : ils sont supplémentaires.
+
+5. $w = f + g$ avec $f = (x, y, -x, -y)$ et $g = (x', y', x', y')$ : $x + x' = 1$, $-x + x' = 3$, donc $x' = 2$ et $x = -1$ ; $y + y' = 2$, $-y + y' = 4$, donc $y' = 3$ et $y = -1$. $f = (-1, -1, 1, 1)$ et $g = (2, 3, 2, 3)$.
+
+6. Le même calcul pour $v = (x, y, z, t)$ donne $p(v) = \left(\dfrac{x - z}{2}, \dfrac{y - t}{2}, \dfrac{z - x}{2}, \dfrac{t - y}{2}\right)$. $M = \dfrac{1}{2}\begin{pmatrix} 1 & 0 & -1 & 0 \\ 0 & 1 & 0 & -1 \\ -1 & 0 & 1 & 0 \\ 0 & -1 & 0 & 1 \end{pmatrix}$. On calcule $M^2 = \dfrac{1}{4}\begin{pmatrix} 2 & 0 & -2 & 0 \\ 0 & 2 & 0 & -2 \\ -2 & 0 & 2 & 0 \\ 0 & -2 & 0 & 2 \end{pmatrix} = M$. La trace vaut $\frac{4}{2} = 2$, comme le rang de $p$, dont l'image est $F$.
+
+7. $S = 2M - I = \begin{pmatrix} 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \\ -1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \end{pmatrix}$ et $S^2 = I$. Si $v = f + g$, alors $s(v) = 2f - (f + g) = f - g$ : $s$ est la symétrie par rapport à $F$ parallèlement à $G$.
+
+8. $H$ est défini par une seule équation non nulle : $\dim H = 3$. $G \cap H$ : $(x, y, x, y)$ avec $2x + 2y = 0$, soit $\text{Vect}(1, -1, 1, -1)$, de dimension $1$. Formule de Grassmann : $\dim(G + H) = 2 + 3 - 1 = 4$, donc $G + H = \mathbb{R}^4$. Ils ne sont pas supplémentaires, car $G \cap H \ne \{0\}$.
+
+9. On réunit une base de $F$ et une base de $G$, qui sont supplémentaires : c'est une base de $\mathbb{R}^4$. Pour $v = (1, 0, 0, 0)$ : $p(v) = \left(\frac{1}{2}, 0, -\frac{1}{2}, 0\right) = \frac{1}{2}(1, 0, -1, 0)$ et le reste, $\left(\frac{1}{2}, 0, \frac{1}{2}, 0\right)$, s'écrit $a(1, 1, 1, 1) + b(1, 2, 1, 2)$ avec $a + b = \frac{1}{2}$ et $a + 2b = 0$ : $b = -\frac{1}{2}$ et $a = 1$. Coordonnées : $\left(\frac{1}{2}, 0, 1, -\frac{1}{2}\right)$.
+
+10. Non : $(1, 0, 0, 0)$ et $(0, 1, 0, 0)$ sont dans le premier ensemble, mais pas leur somme $(1, 1, 0, 0)$. Le second ne contient pas le vecteur nul : ce n'est pas un sous-espace vectoriel.
 
 </DsSolution>
 
-## Partie II — Changement de base (7 points)
+## Exercice 2 — Un endomorphisme de R³ dans une bonne base (20 points)
 
-On pose $e_1 = (1, 1, 1)$, $e_2 = (1, -1, 0)$ et $e_3 = (0, 1, -1)$.
+On note $u$ l'endomorphisme de $\mathbb{R}^3$ dont la matrice dans la base canonique est $A = \begin{pmatrix} -1 & -1 & 2 \\ -1 & 0 & 1 \\ -2 & -1 & 3 \end{pmatrix}$.
 
-1. **(2 pts)** Montrer que $\mathcal{B}' = (e_1, e_2, e_3)$ est une base de $\mathbb{R}^3$.
-2. **(3 pts)** Calculer $f(e_1)$, $f(e_2)$ et $f(e_3)$. En déduire la matrice $D$ de $f$ dans $\mathcal{B}'$.
-3. **(2 pts)** Écrire la relation entre $A$, $D$ et la matrice de passage $P$. En déduire $A^n$ en fonction de $A$ pour $n \ge 1$.
+11. **(2 pts)** Déterminer une base du noyau de $u$. L'application $u$ est-elle injective ?
+12. **(2 pts)** En déduire le rang de $u$. Montrer que l'image de $u$ est le plan d'équation $z = x + y$.
+13. **(2 pts)** Montrer que $\mathbb{R}^3 = \text{Ker}(u) \oplus \text{Im}(u)$.
+14. **(2 pts)** Résoudre l'équation $u(v) = (1, 2, 3)$, puis l'équation $u(v) = (1, 2, 0)$.
+15. **(2,5 pts)** On pose $e_1 = (1, 0, 1)$, $e_2 = (0, 1, 1)$ et $e_3 = (1, 1, 1)$. Montrer que $\mathcal{B}' = (e_1, e_2, e_3)$ est une base de $\mathbb{R}^3$. Écrire la matrice de passage $P$ de la base canonique à $\mathcal{B}'$ et calculer $P^{-1}$.
+16. **(2,5 pts)** Calculer $u(e_1)$, $u(e_2)$ et $u(e_3)$. En déduire la matrice $B$ de $u$ dans la base $\mathcal{B}'$. Quelle relation lie $A$, $B$ et $P$ ?
+17. **(2 pts)** Calculer $B^n$ pour tout entier $n \ge 1$.
+18. **(3 pts)** En déduire $A^n$ pour tout entier $n \ge 1$.
+19. **(2 pts)** On définit une suite de vecteurs par $x_0 = (1, 1, 2)$ et $x_{n+1} = u(x_n)$. Exprimer $x_n$ en fonction de $n$, sans utiliser $A^n$.
 
-<DsSolution title="Corrigé de la partie II" points="7 pts">
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-1. $e_1 \in \ker f$ et $(e_2, e_3)$ est une base du plan $\mathrm{Im} f$ (deux vecteurs non colinéaires). Comme $\mathbb{R}^3 = \ker f \oplus \mathrm{Im} f$, leur réunion est une base.
-2. $f(e_1) = 0$, $f(e_2) = (3, -3, 0) = 3e_2$, $f(e_3) = (0, 3, -3) = 3e_3$. Donc $D = \mathrm{diag}(0, 3, 3)$.
-3. $A = PDP^{-1}$. $D^n = \mathrm{diag}(0, 3^n, 3^n) = 3^{n-1}D$, donc $A^n = 3^{n-1}A$.
+11. $-x - y + 2z = 0$ ; $-x + z = 0$ ; $-2x - y + 3z = 0$. La deuxième donne $x = z$, la première $y = z$, et la troisième est alors vérifiée. $\text{Ker}(u) = \text{Vect}(1, 1, 1)$ : $u$ n'est pas injective.
+
+12. Théorème du rang : $\text{rg}(u) = 3 - 1 = 2$. Les colonnes de $A$ engendrent l'image, et chacune vérifie $z = x + y$ : $-2 = -1 - 1$, $-1 = -1 + 0$, $3 = 2 + 1$. L'image est donc incluse dans ce plan, et elle a la même dimension : elle lui est égale.
+
+13. $(1, 1, 1)$ n'est pas dans le plan $z = x + y$, car $1 \ne 2$ : $\text{Ker}(u) \cap \text{Im}(u) = \{0\}$. Comme $1 + 2 = 3$, la somme est directe et égale à $\mathbb{R}^3$.
+
+14. $(1, 2, 3)$ est dans l'image ($3 = 1 + 2$). $-x + z = 2$ donne $x = z - 2$ ; $-x - y + 2z = 1$ donne $y = 2z - 1 - x = z + 1$. Solutions : $(z - 2, z + 1, z) = (-2, 1, 0) + z\,(1, 1, 1)$, une solution particulière plus le noyau. $(1, 2, 0)$ n'est pas dans l'image : aucune solution.
+
+15. $(e_1, e_2)$ est formée de deux vecteurs non colinéaires de $\text{Im}(u)$, donc c'est une base de $\text{Im}(u)$, et $e_3$ est une base de $\text{Ker}(u)$. Comme ces deux sous-espaces sont supplémentaires, $\mathcal{B}'$ est une base de $\mathbb{R}^3$. $P = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$.
+
+    On résout $PX = Y$ : $a + c = x$, $b + c = y$, $a + b + c = z$. $b = z - x$, $a = z - y$ et $c = x + y - z$ : $P^{-1} = \begin{pmatrix} 0 & -1 & 1 \\ -1 & 0 & 1 \\ 1 & 1 & -1 \end{pmatrix}$.
+
+16. $u(e_1) = (1, 0, 1) = e_1$ ; $u(e_2) = (1, 1, 2) = e_1 + e_2$ ; $u(e_3) = 0$. $B = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et $B = P^{-1}AP$, soit $A = PBP^{-1}$.
+
+17. Par récurrence, $B^n = \begin{pmatrix} 1 & n & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ : c'est vrai pour $n = 1$, et $B^nB = \begin{pmatrix} 1 & 1 + n & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$.
+
+18. $A^n = PB^nP^{-1}$ (récurrence immédiate, car $P^{-1}P = I$). $PB^n = \begin{pmatrix} 1 & n & 0 \\ 0 & 1 & 0 \\ 1 & n + 1 & 0 \end{pmatrix}$, puis $A^n = \begin{pmatrix} -n & -1 & n + 1 \\ -1 & 0 & 1 \\ -n - 1 & -1 & n + 2 \end{pmatrix}$. Vérification pour $n = 1$ : on retrouve $A$.
+
+19. $x_0 = (1, 1, 2) = e_1 + e_2$. Comme $u(e_1) = e_1$ et $u(e_2) = e_1 + e_2$, on montre par récurrence que $x_n = (n + 1)\,e_1 + e_2$ : $u\big((n + 1)e_1 + e_2\big) = (n + 1)e_1 + e_1 + e_2 = (n + 2)e_1 + e_2$. $x_n = (n + 1,\ 1,\ n + 2)$.
 
 </DsSolution>
 
-## Partie III — Projecteur (5 points)
+## Exercice 3 — Des polynômes et une formule d'intégration (20 points)
 
-On pose $p = \frac{1}{3}f$.
+Pour $P \in \mathbb{R}_2[X]$, on pose $\varphi(P) = P + (1 - X)P'$.
 
-1. **(2 pts)** Montrer que $p$ est un projecteur.
-2. **(2 pts)** Préciser sur quel sous-espace et parallèlement à quel sous-espace il projette.
-3. **(1 pt)** Écrire la matrice de la symétrie associée $s = 2p - \mathrm{Id}$.
+20. **(2 pts)** Montrer que $\varphi$ est un endomorphisme de $\mathbb{R}_2[X]$.
+21. **(2 pts)** Écrire la matrice de $\varphi$ dans la base $(1, X, X^2)$.
+22. **(2,5 pts)** Déterminer une base de $\text{Ker}(\varphi)$ et une base de $\text{Im}(\varphi)$.
+23. **(2,5 pts)** Montrer que $\big(1,\ X - 1,\ (X - 1)^2\big)$ est une base de $\mathbb{R}_2[X]$. Quelle est la matrice de $\varphi$ dans cette base ?
+24. **(1,5 pt)** En déduire que $\varphi \circ \varphi \circ \varphi = \varphi$.
+25. **(2,5 pts)** Déterminer tous les polynômes $P \in \mathbb{R}_2[X]$ tels que $\varphi(P) = X^2 - 2X$.
 
-<DsSolution title="Corrigé de la partie III" points="5 pts">
+On cherche maintenant trois réels $\alpha, \beta, \gamma$ tels que, pour tout $P \in \mathbb{R}_2[X]$, $\displaystyle\int_0^2 P(t)\,\mathrm{d}t = \alpha P(0) + \beta P(1) + \gamma P(2)$.
 
-1. $A^2 = 3A$, donc $\left(\frac{1}{3}A\right)^2 = \frac{1}{9} \times 3A = \frac{1}{3}A$ : $p \circ p = p$.
-2. $p$ projette sur $\mathrm{Im}\,p = \mathrm{Im} f$, le plan $x + y + z = 0$, parallèlement à $\ker p = \mathrm{Vect}\big((1, 1, 1)\big)$.
-3. $\frac{2}{3}A - I = \frac{1}{3}\begin{pmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{pmatrix}$.
+26. **(2 pts)** Montrer que l'application $\psi : P \mapsto \big(P(0), P(1), P(2)\big)$ est un isomorphisme de $\mathbb{R}_2[X]$ sur $\mathbb{R}^3$.
+27. **(3 pts)** Justifier qu'il suffit que l'égalité soit vraie pour $1$, $X$ et $X^2$. En déduire $\alpha$, $\beta$ et $\gamma$.
+28. **(2 pts)** La formule obtenue est-elle encore exacte pour $X^3$ ? Pour $X^4$ ?
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+20. Si $\deg P \le 2$, alors $\deg P' \le 1$ et $\deg\big((1 - X)P'\big) \le 2$ : $\varphi(P) \in \mathbb{R}_2[X]$. Linéarité : $\varphi(\lambda P + \mu Q) = \lambda P + \mu Q + (1 - X)(\lambda P' + \mu Q') = \lambda\varphi(P) + \mu\varphi(Q)$.
+
+21. $\varphi(1) = 1$ ; $\varphi(X) = X + 1 - X = 1$ ; $\varphi(X^2) = X^2 + 2X(1 - X) = 2X - X^2$. Matrice : $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & -1 \end{pmatrix}$.
+
+22. $a + b = 0$ et $c = 0$ : $\text{Ker}(\varphi) = \text{Vect}(X - 1)$. L'image est engendrée par $1$ et $2X - X^2$, qui ne sont pas colinéaires : c'est une base de $\text{Im}(\varphi)$, de dimension $2 = 3 - 1$.
+
+23. Trois polynômes non nuls de degrés échelonnés $0$, $1$ et $2$ : famille libre, et $\dim\mathbb{R}_2[X] = 3$, donc c'est une base. $\varphi(1) = 1$, $\varphi(X - 1) = X - 1 + 1 - X = 0$ et $\varphi\big((X - 1)^2\big) = (X - 1)^2 + 2(1 - X)(X - 1) = -(X - 1)^2$. Matrice : $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$.
+
+24. Le cube de cette matrice diagonale a pour coefficients $1^3$, $0^3$ et $(-1)^3$, soit $1$, $0$ et $-1$ : c'est elle-même. Donc $\varphi^3 = \varphi$.
+
+25. $X^2 - 2X = (X - 1)^2 - 1$. On cherche $P = a + b(X - 1) + c(X - 1)^2$ : $\varphi(P) = a - c(X - 1)^2$. Il faut $a = -1$ et $c = -1$, avec $b$ quelconque : $P = -1 + b(X - 1) - (X - 1)^2 = -X^2 + (b + 2)X - b - 2$, $b \in \mathbb{R}$.
+
+26. $\psi$ est linéaire. Si $\psi(P) = 0$, $P$ a trois racines distinctes, $0$, $1$ et $2$, et son degré est au plus $2$ : $P = 0$. Donc $\psi$ est injective ; comme $\dim\mathbb{R}_2[X] = 3 = \dim\mathbb{R}^3$, elle est bijective.
+
+27. Les deux membres de l'égalité sont linéaires en $P$ : s'ils sont égaux sur une base, ils sont égaux partout. $P = 1$ : $\alpha + \beta + \gamma = 2$. $P = X$ : $\beta + 2\gamma = 2$. $P = X^2$ : $\beta + 4\gamma = \frac{8}{3}$. On soustrait : $2\gamma = \frac{2}{3}$, donc $\gamma = \frac{1}{3}$, $\beta = \frac{4}{3}$ et $\alpha = \frac{1}{3}$.
+
+28. $X^3$ : $\displaystyle\int_0^2 t^3\,\mathrm{d}t = 4$ et $\frac{0 + 4 \times 1 + 8}{3} = 4$ : la formule est encore exacte. $X^4$ : $\displaystyle\int_0^2 t^4\,\mathrm{d}t = \frac{32}{5} = 6{,}4$ et $\frac{0 + 4 + 16}{3} \approx 6{,}7$ : elle ne l'est plus. C'est la formule de Simpson, exacte jusqu'au degré $3$.
+
+</DsSolution>
+
+## Exercice 4 — Suites, fonctions et calcul du rang (20 points)
+
+On note $S$ l'ensemble des suites réelles $(u_n)$ telles que $u_{n+2} = u_{n+1} + 2u_n$ pour tout $n \in \mathbb{N}$.
+
+29. **(1,5 pt)** Montrer que $S$ est un espace vectoriel.
+30. **(2 pts)** On considère l'application $\theta : S \to \mathbb{R}^2$ qui, à la suite $(u_n)$, associe $(u_0, u_1)$. Montrer que $\theta$ est un isomorphisme. Quelle est la dimension de $S$ ?
+31. **(2 pts)** Déterminer les suites géométriques $(q^n)$, avec $q \ne 0$, qui appartiennent à $S$.
+32. **(2 pts)** En déduire une base de $S$, puis le terme général de la suite de $S$ telle que $u_0 = 0$ et $u_1 = 3$.
+
+On pose $f_0(x) = e^x$, $f_1(x) = x\,e^x$, $f_2(x) = x^2e^x$ et $E = \text{Vect}(f_0, f_1, f_2)$.
+
+33. **(2 pts)** Montrer que $(f_0, f_1, f_2)$ est une base de $E$.
+34. **(2,5 pts)** Montrer que la dérivation $D : f \mapsto f'$ est un endomorphisme de $E$. Écrire sa matrice dans cette base, montrer qu'elle est inversible et calculer son inverse.
+35. **(1,5 pt)** En déduire, sans intégration par parties, une primitive de $x \mapsto x^2e^x$.
+36. **(2,5 pts)** Soit $v$ un endomorphisme non nul de $\mathbb{R}^3$ tel que $v \circ v = 0$. Montrer que $\text{Im}(v) \subset \text{Ker}(v)$, puis que le rang de $v$ vaut $1$.
+37. **(4 pts)** La fonction Python ci-dessous calcule le rang d'une matrice par la méthode du pivot. Compléter les quatre lignes marquées `...`. Que renvoie-t-elle pour la matrice dont les lignes sont les trois vecteurs qui engendrent $G$, dans l'exercice 1 ? Pourquoi le test `M[i][j] == 0` peut-il poser problème avec des nombres à virgule ?
+
+```python
+def rang(M):
+    n = len(M)          # nombre de lignes
+    p = len(M[0])       # nombre de colonnes
+    r = 0               # nombre de pivots trouvés
+    for j in range(p):
+        i = r
+        while i < n and M[i][j] == 0:
+            i = ...
+        if i < n:       # M[i][j] est un pivot
+            temp = M[i]
+            M[i] = ...
+            M[r] = temp
+            for k in range(r + 1, n):
+                c = ...
+                for q in range(p):
+                    M[k][q] = ...
+            r = r + 1
+    return r
+```
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+29. $S$ est une partie de l'espace vectoriel des suites réelles. Elle contient la suite nulle. Si $(u_n)$ et $(v_n)$ sont dans $S$, alors $\lambda u_{n+2} + \mu v_{n+2} = (\lambda u_{n+1} + \mu v_{n+1}) + 2(\lambda u_n + \mu v_n)$ : la combinaison est dans $S$. C'est un sous-espace vectoriel.
+
+30. $\theta$ est linéaire. Pour tout couple $(a, b)$, il existe une unique suite de $S$ telle que $u_0 = a$ et $u_1 = b$ : la relation donne tous les termes suivants, un par un. $\theta$ est donc bijective : c'est un isomorphisme, et $\dim S = \dim\mathbb{R}^2 = 2$.
+
+31. $q^{n+2} = q^{n+1} + 2q^n \iff q^2 - q - 2 = 0$ (car $q \ne 0$) $\iff (q - 2)(q + 1) = 0$ : ce sont $(2^n)$ et $\big((-1)^n\big)$.
+
+32. Leurs images par $\theta$, $(1, 2)$ et $(1, -1)$, ne sont pas colinéaires : ces deux suites forment une famille libre de $S$, de dimension $2$, donc une base. $u_n = a\,2^n + b\,(-1)^n$ avec $a + b = 0$ et $2a - b = 3$ : $a = 1$ et $b = -1$. $u_n = 2^n - (-1)^n$.
+
+33. La famille engendre $E$. Si $a f_0 + b f_1 + c f_2 = 0$, alors $(a + bx + cx^2)\,e^x = 0$ pour tout $x$, donc $a + bx + cx^2 = 0$ pour tout $x$ : $a = b = c = 0$. Elle est libre : c'est une base.
+
+34. $D$ est linéaire. $f_0' = f_0$, $f_1' = f_0 + f_1$ et $f_2' = 2f_1 + f_2$ : ces fonctions sont dans $E$. Matrice : $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$, triangulaire avec une diagonale sans zéro, donc inversible. On résout $a + b = x$, $b + 2c = y$, $c = z$ : $c = z$, $b = y - 2z$, $a = x - y + 2z$. Inverse : $\begin{pmatrix} 1 & -1 & 2 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+35. La primitive de $f_2$ qui est dans $E$ est $D^{-1}(f_2)$, donnée par la troisième colonne : $2f_0 - 2f_1 + f_2$, soit $x \mapsto (x^2 - 2x + 2)\,e^x$.
+
+36. Si $y \in \text{Im}(v)$, $y = v(x)$ et $v(y) = v(v(x)) = 0$ : $y \in \text{Ker}(v)$. Donc $\text{rg}(v) \le \dim\text{Ker}(v) = 3 - \text{rg}(v)$, soit $\text{rg}(v) \le \frac{3}{2}$. Le rang est un entier, non nul car $v \ne 0$ : il vaut $1$.
+
+37. Les quatre lignes sont :
+
+    ```python
+    i = i + 1
+    M[i] = M[r]
+    c = M[k][j] / M[r][j]
+    M[k][q] = M[k][q] - c * M[r][q]
+    ```
+
+    La matrice d'origine est modifiée par la fonction. `rang([[1, 1, 1, 1], [1, 2, 1, 2], [2, 3, 2, 3]])` renvoie `2`, la dimension de $G$. Avec des nombres à virgule, un calcul dont le résultat exact est $0$ peut donner un nombre très petit mais non nul, comme $10^{-17}$ : le programme le prendrait pour un pivot. On teste plutôt `abs(M[i][j]) < 1e-10`.
 
 </DsSolution>
