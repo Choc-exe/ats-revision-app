@@ -3,72 +3,217 @@
     "id": "phys-ressort-amorti",
     "chapterId": "01-mouvement-et-interactions",
     "title": "Un ressort amorti",
-    "context": "Une masse $m = 0{,}10\\ \\mathrm{kg}$ glisse sur un axe horizontal, attachée à un ressort de raideur $k = 10\\ \\mathrm{N \\cdot m^{-1}}$. Elle subit une force de frottement fluide $\\vec{f} = -\\alpha\\vec{v}$ avec $\\alpha = 0{,}20\\ \\mathrm{kg \\cdot s^{-1}}$. On note $x$ l'écart à l'équilibre.",
+    "context": "Une masse $m = 0{,}10\\ \\mathrm{kg}$ glisse sans frottement solide sur un axe horizontal $(Ox)$, attachée à un ressort de raideur $k = 10\\ \\mathrm{N \\cdot m^{-1}}$. L'air exerce une force $\\vec{f} = -\\alpha\\vec{v}$, avec $\\alpha = 0{,}20\\ \\mathrm{kg \\cdot s^{-1}}$. On note $x$ l'écart à la position d'équilibre.",
     "questions": [
       {
-        "prompt": "Établir l'équation du mouvement sous forme canonique.",
-        "solution": "Deuxième loi de Newton projetée sur l'axe : $m\\ddot{x} = -kx - \\alpha\\dot{x}$, soit $$\\ddot{x} + \\frac{\\omega_0}{Q}\\dot{x} + \\omega_0^2 x = 0, \\quad \\omega_0 = \\sqrt{\\frac{k}{m}}, \\quad Q = \\frac{\\sqrt{km}}{\\alpha}$$ Le poids et la réaction sont verticaux : ils n'interviennent pas."
+        "prompt": "Établir l'équation du mouvement et l'écrire sous forme canonique.",
+        "solution": "Système : la masse. Référentiel : le sol, supposé galiléen. Forces : le poids $\\vec{P}$ et la réaction de l'axe $\\vec{N}$, verticaux ; la force du ressort $\\vec{F} = -kx\\,\\vec{u}_x$ ; la force de l'air $\\vec{f} = -\\alpha\\dot{x}\\,\\vec{u}_x$.\nDeuxième loi de Newton : $m\\vec{a} = \\vec{P} + \\vec{N} + \\vec{F} + \\vec{f}$. En projection sur $(Ox)$ : $m\\ddot{x} = -kx - \\alpha\\dot{x}$, soit $$\\ddot{x} + \\frac{\\omega_0}{Q}\\dot{x} + \\omega_0^2x = 0 \\quad \\text{avec} \\quad \\omega_0 = \\sqrt{\\frac{k}{m}} \\quad \\text{et} \\quad Q = \\frac{\\sqrt{km}}{\\alpha}$$"
       },
       {
-        "prompt": "Calculer $\\omega_0$ et $Q$. Quel est le régime ? Combien d'oscillations voit-on environ ?",
+        "prompt": "Calculer $\\omega_0$ et $Q$. Quel est le régime ?",
         "hint": "Comparer $Q$ à $\\frac{1}{2}$.",
-        "solution": "$\\omega_0 = \\sqrt{100} = 10\\ \\mathrm{rad \\cdot s^{-1}}$ et $Q = \\frac{\\sqrt{1{,}0}}{0{,}20} = 5$. $Q > \\frac{1}{2}$ : régime pseudo-périodique. On voit environ $Q = 5$ oscillations. La pseudo-période est proche de $T_0 = \\frac{2\\pi}{10} \\approx 0{,}63\\ \\mathrm{s}$."
+        "solution": "$\\omega_0 = \\sqrt{\\frac{10}{0{,}10}} = 10\\ \\mathrm{rad \\cdot s^{-1}}$ et $Q = \\frac{\\sqrt{10 \\times 0{,}10}}{0{,}20} = 5{,}0$. Comme $Q > \\frac{1}{2}$, le régime est pseudo-périodique : la masse oscille avec une amplitude qui diminue."
       },
       {
-        "prompt": "Pour quelle valeur de $\\alpha$ le régime est-il critique ?",
-        "solution": "$Q = \\frac{1}{2}$ donne $\\alpha = 2\\sqrt{km} = 2{,}0\\ \\mathrm{kg \\cdot s^{-1}}$."
+        "prompt": "À $t = 0$, on lâche la masse sans vitesse à $x_0 = 5{,}0\\ \\mathrm{cm}$. Déterminer $x(t)$ et tracer son allure.",
+        "solution": "L'équation caractéristique est $r^2 + 2{,}0\\,r + 100 = 0$ : $r = -1{,}0 \\pm \\mathrm{j}\\sqrt{99}$. Donc $$x(t) = \\mathrm{e}^{-t/\\tau}\\big(A\\cos\\omega t + B\\sin\\omega t\\big), \\quad \\tau = \\frac{2m}{\\alpha} = 1{,}0\\ \\mathrm{s}, \\quad \\omega = \\sqrt{99} \\approx 9{,}9\\ \\mathrm{rad \\cdot s^{-1}}$$ $x(0) = A = x_0$. $\\dot{x}(0) = -\\frac{A}{\\tau} + B\\omega = 0$ donne $B = \\frac{x_0}{\\omega\\tau} \\approx 0{,}10\\,x_0$.\nLa courbe part de $x_0$ avec une tangente horizontale, puis oscille entre deux exponentielles qui décroissent comme $\\mathrm{e}^{-t/\\tau}$.",
+        "figure": {
+          "src": "/images/kholles/pc-ressort.svg",
+          "alt": "x en fonction du temps : des oscillations de période 0,63 s qui partent de 5 cm, entre deux exponentielles décroissantes.",
+          "width": 550,
+          "height": 282
+        }
+      },
+      {
+        "prompt": "Par combien l'amplitude est-elle divisée à chaque pseudo-période ? On donne $\\mathrm{e}^{0{,}63} \\approx 1{,}9$. Au bout de combien de temps la masse est-elle pratiquement arrêtée (amplitude inférieure à $1\\,\\%$ de sa valeur de départ) ?",
+        "solution": "La pseudo-période est $T = \\frac{2\\pi}{\\omega} \\approx 0{,}63\\ \\mathrm{s}$. En une pseudo-période, l'exponentielle est divisée par $\\mathrm{e}^{T/\\tau} = \\mathrm{e}^{0{,}63} \\approx 1{,}9$. L'amplitude est donc presque divisée par $2$ à chaque oscillation.\nAprès $5\\tau = 5\\ \\mathrm{s}$, elle est inférieure à $1\\,\\%$ de sa valeur de départ : la masse est pratiquement arrêtée."
+      },
+      {
+        "prompt": "Pour quelle valeur de $\\alpha$ le régime est-il critique ? Citer un appareil où l'on cherche à s'en approcher.",
+        "solution": "$Q = \\frac{1}{2}$ donne $\\alpha = 2\\sqrt{km} = 2{,}0\\ \\mathrm{kg \\cdot s^{-1}}$, soit dix fois plus. La masse revient alors à l'équilibre le plus vite possible sans osciller. C'est ce que l'on cherche pour un ferme-porte ou pour l'aiguille d'un appareil de mesure."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Établir l'expression de $\\frac{\\mathrm{d}E_m}{\\mathrm{d}t}$. Que devient l'énergie perdue ?",
+        "solution": "$E_m = \\frac{1}{2}m\\dot{x}^2 + \\frac{1}{2}kx^2$, donc $\\frac{\\mathrm{d}E_m}{\\mathrm{d}t} = \\dot{x}(m\\ddot{x} + kx) = -\\alpha\\dot{x}^2 \\le 0$. C'est la puissance de la force de frottement. L'énergie perdue est transférée à l'air et à la masse, sous forme thermique."
+      },
+      {
+        "prompt": "À quel circuit électrique cet oscillateur correspond-il ?",
+        "solution": "Au circuit RLC série en régime libre : $L\\ddot{q} + R\\dot{q} + \\frac{q}{C} = 0$. La charge $q$ joue le rôle de $x$, l'intensité celui de la vitesse, $L$ celui de $m$, $R$ celui de $\\alpha$ et $\\frac{1}{C}$ celui de $k$."
+      }
+    ]
   },
   {
     "id": "phys-skieur",
     "chapterId": "01-mouvement-et-interactions",
     "title": "Descente et freinage d'un skieur",
-    "context": "Un skieur de masse $m = 80\\ \\mathrm{kg}$ part sans vitesse du haut d'une pente de hauteur $h = 20\\ \\mathrm{m}$, sans frottement. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "context": "Un skieur de masse $m = 80\\ \\mathrm{kg}$ part sans vitesse du haut d'une pente rectiligne, inclinée de $30°$, dont le dénivelé est $h = 20\\ \\mathrm{m}$. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "image": {
+      "src": "/images/kholles/pc-skieur.svg",
+      "alt": "Une pente inclinée de 30 degrés, de hauteur h = 20 m, suivie d'une zone plate où le skieur freine.",
+      "width": 562,
+      "height": 225
+    },
     "questions": [
       {
-        "prompt": "Calculer sa vitesse en bas de la pente.",
-        "solution": "Seul le poids travaille, la réaction est perpendiculaire au mouvement : l'énergie mécanique se conserve. $mgh = \\frac{1}{2}mv^2$, donc $v = \\sqrt{2gh} = 20\\ \\mathrm{m \\cdot s^{-1}}$."
+        "prompt": "On néglige les frottements. Calculer la vitesse en bas de la pente avec un raisonnement sur l'énergie.",
+        "solution": "La réaction du sol est perpendiculaire au mouvement : elle ne travaille pas. Seul le poids travaille, et il est conservatif : l'énergie mécanique se conserve. $mgh = \\frac{1}{2}mv^2$, donc $v = \\sqrt{2gh} = 20\\ \\mathrm{m \\cdot s^{-1}}$."
       },
       {
-        "prompt": "Il freine ensuite sur $100\\ \\mathrm{m}$ de plat jusqu'à l'arrêt. Calculer la force de freinage, supposée constante.",
-        "hint": "Le travail d'une force constante opposée au mouvement vaut $-fd$.",
-        "solution": "Théorème de l'énergie cinétique : $0 - \\frac{1}{2}mv^2 = -f d$, donc $f = \\frac{mv^2}{2d} = \\frac{80 \\times 400}{200} = 160\\ \\mathrm{N}$."
+        "prompt": "Retrouver cette vitesse avec la deuxième loi de Newton. Combien de temps dure la descente ?",
+        "hint": "Projeter sur la direction de la pente.",
+        "solution": "Référentiel du sol, galiléen. $m\\vec{a} = \\vec{P} + \\vec{N}$, projetée le long de la pente : $a = g\\sin 30° = 5{,}0\\ \\mathrm{m \\cdot s^{-2}}$. Donc $v = at$ et la distance parcourue est $\\frac{1}{2}at^2$.\nLa pente a pour longueur $\\frac{h}{\\sin 30°} = 40\\ \\mathrm{m}$ : $t = \\sqrt{\\frac{2 \\times 40}{5{,}0}} = 4{,}0\\ \\mathrm{s}$ et $v = 5{,}0 \\times 4{,}0 = 20\\ \\mathrm{m \\cdot s^{-1}}$."
       },
       {
-        "prompt": "Quelle est la puissance de cette force au début du freinage ?",
-        "solution": "$P = \\vec{f} \\cdot \\vec{v} = -160 \\times 20 = -3{,}2\\ \\mathrm{kW}$ : elle est négative, la force freine."
+        "prompt": "En réalité, la neige et l'air exercent une force opposée au mouvement, supposée constante : $f = 80\\ \\mathrm{N}$. Quelle est alors la vitesse en bas ?",
+        "solution": "Théorème de l'énergie cinétique sur les $40\\ \\mathrm{m}$ de pente : $\\frac{1}{2}mv^2 - 0 = mgh - f \\times 40 = 16\\,000 - 3\\,200 = 12\\,800\\ \\mathrm{J}$. Donc $v^2 = \\frac{2 \\times 12\\,800}{80} = 320$ et $v \\approx 18\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "prompt": "Arrivé sur le plat avec cette vitesse, il freine et s'arrête en $50\\ \\mathrm{m}$. Calculer la force totale de freinage, supposée constante, puis sa puissance au début du freinage.",
+        "hint": "Le travail d'une force constante opposée au mouvement vaut $-Fd$.",
+        "solution": "$0 - \\frac{1}{2}mv^2 = -Fd$, donc $F = \\frac{12\\,800}{50} \\approx 2{,}6 \\times 10^2\\ \\mathrm{N}$.\nLa puissance est $\\vec{F} \\cdot \\vec{v} = -256 \\times 18 \\approx -4{,}6\\ \\mathrm{kW}$. Elle est négative, car la force est opposée à la vitesse."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Sur une pente très longue, l'air exerce une force $kv^2$ avec $k = 0{,}25\\ \\mathrm{kg \\cdot m^{-1}}$. En négligeant les autres frottements, quelle vitesse limite le skieur atteint-il ?",
+        "solution": "À la vitesse limite, l'accélération est nulle : $mg\\sin 30° = kv^2$. Donc $v = \\sqrt{\\frac{80 \\times 10 \\times 0{,}5}{0{,}25}} = \\sqrt{1600} = 40\\ \\mathrm{m \\cdot s^{-1}}$, soit $144\\ \\mathrm{km \\cdot h^{-1}}$."
+      },
+      {
+        "prompt": "À quelle condition l'énergie mécanique d'un système se conserve-t-elle ?",
+        "solution": "Il faut que les forces non conservatives ne travaillent pas. En effet, la variation d'énergie mécanique est égale au travail des forces non conservatives. Le poids et la force d'un ressort sont conservatifs. Une force de frottement ne l'est pas."
+      }
+    ]
   },
   {
     "id": "phys-cycle-essence",
     "chapterId": "02-energie-conversion-transferts",
     "title": "Le cycle d'un moteur à essence",
-    "context": "Une mole ($n = 1\\text{ mol}$) de gaz parfait diatomique (rapport $\\gamma = \\frac{c_P}{c_V} = 1{,}4$, capacité molaire $C_{V,m} = \\frac{R}{\\gamma - 1} = \\frac{5}{2}R$) subit un cycle moteur réversible de Beau de Rochas (Otto) composé de : (1→2) compression adiabatique réversible de $V_1$ à $V_2 = V_1 / a$ où $a = 8$ est le taux de compression volumétrique ; (2→3) échauffement isochore ($Q_{23} = Q_C > 0$) jusqu'à $T_3$ ; (3→4) détente adiabatique réversible de $V_2$ à $V_1$ ; (4→1) refroidissement isochore ($Q_{41} = Q_F < 0$).",
+    "context": "Une quantité $n$ de gaz parfait diatomique ($\\gamma = 1{,}4$, capacité thermique molaire à volume constant $C_{V,m}$) décrit le cycle de Beau de Rochas :\n- 1 → 2 : compression adiabatique réversible, de $V_1$ à $V_2 = \\frac{V_1}{a}$, avec $a = 8$ ;\n- 2 → 3 : échauffement à volume constant ;\n- 3 → 4 : détente adiabatique réversible, de $V_2$ à $V_1$ ;\n- 4 → 1 : refroidissement à volume constant.",
     "questions": [
       {
-        "prompt": "À l'aide de la loi de Laplace sur les transformations adiabatiques réversibles $1\\to 2$ et $3\\to 4$, exprimer $T_2$ en fonction de $T_1$ et $a$, puis $T_3$ en fonction de $T_4$ et $a$.",
-        "hint": "En variables $(T, V)$, la loi de Laplace s'écrit $T\\,V^{\\gamma - 1} = \\text{cte}$.",
-        "solution": "Sur l'adiabatique réversible $1\\to 2$ : $T_1 V_1^{\\gamma-1} = T_2 V_2^{\\gamma-1} \\implies T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1} = T_1\\,a^{\\gamma-1}$. De même sur $3\\to 4$ ($V_3 = V_2$ et $V_4 = V_1$) : $$T_3 = T_4\\,a^{\\gamma - 1}$$"
+        "prompt": "Tracer l'allure du cycle dans un diagramme $(P, V)$. Comment voit-on que c'est un moteur ?",
+        "solution": "Les deux isochores sont verticales. Les deux adiabatiques sont décroissantes, et 3 → 4 est au-dessus de 1 → 2. Le cycle est parcouru dans le sens des aiguilles d'une montre : le gaz fournit du travail ($W < 0$). L'aire du cycle est égale au travail fourni.",
+        "figure": {
+          "src": "/images/physique-chimie/cycles-moteurs.svg",
+          "alt": "À gauche, le cycle de Beau de Rochas dans un diagramme (P, V) : deux courbes adiabatiques et deux segments verticaux. À droite, pour comparer, le cycle Diesel.",
+          "width": 730,
+          "height": 317
+        }
       },
       {
-        "prompt": "Exprimer les transferts thermiques $Q_C = Q_{23}$ et $Q_F = Q_{41}$ en fonction de $n, C_{V,m}$ et des températures aux sommets du cycle.",
-        "hint": "Sur une transformation isochore ($V = \\text{cte}$), le travail des forces de pression est nul ($W = 0$), donc $Q = \\Delta U = n\\,C_{V,m}\\,\\Delta T$.",
-        "solution": "Sur les deux transformations isochores $2\\to 3$ et $4\\to 1$, $W_{23} = W_{41} = 0$, donc par le premier principe : $$Q_C = Q_{23} = \\Delta U_{23} = n\\,C_{V,m}(T_3 - T_2) > 0 \\quad \\text{et} \\quad Q_F = Q_{41} = \\Delta U_{41} = n\\,C_{V,m}(T_1 - T_4) < 0$$"
+        "prompt": "Exprimer $T_2$ en fonction de $T_1$, puis $T_3$ en fonction de $T_4$.",
+        "hint": "Écrire la loi de Laplace avec $T$ et $V$.",
+        "solution": "La loi de Laplace s'écrit $TV^{\\gamma-1} = \\text{constante}$ pour un gaz parfait dans une transformation adiabatique réversible. Entre 1 et 2 : $T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1} = T_1\\,a^{\\gamma-1}$. Entre 3 et 4, de même : $T_3 = T_4\\,a^{\\gamma-1}$."
       },
       {
-        "prompt": "Établir que le rendement thermodynamique du cycle vaut $\\eta = 1 - \\frac{1}{a^{\\gamma - 1}}$ et calculer sa valeur numérique pour $a = 8$ et $\\gamma = 1{,}4$.",
-        "hint": "Remplacez $T_2 = a^{\\gamma-1}T_1$ et $T_3 = a^{\\gamma-1}T_4$ dans $\\eta = 1 + \\frac{Q_F}{Q_C}$.",
-        "solution": "Le rendement du cycle moteur vaut : $$\\eta = \\frac{-W_{\\text{cycle}}}{Q_C} = 1 + \\frac{Q_F}{Q_C} = 1 - \\frac{T_4 - T_1}{T_3 - T_2} = 1 - \\frac{T_4 - T_1}{a^{\\gamma-1}(T_4 - T_1)} = 1 - \\frac{1}{a^{\\gamma - 1}}$$ Application numérique pour $a = 8$ et $\\gamma - 1 = 0{,}4$ : $8^{0{,}4} \\approx 2{,}297$, d'où $\\eta = 1 - \\frac{1}{2{,}297} \\approx 0{,}565 = 56{,}5\\,\\%$."
+        "prompt": "Exprimer les transferts thermiques $Q_C$ (de 2 à 3) et $Q_F$ (de 4 à 1).",
+        "solution": "À volume constant, le travail des forces de pression est nul. Le premier principe donne $Q = \\Delta U = nC_{V,m}\\Delta T$ : $$Q_C = nC_{V,m}(T_3 - T_2) > 0 \\quad \\text{et} \\quad Q_F = nC_{V,m}(T_1 - T_4) < 0$$"
+      },
+      {
+        "prompt": "Montrer que le rendement vaut $\\eta = 1 - \\frac{1}{a^{\\gamma-1}}$, puis le calculer. On donne $8^{0{,}4} \\approx 2{,}3$.",
+        "hint": "Écrire d'abord $\\eta$ en fonction de $Q_F$ et de $Q_C$.",
+        "solution": "Sur un cycle, $W + Q_C + Q_F = 0$, donc $$\\eta = \\frac{-W}{Q_C} = 1 + \\frac{Q_F}{Q_C} = 1 - \\frac{T_4 - T_1}{T_3 - T_2} = 1 - \\frac{T_4 - T_1}{a^{\\gamma-1}(T_4 - T_1)} = 1 - \\frac{1}{a^{\\gamma-1}}$$ $\\eta = 1 - \\frac{1}{2{,}3} \\approx 0{,}57$."
+      },
+      {
+        "prompt": "On donne $T_1 = 300\\ \\mathrm{K}$ et $T_3 = 2400\\ \\mathrm{K}$. Comparer ce rendement à celui d'un moteur de Carnot entre ces deux températures.",
+        "solution": "$\\eta_{\\text{Carnot}} = 1 - \\frac{300}{2400} \\approx 0{,}88$ : c'est bien plus que $0{,}57$. Dans le cycle de Beau de Rochas, le gaz reçoit la chaleur pendant que sa température monte de $T_2$ à $T_3$, et non à la température la plus haute. De même, il en cède pendant qu'il refroidit de $T_4$ à $T_1$."
       }
     ],
     "asks": [
       {
-        "prompt": "Énoncer le Premier Principe et le Second Principe de la thermodynamique pour un système fermé décrivant un cycle ditherme en contact avec une source chaude à $T_C$ et une source froide à $T_F$. Démontrer le théorème de Carnot donnant le rendement maximal $\\eta_{\\text{Carnot}}$ d'un moteur ditherme.",
-        "solution": "Sur un cycle complet, $\\Delta U_{\\text{cycle}} = W + Q_C + Q_F = 0$ (1er principe) et $\\Delta S_{\\text{cycle}} = \\frac{Q_C}{T_C} + \\frac{Q_F}{T_F} + S_{\\text{créée}} = 0$ avec $S_{\\text{créée}} \\ge 0$ (inégalité de Clausius : $\\frac{Q_C}{T_C} + \\frac{Q_F}{T_F} \\le 0$). Pour un moteur ($W < 0$, $Q_C > 0$, $Q_F < 0$), le rendement vaut $\\eta = \\frac{-W}{Q_C} = \\frac{Q_C + Q_F}{Q_C} = 1 + \\frac{Q_F}{Q_C}$. Or $\\frac{Q_F}{T_F} \\le -\\frac{Q_C}{T_C} \\implies \\frac{Q_F}{Q_C} \\le -\\frac{T_F}{T_C}$, d'où : $$\\eta \\le \\eta_{\\text{Carnot}} = 1 - \\frac{T_F}{T_C}$$"
+        "prompt": "Démontrer l'expression du rendement maximal d'un moteur qui fonctionne entre deux sources, de températures $T_C$ et $T_F$.",
+        "solution": "Sur un cycle, $\\Delta U = W + Q_C + Q_F = 0$ (premier principe) et $\\frac{Q_C}{T_C} + \\frac{Q_F}{T_F} \\le 0$ (second principe). Pour un moteur, $Q_C > 0$, donc $\\frac{Q_F}{Q_C} \\le -\\frac{T_F}{T_C}$. Alors $$\\eta = 1 + \\frac{Q_F}{Q_C} \\le 1 - \\frac{T_F}{T_C}$$ Il y a égalité pour un cycle réversible."
+      },
+      {
+        "prompt": "Pourquoi ne peut-on pas augmenter autant qu'on veut le rapport $a$ d'un moteur à essence ?",
+        "solution": "$T_2 = T_1a^{\\gamma-1}$ augmente avec $a$. Si le mélange d'air et d'essence devient trop chaud pendant la compression, il s'enflamme tout seul, avant l'étincelle. Un moteur Diesel comprime de l'air seul : son rapport peut être plus grand."
+      }
+    ]
+  },
+  {
+    "id": "phys-congelateur",
+    "chapterId": "02-energie-conversion-transferts",
+    "title": "Faire de la glace",
+    "context": "On place $1{,}0\\ \\mathrm{kg}$ d'eau à $20\\ \\mathrm{°C}$ dans un congélateur. L'intérieur est maintenu à $-18\\ \\mathrm{°C}$ et la cuisine est à $25\\ \\mathrm{°C}$. Capacités thermiques massiques : $c_{\\text{eau}} = 4{,}2\\ \\mathrm{kJ \\cdot K^{-1} \\cdot kg^{-1}}$ et $c_{\\text{glace}} = 2{,}1\\ \\mathrm{kJ \\cdot K^{-1} \\cdot kg^{-1}}$. Enthalpie massique de fusion de la glace : $\\ell_f = 330\\ \\mathrm{kJ \\cdot kg^{-1}}$.",
+    "questions": [
+      {
+        "prompt": "Quel transfert thermique faut-il retirer à l'eau pour obtenir de la glace à $-18\\ \\mathrm{°C}$ ?",
+        "hint": "Décomposer la transformation en trois étapes.",
+        "solution": "L'enthalpie est une fonction d'état : on choisit un chemin simple, à pression constante.\nRefroidir l'eau de $20$ à $0\\ \\mathrm{°C}$ : $1{,}0 \\times 4{,}2 \\times 20 = 84\\ \\mathrm{kJ}$. La congeler à $0\\ \\mathrm{°C}$ : $330\\ \\mathrm{kJ}$. Refroidir la glace de $0$ à $-18\\ \\mathrm{°C}$ : $1{,}0 \\times 2{,}1 \\times 18 \\approx 38\\ \\mathrm{kJ}$.\nAu total : environ $450\\ \\mathrm{kJ}$. Le changement d'état en représente près des trois quarts."
+      },
+      {
+        "prompt": "Schématiser les échanges d'une machine frigorifique, avec les signes de $W$, $Q_F$ et $Q_C$. Définir son efficacité.",
+        "solution": "Le système est le fluide de la machine. Il reçoit un travail du compresseur ($W > 0$), prend de la chaleur à la source froide, l'intérieur du congélateur ($Q_F > 0$), et en cède à la source chaude, la cuisine ($Q_C < 0$).\nL'efficacité est le rapport entre ce qui est utile et ce qui est payé : $e = \\frac{Q_F}{W}$.",
+        "figure": {
+          "src": "/images/physique-chimie/machine-receptrice.svg",
+          "alt": "La machine reçoit QF de la source froide et W du compresseur, et cède QC à la source chaude.",
+          "width": 672,
+          "height": 259
+        }
+      },
+      {
+        "prompt": "Montrer que l'efficacité est au plus égale à $\\frac{T_F}{T_C - T_F}$, puis calculer cette valeur.",
+        "hint": "Écrire les deux principes sur un cycle et éliminer $Q_C$. Les températures sont en kelvins.",
+        "solution": "Sur un cycle : $W + Q_F + Q_C = 0$ et $\\frac{Q_F}{T_F} + \\frac{Q_C}{T_C} \\le 0$. On remplace $Q_C = -W - Q_F$ : $$Q_F\\left(\\frac{1}{T_F} - \\frac{1}{T_C}\\right) \\le \\frac{W}{T_C} \\quad \\text{donc} \\quad e = \\frac{Q_F}{W} \\le \\frac{T_F}{T_C - T_F}$$ $T_F = 255\\ \\mathrm{K}$ et $T_C = 298\\ \\mathrm{K}$ : $e_{\\max} = \\frac{255}{43} \\approx 5{,}9$."
+      },
+      {
+        "prompt": "L'efficacité réelle vaut $2{,}0$ et le compresseur a une puissance de $100\\ \\mathrm{W}$. Quelle énergie électrique faut-il pour faire cette glace ? En combien de temps ?",
+        "solution": "$W = \\frac{Q_F}{e} = \\frac{450}{2{,}0} = 225\\ \\mathrm{kJ}$. Durée : $\\frac{225 \\times 10^3}{100} = 2\\,250\\ \\mathrm{s}$, soit environ $38\\ \\mathrm{min}$ de fonctionnement du compresseur."
+      },
+      {
+        "prompt": "Quelle énergie la cuisine reçoit-elle pendant ce temps ?",
+        "solution": "$|Q_C| = W + Q_F = 225 + 450 = 675\\ \\mathrm{kJ}$. La machine rejette dans la cuisine tout ce qu'elle a pris à l'eau, plus l'énergie électrique consommée."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Peut-on refroidir une cuisine en laissant ouverte la porte du réfrigérateur ?",
+        "solution": "Non. L'appareil prend $Q_F$ à la pièce et lui rend $Q_F + W$. Au total, la pièce reçoit $W$ : elle se réchauffe. Un climatiseur refroidit parce que sa source chaude est à l'extérieur du logement."
+      },
+      {
+        "prompt": "Calculer la variation d'entropie de l'eau quand elle gèle à $0\\ \\mathrm{°C}$. Le signe est-il en accord avec le second principe ?",
+        "solution": "La transformation se fait à température constante : $\\Delta S = -\\frac{m\\ell_f}{T} = -\\frac{330 \\times 10^3}{273} \\approx -1{,}2\\ \\mathrm{kJ \\cdot K^{-1}}$. L'entropie de l'eau diminue, car elle n'est pas isolée : elle cède de la chaleur. L'entropie du reste augmente davantage, et l'entropie créée au total est positive."
+      }
+    ]
+  },
+  {
+    "id": "phys-seche-cheveux",
+    "chapterId": "02-energie-conversion-transferts",
+    "title": "Un sèche-cheveux",
+    "context": "Un sèche-cheveux aspire de l'air à $20\\ \\mathrm{°C}$ et le rejette à $60\\ \\mathrm{°C}$, à la pression $P_0 = 1{,}0 \\times 10^5\\ \\mathrm{Pa}$. Le débit massique est $D_m = 30\\ \\mathrm{g \\cdot s^{-1}}$ et la section de sortie $S = 20\\ \\mathrm{cm^2}$. Pour l'air, supposé parfait : $c_P = 1{,}0\\ \\mathrm{kJ \\cdot K^{-1} \\cdot kg^{-1}}$ et $M = 29\\ \\mathrm{g \\cdot mol^{-1}}$. On donne $R = 8{,}3\\ \\mathrm{J \\cdot K^{-1} \\cdot mol^{-1}}$.",
+    "questions": [
+      {
+        "prompt": "L'intérieur de l'appareil est-il un système fermé ? Énoncer la forme du premier principe à utiliser.",
+        "solution": "Non : de la matière entre et sort. C'est un système ouvert, en régime stationnaire, avec une entrée et une sortie. Le premier principe s'écrit $$D_m\\left(\\Delta h + \\frac{1}{2}\\Delta(v^2) + g\\,\\Delta z\\right) = \\mathcal{P}_u + \\mathcal{P}_{th}$$ $\\Delta$ désigne la différence entre la sortie et l'entrée, $h$ est l'enthalpie massique, $\\mathcal{P}_u$ la puissance mécanique reçue par le fluide des parties mobiles et $\\mathcal{P}_{th}$ la puissance thermique reçue."
+      },
+      {
+        "prompt": "On néglige les énergies cinétique et potentielle, et la puissance du ventilateur. Calculer la puissance thermique reçue par l'air.",
+        "solution": "Pour un gaz parfait, $h_s - h_e = c_P(T_s - T_e) = 1{,}0 \\times 40 = 40\\ \\mathrm{kJ \\cdot kg^{-1}}$. Donc $\\mathcal{P}_{th} = D_m\\,c_P(T_s - T_e) = 0{,}030 \\times 40 \\times 10^3 = 1{,}2\\ \\mathrm{kW}$."
+      },
+      {
+        "prompt": "Calculer la masse volumique de l'air à la sortie, puis sa vitesse.",
+        "hint": "Relier le débit massique à la masse volumique, à la section et à la vitesse.",
+        "solution": "Équation des gaz parfaits : $\\rho = \\frac{P_0M}{RT} = \\frac{10^5 \\times 0{,}029}{8{,}3 \\times 333} \\approx 1{,}05\\ \\mathrm{kg \\cdot m^{-3}}$.\n$D_m = \\rho Sv$, donc $v = \\frac{0{,}030}{1{,}05 \\times 20 \\times 10^{-4}} \\approx 14\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "prompt": "Vérifier que l'énergie cinétique était négligeable.",
+        "solution": "$\\frac{1}{2}D_mv^2 = 0{,}5 \\times 0{,}030 \\times 14^2 \\approx 3\\ \\mathrm{W}$. C'est environ $400$ fois moins que les $1{,}2\\ \\mathrm{kW}$ : on pouvait la négliger."
+      },
+      {
+        "prompt": "Des cheveux mouillés contiennent $40\\ \\mathrm{g}$ d'eau. L'enthalpie massique de vaporisation est $\\ell_v = 2{,}4\\ \\mathrm{MJ \\cdot kg^{-1}}$. Combien de temps faut-il pour les sécher, si toute la puissance de chauffage sert à vaporiser l'eau ?",
+        "solution": "Énergie à fournir : $0{,}040 \\times 2{,}4 \\times 10^6 = 96\\ \\mathrm{kJ}$. Durée : $\\frac{96 \\times 10^3}{1{,}2 \\times 10^3} = 80\\ \\mathrm{s}$. En réalité, il faut plusieurs minutes : une grande partie de l'air chaud s'échappe sans avoir cédé son énergie à l'eau."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "L'appareil fonctionne sous $230\\ \\mathrm{V}$. Quelle est la résistance de l'élément chauffant ?",
+        "solution": "$\\mathcal{P} = \\frac{U^2}{R}$, où $U$ est la tension efficace. Donc $R = \\frac{230^2}{1200} \\approx 44\\ \\Omega$. Le courant efficace vaut $\\frac{1200}{230} \\approx 5{,}2\\ \\mathrm{A}$."
+      },
+      {
+        "prompt": "On bouche en partie l'entrée d'air. Que se passe-t-il ?",
+        "solution": "Le débit $D_m$ diminue, mais la puissance de chauffage reste la même. Comme $T_s - T_e = \\frac{\\mathcal{P}_{th}}{D_m\\,c_P}$, l'air sort plus chaud. Si le débit est divisé par $4$, l'écart passe de $40$ à $160\\ \\mathrm{°C}$. C'est pour cela que l'appareil a un thermostat de sécurité."
       }
     ]
   },
@@ -76,155 +221,395 @@
     "id": "phys-filtre-rc",
     "chapterId": "03-electrocinetique-regimes-sinusoidaux",
     "title": "Un filtre RC",
-    "context": "Un filtre est formé d'une résistance $R = 1{,}0\\ \\mathrm{k\\Omega}$ en série avec un condensateur $C = 100\\ \\mathrm{nF}$. La sortie est prise aux bornes du condensateur.",
+    "context": "Un filtre est formé d'une résistance $R = 1{,}0\\ \\mathrm{k\\Omega}$ en série avec un condensateur $C = 100\\ \\mathrm{nF}$. L'entrée $e(t)$ est appliquée à l'ensemble. La sortie $s(t)$ est la tension aux bornes du condensateur.",
     "questions": [
       {
         "prompt": "Sans calcul, donner la nature du filtre.",
-        "hint": "Remplacer le condensateur par un interrupteur ouvert, puis fermé.",
-        "solution": "En basse fréquence, le condensateur est un interrupteur ouvert : $s = e$. En haute fréquence, c'est un fil : $s = 0$. C'est un passe-bas."
+        "hint": "Étudier le comportement du condensateur quand $\\omega \\to 0$ et quand $\\omega \\to +\\infty$.",
+        "solution": "En très basse fréquence, le condensateur se comporte comme un interrupteur ouvert : aucun courant ne passe, donc $s = e$. En très haute fréquence, il se comporte comme un fil : $s = 0$. C'est un filtre passe-bas."
       },
       {
         "prompt": "Établir la fonction de transfert et calculer la fréquence de coupure.",
-        "solution": "Pont diviseur : $\\underline{H} = \\frac{1/(\\mathrm{j}C\\omega)}{R + 1/(\\mathrm{j}C\\omega)} = \\frac{1}{1 + \\mathrm{j}RC\\omega}$. $f_c = \\frac{1}{2\\pi RC} = \\frac{1}{2\\pi \\times 10^{-4}} \\approx 1{,}6\\ \\mathrm{kHz}$."
+        "solution": "Pont diviseur de tension : $$\\underline{H} = \\frac{\\frac{1}{\\mathrm{j}C\\omega}}{R + \\frac{1}{\\mathrm{j}C\\omega}} = \\frac{1}{1 + \\mathrm{j}RC\\omega} = \\frac{1}{1 + \\mathrm{j}\\frac{f}{f_c}}, \\quad f_c = \\frac{1}{2\\pi RC} = \\frac{1}{2\\pi \\times 10^{-4}} \\approx 1{,}6\\ \\mathrm{kHz}$$"
       },
       {
-        "prompt": "L'entrée est $e(t) = 2 + 2\\cos(2\\pi f t)$, en volts, avec $f = 10 f_c$. Donner la sortie.",
-        "hint": "Le circuit est linéaire : traiter chaque terme séparément.",
-        "solution": "La composante continue passe : $2\\ \\mathrm{V}$. Pour l'autre terme, $\\vert\\underline{H}\\vert = \\frac{1}{\\sqrt{101}} \\approx 0{,}10$ et la phase est proche de $-84°$. La sortie vaut environ $2 + 0{,}2\\cos(2\\pi f t - 1{,}47)$ : le filtre garde la valeur moyenne."
+        "prompt": "Tracer le diagramme de Bode : asymptotes, puis allure réelle.",
+        "solution": "**Gain.** Si $f \\ll f_c$, $\\underline{H} \\approx 1$ : asymptote à $0\\ \\mathrm{dB}$. Si $f \\gg f_c$, $\\underline{H} \\approx \\frac{f_c}{\\mathrm{j}f}$ : droite de pente $-20\\ \\mathrm{dB}$ par décade, qui coupe l'axe en $f_c$. En $f_c$, le gain réel vaut $-20\\log\\sqrt{2} \\approx -3\\ \\mathrm{dB}$.\n**Phase.** Asymptotes : $0°$ si $f \\ll f_c$ et $-90°$ si $f \\gg f_c$. La courbe réelle passe progressivement de l'une à l'autre et vaut $-45°$ en $f_c$.",
+        "figure": {
+          "src": "/images/kholles/pc-bode-rc.svg",
+          "alt": "Diagramme de Bode : le gain est plat à 0 dB, puis descend de 20 dB par décade après 1,6 kHz. La phase va de 0 à -90 degrés.",
+          "width": 559,
+          "height": 398
+        }
+      },
+      {
+        "prompt": "L'entrée est $e(t) = 2 + 2\\cos(2\\pi ft)$, en volts, avec $f = 10f_c$. Donner la sortie.",
+        "hint": "Traiter séparément la composante continue et le cosinus.",
+        "solution": "Le circuit est linéaire : on traite chaque terme, puis on les ajoute. La composante continue ($f = 0$) passe sans changement : $2\\ \\mathrm{V}$.\nPour l'autre terme, $|\\underline{H}| = \\frac{1}{\\sqrt{1 + 10^2}} \\approx 0{,}10$ et $\\varphi = -\\arctan 10 \\approx -84° \\approx -1{,}5\\ \\mathrm{rad}$. Donc $$s(t) \\approx 2 + 0{,}20\\cos(2\\pi ft - 1{,}5)$$ Le filtre garde la valeur moyenne et atténue fortement la variation."
+      },
+      {
+        "prompt": "On branche en sortie une résistance $R_u = 1{,}0\\ \\mathrm{k\\Omega}$. Que deviennent le gain en basse fréquence et la fréquence de coupure ?",
+        "hint": "Remplacer le condensateur par l'ensemble formé par $C$ et $R_u$ en parallèle.",
+        "solution": "$R_u$ est en parallèle avec $C$, d'admittance totale $\\frac{1}{R_u} + \\mathrm{j}C\\omega$. Donc $$\\underline{H} = \\frac{1}{1 + R\\left(\\frac{1}{R_u} + \\mathrm{j}C\\omega\\right)} = \\frac{\\frac{R_u}{R + R_u}}{1 + \\mathrm{j}\\frac{RR_u}{R + R_u}C\\omega}$$ Le gain en basse fréquence passe de $1$ à $\\frac{1}{2}$. La fréquence de coupure double : $\\frac{R + R_u}{2\\pi RR_uC} \\approx 3{,}2\\ \\mathrm{kHz}$. La charge modifie donc le filtre."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Qu'est-ce que la bande passante à $-3\\ \\mathrm{dB}$ ?",
+        "solution": "C'est l'ensemble des fréquences pour lesquelles $|\\underline{H}| \\ge \\frac{H_{\\max}}{\\sqrt{2}}$. À la limite, la puissance transmise est divisée par $2$. Ici, la bande passante va de $0$ à $f_c$."
+      },
+      {
+        "prompt": "Avec les mêmes composants, comment obtenir un filtre passe-haut ?",
+        "solution": "On prend la sortie aux bornes de la résistance : $\\underline{H} = \\frac{R}{R + \\frac{1}{\\mathrm{j}C\\omega}} = \\frac{\\mathrm{j}RC\\omega}{1 + \\mathrm{j}RC\\omega}$. Le gain tend vers $0$ en basse fréquence et vers $1$ en haute fréquence. La fréquence de coupure est la même."
+      }
+    ]
   },
   {
     "id": "phys-bobine",
     "chapterId": "03-electrocinetique-regimes-sinusoidaux",
-    "title": "Établissement du courant dans une bobine",
-    "context": "Une bobine de résistance $R = 6{,}0\\ \\Omega$ et d'inductance $L = 30\\ \\mathrm{mH}$ est reliée à $t = 0$ à un générateur idéal $E = 12\\ \\mathrm{V}$.",
+    "title": "Le courant dans une bobine",
+    "context": "Une bobine de résistance $R = 6{,}0\\ \\Omega$ et d'inductance $L = 30\\ \\mathrm{mH}$ est reliée à $t = 0$, par un interrupteur, à un générateur idéal de tension $E = 12\\ \\mathrm{V}$.",
     "questions": [
       {
-        "prompt": "Établir et résoudre l'équation vérifiée par le courant.",
-        "solution": "$L\\frac{\\mathrm{d}i}{\\mathrm{d}t} + Ri = E$. Le courant est continu dans la bobine : $i(0) = 0$. Donc $i(t) = \\frac{E}{R}\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$ avec $\\tau = \\frac{L}{R} = 5{,}0\\ \\mathrm{ms}$."
+        "prompt": "Établir et résoudre l'équation vérifiée par le courant $i(t)$.",
+        "solution": "Loi des mailles : $E = Ri + L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$, soit $\\frac{\\mathrm{d}i}{\\mathrm{d}t} + \\frac{i}{\\tau} = \\frac{E}{L}$ avec $\\tau = \\frac{L}{R} = 5{,}0\\ \\mathrm{ms}$.\nLe courant est continu dans une bobine : $i(0) = 0$. Donc $$i(t) = \\frac{E}{R}\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$$"
       },
       {
-        "prompt": "Après combien de temps le courant atteint-il $95\\,\\%$ de sa valeur finale ? Quelle est l'énergie stockée à la fin ?",
-        "solution": "$t \\approx 3\\tau = 15\\ \\mathrm{ms}$. Courant final : $2{,}0\\ \\mathrm{A}$. Énergie : $\\frac{1}{2}LI^2 = \\frac{1}{2} \\times 0{,}030 \\times 4{,}0 = 60\\ \\mathrm{mJ}$."
+        "prompt": "Tracer l'allure de $i(t)$ et de $u_L(t) = L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$. Donner leurs valeurs juste après la fermeture et en régime permanent.",
+        "solution": "$u_L(t) = E - Ri = E\\,\\mathrm{e}^{-t/\\tau}$.\nJuste après la fermeture : $i = 0$ et $u_L = 12\\ \\mathrm{V}$. En régime permanent : $i = \\frac{E}{R} = 2{,}0\\ \\mathrm{A}$ et $u_L = 0$. Le courant monte sans saut, avec une tangente à l'origine qui atteint $2{,}0\\ \\mathrm{A}$ en $t = \\tau$. La tension $u_L$, elle, saute de $0$ à $12\\ \\mathrm{V}$, puis décroît.",
+        "figure": {
+          "src": "/images/kholles/pc-courant-bobine.svg",
+          "alt": "À gauche, le courant monte de 0 à 2,0 A sans saut. À droite, la tension saute de 0 à 12 V puis décroît vers 0.",
+          "width": 635,
+          "height": 260
+        }
       },
       {
-        "prompt": "Que se passe-t-il si l'on ouvre brusquement le circuit ?",
-        "solution": "Le courant ne peut pas s'annuler d'un coup dans la bobine : une forte tension apparaît et une étincelle se produit. On place une diode de roue libre en parallèle pour laisser passer le courant."
+        "prompt": "Au bout de combien de temps le courant atteint-il $95\\,\\%$ de sa valeur finale ? Quelle énergie la bobine contient-elle alors, environ ?",
+        "hint": "$\\ln 20 \\approx 3$.",
+        "solution": "$1 - \\mathrm{e}^{-t/\\tau} = 0{,}95$ donne $t = \\tau\\ln 20 \\approx 3\\tau = 15\\ \\mathrm{ms}$.\nAvec le courant final : $\\frac{1}{2}LI^2 = \\frac{1}{2} \\times 0{,}030 \\times 2{,}0^2 = 60\\ \\mathrm{mJ}$ (un peu moins à $95\\,\\%$, environ $54\\ \\mathrm{mJ}$)."
+      },
+      {
+        "prompt": "Une fois le régime permanent établi, on ouvre l'interrupteur : le courant s'annule en $10\\ \\mathrm{\\mu s}$ environ. Estimer la tension qui apparaît. Que se passe-t-il ?",
+        "hint": "Utiliser $u_L = L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$ en ordre de grandeur.",
+        "solution": "$|u_L| \\approx L\\frac{\\Delta i}{\\Delta t} = 0{,}030 \\times \\frac{2{,}0}{10^{-5}} = 6\\,000\\ \\mathrm{V}$. Cette surtension provoque une étincelle entre les contacts de l'interrupteur. Elle peut le détruire, surtout si c'est un transistor."
+      },
+      {
+        "prompt": "On place une diode de roue libre, supposée idéale, en parallèle avec la bobine. Elle est montée pour être bloquée quand le générateur est branché. Décrire ce qui se passe à l'ouverture.",
+        "solution": "En fonctionnement normal, la diode est bloquée. À l'ouverture, le courant continue de circuler dans la bobine en passant par la diode, qui devient conductrice. Alors $Ri + L\\frac{\\mathrm{d}i}{\\mathrm{d}t} = 0$ et, en prenant l'ouverture comme nouvelle origine des temps, $i(t) = 2{,}0\\,\\mathrm{e}^{-t/\\tau}$ : il s'éteint en $5\\tau = 25\\ \\mathrm{ms}$ environ, sans surtension. Les $60\\ \\mathrm{mJ}$ sont dissipés dans la résistance de la bobine."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Établir l'expression de l'énergie stockée dans une bobine.",
+        "solution": "La puissance reçue par une inductance pure est $p = u_L\\,i = Li\\frac{\\mathrm{d}i}{\\mathrm{d}t} = \\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{1}{2}Li^2\\right)$. L'énergie stockée est donc $\\frac{1}{2}Li^2$, si elle est nulle quand $i = 0$. Comme une énergie ne peut pas varier d'un coup, le courant est continu."
+      },
+      {
+        "prompt": "Quelle puissance le générateur fournit-il en régime permanent ? Où va-t-elle ?",
+        "solution": "$EI = 12 \\times 2{,}0 = 24\\ \\mathrm{W}$. L'énergie de la bobine ne varie plus : toute cette puissance est dissipée par effet Joule, $RI^2 = 6{,}0 \\times 4{,}0 = 24\\ \\mathrm{W}$."
+      }
+    ]
   },
   {
     "id": "phys-vidange",
     "chapterId": "04-fluides-repos-ecoulement",
     "title": "Vidange d'un réservoir",
-    "context": "Un grand réservoir d'eau ouvert est rempli sur une hauteur $h = 5{,}0\\ \\mathrm{m}$. Un petit trou de section $s = 1{,}0\\ \\mathrm{cm^2}$ est percé en bas. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "context": "Un réservoir cylindrique ouvert, de section $S = 10\\ \\mathrm{m^2}$, est rempli d'eau sur une hauteur $h_0 = 5{,}0\\ \\mathrm{m}$. On perce au fond un petit trou de section $s = 1{,}0\\ \\mathrm{cm^2}$. Masse volumique de l'eau : $\\rho = 1{,}0 \\times 10^3\\ \\mathrm{kg \\cdot m^{-3}}$. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
     "questions": [
       {
-        "prompt": "Énoncer la relation de Bernoulli et ses conditions.",
-        "solution": "Le long d'une ligne de courant : $p + \\frac{1}{2}\\rho v^2 + \\rho g z = \\text{constante}$. Conditions : écoulement parfait, stationnaire, incompressible, sans machine entre les deux points."
+        "prompt": "Énoncer la relation de Bernoulli et ses conditions d'application.",
+        "solution": "Le long d'une ligne de courant : $p + \\frac{1}{2}\\rho v^2 + \\rho gz = \\text{constante}$, avec $z$ vers le haut. Conditions : écoulement parfait (sans frottement), stationnaire, d'un fluide incompressible, dans un référentiel galiléen, sans machine entre les deux points."
       },
       {
-        "prompt": "Calculer la vitesse de sortie.",
-        "hint": "Choisir un point à la surface libre et un point dans le jet.",
-        "solution": "Entre la surface et le trou, la pression est la même ($p_0$). Le réservoir est grand, donc la vitesse en surface est négligeable. Il reste $\\rho g h = \\frac{1}{2}\\rho v^2$, donc $v = \\sqrt{2gh} = 10\\ \\mathrm{m \\cdot s^{-1}}$."
+        "prompt": "Calculer la vitesse de l'eau à la sortie quand la hauteur d'eau vaut $h_0$.",
+        "hint": "Choisir un point de la surface libre et un point du jet.",
+        "solution": "Le trou est très petit : le niveau baisse très lentement, et on peut considérer l'écoulement comme stationnaire à chaque instant. On applique la relation entre un point $A$ de la surface libre et un point $B$ du jet. En $A$ et en $B$, la pression est $p_0$. Comme $S$ est bien plus grand que $s$, la vitesse en $A$ est négligeable. Il reste $\\rho gh_0 = \\frac{1}{2}\\rho v^2$, donc $v = \\sqrt{2gh_0} = 10\\ \\mathrm{m \\cdot s^{-1}}$."
       },
       {
-        "prompt": "Calculer le débit volumique et la masse perdue en une minute.",
-        "solution": "$D_v = sv = 1{,}0 \\times 10^{-4} \\times 10 = 1{,}0 \\times 10^{-3}\\ \\mathrm{m^3 \\cdot s^{-1}}$, soit $1\\ \\mathrm{L \\cdot s^{-1}}$. En une minute : $60\\ \\mathrm{L}$, donc $60\\ \\mathrm{kg}$. Le débit réel est plus petit, car le jet se resserre et l'eau frotte."
+        "prompt": "Calculer le débit volumique, puis la masse d'eau perdue pendant la première minute.",
+        "solution": "$D_v = sv = 1{,}0 \\times 10^{-4} \\times 10 = 1{,}0 \\times 10^{-3}\\ \\mathrm{m^3 \\cdot s^{-1}}$, soit $1\\ \\mathrm{L \\cdot s^{-1}}$. En une minute, la hauteur change très peu : on perd $60\\ \\mathrm{L}$, soit $60\\ \\mathrm{kg}$."
+      },
+      {
+        "prompt": "Établir l'équation différentielle vérifiée par la hauteur d'eau $h(t)$. En déduire la durée de la vidange complète.",
+        "hint": "Le volume qui sort pendant $\\mathrm{d}t$ est aussi $-S\\,\\mathrm{d}h$.",
+        "solution": "Le volume qui sort est celui que perd le réservoir : $S\\frac{\\mathrm{d}h}{\\mathrm{d}t} = -s\\sqrt{2gh}$. On sépare les variables : $$\\frac{\\mathrm{d}h}{\\sqrt{h}} = -\\frac{s}{S}\\sqrt{2g}\\,\\mathrm{d}t \\quad \\text{donc} \\quad 2\\sqrt{h_0} = \\frac{s}{S}\\sqrt{2g}\\;T$$ en intégrant de $h_0$ à $0$. Alors $T = \\frac{S}{s}\\sqrt{\\frac{2h_0}{g}} = 10^5 \\times 1{,}0 = 10^5\\ \\mathrm{s}$, soit environ $28\\ \\mathrm{h}$."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Justifier par un calcul que la vitesse de la surface libre est négligeable.",
+        "solution": "L'écoulement est incompressible, donc le débit volumique se conserve : $Sv_A = sv$. Alors $v_A = \\frac{s}{S}v = 10^{-5} \\times 10 = 10^{-4}\\ \\mathrm{m \\cdot s^{-1}}$. Son carré est $10^{10}$ fois plus petit que celui de $v$."
+      },
+      {
+        "prompt": "Le débit réel est plus faible que celui qu'on a calculé. Pourquoi ?",
+        "solution": "D'une part, l'eau est visqueuse : une partie de l'énergie est dissipée par frottement près du trou, ce sont des pertes de charge. D'autre part, le jet se resserre à la sortie du trou : sa section est plus petite que $s$."
+      }
+    ]
   },
   {
     "id": "phys-barrage",
     "chapterId": "04-fluides-repos-ecoulement",
-    "title": "Force de l'eau sur un barrage",
-    "context": "Un barrage vertical de largeur $L = 20\\ \\mathrm{m}$ retient une hauteur d'eau $H = 4{,}0\\ \\mathrm{m}$. L'air est à la pression $p_0$ des deux côtés.",
+    "title": "Un barrage-poids",
+    "context": "Un barrage en béton est un bloc vertical de largeur $L = 20\\ \\mathrm{m}$, d'épaisseur $e = 2{,}0\\ \\mathrm{m}$ et de hauteur $H = 4{,}0\\ \\mathrm{m}$, simplement posé sur le sol. L'eau arrive jusqu'en haut et ne s'infiltre pas en dessous. L'air est à la pression $p_0$. Masses volumiques : eau, $\\rho = 1{,}0 \\times 10^3\\ \\mathrm{kg \\cdot m^{-3}}$ ; béton, $\\rho_b = 2{,}4 \\times 10^3\\ \\mathrm{kg \\cdot m^{-3}}$. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "image": {
+      "src": "/images/kholles/pc-barrage.svg",
+      "alt": "Un bloc de béton d'épaisseur e et de hauteur H retient l'eau à gauche. L'axe z descend depuis la surface. Les flèches représentent la poussée de l'eau, de plus en plus forte vers le bas.",
+      "width": 483,
+      "height": 255
+    },
     "questions": [
       {
-        "prompt": "Donner la pression dans l'eau à la profondeur $z$.",
-        "solution": "Statique des fluides, eau incompressible : $p(z) = p_0 + \\rho g z$, avec $z$ compté vers le bas depuis la surface."
+        "prompt": "Établir l'expression de la pression dans l'eau à la profondeur $z$.",
+        "solution": "Statique des fluides, avec $z$ compté vers le bas depuis la surface : $\\frac{\\mathrm{d}p}{\\mathrm{d}z} = \\rho g$. L'eau est incompressible, donc $\\rho$ est constante. En surface, $p(0) = p_0$. On intègre : $p(z) = p_0 + \\rho gz$."
       },
       {
-        "prompt": "Calculer la force résultante de l'eau et de l'air sur le barrage.",
-        "hint": "Découper le barrage en bandes horizontales.",
-        "solution": "Sur une bande de hauteur $\\mathrm{d}z$, l'air de l'autre côté compense $p_0$ : $\\mathrm{d}F = \\rho g z\\,L\\,\\mathrm{d}z$. Donc $$F = \\int_0^H \\rho g z L\\,\\mathrm{d}z = \\frac{1}{2}\\rho g L H^2 = \\frac{1}{2} \\times 10^3 \\times 10 \\times 20 \\times 16 = 1{,}6 \\times 10^6\\ \\mathrm{N}$$"
+        "prompt": "Calculer la force résultante exercée par l'eau et par l'air sur le barrage.",
+        "hint": "La pression dépend de $z$ : découper en bandes horizontales et intégrer.",
+        "solution": "On découpe le barrage en bandes horizontales de surface $L\\,\\mathrm{d}z$. L'air, de l'autre côté, compense $p_0$ : $\\mathrm{d}F = \\rho gz\\,L\\,\\mathrm{d}z$. $$F = \\int_0^H\\rho gzL\\,\\mathrm{d}z = \\frac{1}{2}\\rho gLH^2 = \\frac{1}{2} \\times 10^3 \\times 10 \\times 20 \\times 16 = 1{,}6 \\times 10^6\\ \\mathrm{N}$$"
       },
       {
-        "prompt": "Par combien cette force est-elle multipliée si la hauteur d'eau double ?",
-        "solution": "$F$ est proportionnelle à $H^2$ : elle est multipliée par $4$."
+        "prompt": "Calculer le moment de cette force par rapport à l'arête du bas, côté air. À quelle hauteur la résultante s'applique-t-elle ?",
+        "solution": "Pour la bande située à la profondeur $z$, le bras de levier est $H - z$ : $$\\mathcal{M} = \\int_0^H\\rho gzL(H - z)\\,\\mathrm{d}z = \\rho gL\\left(\\frac{H^3}{2} - \\frac{H^3}{3}\\right) = \\frac{\\rho gLH^3}{6} \\approx 2{,}1 \\times 10^6\\ \\mathrm{N \\cdot m}$$ Le bras de levier de la résultante est $\\frac{\\mathcal{M}}{F} = \\frac{H}{3} \\approx 1{,}3\\ \\mathrm{m}$ : elle s'applique au tiers de la hauteur, en partant du bas."
+      },
+      {
+        "prompt": "Le barrage risque-t-il de basculer autour de son arête du bas, côté air ?",
+        "hint": "Comparer le moment du poids et celui de la poussée de l'eau par rapport à cette arête.",
+        "solution": "Le poids vaut $\\rho_bLeHg = 2{,}4 \\times 10^3 \\times 20 \\times 2{,}0 \\times 4{,}0 \\times 10 \\approx 3{,}8 \\times 10^6\\ \\mathrm{N}$. Il s'applique au centre du bloc, à $\\frac{e}{2} = 1{,}0\\ \\mathrm{m}$ de l'arête. Son moment, $3{,}8 \\times 10^6\\ \\mathrm{N \\cdot m}$, s'oppose au basculement. Il est plus grand que $2{,}1 \\times 10^6\\ \\mathrm{N \\cdot m}$ : le barrage ne bascule pas."
+      },
+      {
+        "prompt": "On double la hauteur du barrage et celle de l'eau, sans changer l'épaisseur. Que se passe-t-il ?",
+        "solution": "Le moment de la poussée varie comme $H^3$ : il est multiplié par $8$ et vaut $1{,}7 \\times 10^7\\ \\mathrm{N \\cdot m}$. Le poids est seulement doublé : son moment vaut $7{,}7 \\times 10^6\\ \\mathrm{N \\cdot m}$. Le barrage bascule. C'est pour cela qu'un barrage-poids est plus épais à la base."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "La force dépend-elle de la longueur du lac derrière le barrage ?",
+        "solution": "Non. La pression ne dépend que de la profondeur, pas de la quantité d'eau. Un bassin d'un mètre de long exercerait la même force qu'un lac de plusieurs kilomètres, si la hauteur d'eau est la même."
+      },
+      {
+        "prompt": "Quelle est la pression au pied du barrage, côté eau ? On prend $p_0 = 1{,}0 \\times 10^5\\ \\mathrm{Pa}$.",
+        "solution": "$p_0 + \\rho gH = 1{,}0 \\times 10^5 + 10^3 \\times 10 \\times 4{,}0 = 1{,}4 \\times 10^5\\ \\mathrm{Pa}$. La pression de l'eau augmente d'environ $1$ bar tous les $10\\ \\mathrm{m}$."
+      }
+    ]
   },
   {
     "id": "phys-double-vitrage",
     "chapterId": "05-transferts-thermiques",
     "title": "Simple ou double vitrage",
-    "context": "Une vitre de surface $S = 2{,}0\\ \\mathrm{m^2}$ sépare une pièce à $20\\ \\mathrm{°C}$ de l'extérieur à $0\\ \\mathrm{°C}$. Verre : $\\lambda_v = 1{,}0\\ \\mathrm{W \\cdot m^{-1} \\cdot K^{-1}}$. Air immobile : $\\lambda_a = 0{,}025\\ \\mathrm{W \\cdot m^{-1} \\cdot K^{-1}}$. Coefficient conducto-convectif de chaque côté : $h = 10\\ \\mathrm{W \\cdot m^{-2} \\cdot K^{-1}}$.",
+    "context": "Une vitre de surface $S = 2{,}0\\ \\mathrm{m^2}$ sépare une pièce à $20\\ \\mathrm{°C}$ de l'extérieur à $0\\ \\mathrm{°C}$. Conductivités thermiques : verre, $\\lambda_v = 1{,}0\\ \\mathrm{W \\cdot m^{-1} \\cdot K^{-1}}$ ; air immobile, $\\lambda_a = 0{,}025\\ \\mathrm{W \\cdot m^{-1} \\cdot K^{-1}}$. De chaque côté de la vitre, le coefficient conducto-convectif est $h = 10\\ \\mathrm{W \\cdot m^{-2} \\cdot K^{-1}}$.",
     "questions": [
       {
-        "prompt": "Donner l'expression de la résistance thermique d'une paroi plane et d'un échange conducto-convectif.",
-        "solution": "Paroi d'épaisseur $e$ : $R = \\frac{e}{\\lambda S}$. Échange de surface : $R = \\frac{1}{hS}$. Les deux s'expriment en $\\mathrm{K \\cdot W^{-1}}$."
+        "prompt": "Établir l'expression de la résistance thermique d'une paroi plane d'épaisseur $e$, en régime stationnaire. Donner aussi celle d'un échange conducto-convectif.",
+        "solution": "Loi de Fourier : $\\vec{j}_{th} = -\\lambda\\frac{\\mathrm{d}T}{\\mathrm{d}x}\\vec{u}_x$. En régime stationnaire, le flux $\\Phi = j_{th}S$ est le même dans toute la paroi : $\\frac{\\mathrm{d}T}{\\mathrm{d}x}$ est constant et vaut $\\frac{T_2 - T_1}{e}$. Donc $$\\Phi = \\frac{\\lambda S}{e}(T_1 - T_2) \\quad \\text{et} \\quad R = \\frac{T_1 - T_2}{\\Phi} = \\frac{e}{\\lambda S}$$ Pour l'échange à la surface, la loi de Newton $\\Phi = hS\\,\\Delta T$ donne $R = \\frac{1}{hS}$."
       },
       {
         "prompt": "Calculer le flux perdu avec un simple vitrage de $4{,}0\\ \\mathrm{mm}$.",
-        "solution": "Verre : $\\frac{4{,}0 \\times 10^{-3}}{1{,}0 \\times 2{,}0} = 0{,}002$. Deux échanges de surface : $2 \\times \\frac{1}{10 \\times 2{,}0} = 0{,}10$. Total : $0{,}102\\ \\mathrm{K \\cdot W^{-1}}$. Flux : $\\Phi = \\frac{20}{0{,}102} \\approx 196\\ \\mathrm{W}$. Le verre lui-même n'isole presque pas."
+        "solution": "Verre : $\\frac{4{,}0 \\times 10^{-3}}{1{,}0 \\times 2{,}0} = 0{,}002\\ \\mathrm{K \\cdot W^{-1}}$. Deux échanges de surface : $2 \\times \\frac{1}{10 \\times 2{,}0} = 0{,}10\\ \\mathrm{K \\cdot W^{-1}}$. Ces résistances sont en série : $R = 0{,}102\\ \\mathrm{K \\cdot W^{-1}}$. $$\\Phi = \\frac{20 - 0}{0{,}102} \\approx 196\\ \\mathrm{W}$$ Le verre lui-même n'isole presque pas."
       },
       {
-        "prompt": "Même question avec un double vitrage : verre $4$ mm, air $12$ mm, verre $4$ mm.",
-        "hint": "Les résistances sont en série : elles s'ajoutent.",
-        "solution": "Air : $\\frac{12 \\times 10^{-3}}{0{,}025 \\times 2{,}0} = 0{,}24$. Total : $0{,}10 + 2 \\times 0{,}002 + 0{,}24 = 0{,}344\\ \\mathrm{K \\cdot W^{-1}}$. Flux : $\\Phi \\approx 58\\ \\mathrm{W}$, soit plus de trois fois moins."
+        "prompt": "Même question avec un double vitrage : verre $4{,}0\\ \\mathrm{mm}$, air $12\\ \\mathrm{mm}$, verre $4{,}0\\ \\mathrm{mm}$.",
+        "hint": "Toutes les résistances sont en série : elles s'ajoutent.",
+        "solution": "Lame d'air : $\\frac{12 \\times 10^{-3}}{0{,}025 \\times 2{,}0} = 0{,}24\\ \\mathrm{K \\cdot W^{-1}}$. Au total : $0{,}10 + 2 \\times 0{,}002 + 0{,}24 = 0{,}344\\ \\mathrm{K \\cdot W^{-1}}$. Donc $\\Phi = \\frac{20}{0{,}344} \\approx 58\\ \\mathrm{W}$ : plus de trois fois moins."
+      },
+      {
+        "prompt": "Calculer la température de la face du vitrage côté pièce dans les deux cas. Quel est l'intérêt pour le confort ?",
+        "hint": "Appliquer $\\Delta T = R\\,\\Phi$ à l'échange entre la pièce et la vitre.",
+        "solution": "Le même flux traverse l'échange de surface intérieur, de résistance $0{,}050\\ \\mathrm{K \\cdot W^{-1}}$ : $T_{\\text{face}} = 20 - 0{,}050\\,\\Phi$.\nSimple vitrage : $20 - 9{,}8 \\approx 10\\ \\mathrm{°C}$. Double vitrage : $20 - 2{,}9 \\approx 17\\ \\mathrm{°C}$. Avec le double vitrage, on n'a plus cette sensation de paroi froide, et la vapeur d'eau se condense moins sur la vitre.",
+        "figure": {
+          "src": "/images/kholles/pc-vitrage.svg",
+          "alt": "Profils de température de la pièce vers l'extérieur. Avec un simple vitrage, la face intérieure est à 10 degrés. Avec un double vitrage, elle est à 17 degrés.",
+          "width": 608,
+          "height": 252
+        }
+      },
+      {
+        "prompt": "Quelle énergie économise-t-on en $150$ jours d'hiver, si les températures restent les mêmes ?",
+        "solution": "L'écart de flux est $196 - 58 = 138\\ \\mathrm{W}$. Sur $150 \\times 24 = 3\\,600\\ \\mathrm{h}$ : $0{,}138 \\times 3\\,600 \\approx 500\\ \\mathrm{kWh}$ pour cette seule vitre."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Présenter l'analogie entre la conduction thermique et l'électricité.",
+        "solution": "L'écart de température joue le rôle de la tension, le flux thermique celui de l'intensité, et $R_{th} = \\frac{\\Delta T}{\\Phi}$ celui de la résistance. Des couches traversées l'une après l'autre sont en série. Une fenêtre et le mur qui l'entoure sont en parallèle. Cette analogie est valable en régime stationnaire."
+      },
+      {
+        "prompt": "Pourquoi ne met-on pas plutôt $10\\ \\mathrm{cm}$ d'air entre les deux vitres ?",
+        "solution": "Dans une lame d'air trop épaisse, l'air se met en mouvement : il monte le long de la vitre chaude et descend le long de la froide. Cette convection transporte beaucoup de chaleur, et la formule $\\frac{e}{\\lambda S}$ n'est plus valable. Avec une lame d'environ un centimètre, l'air reste presque immobile."
+      }
+    ]
   },
   {
     "id": "phys-cafe",
     "chapterId": "05-transferts-thermiques",
     "title": "Le refroidissement d'une tasse",
-    "context": "Une tasse de café de capacité thermique $C = 840\\ \\mathrm{J \\cdot K^{-1}}$, à $80\\ \\mathrm{°C}$, est posée dans une pièce à $T_e = 20\\ \\mathrm{°C}$. Le flux cédé est $\\Phi = G\\,(T - T_e)$ avec $G = 0{,}70\\ \\mathrm{W \\cdot K^{-1}}$.",
+    "context": "Une tasse contient du café à $80\\ \\mathrm{°C}$. Sa capacité thermique est $C = 840\\ \\mathrm{J \\cdot K^{-1}}$. Elle est posée dans une pièce à $T_e = 20\\ \\mathrm{°C}$. Le café cède le flux thermique $\\Phi = G(T - T_e)$, avec $G = 0{,}70\\ \\mathrm{W \\cdot K^{-1}}$.",
     "questions": [
       {
-        "prompt": "Établir l'équation différentielle vérifiée par $T(t)$.",
-        "solution": "Premier principe pour le café pendant $\\mathrm{d}t$ : $C\\,\\mathrm{d}T = -G(T - T_e)\\,\\mathrm{d}t$, soit $$\\frac{\\mathrm{d}T}{\\mathrm{d}t} + \\frac{T}{\\tau} = \\frac{T_e}{\\tau}, \\quad \\tau = \\frac{C}{G} = 1200\\ \\mathrm{s} = 20\\ \\mathrm{min}$$"
+        "prompt": "Établir l'équation différentielle vérifiée par la température $T(t)$ du café.",
+        "hint": "Faire un bilan d'énergie pour le café pendant une durée $\\mathrm{d}t$.",
+        "solution": "Système : le café, système fermé, à pression constante. Le premier principe pendant $\\mathrm{d}t$ donne $C\\,\\mathrm{d}T = -G(T - T_e)\\,\\mathrm{d}t$, soit $$\\frac{\\mathrm{d}T}{\\mathrm{d}t} + \\frac{T}{\\tau} = \\frac{T_e}{\\tau} \\quad \\text{avec} \\quad \\tau = \\frac{C}{G} = 1\\,200\\ \\mathrm{s} = 20\\ \\mathrm{min}$$"
       },
       {
-        "prompt": "Après combien de temps le café est-il à $50\\ \\mathrm{°C}$ ? On donne $\\ln 2 \\approx 0{,}69$.",
-        "solution": "$T(t) = 20 + 60\\,\\mathrm{e}^{-t/\\tau}$. $T = 50$ donne $\\mathrm{e}^{-t/\\tau} = \\frac{1}{2}$, donc $t = \\tau\\ln 2 \\approx 830\\ \\mathrm{s}$, soit environ $14\\ \\mathrm{min}$."
+        "prompt": "Résoudre cette équation. Au bout de combien de temps le café est-il à $50\\ \\mathrm{°C}$ ? On donne $\\ln 2 \\approx 0{,}69$.",
+        "solution": "$T(t) = T_e + (T_0 - T_e)\\,\\mathrm{e}^{-t/\\tau} = 20 + 60\\,\\mathrm{e}^{-t/\\tau}$, en degrés Celsius. $T = 50\\ \\mathrm{°C}$ donne $\\mathrm{e}^{-t/\\tau} = \\frac{1}{2}$, donc $t = \\tau\\ln 2 \\approx 830\\ \\mathrm{s}$, soit environ $14\\ \\mathrm{min}$."
+      },
+      {
+        "prompt": "Quelle puissance le café perd-il au départ ? Et à $50\\ \\mathrm{°C}$ ? Que peut-on dire de la vitesse du refroidissement ?",
+        "solution": "Au départ : $0{,}70 \\times 60 = 42\\ \\mathrm{W}$. À $50\\ \\mathrm{°C}$ : $0{,}70 \\times 30 = 21\\ \\mathrm{W}$. Le refroidissement est rapide au début, puis de plus en plus lent, car il est proportionnel à l'écart avec la pièce. Il faut encore $14\\ \\mathrm{min}$ pour passer de $50$ à $35\\ \\mathrm{°C}$."
+      },
+      {
+        "prompt": "On veut boire le café dans $10\\ \\mathrm{min}$, avec du lait froid : capacité thermique $210\\ \\mathrm{J \\cdot K^{-1}}$, température $5\\ \\mathrm{°C}$. En attendant, le lait reste au réfrigérateur. Pour le boire le plus chaud possible, faut-il verser le lait tout de suite ou au dernier moment ? $G$ ne change pas. On donne $\\mathrm{e}^{-0{,}4} \\approx 0{,}67$ et $\\mathrm{e}^{-0{,}5} \\approx 0{,}61$.",
+        "hint": "Dans chaque cas, faire un bilan d'enthalpie pour le mélange et un refroidissement de $600\\ \\mathrm{s}$.",
+        "solution": "**Lait tout de suite.** Mélange : $\\frac{840 \\times 80 + 210 \\times 5}{1\\,050} = 65\\ \\mathrm{°C}$. La constante de temps devient $\\frac{1\\,050}{0{,}70} = 1\\,500\\ \\mathrm{s}$. Après $600\\ \\mathrm{s}$ : $20 + 45\\,\\mathrm{e}^{-0{,}4} \\approx 50\\ \\mathrm{°C}$.\n**Lait au dernier moment.** Après $600\\ \\mathrm{s}$, le café seul est à $20 + 60\\,\\mathrm{e}^{-0{,}5} \\approx 56{,}6\\ \\mathrm{°C}$. Mélange : $\\frac{840 \\times 56{,}6 + 210 \\times 5}{1\\,050} \\approx 46\\ \\mathrm{°C}$.\nIl faut verser le lait tout de suite : le mélange, moins chaud, perd moins d'énergie."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Comment lit-on la constante de temps $\\tau$ sur la courbe $T(t)$ ?",
+        "solution": "La tangente à l'origine coupe l'asymptote $T = T_e$ à l'instant $t = \\tau$. On peut aussi chercher quand $63\\,\\%$ de la variation est faite : ici, à $T = 20 + 0{,}37 \\times 60 \\approx 42\\ \\mathrm{°C}$."
+      },
+      {
+        "prompt": "Quelles hypothèses a-t-on faites sur la température dans la tasse et sur les pertes ?",
+        "solution": "On a supposé que la température est la même dans tout le café à chaque instant, ce qui est vrai si l'on remue. On a aussi supposé que les pertes sont proportionnelles à $T - T_e$. Cette loi est établie en régime stationnaire : on admet qu'elle reste vraie à chaque instant, car la température varie lentement. C'est l'approximation des régimes quasi stationnaires. En réalité, l'évaporation à la surface refroidit beaucoup le café quand il est très chaud. C'est pour cela qu'un couvercle est efficace."
+      }
+    ]
   },
   {
     "id": "phys-rail-laplace",
     "chapterId": "06-electromagnetisme",
     "title": "Une barre sur des rails",
-    "context": "Une barre conductrice $MN$ de masse $m$, de longueur $a$ et de résistance électrique $R$ glisse sans frottement selon l'axe horizontal $(Ox)$ sur deux rails parallèles parfaitement conducteurs reliés entre eux à l'origine par un fil de résistance négligeable. L'ensemble est plongé dans un champ magnétique uniforme et stationnaire $\\vec{B} = B_0\\,\\vec{u}_z$ vertical ascendant. À $t = 0$, la barre est lancée avec une vitesse initiale $\\vec{v}(0) = v_0\\,\\vec{u}_x$.",
+    "context": "Une barre conductrice de masse $m = 20\\ \\mathrm{g}$ glisse sans frottement sur deux rails horizontaux parallèles à $(Ox)$, distants de $a = 10\\ \\mathrm{cm}$ et reliés par un fil en $x = 0$. La barre a une résistance $R = 0{,}10\\ \\Omega$. Celle des rails et du fil est négligeable. L'ensemble est plongé dans un champ magnétique uniforme et constant $\\vec{B} = B_0\\,\\vec{u}_z$, vertical, avec $B_0 = 0{,}50\\ \\mathrm{T}$. On néglige le champ créé par le courant induit. À $t = 0$, on lance la barre avec la vitesse $v_0\\,\\vec{u}_x$, $v_0 = 1{,}0\\ \\mathrm{m \\cdot s^{-1}}$.",
+    "image": {
+      "src": "/images/kholles/pc-rails.svg",
+      "alt": "Vu de dessus : deux rails parallèles distants de a, reliés à gauche par un fil. La barre, en travers, est à la distance x et se déplace vers la droite. Le champ magnétique sort du plan de la figure.",
+      "width": 468,
+      "height": 226
+    },
     "questions": [
       {
-        "prompt": "En orientant le circuit dans le sens trigonométrique autour de $\\vec{u}_z$, exprimer le flux $\\Phi(t)$, la f.é.m. induite $e(t)$ et l'intensité $i(t)$ en fonction de la vitesse $v(t) = \\dot{x}(t)$.",
-        "hint": "La surface balayée par le circuit rectangulaire de largeur $a$ et d'abscisse $x(t)$ vaut $S(t) = a\\cdot x(t)$.",
-        "solution": "Le flux coupé vaut $\\Phi(t) = B_0\\,a\\,x(t)$. Par la loi de Faraday : $$e(t) = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t} = -B_0\\,a\\,v(t) \\quad \\text{et} \\quad i(t) = \\frac{e(t)}{R} = -\\frac{B_0\\,a}{R}\\,v(t)$$"
+        "prompt": "Expliquer, sans calcul, pourquoi la barre ralentit.",
+        "solution": "Quand la barre avance, la surface du circuit augmente, donc le flux du champ magnétique aussi. D'après la loi de Lenz, un courant induit apparaît et ses effets s'opposent à la cause qui l'a créé. Ici, la cause est le mouvement : la force de Laplace freine la barre."
       },
       {
-        "prompt": "Calculer la force de Laplace $\\vec{F}_L$ exercée sur la barre, établir l'équation différentielle vérifiée par $v(t)$ et déterminer la constante de temps mécanique $\\tau$.",
-        "hint": "Appliquez le Principe Fondamental de la Dynamique (PFD) projeté sur $\\vec{u}_x$.",
-        "solution": "$\\vec{F}_L = i(t)(a\\,\\vec{u}_y)\\wedge (B_0\\,\\vec{u}_z) = -\\frac{B_0^2 a^2}{R}v(t)\\,\\vec{u}_x$. Par le PFD selon $(Ox)$ : $$m\\frac{\\mathrm{d}v}{\\mathrm{d}t} + \\frac{B_0^2 a^2}{R}v = 0 \\iff \\frac{\\mathrm{d}v}{\\mathrm{d}t} + \\frac{v}{\\tau} = 0 \\quad \\text{avec} \\quad \\tau = \\frac{m\\,R}{B_0^2\\,a^2}$$ D'où $v(t) = v_0\\,\\mathrm{e}^{-t/\\tau}$."
+        "prompt": "On oriente le circuit dans le sens direct autour de $\\vec{u}_z$. Exprimer le flux $\\Phi$, la f.é.m. induite $e$ et l'intensité $i$ en fonction de la position $x$ ou de la vitesse $v$.",
+        "hint": "Le circuit est un rectangle de côtés $a$ et $x$.",
+        "solution": "La surface du circuit est $ax$ : $\\Phi = B_0ax$. Loi de Faraday : $$e = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t} = -B_0av \\quad \\text{et} \\quad i = \\frac{e}{R} = -\\frac{B_0av}{R}$$ Le courant réel circule dans le sens opposé à l'orientation choisie."
       },
       {
-        "prompt": "Effectuer un bilan énergétique complet entre $t = 0$ et $t \\to +\\infty$ en calculant l'énergie dissipée par effet Joule dans la résistance $R$.",
-        "hint": "Intégrez la puissance Joule $P_J(t) = R\\,i(t)^2$ de $0$ à $+\\infty$.",
-        "solution": "$$E_J = \\int_0^{+\\infty} R\\,i(t)^2\\,\\mathrm{d}t = \\frac{m\\,v_0^2}{\\tau}\\int_0^{+\\infty}\\mathrm{e}^{-2t/\\tau}\\,\\mathrm{d}t = \\frac{1}{2}m\\,v_0^2 = E_{c,\\text{initiale}}$$"
+        "prompt": "Exprimer la force de Laplace, puis établir l'équation différentielle vérifiée par $v(t)$. La résoudre et calculer la constante de temps.",
+        "solution": "Dans la barre, l'orientation choisie est celle de $\\vec{u}_y$ : $\\vec{F} = i\\,a\\,\\vec{u}_y \\wedge B_0\\,\\vec{u}_z = iaB_0\\,\\vec{u}_x = -\\frac{B_0^2a^2}{R}v\\,\\vec{u}_x$.\nLe poids et la réaction des rails sont verticaux. En projection sur $(Ox)$ : $m\\frac{\\mathrm{d}v}{\\mathrm{d}t} = -\\frac{B_0^2a^2}{R}v$. Donc $$v(t) = v_0\\,\\mathrm{e}^{-t/\\tau} \\quad \\text{avec} \\quad \\tau = \\frac{mR}{B_0^2a^2} = \\frac{0{,}020 \\times 0{,}10}{0{,}25 \\times 0{,}010} = 0{,}80\\ \\mathrm{s}$$"
+      },
+      {
+        "prompt": "Quelle distance la barre parcourt-elle en tout ?",
+        "hint": "Intégrer la vitesse.",
+        "solution": "$x_\\infty = \\displaystyle\\int_0^{+\\infty}v_0\\,\\mathrm{e}^{-t/\\tau}\\,\\mathrm{d}t = v_0\\tau = 0{,}80\\ \\mathrm{m}$. En théorie, la vitesse ne s'annule jamais complètement, mais la distance reste finie. En pratique, la barre est arrêtée après $5\\tau = 4\\ \\mathrm{s}$ environ."
+      },
+      {
+        "prompt": "Calculer l'énergie totale dissipée par effet Joule. Commenter.",
+        "hint": "Remarquer que $\\frac{B_0^2a^2}{R} = \\frac{m}{\\tau}$.",
+        "solution": "$$E_J = \\int_0^{+\\infty}Ri^2\\,\\mathrm{d}t = \\frac{B_0^2a^2v_0^2}{R}\\int_0^{+\\infty}\\mathrm{e}^{-2t/\\tau}\\,\\mathrm{d}t = \\frac{mv_0^2}{\\tau} \\times \\frac{\\tau}{2} = \\frac{1}{2}mv_0^2$$ Elle vaut $\\frac{1}{2} \\times 0{,}020 \\times 1{,}0^2 = 10\\ \\mathrm{mJ}$. Toute l'énergie cinétique de départ est dissipée dans la résistance. C'est le principe du freinage par induction, sans contact ni usure."
       }
     ],
     "asks": [
       {
-        "prompt": "Énoncer la loi de Faraday donnant la force électromotrice induite $e$ dans un circuit fermé, la loi de modération de Lenz, ainsi que l'expression de la résultante des forces de Laplace $\\vec{F}_L$ sur une tige rectiligne de longueur $L$ parcourue par un courant $i$ dans un champ $\\vec{B}$ uniforme.",
-        "solution": "Loi de Faraday : $e = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$ où $\\Phi = \\iint \\vec{B}\\cdot\\mathrm{d}\\vec{S}$ est le flux magnétique à travers le circuit orienté. Loi de Lenz : le sens du courant induit est tel que par ses effets électromagnétiques, il s'oppose à la cause qui lui donne naissance. Force de Laplace : $$\\vec{F}_L = i\\,\\vec{L} \\wedge \\vec{B}$$"
+        "prompt": "Énoncer la loi de Faraday et la loi de Lenz. Donner la force de Laplace sur une tige rectiligne dans un champ uniforme.",
+        "solution": "**Faraday.** Dans un circuit fermé orienté, traversé par le flux $\\Phi$, la f.é.m. induite est $e = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$.\n**Lenz.** Le courant induit s'oppose, par ses effets, à la cause qui lui donne naissance. C'est le sens du signe moins.\n**Laplace.** Sur une tige de vecteur longueur $\\vec{\\ell}$, orienté dans le sens de $i$ : $\\vec{F} = i\\,\\vec{\\ell} \\wedge \\vec{B}$."
+      },
+      {
+        "prompt": "On remplace le fil en $x = 0$ par un générateur de f.é.m. $E = 50\\ \\mathrm{mV}$, qui pousse la barre vers les $x$ croissants. Quelle est la vitesse limite ?",
+        "solution": "Le courant devient $i = \\frac{E - B_0av}{R}$ : la f.é.m. induite s'oppose à celle du générateur. La vitesse n'évolue plus quand la force est nulle, donc quand $i = 0$. Alors $v_\\ell = \\frac{E}{B_0a} = \\frac{0{,}050}{0{,}50 \\times 0{,}10} = 1{,}0\\ \\mathrm{m \\cdot s^{-1}}$. Le montage est devenu un moteur."
+      }
+    ]
+  },
+  {
+    "id": "phys-geiger",
+    "chapterId": "06-electromagnetisme",
+    "title": "Dans un compteur Geiger",
+    "context": "Un compteur Geiger détecte les rayonnements. Il contient un fil métallique de rayon $a = 50\\ \\mathrm{\\mu m}$, tendu sur l'axe d'un cylindre métallique creux de rayon intérieur $b = 1{,}0\\ \\mathrm{cm}$ et de longueur $\\ell = 10\\ \\mathrm{cm}$. Entre les deux se trouve un gaz, assimilé au vide pour les calculs. Le fil porte la charge linéique $\\lambda > 0$, et le cylindre la charge opposée. On néglige les effets de bord. On donne $\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\mathrm{F \\cdot m^{-1}}$ et $\\ln 200 \\approx 5{,}3$.",
+    "image": {
+      "src": "/images/kholles/pc-geiger.svg",
+      "alt": "Le compteur vu de côté et de face : un fil fin sur l'axe d'un cylindre métallique creux de rayon b et de longueur l, avec du gaz entre les deux.",
+      "width": 547,
+      "height": 209
+    },
+    "questions": [
+      {
+        "prompt": "Montrer, avec les symétries et les invariances, que le champ électrique entre le fil et le cylindre s'écrit $\\vec{E} = E(r)\\,\\vec{u}_r$.",
+        "hint": "Le champ électrique appartient aux plans de symétrie des charges.",
+        "solution": "Soit $M$ un point entre le fil et le cylindre. Le plan qui contient $M$ et l'axe est un plan de symétrie des charges. Le plan qui passe par $M$ et qui est perpendiculaire à l'axe aussi, car on néglige les bords. $\\vec{E}(M)$ appartient à ces deux plans : il est porté par $\\vec{u}_r$.\nLes charges sont invariantes par rotation autour de l'axe et par translation le long de l'axe : la norme ne dépend que de $r$."
+      },
+      {
+        "prompt": "Avec le théorème de Gauss, établir l'expression de $E(r)$ pour $a < r < b$.",
+        "solution": "Surface de Gauss : un cylindre fermé, de même axe, de rayon $r$ et de hauteur $H$. Le flux à travers les deux bases est nul, car $\\vec{E}$ leur est parallèle. À travers la surface latérale, il vaut $E(r) \\times 2\\pi rH$. La charge intérieure est $\\lambda H$. Donc $$E(r) \\times 2\\pi rH = \\frac{\\lambda H}{\\varepsilon_0} \\quad \\text{et} \\quad E(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0r}$$"
+      },
+      {
+        "prompt": "On note $U$ la tension entre le fil et le cylindre. Exprimer $U$ en fonction de $\\lambda$, puis $E(r)$ en fonction de $U$.",
+        "solution": "$\\vec{E} = -\\overrightarrow{\\mathrm{grad}}\\,V$, donc $$U = V(a) - V(b) = \\int_a^bE(r)\\,\\mathrm{d}r = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{b}{a} \\quad \\text{d'où} \\quad E(r) = \\frac{U}{r\\ln\\frac{b}{a}}$$"
+      },
+      {
+        "prompt": "On applique $U = 1000\\ \\mathrm{V}$. Calculer le champ à la surface du fil et à celle du cylindre. Le gaz s'ionise en cascade au-dessus de $3 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$ : dans quelle zone cela se produit-il ?",
+        "solution": "$\\frac{b}{a} = 200$. À la surface du fil : $E(a) = \\frac{1000}{50 \\times 10^{-6} \\times 5{,}3} \\approx 3{,}8 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$. À celle du cylindre : $E(b) = \\frac{1000}{10^{-2} \\times 5{,}3} \\approx 1{,}9 \\times 10^4\\ \\mathrm{V \\cdot m^{-1}}$.\nLe champ dépasse $3 \\times 10^6\\ \\mathrm{V \\cdot m^{-1}}$ si $r < \\frac{1000}{3 \\times 10^6 \\times 5{,}3} \\approx 63\\ \\mathrm{\\mu m}$. L'avalanche se produit donc seulement tout contre le fil. Un électron libéré par le rayonnement est attiré vers le fil, y déclenche une avalanche, et on compte une impulsion."
+      },
+      {
+        "prompt": "Exprimer la capacité de ce condensateur et la calculer.",
+        "solution": "La charge du fil est $Q = \\lambda\\ell$, donc $$C = \\frac{Q}{U} = \\frac{2\\pi\\varepsilon_0\\ell}{\\ln\\frac{b}{a}} = \\frac{2\\pi \\times 8{,}85 \\times 10^{-12} \\times 0{,}10}{5{,}3} \\approx 1{,}0 \\times 10^{-12}\\ \\mathrm{F}$$ Elle est très petite : $1\\ \\mathrm{pF}$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Que vaut le champ électrique à l'intérieur du métal du fil ? Pourquoi ?",
+        "solution": "Il est nul. À l'équilibre, les charges libres du métal ne se déplacent plus. Si le champ n'était pas nul, elles subiraient une force et se mettraient en mouvement. Les charges se placent donc en surface, et le fil est à un potentiel uniforme."
+      },
+      {
+        "prompt": "Quel théorème joue le même rôle pour le champ magnétique ? L'appliquer à un fil rectiligne très long parcouru par un courant $I$.",
+        "solution": "Le théorème d'Ampère : la circulation de $\\vec{B}$ le long d'un contour fermé orienté vaut $\\mu_0I_{\\text{enlacé}}$. Autour d'un fil, $\\vec{B}$ est orthoradial et ne dépend que de $r$. Sur un cercle de rayon $r$ : $B \\times 2\\pi r = \\mu_0I$, donc $B = \\frac{\\mu_0I}{2\\pi r}$. Gauss utilise une surface fermée et des charges, Ampère un contour fermé et des courants."
+      }
+    ]
+  },
+  {
+    "id": "phys-bobine-torique",
+    "chapterId": "06-electromagnetisme",
+    "title": "Une bobine en forme d'anneau",
+    "context": "Une bobine compte $N = 500$ spires, enroulées régulièrement sur un anneau d'axe $(Oz)$ et de section rectangulaire : rayon intérieur $a = 2{,}0\\ \\mathrm{cm}$, rayon extérieur $b = 3{,}0\\ \\mathrm{cm}$, hauteur $h = 1{,}0\\ \\mathrm{cm}$. Elle est parcourue par un courant $i$. L'anneau est en matière non magnétique. On donne $\\mu_0 = 4\\pi \\times 10^{-7}\\ \\mathrm{H \\cdot m^{-1}}$ et $\\ln 1{,}5 \\approx 0{,}405$.",
+    "image": {
+      "src": "/images/kholles/pc-anneau.svg",
+      "alt": "L'anneau et ses spires vus de dessus, puis une coupe : la section est un rectangle entre les rayons a et b, de hauteur h.",
+      "width": 509,
+      "height": 241
+    },
+    "questions": [
+      {
+        "prompt": "Montrer, avec les symétries et les invariances, que les lignes de champ dans l'anneau sont des cercles d'axe $(Oz)$.",
+        "hint": "Le champ magnétique est perpendiculaire aux plans de symétrie des courants.",
+        "solution": "Soit $M$ un point quelconque, dans l'anneau ou en dehors. Le plan qui contient $M$ et l'axe $(Oz)$ est un plan de symétrie des courants. Le champ magnétique lui est donc perpendiculaire : il est orthoradial.\nLes spires sont nombreuses et régulières : on admet l'invariance par rotation autour de $(Oz)$. La norme du champ ne dépend donc pas de l'angle. Les lignes de champ sont des cercles d'axe $(Oz)$."
+      },
+      {
+        "prompt": "Avec le théorème d'Ampère, déterminer le champ dans l'anneau et en dehors.",
+        "solution": "Contour : un cercle d'axe $(Oz)$ et de rayon $r$. La circulation vaut $B \\times 2\\pi r$.\nDans l'anneau, le contour enlace les $N$ spires, une fois chacune : $B = \\frac{\\mu_0Ni}{2\\pi r}$.\nEn dehors, il n'enlace aucun courant, ou autant dans un sens que dans l'autre : $B = 0$. Le champ est entièrement enfermé dans l'anneau."
+      },
+      {
+        "prompt": "Calculer le flux à travers une spire, puis montrer que l'inductance est $L = \\frac{\\mu_0N^2h}{2\\pi}\\ln\\frac{b}{a}$.",
+        "hint": "Le champ n'est pas uniforme dans la section : il faut intégrer.",
+        "solution": "Le champ dépend de $r$ : on découpe la section en bandes de surface $h\\,\\mathrm{d}r$. $$\\varphi = \\int_a^b\\frac{\\mu_0Ni}{2\\pi r}\\,h\\,\\mathrm{d}r = \\frac{\\mu_0Nhi}{2\\pi}\\ln\\frac{b}{a}$$ Le flux total à travers les $N$ spires est $N\\varphi = Li$, ce qui donne l'expression demandée."
+      },
+      {
+        "prompt": "Calculer $L$, puis l'énergie stockée pour $i = 2{,}0\\ \\mathrm{A}$.",
+        "solution": "$\\frac{\\mu_0}{2\\pi} = 2 \\times 10^{-7}\\ \\mathrm{H \\cdot m^{-1}}$. $L = 2 \\times 10^{-7} \\times 500^2 \\times 0{,}010 \\times 0{,}405 \\approx 2{,}0 \\times 10^{-4}\\ \\mathrm{H}$, soit $0{,}20\\ \\mathrm{mH}$.\nÉnergie : $\\frac{1}{2}Li^2 = \\frac{1}{2} \\times 2{,}0 \\times 10^{-4} \\times 4{,}0 = 0{,}4\\ \\mathrm{mJ}$."
+      },
+      {
+        "prompt": "On enroule sur le même anneau une seconde bobine de $N' = 50$ spires, qui n'est pas parcourue par un courant. La première est soumise à une tension alternative $u$, et on néglige sa résistance. Quelle tension $u'$ apparaît aux bornes de la seconde ?",
+        "hint": "Les deux bobines entourent le même anneau : comparer le flux à travers une spire de chacune.",
+        "solution": "Chaque spire des deux bobines est traversée par le même flux $\\varphi$. En valeur absolue, $u = N\\frac{\\mathrm{d}\\varphi}{\\mathrm{d}t}$ et $u' = N'\\frac{\\mathrm{d}\\varphi}{\\mathrm{d}t}$, donc $\\frac{u'}{u} = \\frac{N'}{N} = \\frac{1}{10}$. C'est un transformateur : il abaisse la tension d'un facteur $10$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Pourquoi un transformateur ne fonctionne-t-il pas en courant continu ?",
+        "solution": "En régime continu, le flux est constant : sa dérivée est nulle, donc la tension induite dans la seconde bobine est nulle. De plus, la première bobine se comporte alors comme sa seule résistance, très faible : le courant serait très grand et elle chaufferait."
+      },
+      {
+        "prompt": "On remplace l'anneau par un anneau en fer, de perméabilité relative $\\mu_r = 1000$. Que deviennent $B$ et $L$ ?",
+        "solution": "Tant que le fer n'est pas saturé, on remplace $\\mu_0$ par $\\mu_0\\mu_r$ : $B$ et $L$ sont multipliés par $1000$. L'inductance passe de $0{,}20\\ \\mathrm{mH}$ à $0{,}20\\ \\mathrm{H}$. C'est pour cela que les transformateurs ont un noyau de fer. On le feuillette pour limiter les courants de Foucault."
       }
     ]
   },
@@ -232,83 +617,289 @@
     "id": "phys-guitare",
     "chapterId": "07-ondes",
     "title": "Une corde de guitare",
-    "context": "Une corde de guitare de longueur $L = 0{,}65\\ \\mathrm{m}$ est fixée à ses deux extrémités. Son mode fondamental a pour fréquence $f_1 = 110\\ \\mathrm{Hz}$. Sa masse linéique vaut $\\mu = 4{,}0\\ \\mathrm{g \\cdot m^{-1}}$.",
+    "context": "Une corde de guitare de longueur $L = 0{,}65\\ \\mathrm{m}$ et de masse linéique $\\mu = 4{,}0\\ \\mathrm{g \\cdot m^{-1}}$ est fixée à ses deux extrémités, en $x = 0$ et $x = L$. Son déplacement transversal $y(x, t)$ vérifie $$\\frac{\\partial^2y}{\\partial x^2} = \\frac{1}{c^2}\\frac{\\partial^2y}{\\partial t^2} \\quad \\text{avec} \\quad c = \\sqrt{\\frac{T}{\\mu}}$$ $T$ est la tension de la corde. Le mode fondamental a pour fréquence $f_1 = 110\\ \\mathrm{Hz}$.",
     "questions": [
       {
+        "prompt": "À quelle condition $y(x, t) = A\\sin(kx)\\cos(\\omega t)$ est-elle solution de cette équation ? Comment appelle-t-on ce type d'onde ?",
+        "solution": "$\\frac{\\partial^2y}{\\partial x^2} = -k^2y$ et $\\frac{\\partial^2y}{\\partial t^2} = -\\omega^2y$ : il faut $k^2 = \\frac{\\omega^2}{c^2}$, soit $\\omega = kc$.\nC'est une onde stationnaire : les variables $x$ et $t$ sont séparées, et tous les points vibrent en phase ou en opposition de phase, avec une amplitude qui dépend de $x$."
+      },
+      {
         "prompt": "Établir les fréquences propres de la corde.",
-        "hint": "Les deux extrémités sont des nœuds.",
-        "solution": "Une onde stationnaire a la forme $y = A\\sin(kx)\\cos(\\omega t)$. Elle est nulle en $x = L$ si $kL = n\\pi$, soit $L = n\\frac{\\lambda}{2}$. Avec $\\lambda = \\frac{c}{f}$ : $f_n = n\\,\\frac{c}{2L}$."
+        "hint": "Les deux extrémités sont fixes : le déplacement y est nul à tout instant.",
+        "solution": "En $x = 0$, $\\sin 0 = 0$ : la condition est vérifiée. En $x = L$, il faut $\\sin(kL) = 0$ : $kL = n\\pi$, avec $n \\ge 1$ entier. Avec $k = \\frac{2\\pi f}{c}$ : $$f_n = n\\,\\frac{c}{2L}$$ Cela revient à dire que la corde contient $n$ fuseaux : $L = n\\frac{\\lambda}{2}$.",
+        "figure": {
+          "src": "/images/physique-chimie/onde-stationnaire.svg",
+          "alt": "Le mode n = 3 d'une corde fixée à ses deux extrémités : trois fuseaux, avec des nœuds et des ventres.",
+          "width": 653,
+          "height": 278
+        }
       },
       {
-        "prompt": "Calculer la célérité des ondes, puis la tension. On rappelle $c = \\sqrt{T/\\mu}$.",
-        "solution": "$c = 2Lf_1 = 143\\ \\mathrm{m \\cdot s^{-1}}$. $T = \\mu c^2 = 4{,}0 \\times 10^{-3} \\times 143^2 \\approx 82\\ \\mathrm{N}$."
+        "prompt": "Calculer la célérité des ondes sur la corde, puis sa tension.",
+        "solution": "$c = 2Lf_1 = 2 \\times 0{,}65 \\times 110 = 143\\ \\mathrm{m \\cdot s^{-1}}$. $T = \\mu c^2 = 4{,}0 \\times 10^{-3} \\times 143^2 \\approx 82\\ \\mathrm{N}$."
       },
       {
-        "prompt": "Où faut-il appuyer sur la corde pour obtenir $165\\ \\mathrm{Hz}$ ?",
-        "solution": "À tension égale, la fréquence est inversement proportionnelle à la longueur : $L' = 0{,}65 \\times \\frac{110}{165} \\approx 0{,}43\\ \\mathrm{m}$. On appuie au tiers de la corde."
+        "prompt": "Où le guitariste doit-il appuyer pour obtenir un son de fondamental $165\\ \\mathrm{Hz}$ ?",
+        "solution": "La tension et la masse linéique ne changent presque pas, donc $c$ non plus : $f_1$ est inversement proportionnelle à la longueur qui vibre. $L' = 0{,}65 \\times \\frac{110}{165} \\approx 0{,}43\\ \\mathrm{m}$. Il appuie au tiers de la corde : il reste les deux tiers à vibrer."
+      },
+      {
+        "prompt": "Pour accorder la corde, on doit monter le fondamental de $110$ à $112\\ \\mathrm{Hz}$. De combien faut-il augmenter la tension ?",
+        "hint": "Comment $f_1$ dépend-elle de $T$ ?",
+        "solution": "$f_1 = \\frac{1}{2L}\\sqrt{\\frac{T}{\\mu}}$ est proportionnelle à $\\sqrt{T}$. Donc $\\frac{T'}{T} = \\left(\\frac{112}{110}\\right)^2 \\approx 1{,}037$. Il faut augmenter la tension d'environ $3{,}7\\,\\%$, soit $3\\ \\mathrm{N}$."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Montrer qu'une onde stationnaire est la somme de deux ondes progressives.",
+        "solution": "$$A\\sin(kx)\\cos(\\omega t) = \\frac{A}{2}\\sin(kx - \\omega t) + \\frac{A}{2}\\sin(kx + \\omega t)$$ Le premier terme se propage vers les $x$ croissants, le second vers les $x$ décroissants. Sur la corde, la seconde onde vient de la réflexion sur l'extrémité fixe."
+      },
+      {
+        "prompt": "On effleure la corde en son milieu, sans appuyer, pendant qu'elle vibre. Quelle fréquence entend-on ?",
+        "solution": "Le doigt impose un nœud au milieu. Les modes impairs y ont un ventre : ils disparaissent. Il reste les modes pairs, de fréquences $220$, $440$, $660\\ \\mathrm{Hz}$… Le son a pour fondamental $220\\ \\mathrm{Hz}$ : il est une octave plus haut."
+      }
+    ]
   },
   {
     "id": "phys-ultrasons",
     "chapterId": "07-ondes",
-    "title": "Son et ultrasons",
-    "context": "Un son de fréquence $f = 1{,}0\\ \\mathrm{kHz}$ se propage dans l'air à $c = 340\\ \\mathrm{m \\cdot s^{-1}}$.",
+    "title": "Le radar de recul d'une voiture",
+    "context": "Un capteur placé dans le pare-chocs émet de courtes salves d'ultrasons de fréquence $f = 40\\ \\mathrm{kHz}$ et écoute l'écho renvoyé par l'obstacle. La célérité du son dans l'air est $c = 340\\ \\mathrm{m \\cdot s^{-1}}$.",
     "questions": [
       {
-        "prompt": "Calculer la longueur d'onde et le déphasage entre deux microphones distants de $17\\ \\mathrm{cm}$ le long de la propagation.",
-        "solution": "$\\lambda = \\frac{c}{f} = 0{,}34\\ \\mathrm{m}$. $\\Delta\\varphi = 2\\pi\\frac{d}{\\lambda} = \\pi$ : les signaux sont en opposition de phase."
+        "prompt": "Calculer la longueur d'onde. Deux récepteurs sont distants de $17\\ \\mathrm{mm}$ le long de la direction de propagation : que peut-on dire des signaux qu'ils reçoivent ?",
+        "solution": "$\\lambda = \\frac{c}{f} = \\frac{340}{40 \\times 10^3} = 8{,}5\\ \\mathrm{mm}$. Le déphasage est $\\Delta\\varphi = 2\\pi\\frac{d}{\\lambda} = 2\\pi \\times \\frac{17}{8{,}5} = 4\\pi$ : c'est un multiple de $2\\pi$, les signaux sont en phase."
       },
       {
-        "prompt": "Un capteur à ultrasons reçoit un écho $12\\ \\mathrm{ms}$ après l'émission. À quelle distance est l'obstacle ?",
-        "hint": "Ne pas oublier le trajet retour.",
+        "prompt": "L'écho revient $12\\ \\mathrm{ms}$ après l'émission. À quelle distance est l'obstacle ?",
         "solution": "L'onde fait l'aller-retour : $d = \\frac{c\\,\\Delta t}{2} = \\frac{340 \\times 0{,}012}{2} \\approx 2{,}0\\ \\mathrm{m}$."
+      },
+      {
+        "prompt": "Une salve contient $10$ périodes, et le capteur ne peut pas recevoir pendant qu'il émet. Quelle est la plus petite distance mesurable ?",
+        "hint": "Calculer d'abord la durée d'une salve.",
+        "solution": "La salve dure $\\frac{10}{40 \\times 10^3} = 0{,}25\\ \\mathrm{ms}$. L'écho doit revenir après la fin de l'émission : $\\frac{2d}{c} \\ge 0{,}25\\ \\mathrm{ms}$, donc $d \\ge \\frac{340 \\times 0{,}25 \\times 10^{-3}}{2} \\approx 4{,}3\\ \\mathrm{cm}$."
+      },
+      {
+        "prompt": "Le capteur envoie une nouvelle salve $100\\ \\mathrm{ms}$ plus tard. L'écho revient cette fois au bout de $11\\ \\mathrm{ms}$. À quelle vitesse la voiture s'approche-t-elle ?",
+        "solution": "La distance a diminué de $\\frac{c}{2}(12 - 11) \\times 10^{-3} = 0{,}17\\ \\mathrm{m}$ en $0{,}10\\ \\mathrm{s}$ environ. La vitesse est $1{,}7\\ \\mathrm{m \\cdot s^{-1}}$, soit $6\\ \\mathrm{km \\cdot h^{-1}}$."
+      },
+      {
+        "prompt": "La célérité du son dans l'air vaut environ $20\\sqrt{T}$, en $\\mathrm{m \\cdot s^{-1}}$, avec $T$ en kelvins. À $0\\ \\mathrm{°C}$, quelle erreur l'appareil commet-il s'il utilise toujours $340\\ \\mathrm{m \\cdot s^{-1}}$ ? On donne $\\sqrt{273} \\approx 16{,}5$.",
+        "solution": "À $0\\ \\mathrm{°C}$, $c \\approx 20 \\times 16{,}5 = 330\\ \\mathrm{m \\cdot s^{-1}}$. La distance calculée est proportionnelle à la célérité utilisée : elle est trop grande de $\\frac{340 - 330}{330} \\approx 3\\,\\%$. À $2\\ \\mathrm{m}$, l'appareil se trompe de $6\\ \\mathrm{cm}$, et du mauvais côté : l'obstacle est plus près que ce qu'il annonce."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Pourquoi utilise-t-on des ultrasons plutôt que des sons audibles ?",
+        "solution": "D'abord, on ne les entend pas : l'oreille s'arrête vers $20\\ \\mathrm{kHz}$. Ensuite, leur longueur d'onde est plus courte. Le faisceau est moins élargi par la diffraction, donc plus directif, et les petits obstacles renvoient mieux l'onde."
+      },
+      {
+        "prompt": "Citer deux différences entre une onde sonore et une onde électromagnétique.",
+        "solution": "Le son est une onde mécanique : il a besoin d'un milieu matériel. Une onde électromagnétique se propage aussi dans le vide. Dans un gaz, le son est longitudinal : l'air vibre dans la direction de propagation. Une onde électromagnétique plane dans le vide est transversale. Enfin, les célérités sont très différentes : $340\\ \\mathrm{m \\cdot s^{-1}}$ contre $3 \\times 10^8\\ \\mathrm{m \\cdot s^{-1}}$."
+      }
+    ]
+  },
+  {
+    "id": "phys-wifi",
+    "chapterId": "07-ondes",
+    "title": "L'onde d'une box Wi-Fi",
+    "context": "Une box émet une onde de fréquence $f = 2{,}4\\ \\mathrm{GHz}$. Loin de la box, on assimile l'onde à une onde plane progressive sinusoïdale dans le vide, de champ électrique $$\\vec{E} = E_0\\cos(\\omega t - kx)\\,\\vec{u}_y$$ On donne $c = 3{,}0 \\times 10^8\\ \\mathrm{m \\cdot s^{-1}}$ et $\\mu_0c \\approx 377\\ \\Omega$.",
+    "questions": [
+      {
+        "prompt": "Donner la direction de propagation et la polarisation de l'onde. Calculer sa longueur d'onde.",
+        "solution": "La phase $\\omega t - kx$ montre que l'onde se propage vers les $x$ croissants. Le champ électrique garde la direction $\\vec{u}_y$ : la polarisation est rectiligne, selon $\\vec{u}_y$. $\\lambda = \\frac{c}{f} = \\frac{3{,}0 \\times 10^8}{2{,}4 \\times 10^9} = 0{,}125\\ \\mathrm{m}$, soit $12{,}5\\ \\mathrm{cm}$."
+      },
+      {
+        "prompt": "Déterminer le champ magnétique de l'onde.",
+        "hint": "Utiliser la relation de structure des ondes planes progressives.",
+        "solution": "Pour une onde plane progressive dans le vide : $\\vec{B} = \\frac{\\vec{u}_x \\wedge \\vec{E}}{c}$. Or $\\vec{u}_x \\wedge \\vec{u}_y = \\vec{u}_z$ : $$\\vec{B} = \\frac{E_0}{c}\\cos(\\omega t - kx)\\,\\vec{u}_z$$ Les champs sont perpendiculaires entre eux, perpendiculaires à la direction de propagation, et en phase.",
+        "figure": {
+          "src": "/images/physique-chimie/ds/07-triedre-corrige.svg",
+          "alt": "Le vecteur d'onde est selon x, le champ électrique selon y et le champ magnétique selon z.",
+          "width": 324,
+          "height": 204
+        }
+      },
+      {
+        "prompt": "Définir le vecteur de Poynting. Calculer sa valeur, puis sa moyenne dans le temps.",
+        "solution": "$\\vec{\\Pi} = \\frac{\\vec{E} \\wedge \\vec{B}}{\\mu_0}$ est la densité surfacique de puissance transportée par l'onde, en $\\mathrm{W \\cdot m^{-2}}$. Ici $$\\vec{\\Pi} = \\frac{E_0^2}{\\mu_0c}\\cos^2(\\omega t - kx)\\,\\vec{u}_x \\quad \\text{et} \\quad \\langle\\vec{\\Pi}\\rangle = \\frac{E_0^2}{2\\mu_0c}\\,\\vec{u}_x$$ car la moyenne d'un cosinus au carré est $\\frac{1}{2}$. L'énergie se déplace dans le sens de propagation."
+      },
+      {
+        "prompt": "La box rayonne une puissance $P = 100\\ \\mathrm{mW}$, supposée répartie également dans toutes les directions. Calculer la puissance surfacique à $d = 5{,}0\\ \\mathrm{m}$, puis l'amplitude $E_0$.",
+        "hint": "La puissance traverse une sphère de rayon $d$.",
+        "solution": "À la distance $d$, la puissance est répartie sur une sphère de surface $4\\pi d^2 \\approx 314\\ \\mathrm{m^2}$ : $\\langle\\Pi\\rangle = \\frac{0{,}100}{314} \\approx 3{,}2 \\times 10^{-4}\\ \\mathrm{W \\cdot m^{-2}}$.\n$E_0 = \\sqrt{2\\mu_0c\\,\\langle\\Pi\\rangle} = \\sqrt{2 \\times 377 \\times 3{,}2 \\times 10^{-4}} = \\sqrt{0{,}24} \\approx 0{,}49\\ \\mathrm{V \\cdot m^{-1}}$."
+      },
+      {
+        "prompt": "À $5{,}0\\ \\mathrm{m}$ de la box, mais derrière un mur, la puissance reçue est divisée par $10$. À quelle distance recevrait-on ce même signal sans mur ?",
+        "solution": "La puissance surfacique varie comme $\\frac{1}{d^2}$. Pour la diviser par $10$, il faut multiplier la distance par $\\sqrt{10} \\approx 3{,}2$ : ce serait à $16\\ \\mathrm{m}$ environ."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Écrire les équations de Maxwell dans le vide, sans charge ni courant.",
+        "solution": "$$\\operatorname{div}\\vec{E} = 0, \\qquad \\operatorname{div}\\vec{B} = 0, \\qquad \\overrightarrow{\\mathrm{rot}}\\,\\vec{E} = -\\frac{\\partial\\vec{B}}{\\partial t}, \\qquad \\overrightarrow{\\mathrm{rot}}\\,\\vec{B} = \\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t}$$ Dans l'ordre : Maxwell-Gauss, conservation du flux magnétique, Maxwell-Faraday et Maxwell-Ampère. En les combinant, on obtient l'équation de propagation, avec $c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}$."
+      },
+      {
+        "prompt": "La porte d'un four à micro-ondes ($2{,}45\\ \\mathrm{GHz}$) contient une grille métallique percée de trous de $2\\ \\mathrm{mm}$. Pourquoi voit-on à travers alors que l'onde ne sort pas ?",
+        "solution": "La longueur d'onde du four, $12\\ \\mathrm{cm}$, est bien plus grande que les trous : pour elle, la grille se comporte comme une plaque de métal continue, et elle est réfléchie. La lumière visible a une longueur d'onde d'environ $0{,}5\\ \\mathrm{\\mu m}$, bien plus petite que les trous : elle passe."
+      }
+    ]
   },
   {
     "id": "phys-propane",
     "chapterId": "08-structure-matiere-transformations",
     "title": "Combustion du propane",
-    "context": "Une chaudière brûle du propane $\\mathrm{C_3H_8}$. Masses molaires, en $\\mathrm{g \\cdot mol^{-1}}$ : $\\mathrm{H} : 1{,}0$ ; $\\mathrm{C} : 12$ ; $\\mathrm{O} : 16$. L'air contient $20\\,\\%$ de dioxygène en volume.",
+    "context": "Une chaudière brûle du propane $\\mathrm{C_3H_8}$. Masses molaires, en $\\mathrm{g \\cdot mol^{-1}}$ : $\\mathrm{H} : 1{,}0$ ; $\\mathrm{C} : 12$ ; $\\mathrm{O} : 16$. L'air contient $20\\,\\%$ de dioxygène en volume. Le volume molaire des gaz est $24\\ \\mathrm{L \\cdot mol^{-1}}$.",
     "questions": [
       {
         "prompt": "Écrire l'équation de la combustion complète.",
         "hint": "Équilibrer dans l'ordre : carbone, hydrogène, puis oxygène.",
-        "solution": "$$\\mathrm{C_3H_8 + 5\\,O_2 \\to 3\\,CO_2 + 4\\,H_2O}$$"
+        "solution": "$$\\mathrm{C_3H_8 + 5\\,O_2 \\to 3\\,CO_2 + 4\\,H_2O}$$ On vérifie : $3$ atomes de carbone, $8$ d'hydrogène et $10$ d'oxygène de chaque côté."
       },
       {
-        "prompt": "Quelle masse de dioxyde de carbone est produite par $1{,}0\\ \\mathrm{kg}$ de propane ?",
-        "solution": "$M(\\mathrm{C_3H_8}) = 44\\ \\mathrm{g \\cdot mol^{-1}}$ : $n = \\frac{1000}{44} \\approx 22{,}7\\ \\mathrm{mol}$. Il se forme $3n \\approx 68\\ \\mathrm{mol}$ de $\\mathrm{CO_2}$, de masse molaire $44\\ \\mathrm{g \\cdot mol^{-1}}$ : $3{,}0\\ \\mathrm{kg}$."
+        "prompt": "Quelle masse de dioxyde de carbone produit la combustion de $1{,}0\\ \\mathrm{kg}$ de propane ?",
+        "solution": "$M(\\mathrm{C_3H_8}) = 44\\ \\mathrm{g \\cdot mol^{-1}}$ : $n = \\frac{1000}{44} \\approx 22{,}7\\ \\mathrm{mol}$. Il se forme $3n \\approx 68\\ \\mathrm{mol}$ de $\\mathrm{CO_2}$, dont la masse molaire est aussi $44\\ \\mathrm{g \\cdot mol^{-1}}$. La masse est donc $3{,}0\\ \\mathrm{kg}$. C'est plus que la masse de propane, car l'oxygène vient de l'air."
       },
       {
-        "prompt": "Quel volume d'air faut-il pour brûler une mole de propane ? Volume molaire : $24\\ \\mathrm{L \\cdot mol^{-1}}$.",
-        "solution": "Il faut $5\\ \\mathrm{mol}$ de $\\mathrm{O_2}$, donc $25\\ \\mathrm{mol}$ d'air, soit $600\\ \\mathrm{L}$. Si l'air manque, la combustion est incomplète et produit du monoxyde de carbone, un gaz mortel et sans odeur."
+        "prompt": "Quel volume d'air faut-il pour brûler complètement une mole de propane ?",
+        "solution": "Il faut $5\\ \\mathrm{mol}$ de $\\mathrm{O_2}$, donc $\\frac{5}{0{,}20} = 25\\ \\mathrm{mol}$ d'air. Le volume est $25 \\times 24 = 600\\ \\mathrm{L}$."
+      },
+      {
+        "prompt": "On ne dispose que de $480\\ \\mathrm{L}$ d'air pour cette mole de propane. Dresser le bilan de matière final, en supposant que seule la combustion complète a lieu.",
+        "hint": "Chercher le réactif limitant avec un tableau d'avancement.",
+        "solution": "$480\\ \\mathrm{L}$ d'air contiennent $\\frac{480 \\times 0{,}20}{24} = 4{,}0\\ \\mathrm{mol}$ de $\\mathrm{O_2}$. Avec l'avancement $x$ : $1 - x \\ge 0$ et $4{,}0 - 5x \\ge 0$. Le dioxygène est le réactif limitant : $x_{\\max} = 0{,}80\\ \\mathrm{mol}$.\nÀ la fin : $0{,}20\\ \\mathrm{mol}$ de propane, plus de dioxygène, $2{,}4\\ \\mathrm{mol}$ de $\\mathrm{CO_2}$ et $3{,}2\\ \\mathrm{mol}$ de $\\mathrm{H_2O}$."
+      },
+      {
+        "prompt": "En réalité, quand l'air manque, il se forme du monoxyde de carbone. Écrire l'équation d'une combustion qui ne donne que du monoxyde de carbone et de l'eau. Pourquoi est-ce dangereux ?",
+        "solution": "$$\\mathrm{2\\,C_3H_8 + 7\\,O_2 \\to 6\\,CO + 8\\,H_2O}$$ Le monoxyde de carbone est un gaz mortel, sans couleur et sans odeur : il prend la place du dioxygène dans le sang. Il faut donc une arrivée d'air et un conduit de fumée en bon état."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Comparer la masse de $\\mathrm{CO_2}$ émise par mégajoule pour le propane ($46\\ \\mathrm{MJ \\cdot kg^{-1}}$) et pour le méthane ($50\\ \\mathrm{MJ \\cdot kg^{-1}}$).",
+        "solution": "Propane : $\\frac{3{,}0\\ \\mathrm{kg}}{46\\ \\mathrm{MJ}} \\approx 65\\ \\mathrm{g \\cdot MJ^{-1}}$.\nMéthane : $\\mathrm{CH_4 + 2\\,O_2 \\to CO_2 + 2\\,H_2O}$. $1\\ \\mathrm{kg}$ donne $\\frac{44}{16} \\approx 2{,}75\\ \\mathrm{kg}$ de $\\mathrm{CO_2}$, soit $\\frac{2{,}75}{50} = 55\\ \\mathrm{g \\cdot MJ^{-1}}$. Le méthane contient plus d'hydrogène par atome de carbone : il émet moins."
+      },
+      {
+        "prompt": "Qu'est-ce que l'avancement d'une réaction ? Que signifie « réactif limitant » ?",
+        "solution": "L'avancement $x$, en moles, mesure combien de fois l'équation s'est produite : la quantité de chaque espèce varie de $x$ multiplié par son nombre stœchiométrique, en moins pour un réactif, en plus pour un produit. Le réactif limitant est celui qui s'épuise le premier. Il fixe l'avancement maximal si la réaction est totale."
+      }
+    ]
   },
   {
     "id": "phys-chaudiere",
     "chapterId": "08-structure-matiere-transformations",
     "title": "Une chaudière au propane",
-    "context": "Le pouvoir calorifique du propane est $46\\ \\mathrm{MJ \\cdot kg^{-1}}$. La chaudière chauffe $200\\ \\mathrm{L}$ d'eau de $15$ à $55\\ \\mathrm{°C}$ avec un rendement de $90\\,\\%$. On donne $c_{eau} = 4{,}2\\ \\mathrm{kJ \\cdot kg^{-1} \\cdot K^{-1}}$.",
+    "context": "Une chaudière au propane chauffe $200\\ \\mathrm{L}$ d'eau de $15$ à $55\\ \\mathrm{°C}$ en $30\\ \\mathrm{min}$, avec un rendement de $90\\,\\%$. Pouvoir calorifique inférieur du propane : $46\\ \\mathrm{MJ \\cdot kg^{-1}}$. Capacité thermique massique de l'eau : $4{,}2\\ \\mathrm{kJ \\cdot K^{-1} \\cdot kg^{-1}}$. Masse molaire du propane : $44\\ \\mathrm{g \\cdot mol^{-1}}$. Volume molaire des gaz : $24\\ \\mathrm{L \\cdot mol^{-1}}$.",
     "questions": [
       {
-        "prompt": "Calculer l'énergie reçue par l'eau.",
-        "solution": "$Q = mc\\Delta T = 200 \\times 4{,}2 \\times 40 = 33\\,600\\ \\mathrm{kJ} = 33{,}6\\ \\mathrm{MJ}$."
+        "prompt": "Calculer l'énergie reçue par l'eau et la puissance utile de la chaudière.",
+        "solution": "$Q = mc\\,\\Delta T = 200 \\times 4{,}2 \\times 40 = 33\\,600\\ \\mathrm{kJ} \\approx 34\\ \\mathrm{MJ}$. La puissance utile est $\\frac{33{,}6 \\times 10^6}{30 \\times 60} \\approx 19\\ \\mathrm{kW}$."
       },
       {
         "prompt": "En déduire la masse de propane brûlée.",
-        "solution": "Énergie à fournir : $\\frac{33{,}6}{0{,}90} \\approx 37{,}3\\ \\mathrm{MJ}$. Masse : $\\frac{37{,}3}{46} \\approx 0{,}81\\ \\mathrm{kg}$."
+        "solution": "La combustion doit fournir $\\frac{33{,}6}{0{,}90} \\approx 37{,}3\\ \\mathrm{MJ}$. La masse est $\\frac{37{,}3}{46} \\approx 0{,}81\\ \\mathrm{kg}$."
       },
       {
-        "prompt": "Le chauffage dure $30\\ \\mathrm{min}$. Quelle est la puissance utile ?",
-        "solution": "$P = \\frac{33{,}6 \\times 10^6}{1800} \\approx 18{,}7\\ \\mathrm{kW}$."
+        "prompt": "Quel volume de propane gazeux la chaudière consomme-t-elle par minute ?",
+        "hint": "Passer de la masse à la quantité de matière, puis au volume.",
+        "solution": "$n = \\frac{810}{44} \\approx 18{,}4\\ \\mathrm{mol}$, soit $18{,}4 \\times 24 \\approx 440\\ \\mathrm{L}$ de gaz en $30\\ \\mathrm{min}$ : environ $15\\ \\mathrm{L}$ par minute."
+      },
+      {
+        "prompt": "La combustion d'une mole de propane donne $4\\ \\mathrm{mol}$ d'eau. En se condensant, une mole de vapeur libère $44\\ \\mathrm{kJ}$. Calculer le pouvoir calorifique supérieur du propane, en $\\mathrm{MJ \\cdot kg^{-1}}$.",
+        "hint": "Quelle est la différence entre pouvoir calorifique inférieur et supérieur ?",
+        "solution": "Le pouvoir calorifique inférieur (PCI) suppose que l'eau reste à l'état de vapeur. Le supérieur (PCS) compte en plus l'énergie de sa condensation.\nPour $1\\ \\mathrm{kg}$ de propane, soit $\\frac{1000}{44}\\ \\mathrm{mol}$, on gagne $\\frac{1000}{44} \\times 4 \\times 44\\ \\mathrm{kJ} = 4{,}0\\ \\mathrm{MJ}$. Donc le PCS vaut $46 + 4 = 50\\ \\mathrm{MJ \\cdot kg^{-1}}$."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Une chaudière à condensation affiche un rendement de $105\\,\\%$. Est-ce possible ?",
+        "solution": "Oui, car ce rendement est calculé par rapport au PCI. La chaudière récupère une partie de l'énergie de condensation de l'eau, qui n'est pas comptée dans le PCI. Par rapport au PCS, le rendement est $105 \\times \\frac{46}{50} \\approx 97\\,\\%$ : il reste inférieur à $100\\,\\%$."
+      },
+      {
+        "prompt": "Avec une pompe à chaleur d'efficacité $3{,}0$, quelle énergie électrique faudrait-il pour chauffer la même eau ?",
+        "solution": "$W = \\frac{33{,}6}{3{,}0} = 11{,}2\\ \\mathrm{MJ}$, soit $\\frac{11{,}2 \\times 10^6}{3{,}6 \\times 10^6} \\approx 3{,}1\\ \\mathrm{kWh}$. Les deux autres tiers sont pris à l'extérieur. L'efficacité d'une pompe à chaleur peut dépasser $1$ sans contredire le premier principe : elle transfère de la chaleur, elle n'en crée pas."
+      }
+    ]
+  },
+  {
+    "id": "phys-quel-metal",
+    "chapterId": "09-mesures-incertitudes-regression",
+    "title": "Quel est ce métal ?",
+    "context": "On veut savoir si un cylindre métallique est en aluminium pur, de masse volumique $2{,}70\\ \\mathrm{g \\cdot cm^{-3}}$, ou en duralumin, de masse volumique $2{,}79\\ \\mathrm{g \\cdot cm^{-3}}$. On mesure sa masse $m = 85{,}0\\ \\mathrm{g}$, son diamètre $D = 20{,}0\\ \\mathrm{mm}$ et sa hauteur $h = 100{,}0\\ \\mathrm{mm}$. Les incertitudes-types sur la masse et la hauteur sont $u(m) = 0{,}50\\ \\mathrm{g}$ et $u(h) = 0{,}50\\ \\mathrm{mm}$.",
+    "questions": [
+      {
+        "prompt": "Le diamètre est mesuré une seule fois, avec un pied à coulisse. Sa notice annonce une précision de $\\pm\\,0{,}17\\ \\mathrm{mm}$. Quelle est l'incertitude-type $u(D)$ ?",
+        "hint": "Une seule mesure et une notice : c'est une évaluation de type B, avec une répartition uniforme sur l'intervalle annoncé.",
+        "solution": "C'est une évaluation de type B. La vraie valeur est supposée répartie uniformément sur un intervalle de demi-largeur $0{,}17\\ \\mathrm{mm}$. L'écart-type est alors la demi-largeur divisée par $\\sqrt{3}$ : $u(D) = \\frac{0{,}17}{\\sqrt{3}} \\approx 0{,}10\\ \\mathrm{mm}$."
+      },
+      {
+        "prompt": "Calculer la masse volumique du cylindre.",
+        "solution": "$$\\rho = \\frac{m}{V} = \\frac{4m}{\\pi D^2h} = \\frac{4 \\times 85{,}0}{\\pi \\times 2{,}00^2 \\times 10{,}00} = \\frac{85{,}0}{31{,}4} \\approx 2{,}71\\ \\mathrm{g \\cdot cm^{-3}}$$"
+      },
+      {
+        "prompt": "Calculer l'incertitude-type sur $\\rho$ et écrire le résultat.",
+        "hint": "Travailler avec les incertitudes relatives, sans oublier que $D$ est au carré.",
+        "solution": "$\\rho$ est un produit de puissances : on ajoute les carrés des incertitudes relatives, chacune multipliée par l'exposant. $$\\frac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\frac{u(m)}{m}\\right)^2 + \\left(2\\,\\frac{u(D)}{D}\\right)^2 + \\left(\\frac{u(h)}{h}\\right)^2}$$ Les trois termes valent $0{,}59\\,\\%$, $1{,}0\\,\\%$ et $0{,}50\\,\\%$. Le résultat est $1{,}3\\,\\%$, donc $u(\\rho) \\approx 0{,}034\\ \\mathrm{g \\cdot cm^{-3}}$ : $$\\rho = 2{,}71\\ \\mathrm{g \\cdot cm^{-3}} \\quad \\text{avec} \\quad u(\\rho) = 0{,}03\\ \\mathrm{g \\cdot cm^{-3}}$$"
+      },
+      {
+        "prompt": "Le cylindre est-il en aluminium pur ou en duralumin ?",
+        "solution": "On compare avec l'écart normalisé $z = \\frac{|\\rho - \\rho_{\\text{réf}}|}{u(\\rho)}$.\nAluminium : $\\frac{2{,}706 - 2{,}70}{0{,}034} \\approx 0{,}2$ : compatible. Duralumin : $\\frac{2{,}79 - 2{,}706}{0{,}034} \\approx 2{,}5 > 2$ : pas compatible. La mesure est en accord avec l'aluminium pur."
+      },
+      {
+        "prompt": "Quelle mesure faut-il améliorer en premier ? Avec quel instrument ?",
+        "solution": "Celle du diamètre. Son terme, $(1{,}0\\,\\%)^2$, représente plus de $60\\,\\%$ de la somme des carrés, à cause de l'exposant $2$. Avec un micromètre (palmer), gradué au centième de millimètre, ce terme devient négligeable et l'incertitude relative descend à $0{,}8\\,\\%$ environ."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Comment évalue-t-on l'incertitude-type d'une valeur moyenne, à partir de $n$ mesures répétées ?",
+        "solution": "C'est une évaluation de type A. On calcule l'écart-type expérimental $s$ des mesures (avec $n - 1$ au dénominateur), puis $u(\\bar{x}) = \\frac{s}{\\sqrt{n}}$. Pour diviser l'incertitude par $2$, il faut quatre fois plus de mesures."
+      },
+      {
+        "prompt": "On mesure dix fois le diamètre et on lit chaque fois $20{,}0\\ \\mathrm{mm}$. L'incertitude est-elle nulle ?",
+        "solution": "Non. L'écart-type des dix valeurs est nul, mais il reste l'incertitude de l'instrument : sa résolution et son étalonnage. Si le pied à coulisse a un décalage, toutes les mesures ont la même erreur, et répéter n'y change rien."
+      }
+    ]
+  },
+  {
+    "id": "phys-viscosite",
+    "chapterId": "09-mesures-incertitudes-regression",
+    "title": "Mesurer une viscosité",
+    "context": "Une bille d'acier de rayon $r$ tombe dans un long tube rempli de glycérine. Le liquide exerce sur elle une force de frottement $\\vec{f} = -6\\pi\\eta r\\,\\vec{v}$, où $\\eta$ est la viscosité du liquide. Masses volumiques : acier, $\\rho_a = 7{,}80 \\times 10^3\\ \\mathrm{kg \\cdot m^{-3}}$ ; glycérine, $\\rho_g = 1{,}26 \\times 10^3\\ \\mathrm{kg \\cdot m^{-3}}$. On prend $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$. On mesure la vitesse limite de quatre billes : $$\\begin{array}{c|c} r\\ (\\mathrm{mm}) & v_\\ell\\ (\\mathrm{mm \\cdot s^{-1}}) \\\\ \\hline 1{,}0 & 14{,}5 \\\\ 1{,}5 & 31{,}8 \\\\ 2{,}0 & 57{,}4 \\\\ 2{,}5 & 88{,}6 \\end{array}$$",
+    "questions": [
+      {
+        "prompt": "Montrer que la vitesse limite d'une bille est $v_\\ell = \\frac{2(\\rho_a - \\rho_g)g}{9\\eta}\\,r^2$.",
+        "hint": "Ne pas oublier la poussée d'Archimède.",
+        "solution": "La bille subit son poids, la poussée d'Archimède et le frottement. À la vitesse limite, l'accélération est nulle : $$\\frac{4}{3}\\pi r^3\\rho_ag - \\frac{4}{3}\\pi r^3\\rho_gg - 6\\pi\\eta r\\,v_\\ell = 0 \\quad \\text{donc} \\quad v_\\ell = \\frac{2(\\rho_a - \\rho_g)g}{9\\eta}\\,r^2$$"
+      },
+      {
+        "prompt": "Que faut-il tracer pour vérifier cette loi avec une droite ? Le vérifier rapidement avec le tableau.",
+        "solution": "On trace $v_\\ell$ en fonction de $r^2$ : les points doivent être alignés sur une droite qui passe par l'origine. Sans tracer, on calcule $\\frac{v_\\ell}{r^2}$ : $14{,}5$, $14{,}1$, $14{,}4$ et $14{,}2$ (en $\\mathrm{mm^{-1} \\cdot s^{-1}}$). Le rapport est presque constant.",
+        "figure": {
+          "src": "/images/kholles/pc-viscosite.svg",
+          "alt": "La vitesse limite en fonction du carré du rayon : les quatre points sont presque alignés sur une droite qui passe par l'origine.",
+          "width": 471,
+          "height": 299
+        }
+      },
+      {
+        "prompt": "La régression linéaire donne la pente $a = 14{,}2 \\times 10^3\\ \\mathrm{m^{-1} \\cdot s^{-1}}$, avec $u(a) = 0{,}2 \\times 10^3\\ \\mathrm{m^{-1} \\cdot s^{-1}}$. En déduire la viscosité et son incertitude-type.",
+        "hint": "Exprimer $\\eta$ en fonction de la pente.",
+        "solution": "$a = \\frac{2(\\rho_a - \\rho_g)g}{9\\eta}$, donc $\\eta = \\frac{2 \\times 6{,}54 \\times 10^3 \\times 9{,}8}{9 \\times 14{,}2 \\times 10^3} \\approx 1{,}00\\ \\mathrm{Pa \\cdot s}$.\nSi on néglige les autres incertitudes, $\\frac{u(\\eta)}{\\eta} = \\frac{u(a)}{a} = \\frac{0{,}2}{14{,}2} \\approx 1{,}4\\,\\%$ : $u(\\eta) \\approx 0{,}014\\ \\mathrm{Pa \\cdot s}$."
+      },
+      {
+        "prompt": "Le fabricant annonce $1{,}05\\ \\mathrm{Pa \\cdot s}$, avec une incertitude-type de $0{,}03\\ \\mathrm{Pa \\cdot s}$. Les deux valeurs sont-elles compatibles ?",
+        "solution": "Les deux valeurs ont une incertitude : $$z = \\frac{|1{,}00 - 1{,}05|}{\\sqrt{0{,}014^2 + 0{,}03^2}} = \\frac{0{,}05}{0{,}033} \\approx 1{,}5$$ $z < 2$ : elles sont compatibles."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Avant d'utiliser la pente, comment vérifie-t-on que le modèle convient ?",
+        "solution": "On regarde les résidus, c'est-à-dire les écarts entre les points et la droite. Ils doivent être au plus de l'ordre des incertitudes de mesure, et répartis au hasard autour de zéro. S'ils dessinent une courbe, le modèle ne convient pas. Un coefficient de corrélation proche de $1$ ne suffit pas pour conclure."
+      },
+      {
+        "prompt": "On mesure la vitesse après quelques centimètres de chute. Montrer que la bille de rayon $2{,}0\\ \\mathrm{mm}$ a déjà atteint sa vitesse limite.",
+        "solution": "L'équation du mouvement est du premier ordre, avec la constante de temps $$\\tau = \\frac{m}{6\\pi\\eta r} = \\frac{2\\rho_ar^2}{9\\eta} = \\frac{2 \\times 7{,}8 \\times 10^3 \\times 4{,}0 \\times 10^{-6}}{9 \\times 1{,}0} \\approx 7\\ \\mathrm{ms}$$ La vitesse limite est atteinte après $5\\tau \\approx 35\\ \\mathrm{ms}$. À $57\\ \\mathrm{mm \\cdot s^{-1}}$, la bille a parcouru moins de $2\\ \\mathrm{mm}$."
+      }
+    ]
   }
 ]
