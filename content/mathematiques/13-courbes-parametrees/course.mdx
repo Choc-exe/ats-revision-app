@@ -11,6 +11,10 @@ Une **fonction vectorielle** associe à chaque réel $t$ d'un intervalle $I$ un 
 * Limite, continuité et dérivabilité se lisent **coordonnée par coordonnée**.
 * Dans une base **fixe** : $\vec{f}\,'(t) = x'(t)\,\vec{i} + y'(t)\,\vec{j}$.
 
+**Sens cinématique.** Si $\overrightarrow{OM} = \vec{f}(t)$ et si $t$ est le temps, $\vec{f}\,'(t)$ est le vecteur **vitesse**, $\|\vec{f}\,'(t)\|$ est la vitesse lue sur un compteur, et $\vec{f}\,''(t)$ est le vecteur **accélération**.
+
+**Longueur parcourue.** Entre $t = a$ et $t = b$, elle vaut $\displaystyle\int_a^b \|\vec{f}\,'(t)\|\,\mathrm{d}t = \int_a^b \sqrt{x'(t)^2 + y'(t)^2}\,\mathrm{d}t$. Cette formule n'est pas exigible : le sujet la donne.
+
 <CriticalFormula title="À connaître absolument — Règles de dérivation">
 Pour $\vec{u}$, $\vec{v}$ et $\lambda$ dérivables :
 
@@ -25,6 +29,8 @@ $$(\vec{u}\wedge\vec{v})' = \vec{u}\,'\wedge\vec{v} + \vec{u}\wedge\vec{v}\,'$$
 
 $$\frac{\mathrm{d}\vec{u}_r}{\mathrm{d}t} = \theta'\,\vec{u}_\theta \quad ; \quad \frac{\mathrm{d}\vec{u}_\theta}{\mathrm{d}t} = -\theta'\,\vec{u}_r$$
 
+Exemple : la vitesse du point $M$ tel que $\overrightarrow{OM} = r\,\vec{u}_r$ s'obtient en dérivant un produit : $\vec{v} = r'\,\vec{u}_r + r\,\theta'\,\vec{u}_\theta$.
+
 ---
 
 ## 2. Tangente à une courbe paramétrée
@@ -38,7 +44,19 @@ Soit la courbe $\Gamma$ décrite par $M(t)$ de coordonnées $\big(x(t), y(t)\big
 
 Équation de la tangente en un point régulier : $M(x, y)$ est sur la tangente si $\begin{vmatrix} x - x(t_0) & x'(t_0) \\ y - y(t_0) & y'(t_0) \end{vmatrix} = 0$.
 
+**Exemple.** $x(t) = t^2 + 1$, $y(t) = t^3 - t$, au point de paramètre $2$ : $M(5, 6)$ et $\vec{f}\,'(2) = (4, 11)$. La tangente a pour équation $11(x - 5) - 4(y - 6) = 0$, c'est-à-dire $11x - 4y - 31 = 0$.
+
+**Simplifier le vecteur dérivé.** Quand $x'$ et $y'$ ont un facteur commun, on le met en facteur. Si $\vec{f}\,'(t) = \lambda(t)\,\vec{w}(t)$ avec $\lambda(t) \neq 0$, la tangente est dirigée par $\vec{w}(t)$, qui est plus simple. Si $\lambda$ s'annule seulement en $t_0$, et si $\vec{w}$ est continue avec $\vec{w}(t_0) \neq \vec{0}$, alors $\vec{w}(t_0)$ dirige encore la tangente en $t_0$.
+
 <SchemaPlaceholder src="/images/mathematiques/cycloide.svg" alt="Cycloïde, avec un point régulier, son vecteur dérivé et un point stationnaire" caption="Figure 13.1 — Cycloïde : trajectoire d'un point d'une roue qui roule sans glisser. Le vecteur dérivé est tangent à la courbe." />
+
+### Allure de la courbe près d'un point stationnaire
+On fait un développement limité de $x$ et de $y$ en $t_0$. On regarde de quel côté se trouve la courbe pour $t < t_0$, puis pour $t > t_0$.
+
+**Exemple.** $x(t) = 1 + t^2 + t^3$, $y(t) = 2t^2 - t^4$ en $t_0 = 0$.
+* $M(0) = (1, 0)$, $x(t) - 1 = t^2 + t^3$ et $y(t) = 2t^2 + o(t^3)$ : le point est stationnaire et la tangente est dirigée par $(1, 2)$, de pente $2$.
+* Écart à la tangente : $y - 2(x - 1) = -2t^3 + o(t^3)$. Il est positif avant $0$ et négatif après : les deux branches sont de part et d'autre de la tangente.
+* $x - 1 \sim t^2$ est positif des deux côtés : la courbe repart du côté d'où elle est venue. C'est un **point de rebroussement**.
 
 ---
 
@@ -69,6 +87,19 @@ La même lecture marche avec $\pi - t$, $t + \pi$ ou $\frac{\pi}{2} - t$.
 * $x \to \pm\infty$ et $y \to b$ : asymptote horizontale $y = b$.
 * $x$ et $y \to \pm\infty$ : l'étude de cette branche est **hors programme**.
 
+Pour la **position**, on étudie le signe de $x - a$ ou de $y - b$. Exemple : $x(t) = \frac{1}{t - 1}$, $y(t) = t^2$. Quand $t \to 1$, $x \to \pm\infty$ et $y \to 1$ : la droite $y = 1$ est asymptote. Comme $y - 1 = (t - 1)(t + 1)$, la courbe est au-dessus pour $t \to 1^+$ (où $x \to +\infty$) et en dessous pour $t \to 1^-$ (où $x \to -\infty$).
+
+### Point double
+La courbe passe deux fois au même endroit si $M(t_1) = M(t_2)$ avec $t_1 \neq t_2$. On résout le système $x(t_1) = x(t_2)$, $y(t_1) = y(t_2)$, en mettant $t_1 - t_2$ en facteur pour simplifier. Il y a une tangente pour chaque passage.
+
+### Passer à une équation cartésienne
+On élimine $t$. Exemples à connaître :
+* **Cercle** de centre $(a, b)$ et de rayon $R$ : $x = a + R\cos t$, $y = b + R\sin t$, car $\cos^2 t + \sin^2 t = 1$.
+* **Ellipse** : $x = a\cos t$, $y = b\sin t$ donne $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$.
+* **Droite** passant par $A$ et dirigée par $\vec{u}$ : $\overrightarrow{OM}(t) = \overrightarrow{OA} + t\,\vec{u}$.
+
+Attention au sens réciproque : l'équation peut contenir des points que le paramétrage n'atteint pas. Exemple : $x = \cos^2 t$, $y = \sin^2 t$ donne $x + y = 1$, mais la courbe est seulement un segment, car $x$ et $y$ sont dans $[0, 1]$.
+
 ---
 
 ## 4. Exemple complet : la cycloïde
@@ -84,7 +115,27 @@ $x(t) = t - \sin t$, $y(t) = 1 - \cos t$.
 $x'(t_0) = y'(t_0) = 0$ ne veut pas dire qu'il n'y a pas de tangente, ni que la tangente est horizontale. On calcule la dérivée seconde ou la limite de $\frac{y(t) - y(t_0)}{x(t) - x(t_0)}$.
 </WarningBox>
 
-### Tracer une courbe avec Python
+---
+
+## 5. Second exemple : l'astroïde
+
+$x(t) = \cos^3 t$, $y(t) = \sin^3 t$.
+
+* **Réduction.** Les deux fonctions sont de période $2\pi$. $M(-t)$ est le symétrique de $M(t)$ par rapport à $(Ox)$, et $M(\pi - t)$ son symétrique par rapport à $(Oy)$. Il suffit d'étudier $\left[0, \frac{\pi}{2}\right]$.
+* **Dérivées.** $x'(t) = -3\cos^2 t\,\sin t \le 0$ et $y'(t) = 3\sin^2 t\,\cos t \ge 0$ : $x$ décroît de $1$ à $0$ et $y$ croît de $0$ à $1$.
+* **Tangente.** On met $3\sin t\cos t$ en facteur : $\vec{f}\,'(t) = 3\sin t\cos t\,(-\cos t, \sin t)$. La tangente est dirigée par $(-\cos t, \sin t)$ et sa pente est $-\tan t$.
+* **Points stationnaires.** En $t = 0$, la tangente est dirigée par $(-1, 0)$ : elle est horizontale. En $t = \frac{\pi}{2}$, elle est verticale. Par symétrie, la courbe a quatre pointes.
+* **Équation.** $\cos^2 t + \sin^2 t = 1$ donne $\lvert x\rvert^{\frac{2}{3}} + \lvert y\rvert^{\frac{2}{3}} = 1$.
+
+<SchemaPlaceholder src="/images/mathematiques/astroide.svg" alt="Astroïde : courbe fermée à quatre pointes placées sur les axes, à la distance 1 de l'origine. Un segment de longueur 1, appuyé sur les deux axes, est tangent à la courbe." caption="Figure 13.2 — Astroïde. La tangente coupe les axes en deux points toujours distants de 1 : c'est la courbe que frôle une échelle qui glisse le long d'un mur." />
+
+La tangente en $M(t)$ coupe les axes en $A(\cos t, 0)$ et $B(0, \sin t)$ : la longueur $AB$ vaut toujours $1$.
+
+**Longueur.** $\|\vec{f}\,'(t)\| = 3\sin t\cos t$ sur $\left[0, \frac{\pi}{2}\right]$, donc un quart de la courbe mesure $\displaystyle\int_0^{\frac{\pi}{2}} 3\sin t\cos t\,\mathrm{d}t = \left[\frac{3\sin^2 t}{2}\right]_0^{\frac{\pi}{2}} = \frac{3}{2}$, et la courbe entière $6$.
+
+---
+
+## 6. Tracer une courbe avec Python
 
 ```python
 import math

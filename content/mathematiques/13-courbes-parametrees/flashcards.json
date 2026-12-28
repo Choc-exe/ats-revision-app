@@ -157,5 +157,18 @@
     "category": "Définition",
     "front": "Mouvement rapide ou lent sur la même courbe",
     "back": "Changer de paramètre change la vitesse, pas la courbe. $(\\cos t, \\sin t)$ et $(\\cos 3t, \\sin 3t)$ donnent le même cercle, à des vitesses de norme $1$ et $3$."
+  },
+  {
+    "id": "fc-math-13-27",
+    "category": "Méthode",
+    "front": "$x'(t)$ et $y'(t)$ ont un facteur commun : à quoi sert-il de le sortir ?",
+    "back": "Si $\\vec{f}\\,'(t) = \\lambda(t)\\,\\vec{w}(t)$, la tangente est dirigée par $\\vec{w}(t)$, même aux points où $\\lambda$ s'annule, si $\\vec{w}$ y est continue et non nulle.",
+    "tip": "C'est souvent plus rapide que de calculer la dérivée seconde."
+  },
+  {
+    "id": "fc-math-13-28",
+    "category": "Méthode",
+    "front": "Comment reconnaît-on un point de rebroussement ?",
+    "back": "Au point stationnaire, on développe $x$ et $y$. Il y a rebroussement si la courbe arrive et repart du même côté le long de la tangente."
   }
 ]
