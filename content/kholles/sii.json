@@ -3,231 +3,807 @@
     "id": "sii-correcteurs",
     "chapterId": "01-systemes-asservis-slci",
     "part": "electrique",
-    "title": "Correcteurs P et PI",
-    "context": "Un moteur est modélisé par $H(p) = \\frac{K}{1 + Tp}$, avec $K = 2$ et $T = 0{,}5\\ \\mathrm{s}$. Il est placé dans une boucle à retour unitaire avec un correcteur proportionnel $K_p$.",
+    "title": "Régler la vitesse d'un convoyeur",
+    "context": "Un moteur entraîne un convoyeur. Entre la tension de commande et l'image de la vitesse, un essai a donné le modèle $H(p) = \\frac{K}{1 + Tp}$, avec $K = 2$ et $T = 0{,}5\\ \\mathrm{s}$. On asservit la vitesse avec un retour unitaire et un correcteur $C(p)$. Le cahier des charges demande une erreur statique nulle, un temps de réponse à $5\\,\\%$ d'au plus $0{,}15\\ \\mathrm{s}$ et aucun dépassement.",
+    "image": {
+      "src": "/images/kholles/si-boucle.svg",
+      "alt": "Schéma-bloc : la consigne moins la vitesse mesurée donne l'écart, qui entre dans le correcteur C(p), puis dans H(p). La sortie revient directement au comparateur.",
+      "width": 518,
+      "height": 147
+    },
     "questions": [
       {
-        "prompt": "Donner la fonction de transfert en boucle fermée sous forme canonique.",
-        "solution": "$$F(p) = \\frac{K_p H}{1 + K_p H} = \\frac{K_{BF}}{1 + T_{BF}\\,p}, \\quad K_{BF} = \\frac{K_pK}{1 + K_pK}, \\quad T_{BF} = \\frac{T}{1 + K_pK}$$"
+        "prompt": "Comment a-t-on pu trouver $K$ et $T$ avec un essai ?",
+        "solution": "On applique un échelon de tension $U_0$ et on enregistre la sortie. La courbe part avec une tangente non nulle et n'a pas de dépassement : c'est un premier ordre. La valeur finale vaut $KU_0$, ce qui donne $K$. La sortie atteint $63\\,\\%$ de sa valeur finale à l'instant $t = T$. C'est aussi l'instant où la tangente à l'origine coupe l'asymptote."
       },
       {
-        "prompt": "Pour $K_p = 4{,}5$, calculer l'erreur statique pour un échelon unitaire et le temps de réponse à $5\\,\\%$.",
+        "prompt": "On choisit $C(p) = K_p$. Donner la fonction de transfert en boucle fermée sous forme canonique.",
+        "solution": "$$F(p) = \\frac{K_pH(p)}{1 + K_pH(p)} = \\frac{K_pK}{1 + K_pK + Tp} = \\frac{K_{BF}}{1 + T_{BF}\\,p}$$ avec $K_{BF} = \\frac{K_pK}{1 + K_pK}$ et $T_{BF} = \\frac{T}{1 + K_pK}$. La boucle fermée est encore un premier ordre, plus rapide que le moteur seul."
+      },
+      {
+        "prompt": "Pour $K_p = 4{,}5$, calculer l'erreur statique pour un échelon unitaire et le temps de réponse à $5\\,\\%$. Conclure.",
         "hint": "Un premier ordre atteint $95\\,\\%$ de sa valeur finale en $3$ constantes de temps.",
-        "solution": "$K_pK = 9$. Erreur statique : $\\frac{1}{1 + 9} = 10\\,\\%$. $T_{BF} = \\frac{0{,}5}{10} = 0{,}05\\ \\mathrm{s}$ et $t_{5\\%} \\approx 3T_{BF} = 0{,}15\\ \\mathrm{s}$."
+        "solution": "$K_pK = 9$. Erreur statique : $1 - K_{BF} = \\frac{1}{1 + 9} = 10\\,\\%$. $T_{BF} = \\frac{0{,}5}{10} = 0{,}05\\ \\mathrm{s}$, donc $t_{5\\%} \\approx 3T_{BF} = 0{,}15\\ \\mathrm{s}$. La rapidité convient, mais pas la précision. Augmenter $K_p$ réduirait l'erreur sans jamais l'annuler."
       },
       {
-        "prompt": "On remplace le correcteur par $C(p) = K_p\\left(1 + \\frac{1}{T_i p}\\right)$ avec $T_i = T$. Que vaut l'erreur statique ? Choisir $K_p$ pour garder $t_{5\\%} = 0{,}15\\ \\mathrm{s}$.",
-        "hint": "Mettre le correcteur au même dénominateur, puis simplifier.",
-        "solution": "$C(p) = K_p\\frac{1 + T_ip}{T_ip}$, et avec $T_i = T$ : $C(p)H(p) = \\frac{K_pK}{Tp}$. La boucle ouverte contient un intégrateur : l'erreur statique est nulle. $F(p) = \\frac{1}{1 + \\frac{T}{K_pK}p}$. On veut $\\frac{T}{K_pK} = 0{,}05\\ \\mathrm{s}$, donc $K_p = \\frac{0{,}5}{0{,}05 \\times 2} = 5$."
+        "prompt": "On prend maintenant $C(p) = K_p\\left(1 + \\frac{1}{T_ip}\\right)$ avec $T_i = T$. Montrer que l'erreur statique est nulle, puis choisir $K_p$ pour avoir $t_{5\\%} = 0{,}15\\ \\mathrm{s}$.",
+        "hint": "Mettre le correcteur au même dénominateur, puis simplifier avec $H(p)$.",
+        "solution": "$C(p) = K_p\\frac{1 + T_ip}{T_ip}$. Avec $T_i = T$, le facteur $1 + Tp$ se simplifie : $C(p)H(p) = \\frac{K_pK}{Tp}$. La boucle ouverte contient un intégrateur : l'erreur statique est nulle.\n$F(p) = \\frac{1}{1 + \\frac{T}{K_pK}p}$ est un premier ordre : pas de dépassement. On veut $\\frac{T}{K_pK} = 0{,}05\\ \\mathrm{s}$, donc $K_p = \\frac{0{,}5}{0{,}05 \\times 2} = 5$. Tout le cahier des charges est respecté.",
+        "figure": {
+          "src": "/images/kholles/si-reponses.svg",
+          "alt": "Réponses à un échelon : avec le correcteur proportionnel, la vitesse s'arrête à 0,9 ; avec le correcteur PI, elle atteint 1. Les deux ont la même rapidité.",
+          "width": 518,
+          "height": 275
+        }
+      },
+      {
+        "prompt": "Quelle est la marge de phase avec ce dernier réglage ?",
+        "solution": "La fonction de transfert en boucle ouverte est $L(p) = \\frac{K_pK}{Tp} = \\frac{20}{p}$. Son gain vaut $0\\ \\mathrm{dB}$ pour $\\omega = 20\\ \\mathrm{rad \\cdot s^{-1}}$. Sa phase vaut toujours $-90°$. La marge de phase est $180° - 90° = 90°$ : le système est très stable."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Pourquoi, en réalité, ne peut-on pas augmenter $K_p$ autant qu'on veut ?",
+        "solution": "D'abord, la commande est limitée : au début d'un échelon, le correcteur demande une tension $K_p$ fois plus grande que l'écart, et l'amplificateur sature. Ensuite, le modèle du premier ordre néglige de petits retards, comme la dynamique électrique ou le temps de calcul. À haute fréquence, ils ajoutent du déphasage : la marge de phase diminue et le système peut devenir instable."
+      },
+      {
+        "prompt": "À quoi sert l'action intégrale ? Quel est son inconvénient ?",
+        "solution": "Tant que l'écart n'est pas nul, l'intégrale continue d'augmenter et la commande aussi. À l'équilibre, l'écart est donc nul, même avec une perturbation constante entre le correcteur et la sortie. Son inconvénient est un déphasage de $-90°$ en basse fréquence, qui peut réduire la marge de phase si $T_i$ est trop petit."
+      }
+    ]
   },
   {
     "id": "sii-axe-asservi",
     "chapterId": "01-systemes-asservis-slci",
     "part": "electrique",
-    "title": "Un axe asservi",
-    "context": "La boucle ouverte d'un axe asservi est $L(p) = \\frac{10}{p(1 + 0{,}1p)}$, à retour unitaire.",
+    "title": "Un axe asservi en position",
+    "context": "L'axe d'une machine est asservi en position avec un retour unitaire. Sa fonction de transfert en boucle ouverte est $$L(p) = \\frac{K}{p(1 + 0{,}1p)} \\quad \\text{avec} \\quad K = 10\\ \\mathrm{s^{-1}}$$",
     "questions": [
       {
-        "prompt": "Donner la pulsation propre et l'amortissement de la boucle fermée.",
-        "solution": "$F(p) = \\frac{10}{10 + p + 0{,}1p^2} = \\frac{1}{1 + 0{,}1p + 0{,}01p^2}$. $\\omega_0 = \\frac{1}{\\sqrt{0{,}01}} = 10\\ \\mathrm{rad \\cdot s^{-1}}$. $\\frac{2\\xi}{\\omega_0} = 0{,}1$, donc $\\xi = 0{,}5$."
+        "prompt": "Déterminer la pulsation propre et l'amortissement de la boucle fermée.",
+        "hint": "Écrire $F(p)$ sous la forme canonique d'un second ordre.",
+        "solution": "$$F(p) = \\frac{L(p)}{1 + L(p)} = \\frac{K}{K + p + 0{,}1p^2} = \\frac{1}{1 + 0{,}1p + 0{,}01p^2}$$ On identifie avec $\\frac{1}{1 + \\frac{2\\xi}{\\omega_0}p + \\frac{p^2}{\\omega_0^2}}$ : $\\omega_0 = \\frac{1}{\\sqrt{0{,}01}} = 10\\ \\mathrm{rad \\cdot s^{-1}}$ et $\\frac{2\\xi}{\\omega_0} = 0{,}1$, donc $\\xi = 0{,}5$."
       },
       {
-        "prompt": "La réponse à un échelon a-t-elle un dépassement ?",
-        "solution": "$\\xi < 1$ : oui. Le premier dépassement vaut $\\mathrm{e}^{-\\pi\\xi/\\sqrt{1 - \\xi^2}} \\approx 16\\,\\%$. Sans calculatrice, on lit cette valeur sur l'abaque."
+        "prompt": "Quelle est l'erreur en régime permanent pour un échelon de position ? Et pour une consigne qui avance à $1\\ \\mathrm{rad \\cdot s^{-1}}$ ?",
+        "hint": "Utiliser le théorème de la valeur finale.",
+        "solution": "L'écart est $\\varepsilon(p) = \\frac{E(p)}{1 + L(p)}$. La boucle fermée est un second ordre dont tous les coefficients sont positifs : elle est stable, et on peut utiliser le théorème de la valeur finale. $L$ contient un intégrateur : pour un échelon, l'erreur est nulle.\nPour une rampe $E(p) = \\frac{1}{p^2}$ : $$\\varepsilon(+\\infty) = \\lim_{p \\to 0}\\frac{p}{p^2\\big(1 + L(p)\\big)} = \\lim_{p \\to 0}\\frac{1}{p + pL(p)} = \\frac{1}{K} = 0{,}1\\ \\mathrm{rad}$$ L'axe suit la consigne avec un retard constant : c'est l'erreur de traînage."
       },
       {
-        "prompt": "À la pulsation $\\omega_c = 7{,}9\\ \\mathrm{rad \\cdot s^{-1}}$, le gain de $L$ vaut $0\\ \\mathrm{dB}$ et $\\arctan(0{,}79) \\approx 38°$. Calculer la marge de phase et conclure.",
-        "hint": "L'intégrateur apporte $-90°$.",
-        "solution": "$\\varphi = -90° - 38° = -128°$. Marge de phase : $180° - 128° = 52°$. Elle dépasse $45°$ : le système est stable avec une marge correcte."
+        "prompt": "La réponse à un échelon a-t-elle un dépassement ? L'estimer. On donne $\\mathrm{e}^{-1{,}8} \\approx 0{,}16$.",
+        "solution": "$\\xi < 1$ : la réponse oscille, donc il y a un dépassement. Le premier vaut $D_1 = \\mathrm{e}^{-\\pi\\xi/\\sqrt{1 - \\xi^2}}$. Ici $\\frac{\\pi \\times 0{,}5}{\\sqrt{0{,}75}} \\approx 1{,}8$, donc $D_1 \\approx 16\\,\\%$."
+      },
+      {
+        "prompt": "Le gain de $L$ vaut $0\\ \\mathrm{dB}$ à $\\omega_c = 7{,}9\\ \\mathrm{rad \\cdot s^{-1}}$. Calculer la marge de phase et conclure sur la stabilité. On donne $\\arctan 0{,}79 \\approx 38°$.",
+        "solution": "L'intégrateur apporte $-90°$ et le premier ordre $-\\arctan(0{,}1\\,\\omega_c) = -38°$ : la phase vaut $-128°$. La marge de phase est $180° - 128° = 52°$. Elle est positive : la boucle fermée est stable. Elle dépasse $45°$ : la marge est correcte.",
+        "figure": {
+          "src": "/images/kholles/si-bode-axe.svg",
+          "alt": "Diagramme de Bode de la boucle ouverte : le gain coupe 0 dB à 7,9 rad/s, où la phase vaut -128 degrés. La marge de phase est de 52 degrés.",
+          "width": 565,
+          "height": 378
+        }
+      },
+      {
+        "prompt": "On veut $\\xi = 0{,}7$ pour réduire le dépassement. Quelle valeur de $K$ faut-il choisir ? Quelle en est la conséquence sur l'erreur de traînage ?",
+        "hint": "Refaire l'identification de la question 1 en gardant la lettre $K$.",
+        "solution": "Avec $K$ quelconque : $\\omega_0 = \\sqrt{10K}$ et $\\frac{2\\xi}{\\omega_0} = \\frac{1}{K}$, donc $\\xi = \\frac{1}{2}\\sqrt{\\frac{10}{K}}$. $\\xi = 0{,}7$ donne $\\frac{10}{K} = 1{,}96$ et $K \\approx 5{,}1\\ \\mathrm{s^{-1}}$.\nL'erreur de traînage devient $\\frac{1}{K} \\approx 0{,}2\\ \\mathrm{rad}$ : elle double. Avec un simple gain, on ne peut pas améliorer à la fois la stabilité et la précision."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Qu'est-ce que la marge de phase ? Pourquoi veut-on qu'elle soit d'au moins $45°$ ?",
+        "solution": "C'est l'écart entre la phase de la boucle ouverte et $-180°$, à la pulsation où le gain vaut $0\\ \\mathrm{dB}$. Le modèle n'est jamais exact et le système vieillit : la marge garantit qu'il restera stable. Une marge faible donne aussi une réponse très oscillante."
+      },
+      {
+        "prompt": "Pourquoi l'erreur statique est-elle nulle ici, alors qu'il n'y a pas de correcteur intégral ?",
+        "solution": "L'intégrateur est dans l'axe lui-même : la position est l'intégrale de la vitesse. Tant que l'écart n'est pas nul, le moteur tourne et la position change. Par contre, une perturbation comme un couple résistant constant, qui agit avant cet intégrateur, peut laisser une erreur."
+      }
+    ]
   },
   {
     "id": "sii-roue",
     "chapterId": "02-cinematique-solide",
     "part": "mecanique",
-    "title": "Roulement sans glissement",
-    "context": "Une roue de rayon $R = 0{,}30\\ \\mathrm{m}$ roule sans glisser sur un sol horizontal. Son centre $C$ a une vitesse $\\vec{V}(C) = V\\,\\vec{x}$ avec $V = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$. On note $I$ le point de contact et $\\vec{y}$ la verticale vers le haut.",
+    "title": "Une roue de vélo",
+    "context": "Une roue de rayon $R = 0{,}30\\ \\mathrm{m}$ roule sur un sol horizontal. Son centre $C$ avance à la vitesse constante $\\vec{V}(C) = V\\,\\vec{x}$, avec $V = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$. On note $I$ le point de la roue en contact avec le sol, $A$ le point le plus haut et $B$ le point le plus en avant. L'axe $\\vec{y}$ est vertical vers le haut et $\\vec{z} = \\vec{x} \\wedge \\vec{y}$.",
+    "image": {
+      "src": "/images/kholles/si-roue.svg",
+      "alt": "La roue posée sur le sol : C au centre, I au contact, A en haut, B à l'avant. La vitesse de C est horizontale, vers la droite.",
+      "width": 357,
+      "height": 255
+    },
     "questions": [
       {
-        "prompt": "Écrire la condition de roulement sans glissement et calculer la vitesse de rotation.",
+        "prompt": "Écrire la condition de roulement sans glissement. En déduire la vitesse de rotation de la roue, en $\\mathrm{rad \\cdot s^{-1}}$ puis en $\\mathrm{tr \\cdot min^{-1}}$.",
         "hint": "$\\vec{y} \\wedge \\vec{z} = \\vec{x}$.",
-        "solution": "$\\vec{V}(I, \\text{roue}/\\text{sol}) = \\vec{0}$. Avec $\\vec{V}(C) = \\vec{V}(I) + \\overrightarrow{CI} \\wedge \\vec{\\Omega}$, $\\overrightarrow{CI} = -R\\vec{y}$ et $\\vec{\\Omega} = \\omega\\vec{z}$ : $V\\vec{x} = -R\\omega\\,\\vec{x}$. Donc $\\omega = -\\frac{V}{R} = -20\\ \\mathrm{rad \\cdot s^{-1}}$."
+        "solution": "Roulement sans glissement : la vitesse du point $I$ de la roue par rapport au sol est nulle. Avec $\\vec{\\Omega} = \\omega\\,\\vec{z}$ : $$\\vec{V}(C) = \\vec{V}(I) + \\overrightarrow{CI} \\wedge \\vec{\\Omega} = -R\\,\\vec{y} \\wedge \\omega\\,\\vec{z} = -R\\omega\\,\\vec{x}$$ Donc $\\omega = -\\frac{V}{R} = -20\\ \\mathrm{rad \\cdot s^{-1}}$ : la roue tourne dans le sens des aiguilles d'une montre. $N = \\frac{60 \\times 20}{2\\pi} \\approx 191\\ \\mathrm{tr \\cdot min^{-1}}$."
       },
       {
-        "prompt": "Quelle est la vitesse du point $A$ situé en haut de la roue ?",
-        "solution": "$\\vec{V}(A) = \\vec{V}(I) + \\overrightarrow{AI} \\wedge \\vec{\\Omega}$ avec $\\overrightarrow{AI} = -2R\\vec{y}$ : $\\vec{V}(A) = -2R\\omega\\,\\vec{x} = 2V\\vec{x}$, soit $12\\ \\mathrm{m \\cdot s^{-1}}$."
+        "prompt": "Calculer la vitesse du point $A$.",
+        "solution": "$\\vec{V}(A) = \\vec{V}(I) + \\overrightarrow{AI} \\wedge \\vec{\\Omega} = -2R\\,\\vec{y} \\wedge \\omega\\,\\vec{z} = -2R\\omega\\,\\vec{x} = 2V\\,\\vec{x}$. Sa norme est $12\\ \\mathrm{m \\cdot s^{-1}}$ : le haut de la roue va deux fois plus vite que le vélo."
       },
       {
-        "prompt": "Convertir la vitesse de rotation en tours par minute.",
-        "solution": "$N = \\frac{60 \\times 20}{2\\pi} \\approx 191\\ \\mathrm{tr \\cdot min^{-1}}$."
+        "prompt": "Calculer la vitesse du point $B$ et la représenter.",
+        "hint": "$\\vec{x} \\wedge \\vec{z} = -\\vec{y}$.",
+        "solution": "$\\overrightarrow{BI} = -R\\,\\vec{x} - R\\,\\vec{y}$, donc $\\vec{V}(B) = (-R\\,\\vec{x} - R\\,\\vec{y}) \\wedge \\omega\\,\\vec{z} = R\\omega\\,\\vec{y} - R\\omega\\,\\vec{x} = V\\,\\vec{x} - V\\,\\vec{y}$.\nSa norme est $V\\sqrt{2} \\approx 8{,}5\\ \\mathrm{m \\cdot s^{-1}}$. Elle est dirigée vers l'avant et vers le bas, à $45°$. Elle est perpendiculaire à $(IB)$.",
+        "figure": {
+          "src": "/images/kholles/si-roue-vitesses.svg",
+          "alt": "Vitesses des points : V en C, 2V en A, V racine de 2 en B, vers l'avant et vers le bas. La vitesse de I est nulle.",
+          "width": 356,
+          "height": 263
+        }
+      },
+      {
+        "prompt": "Au démarrage sur un sol mouillé, le vélo avance à $6{,}0\\ \\mathrm{m \\cdot s^{-1}}$, mais la roue arrière tourne à $25\\ \\mathrm{rad \\cdot s^{-1}}$. Calculer la vitesse de glissement.",
+        "solution": "Maintenant $\\omega = -25\\ \\mathrm{rad \\cdot s^{-1}}$. $\\vec{V}(I) = \\vec{V}(C) + \\overrightarrow{IC} \\wedge \\vec{\\Omega} = V\\,\\vec{x} + R\\omega\\,\\vec{x} = (6{,}0 - 7{,}5)\\,\\vec{x} = -1{,}5\\,\\vec{x}$, en $\\mathrm{m \\cdot s^{-1}}$. Le point de contact glisse vers l'arrière : la roue patine."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Dans le roulement sans glissement, $I$ a une vitesse nulle. Son accélération est-elle nulle ?",
+        "solution": "Non. $C$ a un mouvement rectiligne uniforme, donc une accélération nulle. $I$ tourne autour de $C$ : son accélération est dirigée vers $C$, donc vers le haut, et vaut $R\\omega^2 = 0{,}30 \\times 20^2 = 120\\ \\mathrm{m \\cdot s^{-2}}$. La vitesse de ce point de la roue est nulle seulement à l'instant du contact."
+      },
+      {
+        "prompt": "Comment construire la vitesse de n'importe quel point $M$ de la roue avec le seul point $I$ ?",
+        "solution": "$I$ est le centre instantané de rotation : à cet instant, la roue tourne autour de lui. La vitesse de $M$ est perpendiculaire à $(IM)$ et vaut $|\\omega| \\times IM$. On trace donc des vecteurs perpendiculaires aux segments issus de $I$, proportionnels à leur longueur."
+      }
+    ]
   },
   {
     "id": "sii-trapeze",
     "chapterId": "02-cinematique-solide",
     "part": "mecanique",
-    "title": "Loi de vitesse en trapèze",
-    "context": "Un chariot doit parcourir $D = 1{,}2\\ \\mathrm{m}$ avec une loi de vitesse en trapèze : accélération et freinage à $a = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$, vitesse maximale $V = 0{,}80\\ \\mathrm{m \\cdot s^{-1}}$.",
+    "title": "Une loi de vitesse en trapèze",
+    "context": "Un chariot doit parcourir $D = 1{,}2\\ \\mathrm{m}$ avec une loi de vitesse en trapèze : accélération constante $a = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$, puis vitesse constante $V = 0{,}80\\ \\mathrm{m \\cdot s^{-1}}$, puis freinage avec la même valeur $a$.",
     "questions": [
       {
-        "prompt": "Calculer la durée et la distance de la phase d'accélération.",
-        "solution": "$t_a = \\frac{V}{a} = 0{,}40\\ \\mathrm{s}$. $d_a = \\frac{V t_a}{2} = 0{,}16\\ \\mathrm{m}$."
+        "prompt": "Tracer la loi de vitesse. Calculer la durée de la phase d'accélération et la distance parcourue pendant cette phase.",
+        "solution": "$t_a = \\frac{V}{a} = 0{,}40\\ \\mathrm{s}$. La distance est l'aire du triangle : $d_a = \\frac{Vt_a}{2} = 0{,}16\\ \\mathrm{m}$."
       },
       {
-        "prompt": "En déduire la durée totale.",
+        "prompt": "En déduire la durée totale du déplacement.",
         "hint": "La distance est l'aire sous la courbe de vitesse.",
-        "solution": "Distance à vitesse constante : $1{,}2 - 2 \\times 0{,}16 = 0{,}88\\ \\mathrm{m}$, parcourue en $\\frac{0{,}88}{0{,}80} = 1{,}1\\ \\mathrm{s}$. Total : $0{,}40 + 1{,}1 + 0{,}40 = 1{,}9\\ \\mathrm{s}$."
+        "solution": "Le freinage est symétrique de l'accélération. Il reste $1{,}2 - 2 \\times 0{,}16 = 0{,}88\\ \\mathrm{m}$ à vitesse constante, parcourus en $\\frac{0{,}88}{0{,}80} = 1{,}1\\ \\mathrm{s}$. Durée totale : $0{,}40 + 1{,}1 + 0{,}40 = 1{,}9\\ \\mathrm{s}$.",
+        "figure": {
+          "src": "/images/kholles/si-trapeze.svg",
+          "alt": "La vitesse monte jusqu'à 0,8 m/s en 0,4 s, reste constante jusqu'à 1,5 s, puis descend à zéro à 1,9 s. Les aires donnent les distances : 0,16, 0,88 et 0,16 m.",
+          "width": 507,
+          "height": 260
+        }
       },
       {
-        "prompt": "Pour quelle distance le chariot n'atteint-il plus la vitesse maximale ?",
-        "solution": "Si $D < 2d_a = 0{,}32\\ \\mathrm{m}$ : la loi devient un triangle."
+        "prompt": "Pour quelles distances le chariot n'atteint-il plus la vitesse $V$ ?",
+        "solution": "Il faut $2d_a = 0{,}32\\ \\mathrm{m}$ pour accélérer jusqu'à $V$, puis freiner. Pour une distance plus courte, le trapèze devient un triangle, et le chariot freine avant d'avoir atteint $V$."
+      },
+      {
+        "prompt": "On veut faire le même trajet en $T = 1{,}6\\ \\mathrm{s}$, avec la même accélération. Quelle vitesse maximale faut-il ?",
+        "hint": "Montrer que $D = V\\left(T - \\frac{V}{a}\\right)$.",
+        "solution": "L'aire du trapèze est $D = V\\left(T - \\frac{V}{a}\\right)$. On obtient $\\frac{V^2}{a} - VT + D = 0$, soit $V^2 - 3{,}2\\,V + 2{,}4 = 0$. $\\Delta = 10{,}24 - 9{,}6 = 0{,}64$ : $V = \\frac{3{,}2 \\pm 0{,}8}{2}$, donc $1{,}2$ ou $2{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\nIl faut aussi $2\\frac{V}{a} \\le T$, soit $V \\le 1{,}6\\ \\mathrm{m \\cdot s^{-1}}$. La solution est $V = 1{,}2\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "prompt": "Le chariot, de masse $5{,}0\\ \\mathrm{kg}$, se déplace à l'horizontale. Il est entraîné par un pignon de rayon $20\\ \\mathrm{mm}$ sur une crémaillère. Pour $V = 0{,}80\\ \\mathrm{m \\cdot s^{-1}}$, sans frottement et en négligeant l'inertie du pignon, calculer la vitesse de rotation maximale du pignon et le couple pendant l'accélération.",
+        "solution": "$\\omega = \\frac{V}{r} = \\frac{0{,}80}{0{,}020} = 40\\ \\mathrm{rad \\cdot s^{-1}}$, soit $382\\ \\mathrm{tr \\cdot min^{-1}}$. Effort sur la crémaillère : $F = ma = 10\\ \\mathrm{N}$. Couple : $C = Fr = 0{,}20\\ \\mathrm{N \\cdot m}$. À la fin de l'accélération, la puissance est la plus grande : $C\\omega = 8{,}0\\ \\mathrm{W}$."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Avec cette accélération et sans limite de vitesse, quelle est la durée minimale pour parcourir $1{,}2\\ \\mathrm{m}$ ?",
+        "solution": "On accélère pendant la moitié du trajet, puis on freine : la loi est un triangle. $\\frac{D}{2} = \\frac{1}{2}a\\left(\\frac{T}{2}\\right)^2$, donc $T_{\\min} = 2\\sqrt{\\frac{D}{a}} = 2\\sqrt{0{,}6} \\approx 1{,}55\\ \\mathrm{s}$. La vitesse atteinte serait d'environ $1{,}55\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "prompt": "Pourquoi remplace-t-on souvent ce trapèze par une loi aux angles arrondis ?",
+        "solution": "Dans la loi en trapèze, l'accélération passe d'un coup de $0$ à $a$ : l'effort change brusquement. Cela provoque des chocs dans les jeux et des vibrations. Avec des angles arrondis, l'accélération varie progressivement. Le déplacement est plus doux, mais un peu plus long."
+      }
+    ]
+  },
+  {
+    "id": "sii-cric",
+    "chapterId": "02-cinematique-solide",
+    "part": "mecanique",
+    "title": "Le cric d'une voiture",
+    "context": "Un cric est formé de quatre barres égales, de longueur $\\ell = 200\\ \\mathrm{mm}$, qui forment un losange $ABCD$. $A$ est posé au sol et $C$ porte la voiture. Une vis relie $B$ et $D$ : à chaque tour de manivelle, la distance $BD$ diminue de $4{,}0\\ \\mathrm{mm}$. On note $h = AC$ la hauteur et $w = BD$ la largeur. La voiture exerce en $C$ une charge verticale $P = 4{,}0\\ \\mathrm{kN}$.",
+    "image": {
+      "src": "/images/kholles/si-cric.svg",
+      "alt": "Le losange ABCD : A en bas sur le sol, C en haut sous la charge P, B et D reliés par une vis horizontale avec une manivelle. La hauteur h va de A à C, la largeur w de D à B.",
+      "width": 443,
+      "height": 275
+    },
+    "questions": [
+      {
+        "prompt": "Établir la relation entre $h$, $w$ et $\\ell$.",
+        "solution": "Les diagonales d'un losange sont perpendiculaires et se coupent en leur milieu. Avec le théorème de Pythagore : $\\left(\\frac{h}{2}\\right)^2 + \\left(\\frac{w}{2}\\right)^2 = \\ell^2$, donc $h^2 + w^2 = 4\\ell^2$."
+      },
+      {
+        "prompt": "On monte la voiture de $h_1 = 200\\ \\mathrm{mm}$ à $h_2 = 280\\ \\mathrm{mm}$. Combien de tours de manivelle faut-il ? On donne $\\sqrt{12} \\approx 3{,}46$ et $\\sqrt{8{,}16} \\approx 2{,}86$.",
+        "solution": "$4\\ell^2 = 160\\,000\\ \\mathrm{mm^2}$. $w_1 = \\sqrt{160\\,000 - 40\\,000} \\approx 346\\ \\mathrm{mm}$ et $w_2 = \\sqrt{160\\,000 - 78\\,400} \\approx 286\\ \\mathrm{mm}$. La vis raccourcit $BD$ de $60\\ \\mathrm{mm}$ environ : il faut $\\frac{60}{4{,}0} = 15$ tours environ."
+      },
+      {
+        "prompt": "Établir la relation entre les vitesses $\\dot{h}$ et $\\dot{w}$. On tourne la manivelle à vitesse constante : la voiture monte-t-elle à vitesse constante ?",
+        "hint": "Dériver la relation de la question 1 par rapport au temps.",
+        "solution": "On dérive $h^2 + w^2 = 4\\ell^2$ : $h\\dot{h} + w\\dot{w} = 0$, donc $\\dot{h} = -\\frac{w}{h}\\,\\dot{w}$.\n$\\dot{w}$ est constante et négative. $\\frac{w}{h}$ passe de $\\frac{346}{200} \\approx 1{,}7$ à $\\frac{286}{280} \\approx 1{,}0$ : la voiture monte de moins en moins vite."
+      },
+      {
+        "prompt": "Avec un bilan de puissance, en négligeant les pertes dans les articulations, calculer l'effort dans la vis au début et à la fin.",
+        "hint": "Écrire que la puissance de l'effort $F$ de la vis est égale à celle de la charge $P$.",
+        "solution": "La puissance fournie par la vis est égale à la puissance reçue par la voiture : $F|\\dot{w}| = P\\dot{h}$. Donc $F = P\\,\\frac{w}{h}$.\nAu début : $F_1 = 4{,}0 \\times 1{,}73 \\approx 6{,}9\\ \\mathrm{kN}$. À la fin : $F_2 = 4{,}0 \\times 1{,}02 \\approx 4{,}1\\ \\mathrm{kN}$. L'effort est le plus grand quand le cric est bas."
+      },
+      {
+        "prompt": "Le rendement de la liaison vis-écrou est $0{,}30$. Quel couple faut-il exercer sur la manivelle au début ? Quel effort avec une manivelle de $200\\ \\mathrm{mm}$ ?",
+        "solution": "Pour un tour, le travail fourni est $2\\pi C$ et le travail utile $F_1 \\times 4{,}0\\ \\mathrm{mm}$. Donc $0{,}30 \\times 2\\pi C = F_1 \\times 4{,}0 \\times 10^{-3}$ et $$C = \\frac{6{,}9 \\times 10^3 \\times 4{,}0 \\times 10^{-3}}{2\\pi \\times 0{,}30} \\approx 14{,}6\\ \\mathrm{N \\cdot m}$$ Avec un bras de $0{,}20\\ \\mathrm{m}$ : $\\frac{14{,}6}{0{,}20} = 73\\ \\mathrm{N}$. C'est l'effort pour porter $7\\ \\mathrm{kg}$ environ."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Un rendement de $0{,}30$ est très faible. Est-ce un défaut pour un cric ?",
+        "solution": "Non, c'est une sécurité. Cette vis a un petit angle d'hélice : elle est irréversible, c'est-à-dire que la charge ne peut pas la faire tourner. La voiture ne redescend pas quand on lâche la manivelle. En contrepartie, une vis irréversible a toujours un rendement inférieur à $0{,}5$."
+      },
+      {
+        "prompt": "Quelles liaisons y a-t-il en $A$, $B$, $C$ et $D$ ? Combien de paramètres suffisent pour décrire la position du cric ?",
+        "solution": "Ce sont des liaisons pivot d'axes parallèles, perpendiculaires au plan du losange : le mécanisme est plan. Si $(AC)$ reste vertical, un seul paramètre suffit, par exemple $w$, car $h$ s'en déduit. Une seule vis suffit donc pour le commander."
+      }
+    ]
   },
   {
     "id": "sii-reducteur",
     "chapterId": "03-statique-dynamique-pfd",
     "part": "mecanique",
-    "title": "Réducteur et inertie équivalente",
-    "context": "Un moteur tourne à $1500\\ \\mathrm{tr \\cdot min^{-1}}$ et fournit un couple de $2{,}0\\ \\mathrm{N \\cdot m}$. Il entraîne un réducteur à deux étages d'engrenages extérieurs : $Z_1 = 20$, $Z_2 = 60$, puis $Z_3 = 15$, $Z_4 = 45$. Le rendement total est $\\eta = 0{,}90$.",
+    "title": "Un réducteur à deux étages",
+    "context": "Un moteur tourne à $1500\\ \\mathrm{tr \\cdot min^{-1}}$, soit $157\\ \\mathrm{rad \\cdot s^{-1}}$, et fournit un couple de $2{,}0\\ \\mathrm{N \\cdot m}$. Il entraîne un réducteur à deux étages d'engrenages extérieurs : $Z_1 = 20$ dents engrène avec $Z_2 = 60$, puis $Z_3 = 15$, sur le même arbre que $Z_2$, engrène avec $Z_4 = 45$. Le rendement total est $\\eta = 0{,}90$. La charge, sur l'arbre de sortie, a un moment d'inertie $J_c = 0{,}81\\ \\mathrm{kg \\cdot m^2}$.",
+    "image": {
+      "src": "/images/kholles/si-reducteur.svg",
+      "alt": "Le moteur entraîne la roue de Z1 dents, qui engrène avec Z2. Sur le même arbre que Z2, Z3 engrène avec Z4, qui entraîne la charge.",
+      "width": 485,
+      "height": 241
+    },
     "questions": [
       {
         "prompt": "Calculer la vitesse de sortie. Le sens de rotation est-il conservé ?",
         "hint": "Produit des dents des roues menantes sur produit des dents des roues menées.",
-        "solution": "$\\frac{\\omega_s}{\\omega_e} = \\frac{Z_1 Z_3}{Z_2 Z_4} = \\frac{20 \\times 15}{60 \\times 45} = \\frac{1}{9}$, donc $N_s \\approx 167\\ \\mathrm{tr \\cdot min^{-1}}$. Deux engrènements extérieurs : le sens est conservé."
+        "solution": "$$\\frac{\\omega_s}{\\omega_e} = (-1)^2\\,\\frac{Z_1Z_3}{Z_2Z_4} = \\frac{20 \\times 15}{60 \\times 45} = \\frac{1}{9}$$ $N_s = \\frac{1500}{9} \\approx 167\\ \\mathrm{tr \\cdot min^{-1}}$. Il y a deux contacts extérieurs : le sens est inversé deux fois, donc conservé."
       },
       {
         "prompt": "Calculer le couple de sortie.",
-        "solution": "$P_s = \\eta P_e$, donc $C_s = \\eta\\,C_e\\,\\frac{\\omega_e}{\\omega_s} = 0{,}90 \\times 2{,}0 \\times 9 = 16{,}2\\ \\mathrm{N \\cdot m}$."
+        "solution": "$P_s = \\eta P_e$, donc $C_s = \\eta\\,C_e\\,\\frac{\\omega_e}{\\omega_s} = 0{,}90 \\times 2{,}0 \\times 9 \\approx 16\\ \\mathrm{N \\cdot m}$. Le réducteur divise la vitesse et multiplie le couple."
       },
       {
-        "prompt": "La charge a un moment d'inertie $J_c = 0{,}81\\ \\mathrm{kg \\cdot m^2}$. Quelle inertie équivalente voit le moteur ?",
-        "solution": "On égale les énergies cinétiques : $\\frac{1}{2}J_{eq}\\omega_e^2 = \\frac{1}{2}J_c\\omega_s^2$, donc $J_{eq} = \\frac{J_c}{9^2} = 0{,}010\\ \\mathrm{kg \\cdot m^2}$."
+        "prompt": "Quelle inertie équivalente le moteur voit-il sur son arbre, à cause de la charge ?",
+        "hint": "Égaler deux énergies cinétiques.",
+        "solution": "On écrit que l'énergie cinétique est la même : $\\frac{1}{2}J_{eq}\\,\\omega_e^2 = \\frac{1}{2}J_c\\,\\omega_s^2$. Donc $J_{eq} = J_c\\left(\\frac{\\omega_s}{\\omega_e}\\right)^2 = \\frac{0{,}81}{81} = 0{,}010\\ \\mathrm{kg \\cdot m^2}$. L'inertie de la charge est divisée par le carré du rapport de réduction."
+      },
+      {
+        "prompt": "Le rotor du moteur a une inertie de $0{,}002\\ \\mathrm{kg \\cdot m^2}$. En négligeant les pertes et le couple résistant, combien de temps dure le démarrage jusqu'à $1500\\ \\mathrm{tr \\cdot min^{-1}}$ ?",
+        "solution": "Inertie totale ramenée à l'arbre moteur : $0{,}010 + 0{,}002 = 0{,}012\\ \\mathrm{kg \\cdot m^2}$. $C_e = J\\,\\dot{\\omega}_e$ donne $\\dot{\\omega}_e = \\frac{2{,}0}{0{,}012} \\approx 167\\ \\mathrm{rad \\cdot s^{-2}}$. Durée : $\\frac{157}{167} \\approx 0{,}94\\ \\mathrm{s}$."
+      },
+      {
+        "prompt": "On intercale une roue de $30$ dents entre les roues $1$ et $2$. Que change-t-elle ?",
+        "solution": "Le rapport du premier étage devient $\\left(-\\frac{20}{30}\\right)\\left(-\\frac{30}{60}\\right) = \\frac{20}{60}$ : la valeur est la même, car le nombre de dents de la roue intermédiaire se simplifie. Seul le signe change : il y a un contact extérieur de plus, donc le sens de sortie est inversé."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Démontrer la relation entre les vitesses de deux roues dentées et leurs nombres de dents.",
+        "solution": "Les cercles primitifs roulent l'un sur l'autre sans glisser. Pour un engrènement extérieur, $r_1\\omega_1 = -r_2\\omega_2$. Les deux roues ont le même module $m$, et le diamètre primitif vaut $d = mZ$. Donc $\\frac{\\omega_2}{\\omega_1} = -\\frac{r_1}{r_2} = -\\frac{Z_1}{Z_2}$."
+      },
+      {
+        "prompt": "Quelle puissance est perdue dans le réducteur ? Sous quelle forme ?",
+        "solution": "$P_e = 2{,}0 \\times 157 = 314\\ \\mathrm{W}$, donc la perte est $0{,}10 \\times 314 \\approx 31\\ \\mathrm{W}$. Elle vient des frottements entre les dents et dans les roulements, et du brassage de l'huile. Elle devient de la chaleur, que le carter doit évacuer."
+      }
+    ]
   },
   {
     "id": "sii-bras",
     "chapterId": "03-statique-dynamique-pfd",
     "part": "mecanique",
     "title": "Un bras en rotation",
-    "context": "Un bras homogène de longueur $L = 0{,}50\\ \\mathrm{m}$ et de masse $m = 4{,}0\\ \\mathrm{kg}$ est en liaison pivot parfaite d'axe horizontal $(O, \\vec{z})$ avec un bâti. Un moteur exerce sur lui un couple $C$. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "context": "Un bras homogène de longueur $L = 0{,}50\\ \\mathrm{m}$ et de masse $m = 4{,}0\\ \\mathrm{kg}$ est en liaison pivot parfaite d'axe horizontal $(O, \\vec{z})$ avec un bâti. Un moteur exerce sur lui un couple $C$ autour de cet axe. Le moment d'inertie du bras par rapport à $(O, \\vec{z})$ est $J_O = \\frac{mL^2}{3}$. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "image": {
+      "src": "/images/kholles/si-bras.svg",
+      "alt": "Le bras horizontal de longueur L, articulé en O à gauche. Le poids s'applique en G, au milieu. Le couple C est exercé en O dans le sens direct.",
+      "width": 424,
+      "height": 226
+    },
     "questions": [
       {
-        "prompt": "Calculer le couple qui maintient le bras horizontal.",
+        "prompt": "Calculer le couple qui maintient le bras immobile en position horizontale.",
         "hint": "Le poids s'applique au centre de gravité, au milieu du bras.",
-        "solution": "Théorème du moment statique en $O$, projeté sur $\\vec{z}$ : $C - mg\\frac{L}{2} = 0$, donc $C = 4{,}0 \\times 10 \\times 0{,}25 = 10\\ \\mathrm{N \\cdot m}$. L'action de la liaison n'intervient pas : son moment sur $\\vec{z}$ est nul."
+        "solution": "On isole le bras. Actions extérieures : le poids en $G$, au milieu du bras ; l'action de la liaison pivot ; le couple du moteur. Théorème du moment statique en $O$, projeté sur $\\vec{z}$ : $C - mg\\frac{L}{2} = 0$. L'action de la liaison n'apparaît pas : son moment sur l'axe est nul. $$C = 4{,}0 \\times 10 \\times 0{,}25 = 10\\ \\mathrm{N \\cdot m}$$"
       },
       {
-        "prompt": "Le moteur fournit $12\\ \\mathrm{N \\cdot m}$. Calculer l'accélération angulaire au départ. On donne $J_O = \\frac{mL^2}{3}$.",
-        "solution": "$J_O = \\frac{4{,}0 \\times 0{,}25}{3} \\approx 0{,}33\\ \\mathrm{kg \\cdot m^2}$. Théorème du moment dynamique : $J_O\\ddot{\\theta} = 12 - 10 = 2{,}0$, donc $\\ddot{\\theta} = 6{,}0\\ \\mathrm{rad \\cdot s^{-2}}$."
+        "prompt": "Comment évolue ce couple si le bras immobile fait un angle $\\theta$ avec l'horizontale ?",
+        "solution": "Le bras de levier du poids devient $\\frac{L}{2}\\cos\\theta$ : $C = mg\\frac{L}{2}\\cos\\theta$. Il est maximal quand le bras est horizontal et nul quand il est vertical. On choisit donc le moteur pour la position horizontale."
       },
       {
-        "prompt": "Comment évolue le couple nécessaire si le bras fait un angle $\\theta$ avec l'horizontale, à l'équilibre ?",
-        "solution": "Le bras de levier du poids devient $\\frac{L}{2}\\cos\\theta$ : $C = mg\\frac{L}{2}\\cos\\theta$. Il est maximal à l'horizontale et nul à la verticale."
+        "prompt": "Le bras est horizontal et immobile. Le moteur fournit brusquement $12\\ \\mathrm{N \\cdot m}$. Calculer l'accélération angulaire à cet instant.",
+        "solution": "$J_O = \\frac{4{,}0 \\times 0{,}50^2}{3} \\approx 0{,}33\\ \\mathrm{kg \\cdot m^2}$. Théorème du moment dynamique autour de l'axe fixe $(O, \\vec{z})$ : $J_O\\ddot{\\theta} = C - mg\\frac{L}{2} = 12 - 10 = 2{,}0\\ \\mathrm{N \\cdot m}$. Donc $\\ddot{\\theta} \\approx 6{,}0\\ \\mathrm{rad \\cdot s^{-2}}$."
+      },
+      {
+        "prompt": "Au même instant, quelle action la liaison pivot exerce-t-elle sur le bras ?",
+        "hint": "Calculer d'abord l'accélération du centre de gravité.",
+        "solution": "Le bras est encore immobile : l'accélération de $G$ est seulement tangentielle, donc verticale, et vaut $\\frac{L}{2}\\ddot{\\theta} = 0{,}25 \\times 6{,}0 = 1{,}5\\ \\mathrm{m \\cdot s^{-2}}$ vers le haut.\nThéorème de la résultante dynamique : $\\vec{R} + m\\vec{g} = m\\vec{a}(G)$. $\\vec{R}$ est donc verticale vers le haut et vaut $m(g + 1{,}5) = 4{,}0 \\times 11{,}5 = 46\\ \\mathrm{N}$, un peu plus que le poids ($40\\ \\mathrm{N}$)."
+      },
+      {
+        "prompt": "Le bras porte maintenant à son extrémité un objet ponctuel de $1{,}0\\ \\mathrm{kg}$. Le moteur, de $12\\ \\mathrm{N \\cdot m}$ au maximum, peut-il le soulever depuis l'horizontale ?",
+        "solution": "Le couple nécessaire pour l'équilibre devient $10 + 1{,}0 \\times 10 \\times 0{,}50 = 15\\ \\mathrm{N \\cdot m}$. Il dépasse $12\\ \\mathrm{N \\cdot m}$ : le bras descend. On peut choisir un moteur plus fort, ajouter un réducteur, ou placer un contrepoids de l'autre côté de l'axe."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Le bras est immobile à l'horizontale et on coupe brusquement le moteur. Quelle est l'accélération angulaire à cet instant ? Comparer l'accélération de l'extrémité du bras à $g$.",
+        "solution": "$J_O\\ddot{\\theta} = -mg\\frac{L}{2}$, donc $\\ddot{\\theta} = -\\frac{3g}{2L} = -\\frac{30}{1{,}0} = -30\\ \\mathrm{rad \\cdot s^{-2}}$. L'extrémité a une accélération de $L|\\ddot{\\theta}| = 15\\ \\mathrm{m \\cdot s^{-2}}$ vers le bas : c'est une fois et demie $g$. Un objet simplement posé au bout du bras s'en décollerait."
+      },
+      {
+        "prompt": "Pourquoi écrit-on le théorème du moment au point $O$ plutôt qu'en $G$ ?",
+        "solution": "En $O$, l'action inconnue de la liaison pivot a un moment nul sur l'axe : on obtient directement une équation entre $C$ et $\\ddot{\\theta}$. En $G$, cette action aurait un moment, et il faudrait la calculer d'abord avec la résultante. On choisit le point où il y a le moins d'inconnues."
+      }
+    ]
+  },
+  {
+    "id": "sii-passerelle",
+    "chapterId": "03-statique-dynamique-pfd",
+    "part": "mecanique",
+    "title": "Une planche qui sert de passerelle",
+    "context": "Une planche de longueur $L = 2{,}0\\ \\mathrm{m}$ est posée sur deux appuis simples $A$ et $B$, à ses extrémités. Une personne de poids $F = 800\\ \\mathrm{N}$ se tient au milieu. La section est un rectangle de largeur $b = 200\\ \\mathrm{mm}$ et d'épaisseur $e = 40\\ \\mathrm{mm}$. Pour ce bois, la contrainte admissible est $10\\ \\mathrm{MPa}$ et le module d'Young $E = 10\\ \\mathrm{GPa}$. On néglige le poids de la planche. Le cahier des charges limite la flèche à $\\frac{L}{200}$.",
+    "image": {
+      "src": "/images/kholles/si-passerelle.svg",
+      "alt": "La planche posée sur les appuis A et B, distants de L, avec la force F au milieu. À droite, la section : largeur b, épaisseur e.",
+      "width": 532,
+      "height": 157
+    },
+    "questions": [
+      {
+        "prompt": "Calculer les actions des appuis.",
+        "solution": "On isole la planche. Théorème de la résultante sur la verticale : $Y_A + Y_B = F$. Théorème du moment en $A$ : $Y_BL - F\\frac{L}{2} = 0$. Donc $Y_A = Y_B = \\frac{F}{2} = 400\\ \\mathrm{N}$, vers le haut."
+      },
+      {
+        "prompt": "Déterminer l'effort tranchant et le moment fléchissant le long de la planche, avec $x$ mesuré depuis $A$. Tracer les diagrammes.",
+        "hint": "Couper la planche en $x$ et écrire l'équilibre de la partie gauche.",
+        "solution": "On coupe en $x$ et on isole la partie gauche. Le torseur de cohésion est l'action de la partie droite sur la partie gauche.\n**Pour $0 < x < \\frac{L}{2}$ :** $T_y = -\\frac{F}{2}$ et $M_{fz} = \\frac{F}{2}x$.\n**Pour $\\frac{L}{2} < x < L$ :** $T_y = +\\frac{F}{2}$ et $M_{fz} = \\frac{F}{2}(L - x)$.\nLe moment fléchissant est maximal au milieu : $M_{fz} = \\frac{FL}{4} = 400\\ \\mathrm{N \\cdot m}$. On vérifie que $\\frac{\\mathrm{d}M_{fz}}{\\mathrm{d}x} = -T_y$.",
+        "figure": {
+          "src": "/images/sii/poutre-flexion.svg",
+          "alt": "Diagrammes : l'effort tranchant vaut -F/2 à gauche et +F/2 à droite. Le moment fléchissant est un triangle, avec un maximum de FL/4 au milieu.",
+          "width": 653,
+          "height": 355
+        }
+      },
+      {
+        "prompt": "Calculer la contrainte normale maximale. La planche résiste-t-elle ?",
+        "hint": "$I_{Gz} = \\frac{be^3}{12}$ et la contrainte est maximale en surface, à $\\frac{e}{2}$ du milieu.",
+        "solution": "Moment quadratique : $I_{Gz} = \\frac{be^3}{12} = \\frac{0{,}20 \\times 0{,}040^3}{12} \\approx 1{,}07 \\times 10^{-6}\\ \\mathrm{m^4}$. $$\\sigma_{\\max} = \\frac{M_{fz}}{I_{Gz}} \\times \\frac{e}{2} = \\frac{400 \\times 0{,}020}{1{,}07 \\times 10^{-6}} \\approx 7{,}5\\ \\mathrm{MPa}$$ C'est moins que $10\\ \\mathrm{MPa}$ : la planche résiste. La contrainte est maximale au milieu, sur les faces du dessus (comprimée) et du dessous (tendue)."
+      },
+      {
+        "prompt": "La flèche au milieu est $f = \\frac{FL^3}{48EI_{Gz}}$. La calculer. Le cahier des charges est-il respecté ?",
+        "solution": "$$f = \\frac{800 \\times 2{,}0^3}{48 \\times 10 \\times 10^9 \\times 1{,}07 \\times 10^{-6}} \\approx 12{,}5 \\times 10^{-3}\\ \\mathrm{m}$$ La limite est $\\frac{2000}{200} = 10\\ \\mathrm{mm}$ : la flèche est trop grande. La planche ne casse pas, mais elle plie trop."
+      },
+      {
+        "prompt": "Pour corriger, vaut-il mieux augmenter la largeur ou l'épaisseur ? Quelle épaisseur faut-il ? On donne $\\sqrt[3]{1{,}25} \\approx 1{,}08$.",
+        "solution": "La flèche est proportionnelle à $\\frac{1}{be^3}$. Doubler la largeur la divise par $2$, doubler l'épaisseur par $8$ : à masse égale, mieux vaut augmenter l'épaisseur.\nIl faut diviser la flèche par $1{,}25$, donc multiplier $e$ par $\\sqrt[3]{1{,}25} \\approx 1{,}08$ : $e \\ge 43{,}2\\ \\mathrm{mm}$. On prend une épaisseur courante au-dessus, par exemple $45\\ \\mathrm{mm}$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Pourquoi les poutrelles métalliques ont-elles une section en forme de I ?",
+        "solution": "En flexion, la contrainte est maximale loin de l'axe et nulle au milieu de la hauteur. La matière est donc plus utile en haut et en bas. La forme en I y met les semelles. À masse égale, le moment quadratique est bien plus grand que celui d'un rectangle plein."
+      },
+      {
+        "prompt": "Où la contrainte serait-elle maximale si la personne s'avançait vers $A$ ?",
+        "solution": "Sous la personne, car le moment fléchissant est toujours maximal au point où la force s'applique. Si elle est à la distance $c$ de $A$, il vaut $F\\frac{c(L - c)}{L}$. Cette valeur est la plus grande pour $c = \\frac{L}{2}$ : le milieu est bien le cas le plus défavorable."
+      }
+    ]
+  },
+  {
+    "id": "sii-echelle",
+    "chapterId": "03-statique-dynamique-pfd",
+    "part": "mecanique",
+    "title": "Une échelle contre un mur",
+    "context": "Une échelle de longueur $L = 4{,}0\\ \\mathrm{m}$ est appuyée en $A$ sur le sol et en $B$ contre un mur vertical. Elle fait un angle $\\alpha$ avec le sol. Une personne de poids $P = 800\\ \\mathrm{N}$ est à la distance $d$ de $A$, mesurée le long de l'échelle. Le poids de l'échelle est négligé. Le contact avec le mur est sans frottement. Avec le sol, le coefficient de frottement est $\\mu = 0{,}40$.",
+    "image": {
+      "src": "/images/kholles/si-echelle.svg",
+      "alt": "L'échelle posée en A sur le sol et en B contre le mur, avec un angle alpha au sol. Le poids P s'applique à la distance d de A.",
+      "width": 289,
+      "height": 307
+    },
+    "questions": [
+      {
+        "prompt": "On isole l'échelle avec la personne. Faire le bilan des actions mécaniques extérieures et compter les inconnues.",
+        "solution": "- En $A$, l'action du sol : une composante normale $N_A$, vers le haut, et une composante tangentielle $T_A$, dirigée vers le mur pour empêcher le pied de glisser.\n- En $B$, l'action du mur : seulement une composante normale $N_B$, horizontale, car il n'y a pas de frottement.\n- Le poids $P$ de la personne, vertical.\nIl y a trois inconnues, et trois équations de statique dans le plan : on peut résoudre."
+      },
+      {
+        "prompt": "Exprimer $N_A$, $T_A$ et $N_B$ en fonction de $P$, $d$, $L$ et $\\alpha$.",
+        "hint": "Écrire le théorème du moment au point $A$ : deux inconnues disparaissent.",
+        "solution": "Résultante verticale : $N_A = P$. Résultante horizontale : $T_A = N_B$.\nMoment en $A$ : le bras de levier de $P$ est $d\\cos\\alpha$ et celui de $N_B$ est $L\\sin\\alpha$. Donc $N_BL\\sin\\alpha = Pd\\cos\\alpha$ et $$T_A = N_B = P\\,\\frac{d}{L}\\,\\frac{1}{\\tan\\alpha}$$"
+      },
+      {
+        "prompt": "À quelle condition l'échelle ne glisse-t-elle pas ?",
+        "solution": "Loi de Coulomb : il n'y a pas de glissement si $T_A \\le \\mu N_A$. Le poids se simplifie : $$\\frac{d}{L\\tan\\alpha} \\le \\mu$$ La condition ne dépend pas du poids de la personne. Elle dépend de sa position et de l'angle."
+      },
+      {
+        "prompt": "Pour $\\alpha = 60°$, jusqu'où la personne peut-elle monter ? On donne $\\tan 60° \\approx 1{,}73$.",
+        "solution": "$d \\le \\mu L\\tan\\alpha = 0{,}40 \\times 4{,}0 \\times 1{,}73 \\approx 2{,}8\\ \\mathrm{m}$. Au-delà, le pied glisse. L'échelle peut donc sembler stable quand on commence à monter, puis glisser plus haut."
+      },
+      {
+        "prompt": "Quel angle faut-il choisir pour pouvoir monter jusqu'en haut ? Comparer aux $75°$ recommandés. On donne $\\tan 68° \\approx 2{,}5$ et $\\tan 75° \\approx 3{,}7$.",
+        "solution": "Pour $d = L$, il faut $\\tan\\alpha \\ge \\frac{1}{\\mu} = 2{,}5$, soit $\\alpha \\ge 68°$. À $75°$, il suffit que $\\mu \\ge \\frac{1}{3{,}7} \\approx 0{,}27$ : l'échelle tient même sur un sol un peu plus glissant. C'est une marge de sécurité."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Énoncer les lois de Coulomb pour le frottement.",
+        "solution": "**Sans glissement**, la composante tangentielle vérifie $T \\le \\mu N$ : elle prend la valeur nécessaire à l'équilibre. **Avec glissement**, $T = \\mu N$, et elle s'oppose à la vitesse de glissement. L'action de contact reste donc dans un cône de demi-angle $\\varphi$, avec $\\tan\\varphi = \\mu$."
+      },
+      {
+        "prompt": "Si le mur frottait aussi, pourrait-on calculer toutes les actions ?",
+        "solution": "Non. Il y aurait une quatrième inconnue, $T_B$, pour trois équations : le système serait hyperstatique d'ordre $1$. On ne pourrait conclure qu'à la limite du glissement, où $T_A = \\mu N_A$ et $T_B = \\mu' N_B$ donnent deux équations de plus. Négliger ce frottement va dans le sens de la sécurité."
+      }
+    ]
   },
   {
     "id": "sii-hacheur",
     "chapterId": "04-convertisseurs-machines",
     "part": "electrique",
     "title": "Hacheur et moteur à courant continu",
-    "context": "Un hacheur série alimenté sous $V = 48\\ \\mathrm{V}$ commande un moteur à courant continu : résistance $R = 1{,}0\\ \\Omega$, constante $k = 0{,}10\\ \\mathrm{V \\cdot s \\cdot rad^{-1}}$. Le rapport cyclique vaut $\\alpha = 0{,}50$ et le courant moyen $I = 4{,}0\\ \\mathrm{A}$.",
+    "context": "Un hacheur série, alimenté par une batterie de tension $V = 48\\ \\mathrm{V}$, commande un moteur à courant continu. Résistance de l'induit : $R = 1{,}0\\ \\Omega$. Inductance : $L = 3{,}0\\ \\mathrm{mH}$. Constante de f.é.m. et de couple : $k = 0{,}10\\ \\mathrm{V \\cdot s \\cdot rad^{-1}}$. Le hacheur fonctionne à $f = 10\\ \\mathrm{kHz}$ avec un rapport cyclique $\\alpha = 0{,}50$. Le courant moyen vaut $I = 4{,}0\\ \\mathrm{A}$ et ne s'annule jamais.",
     "questions": [
       {
-        "prompt": "Calculer la tension moyenne, la force électromotrice et la vitesse.",
-        "solution": "$\\langle u \\rangle = \\alpha V = 24\\ \\mathrm{V}$. $E = \\langle u \\rangle - RI = 20\\ \\mathrm{V}$, car la tension moyenne d'une bobine est nulle en régime permanent. $\\Omega = \\frac{E}{k} = 200\\ \\mathrm{rad \\cdot s^{-1}}$, soit environ $1910\\ \\mathrm{tr \\cdot min^{-1}}$."
+        "prompt": "Tracer la tension $u(t)$ aux bornes du moteur et l'allure du courant $i(t)$. Calculer la tension moyenne.",
+        "hint": "Chercher quel composant conduit pendant $\\alpha T$, puis pendant le reste de la période.",
+        "solution": "Pendant $\\alpha T$, le transistor conduit : $u = V = 48\\ \\mathrm{V}$ et le courant monte. Pendant le reste de la période, la diode de roue libre conduit : $u = 0$ et le courant descend. La valeur moyenne de $u$ est $\\langle u\\rangle = \\alpha V = 24\\ \\mathrm{V}$.",
+        "figure": {
+          "src": "/images/kholles/si-hacheur.svg",
+          "alt": "La tension vaut 48 V pendant 50 microsecondes, puis 0 V pendant 50 microsecondes. Le courant monte et descend en ligne droite entre 3,8 et 4,2 A.",
+          "width": 601,
+          "height": 312
+        }
       },
       {
-        "prompt": "Calculer le couple électromagnétique et le rendement, en ne comptant que les pertes Joule.",
-        "solution": "$C = kI = 0{,}40\\ \\mathrm{N \\cdot m}$. Puissance utile : $EI = 80\\ \\mathrm{W}$. Puissance reçue : $24 \\times 4{,}0 = 96\\ \\mathrm{W}$. Rendement : $\\frac{80}{96} \\approx 83\\,\\%$."
+        "prompt": "Calculer la force électromotrice du moteur et sa vitesse.",
+        "solution": "$u = Ri + L\\frac{\\mathrm{d}i}{\\mathrm{d}t} + E$. En régime permanent, la tension moyenne aux bornes de l'inductance est nulle : $E = \\langle u\\rangle - RI = 24 - 4{,}0 = 20\\ \\mathrm{V}$.\n$\\Omega = \\frac{E}{k} = 200\\ \\mathrm{rad \\cdot s^{-1}}$, soit environ $1\\,910\\ \\mathrm{tr \\cdot min^{-1}}$."
       },
       {
-        "prompt": "L'ondulation du courant vaut $\\Delta i = \\frac{\\alpha(1 - \\alpha)V}{Lf}$. La calculer pour $L = 3{,}0\\ \\mathrm{mH}$ et $f = 10\\ \\mathrm{kHz}$. Pourquoi ajoute-t-on une diode de roue libre ?",
-        "hint": "$Lf = 30\\ \\mathrm{\\Omega}$.",
-        "solution": "$\\Delta i = \\frac{0{,}25 \\times 48}{3{,}0 \\times 10^{-3} \\times 10^4} = 0{,}40\\ \\mathrm{A}$. Quand le transistor est ouvert, la diode laisse passer le courant de la bobine, qui ne peut pas s'annuler d'un coup."
+        "prompt": "Calculer le couple électromagnétique et le rendement, en ne comptant que les pertes par effet Joule.",
+        "solution": "$C = kI = 0{,}40\\ \\mathrm{N \\cdot m}$. Puissance électromagnétique : $EI = 80\\ \\mathrm{W}$. Puissance reçue : $\\langle u\\rangle I = 96\\ \\mathrm{W}$. Les pertes Joule valent $RI^2 = 16\\ \\mathrm{W}$. Le rendement est $\\frac{80}{96} \\approx 83\\,\\%$."
+      },
+      {
+        "prompt": "Établir l'expression de l'ondulation du courant $\\Delta i$, en négligeant les variations de $Ri$. La calculer.",
+        "hint": "Pendant $\\alpha T$, la tension aux bornes de l'inductance est constante : le courant est une droite.",
+        "solution": "D'après la question 2, $RI + E = \\alpha V$. Pendant $\\alpha T$, $u = V$ et la tension aux bornes de l'inductance vaut $V - RI - E = (1 - \\alpha)V$. Le courant monte donc en ligne droite, de $$\\Delta i = \\frac{(1 - \\alpha)V}{L} \\times \\alpha T = \\frac{\\alpha(1 - \\alpha)V}{Lf} = \\frac{0{,}25 \\times 48}{3{,}0 \\times 10^{-3} \\times 10^4} = 0{,}40\\ \\mathrm{A}$$ C'est $10\\,\\%$ du courant moyen. Pour la réduire, on augmente la fréquence ou l'inductance."
+      },
+      {
+        "prompt": "Le couple résistant double. Que deviennent le courant et la vitesse, si $\\alpha$ ne change pas ? Quel rapport cyclique redonne la vitesse de départ ?",
+        "solution": "En régime permanent, le couple moteur double aussi : $I = 8{,}0\\ \\mathrm{A}$. Alors $E = 24 - 8{,}0 = 16\\ \\mathrm{V}$ et $\\Omega = 160\\ \\mathrm{rad \\cdot s^{-1}}$ : la vitesse baisse de $20\\,\\%$.\nPour retrouver $E = 20\\ \\mathrm{V}$, il faut $\\langle u\\rangle = 28\\ \\mathrm{V}$, donc $\\alpha = \\frac{28}{48} \\approx 0{,}58$. C'est ce que fait un asservissement de vitesse."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "À quoi sert la diode de roue libre ?",
+        "solution": "Le courant dans une inductance ne peut pas s'annuler d'un coup. Quand le transistor s'ouvre, la diode offre un chemin au courant. Sans elle, une forte surtension détruirait le transistor."
+      },
+      {
+        "prompt": "Avec ce hacheur, le moteur peut-il freiner en renvoyant de l'énergie à la batterie ?",
+        "solution": "Non. Le transistor et la diode ne laissent passer le courant que dans un sens : la puissance va toujours de la batterie vers le moteur. Il faut un hacheur réversible en courant, avec deux transistors et deux diodes. Le courant s'inverse, le couple aussi, et le moteur devient générateur."
+      }
+    ]
   },
   {
     "id": "sii-asynchrone",
     "chapterId": "04-convertisseurs-machines",
     "part": "electrique",
     "title": "Un moteur asynchrone",
-    "context": "Un moteur asynchrone triphasé $400\\ \\mathrm{V}$ entre phases, $50\\ \\mathrm{Hz}$, absorbe $I = 10\\ \\mathrm{A}$ en ligne avec $\\cos\\varphi = 0{,}85$. Il tourne à $1450\\ \\mathrm{tr \\cdot min^{-1}}$ avec un rendement de $90\\,\\%$.",
+    "context": "Un moteur asynchrone triphasé est alimenté par le réseau $400\\ \\mathrm{V}$ entre phases, $50\\ \\mathrm{Hz}$. En charge nominale, il absorbe un courant de ligne $I = 10\\ \\mathrm{A}$ avec $\\cos\\varphi = 0{,}85$. Il tourne à $1450\\ \\mathrm{tr \\cdot min^{-1}}$ avec un rendement de $90\\,\\%$. On donne $\\sqrt{3} \\approx 1{,}73$.",
     "questions": [
       {
-        "prompt": "Donner le nombre de paires de pôles et le glissement.",
-        "hint": "$n_s = \\frac{60f}{p}$.",
-        "solution": "La vitesse de synchronisme juste au-dessus de $1450$ est $1500\\ \\mathrm{tr \\cdot min^{-1}}$ : $p = \\frac{60 \\times 50}{1500} = 2$ paires de pôles. Glissement : $g = \\frac{1500 - 1450}{1500} \\approx 3{,}3\\,\\%$."
+        "prompt": "Déterminer le nombre de paires de pôles et le glissement.",
+        "hint": "La vitesse de synchronisme est juste au-dessus de la vitesse du rotor.",
+        "solution": "La vitesse de synchronisme est $n_s = \\frac{60f}{p} = \\frac{3000}{p}$, en $\\mathrm{tr \\cdot min^{-1}}$ : $3000$, $1500$, $1000$… Le moteur tourne un peu moins vite que le champ : $n_s = 1500\\ \\mathrm{tr \\cdot min^{-1}}$ et $p = 2$. Le glissement est $g = \\frac{1500 - 1450}{1500} \\approx 3{,}3\\,\\%$."
       },
       {
-        "prompt": "Calculer la puissance absorbée et la puissance utile. On donne $\\sqrt{3} \\approx 1{,}73$.",
+        "prompt": "Calculer la puissance absorbée et la puissance utile.",
         "solution": "$P_a = \\sqrt{3}\\,UI\\cos\\varphi = 1{,}73 \\times 400 \\times 10 \\times 0{,}85 \\approx 5{,}9\\ \\mathrm{kW}$. $P_u = 0{,}90 \\times 5{,}9 \\approx 5{,}3\\ \\mathrm{kW}$."
       },
       {
-        "prompt": "Calculer le couple utile, puis citer deux façons de faire varier la vitesse.",
-        "solution": "$\\Omega = \\frac{2\\pi \\times 1450}{60} \\approx 152\\ \\mathrm{rad \\cdot s^{-1}}$, donc $C_u = \\frac{5300}{152} \\approx 35\\ \\mathrm{N \\cdot m}$. On fait varier la vitesse avec un onduleur, qui change la fréquence en gardant $\\frac{V}{f}$ constant, ou en choisissant un moteur avec un autre nombre de pôles."
+        "prompt": "Calculer le couple utile.",
+        "solution": "$\\Omega = \\frac{2\\pi \\times 1450}{60} \\approx 152\\ \\mathrm{rad \\cdot s^{-1}}$, donc $C_u = \\frac{P_u}{\\Omega} = \\frac{5300}{152} \\approx 35\\ \\mathrm{N \\cdot m}$."
+      },
+      {
+        "prompt": "Un variateur alimente maintenant le moteur à $25\\ \\mathrm{Hz}$, en gardant $\\frac{V}{f}$ constant. Le couple résistant ne change pas. À quelle vitesse le moteur tourne-t-il ?",
+        "hint": "Avec $\\frac{V}{f}$ constant, comment se déplace la caractéristique du couple en fonction de la vitesse ?",
+        "solution": "Avec $\\frac{V}{f}$ constant, le flux ne change pas, et la caractéristique de couple se décale en restant parallèle à elle-même. Pour le même couple, l'écart entre la vitesse du champ et celle du rotor reste donc $50\\ \\mathrm{tr \\cdot min^{-1}}$. Or $n_s = \\frac{60 \\times 25}{2} = 750\\ \\mathrm{tr \\cdot min^{-1}}$ : le moteur tourne à $700\\ \\mathrm{tr \\cdot min^{-1}}$."
+      },
+      {
+        "prompt": "Quels sont les éléments d'un variateur, du réseau au moteur ?",
+        "solution": "Un redresseur transforme la tension alternative du réseau en tension continue. Un condensateur la filtre et sert de réserve d'énergie : c'est le bus continu. Un onduleur fabrique ensuite trois tensions alternatives, de fréquence et d'amplitude réglables, par modulation de largeur d'impulsion.",
+        "figure": {
+          "src": "/images/kholles/si-variateur.svg",
+          "alt": "Du réseau au moteur : redresseur, condensateur du bus continu, onduleur, puis moteur triphasé.",
+          "width": 562,
+          "height": 108
+        }
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Pourquoi le rotor ne peut-il pas tourner à la vitesse de synchronisme ?",
+        "solution": "À cette vitesse, le rotor verrait un champ magnétique fixe : le flux dans ses conducteurs serait constant. Il n'y aurait pas de courant induit, donc pas de force de Laplace et pas de couple. Le moteur a besoin d'un glissement pour fournir un couple."
+      },
+      {
+        "prompt": "La plaque du moteur porte l'indication $230\\ \\mathrm{V} / 400\\ \\mathrm{V}$. Quel couplage faut-il choisir sur ce réseau ?",
+        "solution": "La plus petite tension, $230\\ \\mathrm{V}$, est celle que supporte un enroulement. Sur un réseau de $400\\ \\mathrm{V}$ entre phases, il faut que chaque enroulement reçoive $\\frac{400}{\\sqrt{3}} \\approx 230\\ \\mathrm{V}$ : on choisit le couplage en étoile."
+      }
+    ]
+  },
+  {
+    "id": "sii-soudures",
+    "chapterId": "05-ingenierie-systeme-conception-exp",
+    "part": "electrique",
+    "title": "Contrôler des soudures par apprentissage",
+    "context": "Une usine contrôle ses soudures avec une caméra et un programme d'apprentissage supervisé. Pour chaque soudure, le programme répond « bonne » ou « mauvaise ». On le teste sur $1\\,000$ soudures déjà vérifiées par un expert. En lignes, on lit la vérité ; en colonnes, la réponse du programme : $$\\begin{array}{l|cc} & \\text{mauvaise} & \\text{bonne} \\\\ \\hline \\text{mauvaise} & 92 & 8 \\\\ \\text{bonne} & 45 & 855 \\end{array}$$",
+    "questions": [
+      {
+        "prompt": "Expliquer les étapes de la mise au point d'un tel programme. Pourquoi sépare-t-on les données en deux ?",
+        "solution": "On rassemble des images déjà classées par un expert : ce sont des données étiquetées. On en garde une partie pour l'entraînement : le programme règle son modèle pour retrouver les bonnes réponses. L'autre partie sert au test. Le modèle ne l'a jamais vue : on mesure ainsi son erreur sur de nouveaux cas, comme dans l'usine."
+      },
+      {
+        "prompt": "Comment appelle-t-on ce tableau ? Calculer l'exactitude du programme. Que donnerait un programme qui répond toujours « bonne » ?",
+        "hint": "L'exactitude est la part des réponses justes.",
+        "solution": "C'est une matrice de confusion. L'exactitude est la part des réponses justes : $\\frac{92 + 855}{1000} = 94{,}7\\,\\%$.\nUn programme qui répond toujours « bonne » aurait raison sur les $900$ bonnes soudures : $90\\,\\%$ d'exactitude, sans trouver un seul défaut. Quand une catégorie est rare, l'exactitude seule est trompeuse."
+      },
+      {
+        "prompt": "Quelle part des mauvaises soudures le programme trouve-t-il ? Quand il répond « mauvaise », dans quelle proportion a-t-il raison ?",
+        "solution": "Il trouve $\\frac{92}{92 + 8} = 92\\,\\%$ des mauvaises soudures. Il répond « mauvaise » $92 + 45 = 137$ fois, et il a raison dans $\\frac{92}{137} \\approx 67\\,\\%$ des cas. Une alarme sur trois est fausse."
+      },
+      {
+        "prompt": "Une mauvaise soudure non détectée coûte $200$ €, et une bonne soudure recontrôlée pour rien, $5$ €. On peut rendre le programme plus sévère : il ne manque plus que $3$ défauts, mais signale à tort $120$ bonnes soudures. Quel réglage faut-il choisir ?",
+        "hint": "Calculer le coût total des erreurs dans les deux cas.",
+        "solution": "Réglage actuel : $8 \\times 200 + 45 \\times 5 = 1\\,825$ € pour $1\\,000$ soudures. Réglage sévère : $3 \\times 200 + 120 \\times 5 = 1\\,200$ €.\nLe réglage sévère est meilleur, alors que son exactitude est plus basse : $\\frac{1000 - 123}{1000} = 87{,}7\\,\\%$. Un faux négatif est ici bien plus grave qu'un faux positif."
+      },
+      {
+        "prompt": "Un autre modèle a $99{,}9\\,\\%$ d'exactitude sur les images d'entraînement et $85\\,\\%$ sur les images de test. Que s'est-il passé ? Que peut-on faire ?",
+        "solution": "C'est un surapprentissage : le modèle a appris par cœur les exemples, avec leurs détails sans importance, et il se trompe sur les nouveaux. On peut choisir un modèle plus simple, ou rassembler plus d'images et plus variées (éclairages, angles, types de défauts)."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Expliquer la méthode des $k$ plus proches voisins.",
+        "solution": "Chaque exemple connu est un point, dont les coordonnées sont des grandeurs mesurées, par exemple la largeur et la brillance de la soudure. Pour classer un nouveau cas, on cherche les $k$ exemples les plus proches et on prend la catégorie majoritaire. Il faut d'abord mettre les grandeurs à la même échelle. Sinon, celle qui a les plus grands nombres décide seule."
+      },
+      {
+        "prompt": "Est-ce une classification ou une régression ? Donner un exemple de l'autre cas dans la même usine.",
+        "solution": "C'est une classification : la réponse est une catégorie. Une régression donne un nombre. Par exemple, prévoir la résistance d'une soudure en newtons à partir du courant, de la durée et de l'effort de serrage."
+      }
+    ]
+  },
+  {
+    "id": "sii-tondeuse",
+    "chapterId": "05-ingenierie-systeme-conception-exp",
+    "part": "mecanique",
+    "title": "Un robot tondeuse",
+    "context": "Un robot tondeuse de masse $12\\ \\mathrm{kg}$ se déplace à $0{,}50\\ \\mathrm{m \\cdot s^{-1}}$ sur deux roues motrices de rayon $100\\ \\mathrm{mm}$, chacune avec son moteur et son réducteur de rendement $0{,}80$. Les moteurs tournent à $2400\\ \\mathrm{tr \\cdot min^{-1}}$, soit $250\\ \\mathrm{rad \\cdot s^{-1}}$. La résistance au roulement vaut $10\\ \\mathrm{N}$ au total. Le cahier des charges demande de monter une pente de $35\\,\\%$ et de tondre au moins $250\\ \\mathrm{m^2}$ par charge de batterie. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "questions": [
+      {
+        "prompt": "Décrire la chaîne de puissance du déplacement, de la batterie au sol. Citer deux capteurs utiles de la chaîne d'information.",
+        "solution": "Batterie (alimenter) → hacheur (moduler) → moteur à courant continu (convertir) → réducteur et roue (transmettre).\nCapteurs possibles : un capteur du champ créé par le câble qui entoure le jardin, un capteur de choc ou à ultrasons pour les obstacles, un codeur sur chaque moteur pour la vitesse, un capteur de soulèvement pour arrêter la lame.",
+        "figure": {
+          "src": "/images/kholles/si-tondeuse.svg",
+          "alt": "Chaîne de puissance : batterie, hacheur, moteur, réducteur et roue. Le microcontrôleur, relié aux capteurs, commande le hacheur.",
+          "width": 592,
+          "height": 136
+        }
+      },
+      {
+        "prompt": "Calculer l'effort de traction dans une pente de $35\\,\\%$ à vitesse constante, puis le couple sur chaque roue. On donne $\\sin(\\arctan 0{,}35) \\approx 0{,}33$.",
+        "hint": "Une pente de $35\\,\\%$ veut dire que la tangente de l'angle vaut $0{,}35$.",
+        "solution": "Théorème de la résultante, le long de la pente : $F = mg\\sin\\beta + 10 = 12 \\times 10 \\times 0{,}33 + 10 \\approx 50\\ \\mathrm{N}$. Chaque roue fournit $25\\ \\mathrm{N}$, donc un couple $25 \\times 0{,}10 = 2{,}5\\ \\mathrm{N \\cdot m}$."
+      },
+      {
+        "prompt": "Calculer le rapport de réduction nécessaire, puis le couple d'un moteur dans cette pente.",
+        "solution": "La roue tourne à $\\frac{0{,}50}{0{,}10} = 5{,}0\\ \\mathrm{rad \\cdot s^{-1}}$. Le rapport est $\\frac{5{,}0}{250} = \\frac{1}{50}$.\nAvec le rendement : $C_m = \\frac{2{,}5}{50 \\times 0{,}80} \\approx 0{,}063\\ \\mathrm{N \\cdot m}$. Un moteur fournit alors $0{,}063 \\times 250 \\approx 16\\ \\mathrm{W}$."
+      },
+      {
+        "prompt": "La batterie a une tension de $18\\ \\mathrm{V}$ et une capacité de $5{,}0\\ \\mathrm{Ah}$, dont on utilise $80\\,\\%$. La consommation moyenne, lame comprise, est de $60\\ \\mathrm{W}$. Calculer l'autonomie. La lame coupe une bande de $20\\ \\mathrm{cm}$ : quelle surface peut-on espérer tondre par charge ?",
+        "solution": "Énergie utilisable : $18 \\times 5{,}0 \\times 0{,}80 = 72\\ \\mathrm{Wh}$. Autonomie : $\\frac{72}{60} = 1{,}2\\ \\mathrm{h}$, soit $4\\,320\\ \\mathrm{s}$.\nSurface par seconde : $0{,}20 \\times 0{,}50 = 0{,}10\\ \\mathrm{m^2}$. Au total, environ $430\\ \\mathrm{m^2}$."
+      },
+      {
+        "prompt": "Un essai donne $260\\ \\mathrm{m^2}$ tondus par charge. Comparer les valeurs attendue, calculée et mesurée, puis expliquer l'écart.",
+        "hint": "Il y a trois valeurs à comparer deux à deux.",
+        "solution": "**Calcul et mesure.** L'écart relatif est $\\frac{430 - 260}{260} \\approx 65\\,\\%$ : c'est beaucoup trop. Le modèle suppose que les bandes ne se recouvrent jamais. En réalité, le robot repasse sur des zones déjà tondues, ralentit et tourne aux bords, et consomme plus dans l'herbe haute. On peut corriger le modèle avec un coefficient de recouvrement d'environ $0{,}6$.\n**Mesure et cahier des charges.** $260 \\ge 250$ : l'exigence est respectée, mais avec seulement $4\\,\\%$ de marge.\n**Calcul et cahier des charges.** Avec le calcul seul, on aurait cru avoir une grande marge ($430$ pour $250$). C'est pour cela que l'on fait des essais."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Quel diagramme SysML décrit les exigences ? Et lequel décrit les constituants ?",
+        "solution": "Le diagramme des exigences décrit ce que le système doit faire, avec des critères et des niveaux. Le diagramme de définition de blocs décrit les constituants et leur organisation. Le diagramme de blocs internes montre les échanges d'énergie, d'information et de matière entre eux."
+      },
+      {
+        "prompt": "Sur le plat, quelle puissance mécanique faut-il pour avancer ? Où va l'essentiel de l'énergie de la batterie ?",
+        "solution": "Sur le plat, $10 \\times 0{,}50 = 5\\ \\mathrm{W}$ seulement aux roues. Le reste des $60\\ \\mathrm{W}$ va à la lame, à l'électronique et aux pertes, et la lame en prend sans doute la plus grande part. Pour augmenter l'autonomie, il faut d'abord travailler sur la lame et son moteur."
+      }
+    ]
   },
   {
     "id": "sii-vote",
     "chapterId": "06-logique-etats-chronogrammes",
     "part": "electrique",
     "title": "Un vote entre trois capteurs",
-    "context": "Une sécurité utilise trois capteurs $a$, $b$, $c$. L'alarme $S$ vaut $1$ si au moins deux capteurs valent $1$.",
+    "context": "Une machine s'arrête en urgence quand une température devient trop élevée. Elle est surveillée par trois capteurs $a$, $b$ et $c$, qui valent $1$ en cas de surchauffe. La sortie $S$ commande l'arrêt : elle vaut $1$ si au moins deux capteurs valent $1$.",
     "questions": [
       {
-        "prompt": "Dresser la table de vérité et écrire $S$ sous forme d'une somme de produits.",
-        "solution": "$S = 1$ pour $abc = 011, 101, 110, 111$. Donc $S = \\overline{a}bc + a\\overline{b}c + ab\\overline{c} + abc$."
+        "prompt": "Dresser la table de vérité et écrire $S$ comme une somme de produits.",
+        "solution": "$S = 1$ pour quatre lignes : $abc = 011$, $101$, $110$ et $111$. Donc $S = \\overline{a}bc + a\\overline{b}c + ab\\overline{c} + abc$."
       },
       {
-        "prompt": "Simplifier $S$.",
+        "prompt": "Simplifier $S$ par le calcul.",
         "hint": "$abc = abc + abc + abc$.",
-        "solution": "On ajoute deux fois $abc$, ce qui ne change rien : $S = bc(\\overline{a} + a) + ac(\\overline{b} + b) + ab(\\overline{c} + c) = ab + bc + ac$."
+        "solution": "On peut répéter le terme $abc$ sans changer la somme : $$S = (\\overline{a}bc + abc) + (a\\overline{b}c + abc) + (ab\\overline{c} + abc) = bc + ac + ab$$ car $\\overline{a} + a = 1$."
       },
       {
-        "prompt": "Quel est l'intérêt de trois capteurs plutôt qu'un seul ?",
-        "solution": "Un capteur en panne ne déclenche pas de fausse alarme et n'empêche pas une vraie alarme : les deux autres décident. C'est une redondance."
+        "prompt": "Réaliser $S$ uniquement avec des portes NON-ET à deux ou trois entrées. Combien en faut-il ?",
+        "hint": "Nier deux fois l'expression, puis utiliser le théorème de De Morgan.",
+        "solution": "On utilise une double négation, puis le théorème de De Morgan : $$S = \\overline{\\overline{ab + bc + ac}} = \\overline{\\overline{ab} \\cdot \\overline{bc} \\cdot \\overline{ac}}$$ Il faut quatre portes : trois NON-ET à deux entrées, puis une NON-ET à trois entrées.",
+        "figure": {
+          "src": "/images/kholles/si-nand.svg",
+          "alt": "Logigramme : trois portes NON-ET reçoivent a et b, b et c, a et c. Leurs sorties entrent dans une quatrième porte NON-ET, qui donne S.",
+          "width": 468,
+          "height": 255
+        }
+      },
+      {
+        "prompt": "On veut aussi un voyant $D$ qui s'allume quand les trois capteurs ne sont pas d'accord. Écrire $D$ et le simplifier.",
+        "solution": "Les capteurs sont d'accord s'ils valent tous $1$ ou tous $0$ : $D = \\overline{abc + \\overline{a}\\,\\overline{b}\\,\\overline{c}}$. Avec De Morgan : $D = (\\overline{a} + \\overline{b} + \\overline{c})(a + b + c)$. En développant, on obtient par exemple $D = a\\overline{b} + b\\overline{c} + c\\overline{a}$."
+      },
+      {
+        "prompt": "Le capteur $a$ tombe en panne et reste bloqué à $1$. Que devient $S$ ? Et s'il reste bloqué à $0$ ?",
+        "solution": "Bloqué à $1$ : $S = b + bc + c = b + c$. Un seul autre capteur suffit pour arrêter la machine : une seconde erreur provoquerait un arrêt inutile.\nBloqué à $0$ : $S = bc$. Il faut que les deux autres soient d'accord.\nDans les deux cas, une vraie surchauffe, vue par $b$ et $c$, arrête la machine. Le système supporte une panne : c'est l'intérêt de la redondance. Le voyant $D$ signale tout de suite un capteur bloqué à $1$. Un capteur bloqué à $0$ ne se voit que pendant une surchauffe : il faut donc tester les capteurs régulièrement."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Énoncer les théorèmes de De Morgan et les vérifier avec une table de vérité.",
+        "solution": "$\\overline{a + b} = \\overline{a} \\cdot \\overline{b}$ et $\\overline{a \\cdot b} = \\overline{a} + \\overline{b}$.\nPour le premier : $\\overline{a + b}$ ne vaut $1$ que si $a = b = 0$. C'est aussi le seul cas où $\\overline{a} \\cdot \\overline{b} = 1$. Pour le second : $\\overline{ab}$ ne vaut $0$ que si $a = b = 1$, comme $\\overline{a} + \\overline{b}$."
+      },
+      {
+        "prompt": "Est-ce un système combinatoire ou séquentiel ?",
+        "solution": "Combinatoire : la sortie ne dépend que des entrées au même instant. Dans un système séquentiel, elle dépend aussi du passé. Ce serait le cas si l'arrêt devait rester actif jusqu'à l'appui sur un bouton de réarmement : il faudrait une mémoire."
+      }
+    ]
+  },
+  {
+    "id": "sii-seche-mains",
+    "chapterId": "06-logique-etats-chronogrammes",
+    "part": "electrique",
+    "title": "Un sèche-mains automatique",
+    "context": "Un sèche-mains a un détecteur : $d = 1$ quand des mains sont devant. La sortie $S$ met en marche la turbine et le chauffage.\n- Dès que des mains sont détectées, l'appareil souffle.\n- Quand on retire les mains, il souffle encore pendant $3\\ \\mathrm{s}$. Si les mains reviennent avant la fin, il continue normalement.\n- Si les mains restent détectées $40\\ \\mathrm{s}$ sans interruption, l'appareil s'arrête par sécurité. Il ne pourra repartir qu'après le retrait des mains.",
+    "questions": [
+      {
+        "prompt": "Tracer le diagramme d'états de l'appareil.",
+        "hint": "Quatre états suffisent. Commencer par écrire la valeur de $S$ dans chacun.",
+        "solution": "Il faut quatre états : **Attente** ($S = 0$), **Soufflage** ($S = 1$), **Prolongation** ($S = 1$) et **Sécurité** ($S = 0$).\n- Attente → Soufflage quand $d = 1$.\n- Soufflage → Prolongation quand $d = 0$ ; Soufflage → Sécurité après $40\\ \\mathrm{s}$.\n- Prolongation → Soufflage quand $d = 1$ ; Prolongation → Attente après $3\\ \\mathrm{s}$.\n- Sécurité → Attente quand $d = 0$.",
+        "figure": {
+          "src": "/images/kholles/si-etats.svg",
+          "alt": "Diagramme d'états : Attente, Soufflage, Prolongation et Sécurité, avec les transitions du corrigé.",
+          "width": 577,
+          "height": 253
+        }
+      },
+      {
+        "prompt": "Les mains sont détectées de $t = 1$ à $4\\ \\mathrm{s}$, de $6$ à $8\\ \\mathrm{s}$, puis de $14$ à $16\\ \\mathrm{s}$. Tracer le chronogramme de $S$.",
+        "solution": "De $1$ à $4\\ \\mathrm{s}$, l'appareil souffle. À $4\\ \\mathrm{s}$, la prolongation commence. Elle durerait jusqu'à $7\\ \\mathrm{s}$, mais les mains reviennent à $6\\ \\mathrm{s}$. Elles partent à $8\\ \\mathrm{s}$ : prolongation jusqu'à $11\\ \\mathrm{s}$. Donc $S = 1$ de $1$ à $11\\ \\mathrm{s}$.\nEnsuite, $S = 1$ de $14$ à $19\\ \\mathrm{s}$.",
+        "figure": {
+          "src": "/images/kholles/si-chrono.svg",
+          "alt": "Chronogramme : S vaut 1 de 1 à 11 secondes, puis de 14 à 19 secondes.",
+          "width": 649,
+          "height": 231
+        }
+      },
+      {
+        "prompt": "Est-ce un système combinatoire ou séquentiel ? Le justifier avec le chronogramme.",
+        "hint": "Chercher deux instants où $d$ a la même valeur mais pas $S$.",
+        "solution": "Séquentiel. Quand $d = 0$, $S$ vaut $1$ à $t = 5\\ \\mathrm{s}$ et $0$ à $t = 12\\ \\mathrm{s}$ : la même entrée donne deux sorties différentes. La sortie dépend de ce qui s'est passé avant. Il faut garder l'état en mémoire : avec quatre états, deux bits suffisent."
+      },
+      {
+        "prompt": "Le détecteur mesure la lumière renvoyée par les mains. Sa tension varie de $\\pm\\,0{,}2\\ \\mathrm{V}$ à cause du bruit. Pourquoi utilise-t-on deux seuils, $3{,}0\\ \\mathrm{V}$ pour passer à $1$ et $2{,}5\\ \\mathrm{V}$ pour revenir à $0$ ?",
+        "solution": "Avec un seul seuil, quand la tension est proche de lui, le bruit ferait changer $d$ plusieurs fois de suite. Avec deux seuils, une fois passé à $1$, il faut une baisse de $0{,}5\\ \\mathrm{V}$ pour revenir à $0$. Le bruit, de $0{,}4\\ \\mathrm{V}$ au total, ne suffit pas. C'est un comparateur à hystérésis."
+      },
+      {
+        "prompt": "La turbine et le chauffage consomment ensemble $1{,}8\\ \\mathrm{kW}$ sous $230\\ \\mathrm{V}$, avec $\\cos\\varphi \\approx 1$. Calculer le courant. La sortie du microcontrôleur fournit $20\\ \\mathrm{mA}$ sous $5\\ \\mathrm{V}$ : que faut-il ajouter ? Quelle énergie consomme un usage de $15\\ \\mathrm{s}$ ?",
+        "solution": "$I = \\frac{1800}{230} \\approx 7{,}8\\ \\mathrm{A}$. Le microcontrôleur ne peut pas alimenter directement la charge : il donne un ordre. Il faut un préactionneur, relais ou triac, qui laisse passer ou non la puissance du réseau selon cet ordre.\nÉnergie : $1800 \\times 15 = 27\\ \\mathrm{kJ}$, soit $\\frac{27\\,000}{3600} = 7{,}5\\ \\mathrm{Wh}$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Où place-t-on ces constituants dans la chaîne d'information et dans la chaîne de puissance ?",
+        "solution": "Chaîne d'information : le détecteur acquiert, le microcontrôleur traite, sa sortie communique l'ordre. Chaîne de puissance : le réseau alimente, le relais module, le moteur de la turbine et la résistance convertissent, la turbine transmet l'énergie à l'air."
+      },
+      {
+        "prompt": "Que se passe-t-il si quelqu'un colle un papier devant le détecteur ?",
+        "solution": "$d$ reste à $1$. Après $40\\ \\mathrm{s}$, l'appareil passe dans l'état Sécurité et s'arrête. Il ne repart pas tant que $d$ n'est pas revenu à $0$, donc tant que le papier est là. Cet état évite de gaspiller l'énergie et de surchauffer."
+      }
+    ]
   },
   {
     "id": "sii-acquisition",
     "chapterId": "07-acquerir-communiquer",
     "part": "electrique",
-    "title": "Une chaîne d'acquisition",
-    "context": "Un capteur de température délivre $10\\ \\mathrm{mV}$ par degré, avec $0\\ \\mathrm{V}$ à $0\\ \\mathrm{°C}$. Il est relié à un convertisseur analogique-numérique $10$ bits, de plage $0$ à $5\\ \\mathrm{V}$.",
+    "title": "Mesurer une température",
+    "context": "Un capteur délivre $10\\ \\mathrm{mV}$ par degré, avec $0\\ \\mathrm{V}$ à $0\\ \\mathrm{°C}$. Il est relié à un convertisseur analogique-numérique (CAN) de $10$ bits, de plage $0$ à $5\\ \\mathrm{V}$. La température va de $0$ à $100\\ \\mathrm{°C}$.",
     "questions": [
       {
-        "prompt": "Calculer le quantum et la plus petite variation de température visible.",
-        "solution": "$q = \\frac{5}{2^{10}} = \\frac{5}{1024} \\approx 4{,}9\\ \\mathrm{mV}$, soit environ $0{,}5\\ \\mathrm{°C}$."
+        "prompt": "Calculer le quantum du convertisseur. Quelle est la plus petite variation de température visible ?",
+        "solution": "$q = \\frac{5}{2^{10}} = \\frac{5}{1024} \\approx 4{,}9\\ \\mathrm{mV}$. Avec $10\\ \\mathrm{mV}$ par degré, cela correspond à $0{,}49\\ \\mathrm{°C}$."
       },
       {
-        "prompt": "Quel nombre obtient-on pour $40\\ \\mathrm{°C}$ ? Quelle partie de la plage est utilisée si la température ne dépasse pas $100\\ \\mathrm{°C}$ ?",
-        "solution": "$40\\ \\mathrm{°C}$ donne $0{,}40\\ \\mathrm{V}$ : $N = \\frac{0{,}40}{5} \\times 1024 \\approx 81{,}9$, donc $N = 81$ (partie entière). À $100\\ \\mathrm{°C}$, la tension est de $1\\ \\mathrm{V}$ : seulement $20\\,\\%$ de la plage. On ajoute un amplificateur de gain $5$ avant le convertisseur."
+        "prompt": "Quel nombre obtient-on pour $40\\ \\mathrm{°C}$ ? L'écrire en binaire.",
+        "solution": "$40\\ \\mathrm{°C}$ donne $0{,}40\\ \\mathrm{V}$ : $\\frac{0{,}40}{5} \\times 1024 \\approx 81{,}9$. On garde la partie entière : $N = 81$. $81 = 64 + 16 + 1$, donc $N = 0001010001$ sur $10$ bits."
       },
       {
-        "prompt": "On veut mesurer un signal qui contient des fréquences jusqu'à $200\\ \\mathrm{Hz}$. Quelle fréquence d'échantillonnage choisir ?",
-        "hint": "Penser au repliement.",
-        "solution": "Condition de Shannon : $f_e > 2f_{max} = 400\\ \\mathrm{Hz}$. En pratique, on prend plutôt $1$ à $2\\ \\mathrm{kHz}$, avec un filtre anti-repliement avant le convertisseur."
+        "prompt": "Quelle partie de la plage du convertisseur est utilisée ? Que peut-on ajouter pour améliorer la mesure ?",
+        "hint": "Calculer la tension maximale du capteur.",
+        "solution": "À $100\\ \\mathrm{°C}$, la tension n'est que de $1\\ \\mathrm{V}$ : on utilise $20\\,\\%$ de la plage. On ajoute avant le convertisseur un amplificateur de gain $5$ : $100\\ \\mathrm{°C}$ donne alors $5\\ \\mathrm{V}$. La plus petite variation visible devient $\\frac{0{,}49}{5} \\approx 0{,}1\\ \\mathrm{°C}$, avec le même convertisseur."
+      },
+      {
+        "prompt": "Un câble long capte une perturbation à $50\\ \\mathrm{Hz}$. On place un filtre passe-bas du premier ordre, de fréquence de coupure $1{,}0\\ \\mathrm{Hz}$. Par combien la perturbation est-elle divisée ? Le signal utile est-il gêné ?",
+        "solution": "$|\\underline{H}| = \\frac{1}{\\sqrt{1 + 50^2}} \\approx \\frac{1}{50}$ : elle est divisée par $50$. La température varie très lentement, bien en dessous de $1\\ \\mathrm{Hz}$ : le signal utile n'est presque pas modifié."
+      },
+      {
+        "prompt": "Avec la même carte, on veut mesurer une vibration qui contient des fréquences jusqu'à $200\\ \\mathrm{Hz}$. Quelle fréquence d'échantillonnage faut-il choisir ? Que change-t-on au filtre ?",
+        "hint": "Penser au théorème de Shannon et au repliement.",
+        "solution": "Condition de Shannon : $f_e > 2f_{\\max} = 400\\ \\mathrm{Hz}$. En pratique, on prend de la marge : $1$ à $2\\ \\mathrm{kHz}$. Le filtre doit laisser passer $200\\ \\mathrm{Hz}$ et couper avant $\\frac{f_e}{2}$ : c'est un filtre anti-repliement. Un premier ordre ne suffit pas : coupé à $350\\ \\mathrm{Hz}$, il ne divise que par $3$ à $1\\ \\mathrm{kHz}$. Il faut un filtre d'ordre plus élevé, ou échantillonner plus vite."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Une sinusoïde de $900\\ \\mathrm{Hz}$ est échantillonnée à $1\\ \\mathrm{kHz}$. Que croit-on voir ?",
+        "solution": "La condition de Shannon n'est pas respectée. Le spectre se replie autour de $\\frac{f_e}{2}$ : on croit voir une sinusoïde de fréquence $1000 - 900 = 100\\ \\mathrm{Hz}$. Une fois le signal échantillonné, on ne peut plus corriger. C'est pour cela que le filtre est placé avant le convertisseur."
+      },
+      {
+        "prompt": "Quelle est la différence entre la résolution et la justesse d'une mesure ?",
+        "solution": "La résolution est la plus petite variation que l'on peut distinguer : ici, elle dépend du quantum. La justesse dit si la valeur est proche de la vraie. Un thermomètre peut afficher les dixièmes de degré et se tromper de $2\\ \\mathrm{°C}$, parce qu'il est mal étalonné."
+      }
+    ]
+  },
+  {
+    "id": "sii-balance",
+    "chapterId": "07-acquerir-communiquer",
+    "part": "electrique",
+    "title": "Une balance de cuisine",
+    "context": "Une balance mesure des masses de $0$ à $5\\ \\mathrm{kg}$. Son capteur à jauges délivre une tension proportionnelle à la masse, de $10\\ \\mathrm{mV}$ pour $5\\ \\mathrm{kg}$. Cette tension est amplifiée, filtrée, puis convertie en nombre par un CAN de plage $0$ à $5\\ \\mathrm{V}$. On veut afficher la masse au gramme.",
+    "image": {
+      "src": "/images/kholles/si-balance.svg",
+      "alt": "La chaîne de mesure : capteur, amplificateur, filtre, puis convertisseur, qui donne le nombre N.",
+      "width": 592,
+      "height": 82
+    },
+    "questions": [
+      {
+        "prompt": "Quel gain faut-il donner à l'amplificateur ? Quelle tension correspond alors à $1\\ \\mathrm{g}$ ?",
+        "solution": "On veut $5\\ \\mathrm{V}$ pour $5\\ \\mathrm{kg}$ : le gain est $\\frac{5}{10 \\times 10^{-3}} = 500$. Après l'amplificateur, $1\\ \\mathrm{kg}$ correspond à $1\\ \\mathrm{V}$, donc $1\\ \\mathrm{g}$ à $1\\ \\mathrm{mV}$."
+      },
+      {
+        "prompt": "Combien de bits le convertisseur doit-il avoir au minimum ? Que donnerait un convertisseur de $10$ bits ?",
+        "hint": "Écrire que le quantum doit être plus petit que la tension qui correspond à $1\\ \\mathrm{g}$.",
+        "solution": "Le quantum doit être inférieur ou égal à $1\\ \\mathrm{mV}$ : $2^n \\ge 5000$. $2^{12} = 4096$ ne suffit pas, $2^{13} = 8192$ convient : il faut $13$ bits. Avec $10$ bits, le quantum serait $\\frac{5}{1024} \\approx 4{,}9\\ \\mathrm{mV}$ : la balance ne verrait que des pas de $5\\ \\mathrm{g}$ environ."
+      },
+      {
+        "prompt": "Avec le convertisseur de $13$ bits, on lit $N = 2000$. Quelle est la masse ? Écrire $N$ en hexadécimal.",
+        "solution": "$q = \\frac{5}{8192} \\approx 0{,}61\\ \\mathrm{mV}$. La tension est $2000 \\times 0{,}61\\ \\mathrm{mV} \\approx 1{,}22\\ \\mathrm{V}$, donc la masse est $1{,}22\\ \\mathrm{kg}$.\n$2000 = 7 \\times 256 + 208$ et $208 = 13 \\times 16 + 0$ : $N = \\mathrm{7D0}$ en hexadécimal."
+      },
+      {
+        "prompt": "Le filtre est un passe-bas du premier ordre de fréquence de coupure $2{,}0\\ \\mathrm{Hz}$. Par combien divise-t-il une perturbation à $50\\ \\mathrm{Hz}$ ? On pose d'un coup $5\\ \\mathrm{kg}$ : au bout de combien de temps l'affichage est-il juste au gramme près ? On donne $\\ln 5000 \\approx 8{,}5$.",
+        "hint": "La constante de temps du filtre est $\\tau = \\frac{1}{2\\pi f_c}$.",
+        "solution": "$|\\underline{H}| = \\frac{1}{\\sqrt{1 + 25^2}} \\approx \\frac{1}{25}$ : la perturbation est divisée par $25$.\nLa constante de temps du filtre est $\\tau = \\frac{1}{2\\pi \\times 2{,}0} \\approx 80\\ \\mathrm{ms}$. L'écart avec la valeur finale est $5000\\,\\mathrm{e}^{-t/\\tau}$, en grammes. Il est inférieur à $1\\ \\mathrm{g}$ si $t \\ge \\tau\\ln 5000 \\approx 0{,}68\\ \\mathrm{s}$. Plus on filtre, plus l'affichage est lent."
+      },
+      {
+        "prompt": "La balance envoie la masse à un téléphone $10$ fois par seconde, par une liaison série à $9600$ bits par seconde. Un message compte $8$ caractères, et chaque caractère est transmis avec $1$ bit de départ, $8$ bits de donnée et $1$ bit d'arrêt. Quelle part du temps la liaison est-elle occupée ?",
+        "solution": "Un message fait $8 \\times 10 = 80$ bits, donc il dure $\\frac{80}{9600} \\approx 8{,}3\\ \\mathrm{ms}$. Dix messages occupent $83\\ \\mathrm{ms}$ par seconde : environ $8\\,\\%$ du temps."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Comment réaliser la fonction « tare », qui remet l'affichage à zéro avec un récipient vide ?",
+        "solution": "Quand on appuie sur le bouton, le programme garde en mémoire le nombre $N_0$ lu avec le récipient vide. Ensuite, il affiche la masse qui correspond à $N - N_0$. Le même calcul supprime aussi le décalage du capteur."
+      },
+      {
+        "prompt": "Il reste un bruit aléatoire de quelques grammes. Comment le réduire par le calcul ?",
+        "solution": "On affiche la moyenne des $n$ dernières mesures. Si le bruit est aléatoire, centré et indépendant d'une mesure à l'autre, l'écart-type de la moyenne est divisé par $\\sqrt{n}$ : avec $16$ mesures, il est divisé par $4$. En contrepartie, l'affichage réagit plus lentement."
+      }
+    ]
   }
 ]
