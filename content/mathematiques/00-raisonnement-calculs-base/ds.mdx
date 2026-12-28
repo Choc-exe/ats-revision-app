@@ -1,58 +1,200 @@
 ---
-title: "Devoir — Raisonnement, sommes et trigonométrie"
-duration: "1h"
-points: 20
+title: "DS n°0 — Raisonner, calculer, démontrer"
+duration: "3h"
+points: 80
+program: "raisonnement, ensembles, inégalités, trigonométrie, sommes et produits. Révisions de terminale : suites, étude de fonctions, exponentielle et logarithme, Python."
 ---
 
-## Partie I — Raisonnement (6 points)
+Le devoir comporte quatre exercices indépendants. La rédaction compte : annonce le raisonnement que tu utilises (récurrence, absurde, contraposée…) et conclus par une phrase.
 
-1. **(2 pts)** Écrire avec des quantificateurs : « la fonction $f$ est majorée sur $\mathbb{R}$ », puis la négation de cette phrase.
-2. **(2 pts)** Montrer par contraposée : si $n^2$ n'est pas divisible par $3$, alors $n$ n'est pas divisible par $3$. La réciproque est-elle vraie ?
-3. **(2 pts)** Montrer par récurrence que, pour tout $n \in \mathbb{N}$, $4^n - 1$ est divisible par $3$.
+## Exercice 1 — Raisonner (20 points)
 
-<DsSolution title="Corrigé de la partie I" points="6 pts">
+1. **(1,5 pt)** Écrire la négation de la proposition « $\forall x \in \mathbb{R},\ \exists n \in \mathbb{N},\ n > x$ ». Laquelle des deux est vraie ? Justifier.
+2. **(2,5 pts)** Soit $n$ un entier naturel. Écrire la contraposée de l'implication « si $n^2$ est un multiple de $3$, alors $n$ est un multiple de $3$ », puis la démontrer.
+3. **(2,5 pts)** En déduire, par l'absurde, que $\sqrt{3}$ est irrationnel.
+4. **(1 pt)** On admet que $\sqrt{6}$ est irrationnel. Montrer que $\sqrt{2} + \sqrt{3}$ est irrationnel.
+5. **(2,5 pts)** Montrer par récurrence que, pour tout entier naturel $n$, le nombre $3^{2n+1} + 2^{n+2}$ est divisible par $7$.
+6. **(2 pts)** Montrer que, pour tout entier $n \ge 4$, $n! \ge 2^n$. Cette inégalité est-elle vraie pour $n = 3$ ?
+7. **(2 pts)** On pose $A = \{x \in \mathbb{R},\ |x - 2| \le 3\}$ et $B = \{x \in \mathbb{R},\ x^2 - 3x - 4 > 0\}$. Écrire $A$, $B$, $A \cap B$, $A \cup B$ et le complémentaire de $B$ dans $\mathbb{R}$ avec des intervalles.
+8. **(2 pts)** On pose $E = \{(x, y) \in \mathbb{R}^2,\ x^2 + xy - 2y^2 = 0\}$ et $F = \{(x, y) \in \mathbb{R}^2,\ x = y \text{ ou } x = -2y\}$. Montrer que $E = F$.
+9. **(1 pt)** « Si la fonction $f + g$ est croissante sur $\mathbb{R}$, alors $f$ et $g$ sont croissantes sur $\mathbb{R}$. » Montrer que cette affirmation est fausse.
+10. **(3 pts)** Soit $f$ une fonction de $\mathbb{R}$ dans $\mathbb{R}$. Montrer qu'il existe une unique fonction paire $p$ et une unique fonction impaire $i$ telles que $f = p + i$. (On pourra supposer que $p$ et $i$ existent, les exprimer à l'aide de $f(x)$ et de $f(-x)$, puis vérifier.) Donner $p$ et $i$ quand $f$ est la fonction exponentielle.
 
-1. $f$ majorée : $\exists M \in \mathbb{R},\ \forall x \in \mathbb{R},\ f(x) \le M$. Négation : $\forall M \in \mathbb{R},\ \exists x \in \mathbb{R},\ f(x) > M$.
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-2. Contraposée : si $n = 3k$, alors $n^2 = 9k^2 = 3(3k^2)$ est divisible par $3$. L'énoncé est donc vrai.
-   Réciproque : si $n$ n'est pas divisible par $3$, alors $n = 3k+1$ ou $n = 3k+2$, et $n^2 = 3(3k^2+2k)+1$ ou $n^2 = 3(3k^2+4k+1)+1$. Le reste vaut $1$ : $n^2$ n'est pas divisible par $3$. La réciproque est vraie aussi.
+1. Négation : « $\exists x \in \mathbb{R},\ \forall n \in \mathbb{N},\ n \le x$ ». C'est la proposition de départ qui est vraie : quel que soit le réel $x$, il y a toujours un entier naturel strictement plus grand que lui.
 
-3. Au rang $0$ : $4^0 - 1 = 0 = 3 \times 0$, vrai. Si $4^n - 1 = 3a$ avec $a$ entier, alors $4^{n+1} - 1 = 4(3a+1) - 1 = 12a + 3 = 3(4a+1)$. La propriété est vraie au rang $n+1$, donc pour tout $n$.
+2. Contraposée : « si $n$ n'est pas un multiple de $3$, alors $n^2$ n'est pas un multiple de $3$ ». Si $n$ n'est pas un multiple de $3$, il s'écrit $3k + 1$ ou $3k + 2$ avec $k \in \mathbb{N}$.
+
+   Premier cas : $n^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$. Second cas : $n^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1$. Dans les deux cas, le reste de la division de $n^2$ par $3$ vaut $1$ : $n^2$ n'est pas un multiple de $3$. La contraposée est vraie, donc l'implication aussi.
+
+3. On suppose que $\sqrt{3} = \dfrac{a}{b}$, fraction irréductible d'entiers strictement positifs. Alors $a^2 = 3b^2$ : $a^2$ est un multiple de $3$, donc $a$ aussi (question 2). On écrit $a = 3c$ : $9c^2 = 3b^2$, donc $b^2 = 3c^2$ et $b$ est aussi un multiple de $3$. La fraction n'est pas irréductible : contradiction. $\sqrt{3}$ est irrationnel.
+
+4. On suppose que $r = \sqrt{2} + \sqrt{3}$ est rationnel. Alors $r^2 = 5 + 2\sqrt{6}$, donc $\sqrt{6} = \dfrac{r^2 - 5}{2}$ est rationnel : contradiction.
+
+5. Initialisation : pour $n = 0$, $3 + 4 = 7$, divisible par $7$.
+
+   Hérédité : on suppose que $3^{2n+1} + 2^{n+2} = 7k$, avec $k$ entier. Alors $3^{2n+3} + 2^{n+3} = 9 \times 3^{2n+1} + 2 \times 2^{n+2} = 7 \times 3^{2n+1} + 2\left(3^{2n+1} + 2^{n+2}\right) = 7\left(3^{2n+1} + 2k\right)$, divisible par $7$.
+
+   Conclusion : par récurrence, la propriété est vraie pour tout $n \in \mathbb{N}$.
+
+6. Initialisation : $4! = 24 \ge 16 = 2^4$. Hérédité : si $n! \ge 2^n$ avec $n \ge 4$, alors $(n+1)! = (n+1)\,n! \ge (n+1)\,2^n \ge 2 \times 2^n = 2^{n+1}$, car $n + 1 \ge 2$. L'inégalité est vraie pour tout $n \ge 4$. Pour $n = 3$ : $3! = 6 < 8$, elle est fausse.
+
+7. $|x - 2| \le 3 \iff -1 \le x \le 5$ : $A = [-1, 5]$. $x^2 - 3x - 4 = (x + 1)(x - 4)$, positif à l'extérieur des racines : $B = {]-\infty, -1[} \cup {]4, +\infty[}$. $A \cap B = {]4, 5]}$, $A \cup B = \mathbb{R}$, et le complémentaire de $B$ est $[-1, 4]$.
+
+8. $F \subset E$ : si $x = y$, $x^2 + xy - 2y^2 = y^2 + y^2 - 2y^2 = 0$ ; si $x = -2y$, $4y^2 - 2y^2 - 2y^2 = 0$. $E \subset F$ : $x^2 + xy - 2y^2 = (x - y)(x + 2y)$ ; si ce produit est nul, $x = y$ ou $x = -2y$. Donc $E = F$.
+
+9. Un contre-exemple suffit : $f(x) = 2x$ et $g(x) = -x$. $f + g : x \mapsto x$ est croissante, mais $g$ est décroissante.
+
+10. **Analyse** (unicité) : si $f = p + i$, alors $f(x) = p(x) + i(x)$ et $f(-x) = p(x) - i(x)$. On additionne et on soustrait : $p(x) = \dfrac{f(x) + f(-x)}{2}$ et $i(x) = \dfrac{f(x) - f(-x)}{2}$. Il n'y a qu'un choix possible.
+
+    **Synthèse** (existence) : ces deux fonctions vérifient bien $p(-x) = p(x)$, $i(-x) = -i(x)$ et $p + i = f$.
+
+    Pour l'exponentielle : $p(x) = \dfrac{\mathrm{e}^x + \mathrm{e}^{-x}}{2}$ et $i(x) = \dfrac{\mathrm{e}^x - \mathrm{e}^{-x}}{2}$.
 
 </DsSolution>
 
-## Partie II — Sommes (7 points)
+## Exercice 2 — Des sommes et des produits (20 points)
 
-1. **(2 pts)** Déterminer $a$ et $b$ tels que, pour tout $k \ge 1$ : $\dfrac{1}{(2k-1)(2k+1)} = \dfrac{a}{2k-1} + \dfrac{b}{2k+1}$.
-2. **(2 pts)** En déduire $S_n = \displaystyle\sum_{k=1}^{n} \frac{1}{4k^2-1}$, puis sa limite.
-3. **(3 pts)** Calculer $T_n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} 2^k$ et $U_n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} (-1)^k$ pour $n \ge 1$.
+Dans cet exercice, $n$ est un entier naturel non nul. On rappelle que $\displaystyle\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$ et $\displaystyle\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$.
 
-<DsSolution title="Corrigé de la partie II" points="7 pts">
+11. **(2 pts)** Montrer par récurrence que $\displaystyle\sum_{k=1}^{n} k^3 = \left(\frac{n(n+1)}{2}\right)^2$.
+12. **(2 pts)** Calculer la somme des carrés des $n$ premiers nombres impairs, $\displaystyle\sum_{k=1}^{n}(2k-1)^2$. Donner le résultat sous forme factorisée et le vérifier pour $n = 3$.
+13. **(2,5 pts)** Montrer que, pour tout entier $k \ge 1$, $\dfrac{1}{k(k+1)(k+2)} = \dfrac{1}{2}\left(\dfrac{1}{k(k+1)} - \dfrac{1}{(k+1)(k+2)}\right)$. En déduire $\displaystyle\sum_{k=1}^{n}\frac{1}{k(k+1)(k+2)}$ et la limite de cette somme quand $n$ tend vers $+\infty$.
+14. **(2 pts)** Pour $n \ge 2$, simplifier le produit $\displaystyle\prod_{k=2}^{n}\left(1 - \frac{1}{k^2}\right) = \left(1 - \frac{1}{4}\right)\left(1 - \frac{1}{9}\right)\cdots\left(1 - \frac{1}{n^2}\right)$.
+15. **(2 pts)** Avec la formule du binôme, calculer $\displaystyle\sum_{k=0}^{n}\binom{n}{k}$ et $\displaystyle\sum_{k=0}^{n}(-1)^k\binom{n}{k}$. En déduire la somme des $\dbinom{n}{k}$ pour $k$ pair.
+16. **(2,5 pts)** Montrer que, pour $1 \le k \le n$, $k\dbinom{n}{k} = n\dbinom{n-1}{k-1}$. En déduire $\displaystyle\sum_{k=0}^{n} k\binom{n}{k}$.
+17. **(2,5 pts)** Calculer la somme double $\displaystyle\sum_{j=1}^{n}\left(\sum_{i=1}^{j}\frac{i}{j}\right)$.
+18. **(2,5 pts)** On pose $S_n = \displaystyle\sum_{k=1}^{n} k\,2^k$. En calculant $2S_n - S_n$, montrer que $S_n = (n - 1)\,2^{n+1} + 2$.
+19. **(2 pts)** Écrire une fonction Python `somme(n)` qui calcule $S_n$ avec une boucle, sans la formule précédente et sans l'opérateur de puissance `**`. Que renvoie `somme(3)` ? Le résultat est-il en accord avec la formule ?
 
-1. En multipliant par $2k-1$ puis en prenant $2k = 1$ : $a = \frac{1}{2}$. De même avec $2k = -1$ : $b = -\frac{1}{2}$.
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-2. $S_n = \frac{1}{2}\sum_{k=1}^{n}\left(\frac{1}{2k-1} - \frac{1}{2k+1}\right)$. La somme est télescopique : $S_n = \frac{1}{2}\left(1 - \frac{1}{2n+1}\right) = \frac{n}{2n+1}$. La limite est $\frac{1}{2}$.
+11. Initialisation : pour $n = 1$, les deux membres valent $1$. Hérédité : si la formule est vraie au rang $n$, alors $\displaystyle\sum_{k=1}^{n+1} k^3 = \frac{n^2(n+1)^2}{4} + (n+1)^3 = \frac{(n+1)^2}{4}\left(n^2 + 4n + 4\right) = \frac{(n+1)^2(n+2)^2}{4}$, la formule au rang $n + 1$. Elle est donc vraie pour tout $n \ge 1$.
 
-3. Binôme de Newton avec $a = 1$ et $b = 2$ : $T_n = (1+2)^n = 3^n$. Avec $b = -1$ : $U_n = (1-1)^n = 0$ pour $n \ge 1$.
+12. $(2k-1)^2 = 4k^2 - 4k + 1$. La somme vaut $\dfrac{4n(n+1)(2n+1)}{6} - \dfrac{4n(n+1)}{2} + n = \dfrac{n}{3}\left[2(n+1)(2n+1) - 6(n+1) + 3\right] = \dfrac{n}{3}\left(4n^2 - 1\right) = \dfrac{n(2n-1)(2n+1)}{3}$. Pour $n = 3$ : $\frac{3 \times 5 \times 7}{3} = 35 = 1 + 9 + 25$.
+
+13. $\dfrac{1}{k(k+1)} - \dfrac{1}{(k+1)(k+2)} = \dfrac{(k+2) - k}{k(k+1)(k+2)} = \dfrac{2}{k(k+1)(k+2)}$, d'où l'égalité. La somme est télescopique : il reste le premier et le dernier terme, $\displaystyle\sum_{k=1}^{n}\frac{1}{k(k+1)(k+2)} = \frac{1}{2}\left(\frac{1}{2} - \frac{1}{(n+1)(n+2)}\right)$. Limite : $\dfrac{1}{4}$.
+
+14. $1 - \dfrac{1}{k^2} = \dfrac{(k-1)(k+1)}{k^2}$. Le produit vaut $\displaystyle\prod_{k=2}^{n}\frac{k-1}{k} \times \prod_{k=2}^{n}\frac{k+1}{k} = \frac{1}{n} \times \frac{n+1}{2} = \frac{n+1}{2n}$ : les deux produits sont télescopiques.
+
+15. $(1 + 1)^n = 2^n$ donne $\displaystyle\sum_{k=0}^{n}\binom{n}{k} = 2^n$. $(1 - 1)^n = 0$ (car $n \ge 1$) donne $\displaystyle\sum_{k=0}^{n}(-1)^k\binom{n}{k} = 0$. On additionne : les termes de rang impair s'éliminent et les autres sont comptés deux fois. La somme pour $k$ pair vaut $\dfrac{2^n + 0}{2} = 2^{n-1}$.
+
+16. $k\dbinom{n}{k} = \dfrac{k\,n!}{k!\,(n-k)!} = \dfrac{n\,(n-1)!}{(k-1)!\,(n-k)!} = n\dbinom{n-1}{k-1}$, car $(n-1) - (k-1) = n - k$. Le terme $k = 0$ est nul, donc $\displaystyle\sum_{k=0}^{n} k\binom{n}{k} = n\sum_{k=1}^{n}\binom{n-1}{k-1} = n\sum_{j=0}^{n-1}\binom{n-1}{j} = n\,2^{n-1}$.
+
+17. $\displaystyle\sum_{j=1}^{n}\frac{1}{j}\sum_{i=1}^{j} i = \sum_{j=1}^{n}\frac{1}{j} \times \frac{j(j+1)}{2} = \sum_{j=1}^{n}\frac{j+1}{2} = \frac{1}{2}\left(\frac{n(n+1)}{2} + n\right) = \frac{n(n+3)}{4}$.
+
+18. $2S_n = \displaystyle\sum_{k=1}^{n} k\,2^{k+1} = \sum_{k=2}^{n+1}(k-1)\,2^k$. Donc $2S_n - S_n = n\,2^{n+1} - 2 + \displaystyle\sum_{k=2}^{n}\big((k-1) - k\big)2^k = n\,2^{n+1} - 2 - \sum_{k=2}^{n} 2^k$. Or $\displaystyle\sum_{k=2}^{n} 2^k = 2^{n+1} - 4$. $S_n = n\,2^{n+1} - 2 - 2^{n+1} + 4 = (n-1)\,2^{n+1} + 2$.
+
+19. On met à jour la puissance de 2 à chaque tour :
+
+    ```python
+    def somme(n):
+        s = 0
+        p = 1
+        for k in range(1, n + 1):
+            p = p * 2
+            s = s + k * p
+        return s
+    ```
+
+    `somme(3)` renvoie `34` ($2 + 8 + 24$). Formule : $2 \times 2^4 + 2 = 34$, c'est bien égal.
 
 </DsSolution>
 
-## Partie III — Trigonométrie (7 points)
+## Exercice 3 — Trigonométrie (20 points)
 
-1. **(2 pts)** Montrer que $\cos^2\left(\frac{\pi}{8}\right) = \frac{2+\sqrt{2}}{4}$, puis donner $\cos\left(\frac{\pi}{8}\right)$.
-2. **(2 pts)** Résoudre dans $[0, 2\pi[$ : $\sin(2x) = \sin(x)$.
-3. **(3 pts)** Résoudre dans $[0, 2\pi[$ : $2\sin^2 x - 3\sin x + 1 \ge 0$.
+20. **(2 pts)** Calculer les valeurs exactes de $\cos\frac{\pi}{12}$ et de $\sin\frac{\pi}{12}$, en remarquant que $\frac{\pi}{12} = \frac{\pi}{3} - \frac{\pi}{4}$.
+21. **(2 pts)** Calculer la valeur exacte de $\cos\frac{\pi}{8}$.
+22. **(2,5 pts)** Résoudre l'équation $\cos(3x) = \sin x$ dans $\mathbb{R}$, puis donner ses solutions dans $[0, 2\pi[$.
+23. **(2,5 pts)** Résoudre l'inéquation $2\sin^2 x - 3\sin x + 1 \le 0$ dans $[0, 2\pi]$.
+24. **(3 pts)** Écrire $\sqrt{3}\cos x + \sin x$ sous la forme $A\cos(x - \varphi)$ avec $A > 0$. En déduire les solutions de $\sqrt{3}\cos x + \sin x = 1$ dans ${]-\pi, \pi]}$.
+25. **(1,5 pt)** Montrer que, pour tout réel $\theta$, $\cos(3\theta) = 4\cos^3\theta - 3\cos\theta$.
+26. **(3 pts)** On cherche les solutions réelles de $8x^3 - 6x - 1 = 0$. En posant $x = \cos\theta$, trouver trois solutions distinctes, exprimées avec des cosinus. Pourquoi n'y en a-t-il pas d'autres ?
+27. **(2 pts)** Soit $x \in {]-\pi, \pi[}$ et $t = \tan\frac{x}{2}$. Montrer que $\cos x = \dfrac{1 - t^2}{1 + t^2}$ et $\sin x = \dfrac{2t}{1 + t^2}$.
+28. **(1,5 pt)** Un ballon lancé du sol avec un angle $\alpha \in \left[0, \frac{\pi}{2}\right]$ retombe à la distance $D = \dfrac{v_0^2}{g}\sin(2\alpha)$. Pour quels angles atteint-il au moins la moitié de la distance maximale ?
 
-<DsSolution title="Corrigé de la partie III" points="7 pts">
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
 
-1. $\cos^2 a = \frac{1+\cos 2a}{2}$ avec $a = \frac{\pi}{8}$ : $\frac{1 + \sqrt{2}/2}{2} = \frac{2+\sqrt{2}}{4}$. Comme $\frac{\pi}{8} \in \left]0, \frac{\pi}{2}\right[$, le cosinus est positif : $\cos\frac{\pi}{8} = \frac{\sqrt{2+\sqrt{2}}}{2}$.
+20. $\cos\left(\frac{\pi}{3} - \frac{\pi}{4}\right) = \cos\frac{\pi}{3}\cos\frac{\pi}{4} + \sin\frac{\pi}{3}\sin\frac{\pi}{4} = \dfrac{\sqrt{2}}{4} + \dfrac{\sqrt{6}}{4} = \dfrac{\sqrt{6} + \sqrt{2}}{4}$. $\sin\left(\frac{\pi}{3} - \frac{\pi}{4}\right) = \sin\frac{\pi}{3}\cos\frac{\pi}{4} - \cos\frac{\pi}{3}\sin\frac{\pi}{4} = \dfrac{\sqrt{6} - \sqrt{2}}{4}$.
 
-2. $2\sin x\cos x = \sin x \iff \sin x\,(2\cos x - 1) = 0$. Donc $\sin x = 0$ ou $\cos x = \frac{1}{2}$ : $S = \left\{0,\ \frac{\pi}{3},\ \pi,\ \frac{5\pi}{3}\right\}$. Il ne faut pas simplifier par $\sin x$, on perdrait $0$ et $\pi$.
+21. $\cos\frac{\pi}{4} = 2\cos^2\frac{\pi}{8} - 1$, donc $\cos^2\frac{\pi}{8} = \dfrac{1}{2}\left(1 + \dfrac{\sqrt{2}}{2}\right) = \dfrac{2 + \sqrt{2}}{4}$. Comme $\frac{\pi}{8} \in \left[0, \frac{\pi}{2}\right]$, le cosinus est positif : $\cos\frac{\pi}{8} = \dfrac{\sqrt{2 + \sqrt{2}}}{2}$.
 
-3. Avec $s = \sin x$ : $2s^2 - 3s + 1 = (2s-1)(s-1)$. Comme $s \le 1$, on a $s - 1 \le 0$. Le produit est positif ou nul si et seulement si $2s - 1 \le 0$ ou $s = 1$.
-   * $\sin x \le \frac{1}{2}$ : $x \in \left[0, \frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}, 2\pi\right[$.
-   * $\sin x = 1$ : $x = \frac{\pi}{2}$.
+22. $\sin x = \cos\left(\frac{\pi}{2} - x\right)$. L'équation équivaut à $3x = \frac{\pi}{2} - x + 2k\pi$ ou $3x = -\frac{\pi}{2} + x + 2k\pi$, avec $k \in \mathbb{Z}$, soit $x = \frac{\pi}{8} + \frac{k\pi}{2}$ ou $x = -\frac{\pi}{4} + k\pi$. Dans $[0, 2\pi[$ : $\frac{\pi}{8}$, $\frac{5\pi}{8}$, $\frac{3\pi}{4}$, $\frac{9\pi}{8}$, $\frac{13\pi}{8}$ et $\frac{7\pi}{4}$.
 
-   $S = \left[0, \frac{\pi}{6}\right] \cup \left\{\frac{\pi}{2}\right\} \cup \left[\frac{5\pi}{6}, 2\pi\right[$.
+23. On pose $X = \sin x$ : $2X^2 - 3X + 1 = (2X - 1)(X - 1) \le 0 \iff \frac{1}{2} \le X \le 1$. Dans $[0, 2\pi]$, $\sin x \ge \frac{1}{2}$ (et $\sin x \le 1$ est toujours vrai) pour $x \in \left[\frac{\pi}{6}, \frac{5\pi}{6}\right]$.
+
+24. $A = \sqrt{3 + 1} = 2$ : $\sqrt{3}\cos x + \sin x = 2\left(\frac{\sqrt{3}}{2}\cos x + \frac{1}{2}\sin x\right) = 2\cos\left(x - \frac{\pi}{6}\right)$. L'équation devient $\cos\left(x - \frac{\pi}{6}\right) = \frac{1}{2}$ : $x - \frac{\pi}{6} = \pm\frac{\pi}{3} + 2k\pi$. Dans ${]-\pi, \pi]}$ : $x = \frac{\pi}{2}$ ou $x = -\frac{\pi}{6}$.
+
+25. $\cos(3\theta) = \cos(2\theta)\cos\theta - \sin(2\theta)\sin\theta = (2\cos^2\theta - 1)\cos\theta - 2\sin^2\theta\cos\theta = 2\cos^3\theta - \cos\theta - 2(1 - \cos^2\theta)\cos\theta = 4\cos^3\theta - 3\cos\theta$.
+
+26. Avec $x = \cos\theta$ : $8x^3 - 6x - 1 = 2(4\cos^3\theta - 3\cos\theta) - 1 = 2\cos(3\theta) - 1$. Il s'annule si $\cos(3\theta) = \frac{1}{2}$, soit $\theta = \pm\frac{\pi}{9} + \frac{2k\pi}{3}$. Dans $[0, \pi]$, où le cosinus prend une seule fois chaque valeur : $\theta = \frac{\pi}{9}$, $\frac{5\pi}{9}$ et $\frac{7\pi}{9}$. Les nombres $\cos\frac{\pi}{9}$, $\cos\frac{5\pi}{9}$ et $\cos\frac{7\pi}{9}$ sont donc trois solutions distinctes. Une équation polynomiale de degré 3 a au plus trois solutions : il n'y en a pas d'autres.
+
+27. $1 + t^2 = \dfrac{1}{\cos^2\frac{x}{2}}$. Donc $\dfrac{1 - t^2}{1 + t^2} = \cos^2\frac{x}{2}\left(1 - \tan^2\frac{x}{2}\right) = \cos^2\frac{x}{2} - \sin^2\frac{x}{2} = \cos x$ et $\dfrac{2t}{1 + t^2} = 2\tan\frac{x}{2}\cos^2\frac{x}{2} = 2\sin\frac{x}{2}\cos\frac{x}{2} = \sin x$.
+
+28. La distance maximale, $\dfrac{v_0^2}{g}$, est atteinte pour $\sin(2\alpha) = 1$. Il faut $\sin(2\alpha) \ge \frac{1}{2}$ avec $2\alpha \in [0, \pi]$ : $\frac{\pi}{6} \le 2\alpha \le \frac{5\pi}{6}$, soit $\frac{\pi}{12} \le \alpha \le \frac{5\pi}{12}$, entre $15^\circ$ et $75^\circ$.
+
+</DsSolution>
+
+## Exercice 4 — Des inégalités et leurs usages (20 points)
+
+29. **(1,5 pt)** En étudiant une fonction, montrer que $\mathrm{e}^x \ge 1 + x$ pour tout réel $x$.
+30. **(1 pt)** En déduire que $\ln x \le x - 1$ pour tout $x > 0$.
+31. **(1 pt)** Montrer que, pour tous réels $a$ et $b$ strictement positifs, $\sqrt{ab} \le \dfrac{a + b}{2}$. Dans quel cas y a-t-il égalité ?
+32. **(1 pt)** On dispose de $20\ \text{m}$ de clôture pour entourer un terrain rectangulaire. Quelle est l'aire maximale ? Pour quel rectangle ?
+33. **(1,5 pt)** À partir de l'inégalité triangulaire, montrer que $\big||x| - |y|\big| \le |x - y|$ pour tous réels $x$ et $y$.
+34. **(2,5 pts)** Résoudre dans $\mathbb{R}$ l'inéquation $\dfrac{x + 3}{x - 1} \le x$.
+35. **(1,5 pt)** Résoudre dans $\mathbb{R}$ l'équation $\sqrt{x + 2} = x$.
+36. **(2,5 pts)** Résoudre dans $\mathbb{R}$ l'inéquation $|2x - 1| + |x + 2| \le 4$.
+37. **(1,5 pt)** Pour quelles valeurs du réel $m$ a-t-on $x^2 - 2mx + m + 2 > 0$ pour tout réel $x$ ?
+38. **(2 pts)** Soit $x$ un réel tel que $x \ge -1$. Montrer par récurrence que $(1 + x)^n \ge 1 + nx$ pour tout entier naturel $n$. À quel endroit utilise-t-on l'hypothèse $x \ge -1$ ?
+39. **(2 pts)** Un capital augmente de $3\,\%$ par an. Avec la question précédente, trouver un nombre d'années au bout duquel on est sûr qu'il a augmenté d'au moins $50\,\%$. Écrire un programme Python qui affiche le plus petit nombre d'années qui convient. Il affiche `14` : pourquoi est-ce moins que ta réponse ?
+40. **(2 pts)** On définit une suite par $u_0 = 1$ et $u_{n+1} = \frac{1}{2}u_n + 3$. Trouver le réel $c$ tel que la suite de terme général $v_n = u_n - c$ soit géométrique. En déduire $u_n$ en fonction de $n$, puis sa limite.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+29. $f(x) = \mathrm{e}^x - 1 - x$ est dérivable et $f'(x) = \mathrm{e}^x - 1$, négative pour $x \le 0$ et positive pour $x \ge 0$. $f$ a donc un minimum en $0$, qui vaut $f(0) = 0$ : $f(x) \ge 0$ pour tout $x$.
+
+30. On remplace $x$ par $x - 1$ : $\mathrm{e}^{x-1} \ge x$. Pour $x > 0$, on prend le logarithme, fonction croissante : $x - 1 \ge \ln x$.
+
+31. $\dfrac{a + b}{2} - \sqrt{ab} = \dfrac{\left(\sqrt{a} - \sqrt{b}\right)^2}{2} \ge 0$. Il y a égalité si et seulement si $a = b$.
+
+32. Soient $a$ et $b$ les côtés : $a + b = 10$. D'après la question 31, $\sqrt{ab} \le 5$, donc l'aire $ab$ est au plus $25\ \text{m}^2$, atteinte pour $a = b = 5\ \text{m}$ : un carré.
+
+33. $|x| = |(x - y) + y| \le |x - y| + |y|$, donc $|x| - |y| \le |x - y|$. En échangeant $x$ et $y$ : $|y| - |x| \le |x - y|$. Le plus grand des deux nombres $|x| - |y|$ et $|y| - |x|$ est $\big||x| - |y|\big|$ : il est inférieur ou égal à $|x - y|$.
+
+34. Pour $x \ne 1$ : $\dfrac{x + 3}{x - 1} - x = \dfrac{x + 3 - x^2 + x}{x - 1} = -\dfrac{x^2 - 2x - 3}{x - 1} = -\dfrac{(x + 1)(x - 3)}{x - 1}$. Il faut $\dfrac{(x + 1)(x - 3)}{x - 1} \ge 0$.
+
+    | $x$ | $-\infty$ à $-1$ | $-1$ à $1$ | $1$ à $3$ | $3$ à $+\infty$ |
+    | :--- | :---: | :---: | :---: | :---: |
+    | $x + 1$ | $-$ | $+$ | $+$ | $+$ |
+    | $x - 1$ | $-$ | $-$ | $+$ | $+$ |
+    | $x - 3$ | $-$ | $-$ | $-$ | $+$ |
+    | Quotient | $-$ | $+$ | $-$ | $+$ |
+
+    Solutions : $[-1, 1[ \cup [3, +\infty[$.
+
+35. Une solution vérifie $x \ge 0$ (une racine carrée est positive). On élève alors au carré : $x + 2 = x^2$, soit $(x - 2)(x + 1) = 0$. $x = -1$ ne convient pas ; $x = 2$ convient, car $\sqrt{4} = 2$. Une seule solution : $2$.
+
+36. Si $x \ge \frac{1}{2}$ : $2x - 1 + x + 2 = 3x + 1 \le 4 \iff x \le 1$. Si $-2 \le x < \frac{1}{2}$ : $1 - 2x + x + 2 = 3 - x \le 4 \iff x \ge -1$. Si $x < -2$ : $1 - 2x - x - 2 = -3x - 1 \le 4 \iff x \ge -\frac{5}{3}$, impossible. Solutions : $[-1, 1]$.
+
+37. Le coefficient de $x^2$ est positif : il faut et il suffit que le discriminant soit strictement négatif. $\Delta = 4m^2 - 4(m + 2) = 4(m^2 - m - 2) = 4(m + 1)(m - 2) < 0 \iff -1 < m < 2$.
+
+38. Initialisation : $(1 + x)^0 = 1 \ge 1$. Hérédité : on suppose $(1 + x)^n \ge 1 + nx$. Comme $1 + x \ge 0$, on peut multiplier les deux membres par $1 + x$ sans changer le sens de l'inégalité : $(1 + x)^{n+1} \ge (1 + nx)(1 + x) = 1 + (n + 1)x + nx^2 \ge 1 + (n + 1)x$. La propriété est vraie pour tout $n$. C'est cette multiplication qui utilise $x \ge -1$.
+
+39. $1{,}03^n \ge 1 + 0{,}03n \ge 1{,}5$ dès que $n \ge \frac{0{,}5}{0{,}03} \approx 16{,}7$ : au bout de $17$ ans, on en est sûr.
+
+    ```python
+    n = 0
+    c = 1
+    while c < 1.5:
+        c = c * 1.03
+        n = n + 1
+    print(n)
+    ```
+
+    L'inégalité de la question 38 ne compte pas les intérêts des intérêts : elle donne une valeur suffisante, pas la plus petite.
+
+40. $v_{n+1} = \frac{1}{2}u_n + 3 - c = \frac{1}{2}(v_n + c) + 3 - c = \frac{1}{2}v_n + 3 - \frac{c}{2}$ : il faut $c = 6$. Alors $v_n = \left(\frac{1}{2}\right)^n v_0$ avec $v_0 = 1 - 6 = -5$. $u_n = 6 - \dfrac{5}{2^n}$, qui tend vers $6$.
 
 </DsSolution>
