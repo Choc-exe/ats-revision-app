@@ -1,4 +1,23 @@
-## Exercice 1 — Batterie d'un vélo électrique
+## Exercice 1 — Les puissances d'un atelier
+
+Un atelier est alimenté en monophasé, $230\ \text{V}$ et $50\ \text{Hz}$. Il fait fonctionner en même temps un radiateur de $2{,}0\ \text{kW}$ et un moteur qui absorbe $1{,}5\ \text{kW}$ avec un facteur de puissance de $0{,}60$ (courant en retard).
+1. Calculer la puissance apparente et la puissance réactive du moteur.
+2. Calculer les puissances active, réactive et apparente de l'atelier. On donne $\sqrt{16{,}25} \approx 4{,}03$.
+3. En déduire le courant de ligne et le facteur de puissance de l'atelier.
+4. Calculer le courant de chaque appareil. Pourquoi leur somme n'est-elle pas égale au courant de ligne ?
+5. Un condensateur fournit la puissance réactive $C\,\omega\,U^2$. Quelle capacité faut-il brancher en parallèle pour ramener le facteur de puissance à $1$ ? On donne $230^2 \times 314 \approx 1{,}66 \times 10^7$. Que devient le courant de ligne ?
+
+<DsSolution title="Corrigé">
+
+1. $S = \dfrac{P}{\cos\varphi} = 2500\ \text{VA}$ et $Q = S\sin\varphi = 2500 \times 0{,}80 = 2000\ \text{var}$.
+2. Les puissances actives s'ajoutent, les puissances réactives aussi : $P = 3{,}5\ \text{kW}$ et $Q = 2{,}0\ \text{kvar}$ (le radiateur n'en consomme pas). $S = \sqrt{P^2 + Q^2} = \sqrt{16{,}25} \approx 4{,}03\ \text{kVA}$.
+3. $I = \dfrac{S}{U} \approx 17{,}5\ \text{A}$ et $\cos\varphi = \dfrac{P}{S} \approx 0{,}87$.
+4. Radiateur : $\dfrac{2000}{230} \approx 8{,}7\ \text{A}$. Moteur : $\dfrac{2500}{230} \approx 10{,}9\ \text{A}$. La somme donnerait $19{,}6\ \text{A}$. Les deux courants sont déphasés : ils s'ajoutent comme des vecteurs, pas comme des nombres. Les puissances apparentes ne s'ajoutent pas non plus.
+5. $C = \dfrac{2000}{1{,}66 \times 10^7} \approx 1{,}2 \times 10^{-4}\ \text{F} = 120\ \mu\text{F}$. Alors $S = P$ et $I = \dfrac{3500}{230} \approx 15{,}2\ \text{A}$ : l'atelier fait le même travail avec moins de courant, donc moins de pertes dans les câbles.
+
+</DsSolution>
+
+## Exercice 2 — Batterie d'un vélo électrique
 
 Une batterie de vélo a pour caractéristiques $36\ \text{V}$ et $14\ \text{Ah}$.
 1. Calculer l'énergie stockée, en Wh puis en joules.
@@ -13,7 +32,7 @@ Une batterie de vélo a pour caractéristiques $36\ \text{V}$ et $14\ \text{Ah}$
 
 </DsSolution>
 
-## Exercice 2 — Hacheur et moteur
+## Exercice 3 — Hacheur et moteur
 
 Un hacheur série alimente un moteur à courant continu ($R = 0{,}50\ \Omega$, $K = 0{,}20\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$) à partir de $U_e = 60\ \text{V}$. La fréquence est $f = 10\ \text{kHz}$. Le courant moyen est de $8{,}0\ \text{A}$ et la vitesse de $130\ \text{rad}\cdot\text{s}^{-1}$.
 1. Calculer la tension moyenne aux bornes du moteur, puis le rapport cyclique.
@@ -28,7 +47,7 @@ Un hacheur série alimente un moteur à courant continu ($R = 0{,}50\ \Omega$, $
 
 </DsSolution>
 
-## Exercice 3 — Moteur asynchrone
+## Exercice 4 — Moteur asynchrone
 
 Un moteur asynchrone triphasé a pour plaque : $400\ \text{V}$, $50\ \text{Hz}$, $1455\ \text{tr}\cdot\text{min}^{-1}$, $4{,}0\ \text{kW}$ (puissance utile), rendement $0{,}84$, $\cos\varphi = 0{,}80$.
 1. Trouver le nombre de paires de pôles et le glissement.
@@ -43,7 +62,28 @@ Un moteur asynchrone triphasé a pour plaque : $400\ \text{V}$, $50\ \text{Hz}$,
 
 </DsSolution>
 
-## Exercice 4 — Point de fonctionnement et cycle
+## Exercice 5 — Fabriquer du 230 V avec une batterie
+
+Un onduleur en pont alimente des appareils à partir d'une tension continue $E$. Ses interrupteurs sont fermés deux par deux, pendant une demi-période chacun : la tension de sortie vaut $+E$ puis $-E$, à $50\ \text{Hz}$.
+1. Tracer $u(t)$. Donner sa valeur moyenne et sa valeur efficace.
+2. On admet que $u(t) = \dfrac{4E}{\pi}\left(\sin\omega t + \dfrac{\sin 3\omega t}{3} + \dfrac{\sin 5\omega t}{5} + \dots\right)$. Quelle valeur de $E$ donne un fondamental de $230\ \text{V}$ efficaces ? On donne $\dfrac{\pi}{2\sqrt{2}} \approx 1{,}11$.
+3. Quelle est l'amplitude de l'harmonique $3$ par rapport au fondamental ?
+4. On ajoute un filtre passe-bas d'ordre $2$, de fréquence de coupure $75\ \text{Hz}$. Avec les asymptotes, que devient ce rapport ?
+5. On passe à une commande MLI : les premiers harmoniques gênants sont maintenant vers $20\ \text{kHz}$. Avec un filtre d'ordre $2$ coupant à $2{,}0\ \text{kHz}$, par combien sont-ils divisés ?
+6. La fréquence de coupure d'un filtre $LC$ vaut $\dfrac{1}{2\pi\sqrt{LC}}$. Par combien le produit $LC$ est-il divisé entre les deux filtres ? Quel est l'intérêt ?
+
+<DsSolution title="Corrigé">
+
+1. C'est un signal carré. Sa valeur moyenne est nulle. $u^2 = E^2$ à chaque instant, donc sa valeur efficace vaut $E$.
+2. L'amplitude du fondamental est $\dfrac{4E}{\pi}$ et sa valeur efficace $\dfrac{4E}{\pi\sqrt{2}} = \dfrac{2\sqrt{2}}{\pi}E \approx 0{,}90\,E$. $E = 230 \times 1{,}11 \approx 255\ \text{V}$.
+3. Un tiers : $33\,\%$.
+4. L'harmonique $3$ est à $150\ \text{Hz}$, soit deux fois la fréquence de coupure. Un filtre d'ordre $2$ le divise par $2^2 = 4$ : il reste environ $8\,\%$. Le fondamental, sous la coupure, est conservé avec les asymptotes. Le résultat est encore médiocre.
+5. $20\ \text{kHz}$ est à une décade de la coupure : $-40\ \text{dB}$, soit une division par $100$.
+6. $LC$ est proportionnel à $\dfrac{1}{f_c^2}$ : il est divisé par $\left(\dfrac{2000}{75}\right)^2 \approx 710$. La bobine et le condensateur sont beaucoup plus petits, plus légers et moins chers, pour un meilleur résultat.
+
+</DsSolution>
+
+## Exercice 6 — Point de fonctionnement et cycle
 
 Un moteur a pour caractéristique $C_m = 12 - 0{,}08\,\Omega$ (en N·m). Il entraîne un ventilateur de couple $C_r = 5{,}0 \times 10^{-4}\,\Omega^2$.
 1. Trouver la vitesse d'équilibre.
@@ -55,5 +95,52 @@ Un moteur a pour caractéristique $C_m = 12 - 0{,}08\,\Omega$ (en N·m). Il entr
 1. $5 \times 10^{-4}\,\Omega^2 + 0{,}08\,\Omega - 12 = 0$. $\Delta = 0{,}0064 + 0{,}024 = 0{,}0304$, $\sqrt{\Delta} \approx 0{,}174$, donc $\Omega = \frac{-0{,}08 + 0{,}174}{10^{-3}} \approx 94\ \text{rad}\cdot\text{s}^{-1}$.
 2. $\frac{\mathrm{d}C_r}{\mathrm{d}\Omega} = 10^{-3}\,\Omega > 0$ et $\frac{\mathrm{d}C_m}{\mathrm{d}\Omega} = -0{,}08 < 0$ : si la vitesse augmente, le couple résistant l'emporte. Le point est stable.
 3. $C_{th} = \sqrt{\frac{12^2 \times 1 + 4^2 \times 3}{4}} = \sqrt{48} \approx 6{,}9\ \text{N}\cdot\text{m} < 7{,}5\ \text{N}\cdot\text{m}$ : le cycle convient.
+
+</DsSolution>
+
+## Exercice 7 — Le moteur d'une voiture électrique (niveau DS)
+
+Une voiture de $1500\ \text{kg}$ est entraînée par une machine synchrone triphasée autopilotée, à $4$ paires de pôles. Le réducteur divise la vitesse par $10$. On néglige ses pertes et l'inertie des pièces tournantes. Les roues ont un rayon de $0{,}30\ \text{m}$. L'autopilotage maintient le courant en phase avec la force électromotrice. Le couple vaut $C = K_T\,I$, avec $K_T = 0{,}36\ \text{N}\cdot\text{m}\cdot\text{A}^{-1}$ et $I$ la valeur efficace du courant. L'inductance par phase vaut $L_s = 75\ \mu\text{H}$ et on néglige d'abord la résistance.
+La voiture roule à $24\ \text{m}\cdot\text{s}^{-1}$ et accélère à $2{,}0\ \text{m}\cdot\text{s}^{-2}$. Les forces qui la freinent valent $600\ \text{N}$.
+1. Calculer la vitesse du moteur $\Omega$, puis la pulsation et la fréquence des courants. On donne $\dfrac{3200}{2\pi} \approx 510$.
+2. Calculer la force motrice, le couple du moteur, puis le courant $I$.
+3. Toute la puissance électromagnétique est convertie. Montrer que la force électromotrice d'une phase vaut $E = \dfrac{K_T}{3}\,\Omega$. La calculer.
+4. Dessiner le diagramme de Fresnel d'une phase et calculer la tension $V$.
+5. Calculer le facteur de puissance, puis la puissance absorbée. La comparer à la puissance mécanique.
+6. Chaque phase a en réalité une résistance de $10\ \text{m}\Omega$. Calculer les pertes par effet Joule et le rendement.
+7. L'onduleur ne peut pas fournir plus de $150\ \text{V}$ par phase. Jusqu'à quelle vitesse de la voiture peut-on garder le même courant ? Que faut-il faire au-delà ?
+
+<DsSolution title="Corrigé">
+
+1. Les roues tournent à $\dfrac{24}{0{,}30} = 80\ \text{rad}\cdot\text{s}^{-1}$, le moteur à $\Omega = 800\ \text{rad}\cdot\text{s}^{-1}$. $\omega = p\,\Omega = 3200\ \text{rad}\cdot\text{s}^{-1}$ et $f \approx 510\ \text{Hz}$.
+2. $F = 1500 \times 2{,}0 + 600 = 3600\ \text{N}$. Le couple aux roues vaut $3600 \times 0{,}30 = 1080\ \text{N}\cdot\text{m}$, celui du moteur $108\ \text{N}\cdot\text{m}$. $I = \dfrac{108}{0{,}36} = 300\ \text{A}$.
+3. Le courant est en phase avec la force électromotrice : $3\,E\,I = C\,\Omega = K_T\,I\,\Omega$, donc $E = \dfrac{K_T}{3}\,\Omega = 0{,}12 \times 800 = 96\ \text{V}$.
+4. $\underline{V} = \underline{E} + jL_s\omega\,\underline{I}$ : la chute de tension est en avance de $90^\circ$ sur $\underline{E}$. $L_s\,\omega\,I = 75 \times 10^{-6} \times 3200 \times 300 = 72\ \text{V}$. Le triangle est rectangle : $V = \sqrt{96^2 + 72^2} = 120\ \text{V}$.
+5. $\cos\varphi = \dfrac{E}{V} = 0{,}80$. $P = 3\,V\,I\cos\varphi = 3 \times 120 \times 300 \times 0{,}80 = 86{,}4\ \text{kW}$. La puissance mécanique vaut $108 \times 800 = 86{,}4\ \text{kW}$ : c'est la même, car on a négligé les pertes.
+6. $3\,R\,I^2 = 3 \times 0{,}010 \times 300^2 = 2{,}7\ \text{kW}$. $\eta = \dfrac{86{,}4}{86{,}4 + 2{,}7} \approx 0{,}97$, sans compter les autres pertes.
+7. $E$ et $L_s\,\omega\,I$ sont proportionnelles à $\Omega$, donc $V$ aussi : $V = 0{,}15\,\Omega$. $150\ \text{V}$ correspond à $1000\ \text{rad}\cdot\text{s}^{-1}$, soit $30\ \text{m}\cdot\text{s}^{-1}$ ou $108\ \text{km}\cdot\text{h}^{-1}$. Au-delà, il faut réduire le courant, donc le couple : la voiture accélère moins à grande vitesse.
+
+</DsSolution>
+
+## Exercice 8 — Où va l'énergie du freinage ? (niveau DS)
+
+Un axe de robot est entraîné par une machine à courant continu : $K = 0{,}50\ \text{N}\cdot\text{m}\cdot\text{A}^{-1}$, $R = 0{,}80\ \Omega$, couple nominal $12\ \text{N}\cdot\text{m}$, couple maximal $30\ \text{N}\cdot\text{m}$. L'inertie totale ramenée au moteur vaut $J = 2{,}0 \times 10^{-2}\ \text{kg}\cdot\text{m}^2$ et le frottement $1{,}0\ \text{N}\cdot\text{m}$. Cycle de $1{,}2\ \text{s}$ : accélération de $0$ à $200\ \text{rad}\cdot\text{s}^{-1}$ en $0{,}20\ \text{s}$, vitesse constante pendant $0{,}40\ \text{s}$, freinage en $0{,}20\ \text{s}$, arrêt pendant $0{,}40\ \text{s}$.
+1. Tracer la loi de vitesse. De quel angle le moteur tourne-t-il pendant un cycle ?
+2. Calculer le couple du moteur pendant chaque phase.
+3. Calculer le couple thermique équivalent. On donne $\sqrt{134} \approx 11{,}6$. Le moteur convient-il ?
+4. Calculer le courant et la tension du moteur à la fin de l'accélération, puis au début et à la fin du freinage. Quels sont les signes du couple et de la vitesse pendant le freinage ? Quel hacheur faut-il ?
+5. Pendant le freinage, calculer l'énergie cinétique perdue, l'énergie prise par les frottements et celle dissipée dans $R$. En déduire l'énergie renvoyée vers l'alimentation, au total.
+6. L'alimentation est un pont de diodes suivi d'un condensateur de $5{,}0\ \text{mF}$, chargé à $160\ \text{V}$. Pourquoi l'énergie ne peut-elle pas retourner au réseau ?
+7. Le condensateur ne doit pas dépasser $200\ \text{V}$. Quelle énergie peut-il recevoir ? Que faire du reste ? Quelle puissance moyenne cela représente-t-il au moins ?
+
+<DsSolution title="Corrigé">
+
+1. L'angle est l'aire sous la courbe : $200 \times (0{,}40 + 0{,}20) = 120\ \text{rad}$, soit environ $19$ tours.
+2. $\dot{\Omega} = \pm\dfrac{200}{0{,}20} = \pm 1000\ \text{rad}\cdot\text{s}^{-2}$ et $C_m = J\,\dot{\Omega} + 1{,}0$ : $21\ \text{N}\cdot\text{m}$ à l'accélération, $1{,}0$ à vitesse constante, $-19$ au freinage, $0$ à l'arrêt.
+3. $C_{\text{th}} = \sqrt{\dfrac{21^2 \times 0{,}20 + 1^2 \times 0{,}40 + 19^2 \times 0{,}20}{1{,}2}} = \sqrt{134} \approx 11{,}6\ \text{N}\cdot\text{m}$. C'est moins que $12$, et le couple maximal de $21$ est inférieur à $30$ : il convient, avec peu de marge.
+4. Fin de l'accélération : $I = \dfrac{21}{0{,}50} = 42\ \text{A}$, $E = K\Omega = 100\ \text{V}$, $U = 100 + 0{,}80 \times 42 \approx 134\ \text{V}$. Début du freinage : $I = -38\ \text{A}$ et $U = 100 - 30{,}4 \approx 70\ \text{V}$. Fin du freinage : $I = -38\ \text{A}$ encore, mais $E = 0$, donc $U \approx -30\ \text{V}$. Le couple est négatif et la vitesse positive : la machine freine, et elle est génératrice tant que $U > 0$. Le courant **et** la tension changent de signe pendant le cycle : il faut un hacheur quatre quadrants (pont en H).
+5. Énergie cinétique : $\frac{1}{2}J\Omega^2 = 400\ \text{J}$. L'axe tourne encore de $\frac{1}{2} \times 200 \times 0{,}20 = 20\ \text{rad}$ : les frottements prennent $20\ \text{J}$. Effet Joule : $R\,I^2\,\Delta t = 0{,}80 \times 38^2 \times 0{,}20 \approx 231\ \text{J}$. Il reste $400 - 20 - 231 = 149\ \text{J}$.
+6. Les diodes ne laissent passer le courant que dans un sens, du réseau vers le condensateur.
+7. $\frac{1}{2}C\,(200^2 - 160^2) = \frac{1}{2} \times 5{,}0 \times 10^{-3} \times 14\,400 = 36\ \text{J}$. Il faut dissiper au moins les $113\ \text{J}$ restants dans une résistance de freinage, branchée quand la tension monte trop : au moins $\dfrac{113}{1{,}2} \approx 94\ \text{W}$ en moyenne. C'est même un peu plus : la machine renvoie beaucoup d'énergie au début du freinage, puis en consomme à la fin, quand $U$ est négative. On peut aussi relier plusieurs axes au même condensateur : l'un accélère pendant que l'autre freine.
 
 </DsSolution>

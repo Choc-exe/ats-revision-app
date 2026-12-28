@@ -1,4 +1,24 @@
-## Exercice 1 — Chaîne de mesure de température
+## Exercice 1 — Changer de base
+
+1. Convertir $1101\,0110_2$ en hexadécimal, puis en décimal.
+2. Écrire $75$ en binaire sur $8$ bits, puis en hexadécimal.
+3. Coder $-45$ sur $8$ bits en complément à deux.
+4. Un capteur envoie l'octet $\text{E7}_{16}$, un entier signé sur $8$ bits. Quelle est la valeur transmise ?
+5. Quelles sont les valeurs possibles sur $12$ bits en binaire naturel, puis en complément à deux ?
+6. Un calculateur additionne $100$ et $60$ sur $8$ bits en complément à deux. Quel résultat affiche-t-il ? Pourquoi ?
+
+<DsSolution title="Corrigé">
+
+1. $1101 = \text{D}$ et $0110 = 6$ : $\text{D6}_{16}$. $13 \times 16 + 6 = 214$.
+2. $75 = 64 + 8 + 2 + 1 = 0100\,1011_2 = \text{4B}_{16}$.
+3. $45 = 0010\,1101_2$. On inverse les bits : $1101\,0010$. On ajoute $1$ : $1101\,0011$.
+4. $\text{E7}_{16} = 1110\,0111_2$. Le bit de gauche vaut $1$ : le nombre est négatif. $231 - 256 = -25$.
+5. De $0$ à $4095$, puis de $-2048$ à $2047$.
+6. $160$ dépasse le maximum, $127$. Le calculateur affiche $160 - 256 = -96$ : c'est un dépassement de capacité.
+
+</DsSolution>
+
+## Exercice 2 — Chaîne de mesure de température
 
 Un capteur délivre $u = 0{,}010\,\theta$ (en volts, $\theta$ en °C) de $0$ à $100\ ^\circ\text{C}$. Un amplificateur multiplie cette tension par $5$. Un CAN de $8$ bits a une plage de $0$ à $5{,}12\ \text{V}$.
 1. Calculer le quantum du CAN.
@@ -13,7 +33,7 @@ Un capteur délivre $u = 0{,}010\,\theta$ (en volts, $\theta$ en °C) de $0$ à 
 
 </DsSolution>
 
-## Exercice 2 — Codeur sur un axe
+## Exercice 3 — Codeur sur un axe
 
 Un codeur incrémental de $500$ fentes à deux voies est monté sur l'arbre d'un moteur. On compte tous les fronts. Le moteur entraîne une vis de pas $5\ \text{mm}$.
 1. Combien de points compte-t-on par tour ?
@@ -28,7 +48,7 @@ Un codeur incrémental de $500$ fentes à deux voies est monté sur l'arbre d'un
 
 </DsSolution>
 
-## Exercice 3 — Liaison série
+## Exercice 4 — Liaison série
 
 Une centrale envoie $6$ mesures de $16$ bits, $50$ fois par seconde. Chaque octet est transmis dans une trame avec $1$ start, $1$ bit de parité paire et $1$ stop.
 1. Combien de bits faut-il envoyer par seconde ?
@@ -43,7 +63,28 @@ Une centrale envoie $6$ mesures de $16$ bits, $50$ fois par seconde. Chaque octe
 
 </DsSolution>
 
-## Exercice 4 — Filtre anti-repliement
+## Exercice 5 — Enregistrer de la musique
+
+Un studio enregistre en stéréo (deux voies), à $44{,}1\ \text{kHz}$, avec $16$ bits par échantillon.
+1. Quelle est la plus haute fréquence que l'on peut enregistrer ? L'oreille entend jusqu'à $20\ \text{kHz}$ : est-ce suffisant ?
+2. Calculer le débit binaire, puis la taille d'un morceau de $3\ \text{min}\ 20\ \text{s}$ en mégaoctets.
+3. Le convertisseur a une plage de $-1{,}0$ à $+1{,}0\ \text{V}$. Calculer son quantum sur $16$ bits, puis sur $8$ bits. On donne $2^{16} = 65\,536$.
+4. Un son faible a une amplitude de $10\ \text{mV}$. Sur combien de niveaux varie-t-il dans chaque cas ? Conclure.
+5. Le même morceau, compressé en MP3, a un débit de $128\ \text{kbit}\cdot\text{s}^{-1}$. Par combien la taille est-elle divisée ?
+6. Un appareil voisin émet un ultrason à $30\ \text{kHz}$. S'il n'y a pas de filtre avant le convertisseur, à quelle fréquence l'entend-on sur l'enregistrement ?
+
+<DsSolution title="Corrigé">
+
+1. D'après le critère de Shannon, il faut $f_e > 2f_{\max}$, donc $f_{\max} < 22{,}05\ \text{kHz}$. C'est suffisant, avec une petite marge pour la pente du filtre.
+2. $44\,100 \times 16 \times 2 \approx 1{,}41\ \text{Mbit}\cdot\text{s}^{-1}$. En $200\ \text{s}$ : $282\ \text{Mbit}$, soit environ $35\ \text{Mo}$.
+3. $\dfrac{2{,}0}{65\,536} \approx 31\ \mu\text{V}$ sur $16$ bits, et $\dfrac{2{,}0}{256} \approx 7{,}8\ \text{mV}$ sur $8$ bits.
+4. Il varie sur $20\ \text{mV}$ : environ $650$ niveaux sur $16$ bits, et moins de $3$ sur $8$ bits. Sur $8$ bits, un son faible devient un signal en escalier : on entend un bruit gênant.
+5. $\dfrac{1411}{128} \approx 11$. Le fichier ne fait plus que $3{,}2\ \text{Mo}$.
+6. $|30 - 44{,}1| = 14{,}1\ \text{kHz}$ : un son aigu bien audible, qui n'existait pas dans la pièce. C'est le repliement, d'où l'intérêt d'un filtre passe-bas avant le convertisseur.
+
+</DsSolution>
+
+## Exercice 6 — Filtre anti-repliement
 
 Un accéléromètre mesure des vibrations utiles jusqu'à $100\ \text{Hz}$. Un parasite existe à $950\ \text{Hz}$. On échantillonne à $f_e = 1000\ \text{Hz}$.
 1. Le critère de Shannon est-il vérifié pour le signal utile ?
@@ -55,5 +96,85 @@ Un accéléromètre mesure des vibrations utiles jusqu'à $100\ \text{Hz}$. Un p
 1. Oui : $1000 > 2 \times 100$.
 2. $|950 - 1000| = 50\ \text{Hz}$ : il tombe dans la bande utile, on ne peut plus le distinguer d'une vraie vibration.
 3. $\frac{950}{95} = 10$ : une décade, soit $-40$ dB (amplitude divisée par $100$). Mais la coupure est dans la bande utile : le signal est déjà atténué vers $100\ \text{Hz}$. Il vaut mieux augmenter $f_e$ et choisir une coupure plus haute, par exemple $200\ \text{Hz}$.
+
+</DsSolution>
+
+## Exercice 7 — Un radar de recul (niveau DS)
+
+Un capteur placé à l'arrière d'une voiture envoie une salve d'ultrasons de $1{,}0\ \text{ms}$, puis attend l'écho renvoyé par l'obstacle. Le calculateur mesure la durée $t$ entre le début de la salve et celui de l'écho. Il utilise la vitesse du son à $15\ \text{°C}$, $c_0 = 340\ \text{m}\cdot\text{s}^{-1}$.
+1. Exprimer la distance $d$ en fonction de $t$. Quelle durée correspond à $1{,}50\ \text{m}$ ?
+2. Le capteur n'entend rien tant qu'il émet. Quelle est la plus petite distance mesurable ?
+3. La durée est comptée par un compteur de $12$ bits, avec une impulsion toutes les $10\ \mu\text{s}$. Quelle est la résolution en distance ? Quelle est la plus grande distance mesurable ?
+4. La vitesse du son vaut $c = 331 + 0{,}60\,\theta$ (en $\text{m}\cdot\text{s}^{-1}$, $\theta$ en °C). L'obstacle est à $1{,}00\ \text{m}$. Quelle distance le système affiche-t-il à $-10\ \text{°C}$, puis à $35\ \text{°C}$ ? Dans quel cas est-ce dangereux ? Comment corriger ?
+5. Quatre capteurs envoient chacun une trame de $4$ octets toutes les $50\ \text{ms}$ sur une liaison série, avec $1$ start et $1$ stop par octet. Quel débit faut-il ? $9600\ \text{bit}\cdot\text{s}^{-1}$ suffisent-ils ?
+6. Un écho parasite donne parfois une mesure absurde. On garde la valeur du milieu (médiane) des trois dernières mesures. Écrire une fonction Python `mediane(a, b, c)`. Pourquoi est-ce mieux que la moyenne ?
+7. Écrire une fonction `niveau(d)` qui renvoie $0$ au-delà de $1{,}50\ \text{m}$, $1$ jusqu'à $0{,}80\ \text{m}$ exclu, $2$ de $0{,}80$ à $0{,}30\ \text{m}$ exclu, et $3$ à $0{,}30\ \text{m}$ ou moins.
+
+<DsSolution title="Corrigé">
+
+1. L'onde fait l'aller et le retour : $d = \dfrac{c_0\,t}{2}$. $t = \dfrac{2 \times 1{,}50}{340} \approx 8{,}8\ \text{ms}$.
+2. L'écho doit arriver après la fin de la salve : $d_{\min} = \dfrac{340 \times 1{,}0 \times 10^{-3}}{2} = 0{,}17\ \text{m}$.
+3. Une impulsion correspond à $\dfrac{340 \times 10^{-5}}{2} = 1{,}7\ \text{mm}$. Le compteur va jusqu'à $4095$ : $4095 \times 1{,}7\ \text{mm} \approx 7{,}0\ \text{m}$.
+4. À $-10\ \text{°C}$, $c = 325\ \text{m}\cdot\text{s}^{-1}$ et le système affiche $\dfrac{340}{325} \times 1{,}00 \approx 1{,}05\ \text{m}$. À $35\ \text{°C}$, $c = 352\ \text{m}\cdot\text{s}^{-1}$ et il affiche $0{,}97\ \text{m}$. Le froid est dangereux : l'obstacle est plus près que la distance affichée. Un capteur de température permet de corriger $c$ dans le calcul.
+5. $4 \times 4 \times 10 = 160$ bits toutes les $50\ \text{ms}$ : $3200\ \text{bit}\cdot\text{s}^{-1}$. $9600$ suffisent, avec de la marge.
+6. Une seule valeur absurde ne change presque pas la médiane, alors qu'elle déplace beaucoup la moyenne.
+
+```python
+def mediane(a, b, c):
+    if (a <= b and b <= c) or (c <= b and b <= a):
+        return b
+    if (b <= a and a <= c) or (c <= a and a <= b):
+        return a
+    return c
+```
+
+7. On teste les seuils dans l'ordre, du plus proche au plus loin.
+
+```python
+def niveau(d):
+    if d <= 0.30:
+        return 3
+    if d <= 0.80:
+        return 2
+    if d <= 1.50:
+        return 1
+    return 0
+```
+
+</DsSolution>
+
+## Exercice 8 — Des capteurs sans fil dans une serre (niveau DS)
+
+Une grande serre contient $60$ capteurs d'humidité sans fil, un calculateur et un routeur, tous reliés au même réseau. Chaque capteur envoie sa mesure toutes les $5$ minutes.
+1. On veut le plus petit réseau possible. Combien de bits faut-il garder pour les machines ? Quel est le masque ?
+2. Le réseau commence à l'adresse `192.168.5.64`. Donner la plus petite et la plus grande adresse utilisables par une machine, puis l'adresse de diffusion.
+3. Un technicien donne à un nouveau capteur l'adresse `192.168.5.130`. Montrer avec un ET logique qu'il n'est pas sur le bon réseau. On donne $130 = 1000\,0010_2$.
+4. La sonde délivre une tension de $0$ à $3{,}0\ \text{V}$ pour une humidité de $0$ à $100\,\%$. Le CAN a $10$ bits et une plage de $0$ à $3{,}3\ \text{V}$. Calculer le quantum, la résolution en humidité et le nombre obtenu pour $60\,\%$.
+5. Un capteur consomme $10\ \mu\text{A}$ en veille et $20\ \text{mA}$ pendant les $50\ \text{ms}$ d'un envoi. Sa pile a une capacité de $2{,}5\ \text{Ah}$. Calculer le courant moyen, puis l'autonomie en années ($1$ an $\approx 8760\ \text{h}$).
+6. Que devient l'autonomie si l'on envoie une mesure toutes les $10\ \text{s}$ ? Conclure.
+7. Les capteurs sont numérotés de `0` à `n - 1`. À chaque tour, le calculateur range dans la liste `recus` les numéros des capteurs qui ont répondu. Écrire une fonction Python `manquants(recus, n)` qui renvoie la liste des numéros absents.
+
+<DsSolution title="Corrigé">
+
+1. Il faut $62$ adresses. $2^5 - 2 = 30$ ne suffit pas, $2^6 - 2 = 62$ convient tout juste : $6$ bits pour les machines. Le dernier octet du masque est $1100\,0000_2 = 192$ : le masque est `255.255.255.192`.
+2. Les $6$ derniers bits vont de $000001$ à $111110$ : de `192.168.5.65` à `192.168.5.126`. L'adresse de diffusion est `192.168.5.127`.
+3. $1000\,0010$ ET $1100\,0000$ donne $1000\,0000_2 = 128$, alors que le réseau est $64$. Il est sur un autre réseau : le calculateur ne le verra pas directement.
+4. $q = \dfrac{3{,}3}{1024} \approx 3{,}2\ \text{mV}$. $1\,\%$ d'humidité correspond à $30\ \text{mV}$ : la résolution est d'environ $0{,}11\,\%$. À $60\,\%$, la tension vaut $1{,}8\ \text{V}$ : $N = \dfrac{1{,}8}{3{,}3} \times 1024 \approx 558$.
+5. L'envoi ajoute en moyenne $20 \times \dfrac{0{,}050}{300}\ \text{mA} \approx 3{,}3\ \mu\text{A}$. Le total est de $13{,}3\ \mu\text{A}$ : $\dfrac{2{,}5}{13{,}3 \times 10^{-6}} \approx 1{,}9 \times 10^5\ \text{h}$, soit environ $21$ ans. En pratique, la pile vieillit et se vide seule avant.
+6. L'envoi ajoute $20 \times \dfrac{0{,}050}{10} = 0{,}10\ \text{mA}$. Le total est de $110\ \mu\text{A}$ : $2{,}3 \times 10^4\ \text{h}$, soit $2{,}6$ ans. L'humidité d'une serre varie lentement : une mesure toutes les $5$ minutes suffit.
+7. On cherche chaque numéro dans la liste reçue.
+
+```python
+def manquants(recus, n):
+    absents = []
+    for numero in range(0, n):
+        trouve = False
+        for k in range(0, len(recus)):
+            if recus[k] == numero:
+                trouve = True
+        if not trouve:
+            absents.append(numero)
+    return absents
+```
 
 </DsSolution>

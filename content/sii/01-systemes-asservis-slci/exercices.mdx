@@ -1,4 +1,23 @@
-## Exercice 1 — Identifier un premier ordre
+## Exercice 1 — Réduire un schéma-bloc
+
+La chaîne directe d'un asservissement a pour fonction de transfert $A(p) = \dfrac{20}{1 + 2p}$ (temps en secondes). Le capteur de la chaîne de retour est un gain $B = 0{,}45$.
+1. Donner la FTBO, puis la FTBF avec la formule de Black.
+2. Écrire la FTBF sous forme canonique. Donner son gain statique, sa constante de temps et son temps de réponse à 5 %.
+3. Comparer avec la chaîne directe seule. Que gagne-t-on ? Que perd-on ?
+4. On place devant le comparateur un adaptateur de gain $0{,}45$, comme le capteur. Quelle est la sortie finale pour une consigne de $10$ ? En déduire l'erreur relative.
+5. Retrouver cette erreur avec le gain statique de la FTBO.
+
+<DsSolution title="Corrigé">
+
+1. $\text{FTBO}(p) = A(p)\,B = \dfrac{9}{1 + 2p}$. $\text{FTBF}(p) = \dfrac{A}{1 + AB} = \dfrac{20}{1 + 2p + 9} = \dfrac{20}{10 + 2p}$.
+2. $\text{FTBF}(p) = \dfrac{2}{1 + 0{,}20\,p}$ : gain $2$, constante de temps $0{,}20\ \text{s}$, $t_{r5\%} = 3\tau = 0{,}60\ \text{s}$.
+3. Le système est dix fois plus rapide ($0{,}20\ \text{s}$ au lieu de $2\ \text{s}$), mais son gain est dix fois plus petit ($2$ au lieu de $20$) : il faut une consigne plus grande pour la même sortie.
+4. $S_\infty = 2 \times 0{,}45 \times 10 = 9$. Il manque $1$, soit $10\,\%$.
+5. La boucle équivaut à un retour unitaire, avec $K_{BO} = 9$ : $\dfrac{1}{1 + K_{BO}} = \dfrac{1}{10} = 10\,\%$.
+
+</DsSolution>
+
+## Exercice 2 — Identifier un premier ordre
 
 On applique un échelon de $5\ \text{V}$ à un moteur. La vitesse finale est de $100\ \text{rad}\cdot\text{s}^{-1}$ et elle atteint $63\ \text{rad}\cdot\text{s}^{-1}$ au bout de $0{,}10\ \text{s}$. La tangente à l'origine n'est pas horizontale.
 1. Donner la fonction de transfert.
@@ -13,7 +32,7 @@ On applique un échelon de $5\ \text{V}$ à un moteur. La vitesse finale est de 
 
 </DsSolution>
 
-## Exercice 2 — Asservissement de position
+## Exercice 3 — Asservissement de position
 
 La chaîne directe d'un axe est $\frac{K}{p(1 + 0{,}1p)}$, avec un retour unitaire.
 1. Calculer la FTBF et l'écrire sous forme canonique.
@@ -28,7 +47,28 @@ La chaîne directe d'un axe est $\frac{K}{p(1 + 0{,}1p)}$, avec un retour unitai
 
 </DsSolution>
 
-## Exercice 3 — Tracé de Bode
+## Exercice 4 — Le niveau d'une cuve
+
+Une cuve de section $S = 2{,}0\ \text{m}^2$ reçoit le débit $q_e(t)$, réglé par une vanne, et perd le débit $q_s(t)$, pris par les usagers. Son niveau vérifie $S\,\dfrac{\mathrm{d}h}{\mathrm{d}t} = q_e - q_s$. On part de conditions initiales nulles. Le niveau est mesuré, avec un retour unitaire.
+1. Passer dans le domaine de Laplace. Quel bloc relie $Q_e(p) - Q_s(p)$ à $H(p)$ ?
+2. La vanne applique $q_e = K\,(h_c - h)$. Montrer que $H(p) = \dfrac{1}{1 + \frac{S}{K}p}\left(H_c(p) - \dfrac{Q_s(p)}{K}\right)$.
+3. Quelle valeur de $K$ donne un temps de réponse à 5 % de $10$ minutes ?
+4. Les usagers prennent $2{,}0\ \text{L}\cdot\text{s}^{-1}$. De combien le niveau se stabilise-t-il sous la consigne ?
+5. On remplace $K$ par le correcteur proportionnel intégral $K\left(1 + \dfrac{1}{T_i\,p}\right)$. Calculer $\dfrac{H(p)}{Q_s(p)}$ pour $H_c = 0$ et montrer que cet écart devient nul.
+6. Quelle valeur de $T_i$ donne un coefficient d'amortissement $\xi = 1$ ?
+
+<DsSolution title="Corrigé">
+
+1. $S\,p\,H(p) = Q_e(p) - Q_s(p)$ : c'est le bloc $\dfrac{1}{S\,p}$, un intégrateur.
+2. $S\,p\,H = K(H_c - H) - Q_s$, donc $(K + S\,p)\,H = K\,H_c - Q_s$. On divise par $K$.
+3. La constante de temps est $\dfrac{S}{K}$ : $3\,\dfrac{S}{K} = 600\ \text{s}$, donc $K = \dfrac{3 \times 2{,}0}{600} = 1{,}0 \times 10^{-2}\ \text{m}^2\cdot\text{s}^{-1}$.
+4. En régime permanent, $h = h_c - \dfrac{q_s}{K}$ : l'écart vaut $\dfrac{2{,}0 \times 10^{-3}}{1{,}0 \times 10^{-2}} = 0{,}20\ \text{m}$.
+5. $S\,p\,H = -K\left(1 + \dfrac{1}{T_ip}\right)H - Q_s$, donc $\dfrac{H(p)}{Q_s(p)} = \dfrac{-p}{S\,p^2 + K\,p + \frac{K}{T_i}}$. Pour un échelon $\dfrac{q_0}{p}$, le théorème de la valeur finale donne $\displaystyle\lim_{p \to 0} \frac{-q_0\,p}{S\,p^2 + K\,p + \frac{K}{T_i}} = 0$. L'intégrateur du correcteur est placé avant la perturbation : c'est lui qui annule l'écart.
+6. On met $\dfrac{K}{T_i}$ en facteur au dénominateur : $1 + T_i\,p + \dfrac{S\,T_i}{K}\,p^2$. Donc $\omega_0 = \sqrt{\dfrac{K}{S\,T_i}}$ et $\dfrac{2\xi}{\omega_0} = T_i$, d'où $\xi = \dfrac{1}{2}\sqrt{\dfrac{K\,T_i}{S}}$. $\xi = 1$ donne $T_i = \dfrac{4S}{K} = 800\ \text{s}$.
+
+</DsSolution>
+
+## Exercice 5 — Tracé de Bode
 
 Soit $H(p) = \frac{100}{(1 + p)(1 + 0{,}01p)}$.
 1. Donner les pulsations de cassure et le gain statique en dB.
@@ -43,7 +83,7 @@ Soit $H(p) = \frac{100}{(1 + p)(1 + 0{,}01p)}$.
 
 </DsSolution>
 
-## Exercice 4 — Réglage d'un correcteur PI
+## Exercice 6 — Réglage d'un correcteur PI
 
 Un four a pour fonction de transfert $H(p) = \frac{5}{1 + 200p}$ (température en °C, commande en %). Il est corrigé par $C(p) = K_p\frac{1 + T_ip}{T_ip}$, avec un retour unitaire.
 1. Quelle est l'erreur statique avec un correcteur proportionnel $K_p = 1$ pour une consigne de $60\ ^\circ\text{C}$ au-dessus de l'ambiante ?
@@ -57,5 +97,55 @@ Un four a pour fonction de transfert $H(p) = \frac{5}{1 + 200p}$ (température e
 2. $\text{FTBO} = \frac{5K_p}{200p} = \frac{K_p}{40p}$, donc $\text{FTBF} = \frac{1}{1 + \frac{40}{K_p}p}$ : premier ordre de gain $1$, sans erreur statique.
 3. $3 \times \frac{40}{K_p} = 120$, donc $K_p = 1{,}0$.
 4. À $t = 0^+$, l'écart vaut $60\ ^\circ\text{C}$ et la commande $K_p \times 60 = 60\,\%$ : elle reste sous $100\,\%$, il n'y a pas de saturation.
+
+</DsSolution>
+
+## Exercice 7 — Régler l'axe d'un télescope (niveau DS)
+
+Un télescope suit des objets du ciel. On a relevé la réponse fréquentielle de la boucle ouverte d'un de ses axes, à retour unitaire, avec un correcteur proportionnel $K_p = 1$ :
+
+| $\omega$ ($\text{rad}\cdot\text{s}^{-1}$) | $0{,}1$ | $1$ | $5$ | $7{,}8$ | $10$ | $32$ | $50$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Gain (dB) | $40$ | $20$ | $5$ | $0$ | $-3$ | $-21$ | $-29$ |
+| Phase (°) | $-91$ | $-96$ | $-119$ | $-132$ | $-141$ | $-180$ | $-195$ |
+
+1. Relever la pente du gain et la phase aux basses fréquences. En déduire la classe de la FTBO, puis l'erreur statique pour un échelon de position.
+2. Relever la marge de phase et la marge de gain.
+3. On veut une marge de phase d'au moins $60^\circ$. Quelle est, d'après ce relevé, la plus grande valeur de $K_p$ qui convient ? On donne $10^{-0{,}25} \approx 0{,}56$.
+4. À partir de quelle valeur de $K_p$ l'axe devient-il instable ? On donne $10^{1{,}05} \approx 11$.
+5. Avec le réglage de la question 3, le télescope suit un satellite dont la direction tourne à $0{,}50$ degré par seconde. Calculer l'erreur de traînage. L'image montre $0{,}10^\circ$ de large et elle est centrée sur la direction visée. Le satellite y reste-t-il ?
+6. On utilise le correcteur $C(p) = 0{,}56\,\dfrac{1 + T_i\,p}{T_i\,p}$, avec $T_i = 2{,}0\ \text{s}$. Que devient l'erreur de traînage ? Quelle est la nouvelle marge de phase ? On donne $\arctan 10 \approx 84^\circ$.
+
+<DsSolution title="Corrigé">
+
+1. Entre $0{,}1$ et $1\ \text{rad}\cdot\text{s}^{-1}$, le gain perd $20\ \text{dB}$ en une décade et la phase est proche de $-90^\circ$ : la FTBO contient un intégrateur, elle est de classe $1$. L'erreur statique est nulle.
+2. Le gain est nul à $7{,}8\ \text{rad}\cdot\text{s}^{-1}$ : $M_\varphi = 180 - 132 = 48^\circ$. La phase vaut $-180^\circ$ à $32\ \text{rad}\cdot\text{s}^{-1}$ : $M_G = 21\ \text{dB}$.
+3. À $5\ \text{rad}\cdot\text{s}^{-1}$, la phase est de $-119^\circ$ : si le gain s'y annule, la marge est de $61^\circ$. Il faut baisser le gain de $5\ \text{dB}$ : $K_p = 10^{-\frac{5}{20}} \approx 0{,}56$. Le correcteur proportionnel ne change pas la phase.
+4. Quand la marge de gain est épuisée : $20\log K_p = 21$, donc $K_p \approx 11$.
+5. Aux basses fréquences, la FTBO vaut à peu près $\dfrac{K_v}{p}$. À $1\ \text{rad}\cdot\text{s}^{-1}$, $20\log K_v = 20$ pour $K_p = 1$, donc $K_v = 10\,K_p = 5{,}6\ \text{s}^{-1}$. $\varepsilon_v = \dfrac{0{,}50}{5{,}6} \approx 0{,}089^\circ$. L'image ne montre que $0{,}05^\circ$ de chaque côté du centre : le satellite sort de l'image.
+6. Le correcteur ajoute un intégrateur : la FTBO est de classe $2$ et l'erreur de traînage devient nulle. À $5\ \text{rad}\cdot\text{s}^{-1}$, $T_i\,\omega = 10$ : le gain du terme $\dfrac{1 + T_ip}{T_ip}$ est très proche de $1$ et sa phase vaut $84 - 90 = -6^\circ$. La pulsation à $0\ \text{dB}$ ne change presque pas : $M_\varphi \approx 61 - 6 = 55^\circ$.
+
+</DsSolution>
+
+## Exercice 8 — Un drone garde son altitude (niveau DS)
+
+Un drone de masse $m = 1{,}0\ \text{kg}$ se déplace verticalement. Ses hélices exercent une poussée $F(t)$ vers le haut, de $20\ \text{N}$ au maximum. On néglige l'action de l'air sur son corps, et on prend $g = 10\ \text{m}\cdot\text{s}^{-2}$. On note $z$ son altitude et $z_c$ l'altitude demandée.
+1. Écrire le principe fondamental sur la verticale. Montrer que $Z(p) = \dfrac{1}{m\,p^2}\left(F(p) - P(p)\right)$, où $P(p)$ est la transformée du poids.
+2. On essaie $F = K\,(z_c - z)$. On oublie d'abord le poids. Calculer la FTBF. Que vaut $\xi$ ? Décrire la réponse à un échelon.
+3. On mesure aussi la vitesse, et on prend $F = K\,(z_c - z) - \lambda\,\dot{z}$. Exprimer $\omega_0$ et $\xi$ de la nouvelle FTBF.
+4. Choisir $K$ et $\lambda$ pour avoir $\omega_0 = 4{,}0\ \text{rad}\cdot\text{s}^{-1}$ et $\xi = 0{,}70$. Estimer le temps de réponse, avec $t_{r5\%}\,\omega_0 \approx 3$.
+5. On tient compte du poids. De combien le drone se stabilise-t-il sous l'altitude demandée ?
+6. Le calculateur ajoute à la poussée la valeur constante $m\,g$. Le drone emporte ensuite un colis de $0{,}10\ \text{kg}$. Quel écart reste-t-il ? Comment l'annuler ?
+7. Avec cette compensation et sans colis, quel est le plus grand échelon d'altitude que l'on peut demander sans saturer la poussée au départ ?
+
+<DsSolution title="Corrigé">
+
+1. $m\ddot{z} = F - mg$. Avec des conditions initiales nulles, $m\,p^2\,Z(p) = F(p) - P(p)$.
+2. $m\,p^2\,Z = K(Z_c - Z)$, donc $\dfrac{Z}{Z_c} = \dfrac{1}{1 + \frac{m}{K}p^2}$. Il n'y a pas de terme en $p$ : $\xi = 0$. Le drone oscille sans fin autour de l'altitude demandée, entre $0$ et deux fois l'échelon.
+3. $(m\,p^2 + \lambda\,p + K)\,Z = K\,Z_c$, donc $\omega_0 = \sqrt{\dfrac{K}{m}}$ et $\dfrac{2\xi}{\omega_0} = \dfrac{\lambda}{K}$, d'où $\xi = \dfrac{\lambda}{2\sqrt{K\,m}}$. Le retour de vitesse crée l'amortissement.
+4. $K = m\,\omega_0^2 = 16\ \text{N}\cdot\text{m}^{-1}$ et $\lambda = 2\xi\,m\,\omega_0 = 5{,}6\ \text{N}\cdot\text{s}\cdot\text{m}^{-1}$. $t_{r5\%} \approx \dfrac{3}{4{,}0} = 0{,}75\ \text{s}$.
+5. En régime permanent, $\dot{z} = 0$ et la poussée équilibre le poids : $K\,\varepsilon = mg$, donc $\varepsilon = \dfrac{10}{16} \approx 0{,}63\ \text{m}$. C'est beaucoup trop.
+6. Il ne reste que le poids du colis : $\varepsilon = \dfrac{1{,}0}{16} \approx 6\ \text{cm}$. Un correcteur proportionnel intégral, placé avant la perturbation, annule l'écart quelle que soit la charge.
+7. Au départ, la vitesse est nulle : $F(0^+) = mg + K\,\Delta z \le 20$, donc $\Delta z \le \dfrac{10}{16} \approx 0{,}63\ \text{m}$. Au-delà, la poussée sature et le modèle linéaire n'est plus valable au départ.
 
 </DsSolution>

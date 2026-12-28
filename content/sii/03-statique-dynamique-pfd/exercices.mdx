@@ -1,6 +1,25 @@
 On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
 
-## Exercice 1 — Potence
+## Exercice 1 — Une brouette
+
+Une brouette chargée a une masse de $60\ \text{kg}$. On la tient immobile, pieds levés, sur un sol horizontal. Son centre de gravité $G$ est à $50\ \text{cm}$ de l'axe de la roue et les poignées à $1{,}50\ \text{m}$, distances mesurées horizontalement. Les efforts des mains sont verticaux.
+1. Isoler la brouette et faire le bilan des actions extérieures.
+2. Calculer la force que chaque bras doit exercer.
+3. Calculer l'action du sol sur la roue.
+4. On rapproche le chargement de la roue : $G$ n'est plus qu'à $30\ \text{cm}$ de l'axe. Que devient la force de chaque bras ?
+5. Pourquoi écrit-on l'équation de moment sur l'axe de la roue plutôt qu'ailleurs ?
+
+<DsSolution title="Corrigé">
+
+1. Le poids ($600\ \text{N}$ en $G$, vers le bas), l'action des deux mains ($F$ aux poignées, vers le haut) et l'action du sol sur la roue ($N$, vers le haut).
+2. Équilibre des moments sur l'axe de la roue : $1{,}50\,F = 0{,}50 \times 600$, donc $F = 200\ \text{N}$, soit $100\ \text{N}$ par bras.
+3. Équilibre des forces : $N = 600 - 200 = 400\ \text{N}$.
+4. $F = \dfrac{0{,}30 \times 600}{1{,}50} = 120\ \text{N}$, soit $60\ \text{N}$ par bras. La roue porte alors $480\ \text{N}$.
+5. L'action du sol passe par l'axe de la roue : son moment y est nul. L'équation ne contient plus qu'une inconnue, $F$.
+
+</DsSolution>
+
+## Exercice 2 — Potence
 
 Une potence est formée d'une barre horizontale $OA$ de longueur $2{,}0\ \text{m}$, articulée en $O$ sur un mur, et d'un câble accroché en $A$ et fixé au mur au-dessus de $O$, à $30^\circ$ de la barre. Une charge de $100\ \text{kg}$ est suspendue en $A$. On néglige le poids de la barre.
 1. Calculer la tension du câble.
@@ -13,7 +32,7 @@ Une potence est formée d'une barre horizontale $OA$ de longueur $2{,}0\ \text{m
 
 </DsSolution>
 
-## Exercice 2 — Frein à disque
+## Exercice 3 — Frein à disque
 
 Deux plaquettes serrent un disque avec un effort $F = 4{,}0\ \text{kN}$ chacune, à un rayon moyen $r = 0{,}12\ \text{m}$. Le coefficient de frottement est $f = 0{,}40$. L'arbre a une inertie équivalente $J = 1{,}92\ \text{kg}\cdot\text{m}^2$ et tourne à $100\ \text{rad}\cdot\text{s}^{-1}$.
 1. Calculer le couple de freinage.
@@ -28,7 +47,28 @@ Deux plaquettes serrent un disque avec un effort $F = 4{,}0\ \text{kN}$ chacune,
 
 </DsSolution>
 
-## Exercice 3 — Dimensionner un moteur de levage
+## Exercice 4 — L'axe d'une machine-outil
+
+Un moteur entraîne directement une vis à billes de pas $p_v = 10\ \text{mm}$, qui déplace une table de masse $M = 200\ \text{kg}$ sur un guidage horizontal. Le moteur et la vis ont ensemble un moment d'inertie $J = 1{,}5 \times 10^{-3}\ \text{kg}\cdot\text{m}^2$. L'outil exerce sur la table un effort résistant $F$. On néglige les frottements. On donne $\dfrac{p_v}{2\pi} \approx 1{,}6 \times 10^{-3}\ \text{m}\cdot\text{rad}^{-1}$.
+1. La table avance à $12\ \text{m}\cdot\text{min}^{-1}$. Quelle est la vitesse du moteur en tours par minute ?
+2. Exprimer l'énergie cinétique de l'ensemble en fonction de la vitesse $\omega$ du moteur. En déduire l'inertie équivalente $J_{eq}$ et la calculer.
+3. Avec le théorème de l'énergie cinétique, montrer que le couple du moteur vaut $C_m = J_{eq}\,\dot{\omega} + F\,\dfrac{p_v}{2\pi}$.
+4. Calculer ce couple pendant l'usinage, à vitesse constante, avec $F = 3{,}0\ \text{kN}$.
+5. Hors usinage ($F = 0$), la table accélère à $5{,}0\ \text{m}\cdot\text{s}^{-2}$. Calculer le couple.
+6. On envisage une vis de pas $20\ \text{mm}$, avec le même $J$. Que deviennent ces deux couples ? Conclure.
+
+<DsSolution title="Corrigé">
+
+1. Un tour fait avancer de $10\ \text{mm}$ : $\dfrac{12\,000}{10} = 1200\ \text{tr}\cdot\text{min}^{-1}$.
+2. $v = \dfrac{p_v}{2\pi}\,\omega$, donc $E_c = \dfrac{1}{2}J\omega^2 + \dfrac{1}{2}Mv^2 = \dfrac{1}{2}\left[J + M\left(\dfrac{p_v}{2\pi}\right)^2\right]\omega^2$. $J_{eq} = 1{,}5 \times 10^{-3} + 200 \times 2{,}56 \times 10^{-6} \approx 2{,}0 \times 10^{-3}\ \text{kg}\cdot\text{m}^2$. La table compte pour un quart.
+3. $\dfrac{\mathrm{d}E_c}{\mathrm{d}t} = J_{eq}\,\omega\,\dot{\omega} = C_m\,\omega - F\,v = \left(C_m - F\,\dfrac{p_v}{2\pi}\right)\omega$. On divise par $\omega$.
+4. $C_m = 3000 \times 1{,}6 \times 10^{-3} = 4{,}8\ \text{N}\cdot\text{m}$.
+5. $\dot{\omega} = \dfrac{5{,}0}{1{,}6 \times 10^{-3}} \approx 3{,}1 \times 10^3\ \text{rad}\cdot\text{s}^{-2}$, donc $C_m \approx 6{,}3\ \text{N}\cdot\text{m}$.
+6. L'inertie de la table est multipliée par $4$ : $J_{eq} \approx 1{,}5 \times 10^{-3} + 2{,}0 \times 10^{-3} = 3{,}5 \times 10^{-3}\ \text{kg}\cdot\text{m}^2$, mais $\dot{\omega}$ est divisée par $2$. Le couple d'accélération vaut environ $5{,}5\ \text{N}\cdot\text{m}$, un peu moins qu'avant. En revanche, le couple d'usinage double : $9{,}6\ \text{N}\cdot\text{m}$. Pour usiner, on garde le pas de $10\ \text{mm}$. Pour une machine qui ne fait que déplacer des pièces, le pas de $20\ \text{mm}$ serait meilleur.
+
+</DsSolution>
+
+## Exercice 5 — Dimensionner un moteur de levage
 
 Un treuil soulève $m = 500\ \text{kg}$ à $v = 0{,}50\ \text{m}\cdot\text{s}^{-1}$. Le tambour a un rayon $R = 0{,}10\ \text{m}$. Le réducteur a un rapport $\frac{1}{30}$ et un rendement de $0{,}80$. L'inertie de l'arbre moteur est $J_m = 0{,}020\ \text{kg}\cdot\text{m}^2$.
 1. Calculer la vitesse du moteur.
@@ -45,7 +85,7 @@ Un treuil soulève $m = 500\ \text{kg}$ à $v = 0{,}50\ \text{m}\cdot\text{s}^{-
 
 </DsSolution>
 
-## Exercice 4 — Poutre console
+## Exercice 6 — Poutre console
 
 Une poutre en acier de longueur $L = 1{,}0\ \text{m}$, encastrée en $x = 0$, porte une charge $F = 600\ \text{N}$ vers le bas à son extrémité. Sa section est un rectangle de largeur $b = 20\ \text{mm}$ et de hauteur $h = 60\ \text{mm}$. $E = 200\ \text{GPa}$ et $R_e = 240\ \text{MPa}$.
 1. Exprimer le moment fléchissant $M_{fz}(x)$. Où est-il maximal en valeur absolue ?
@@ -57,5 +97,51 @@ Une poutre en acier de longueur $L = 1{,}0\ \text{m}$, encastrée en $x = 0$, po
 1. On isole le tronçon de droite : $M_{fz}(x) = -F(L - x)$. $|M_{fz}|$ est maximal à l'encastrement : $FL = 600\ \text{N}\cdot\text{m}$.
 2. $I = \frac{bh^3}{12} = \frac{20 \times 60^3}{12} = 3{,}6 \times 10^5\ \text{mm}^4$. $\sigma_{\max} = \frac{6{,}0 \times 10^5 \times 30}{3{,}6 \times 10^5} = 50\ \text{MPa}$. Coefficient de sécurité : $\frac{240}{50} = 4{,}8$.
 3. $EIy'' = -F(L - x)$. Avec $y'(0) = 0$ et $y(0) = 0$ : $EIy = -F\left(\frac{Lx^2}{2} - \frac{x^3}{6}\right)$, donc $y(L) = -\frac{FL^3}{3EI}$. $EI = 200 \times 10^9 \times 3{,}6 \times 10^{-7} = 7{,}2 \times 10^4\ \text{N}\cdot\text{m}^2$ : la flèche vaut $\frac{600}{2{,}16 \times 10^5} \approx 2{,}8\ \text{mm}$.
+
+</DsSolution>
+
+## Exercice 7 — Freiner : le transfert de charge (niveau DS)
+
+Une voiture de masse $m = 1200\ \text{kg}$ freine en ligne droite sur une route horizontale, avec une décélération $a$. Son centre d'inertie $G$ est à $h = 0{,}50\ \text{m}$ du sol, à égale distance des deux essieux, séparés de $L = 2{,}5\ \text{m}$. On note $N_1$ et $T_1$ les efforts normal et tangentiel du sol sur les roues avant, $N_2$ et $T_2$ sur les roues arrière. On néglige l'inertie des roues et l'action de l'air.
+1. Que valent $N_1$ et $N_2$ à l'arrêt ?
+2. Appliquer le théorème de la résultante dynamique à la voiture qui freine.
+3. Pourquoi la somme des moments en $G$ est-elle nulle, alors que la voiture accélère ? Écrire cette équation.
+4. Montrer que $N_1 = \dfrac{mg}{2} + \dfrac{m\,a\,h}{L}$ et $N_2 = \dfrac{mg}{2} - \dfrac{m\,a\,h}{L}$. Calculer ces efforts pour $a = 6{,}0\ \text{m}\cdot\text{s}^{-2}$.
+5. Le coefficient de frottement vaut $f = 0{,}80$. Quelle est la décélération maximale, si les quatre roues sont à la limite du glissement ? Quelle part du freinage les roues avant assurent-elles alors ?
+6. Les freins d'un modèle ancien partagent toujours l'effort en deux parts égales. Pour quelle décélération les roues arrière se bloquent-elles ? Pourquoi est-ce dangereux ?
+7. Sur une moto, $h = 0{,}70\ \text{m}$ et $L = 1{,}4\ \text{m}$, avec $G$ au milieu. À partir de quelle décélération la roue arrière se soulève-t-elle ?
+
+<DsSolution title="Corrigé">
+
+1. Par symétrie, $6000\ \text{N}$ chacun.
+2. Sur la verticale : $N_1 + N_2 = mg$. Sur l'horizontale : $T_1 + T_2 = m\,a$, vers l'arrière.
+3. La voiture est en translation : son moment dynamique **en $G$** est nul. Ce ne serait pas vrai en un point quelconque. Les efforts tangentiels font piquer la voiture vers l'avant, les efforts normaux compensent : $(N_1 - N_2)\,\dfrac{L}{2} = (T_1 + T_2)\,h$.
+4. $N_1 - N_2 = \dfrac{2\,m\,a\,h}{L}$ et $N_1 + N_2 = mg$ : on additionne et on soustrait. Le transfert vaut $\dfrac{1200 \times 6{,}0 \times 0{,}50}{2{,}5} = 1440\ \text{N}$ : $N_1 = 7440\ \text{N}$ et $N_2 = 4560\ \text{N}$.
+5. $T_1 + T_2 = f(N_1 + N_2) = f\,mg$, donc $a = f\,g = 8{,}0\ \text{m}\cdot\text{s}^{-2}$. Alors $N_1 = 6000 + 1920 = 7920\ \text{N}$ : les roues avant assurent $\dfrac{7920}{12\,000} = 66\,\%$ du freinage.
+6. $T_2 = \dfrac{ma}{2}$ atteint $f\,N_2$ : $\dfrac{ma}{2} = f\left(\dfrac{mg}{2} - \dfrac{m\,a\,h}{L}\right)$, donc $a = \dfrac{f\,g}{1 + 2f\frac{h}{L}} = \dfrac{8{,}0}{1{,}32} \approx 6{,}1\ \text{m}\cdot\text{s}^{-2}$. Des roues qui glissent ne guident plus la voiture : l'arrière part sur le côté et elle fait un tête-à-queue.
+7. $N_2 = 0$ : $\dfrac{mg}{2} = \dfrac{m\,a\,h}{L}$, donc $a = \dfrac{g\,L}{2h} = 10\ \text{m}\cdot\text{s}^{-2}$. Il faut un très bon pneu, avec $f \ge 1$.
+
+</DsSolution>
+
+## Exercice 8 — Un plongeoir (niveau DS)
+
+Un plongeoir est une planche horizontale de $4{,}0\ \text{m}$. Elle est articulée en $A$ ($x = 0$) et repose sur un rouleau en $B$, à $AB = d = 1{,}5\ \text{m}$. Un plongeur de $80\ \text{kg}$ se tient immobile au bout $C$, avec $BC = c = 2{,}5\ \text{m}$. On note $F$ son poids et on néglige celui de la planche. Sa section est un rectangle de largeur $0{,}50\ \text{m}$ et d'épaisseur $e = 40\ \text{mm}$. On donne $E = 70\ \text{GPa}$ et $R_e = 150\ \text{MPa}$.
+1. Calculer les actions sur la planche en $A$ et en $B$. Dans quel sens l'articulation $A$ agit-elle ?
+2. Déterminer le moment fléchissant $M_{fz}(x)$ entre $A$ et $B$, puis entre $B$ et $C$. Tracer le diagramme. Où est-il maximal en valeur absolue ?
+3. Calculer $I_{Gz}$, puis la contrainte maximale. On donne $0{,}50 \times \dfrac{0{,}040^3}{12} \approx 2{,}67 \times 10^{-6}\ \text{m}^4$.
+4. En sautant sur la planche, le plongeur appuie trois fois plus fort. Calculer le coefficient de sécurité.
+5. Intégrer $E\,I_{Gz}\,y'' = M_{fz}$ entre $A$ et $B$. Montrer que la pente en $B$ vaut $y'(d) = -\dfrac{F\,c\,d}{3\,E\,I_{Gz}}$.
+6. Intégrer entre $B$ et $C$, en posant $u = x - d$. Montrer que le bout descend de $\dfrac{F\,c^2\,(c + d)}{3\,E\,I_{Gz}}$.
+7. Calculer ce déplacement. On donne $3 \times 70 \times 2{,}67 \approx 560$. Que devient-il si on avance le rouleau de $50\ \text{cm}$ vers le bout ?
+
+<DsSolution title="Corrigé">
+
+1. Moments en $A$ : $d\,R_B = (c + d)\,F$, donc $R_B = \dfrac{4{,}0 \times 800}{1{,}5} \approx 2133\ \text{N}$ vers le haut. $R_A = 800 - 2133 \approx -1333\ \text{N}$ : l'articulation tire la planche **vers le bas**. Sans elle, la planche basculerait.
+2. Avec les actions situées à droite de la coupure. Entre $B$ et $C$ : $M_{fz} = -F\,(c + d - x)$. Entre $A$ et $B$ : $M_{fz} = -F\,(c + d - x) + R_B\,(d - x) = -\dfrac{F\,c}{d}\,x$. Le diagramme part de $0$ en $A$, descend jusqu'à $-F\,c$ en $B$, puis remonte à $0$ en $C$. Le maximum est en $B$ : $F\,c = 2000\ \text{N}\cdot\text{m}$.
+3. $\sigma_{\max} = \dfrac{F\,c}{I_{Gz}} \times \dfrac{e}{2} = \dfrac{2000 \times 0{,}020}{2{,}67 \times 10^{-6}} \approx 15\ \text{MPa}$.
+4. La contrainte est triplée : $45\ \text{MPa}$. $s = \dfrac{150}{45} \approx 3{,}3$.
+5. $E\,I_{Gz}\,y' = -\dfrac{F\,c}{2d}\,x^2 + C_1$ et $E\,I_{Gz}\,y = -\dfrac{F\,c}{6d}\,x^3 + C_1\,x$, car $y(0) = 0$. $y(d) = 0$ donne $C_1 = \dfrac{F\,c\,d}{6}$. Donc $E\,I_{Gz}\,y'(d) = -\dfrac{F\,c\,d}{2} + \dfrac{F\,c\,d}{6} = -\dfrac{F\,c\,d}{3}$.
+6. $E\,I_{Gz}\,y'' = -F\,(c - u)$. La pente est continue en $B$ : $E\,I_{Gz}\,y' = -F\left(c\,u - \dfrac{u^2}{2}\right) - \dfrac{F\,c\,d}{3}$. Avec $y = 0$ en $B$ : $E\,I_{Gz}\,y = -F\left(\dfrac{c\,u^2}{2} - \dfrac{u^3}{6}\right) - \dfrac{F\,c\,d}{3}\,u$. En $u = c$ : $E\,I_{Gz}\,y = -\dfrac{F\,c^3}{3} - \dfrac{F\,c^2\,d}{3} = -\dfrac{F\,c^2(c + d)}{3}$.
+7. $\dfrac{800 \times 6{,}25 \times 4{,}0}{3 \times 70 \times 10^9 \times 2{,}67 \times 10^{-6}} = \dfrac{20\,000}{560 \times 10^3} \approx 3{,}6\ \text{cm}$. Avec $c = 2{,}0\ \text{m}$ et $c + d = 4{,}0\ \text{m}$ : $\dfrac{800 \times 4{,}0 \times 4{,}0}{560 \times 10^3} \approx 2{,}3\ \text{cm}$. La planche devient plus raide : c'est ainsi que les plongeurs règlent sa souplesse.
 
 </DsSolution>

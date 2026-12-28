@@ -1,15 +1,19 @@
-## Exercice 1 — Bras de robot
+## Exercice 1 — Un étau d'établi
 
-Un bras $1$ de longueur $OA = a$ tourne par rapport au bâti $0$ de l'angle $\alpha$ autour de $(O, \vec{z})$. Un second bras $2$ de longueur $AB = b$ tourne par rapport au bras $1$ de l'angle $\beta$ autour de $(A, \vec{z})$. On note $\overrightarrow{OA} = a\,\vec{x}_1$ et $\overrightarrow{AB} = b\,\vec{x}_2$.
-1. Donner $\vec{\Omega}(1/0)$ et $\vec{\Omega}(2/0)$.
-2. Calculer $\vec{V}(B/0)$ par dérivation.
-3. Calculer l'accélération $\vec{\Gamma}(A/0)$.
+Un étau est formé d'un corps $0$ fixé à l'établi, d'un mors mobile $1$ qui coulisse dans le corps et d'une vis $2$. La vis tourne dans le mors mobile, sans pouvoir s'en écarter, et se visse dans le corps. Son pas est de $4{,}0\ \text{mm}$. On la tourne avec une poignée dont le bout est à $15\ \text{cm}$ de l'axe.
+1. Nommer les liaisons $1/0$, $2/0$ et $2/1$, et donner leur nombre de degrés de liberté.
+2. Tracer le graphe des liaisons. Combien faut-il de paramètres pour décrire la position de l'étau ?
+3. Combien de tours faut-il pour déplacer le mors de $30\ \text{mm}$ ?
+4. La vis tourne d'un tour par seconde. Calculer la vitesse du mors, puis la vitesse du bout de la poignée dans son mouvement de rotation.
+5. Comparer ces deux vitesses. Sans frottement, par combien l'effort de la main serait-il multiplié ?
 
 <DsSolution title="Corrigé">
 
-1. $\vec{\Omega}(1/0) = \dot\alpha\,\vec{z}$ et $\vec{\Omega}(2/0) = (\dot\alpha + \dot\beta)\,\vec{z}$.
-2. $\overrightarrow{OB} = a\,\vec{x}_1 + b\,\vec{x}_2$, donc $\vec{V}(B/0) = a\dot\alpha\,\vec{y}_1 + b(\dot\alpha + \dot\beta)\,\vec{y}_2$.
-3. $\vec{V}(A/0) = a\dot\alpha\,\vec{y}_1$, donc $\vec{\Gamma}(A/0) = a\ddot\alpha\,\vec{y}_1 - a\dot\alpha^2\,\vec{x}_1$.
+1. $1/0$ : glissière, $1$ degré de liberté. $2/0$ : hélicoïdale, $1$ degré de liberté (la rotation et la translation sont liées par le pas). $2/1$ : pivot, $1$ degré de liberté.
+2. Le graphe est un triangle $0 - 1 - 2$. Un seul paramètre suffit : l'angle de la vis, ou la position du mors.
+3. $\dfrac{30}{4{,}0} = 7{,}5$ tours.
+4. Le mors avance d'un pas par tour : $4{,}0\ \text{mm}\cdot\text{s}^{-1}$. Le bout de la poignée va à $R\,\omega = 0{,}15 \times 2\pi \approx 0{,}94\ \text{m}\cdot\text{s}^{-1}$.
+5. Le rapport vaut $\dfrac{0{,}94}{4{,}0 \times 10^{-3}} \approx 236$. Sans frottement, la puissance se conserve : la force est multipliée par $236$. En réalité, les frottements dans le filet en absorbent une grande part. Ce sont eux aussi qui empêchent l'étau de se desserrer seul.
 
 </DsSolution>
 
@@ -28,7 +32,22 @@ Un réducteur a deux étages : pignon $Z_1 = 20$ et roue $Z_2 = 60$, puis pignon
 
 </DsSolution>
 
-## Exercice 3 — Loi de vitesse en trapèze
+## Exercice 3 — Bras de robot
+
+Un bras $1$ de longueur $OA = a$ tourne par rapport au bâti $0$ de l'angle $\alpha$ autour de $(O, \vec{z})$. Un second bras $2$ de longueur $AB = b$ tourne par rapport au bras $1$ de l'angle $\beta$ autour de $(A, \vec{z})$. On note $\overrightarrow{OA} = a\,\vec{x}_1$ et $\overrightarrow{AB} = b\,\vec{x}_2$.
+1. Donner $\vec{\Omega}(1/0)$ et $\vec{\Omega}(2/0)$.
+2. Calculer $\vec{V}(B/0)$ par dérivation.
+3. Calculer l'accélération $\vec{\Gamma}(A/0)$.
+
+<DsSolution title="Corrigé">
+
+1. $\vec{\Omega}(1/0) = \dot\alpha\,\vec{z}$ et $\vec{\Omega}(2/0) = (\dot\alpha + \dot\beta)\,\vec{z}$.
+2. $\overrightarrow{OB} = a\,\vec{x}_1 + b\,\vec{x}_2$, donc $\vec{V}(B/0) = a\dot\alpha\,\vec{y}_1 + b(\dot\alpha + \dot\beta)\,\vec{y}_2$.
+3. $\vec{V}(A/0) = a\dot\alpha\,\vec{y}_1$, donc $\vec{\Gamma}(A/0) = a\ddot\alpha\,\vec{y}_1 - a\dot\alpha^2\,\vec{x}_1$.
+
+</DsSolution>
+
+## Exercice 4 — Loi de vitesse en trapèze
 
 Un chariot parcourt $1{,}2\ \text{m}$ en $2{,}0\ \text{s}$ avec une loi de vitesse en trapèze : accélération pendant $0{,}50\ \text{s}$, vitesse constante $V$, puis freinage pendant $0{,}50\ \text{s}$.
 1. Calculer $V$.
@@ -43,7 +62,26 @@ Un chariot parcourt $1{,}2\ \text{m}$ en $2{,}0\ \text{s}$ avec une loi de vites
 
 </DsSolution>
 
-## Exercice 4 — Bielle-manivelle
+## Exercice 5 — Une grue à tour
+
+La flèche $1$ d'une grue tourne autour de l'axe vertical $(O, \vec{z}_0)$ à la vitesse constante $\omega = 0{,}10\ \text{rad}\cdot\text{s}^{-1}$. Le chariot $2$ s'éloigne de l'axe à la vitesse constante $v = 0{,}50\ \text{m}\cdot\text{s}^{-1}$ par rapport à la flèche. On note $\overrightarrow{OM} = r\,\vec{x}_1$, où $M$ est un point du chariot et $\vec{x}_1$ est lié à la flèche.
+1. Nommer les liaisons $1/0$ et $2/1$.
+2. Calculer $\vec{V}(M/0)$ par dérivation vectorielle. Calculer sa norme pour $r = 20\ \text{m}$. On donne $\sqrt{4{,}25} \approx 2{,}06$.
+3. Retrouver ce résultat par composition des mouvements.
+4. Calculer l'accélération $\vec{\Gamma}(M/0)$ et ses composantes pour $r = 20\ \text{m}$.
+5. La vitesse du chariot par rapport à la flèche est constante. Pourquoi l'accélération a-t-elle quand même une composante suivant $\vec{y}_1$ ?
+
+<DsSolution title="Corrigé">
+
+1. $1/0$ : pivot d'axe $(O, \vec{z}_0)$. $2/1$ : glissière de direction $\vec{x}_1$.
+2. $\left(\dfrac{\mathrm{d}\vec{x}_1}{\mathrm{d}t}\right)_0 = \omega\,\vec{z}_0 \wedge \vec{x}_1 = \omega\,\vec{y}_1$, donc $\vec{V}(M/0) = v\,\vec{x}_1 + r\,\omega\,\vec{y}_1$. Pour $r = 20\ \text{m}$ : $0{,}50\,\vec{x}_1 + 2{,}0\,\vec{y}_1$, de norme $\sqrt{4{,}25} \approx 2{,}06\ \text{m}\cdot\text{s}^{-1}$.
+3. $\vec{V}(M \in 2/0) = \vec{V}(M \in 2/1) + \vec{V}(M \in 1/0)$. Le premier terme vaut $v\,\vec{x}_1$. Le second est la vitesse du point de la flèche situé en $M$ : $r\,\omega\,\vec{y}_1$.
+4. On dérive encore, avec $\left(\dfrac{\mathrm{d}\vec{y}_1}{\mathrm{d}t}\right)_0 = -\omega\,\vec{x}_1$ : $\vec{\Gamma}(M/0) = v\omega\,\vec{y}_1 + v\omega\,\vec{y}_1 - r\omega^2\,\vec{x}_1 = -r\omega^2\,\vec{x}_1 + 2v\omega\,\vec{y}_1$. Pour $r = 20\ \text{m}$ : $-0{,}20\,\vec{x}_1 + 0{,}10\,\vec{y}_1$, en $\text{m}\cdot\text{s}^{-2}$.
+5. Le premier $v\omega$ vient de la direction du vecteur $v\,\vec{x}_1$, qui tourne. Le second vient de $r\omega$, qui augmente quand le chariot s'éloigne. Les deux effets s'ajoutent.
+
+</DsSolution>
+
+## Exercice 6 — Bielle-manivelle
 
 Une manivelle $OA = R$ tourne de l'angle $\theta$. Une bielle $AB = L$ entraîne un piston $B$ qui se déplace sur l'axe $(O, \vec{x})$. On note $x = OB$.
 1. Écrire la fermeture géométrique et exprimer $x$ en fonction de $\theta$.
@@ -55,5 +93,49 @@ Une manivelle $OA = R$ tourne de l'angle $\theta$. Une bielle $AB = L$ entraîne
 1. $R\cos\theta + L\cos\beta = x$ et $R\sin\theta = L\sin\beta$. Donc $x = R\cos\theta + \sqrt{L^2 - R^2\sin^2\theta}$.
 2. $x_{\max} = R + L$ et $x_{\min} = L - R$ : la course vaut $2R$.
 3. $x \approx L + R\cos\theta$, donc $\dot{x} \approx -R\dot\theta\sin\theta$ : le mouvement est presque sinusoïdal.
+
+</DsSolution>
+
+## Exercice 7 — Une pompe à excentrique (niveau DS)
+
+Un disque $1$, de centre $C$ et de rayon $R = 20\ \text{mm}$, tourne autour de l'axe $(O, \vec{z})$ à la vitesse constante $\omega = 100\ \text{rad}\cdot\text{s}^{-1}$. L'axe ne passe pas par son centre : $OC = e = 5{,}0\ \text{mm}$. Le disque pousse un piston $2$, guidé verticalement suivant $\vec{y}$, dont la face du bas est plane et horizontale. Un ressort maintient le contact en $I$, le point le plus haut du disque. On note $\theta$ l'angle entre $\vec{x}$ et $\overrightarrow{OC}$.
+1. Exprimer la hauteur $y$ de la face du piston, mesurée depuis $O$, en fonction de $\theta$. Quelle est la course du piston ?
+2. Exprimer sa vitesse. Quelle est sa valeur maximale ?
+3. Donner $\overrightarrow{OI}$, puis calculer $\vec{V}(I \in 1/0)$.
+4. En déduire la vitesse de glissement du disque sur le piston. Quelle est sa plus grande norme ?
+5. Le piston a une section de $2{,}0\ \text{cm}^2$ et la pompe aspire puis refoule à chaque tour. Calculer le débit moyen en litres par minute. On donne $100\ \text{rad}\cdot\text{s}^{-1} \approx 955\ \text{tr}\cdot\text{min}^{-1}$.
+6. Pour réduire l'usure, on prend un disque plus petit et on l'entoure d'une bague $3$ montée sur billes, de centre $C$ et de rayon extérieur $R$, qui tourne librement autour de $C$. Elle roule sans glisser sur le piston. Montrer que sa vitesse de rotation est $\Omega_{3/0} = -\dfrac{e}{R}\,\omega\sin\theta$. Commenter.
+
+<DsSolution title="Corrigé">
+
+1. $C$ est à la hauteur $e\sin\theta$, et la face touche le haut du disque : $y = R + e\sin\theta$. La course vaut $2e = 10\ \text{mm}$.
+2. $\dot{y} = e\,\omega\cos\theta$, de valeur maximale $e\,\omega = 0{,}50\ \text{m}\cdot\text{s}^{-1}$.
+3. $\overrightarrow{OI} = e\cos\theta\,\vec{x} + (R + e\sin\theta)\,\vec{y}$. $\vec{V}(I \in 1/0) = \omega\,\vec{z} \wedge \overrightarrow{OI} = -\omega(R + e\sin\theta)\,\vec{x} + \omega e\cos\theta\,\vec{y}$.
+4. $\vec{V}(I \in 2/0) = e\,\omega\cos\theta\,\vec{y}$, car le piston est en translation. $\vec{V}(I \in 1/2) = \vec{V}(I \in 1/0) - \vec{V}(I \in 2/0) = -\omega(R + e\sin\theta)\,\vec{x}$. Elle est maximale pour $\theta = \frac{\pi}{2}$ : $\omega(R + e) = 2{,}5\ \text{m}\cdot\text{s}^{-1}$.
+5. À chaque tour, le piston déplace $2{,}0 \times 1{,}0 = 2{,}0\ \text{cm}^3$. Le débit vaut $955 \times 2{,}0 = 1910\ \text{cm}^3\cdot\text{min}^{-1}$, soit $1{,}9\ \text{L}\cdot\text{min}^{-1}$.
+6. $\vec{V}(C/0) = e\,\omega(-\sin\theta\,\vec{x} + \cos\theta\,\vec{y})$ et $\overrightarrow{CI} = R\,\vec{y}$, donc $\vec{V}(I \in 3/0) = \vec{V}(C/0) + \Omega_{3/0}\,\vec{z} \wedge R\,\vec{y} = -(e\,\omega\sin\theta + R\,\Omega_{3/0})\,\vec{x} + e\,\omega\cos\theta\,\vec{y}$. Le roulement sans glissement impose $\vec{V}(I \in 3/0) = \vec{V}(I \in 2/0)$, donc $R\,\Omega_{3/0} = -e\,\omega\sin\theta$. La bague ne tourne pas avec le disque : elle oscille un peu, à $25\ \text{rad}\cdot\text{s}^{-1}$ au maximum. Il n'y a plus de glissement sur le piston.
+
+</DsSolution>
+
+## Exercice 8 — La benne d'un camion (niveau DS)
+
+La benne $2$ d'un camion pivote autour de l'axe $(O, \vec{z})$ du châssis $0$. Un vérin la soulève : son corps $3$ est articulé en $A$ sur le châssis, sa tige $4$ est articulée en $B$ sur la benne. La tige peut coulisser et tourner dans le corps. On a $OA = OB = a = 2{,}0\ \text{m}$. On note $\varphi$ l'angle $\widehat{AOB}$ et $L = AB$. Au repos $\varphi = 60^\circ$, en fin de levage $\varphi = 120^\circ$. On donne $\sqrt{3} \approx 1{,}73$.
+1. Tracer le graphe des liaisons, en nommant les quatre liaisons.
+2. Montrer que $L = 2a\sin\dfrac{\varphi}{2}$. Calculer la course du vérin.
+3. En déduire $\dot{\varphi}$ en fonction de $\dot{L}$, $a$ et $\varphi$.
+4. La tige sort à la vitesse constante de $5{,}0\ \text{cm}\cdot\text{s}^{-1}$. Calculer la durée du levage, puis $\dot{\varphi}$ au début et à la fin. Commenter.
+5. Le piston a une section de $100\ \text{cm}^2$. Quel débit d'huile la pompe doit-elle fournir, en litres par minute ?
+6. Retrouver la relation de la question 3 par composition des vitesses en $B$, en projetant sur la direction $(AB)$.
+7. À quelle vitesse angulaire le vérin tourne-t-il par rapport au châssis, en fonction de $\dot{\varphi}$ ?
+
+<DsSolution title="Corrigé">
+
+1. Le graphe est une boucle $0 - 2 - 4 - 3 - 0$ : pivot en $O$ ($2/0$), pivot en $B$ ($4/2$), pivot glissant d'axe $(AB)$ ($4/3$), pivot en $A$ ($3/0$).
+2. Le triangle $OAB$ est isocèle en $O$. Sa hauteur coupe $AB$ en deux et partage l'angle $\varphi$ en deux : $\dfrac{L}{2} = a\sin\dfrac{\varphi}{2}$. $L$ passe de $2a \times \frac{1}{2} = 2{,}0\ \text{m}$ à $2a \times \frac{\sqrt{3}}{2} \approx 3{,}46\ \text{m}$. La course vaut $1{,}46\ \text{m}$.
+3. $\dot{L} = a\,\dot{\varphi}\cos\dfrac{\varphi}{2}$, donc $\dot{\varphi} = \dfrac{\dot{L}}{a\cos\frac{\varphi}{2}}$.
+4. $\dfrac{1{,}46}{0{,}050} \approx 29\ \text{s}$. Au début, $\cos 30^\circ \approx 0{,}87$ : $\dot{\varphi} \approx 0{,}029\ \text{rad}\cdot\text{s}^{-1}$. À la fin, $\cos 60^\circ = 0{,}50$ : $\dot{\varphi} = 0{,}050\ \text{rad}\cdot\text{s}^{-1}$. La benne tourne de plus en plus vite, alors que la tige sort régulièrement.
+5. $100\ \text{cm}^2 \times 5{,}0\ \text{cm}\cdot\text{s}^{-1} = 500\ \text{cm}^3\cdot\text{s}^{-1}$, soit $30\ \text{L}\cdot\text{min}^{-1}$.
+6. $B$ est sur l'axe du pivot entre la tige et la benne, donc $\vec{V}(B \in 2/0) = \vec{V}(B \in 4/0) = \vec{V}(B \in 4/3) + \vec{V}(B \in 3/0)$. $\vec{V}(B \in 4/3)$ est portée par $(AB)$ et vaut $\dot{L}$. $\vec{V}(B \in 3/0)$ est perpendiculaire à $(AB)$ : sa projection est nulle. $\vec{V}(B \in 2/0)$ est perpendiculaire à $(OB)$ et vaut $a\,\dot{\varphi}$. Dans le triangle isocèle, l'angle en $B$ vaut $90^\circ - \frac{\varphi}{2}$, donc cette vitesse fait un angle $\frac{\varphi}{2}$ avec $(AB)$ : $a\,\dot{\varphi}\cos\dfrac{\varphi}{2} = \dot{L}$.
+7. L'angle $\widehat{OAB}$ vaut $90^\circ - \dfrac{\varphi}{2}$ et $(OA)$ est fixe : la direction de $\overrightarrow{AB}$ fait donc l'angle $90^\circ + \dfrac{\varphi}{2}$ avec celle de $\overrightarrow{OA}$. Le vérin tourne à la vitesse $\dfrac{\dot{\varphi}}{2}$, dans le même sens que la benne.
 
 </DsSolution>

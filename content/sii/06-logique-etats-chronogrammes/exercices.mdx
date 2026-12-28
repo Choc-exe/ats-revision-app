@@ -1,4 +1,20 @@
-## Exercice 1 — Distributeur de boissons
+## Exercice 1 — Simplifier avant de câbler
+
+1. Simplifier : $A = a\,b + a\,\overline{b}$ ; $B = a + \overline{a}\,b$ ; $C = (a + b)(a + \overline{b})$ ; $D = a\,b + a\,b\,c + \overline{a}\,b$.
+2. Écrire sans barre au-dessus d'une somme ou d'un produit : $\overline{a + \overline{b}\,c}$.
+3. Une alarme de voiture sonne ($S = 1$) si la porte est ouverte ($p = 1$) alors que les phares sont allumés ($f = 1$) ou que la clé est sur le contact ($c = 1$). Écrire l'équation de $S$. Pour combien de combinaisons des entrées sonne-t-elle ?
+4. Écrire $S$ avec des portes NON-ET à deux entrées seulement, en utilisant $S = p\,f + p\,c$. Combien en faut-il ?
+
+<DsSolution title="Corrigé">
+
+1. $A = a\,(b + \overline{b}) = a$. $B = (a + \overline{a})(a + b) = a + b$. $C = a + b\,\overline{b} = a$. $D = a\,b\,(1 + c) + \overline{a}\,b = a\,b + \overline{a}\,b = b$.
+2. $\overline{a} \cdot \overline{\overline{b}\,c} = \overline{a}\,(b + \overline{c})$.
+3. $S = p\,(f + c)$. Il faut $p = 1$ et au moins une des deux autres variables à $1$ : $3$ combinaisons sur $8$.
+4. $S = \overline{\overline{p\,f + p\,c}} = \overline{\overline{p\,f} \cdot \overline{p\,c}}$ : trois portes, une pour $\overline{p\,f}$, une pour $\overline{p\,c}$ et une pour réunir les deux.
+
+</DsSolution>
+
+## Exercice 2 — Distributeur de boissons
 
 Une vanne $V$ s'ouvre si une pièce est détectée ($p = 1$), si un gobelet est présent ($g = 1$) et si au moins un des deux réservoirs $r_1$ ou $r_2$ n'est pas vide ($r_i = 1$ si le réservoir $i$ contient du liquide).
 1. Écrire l'équation de $V$.
@@ -11,7 +27,7 @@ Une vanne $V$ s'ouvre si une pièce est détectée ($p = 1$), si un gobelet est 
 
 </DsSolution>
 
-## Exercice 2 — Va-et-vient
+## Exercice 3 — Va-et-vient
 
 Une lampe $L$ est commandée par deux interrupteurs $a$ et $b$. Elle est éteinte quand $a = b = 0$ et change d'état à chaque manœuvre d'un interrupteur.
 1. Dresser la table de vérité.
@@ -32,7 +48,51 @@ Une lampe $L$ est commandée par deux interrupteurs $a$ et $b$. Elle est éteint
 
 </DsSolution>
 
-## Exercice 3 — Portail automatique
+## Exercice 4 — Additionner deux nombres binaires
+
+On veut construire un circuit qui additionne deux nombres binaires.
+1. Pour additionner deux bits $a$ et $b$, il faut un bit de somme $s$ et une retenue $r$. Dresser la table de vérité et donner les deux équations.
+2. Au rang suivant, il faut aussi ajouter la retenue $r$ venue de la droite. Dresser la table de vérité de la somme $s'$ et de la nouvelle retenue $r'$, pour les trois entrées $a$, $b$ et $r$.
+3. Montrer que $s' = a \oplus b \oplus r$ et que $r' = a\,b + r\,(a \oplus b)$.
+4. Poser l'addition $0110 + 0111$ en écrivant les retenues. Vérifier en décimal.
+5. Écrire une fonction Python `addition(a, b)` qui reçoit deux listes de bits de même longueur, le bit de poids faible en premier, et renvoie la liste des bits de la somme, avec la dernière retenue à la fin.
+
+<DsSolution title="Corrigé">
+
+1. $s$ vaut $1$ si un seul des deux bits vaut $1$ : $s = a \oplus b$. $r$ ne vaut $1$ que pour $1 + 1$ : $r = a\,b$.
+2. Il suffit de compter les $1$ :
+
+| $a$ | $b$ | $r$ | $s'$ | $r'$ |
+| :---: | :---: | :---: | :---: | :---: |
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+3. $s'$ vaut $1$ pour un nombre impair de $1$, ce qui est $a \oplus b \oplus r$. Pour $r'$, la table donne $\overline{a}\,b\,r + a\,\overline{b}\,r + a\,b\,\overline{r} + a\,b\,r = r\,(\overline{a}\,b + a\,\overline{b}) + a\,b\,(\overline{r} + r) = r\,(a \oplus b) + a\,b$.
+4. De droite à gauche : $0 + 1 = 1$, retenue $0$ ; $1 + 1 = 10$, on pose $0$, retenue $1$ ; $1 + 1 + 1 = 11$, on pose $1$, retenue $1$ ; $0 + 0 + 1 = 1$. On trouve $1101$, soit $6 + 7 = 13$.
+5. En Python, `//` et `%` donnent directement la retenue et le bit de somme.
+
+```python
+def addition(a, b):
+    assert len(a) == len(b)
+    somme = []
+    r = 0
+    for i in range(0, len(a)):
+        total = a[i] + b[i] + r
+        somme.append(total % 2)
+        r = total // 2
+    somme.append(r)
+    return somme
+```
+
+</DsSolution>
+
+## Exercice 5 — Portail automatique
 
 Un portail a deux capteurs, `ouvert` et `ferme`, et une télécommande. À l'état initial, il est fermé. Un appui l'ouvre. Il reste ouvert $30\ \text{s}$, puis se referme. Si un obstacle est détecté pendant la fermeture, il se rouvre.
 1. Donner la liste des états et la commande du moteur dans chacun.
@@ -51,7 +111,7 @@ Un portail a deux capteurs, `ouvert` et `ferme`, et une télécommande. À l'ét
 
 </DsSolution>
 
-## Exercice 4 — Chronogramme
+## Exercice 6 — Chronogramme
 
 Une pompe suit la mémoire $X = \overline{h}\,(b + X)$, où $b = 1$ quand le niveau est **sous** le seuil bas et $h = 1$ quand il est **au-dessus** du seuil haut. À $t = 0$, la pompe est arrêtée et le niveau est entre les deux seuils. Le niveau passe sous le seuil bas à $t = 2\ \text{min}$, repasse au-dessus à $t = 3\ \text{min}$, atteint le seuil haut à $t = 8\ \text{min}$ et repasse dessous à $t = 9\ \text{min}$.
 1. Donner les valeurs de $b$, $h$ et $X$ sur chaque intervalle.
@@ -70,5 +130,104 @@ Une pompe suit la mémoire $X = \overline{h}\,(b + X)$, où $b = 1$ quand le niv
 
 2. De $t = 2$ à $t = 8$ : $6$ minutes.
 3. Avec un seul seuil, la pompe s'arrêterait et redémarrerait sans cesse autour de ce niveau. L'écart entre les deux seuils (hystérésis) limite le nombre de démarrages.
+
+</DsSolution>
+
+## Exercice 7 — Les feux d'un passage piéton (niveau DS)
+
+Un passage piéton est commandé par un bouton $b$. À l'état initial, « Voitures », le feu des voitures est vert et celui des piétons rouge. Un appui est mis en mémoire ($m := 1$). Si $m = 1$, on passe à l'état « Orange » dès que l'état « Voitures » a duré au moins $20\ \text{s}$. « Orange » dure $3\ \text{s}$. Viennent ensuite « Piétons » (voitures au rouge, piétons au vert) pendant $10\ \text{s}$, puis « Dégagement » (tout au rouge) pendant $5\ \text{s}$, et on revient à « Voitures ». La mémoire est remise à zéro à l'entrée de « Piétons ».
+1. Pour chaque état, donner la couleur du feu des voitures et celle du feu des piétons.
+2. Donner les quatre transitions. On note $t$ le temps passé dans l'état actif.
+3. Pourquoi faut-il une mémoire $m$ ? Que se passerait-il avec la transition `b [t ≥ 20 s]` ?
+4. Le système démarre à $t = 0$. On appuie à $5\ \text{s}$ et à $45\ \text{s}$. Donner l'état actif entre $0$ et $80\ \text{s}$.
+5. La rue a une largeur de $7{,}0\ \text{m}$. Un piéton s'engage au dernier moment du feu vert et marche à $1{,}2\ \text{m}\cdot\text{s}^{-1}$. Le dégagement est-il assez long ? Quelle durée faut-il choisir ?
+6. Écrire une fonction Python `etape(etat, t, m)` qui renvoie le nouvel état. `t` est le temps passé dans l'état, en secondes.
+7. Écrire le programme qui simule $80\ \text{s}$, seconde par seconde, et affiche l'instant et le nom de chaque nouvel état. Les appuis sont dans la liste `appuis = [5, 45]`.
+
+<DsSolution title="Corrigé">
+
+1. Voitures : vert et rouge. Orange : orange et rouge. Piétons : rouge et vert. Dégagement : rouge et rouge.
+2. * Voitures → Orange : `when(m = 1 et t ≥ 20 s)`
+   * Orange → Piétons : `after(3 s)`, avec l'effet `m := 0`
+   * Piétons → Dégagement : `after(10 s)`
+   * Dégagement → Voitures : `after(5 s)`
+3. L'appui est bref. Avec `b [t ≥ 20 s]`, un appui à $5\ \text{s}$ serait perdu, car la garde est fausse à cet instant. Le piéton devrait appuyer de nouveau.
+4. Voitures de $0$ à $20\ \text{s}$, Orange de $20$ à $23$, Piétons de $23$ à $33$, Dégagement de $33$ à $38$, Voitures à partir de $38$. L'appui à $45\ \text{s}$ est mémorisé, et les $20\ \text{s}$ finissent à $58\ \text{s}$ : Orange de $58$ à $61$, Piétons de $61$ à $71$, Dégagement de $71$ à $76$, puis Voitures.
+5. Il lui faut $\dfrac{7{,}0}{1{,}2} \approx 5{,}8\ \text{s}$ : $5\ \text{s}$ ne suffisent pas. On choisit au moins $6\ \text{s}$, et plus pour les personnes âgées.
+6. On ne teste que les transitions qui partent de l'état actif.
+
+```python
+def etape(etat, t, m):
+    if etat == "voitures" and m == 1 and t >= 20:
+        return "orange"
+    if etat == "orange" and t >= 3:
+        return "pietons"
+    if etat == "pietons" and t >= 10:
+        return "degagement"
+    if etat == "degagement" and t >= 5:
+        return "voitures"
+    return etat
+```
+
+7. On remet `t` à zéro à chaque changement d'état, et `m` à zéro en entrant dans « pietons ».
+
+```python
+appuis = [5, 45]
+etat = "voitures"
+t = 0
+m = 0
+for seconde in range(0, 81):
+    if seconde in appuis:
+        m = 1
+    nouveau = etape(etat, t, m)
+    if nouveau != etat:
+        print(seconde, nouveau)
+        etat = nouveau
+        t = 0
+        if etat == "pietons":
+            m = 0
+    t = t + 1
+```
+
+</DsSolution>
+
+## Exercice 8 — Un digicode (niveau DS)
+
+Une porte s'ouvre quand on tape à la suite les trois touches `A`, `4`, `7`. Le clavier a $12$ touches. Les états sont : « Attente », « E1 » (`A` reçu), « E2 » (`A` puis `4` reçus), « Ouvert » (pendant $5\ \text{s}$) et « Bloqué » (pendant $30\ \text{s}$). Une mauvaise touche ramène à « Attente », sauf si c'est `A`, qui mène à « E1 ». Chaque mauvaise touche ajoute $1$ au compteur `n`. À la troisième, le clavier se bloque. Le compteur revient à $0$ quand la porte s'ouvre ou quand le blocage se termine.
+1. Pourquoi une mauvaise touche `A` mène-t-elle à « E1 » et non à « Attente » ?
+2. Donner toutes les transitions qui partent de « Attente » et de « E1 », avec leurs gardes et leurs effets.
+3. On tape `4`, `A`, `A`, `4`, `7`. Donner l'état et la valeur de `n` après chaque touche.
+4. Combien de codes de trois touches existe-t-il ? Un voleur essaie au hasard : en combien de temps au minimum tape-t-il $1728$ mauvaises touches, si le temps de frappe est négligé ?
+5. Sans l'état « Bloqué », chaque touche tapée terminerait un nouveau code de trois touches. Combien de touches suffiraient, au mieux, pour essayer tous les codes ? Que protège donc le blocage ?
+6. Écrire une fonction Python `contient(touches, code)` qui renvoie `True` si la liste `touches` contient les éléments de la liste `code` à la suite.
+
+<DsSolution title="Corrigé">
+
+1. Cette touche peut être le début du bon code. En tapant `A`, `A`, `4`, `7`, la porte doit s'ouvrir : le second `A` est la première touche du code.
+2. Depuis « Attente » :
+   * vers E1 : `touche A`
+   * vers Attente : `autre touche [n < 2] / n := n + 1`
+   * vers Bloqué : `autre touche [n = 2]`
+
+   Depuis « E1 » :
+   * vers E2 : `touche 4`
+   * vers E1 : `touche A [n < 2] / n := n + 1`
+   * vers Attente : `autre touche [n < 2] / n := n + 1`
+   * vers Bloqué : `touche fausse [n = 2]`
+3. `4` : Attente, $n = 1$. `A` : E1, $n = 1$. `A` : E1, $n = 2$ (c'est une mauvaise touche, mais elle peut commencer le code). `4` : E2, $n = 2$. `7` : Ouvert, $n = 0$.
+4. $12^3 = 1728$ codes. Le clavier se bloque après chaque groupe de trois mauvaises touches. La dernière est tapée après $575$ blocages : $575 \times 30 = 17\,250\ \text{s}$, soit près de $5$ heures.
+5. La première touche utile arrive au troisième appui, puis chaque appui donne un nouveau code : au mieux, $1728 + 2 = 1730$ touches suffisent, quelques dizaines de minutes de frappe. Le blocage protège contre ces essais en série.
+6. On essaie chaque position de départ possible, et on compare touche par touche.
+
+```python
+def contient(touches, code):
+    for debut in range(0, len(touches) - len(code) + 1):
+        k = 0
+        while k < len(code) and touches[debut + k] == code[k]:
+            k = k + 1
+        if k == len(code):
+            return True
+    return False
+```
 
 </DsSolution>

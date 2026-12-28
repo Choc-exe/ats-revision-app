@@ -1,4 +1,23 @@
-## Exercice 1 — Chaînes d'un portail
+## Exercice 1 — Une pompe de puits solaire
+
+Dans un village, des panneaux solaires de $300\ \text{W}$ alimentent une pompe qui remonte l'eau d'un puits de $20\ \text{m}$. Un hacheur ($\eta = 0{,}95$) règle la tension du moteur ($\eta = 0{,}85$), qui entraîne directement la pompe ($\eta = 0{,}60$). On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
+1. Placer les panneaux, le hacheur, le moteur et la pompe dans la chaîne de puissance, avec leur fonction.
+2. Donner les deux grandeurs dont le produit est la puissance entre le hacheur et le moteur, entre le moteur et la pompe, puis à la sortie de la pompe.
+3. Calculer le rendement global et la puissance reçue par l'eau.
+4. En déduire le débit, en mètres cubes par heure.
+5. Le village a besoin de $10\ \text{m}^3$ par jour. Combien d'heures de plein soleil faut-il ? Sur quel composant agir en priorité pour réduire cette durée ?
+
+<DsSolution title="Corrigé">
+
+1. Panneaux : alimenter. Hacheur : moduler. Moteur : convertir l'énergie électrique en énergie mécanique. Pompe : agir sur l'eau, en convertissant l'énergie mécanique en énergie hydraulique.
+2. Tension et courant ; couple et vitesse angulaire ; pression et débit volumique.
+3. $\eta = 0{,}95 \times 0{,}85 \times 0{,}60 \approx 0{,}48$, donc $300 \times 0{,}48 \approx 145\ \text{W}$.
+4. Remonter un débit $D$ demande $\rho\,g\,h\,D$ : $D = \dfrac{145}{1000 \times 10 \times 20} \approx 7{,}3 \times 10^{-4}\ \text{m}^3\cdot\text{s}^{-1}$, soit $2{,}6\ \text{m}^3\cdot\text{h}^{-1}$.
+5. $\dfrac{10}{2{,}6} \approx 3{,}8\ \text{h}$. La pompe a le plus mauvais rendement : c'est là qu'il y a le plus à gagner.
+
+</DsSolution>
+
+## Exercice 2 — Chaînes d'un portail
 
 Un portail coulissant comprend : une carte électronique, un moteur à courant continu, un hacheur, une batterie rechargée par un panneau solaire, un réducteur, un système pignon-crémaillère, une cellule photoélectrique, une télécommande, un voyant clignotant.
 1. Ranger ces éléments dans la chaîne d'information ou la chaîne de puissance, avec leur fonction.
@@ -12,7 +31,7 @@ Un portail coulissant comprend : une carte électronique, un moteur à courant c
 
 </DsSolution>
 
-## Exercice 2 — Écarts et validation
+## Exercice 3 — Écarts et validation
 
 Un ascenseur doit atteindre $1{,}00\ \text{m}\cdot\text{s}^{-1}$ à $5\,\%$ près. Le modèle donne $1{,}02\ \text{m}\cdot\text{s}^{-1}$ et l'essai $0{,}96\ \text{m}\cdot\text{s}^{-1}$.
 1. Calculer l'écart entre le souhaité et le mesuré. L'exigence est-elle respectée ?
@@ -25,7 +44,7 @@ Un ascenseur doit atteindre $1{,}00\ \text{m}\cdot\text{s}^{-1}$ à $5\,\%$ prè
 
 </DsSolution>
 
-## Exercice 3 — Cycle de vie de deux gourdes
+## Exercice 4 — Cycle de vie de deux gourdes
 
 Une bouteille jetable en plastique émet $80\ \text{g}$ de $\text{CO}_2$ équivalent. Une gourde en acier émet $2{,}0\ \text{kg}$ à la fabrication, puis $5\ \text{g}$ à chaque lavage. On compare le service « boire $1\ \text{L}$ d'eau par jour pendant $n$ jours ». La gourde est lavée chaque jour.
 1. Exprimer les émissions des deux solutions en fonction de $n$.
@@ -40,7 +59,46 @@ Une bouteille jetable en plastique émet $80\ \text{g}$ de $\text{CO}_2$ équiva
 
 </DsSolution>
 
-## Exercice 4 — Contrôle qualité par apprentissage
+## Exercice 5 — Trier avec les plus proches voisins
+
+Une machine doit reconnaître deux types de pièces, A et B, d'après leur masse et leur longueur. On dispose de six exemples :
+
+| Type | A | A | A | B | B | B |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Masse (g) | $100$ | $120$ | $130$ | $160$ | $170$ | $200$ |
+| Longueur (cm) | $5{,}0$ | $6{,}0$ | $5{,}5$ | $8{,}0$ | $9{,}0$ | $10{,}0$ |
+
+Une nouvelle pièce a une masse de $140\ \text{g}$ et une longueur de $9{,}0\ \text{cm}$.
+1. Sans changer les unités, calculer sa distance aux pièces de $120$, $130$, $160$ et $170\ \text{g}$. On donne $\sqrt{112} \approx 10{,}6$, $\sqrt{409} \approx 20{,}2$ et $\sqrt{401} \approx 20{,}0$. Quel type la méthode donne-t-elle pour $k = 3$ ?
+2. On remplace chaque grandeur par $x = \dfrac{m - 100}{100}$ et $y = \dfrac{\ell - 5}{5}$. Calculer les coordonnées des sept pièces, puis les distances à la nouvelle pièce. Que devient la réponse pour $k = 3$ ?
+3. Expliquer la différence. Quelle réponse est la plus fiable ?
+4. Pourquoi ne prend-on pas $k = 6$ ici ?
+5. Écrire une fonction Python `plus_proche(exemples, types, piece)` qui renvoie le type de l'exemple le plus proche ($k = 1$). `exemples` est une liste de couples `[x, y]` et `types` la liste de leurs types.
+
+<DsSolution title="Corrigé">
+
+1. $130\ \text{g}$ : $\sqrt{10^2 + 3{,}5^2} \approx 10{,}6$ (A). $160\ \text{g}$ : $\sqrt{20^2 + 1^2} \approx 20{,}0$ (B). $120\ \text{g}$ : $\sqrt{20^2 + 3^2} \approx 20{,}2$ (A). $170\ \text{g}$ : $30$ (B). Les trois plus proches sont A, B, A : la réponse est **A**.
+2. A : $(0\,;0)$, $(0{,}2\,;0{,}2)$, $(0{,}3\,;0{,}1)$. B : $(0{,}6\,;0{,}6)$, $(0{,}7\,;0{,}8)$, $(1\,;1)$. Nouvelle pièce : $(0{,}4\,;0{,}8)$. Distances aux B : $\sqrt{0{,}08} \approx 0{,}28$, $0{,}30$ et $\sqrt{0{,}40} \approx 0{,}63$. Distances aux A : $\sqrt{0{,}80} \approx 0{,}89$, $\sqrt{0{,}40} \approx 0{,}63$ et $\sqrt{0{,}50} \approx 0{,}71$. Les deux plus proches sont des B : la réponse est **B**, quel que soit le troisième.
+3. Au départ, les masses varient de $100$ et les longueurs de $5$ seulement : la distance ne dépend presque que de la masse, et la longueur ne sert à rien. Après la mise à l'échelle, les deux grandeurs comptent autant. La seconde réponse est plus fiable : la longueur de $9\ \text{cm}$ est typique du type B.
+4. On prendrait tous les exemples, quelle que soit la pièce : il y a toujours $3$ votes contre $3$. Pour deux types, on choisit $k$ petit et impair.
+5. On compare les carrés des distances, ce qui évite la racine.
+
+```python
+def plus_proche(exemples, types, piece):
+    assert len(exemples) == len(types) and len(types) > 0
+    i_min = 0
+    d_min = (exemples[0][0] - piece[0]) ** 2 + (exemples[0][1] - piece[1]) ** 2
+    for i in range(1, len(exemples)):
+        d = (exemples[i][0] - piece[0]) ** 2 + (exemples[i][1] - piece[1]) ** 2
+        if d < d_min:
+            d_min = d
+            i_min = i
+    return types[i_min]
+```
+
+</DsSolution>
+
+## Exercice 6 — Contrôle qualité par apprentissage
 
 Un programme classe $1000$ pièces. Voici sa matrice de confusion :
 
@@ -58,5 +116,84 @@ Un programme classe $1000$ pièces. Voici sa matrice de confusion :
 1. $\frac{940 + 30}{1000} = 97\,\%$.
 2. $\frac{30}{50} = 60\,\%$ : quatre défauts sur dix passent. C'est insuffisant pour des pièces de sécurité, malgré une bonne exactitude.
 3. $\frac{950}{1000} = 95\,\%$, alors qu'il ne détecte rien. L'exactitude est trompeuse quand une catégorie est rare.
+
+</DsSolution>
+
+## Exercice 7 — Un volet roulant solaire (niveau DS)
+
+Un volet roulant de $12\ \text{kg}$ et de $1{,}5\ \text{m}$ de haut s'enroule sur un tube de rayon $30\ \text{mm}$, supposé constant. Un petit panneau solaire recharge sa batterie de $12\ \text{V}$. Exigences : 1.1, monter en $16\ \text{s}$ au plus ; 1.2, tenir $10$ jours sans soleil, avec deux montées et deux descentes par jour. Rendements : réducteur et tube $0{,}60$, moteur $0{,}75$, carte électronique $0{,}95$. On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
+1. Le volet monte à $0{,}10\ \text{m}\cdot\text{s}^{-1}$. Calculer la vitesse du tube, puis le rapport du réducteur si le moteur tourne à $3200\ \text{tr}\cdot\text{min}^{-1}$. On donne $3{,}33\ \text{rad}\cdot\text{s}^{-1} \approx 32\ \text{tr}\cdot\text{min}^{-1}$.
+2. À quel moment le couple est-il le plus grand ? Calculer sa valeur sur le tube, puis celle du couple moteur.
+3. La masse du volet est répartie sur sa hauteur, et il s'enroule en haut de la fenêtre. Montrer que l'énergie nécessaire pour l'ouvrir vaut $\dfrac{mgh}{2}$. La calculer.
+4. Calculer l'énergie prise à la batterie pour une montée.
+5. Une descente demande $100\ \text{J}$, et la carte électronique consomme $10\ \text{mW}$ en permanence. Calculer l'énergie consommée par jour. Quel poste domine ?
+6. Quelle capacité, en ampères-heures, la batterie doit-elle avoir pour l'exigence 1.2 ? Le panneau fournit $2{,}0\ \text{Wh}$ par jour en hiver. Cela suffit-il ?
+7. La simulation donnait une montée en $15{,}5\ \text{s}$, on mesure $17{,}0\ \text{s}$. Calculer l'écart entre l'exigence 1.1 et la mesure, puis entre la simulation et la mesure. Proposer une cause et un essai pour la vérifier.
+
+<DsSolution title="Corrigé">
+
+1. $\omega = \dfrac{0{,}10}{0{,}030} \approx 3{,}3\ \text{rad}\cdot\text{s}^{-1}$, soit $32\ \text{tr}\cdot\text{min}^{-1}$. Le rapport vaut $\dfrac{32}{3200} = \dfrac{1}{100}$.
+2. Au début de la montée : tout le volet pend. $C_{\text{tube}} = mgR = 120 \times 0{,}030 = 3{,}6\ \text{N}\cdot\text{m}$. $C_m = \dfrac{3{,}6}{100 \times 0{,}60} = 0{,}060\ \text{N}\cdot\text{m}$.
+3. Volet fermé, son centre de gravité est à mi-hauteur. Volet ouvert, il est en haut : il est monté de $\dfrac{h}{2}$. L'énergie vaut $mg\,\dfrac{h}{2} = 120 \times 0{,}75 = 90\ \text{J}$.
+4. $\dfrac{90}{0{,}60 \times 0{,}75 \times 0{,}95} = \dfrac{90}{0{,}4275} \approx 210\ \text{J}$.
+5. Mouvements : $2 \times (210 + 100) = 620\ \text{J}$. Veille : $0{,}010 \times 86\,400 = 864\ \text{J}$. Total : $1484\ \text{J}$, soit $0{,}41\ \text{Wh}$. La **veille** domine : $58\,\%$ de l'énergie est consommée quand le volet ne bouge pas.
+6. $10 \times 0{,}41 = 4{,}1\ \text{Wh}$, soit $\dfrac{4{,}1}{12} \approx 0{,}34\ \text{Ah}$. On prend plus en pratique, car le froid et l'âge réduisent la capacité. Le panneau fournit cinq fois la consommation du jour : il suffit.
+7. Exigence : $\dfrac{17{,}0 - 16}{16} \approx 6\,\%$ de trop, l'exigence 1.1 n'est pas respectée. Simulation : $\dfrac{17{,}0 - 15{,}5}{17{,}0} \approx 9\,\%$ d'écart. Le modèle est trop optimiste : les frottements dans les glissières sont peut-être sous-estimés. On peut mesurer le courant du moteur pendant la montée et le comparer à celui de la simulation.
+
+</DsSolution>
+
+## Exercice 8 — Prévoir la panne d'une pompe (niveau DS)
+
+Un modèle donne à chaque pompe d'une usine un score entre $0$ et $1$. On déclare « panne prévue » si ce score dépasse un seuil $s$. On l'a testé sur $500$ pompes qu'il n'avait jamais vues, dont $40$ sont vraiment tombées en panne dans le mois :
+
+| Seuil $s$ | Pannes prévues, parmi les $40$ | Fausses alertes, parmi les $460$ |
+| :---: | :---: | :---: |
+| $0{,}8$ | $20$ | $5$ |
+| $0{,}5$ | $32$ | $40$ |
+| $0{,}2$ | $38$ | $140$ |
+
+1. Écrire la matrice de confusion pour $s = 0{,}5$. Combien y a-t-il de faux négatifs ?
+2. Calculer l'exactitude pour chaque seuil, puis pour $s = 1$, où aucune panne n'est prévue.
+3. Une panne non prévue coûte $5000$ €. Chaque pompe déclarée « panne prévue » est contrôlée, ce qui coûte $200$ € et évite la panne. Calculer le coût total pour chaque seuil, puis sans modèle du tout.
+4. Quel seuil choisir ? Que penser de l'exactitude comme critère ici ?
+5. Un collègue a testé le modèle sur les pompes qui ont servi à l'entraîner et trouve $99\,\%$ d'exactitude. Que vaut ce résultat ?
+6. Écrire une fonction Python `cout(scores, pannes, s)` qui renvoie le coût total. `scores` est la liste des scores et `pannes` la liste des booléens `True` (la pompe est tombée en panne) ou `False`.
+7. Écrire une fonction `meilleur_seuil(scores, pannes)` qui essaie les seuils $0$ ; $0{,}05$ ; $0{,}10$ ; … ; $1$ et renvoie le moins coûteux.
+
+<DsSolution title="Corrigé">
+
+1. Pannes réelles : $32$ prévues et $8$ non prévues. Pompes saines : $420$ bien classées et $40$ fausses alertes. Il y a $8$ faux négatifs.
+2. $s = 0{,}8$ : $\dfrac{20 + 455}{500} = 95\,\%$. $s = 0{,}5$ : $\dfrac{32 + 420}{500} \approx 90\,\%$. $s = 0{,}2$ : $\dfrac{38 + 320}{500} \approx 72\,\%$. $s = 1$ : $\dfrac{460}{500} = 92\,\%$, mieux que deux des trois seuils, alors que le modèle ne sert à rien.
+3. $s = 0{,}8$ : $20 \times 5000 + 25 \times 200 = 105\,000$ €. $s = 0{,}5$ : $8 \times 5000 + 72 \times 200 = 54\,400$ €. $s = 0{,}2$ : $2 \times 5000 + 178 \times 200 = 45\,600$ €. Sans modèle : $40 \times 5000 = 200\,000$ €.
+4. $s = 0{,}2$ coûte le moins cher, alors qu'il a la plus mauvaise exactitude. Quand un événement est rare et grave, l'exactitude trompe : elle compte de la même façon une fausse alerte à $200$ € et une panne oubliée à $5000$ €.
+5. Rien : le modèle a pu apprendre ces exemples par cœur (surapprentissage). Il faut le tester sur des pompes mises de côté.
+6. On teste chaque pompe une fois.
+
+```python
+def cout(scores, pannes, s):
+    assert len(scores) == len(pannes)
+    total = 0
+    for i in range(0, len(scores)):
+        if scores[i] > s:
+            total = total + 200
+        elif pannes[i]:
+            total = total + 5000
+    return total
+```
+
+7. C'est une recherche de minimum.
+
+```python
+def meilleur_seuil(scores, pannes):
+    s_min = 0
+    c_min = cout(scores, pannes, 0)
+    for k in range(1, 21):
+        s = k * 0.05
+        c = cout(scores, pannes, s)
+        if c < c_min:
+            c_min = c
+            s_min = s
+    return s_min
+```
 
 </DsSolution>
