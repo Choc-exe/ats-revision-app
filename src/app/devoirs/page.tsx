@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { getMdxContent } from "@/lib/content-loader";
 import { durationMinutes } from "@/lib/ds";
+import MockExamLink from "@/components/exam/MockExamLink";
 import HomeworkList from "@/components/home/HomeworkList";
 
 export const metadata: Metadata = { title: "Devoirs surveillés" };
@@ -35,6 +36,7 @@ export default function HomeworkPage() {
           la fin : l&apos;agent de révision en tient compte.
         </p>
       </header>
+      <MockExamLink />
       <HomeworkList subjects={subjects} />
     </div>
   );

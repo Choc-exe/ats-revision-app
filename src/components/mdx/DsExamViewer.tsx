@@ -14,6 +14,11 @@ interface DsExamViewerProps {
   source: string;
   frontmatter: Record<string, unknown>;
   subjectTitle: string;
+  /** Matière qui donne les consignes et nom affiché en tête : à préciser pour une épreuve du concours blanc. */
+  rulesFor?: string;
+  kind?: string;
+  /** Lien proposé une fois la note enregistrée. */
+  after?: { href: string; label: string };
 }
 
 /** Consignes d'un vrai sujet. */
@@ -47,29 +52,6 @@ const SUBJECT_RULES: Record<string, string[]> = {
     "Ne reste pas bloqué : passe à la question suivante et reviens à la fin.",
   ],
 };
-
-/** Les quatre réponses d'une question de QCM, sur 4, 2 ou 1 colonnes selon leur longueur. */
-function Choix({ a, b, c, d }: Record<"a" | "b" | "c" | "d", string>) {
-  const longest = Math.max(a.length, b.length, c.length, d.length);
-  const columns =
-    longest <= 14
-      ? "grid-cols-2 sm:grid-cols-4"
-      : longest <= 20
-        ? "grid-cols-2 print:grid-cols-4"
-        : longest <= 42
-          ? "sm:grid-cols-2"
-          : "";
-  return (
-    <span className={`choix -mt-2 mb-1 grid gap-x-4 gap-y-0.5 text-[15px] leading-6 ${columns}`}>
-      {[a, b, c, d].map((answer, index) => (
-        <span key={answer} className="flex gap-2">
-          <span className="font-bold text-slate-900 dark:text-white">{"ABCD"[index]}.</span>
-          <span>{answer}</span>
-        </span>
-      ))}
-    </span>
-  );
-}
 
 /**
  * Extrait le barème entre parenthèses à la fin d'un titre de partie
@@ -178,14 +160,13 @@ function extractQuestionPoints(children: React.ReactNode): {
 
 const dsComponents = {
   ...mdxComponents,
-  Choix,
 
   // Titre de Partie style sujet officiel avec filet et barème aligné à droite
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
     const { content, points } = splitTrailingPoints(props.children);
     return (
       <div className="mt-10 mb-5 pt-2 border-b-2 border-slate-800 dark:border-slate-300 pb-2 flex items-baseline justify-between gap-4">
-        <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+        <h2 id={props.id} className="scroll-mt-20 font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
           {content}
         </h2>
         {points && (
@@ -250,7 +231,17 @@ const dsComponents = {
   },
 };
 
-export default function DsExamViewer({ chapter, scale, minutes, source, frontmatter, subjectTitle }: DsExamViewerProps) {
+export default function DsExamViewer({
+  chapter,
+  scale,
+  minutes,
+  source,
+  frontmatter,
+  subjectTitle,
+  rulesFor = chapter.subjectId,
+  kind = "Devoir surveillé",
+  after,
+}: DsExamViewerProps) {
   const text = (key: string, fallback: string) =>
     typeof frontmatter[key] === "string" || typeof frontmatter[key] === "number"
       ? String(frontmatter[key])
@@ -260,7 +251,9 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
     <article className="print-article print-exam min-w-0 bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm p-4 sm:p-8 md:p-12">
       <div className="mb-8 border-2 border-slate-800 dark:border-slate-300">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 border-b border-slate-800 dark:border-slate-300 bg-slate-50 dark:bg-slate-800/70 text-xs font-bold text-slate-800 dark:text-slate-200">
-          <span>Devoir surveillé – {subjectTitle}</span>
+          <span>
+            {kind} – {subjectTitle}
+          </span>
           <span className="flex gap-4">
             <span>Durée : {formatDuration(minutes)}</span>
             <span>Noté sur 20</span>
@@ -268,14 +261,14 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
         </div>
         <div className="px-4 py-5 text-center space-y-2">
           <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">
-            {text("title", "Devoir surveillé")}
+            {text("title", kind)}
           </h2>
           {typeof frontmatter.program === "string" && (
             <p className="text-sm text-slate-700 dark:text-slate-300">Au programme : {frontmatter.program}</p>
           )}
         </div>
         <ul className="border-t border-slate-300 dark:border-slate-600 pl-8 pr-4 py-3 list-disc space-y-0.5 text-xs text-slate-700 dark:text-slate-300">
-          {(SUBJECT_RULES[chapter.subjectId] ?? RULES).map((rule) => (
+          {(SUBJECT_RULES[rulesFor] ?? RULES).map((rule) => (
             <li key={rule}>{rule}</li>
           ))}
         </ul>
@@ -284,7 +277,7 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
       <DsToolbar minutes={minutes} />
       <MDXRemote source={source} components={dsComponents} options={mdxOptions} />
       <ScrollHints />
-      <DsGrader {...chapter} scale={scale} subjectTitle={subjectTitle} title={text("title", "Devoir surveillé")} />
+      <DsGrader {...chapter} scale={scale} subjectTitle={subjectTitle} title={text("title", kind)} after={after} />
     </article>
   );
 }

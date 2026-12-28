@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
+import { MOCK_EXAM, MOCK_PAPERS } from "@/lib/concours-blanc";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
-import { getFlashcardsData, getMdxContent, getQcmData, getSections, type MdxFile } from "@/lib/content-loader";
+import {
+  getFlashcardsData,
+  getMdxContent,
+  getMockPaper,
+  getQcmData,
+  getSections,
+  type MdxContent,
+  type MdxFile,
+} from "@/lib/content-loader";
 import { createSlugger } from "@/components/mdx/heading-ids";
 import { DOMAINS, SCHOOLS } from "@/lib/ecoles";
 import { toPlainText } from "@/lib/plain-text";
@@ -16,10 +25,28 @@ const FILES: { file: MdxFile; type: SearchEntry["type"]; path: string }[] = [
   { file: "ds", type: "DS", path: "ds" },
 ];
 
+/** Une entrée pour la page, puis une par titre de partie. */
+function pageEntries(
+  common: Pick<SearchEntry, "subjectTitle" | "chapterTitle" | "type">,
+  href: string,
+  title: string,
+  data: MdxContent
+): SearchEntry[] {
+  const slug = createSlugger();
+  return [
+    { ...common, id: href, title, text: "", href },
+    ...getSections(data.content).map((section) => {
+      const target = `${href}#${slug(`## ${section.title}`)}`;
+      return { ...common, id: target, title: section.title.replace(/\*\*/g, ""), text: toPlainText(section.text), href: target };
+    }),
+  ];
+}
+
 export async function GET() {
   const entries: SearchEntry[] = [
     { title: "Séance du jour", text: "agent de révision programme planning quoi réviser choisir ses chapitres durée tuteur ia coach", href: "/agent" },
     { title: "Devoirs surveillés", text: "ds devoir sujet corrigé note barème", href: "/devoirs" },
+    { title: "Concours blanc", text: "cinq épreuves écrites sujet corrigé barème moyenne coefficients horaires", href: `/${MOCK_EXAM}` },
     { title: "Annales officielles", text: "sujets rapports de jury concours", href: "/annales" },
     { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
     { title: "Khôlles", text: "colle oral planche tirage", href: "/kholle" },
@@ -46,26 +73,8 @@ export async function GET() {
       for (const { file, type, path } of FILES) {
         const data = getMdxContent(subject.id, chapter.id, file);
         if (!data) continue;
-        const slug = createSlugger();
-        entries.push({
-          ...common,
-          id: `${base}/${path}`,
-          type,
-          title: file === "ds" ? String(data.frontmatter.title ?? chapter.title) : chapter.title,
-          text: "",
-          href: `${base}/${path}`,
-        });
-        for (const section of getSections(data.content)) {
-          const id = slug(`## ${section.title}`);
-          entries.push({
-            ...common,
-            id: `${base}/${path}#${id}`,
-            type,
-            title: section.title.replace(/\*\*/g, ""),
-            text: toPlainText(section.text),
-            href: `${base}/${path}#${id}`,
-          });
-        }
+        const title = file === "ds" ? String(data.frontmatter.title ?? chapter.title) : chapter.title;
+        entries.push(...pageEntries({ ...common, type }, `${base}/${path}`, title, data));
       }
       for (const card of getFlashcardsData(subject.id, chapter.id)) {
         entries.push({
@@ -88,6 +97,12 @@ export async function GET() {
         });
       }
     }
+  }
+  for (const paper of MOCK_PAPERS) {
+    const data = getMockPaper(paper.id);
+    if (!data) continue;
+    const common = { subjectTitle: paper.title, chapterTitle: "Concours blanc", type: "DS" as const };
+    entries.push(...pageEntries(common, `/${MOCK_EXAM}/${paper.id}`, String(data.frontmatter.title), data));
   }
   return NextResponse.json(entries);
 }

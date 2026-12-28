@@ -161,10 +161,16 @@ export function getEnglishExamBank(): QcmBankItem[] {
   ];
 }
 
-/** Formulaire d'une matière : content/formulaires/<matière>.mdx */
-export function getFormulaSheet(subjectId: string): MdxContent | null {
-  const file = path.join(CONTENT_ROOT, "formulaires", `${subjectId}.mdx`);
-  if (!fs.existsSync(file)) return null;
-  const { data, content } = matter(fs.readFileSync(file, "utf-8"));
+/** Un fichier par matière, hors des chapitres : content/<dossier>/<matière>.mdx */
+function getSubjectFile(folder: string, subjectId: string): MdxContent | null {
+  const raw = readFile(folder, "", `${subjectId}.mdx`);
+  if (raw === null) return null;
+  const { data, content } = matter(raw);
   return { frontmatter: data, content: prepareMdx(content) };
 }
+
+/** Formulaire d'une matière : content/formulaires/<matière>.mdx */
+export const getFormulaSheet = (subjectId: string) => getSubjectFile("formulaires", subjectId);
+
+/** Épreuve du concours blanc : content/concours-blanc/<matière>.mdx */
+export const getMockPaper = (subjectId: string) => getSubjectFile("concours-blanc", subjectId);

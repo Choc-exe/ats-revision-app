@@ -23,7 +23,7 @@ const TOOLS = [
   {
     href: "/devoirs",
     title: "Devoirs surveillés",
-    text: "Notés sur 20, avec chrono",
+    text: "Et un concours blanc",
     Icon: PenLine,
   },
   {

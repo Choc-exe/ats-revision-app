@@ -24,7 +24,7 @@ Dossier `content/<matière>/<NN-titre-court>/`, en minuscules, sans accent, avec
 | `summary.mdx` | La fiche d'une page |
 | `flashcards.json` | 15 cartes |
 | `qcm.json` | 12 questions, 4 choix chacune, de « Application directe » à « Type Concours » |
-| `exercices.mdx` | Exercices corrigés, du plus simple au niveau concours, corrigés dans `<DsSolution>` |
+| `exercices.mdx` | Huit exercices, du plus simple au niveau du devoir, corrigés dans `<DsSolution>` |
 | `ds.mdx` | Un vrai DS, comme en prépa : voir « Écrire un devoir » |
 
 - Graphique dans une question : `"image": { "src", "alt", "width", "height" }`, fichier SVG à fond blanc dans

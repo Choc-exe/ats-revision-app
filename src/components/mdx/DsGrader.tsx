@@ -13,7 +13,11 @@ interface DsGraderProps {
   subjectTitle: string;
   title: string;
   scale: DsItem[];
+  /** Lien proposé une fois la note enregistrée. */
+  after?: { href: string; label: string };
 }
+
+const AGENT = { href: "/agent", label: "L'agent de révision en tient compte" };
 
 const SHARES = [
   { value: 0, label: "0" },
@@ -47,7 +51,7 @@ function PartPoints({ item, share, onChange }: { item: DsItem; share: number | n
 }
 
 /** L'élève se note question par question ; le résultat compte dans le niveau du chapitre. */
-export default function DsGrader({ subjectId, chapterId, subjectTitle, title, scale }: DsGraderProps) {
+export default function DsGrader({ subjectId, chapterId, subjectTitle, title, scale, after = AGENT }: DsGraderProps) {
   const key = chapterKey(subjectId, chapterId);
   const [shares, setShares] = useState<(number | null)[]>(() => scale.map(() => null));
   const [saved, setSaved] = useState<DsRecord | null>(null);
@@ -189,8 +193,8 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
             {saved.missed.length === 0
               ? `${saved.score === 20 ? "Tout est juste" : "Bon résultat"}. Refais ce devoir dans un mois pour vérifier.`
               : `À refaire sans regarder le corrigé : ${saved.missed.join(" ; ")}.`}{" "}
-            <Link href="/agent" className="font-semibold text-blue-700 dark:text-sky-300 underline">
-              L&apos;agent de révision en tient compte
+            <Link href={after.href} className="font-semibold text-blue-700 dark:text-sky-300 underline">
+              {after.label}
             </Link>
             .
           </p>

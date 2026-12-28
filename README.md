@@ -19,6 +19,8 @@ npm run build      # vérifie et construit le site
 | Khôlles | `content/kholles.json` |
 | Formulaires A4 | `content/formulaires/<matière>.mdx` |
 | Test d'anglais au format du concours | `content/anglais/concours.json` |
+| Concours blanc : les cinq sujets, et le chapitre de chaque question (`revoir`) | `content/concours-blanc/<matière>.mdx` |
+| Concours blanc : horaires, coefficients, moyenne, chapitres à revoir | `src/lib/concours-blanc.ts`, `src/components/exam/MockPlanning.tsx` |
 | Sessions du concours : rentrée, dates, durées, notice | `src/lib/concours.ts` |
 | Profils (diplômes) et chapitres conseillés pour chacun | `src/lib/profile.ts` |
 | Logo et icônes du site | `src/lib/logo.ts` |
@@ -84,8 +86,10 @@ Sans réglage, tout le monde est invité et la progression reste dans le navigat
 
 - **Mai à juillet**, nouveau thème de français au Bulletin officiel : créer le nouveau chapitre et lui donner
   `sessions: [année du concours]` dans `src/lib/curriculum.ts`. Si le thème est reconduit, ajouter l'année à l'ancien.
+  Changer aussi la dissertation du concours blanc, `content/concours-blanc/francais-philosophie.mdx`.
 - **À la sortie de la notice** : corriger la session dans `src/lib/concours.ts` (dates, `confirmed: true`),
-  vérifier `NOTICE`, `EXAMS` et les coefficients de `src/lib/agent.ts`, puis ajouter la session suivante.
+  vérifier `NOTICE`, `EXAMS`, les coefficients de `src/lib/agent.ts` et les horaires de `src/lib/concours-blanc.ts`,
+  puis ajouter la session suivante.
   Reprendre aussi les places et les frais de chaque école dans `src/lib/ecoles.ts`, et les dates de `WISHES`.
 - **À la sortie du rapport du jury** (automne) : `JURY_REPORT` dans `src/lib/concours.ts`, puis les élèves entrés et les
   rangs (`last`) dans `src/lib/ecoles.ts`.
