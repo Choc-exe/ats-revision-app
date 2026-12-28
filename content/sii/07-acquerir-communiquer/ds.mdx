@@ -1,59 +1,282 @@
 ---
-title: "Devoir — Surveillance d'une éolienne"
-duration: "1h15"
-points: 20
+title: "DS — Surveillance d'une éolienne"
+duration: "4h"
+points: 120
+program: "capteurs, filtrage, numérisation, codage, réseaux. Révisions de toute l'année : logique et états, programme Python, cinématique, résistance des matériaux, machines électriques."
 ---
 
-Une éolienne est équipée d'une girouette, d'un anémomètre et d'un capteur de vibrations. Les mesures sont envoyées à un centre de contrôle.
+Une éolienne est installée en pleine mer. Personne n'y travaille : des capteurs mesurent le vent, l'orientation de la nacelle et les vibrations, et un centre de contrôle à terre décide de l'orienter ou de l'arrêter.
 
-## Partie I — Mesure du vent (7 points)
+<SchemaPlaceholder src="/images/sii/ds/07-eolienne.svg" alt="À gauche, l'éolienne : mât, nacelle à 80 m de hauteur, trois pales de 40 m. À droite, l'intérieur de la nacelle : multiplicateur, génératrice reliée au réseau, capteur de vibrations, anémomètre et girouette sur le toit" caption="Figure 1 — L'éolienne et l'intérieur de sa nacelle." />
 
-L'anémomètre délivre un courant de $4\ \text{mA}$ pour $0\ \text{m}\cdot\text{s}^{-1}$ et de $20\ \text{mA}$ pour $40\ \text{m}\cdot\text{s}^{-1}$. Ce courant traverse une résistance $R = 250\ \Omega$. La tension obtenue est numérisée par un CAN de $10$ bits, de plage $0$ à $5{,}12\ \text{V}$.
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Mesure du vent | résolution d'au plus $0{,}10\ \text{m}\cdot\text{s}^{-1}$ |
+| 1.2 | Orientation | la nacelle se remet face au vent dès que l'écart dépasse $5^\circ$ pendant $10\ \text{s}$ |
+| 1.3 | Vibrations | mesure fidèle jusqu'à $500\ \text{Hz}$ |
+| 1.4 | Transmission | tous les capteurs lus en moins d'une seconde |
+| 1.5 | Mât | coefficient de sécurité d'au moins 2, déplacement du sommet d'au plus $0{,}50\ \text{m}$ |
+
+**Données** : le rotor tourne à environ $15\ \text{tr}\cdot\text{min}^{-1}$ ; l'arbre rapide, qui entraîne la génératrice, tourne à environ $1500\ \text{tr}\cdot\text{min}^{-1}$. On utilise ces valeurs arrondies jusqu'à la partie VI.
+
+## Partie I — Mesurer le vent (20 points)
+
+L'anémomètre délivre un courant de $4\ \text{mA}$ pour $0\ \text{m}\cdot\text{s}^{-1}$ et de $20\ \text{mA}$ pour $40\ \text{m}\cdot\text{s}^{-1}$, variation linéaire entre les deux. Ce courant traverse une résistance de $250\ \Omega$. La tension obtenue est numérisée par un convertisseur analogique-numérique (CAN) de 10 bits, de plage $0$ à $5{,}12\ \text{V}$.
 
 1. **(2 pts)** Exprimer le courant $i$ en fonction de la vitesse du vent $v$, puis la tension $u$.
 2. **(1 pt)** Quel est l'intérêt de commencer à $4\ \text{mA}$ et non à $0$ ?
-3. **(2 pts)** Calculer le quantum et la résolution en vitesse.
-4. **(2 pts)** Le CAN donne $N = 600$. Quelle est la vitesse du vent ?
+3. **(2 pts)** Calculer le quantum du CAN et la résolution de la mesure de vitesse. Conclure sur l'exigence 1.1.
+4. **(2 pts)** Le CAN donne le nombre $600$. Quelle est la vitesse du vent ?
+5. **(2 pts)** La résistance vaut en réalité $252{,}5\ \Omega$ (tolérance de 1 %). Quelle vitesse le système affiche-t-il pour un vent de $20\ \text{m}\cdot\text{s}^{-1}$ ? Comparer l'erreur à la résolution.
+6. **(3 pts)** Le réseau électrique ajoute à $u$ un parasite sinusoïdal de $50\ \text{Hz}$ et d'amplitude $50\ \text{mV}$. On place un filtre passe-bas du premier ordre, de gain statique 1 et de fréquence de coupure $0{,}50\ \text{Hz}$. Calculer l'amplitude du parasite après le filtre. Est-il encore visible par le CAN ?
+7. **(2 pts)** Calculer la constante de temps de ce filtre et son temps de réponse à 5 %. On donne $\frac{1}{\pi} \approx 0{,}32$. Quel défaut un filtre de coupure encore plus basse aurait-il ?
+8. **(4 pts)** On peut aussi lisser les mesures par programme. Écrire une fonction Python `glissante(v, n)` qui renvoie la liste des moyennes de `n` mesures successives de la liste `v`. Que renvoie `glissante([4, 6, 8, 10], 2)` ?
+9. **(2 pts)** La puissance du vent est proportionnelle à $v^3$. Quelle erreur relative l'erreur de la question 5 crée-t-elle sur la puissance calculée ?
 
-<DsSolution title="Corrigé de la partie I" points="7 pts">
+<DsSolution title="Corrigé de la partie I" points="20 pts">
 
-1. $i = 4 + 0{,}4\,v$ (en mA). $u = Ri = 1{,}0 + 0{,}10\,v$ (en V).
+1. $i$ augmente de $16\ \text{mA}$ pour $40\ \text{m}\cdot\text{s}^{-1}$ : $i = 4 + 0{,}40\,v$ (en mA). $u = 250\,i = 1{,}0 + 0{,}10\,v$ (en V).
+
 2. Un courant nul signale un fil coupé ou un capteur en panne : on ne le confond pas avec l'absence de vent.
-3. $q = \frac{5{,}12}{1024} = 5{,}0\ \text{mV}$. Résolution : $\frac{0{,}0050}{0{,}10} = 0{,}05\ \text{m}\cdot\text{s}^{-1}$.
+
+3. $q = \frac{5{,}12}{2^{10}} = \frac{5{,}12}{1024} = 5{,}0\ \text{mV}$. La sensibilité vaut $0{,}10\ \text{V}$ par $\text{m}\cdot\text{s}^{-1}$, donc la résolution vaut $\frac{0{,}0050}{0{,}10} = 0{,}050\ \text{m}\cdot\text{s}^{-1}$. L'exigence 1.1 est respectée.
+
 4. $u = 600 \times 0{,}0050 = 3{,}0\ \text{V}$, donc $v = \frac{3{,}0 - 1{,}0}{0{,}10} = 20\ \text{m}\cdot\text{s}^{-1}$.
 
+5. Le courant vaut $12\ \text{mA}$, donc $u = 252{,}5 \times 0{,}012 = 3{,}03\ \text{V}$. Le système affiche $\frac{3{,}03 - 1{,}0}{0{,}10} = 20{,}3\ \text{m}\cdot\text{s}^{-1}$. L'erreur, $0{,}30\ \text{m}\cdot\text{s}^{-1}$, est six fois plus grande que la résolution : une mesure fine n'est pas forcément exacte. Il faut étalonner la chaîne.
+
+6. Gain à $50\ \text{Hz}$ : $\dfrac{1}{\sqrt{1 + \left(\frac{f}{f_c}\right)^2}} = \dfrac{1}{\sqrt{1 + 100^2}} \approx \dfrac{1}{100}$. Il reste $0{,}50\ \text{mV}$, dix fois moins que le quantum : le CAN ne le voit plus.
+
+7. $\tau = \frac{1}{2\pi f_c} = \frac{1}{\pi} \approx 0{,}32\ \text{s}$ et $t_{r5\%} = 3\tau \approx 0{,}96\ \text{s}$. Un filtre de coupure plus basse serait plus lent : la mesure suivrait les rafales avec du retard.
+
+8. On additionne les `n` dernières mesures à partir de chaque position possible :
+
+    ```python
+    def glissante(v, n):
+        m = []
+        for i in range(n - 1, len(v)):
+            s = 0
+            for k in range(n):
+                s = s + v[i - k]
+            m.append(s / n)
+        return m
+    ```
+
+    `glissante([4, 6, 8, 10], 2)` renvoie `[5.0, 7.0, 9.0]`.
+
+9. $P = \lambda v^3$ donne $\frac{\Delta P}{P} \approx 3\,\frac{\Delta v}{v} = 3 \times \frac{0{,}30}{20} = 4{,}5\,\%$.
+
 </DsSolution>
 
-## Partie II — Girouette et codage (6 points)
+## Partie II — Orienter la nacelle (22 points)
 
-La girouette utilise un codeur absolu de $8$ bits.
+La girouette est un codeur absolu de 8 bits : le nombre lu est proportionnel à l'angle, de 0 à un tour.
 
-1. **(1 pt)** Quelle est sa résolution en degrés ?
-2. **(2 pts)** Le codeur donne $5\text{A}_{16}$. Convertir en binaire et en décimal. Quel est l'angle ?
-3. **(3 pts)** L'écart d'orientation à corriger est codé en complément à deux sur $8$ bits. Coder $-20$. Quelle est la valeur de $1111\,0000$ ?
+10. **(1 pt)** Calculer sa résolution en degrés.
+11. **(2 pts)** Elle donne $5\text{A}_{16}$. Convertir en binaire et en décimal, puis calculer l'angle.
+12. **(3 pts)** L'écart d'orientation est codé sur 8 bits en complément à deux, avec la même unité. Coder $-20$. Quel est l'écart, en degrés, quand on lit $1111\,0000$ ?
+13. **(2 pts)** En binaire naturel, combien de bits changent quand l'angle passe de la position 127 à la position 128 ? Quel risque cela crée-t-il ? Quelle propriété un meilleur code doit-il avoir ?
+14. **(3 pts)** Un moteur tournant à $1500\ \text{tr}\cdot\text{min}^{-1}$ oriente la nacelle par un réducteur de rapport $\frac{1}{1800}$, puis par un pignon de 20 dents qui engrène avec une couronne de 200 dents. Calculer la vitesse de la nacelle en degrés par seconde, puis la durée d'une rotation de $30^\circ$.
+15. **(2 pts)** L'arbre de ce moteur porte un codeur incrémental de 500 fentes, à deux voies, dont on compte tous les fronts. Quelle est la résolution sur l'angle de la nacelle ? Le jeu des engrenages atteint $0{,}20^\circ$ : que penser de cette résolution ?
+16. **(3 pts)** Pour contrôler la girouette, le centre à terre compare la direction du vent `c`, donnée par une station météo, à celle de la nacelle `p`, toutes deux en degrés à partir du nord. Il calcule l'écart par `e = (c - p + 180) % 360 - 180`. Calculer `e` pour `(c, p)` égal à `(350, 10)`, `(10, 350)` et `(90, 45)`. Quel est l'intérêt de cette formule par rapport à `c - p` ? (En Python, `x % 360` est toujours compris entre 0 et 360.)
+17. **(4 pts)** La nacelle ne doit pas suivre chaque rafale. Règles : si $|e|$ dépasse $5^\circ$ pendant $10\ \text{s}$ sans interruption, elle tourne dans le sens du signe de `e` ; elle s'arrête quand $|e|$ devient inférieur à $2^\circ$. Un frein la bloque quand elle ne tourne pas. Dessiner le diagramme d'états : quatre états, avec leurs sorties et leurs transitions.
+18. **(2 pts)** Que se passerait-il si la rotation démarrait et s'arrêtait au même seuil de $5^\circ$ ?
 
-<DsSolution title="Corrigé de la partie II" points="6 pts">
+<DsSolution title="Corrigé de la partie II" points="22 pts">
 
-1. $\frac{360}{256} \approx 1{,}4^\circ$.
-2. $5\text{A}_{16} = 0101\,1010_2 = 5 \times 16 + 10 = 90$. L'angle vaut $90 \times \frac{360}{256} \approx 127^\circ$.
-3. $20 = 0001\,0100$, on inverse : $1110\,1011$, on ajoute $1$ : $-20 = 1110\,1100$. Pour $1111\,0000$ : on inverse, $0000\,1111$, on ajoute $1$, $0001\,0000 = 16$. La valeur est $-16$.
+10. $\frac{360}{2^8} = \frac{360}{256} \approx 1{,}4^\circ$.
+
+11. $5\text{A}_{16} = 0101\,1010_2 = 5 \times 16 + 10 = 90$. Angle : $90 \times \frac{360}{256} \approx 127^\circ$.
+
+12. $20 = 0001\,0100$. On inverse : $1110\,1011$. On ajoute 1 : $-20 = 1110\,1100$. Pour $1111\,0000$ : on inverse, $0000\,1111$, on ajoute 1, $0001\,0000 = 16$. Le nombre est $-16$, soit $-16 \times \frac{360}{256} = -22{,}5^\circ$.
+
+13. $127 = 0111\,1111$ et $128 = 1000\,0000$ : les **huit bits** changent. S'ils ne changent pas exactement ensemble, on peut lire n'importe quel nombre pendant un court instant, donc un angle totalement faux. Il faut un code où **un seul bit** change entre deux positions voisines (code de Gray).
+
+14. $N = 1500 \times \frac{1}{1800} \times \frac{20}{200} = \frac{1}{12}\ \text{tr}\cdot\text{min}^{-1}$, soit $\frac{360}{12} = 30^\circ$ par minute, ou $0{,}50^\circ$ par seconde. Une rotation de $30^\circ$ dure $60\ \text{s}$.
+
+15. $4 \times 500 = 2000$ points par tour de moteur. La nacelle fait un tour quand le moteur en fait $18\,000$ : $\frac{360}{2000 \times 18\,000} = 10^{-5}$ degré. Cette finesse est inutile : le codeur est avant les engrenages et ne voit pas leur jeu, $20\,000$ fois plus grand.
+
+16. `(350, 10)` : $520 \bmod 360 = 160$, donc `e = -20`. `(10, 350)` : $-160 \bmod 360 = 200$, donc `e = 20`. `(90, 45)` : $225 - 180 = 45$. La formule donne toujours un écart entre $-180^\circ$ et $180^\circ$ : la nacelle tourne par le **chemin le plus court**, alors que `c - p` donnerait $340^\circ$ dans le premier cas.
+
+17. Un état intermédiaire vérifie que l'écart dure $10\ \text{s}$ :
+
+<SchemaPlaceholder src="/images/sii/ds/07-orientation-corrige.svg" alt="États : Attente (frein serré) ; Confirmation (frein serré) si |e| dépasse 5, retour en Attente si |e| redevient inférieur ou égal à 5 ; après 10 s, Rotation + si e est positif ou Rotation - si e est négatif ; retour en Attente quand |e| est inférieur à 2" caption="Diagramme d'états de l'orientation." />
+
+18. Elle s'arrêterait dès que l'écart passe juste sous $5^\circ$, puis la moindre rafale la ferait repartir. Le moteur et le frein s'useraient à force de démarrer. Deux seuils différents évitent ces allers-retours.
 
 </DsSolution>
 
-## Partie III — Vibrations et transmission (7 points)
+## Partie III — Mesurer les vibrations (22 points)
 
-Le capteur de vibrations est utile jusqu'à $500\ \text{Hz}$. Chaque échantillon est codé sur $16$ bits.
+Un accéléromètre est fixé sur le multiplicateur. Le pignon de l'arbre rapide a 16 dents.
 
-1. **(1 pt)** Quelle est la fréquence d'échantillonnage minimale ? On choisit $2000\ \text{Hz}$.
-2. **(2 pts)** Le filtre anti-repliement est un passe-bas d'ordre 2 de coupure $500\ \text{Hz}$. Quel gain a-t-il à $5000\ \text{Hz}$ avec les asymptotes ? Quel est son gain à $500\ \text{Hz}$ si $\xi = \frac{\sqrt{2}}{2}$ ?
-3. **(2 pts)** Calculer le débit utile, puis le débit total avec des trames de $1500$ octets utiles pour $1540$ octets envoyés.
-4. **(2 pts)** L'éolienne a l'adresse `10.4.2.17` et le masque `255.255.0.0`. Le serveur a l'adresse `10.4.9.1`. Sont-ils sur le même réseau ? Combien de machines ce réseau peut-il contenir ?
+19. **(2 pts)** Calculer la fréquence d'engrènement (nombre de dents qui entrent en contact par seconde). Donner ses trois premiers harmoniques de rang supérieur à 1.
+20. **(1 pt)** Pour l'exigence 1.3, quelle est la fréquence d'échantillonnage minimale ?
+21. **(3 pts)** On échantillonne à $2000\ \text{Hz}$, sans filtre. À quelle fréquence l'harmonique à $1600\ \text{Hz}$ apparaît-il ? Pourquoi est-ce particulièrement gênant ici ?
+22. **(4 pts)** On choisit $f_e = 5500\ \text{Hz}$ et un filtre passe-bas. C'est à partir de $f_e - 500 = 5000\ \text{Hz}$ que des fréquences se replient dans la bande utile : on veut les atténuer d'au moins $40\ \text{dB}$. La bande utile ne doit pas être atténuée de plus de $3\ \text{dB}$. Sur la figure 2, tracer les asymptotes de deux filtres de coupure $500\ \text{Hz}$, d'ordre 1 et d'ordre 2. Montrer que l'ordre 1 ne suffit pas et que l'ordre 2 convient.
 
-<DsSolution title="Corrigé de la partie III" points="7 pts">
+<SchemaPlaceholder src="/images/sii/ds/07-gabarit.svg" alt="Gabarit du filtre : zone interdite sous -3 dB jusqu'à 500 Hz et zone interdite au-dessus de -40 dB à partir de 5000 Hz" caption="Figure 2 — Gabarit du filtre anti-repliement." />
 
-1. $f_e > 2 \times 500 = 1000\ \text{Hz}$.
-2. À $5000\ \text{Hz}$, une décade après la coupure : $-40$ dB. À $500\ \text{Hz}$ : $|H| = \frac{1}{2\xi} = \frac{1}{\sqrt{2}}$, soit $-3$ dB.
-3. Utile : $2000 \times 16 = 32\,000\ \text{bit}\cdot\text{s}^{-1}$. Total : $32\,000 \times \frac{1540}{1500} \approx 32{,}9\ \text{kbit}\cdot\text{s}^{-1}$.
-4. Le masque garde les deux premiers octets : `10.4.0.0` pour les deux. Ils sont sur le même réseau. Il reste $16$ bits pour les machines : $2^{16} - 2 = 65\,534$ adresses.
+23. **(3 pts)** Le filtre retenu a pour fonction de transfert $H(p) = \dfrac{1}{1 + \frac{2\xi}{\omega_0}p + \frac{p^2}{\omega_0^2}}$, avec $\xi = \frac{\sqrt{2}}{2}$ et $\omega_0 = 2\pi \times 500\ \text{rad}\cdot\text{s}^{-1}$. Montrer que $|H(j\omega)| = \dfrac{1}{\sqrt{1 + \left(\frac{\omega}{\omega_0}\right)^4}}$. Vérifier les deux limites du gabarit.
+24. **(2 pts)** L'accéléromètre a une sensibilité de $100\ \text{mV}$ par $\text{m}\cdot\text{s}^{-2}$. Le CAN a 16 bits et une plage de $-5$ à $+5\ \text{V}$. Calculer la plus petite variation d'accélération visible. On donne $2^{16} = 65\,536$.
+
+La figure 3 donne le spectre des vibrations. Chaque défaut crée une raie à une fréquence connue, et souvent son double : balourd de l'arbre rapide, $f_r$ ; bague extérieure du roulement, $3{,}6\,f_r$ ; bague intérieure, $5{,}4\,f_r$, où $f_r$ est la fréquence de rotation de l'arbre rapide.
+
+<SchemaPlaceholder src="/images/sii/ds/07-spectre.svg" alt="Spectre des vibrations : raies à 25 Hz (0,6 mm/s), 50 Hz (0,2), 135 Hz (2,6), 270 Hz (1,3) et 400 Hz (1,6)" caption="Figure 3 — Spectre mesuré sur le multiplicateur (vitesse de vibration, obtenue en intégrant l'accélération)." />
+
+25. **(3 pts)** Identifier l'origine de chaque raie. Quelle pièce faut-il remplacer ?
+26. **(2 pts)** L'accéléromètre mesure trois axes, chacun à $5500$ échantillons de 16 bits par seconde. Calculer le débit utile.
+27. **(2 pts)** Quel volume de données cela représente-t-il en un jour ? On donne $33 \times 864 \approx 2{,}85 \times 10^4$.
+
+<DsSolution title="Corrigé de la partie III" points="22 pts">
+
+19. L'arbre rapide tourne à $\frac{1500}{60} = 25\ \text{Hz}$. Fréquence d'engrènement : $16 \times 25 = 400\ \text{Hz}$. Harmoniques : $800$, $1200$ et $1600\ \text{Hz}$.
+
+20. Critère de Shannon : $f_e > 2 \times 500 = 1000\ \text{Hz}$.
+
+21. Il apparaît à $|1600 - 2000| = 400\ \text{Hz}$ : c'est le **repliement**. Il tombe exactement sur la raie d'engrènement et fausse son amplitude : impossible ensuite de les séparer, ni de savoir si l'engrenage s'use.
+
+22. Ordre 1 : $-20\ \text{dB}$ par décade, donc $-20\ \text{dB}$ à $5000\ \text{Hz}$ : insuffisant. Ordre 2 : $-40\ \text{dB}$ à $5000\ \text{Hz}$ : il convient.
+
+<SchemaPlaceholder src="/images/sii/ds/07-gabarit-corrige.svg" alt="L'asymptote d'ordre 1 traverse la zone interdite au-dessus de -40 dB ; la courbe d'ordre 2 passe entre les deux zones interdites" caption="La courbe réelle d'ordre 2 (trait plein) passe entre les zones interdites." />
+
+23. Avec $x = \frac{\omega}{\omega_0}$ : $|H|^2 = \dfrac{1}{(1 - x^2)^2 + 4\xi^2x^2}$. Comme $4\xi^2 = 2$ : $(1 - x^2)^2 + 2x^2 = 1 + x^4$. À $500\ \text{Hz}$ : $|H| = \frac{1}{\sqrt{2}}$, soit $-3\ \text{dB}$. À $5000\ \text{Hz}$ : $|H| \approx \frac{1}{10^2}$, soit $-40\ \text{dB}$. Les deux limites sont respectées.
+
+24. $q = \frac{10}{65\,536} \approx 0{,}15\ \text{mV}$, soit $\frac{0{,}15}{100} \approx 1{,}5 \times 10^{-3}\ \text{m}\cdot\text{s}^{-2}$.
+
+25. $f_r = 25\ \text{Hz}$. Raies à $25$ et $50\ \text{Hz}$ : léger balourd de l'arbre rapide. Raie à $400\ \text{Hz}$ : engrènement, normal. Raies à $135 = 5{,}4 \times 25$ et $270 = 2 \times 135\ \text{Hz}$ : défaut de la **bague intérieure**. Il faut remplacer le **roulement** de l'arbre rapide.
+
+26. $3 \times 5500 \times 16 = 264\,000\ \text{bit}\cdot\text{s}^{-1}$, soit $264\ \text{kbit}\cdot\text{s}^{-1}$.
+
+27. $\frac{264\,000}{8} = 33\,000$ octets par seconde. En un jour : $33\,000 \times 86\,400 \approx 2{,}85 \times 10^9$ octets, soit environ $2{,}9$ gigaoctets par jour.
+
+</DsSolution>
+
+## Partie IV — Transmettre les mesures (18 points)
+
+Dans la nacelle, les capteurs lents sont reliés à un calculateur par une liaison série : $9600\ \text{bit}\cdot\text{s}^{-1}$, un bit de start (0), 8 bits de données en commençant par le poids faible, un bit de parité **paire** et un bit de stop (1). Au repos, la ligne est à 1.
+
+28. **(3 pts)** Combien de bits faut-il pour envoyer un octet ? Calculer la durée d'envoi d'un octet, puis le débit utile.
+
+<SchemaPlaceholder src="/images/sii/ds/07-trame.svg" alt="Signal sur la ligne : repos à 1, puis successivement 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, puis repos à 1" caption="Figure 4 — Une trame relevée sur la ligne." />
+
+29. **(4 pts)** Décoder la trame de la figure 4 : donner l'octet en binaire, en hexadécimal et en décimal, puis contrôler la parité.
+30. **(2 pts)** Un parasite inverse un bit de donnée. Est-ce détecté ? Et s'il en inverse deux ? Le récepteur peut-il corriger l'erreur ?
+31. **(3 pts)** Le calculateur interroge les 20 capteurs l'un après l'autre. Une question fait 4 octets, une réponse 8 octets, et le capteur met $5\ \text{ms}$ à répondre. Combien de temps faut-il pour lire tous les capteurs ? Conclure sur l'exigence 1.4.
+
+L'éolienne est reliée à la côte par une fibre optique et un réseau Ethernet.
+
+32. **(3 pts)** Deux éoliennes ont les adresses `10.4.2.17` et `10.4.2.70`. Sont-elles sur le même réseau avec le masque `255.255.255.0` ? Et avec le masque `255.255.255.192` ? Combien de machines un réseau peut-il contenir avec ce second masque ?
+33. **(3 pts)** Les vibrations (question 26) sont envoyées dans des trames de $1540$ octets, dont $1500$ utiles. Combien de trames par seconde une éolienne envoie-t-elle ? Quelle part d'une liaison de $100\ \text{Mbit}\cdot\text{s}^{-1}$ un parc de 50 éoliennes occupe-t-il ?
+
+<DsSolution title="Corrigé de la partie IV" points="18 pts">
+
+28. $1 + 8 + 1 + 1 = 11$ bits. Durée : $\frac{11}{9600} \approx 1{,}15\ \text{ms}$. Débit utile : $9600 \times \frac{8}{11} \approx 7000\ \text{bit}\cdot\text{s}^{-1}$.
+
+29. Après le start, on lit $0, 0, 1, 1, 0, 1, 0, 0$, du poids faible au poids fort. On les remet dans l'ordre habituel : $0010\,1100_2 = 2\text{C}_{16} = 2 \times 16 + 12 = 44$. L'octet contient trois 1 et le bit de parité vaut 1 : quatre 1 au total, nombre pair. La parité est correcte. Le dernier bit, 1, est le stop.
+
+30. Un bit inversé rend le nombre de 1 impair : l'erreur est détectée. Deux bits inversés laissent le nombre pair : l'erreur passe inaperçue. La parité ne dit pas quel bit est faux : on ne peut pas corriger, il faut redemander la mesure.
+
+31. Un échange : $12$ octets, soit $12 \times 11 = 132$ bits et $\frac{132}{9600} = 13{,}75\ \text{ms}$, plus $5\ \text{ms}$ d'attente : $18{,}75\ \text{ms}$. Pour 20 capteurs : $375\ \text{ms}$. C'est moins d'une seconde : l'exigence 1.4 est respectée.
+
+32. Masque `255.255.255.0` : le réseau est `10.4.2.0` pour les deux, elles sont sur le même réseau. Masque `255.255.255.192`, avec $192 = 1100\,0000_2$ : $17 = 0001\,0001_2$ donne $0$ et $70 = 0100\,0110_2$ donne $0100\,0000_2 = 64$. Les réseaux sont `10.4.2.0` et `10.4.2.64` : elles ne sont **pas** sur le même réseau. Il reste 6 bits pour les machines : $2^6 - 2 = 62$.
+
+33. Une trame transporte $1500 \times 8 = 12\,000$ bits utiles : $\frac{264\,000}{12\,000} = 22$ trames par seconde. Débit réel : $22 \times 1540 \times 8 \approx 271\ \text{kbit}\cdot\text{s}^{-1}$. Pour 50 éoliennes : $13{,}6\ \text{Mbit}\cdot\text{s}^{-1}$, soit environ **14 %** de la liaison.
+
+</DsSolution>
+
+## Partie V — Décider l'arrêt (10 points)
+
+Trois anémomètres $a$, $b$ et $c$ indiquent chacun 1 si le vent dépasse $25\ \text{m}\cdot\text{s}^{-1}$. On croit la majorité : le signal $M$ vaut 1 si au moins deux des trois valent 1.
+
+34. **(3 pts)** Écrire la table de vérité de $M$, puis montrer que $M = ab + bc + ca$.
+35. **(3 pts)** Une liste `vent` contient une mesure par seconde. Écrire une fonction Python `arret(vent)` qui renvoie `True` si le vent a dépassé $25\ \text{m}\cdot\text{s}^{-1}$ pendant 10 mesures de suite, et `False` sinon.
+36. **(2 pts)** Que renvoie `arret` pour 9 mesures à 27, puis une mesure à 24, puis 10 mesures à 26 ? À quelle mesure la décision est-elle prise ?
+37. **(2 pts)** Un élève a oublié de remettre le compteur à zéro. À quelle mesure de la question 36 son programme arrête-t-il l'éolienne ? Quel est l'inconvénient ?
+
+<DsSolution title="Corrigé de la partie V" points="10 pts">
+
+34. Table de vérité :
+
+    | $abc$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+    | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+    | $M$ | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
+
+    Donc $M = \overline{a}bc + a\overline{b}c + ab\overline{c} + abc$. On utilise trois fois $abc$, car $x + x = x$ : $M = bc(\overline{a} + a) + ac(\overline{b} + b) + ab(\overline{c} + c) = ab + bc + ca$.
+
+35. Un compteur suit les mesures successives trop fortes :
+
+    ```python
+    def arret(vent):
+        n = 0
+        for v in vent:
+            if v > 25:
+                n = n + 1
+            else:
+                n = 0
+            if n == 10:
+                return True
+        return False
+    ```
+
+36. Le compteur atteint 9, revient à 0 à la dixième mesure, puis remonte à 10 : la fonction renvoie `True`, à la **vingtième** mesure.
+
+37. Son compteur vaut 9 après les neuf premières mesures, reste à 9 à la dixième, puis passe à 10 à la **onzième**. L'éolienne s'arrête après des rafales isolées, même espacées de plusieurs heures : on perd de la production pour rien.
+
+</DsSolution>
+
+## Partie VI — Le rotor et le mât (18 points)
+
+La puissance du vent qui traverse le disque balayé par les pales, de surface $S$, vaut $P_v = \frac{1}{2}\rho S v^3$, avec $\rho = 1{,}2\ \text{kg}\cdot\text{m}^{-3}$. L'éolienne en récupère 40 %.
+
+38. **(3 pts)** Montrer que la puissance récupérée vaut environ $1{,}2\ \text{MW}$ pour un vent de $10\ \text{m}\cdot\text{s}^{-1}$. On prendra $\pi \times 1600 \approx 5{,}0 \times 10^3$. Que deviendrait-elle à $20\ \text{m}\cdot\text{s}^{-1}$ ? Comment agir sur les pales pour la limiter ?
+39. **(2 pts)** Calculer le rapport du multiplicateur, puis le couple sur l'arbre lent pour une puissance de $1{,}2\ \text{MW}$. On donne $15\ \text{tr}\cdot\text{min}^{-1} \approx 1{,}57\ \text{rad}\cdot\text{s}^{-1}$.
+
+Le mât est un tube d'acier encastré dans le sol. Par grand vent, le rotor exerce à son sommet une force horizontale $F = 250\ \text{kN}$. On néglige le vent sur le mât et on ne tient pas compte des poids. On donne $I_{Gz} = 0{,}75\ \text{m}^4$, un rayon extérieur de $2{,}0\ \text{m}$, $E = 210\ \text{GPa}$ et $R_e = 355\ \text{MPa}$.
+
+<SchemaPlaceholder src="/images/sii/ds/07-mat.svg" alt="Mât vertical encastré en O, de hauteur H = 80 m, chargé par une force horizontale F au sommet ; x est l'abscisse d'un point G comptée depuis le sol" caption="Figure 5 — Modèle du mât." />
+
+40. **(3 pts)** Déterminer l'effort tranchant et le moment fléchissant en un point $G$ d'abscisse $x$. Où le moment est-il maximal ? Le calculer.
+41. **(3 pts)** Calculer la contrainte maximale et le coefficient de sécurité.
+42. **(4 pts)** Intégrer $E\,I_{Gz}\,y''(x) = M_{fz}(x)$ et montrer que le déplacement du sommet vaut $\dfrac{F H^3}{3\,E\,I_{Gz}}$.
+43. **(1 pt)** Le calculer et conclure sur l'exigence 1.5. On donne $3 \times 210 \times 0{,}75 \approx 473$.
+44. **(2 pts)** Le mât vibre naturellement à $0{,}30\ \text{Hz}$. Quelles sont la fréquence de rotation du rotor à $15\ \text{tr}\cdot\text{min}^{-1}$ et la fréquence de passage des pales devant le mât ? Quel danger faut-il éviter pendant le démarrage ?
+
+<DsSolution title="Corrigé de la partie VI" points="18 pts">
+
+38. $S = \pi \times 40^2 \approx 5{,}0 \times 10^3\ \text{m}^2$. $P_v = \frac{1}{2} \times 1{,}2 \times 5{,}0 \times 10^3 \times 10^3 = 3{,}0\ \text{MW}$. On récupère $0{,}40 \times 3{,}0 = 1{,}2\ \text{MW}$. À $20\ \text{m}\cdot\text{s}^{-1}$, la puissance serait $2^3 = 8$ fois plus grande : $9{,}6\ \text{MW}$, bien trop pour la génératrice. Il faut faire pivoter les pales pour capter une part plus faible.
+
+39. $\frac{1500}{15} = 100$. $C = \frac{P}{\Omega} = \frac{1{,}2 \times 10^6}{1{,}57} \approx 7{,}6 \times 10^5\ \text{N}\cdot\text{m}$.
+
+40. On isole la partie supérieure du mât, de $G$ au sommet : la seule action extérieure est $F\,\vec{y}$ au sommet. $\mathcal{T}_{\text{coh}} = +\mathcal{T}(\text{ext} \to E_2)$ : $T_y = F$ et $\vec{M}_G = (H - x)\,\vec{x} \wedge F\,\vec{y} = F(H - x)\,\vec{z}$. Donc $M_{fz} = F(H - x)$, maximal **au pied** : $250 \times 80 = 20\,000\ \text{kN}\cdot\text{m} = 20\ \text{MN}\cdot\text{m}$.
+
+41. $\sigma_{\max} = \frac{M_{\max}}{I_{Gz}}\,y_{\max} = \frac{20 \times 10^6 \times 2{,}0}{0{,}75} \approx 53\ \text{MPa}$. Coefficient : $\frac{355}{53} \approx 6{,}7$, bien plus que 2.
+
+42. $E I y' = F\left(Hx - \frac{x^2}{2}\right) + C_1$, avec $y'(0) = 0$ (encastrement), donc $C_1 = 0$. $E I y = F\left(\frac{Hx^2}{2} - \frac{x^3}{6}\right) + C_2$, avec $y(0) = 0$, donc $C_2 = 0$. Au sommet : $E I y(H) = F\left(\frac{H^3}{2} - \frac{H^3}{6}\right) = \frac{FH^3}{3}$.
+
+43. $\frac{250 \times 10^3 \times 80^3}{473 \times 10^9} = \frac{1{,}28 \times 10^{11}}{4{,}73 \times 10^{11}} \approx 0{,}27\ \text{m}$. C'est moins que $0{,}50\ \text{m}$ : l'exigence 1.5 est respectée.
+
+44. Rotor : $\frac{15}{60} = 0{,}25\ \text{Hz}$. Passage des trois pales : $0{,}75\ \text{Hz}$. Au démarrage, la fréquence de passage des pales monte de 0 à $0{,}75\ \text{Hz}$. Elle vaut $0{,}30\ \text{Hz}$ quand le rotor tourne à $\frac{0{,}30}{3} \times 60 = 6\ \text{tr}\cdot\text{min}^{-1}$ : le mât entrerait en **résonance**. Il faut franchir vite cette vitesse, sans s'y arrêter.
+
+</DsSolution>
+
+## Partie VII — La génératrice et le réseau (10 points)
+
+La génératrice est une machine asynchrone à 4 pôles, reliée au réseau $50\ \text{Hz}$ sous une tension composée de $690\ \text{V}$. Sa vitesse exacte est $1515\ \text{tr}\cdot\text{min}^{-1}$ et elle reçoit une puissance mécanique de $1{,}14\ \text{MW}$. On néglige les pertes au stator et les pertes mécaniques.
+
+45. **(2 pts)** Calculer son glissement. Que signifie son signe ?
+46. **(3 pts)** Montrer que la puissance envoyée au réseau vaut $P_{tr} = \dfrac{P_m}{1 - g}$. La calculer, ainsi que les pertes Joule au rotor. On donne $\frac{1{,}14}{1{,}01} \approx 1{,}129$.
+47. **(3 pts)** Le facteur de puissance vaut $0{,}90$. Calculer le courant de ligne. On donne $\sqrt{3} \times 690 \times 0{,}90 \approx 1{,}08 \times 10^3$.
+48. **(2 pts)** Un transformateur élève la tension à $20\ \text{kV}$ avant le câble sous-marin. Par combien le courant est-il divisé ? Et les pertes Joule dans un même câble ?
+
+<DsSolution title="Corrigé de la partie VII" points="10 pts">
+
+45. $N_s = \frac{60 \times 50}{2} = 1500\ \text{tr}\cdot\text{min}^{-1}$. $g = \frac{1500 - 1515}{1500} = -1\,\%$. Le glissement est négatif : le rotor tourne plus vite que le champ, la machine fonctionne en **génératrice**.
+
+46. $P_m = C\,\Omega = C\,(1 - g)\,\Omega_s$ et $P_{tr} = C\,\Omega_s$, donc $P_{tr} = \dfrac{P_m}{1 - g}$. Avec $g = -0{,}01$ : $P_{tr} = \frac{1{,}14}{1{,}01} \approx 1{,}129\ \text{MW}$. Pertes Joule au rotor : $1{,}140 - 1{,}129 \approx 0{,}011\ \text{MW}$, soit $11\ \text{kW}$ (c'est $|g|\,P_{tr}$).
+
+47. $P = \sqrt{3}\,U\,I\cos\varphi$, donc $I = \frac{1{,}129 \times 10^6}{1{,}08 \times 10^3} \approx 1{,}05 \times 10^3\ \text{A}$.
+
+48. À puissance égale, le courant est divisé par $\frac{20\,000}{690} \approx 29$. Les pertes, proportionnelles à $I^2$, sont divisées par environ $29^2 \approx 840$.
 
 </DsSolution>
