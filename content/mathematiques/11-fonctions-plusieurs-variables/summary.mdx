@@ -2,6 +2,12 @@
 
 <CriticalFormula title="1. Gradient et règle de la chaîne">
 $$\nabla f(x, y) = \begin{pmatrix} \partial f/\partial x \\ \partial f/\partial y \end{pmatrix} \quad ; \quad \mathrm{d}f = \frac{\partial f}{\partial x}\mathrm{d}x + \frac{\partial f}{\partial y}\mathrm{d}y \quad ; \quad \frac{\mathrm{d}}{\mathrm{d}t}\Big(f(x(t), y(t))\Big) = \frac{\partial f}{\partial x}x'(t) + \frac{\partial f}{\partial y}y'(t)$$
+
+$$\text{Si } f(x, y) = g(u, v) : \quad \frac{\partial f}{\partial x} = \frac{\partial g}{\partial u}\,\frac{\partial u}{\partial x} + \frac{\partial g}{\partial v}\,\frac{\partial v}{\partial x}$$
+
+* Plan tangent en $(x_0, y_0)$ : $z = f(x_0, y_0) + \frac{\partial f}{\partial x}(x_0, y_0)\,(x - x_0) + \frac{\partial f}{\partial y}(x_0, y_0)\,(y - y_0)$.
+* Le gradient est orthogonal à la ligne de niveau. Il donne la direction de plus grande pente, et cette pente vaut $\|\nabla f\|$.
+* $\frac{\partial f}{\partial x} = 0$ sur $\mathbb{R}^2$ équivaut à $f(x, y) = \varphi(y)$.
 </CriticalFormula>
 
 <CriticalFormula title="2. Méthode en 3 étapes pour les Extremums sur un ouvert">
@@ -11,4 +17,7 @@ $$\nabla f(x, y) = \begin{pmatrix} \partial f/\partial x \\ \partial f/\partial 
    * $\Delta = rt - s^2 > 0$ et $r > 0 \implies$ **Minimum local**.
    * $\Delta = rt - s^2 > 0$ et $r < 0 \implies$ **Maximum local**.
    * $\Delta = rt - s^2 < 0 \implies$ **Point col (pas d'extremum)**.
+   * $\Delta = rt - s^2 = 0$ : on ne peut pas conclure avec ce critère.
 </CriticalFormula>
+
+**Local ou global ?** On étudie le signe de $f(x, y) - f(x_0, y_0)$, souvent avec une somme de carrés.

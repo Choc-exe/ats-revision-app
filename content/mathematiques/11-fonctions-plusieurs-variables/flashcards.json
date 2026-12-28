@@ -161,5 +161,19 @@
     "category": "Piège Classique",
     "front": "Que garde-t-on constant dans $\\frac{\\partial f}{\\partial r}$ ?",
     "back": "$\\theta$, et non $x$ ou $y$. Une dérivée partielle dépend des autres variables choisies. En thermodynamique, on l'écrit en indice."
+  },
+  {
+    "id": "fc-math-11-27",
+    "category": "Méthode",
+    "front": "Comment montrer qu'un minimum local de $f(x, y)$ est global ?",
+    "back": "On étudie le signe de $f(x, y) - f(x_0, y_0)$ pour tout $(x, y)$, par exemple en l'écrivant comme une somme de carrés. Le critère $rt - s^2$ ne suffit pas.",
+    "tip": "Pose $h = x - x_0$ et $k = y - y_0$ pour simplifier."
+  },
+  {
+    "id": "fc-math-11-28",
+    "category": "Formule Critique",
+    "front": "Si $f(x, y) = g(u, v)$, que vaut $\\frac{\\partial f}{\\partial x}$ ?",
+    "back": "On additionne les chemins qui passent par $u$ et par $v$.",
+    "formula": "$\\frac{\\partial f}{\\partial x} = \\frac{\\partial g}{\\partial u}\\,\\frac{\\partial u}{\\partial x} + \\frac{\\partial g}{\\partial v}\\,\\frac{\\partial v}{\\partial x}$"
   }
 ]

@@ -2,9 +2,17 @@
 
 ## 1. Dérivées partielles premières et gradient
 
+### Représenter une fonction de deux variables
+* La **surface** d'équation $z = f(x, y)$ est un relief : $f(x, y)$ est l'altitude au-dessus du point $(x, y)$.
+* La **ligne de niveau** $c$ est l'ensemble des points $(x, y)$ où $f(x, y) = c$. C'est ce que montre une carte de randonnée. Exemple : pour $f(x, y) = x^2 + y^2$ et $c > 0$, c'est le cercle de centre $O$ et de rayon $\sqrt{c}$.
+* Un **ouvert** $U$ est un domaine sans son bord : autour de chaque point de $U$, un petit disque reste dans $U$. $\mathbb{R}^2$, le demi-plan $x > 0$ et le quart de plan $x > 0$, $y > 0$ sont des ouverts.
+
+### Dérivées partielles
 Soit $f : U \subset \mathbb{R}^2 \to \mathbb{R}$ définie sur un ouvert $U$ du plan. Les **dérivées partielles d'ordre 1** de $f$ au point $(x_0, y_0) \in U$ s'obtiennent en dérivant par rapport à l'une des variables tout en maintenant l'autre constante :
 
 $$\frac{\partial f}{\partial x}(x_0, y_0) = \lim_{h\to 0} \frac{f(x_0 + h, y_0) - f(x_0, y_0)}{h} \quad ; \quad \frac{\partial f}{\partial y}(x_0, y_0) = \lim_{k\to 0} \frac{f(x_0, y_0 + k) - f(x_0, y_0)}{k}$$
+
+$f$ est de **classe $\mathcal{C}^1$** sur $U$ si ses dérivées partielles existent et sont continues sur $U$. Elle est de **classe $\mathcal{C}^2$** si ces dérivées sont elles-mêmes de classe $\mathcal{C}^1$. Les sommes, produits, quotients et composées de fonctions usuelles le sont, là où tout est défini.
 
 <CriticalFormula title="À connaître absolument — Gradient et plan tangent">
 Si $f$ est de classe $\mathcal{C}^1$ sur $U$, on définit son **vecteur gradient**. En physique, on écrit aussi la petite variation $\mathrm{d}f$ :
@@ -17,12 +25,29 @@ $$\overrightarrow{\text{grad}}\,f(x, y) = \nabla f(x, y) = \begin{pmatrix} \dfra
 $$z = f(x_0, y_0) + \frac{\partial f}{\partial x}(x_0, y_0)\,(x - x_0) + \frac{\partial f}{\partial y}(x_0, y_0)\,(y - y_0)$$
 </CriticalFormula>
 
+**Exemple.** $f(x, y) = x^2y + y$ au point $(1, 2)$.
+* $\frac{\partial f}{\partial x} = 2xy$ et $\frac{\partial f}{\partial y} = x^2 + 1$. Au point $(1, 2)$ : $f = 4$ et $\nabla f = (4, 2)$.
+* Plan tangent : $z = 4 + 4(x - 1) + 2(y - 2)$.
+* Valeur approchée : $f(1{,}01\,;\,1{,}98) \approx 4 + 4 \times 0{,}01 + 2 \times (-0{,}02) = 4{,}00$. La vraie valeur est $3{,}9998$.
+
+**Pente dans une direction.** On part de $(x_0, y_0)$ dans la direction d'un vecteur **unitaire** $\vec{u}$. La pente vaut $\nabla f \cdot \vec{u}$.
+* Elle est maximale dans la direction du gradient, et vaut alors $\|\nabla f\|$.
+* Elle est nulle dans la direction perpendiculaire : on suit la ligne de niveau.
+
+**Incertitude.** Si $x$ et $y$ sont connus à $\Delta x$ et $\Delta y$ près, l'erreur maximale sur $f$ est environ $\Delta f = \left|\frac{\partial f}{\partial x}\right|\Delta x + \left|\frac{\partial f}{\partial y}\right|\Delta y$. Exemple : $R = \frac{U}{I}$, avec $U = 10\ \text{V}$ à $0{,}1\ \text{V}$ près et $I = 2{,}0\ \text{A}$ à $0{,}02\ \text{A}$ près. $\Delta R = \frac{\Delta U}{I} + \frac{U}{I^2}\,\Delta I = 0{,}05 + 0{,}05 = 0{,}1\ \Omega$.
+
 ### Dérivation d'une fonction composée (règle de la chaîne)
-Si $x(t)$ et $y(t)$ sont dérivables par rapport au temps $t$ et si $g(t) = f(x(t), y(t))$, alors :
+Si $f$ est de classe $\mathcal{C}^1$, si $x(t)$ et $y(t)$ sont dérivables par rapport au temps $t$ et si $g(t) = f(x(t), y(t))$, alors :
 
 $$\frac{\mathrm{d}g}{\mathrm{d}t}(t) = \frac{\partial f}{\partial x}(x(t), y(t))\cdot x'(t) + \frac{\partial f}{\partial y}(x(t), y(t))\cdot y'(t) = \overrightarrow{\text{grad}}\,f \cdot \vec{v}(t)$$
 
 <SchemaPlaceholder src="/images/mathematiques/gradient-lignes-niveau.svg" alt="Lignes de niveau elliptiques et vecteur gradient perpendiculaire" caption="Figure 11.1 — Le gradient est perpendiculaire à la ligne de niveau et pointe vers les grandes valeurs de f." />
+
+**Avec deux nouvelles variables.** Si $f(x, y) = g(u, v)$, où $u$ et $v$ dépendent de $x$ et de $y$ :
+
+$$\frac{\partial f}{\partial x} = \frac{\partial g}{\partial u}\,\frac{\partial u}{\partial x} + \frac{\partial g}{\partial v}\,\frac{\partial v}{\partial x} \quad ; \quad \frac{\partial f}{\partial y} = \frac{\partial g}{\partial u}\,\frac{\partial u}{\partial y} + \frac{\partial g}{\partial v}\,\frac{\partial v}{\partial y}$$
+
+On additionne tous les chemins qui mènent de $f$ à $x$ : par $u$, puis par $v$.
 
 ### Coordonnées polaires
 On pose $x = r\cos\theta$, $y = r\sin\theta$ et $g(r, \theta) = f(r\cos\theta, r\sin\theta)$. La règle de la chaîne donne :
@@ -34,6 +59,22 @@ Dans la base polaire $(\vec{u}_r, \vec{u}_\theta)$, pour $r > 0$ :
 $$\overrightarrow{\text{grad}}\,f = \frac{\partial g}{\partial r}\,\vec{u}_r + \frac{1}{r}\,\frac{\partial g}{\partial \theta}\,\vec{u}_\theta$$
 
 **Exemple.** Pour $f(x, y) = \sqrt{x^2+y^2}$, $g(r, \theta) = r$, donc $\overrightarrow{\text{grad}}\,f = \vec{u}_r$.
+
+### Équations aux dérivées partielles simples
+On intègre par rapport à une variable. La « constante » est alors une **fonction de l'autre variable**.
+* Sur $\mathbb{R}^2$, $\frac{\partial f}{\partial x} = 0$ équivaut à $f(x, y) = \varphi(y)$.
+* $\frac{\partial f}{\partial x} = 2xy$ donne $f(x, y) = x^2y + \varphi(y)$.
+
+* $\frac{\partial^2 g}{\partial u\,\partial v} = 0$ sur $\mathbb{R}^2$ : on intègre deux fois, et $g(u, v) = F(u) + G(v)$.
+
+Pour obtenir une dérivée **seconde** après un changement de variables, on applique une deuxième fois la règle de la chaîne, à $\frac{\partial g}{\partial u}$ et à $\frac{\partial g}{\partial v}$ : ce sont aussi des fonctions de $u$ et de $v$.
+
+Quand l'équation mélange les deux dérivées, le sujet donne un changement de variables qui la ramène à ce cas.
+
+**Exemple.** On cherche les fonctions de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ telles que $\frac{\partial f}{\partial x} + 3\frac{\partial f}{\partial y} = 0$, avec $u = x$ et $v = 3x - y$.
+1. On écrit $f(x, y) = g(u, v)$. La règle de la chaîne donne $\frac{\partial f}{\partial x} = \frac{\partial g}{\partial u} + 3\frac{\partial g}{\partial v}$ et $\frac{\partial f}{\partial y} = -\frac{\partial g}{\partial v}$.
+2. On remplace : $\frac{\partial g}{\partial u} + 3\frac{\partial g}{\partial v} - 3\frac{\partial g}{\partial v} = \frac{\partial g}{\partial u} = 0$.
+3. Donc $g(u, v) = \varphi(v)$, et on revient à $x$ et $y$ : $f(x, y) = \varphi(3x - y)$, où $\varphi$ est une fonction quelconque de classe $\mathcal{C}^1$.
 
 ---
 
@@ -55,7 +96,7 @@ Si $f$ est de classe $\mathcal{C}^2$ au voisinage de $(x_0, y_0)$, avec $p$ et $
 
 $$f(x_0 + h, y_0 + k) = f(x_0, y_0) + p\,h + q\,k + \frac{1}{2}\left(r\,h^2 + 2s\,hk + t\,k^2\right) + o(h^2 + k^2)$$
 
-En un point critique, $p = q = 0$ : le signe de $r\,h^2 + 2s\,hk + t\,k^2$ décide s'il y a un extremum. C'est l'origine du critère $rt - s^2$.
+En un point critique, $p = q = 0$ : on regarde le signe de $r\,h^2 + 2s\,hk + t\,k^2$. S'il est toujours strictement positif (ou strictement négatif) pour $(h, k) \neq (0, 0)$, il y a un extremum. S'il change, il n'y en a pas. C'est l'origine du critère $rt - s^2$.
 
 ---
 
@@ -77,3 +118,20 @@ En un point critique $(x_0, y_0)$ d'une fonction de classe $\mathcal{C}^2$ sur u
 2. **Si $r\,t - s^2 < 0$** : $f$ ne présente **pas d'extremum** en $(x_0, y_0)$ ; c'est un **point col** (ou **point selle**).
 3. **Si $r\,t - s^2 = 0$** : cas douteux, on ne peut pas conclure avec les dérivées secondes (il faut étudier directement le signe de $f(x_0 + h, y_0 + k) - f(x_0, y_0)$).
 </CriticalFormula>
+
+<SchemaPlaceholder src="/images/mathematiques/minimum-col.svg" alt="Lignes de niveau autour de deux points critiques. À gauche, autour d'un minimum, des ellipses emboîtées dont le niveau augmente en s'éloignant. À droite, autour d'un point col, des hyperboles : le niveau augmente dans une direction et diminue dans l'autre." caption="Figure 11.2 — Lignes de niveau autour d'un minimum, puis autour d'un point col." />
+
+### Méthode et exemple
+**Exemple.** $f(x, y) = x^2 + xy + y^2 - 3x$ sur $\mathbb{R}^2$.
+1. **Points critiques.** $2x + y - 3 = 0$ et $x + 2y = 0$ donnent $x = 2$ et $y = -1$ : il y a un seul point critique, $(2, -1)$, avec $f(2, -1) = -3$.
+2. **Dérivées secondes.** $r = 2$, $s = 1$, $t = 2$, donc $rt - s^2 = 3 > 0$ et $r > 0$ : c'est un minimum local.
+3. **Local ou global ?** On étudie le signe de $f(x, y) - f(2, -1)$. Avec $h = x - 2$ et $k = y + 1$, on trouve $h^2 + hk + k^2 = \left(h + \frac{k}{2}\right)^2 + \frac{3k^2}{4} \ge 0$ : le minimum est **global**.
+4. **Maximum ?** $f(x, 0) = x^2 - 3x \to +\infty$ : il n'y a pas de maximum.
+
+<WarningBox title="Piège classique — Conclure trop vite">
+* Le critère $rt - s^2$ ne donne qu'un résultat **local**.
+* Si $rt - s^2 = 0$, tout est possible : en $(0, 0)$, $x^4 + y^4$ a un minimum, mais $x^3 + y^2$ n'a pas d'extremum.
+* Pour résoudre le système des points critiques, ne divise pas par une quantité qui peut être nulle : tu perdrais des points.
+</WarningBox>
+
+**Avec une contrainte.** Si les variables sont liées (volume fixé, budget fixé), on utilise la contrainte pour éliminer une variable, puis on cherche les points critiques de la fonction qui reste.
