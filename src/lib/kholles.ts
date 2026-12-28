@@ -1,10 +1,19 @@
 import type { DsRecord } from "@/lib/srs-storage";
 import type { SubjectId } from "@/types/pedagogy";
 
+export interface OralImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface OralQuestion {
   prompt: string;
   hint?: string;
   solution: string;
+  /** Schéma affiché avec le corrigé. */
+  figure?: OralImage;
 }
 
 /** Moitié du programme, ou genre du document en anglais. */
@@ -19,7 +28,8 @@ export interface OralExercise {
   part?: OralPart;
   title: string;
   context?: string;
-  image?: { src: string; alt: string; width: number; height: number };
+  /** Document ou schéma de l'énoncé. */
+  image?: OralImage;
   questions: OralQuestion[];
   /** Questions que l'examinateur peut ajouter pendant le passage. */
   asks: OralQuestion[];
@@ -146,9 +156,12 @@ export function drawOral(subjectId: SubjectId, pool: OralSummary[], records: Rec
   const parts = oralOf(subjectId).parts.filter((part) => pool.some((exercise) => exercise.part === part));
   const from = (part?: OralPart) => pool.filter((exercise) => !part || exercise.part === part);
   let halves = [from(), from()];
-  // En SII, l'oral porte sur une seule moitié. En maths et en anglais, il y a un sujet de chaque.
+  // En SII, l'oral porte sur une seule moitié : de préférence une moitié qui a deux exercices dans les chapitres choisis.
+  // En maths et en anglais, il y a un sujet de chaque.
   if (subjectId === "sii") {
-    const part = parts[Math.floor(Math.random() * parts.length)];
+    const full = parts.filter((part) => from(part).length > 1);
+    const choices = full.length > 0 ? full : parts;
+    const part = choices[Math.floor(Math.random() * choices.length)];
     halves = [from(part), from(part)];
   } else if (parts.length === 2) halves = parts.map(from);
 

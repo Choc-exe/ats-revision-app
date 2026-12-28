@@ -90,6 +90,13 @@ function checkQuestion(file, question) {
 }
 
 /** Exercice de khôlle : content/kholles/<matière>.json. */
+function checkImage(file, image, where) {
+  if (!image) return;
+  if (!image.alt) report(file, `${where}une image n'a pas de description (alt)`);
+  if (!image.width || !image.height) report(file, `${where}dimensions de l'image à indiquer (width, height)`);
+  if (!fs.existsSync(path.join(ROOT, "public", image.src ?? ""))) report(file, `${where}image absente : public${image.src}`);
+}
+
 function checkOral(file, exercise) {
   checkId(file, exercise.id);
   const subject = path.basename(file, ".json");
@@ -101,13 +108,11 @@ function checkOral(file, exercise) {
   if (!exercise.title) report(file, `${where}pas de titre`);
   checkText(file, exercise.title, where);
   checkText(file, exercise.context, where);
-  if (exercise.image) {
-    if (!exercise.image.alt) report(file, `${where}l'image n'a pas de description (alt)`);
-    if (!fs.existsSync(path.join(ROOT, "public", exercise.image.src ?? ""))) report(file, `${where}image absente : public${exercise.image.src}`);
-  }
+  checkImage(file, exercise.image, where);
   if (!exercise.questions?.length) report(file, `${where}aucune question`);
   for (const question of [...(exercise.questions ?? []), ...(exercise.asks ?? [])]) {
     if (!question.prompt || !question.solution) report(file, `${where}une question ou un corrigé est vide`);
+    checkImage(file, question.figure, where);
     for (const text of [question.prompt, question.hint, question.solution]) checkText(file, text, where);
   }
 }

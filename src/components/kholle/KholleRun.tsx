@@ -202,7 +202,7 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
         {correcting && !complete && (
           <p className="text-sm text-slate-700 dark:text-slate-300">
             {english
-              ? "Compare avec les exemples, puis note-toi en bas de la page."
+              ? "Compare avec les exemples, puis note-toi en bas de la page. Ils sont courts exprès : à l'oral, développe chaque idée avec un exemple."
               : `Lis chaque corrigé et donne-toi les points de ce que tu as dit à voix haute : ${graded} sur ${toGrade.length}.`}
           </p>
         )}

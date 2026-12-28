@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Lightbulb, MessageCircleQuestion } from "lucide-react";
 import MathText from "@/components/mdx/MathText";
 import { getChapterById } from "@/lib/curriculum";
-import { PART_LABELS, type OralExercise, type OralQuestion } from "@/lib/kholles";
+import { PART_LABELS, type OralExercise, type OralImage, type OralQuestion } from "@/lib/kholles";
 import { subjectStyle } from "@/lib/subject-style";
 
 const SHARES = [
@@ -37,11 +37,30 @@ function Share({ label, value, onChange }: { label: string; value?: number; onCh
   );
 }
 
+/** Schéma ou document sur fond blanc, lisible aussi en mode sombre. Il tient en entier à l'écran et sur la page imprimée. */
+function Figure({ image, large }: { image: OralImage; large?: boolean }) {
+  return (
+    // Centré par le bloc : à l'impression, « mx-auto » agrandirait l'image à toute la largeur (voir globals.css).
+    <div className="mt-4 flex justify-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        style={{ maxWidth: `min(100%, ${image.width}px)` }}
+        className={`h-auto w-auto max-h-[85vh] ${large ? "print:max-h-[15cm]" : "print:max-h-[8cm]"} rounded-xl border border-slate-200 dark:border-slate-700 bg-[#fff] p-2`}
+      />
+    </div>
+  );
+}
+
 function Solution({ item, children }: { item: OralQuestion; children?: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
       <div className="math-flow p-3 sm:p-4 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
         <MathText text={item.solution} />
+        {item.figure && <Figure image={item.figure} />}
       </div>
       {children && (
         <div className="no-print flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-200 dark:border-slate-700 px-3 sm:px-4 py-2.5">
@@ -83,7 +102,7 @@ export default function ExerciseCard({ exercise, label, mode, hints, onHint, ask
 
   return (
     <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 print:break-inside-avoid print:break-after-avoid">
         <div className="min-w-0">
           <p className={`text-sm font-bold ${subjectStyle(exercise.subjectId).text}`}>
             {label}
@@ -97,22 +116,13 @@ export default function ExerciseCard({ exercise, label, mode, hints, onHint, ask
       {exercise.context && (
         <div
           className={`math-flow mt-3 text-base leading-relaxed text-slate-800 dark:text-slate-200 ${
-            english ? "rounded-xl bg-slate-100 dark:bg-slate-800/60 px-4 py-3.5 sm:px-5 sm:py-4" : ""
+            english ? "rounded-xl bg-slate-100 dark:bg-slate-800/60 px-4 py-3.5 sm:px-5 sm:py-4" : "print:break-inside-avoid print:break-after-avoid"
           }`}
         >
           <MathText text={exercise.context} />
         </div>
       )}
-      {exercise.image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={exercise.image.src}
-          alt={exercise.image.alt}
-          width={exercise.image.width}
-          height={exercise.image.height}
-          className="mt-4 mx-auto h-auto w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-700 bg-[#fff]"
-        />
-      )}
+      {exercise.image && <Figure image={exercise.image} large={english} />}
 
       <ol className="mt-2">
         {questions.map((item, index) => {
