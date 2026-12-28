@@ -1,109 +1,221 @@
 ---
-title: "DS n°8 — Structure de la matière et combustions"
-subject: "physique-chimie"
-chapter: "08-structure-matiere-transformations"
-duration: "1h30"
-points: 20
+title: "DS n°8 — Biométhane ou hydrogène pour les bus ?"
+duration: "3h"
+points: 80
+program: "structure de la matière, avancement, combustions, transformations chimiques et nucléaires. Révisions : gaz parfaits, thermodynamique, énergie mécanique, équation différentielle du premier ordre, puissance électrique, Python."
 ---
 
-# DS n°8 — Structure de la Matière et Combustions (Type Concours ATS)
+Une ville veut remplacer ses bus Diesel. Elle hésite entre des bus au biométhane, un gaz tiré de la fermentation des déchets, et des bus à hydrogène. Les parties sont indépendantes : quand un résultat sert plus loin, l'énoncé le donne.
 
-<div className="ds-data-box">
+<SchemaPlaceholder src="/images/physique-chimie/ds/08-bus.svg" alt="Deux bus. Le premier porte un réservoir de biométhane à 200 bar et alimente un moteur thermique ; le second porte un réservoir de dihydrogène à 350 bar et alimente une pile à combustible puis un moteur électrique" caption="Figure 1 — Les deux solutions étudiées." />
 
-**Données :**
-- Masses molaires ($\text{g}\cdot\text{mol}^{-1}$) : $M(\text{C}) = 12{,}0$ ; $M(\text{H}) = 1{,}00$ ; $M(\text{O}) = 16{,}0$ ; $M(\text{N}) = 14{,}0$.
-- Composition de l'air sec : $20\,\%$ de $\text{O}_2$ et $80\,\%$ de $\text{N}_2$ en volume (soit $n(\text{N}_2) = 4\,n(\text{O}_2)$).
-- Pouvoir calorifique inférieur molaire du méthane $\text{CH}_4$ : $\text{PCI}_m = 800\,\text{kJ}\cdot\text{mol}^{-1}$.
-- $1\,\text{kWh} = 3{,}60\,\text{MJ}$. Enthalpie de vaporisation de l'eau : $\ell_v = 2{,}4\,\text{MJ}\cdot\text{kg}^{-1}$.
+**Données** :
 
-</div>
+* masses molaires, en $\text{g}\cdot\text{mol}^{-1}$ : $M(\text{H}) = 1{,}0$ ; $M(\text{C}) = 12$ ; $M(\text{O}) = 16$ ; $M(\text{air}) = 29$ ;
+* l'air contient, en quantité de matière, 21 % de $\text{O}_2$ et 79 % de $\text{N}_2$ ;
+* pouvoirs calorifiques inférieurs : méthane $50\ \text{MJ}\cdot\text{kg}^{-1}$, dihydrogène $120\ \text{MJ}\cdot\text{kg}^{-1}$ ;
+* $R = 8{,}3\ \text{J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$ ; $1\ \text{kWh} = 3{,}6\ \text{MJ}$ ; $1\ \text{bar} = 10^5\ \text{Pa}$.
 
----
+## Partie I — Le biométhane et sa combustion (22 points)
 
-## Partie I — Structure atomique et combustion du méthane (7 points)
+Le biométhane est du méthane, $\text{CH}_4$, comme le gaz naturel fossile.
 
-Le méthane $\text{CH}_4$ est le principal constituant du gaz naturel.
+1. **(1,5 pt)** Donner la composition du noyau et du cortège électronique des atomes de carbone 12, 13 et 14 ($Z = 6$). Pourquoi ces trois atomes ont-ils les mêmes propriétés chimiques ?
+2. **(2 pts)** Le carbone 14 est radioactif. Dans un échantillon fermé, le nombre de noyaux $N(t)$ vérifie $\frac{\mathrm{d}N}{\mathrm{d}t} = -\lambda N$, où $\lambda$ est une constante positive. Résoudre cette équation avec $N(0) = N_0$. Exprimer la demi-vie $T$, durée au bout de laquelle la moitié des noyaux a disparu.
+3. **(1,5 pt)** Pour le carbone 14, $T = 5700$ ans. Les plantes vivantes en contiennent une petite proportion, toujours renouvelée. Quelle fraction en reste-t-il $57\,000$ ans après leur mort ? En déduire comment un laboratoire distingue un méthane tiré de déchets récents d'un méthane de gisement.
+4. **(2 pts)** Un gaz vendu comme « 100 % biométhane » contient seulement 60 % du carbone 14 d'un gaz récent. Le vendeur affirme que ses déchets étaient simplement anciens. Quel âge auraient-ils ? Quelle est l'explication la plus probable, et dans quelle proportion ? On donne $\ln 0{,}6 \approx -0{,}51$ et $\ln 2 \approx 0{,}69$.
+5. **(1,5 pt)** Écrire l'équation de la combustion complète du méthane. Est-ce une transformation physique, chimique ou nucléaire ? Justifier.
+6. **(2 pts)** Calculer la masse d'air nécessaire à la combustion complète de $1{,}0\ \text{kg}$ de méthane. On donne $\frac{1}{0{,}21} \approx 4{,}76$.
+7. **(2,5 pts)** Dans un cylindre, on introduit $0{,}020\ \text{mol}$ de méthane et $0{,}25\ \text{mol}$ d'air. Dresser le tableau d'avancement, trouver le réactif limitant et donner la composition finale du mélange.
+8. **(2 pts)** Montrer que la combustion de $1{,}0\ \text{kg}$ de méthane produit $2{,}75\ \text{kg}$ de $\text{CO}_2$. Quelle masse de $\text{CO}_2$ obtient-on par kWh d'énergie libérée ?
+9. **(1,5 pt)** Reprendre ce calcul pour le gazole, assimilé à $\text{C}_{12}\text{H}_{26}$, de pouvoir calorifique $43\ \text{MJ}\cdot\text{kg}^{-1}$. Lequel des deux carburants rejette le moins de $\text{CO}_2$ pour la même énergie ?
+10. **(1,5 pt)** L'enthalpie massique de vaporisation de l'eau vaut $2{,}4\ \text{MJ}\cdot\text{kg}^{-1}$. Calculer le pouvoir calorifique supérieur du méthane.
+11. **(2,5 pts)** La combustion a lieu à pression constante, sans perte thermique vers l'extérieur, à partir d'un mélange à $290\ \text{K}$. Toute l'énergie libérée échauffe les gaz brûlés, de capacité thermique massique $1{,}4\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$. Pour $1{,}0\ \text{kg}$ de méthane, la masse des gaz brûlés est de $18\ \text{kg}$ : le justifier, puis estimer la température de la flamme. Comment évolue-t-elle si on met trop d'air ?
+12. **(1,5 pt)** Si l'air manque, il peut se former du monoxyde de carbone et de l'eau. Écrire l'équation correspondante. Citer deux raisons de l'éviter.
 
-1. **(1,5 pt)** Donner le nombre de protons, de neutrons et d'électrons de l'atome de carbone $^{12}_{6}\text{C}$ et de son isotope $^{14}_{6}\text{C}$. Donner aussi la composition de l'ion oxyde $^{16}_{8}\text{O}^{2-}$.
-2. **(1,5 pt)** Écrire l'équation de la combustion complète du méthane dans le dioxygène $\text{O}_2$.
-3. **(4 pts)** On brûle $m = 1{,}00\,\text{kg}$ de méthane dans un excès d'air contenant initialement $150\,\text{mol}$ de dioxygène $\text{O}_2$ (et le diazote $\text{N}_2$ associé).
-   - a) Calculer la quantité de matière initiale $n_0(\text{CH}_4)$.
-   - b) Construire le **tableau d'avancement** complet de la réaction et identifier le réactif limitant ainsi que l'avancement maximal $\xi_{\max}$.
-   - c) Déterminer la composition finale du mélange gazeux (en moles) et la masse de dioxyde de carbone $\text{CO}_2$ rejetée.
+<DsSolution title="Corrigé de la partie I" points="22 pts">
 
-<DsSolution title="Corrigé — Partie I : Atomes et stœchiométrie de combustion" points="7 pts">
+1. Les trois ont 6 protons et 6 électrons. Neutrons : $12 - 6 = 6$, $13 - 6 = 7$ et $14 - 6 = 8$. Ce sont des isotopes : les propriétés chimiques viennent du cortège électronique, qui est le même.
 
-1. **Atomes, isotopes et ion** (1,5 pt) :
-   - $^{12}_{6}\text{C}$ : $6$ protons, $6$ neutrons, $6$ électrons. $^{14}_{6}\text{C}$ : $6$ protons, $8$ neutrons, $6$ électrons.
-   - $^{16}_{8}\text{O}^{2-}$ : $8$ protons, $8$ neutrons et $10$ électrons, car l'ion a gagné deux électrons.
+2. $N(t) = N_0\,\mathrm{e}^{-\lambda t}$. À la demi-vie, $\frac{N_0}{2} = N_0\,\mathrm{e}^{-\lambda T}$, donc $T = \dfrac{\ln 2}{\lambda}$.
 
-2. **Équation de combustion complète** (1,5 pt) :
-   $$\text{CH}_4\text{(g)} + 2\,\text{O}_2\text{(g)} \longrightarrow \text{CO}_2\text{(g)} + 2\,\text{H}_2\text{O}\text{(g)}$$
+3. $\frac{57\,000}{5700} = 10$ divisions par deux : il reste $\frac{1}{2^{10}} = \frac{1}{1024} \approx 0{,}1\,\%$. Un gaz fossile, vieux de millions d'années, n'en contient plus du tout. On mesure donc la proportion de carbone 14 : si elle est égale à celle des plantes actuelles, le méthane vient de matières récentes.
 
-3. **Tableau d'avancement pour $1{,}00\,\text{kg}$ de $\text{CH}_4$** (4 pts) :
-   - **a)** $M(\text{CH}_4) = 12{,}0 + 4 \times 1{,}00 = 16{,}0\,\text{g}\cdot\text{mol}^{-1}$, donc $n_0(\text{CH}_4) = \frac{1000}{16{,}0} = 62{,}5\,\text{mol}$.
-   - **b)** Quantité de diazote inerte : $n(\text{N}_2) = 4 \times 150 = 600\,\text{mol}$.
-     - Si $\text{CH}_4$ est limitant : $\xi_1 = 62{,}5\,\text{mol}$.
-     - Si $\text{O}_2$ est limitant : $\xi_2 = 150 / 2 = 75{,}0\,\text{mol}$.
-     - Donc $\text{CH}_4$ est le réactif limitant et $\xi_{\max} = 62{,}5\,\text{mol}$.
-   - **c)** À l'état final ($\xi = 62{,}5\,\text{mol}$) :
-     - $n_f(\text{CH}_4) = 0\,\text{mol}$
-     - $n_f(\text{O}_2) = 150 - 2 \times 62{,}5 = 25{,}0\,\text{mol}$
-     - $n_f(\text{CO}_2) = 62{,}5\,\text{mol}$
-     - $n_f(\text{H}_2\text{O}) = 2 \times 62{,}5 = 125\,\text{mol}$
-     - $n_f(\text{N}_2) = 600\,\text{mol}$
-   - Masse de $\text{CO}_2$ produite : $M(\text{CO}_2) = 12{,}0 + 2 \times 16{,}0 = 44{,}0\,\text{g}\cdot\text{mol}^{-1}$, soit $m(\text{CO}_2) = 62{,}5 \times 44{,}0 = 2{,}75\,\text{kg}$.
+4. $\mathrm{e}^{-\lambda t} = 0{,}6$ donne $t = -\dfrac{\ln 0{,}6}{\lambda} = T \times \dfrac{0{,}51}{0{,}69} \approx 5700 \times 0{,}74 \approx 4200$ ans : impossible pour des déchets de cuisine. L'explication probable est un mélange avec du gaz fossile, qui ne contient plus de carbone 14 : 60 % de biométhane et **40 % de gaz fossile**.
+
+5. $\text{CH}_4 + 2\,\text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$. Transformation **chimique** : les éléments C, H et O sont conservés, mais les molécules changent.
+
+6. $n(\text{CH}_4) = \frac{1000}{16} = 62{,}5\ \text{mol}$. Il faut $125\ \text{mol}$ de $\text{O}_2$, donc $\frac{125}{0{,}21} \approx 125 \times 4{,}76 = 595\ \text{mol}$ d'air. Masse : $595 \times 0{,}029 \approx 17\ \text{kg}$ d'air.
+
+7. $n(\text{O}_2) = 0{,}21 \times 0{,}25 = 0{,}0525\ \text{mol}$ et $n(\text{N}_2) = 0{,}1975\ \text{mol}$.
+
+   | | $\text{CH}_4$ | $2\,\text{O}_2$ | $\text{CO}_2$ | $2\,\text{H}_2\text{O}$ |
+   | :--- | :---: | :---: | :---: | :---: |
+   | Départ | $0{,}020$ | $0{,}0525$ | $0$ | $0$ |
+   | Avancement $x$ | $0{,}020 - x$ | $0{,}0525 - 2x$ | $x$ | $2x$ |
+   | Fin | $0$ | $0{,}0125$ | $0{,}020$ | $0{,}040$ |
+
+   $\frac{0{,}020}{1} = 0{,}020$ et $\frac{0{,}0525}{2} \approx 0{,}026$ : le méthane est limitant, $x_{\max} = 0{,}020\ \text{mol}$. Le diazote, $0{,}1975\ \text{mol}$, ne réagit pas.
+
+8. $1{,}0\ \text{kg}$ de méthane, soit $62{,}5\ \text{mol}$, donne $62{,}5\ \text{mol}$ de $\text{CO}_2$ : $62{,}5 \times 44 = 2750\ \text{g} = 2{,}75\ \text{kg}$. $50\ \text{MJ} = \frac{50}{3{,}6} \approx 13{,}9\ \text{kWh}$ : $\frac{2750}{13{,}9} \approx 200\ \text{g}$ par kWh.
+
+9. $M = 12 \times 12 + 26 = 170\ \text{g}\cdot\text{mol}^{-1}$. Une mole donne $12$ moles de $\text{CO}_2$, soit $12 \times 44 = 528\ \text{g}$ : $\frac{528}{170} \approx 3{,}1\ \text{kg}$ de $\text{CO}_2$ par kilogramme. $43\ \text{MJ} \approx 11{,}9\ \text{kWh}$ : $\frac{3100}{11{,}9} \approx 260\ \text{g}$ par kWh. Le méthane en rejette environ 25 % de moins : il contient moins de carbone et plus d'hydrogène.
+
+10. $1{,}0\ \text{kg}$ de méthane donne $125\ \text{mol}$ d'eau, soit $125 \times 18 = 2250\ \text{g}$. $\text{PCS} = 50 + 2{,}25 \times 2{,}4 = 55{,}4\ \text{MJ}\cdot\text{kg}^{-1}$.
+
+11. La masse se conserve : $1\ \text{kg}$ de méthane et $17\ \text{kg}$ d'air donnent $18\ \text{kg}$ de gaz brûlés. À pression constante et sans perte, l'enthalpie ne varie pas : $18 \times 1{,}4 \times 10^3 \times (T_f - 290) = 50 \times 10^6$. $T_f - 290 \approx \frac{50\,000}{25{,}2} \approx 2{,}0 \times 10^3\ \text{K}$, donc $T_f \approx 2{,}3 \times 10^3\ \text{K}$. Trop d'air : la même énergie échauffe une masse plus grande, la flamme est moins chaude.
+
+12. $\text{CH}_4 + \frac{3}{2}\,\text{O}_2 \longrightarrow \text{CO} + 2\,\text{H}_2\text{O}$. Le monoxyde de carbone est un gaz mortel, et une combustion incomplète libère moins d'énergie.
 
 </DsSolution>
 
----
+## Partie II — Le réservoir de biométhane (10 points)
 
-## Partie II — Pouvoir calorifique et facteur d'émission carbone (5 points)
+Le toit du bus porte des bouteilles de volume total $V = 1{,}2\ \text{m}^3$. Le méthane y est à $200\ \text{bar}$ et à $290\ \text{K}$ ; on l'assimile à un gaz parfait.
 
-1. **(2 pts)** Définir le pouvoir calorifique inférieur ($\text{PCI}$) d'un combustible et expliquer la différence avec le pouvoir calorifique supérieur ($\text{PCS}$).
-2. **(1,5 pt)** Calculer l'énergie thermique $Q_{\text{lib}}$ libérée par la combustion complète de $1{,}00\,\text{kg}$ de méthane (en $\text{MJ}$ et en $\text{kWh}$). En déduire le $\text{PCI}$ massique du méthane en $\text{MJ}\cdot\text{kg}^{-1}$.
-3. **(1,5 pt)** Déterminer le facteur d'émission massique de $\text{CO}_2$ par kilowattheure thermique produit (en $\text{gCO}_2\cdot\text{kWh}^{-1}$). Comparer brièvement cet ordre de grandeur avec celui du charbon (environ $340\,\text{gCO}_2\cdot\text{kWh}^{-1}$ thermique).
+13. **(2 pts)** Montrer que les bouteilles contiennent environ $160\ \text{kg}$ de méthane.
+14. **(1,5 pt)** Calculer l'énergie que ce méthane peut libérer. À combien de litres de gazole cela correspond-il ? Un litre de gazole libère $36\ \text{MJ}$.
+15. **(2,5 pts)** Exprimer le travail minimal pour comprimer une mole de gaz parfait de $1{,}0$ à $200\ \text{bar}$, de façon isotherme et réversible à la température $T_0$. Le calculer à $290\ \text{K}$. On donne $\ln 200 \approx 5{,}3$.
+16. **(1,5 pt)** Le vrai compresseur consomme deux fois plus. Quel pourcentage de l'énergie du méthane faut-il pour le comprimer ?
+17. **(2,5 pts)** À la fin d'un remplissage rapide, le gaz des bouteilles est à $200\ \text{bar}$ mais à $330\ \text{K}$. Quelle masse de méthane contiennent-elles alors ? Quelle sera la pression quand elles seront revenues à $290\ \text{K}$ ? Quel est l'inconvénient pour l'autonomie ?
 
-<DsSolution title="Corrigé — Partie II : Pouvoir calorifique et bilan carbone" points="5 pts">
+<DsSolution title="Corrigé de la partie II" points="10 pts">
 
-1. **PCI et PCS** (2 pts) :
-   - Le **PCI** correspond à l'énergie thermique libérée par la combustion complète d'une unité de masse (ou de mole) de combustible lorsque l'eau produite reste à l'état **gazeux** (vapeur).
-   - Le **PCS** inclut en plus l'enthalpie de vaporisation/liquéfaction récupérée lorsque la vapeur d'eau produite est **condensée** à l'état liquide ($\text{PCS} > \text{PCI}$).
+13. $n = \dfrac{PV}{RT} = \dfrac{200 \times 10^5 \times 1{,}2}{8{,}3 \times 290} \approx 1{,}0 \times 10^4\ \text{mol}$. Masse : $1{,}0 \times 10^4 \times 0{,}016 = 160\ \text{kg}$.
 
-2. **Énergie libérée et PCI massique** (1,5 pt) :
-   - $Q_{\text{lib}} = n_0(\text{CH}_4) \times \text{PCI}_m = 62{,}5 \times 800\,\text{kJ} = 50{,}0\,\text{MJ}$.
-   - En kilowattheures : $E_{\text{th}} = \frac{50{,}0}{3{,}60} \approx 13{,}9\,\text{kWh}$.
-   - $\text{PCI}_{\text{massique}} = 50{,}0\,\text{MJ}\cdot\text{kg}^{-1}$.
+14. $160 \times 50 = 8000\ \text{MJ}$, soit $\frac{8000}{36} \approx 220\ \text{L}$ de gazole.
 
-3. **Facteur d'émission carbone** (1,5 pt) :
-   - Pour $13{,}9\,\text{kWh}$ produits, on émet $2750\,\text{g}$ de $\text{CO}_2$, soit :
-     $$\text{FE}(\text{CH}_4) = \frac{2750}{13{,}9} \approx 200\,\text{gCO}_2\cdot\text{kWh}^{-1}$$
-   - Le méthane émet nettement moins de $\text{CO}_2$ par kWh thermique que le charbon car son rapport hydrogène/carbone ($\text{H}/\text{C} = 4$) est le plus élevé des hydrocarbures.
+15. $W = -\displaystyle\int_{V_1}^{V_2} P\,\mathrm{d}V = -RT_0\ln\frac{V_2}{V_1} = RT_0\ln\frac{P_2}{P_1}$ pour une mole. $W = 8{,}3 \times 290 \times 5{,}3 \approx 1{,}28 \times 10^4\ \text{J}\cdot\text{mol}^{-1}$.
+
+16. Le compresseur consomme $2 \times 12{,}8 = 25{,}6\ \text{kJ}$ par mole. Une mole de méthane ($16\ \text{g}$) libère $0{,}016 \times 50 = 0{,}80\ \text{MJ} = 800\ \text{kJ}$. Rapport : $\frac{25{,}6}{800} \approx 3{,}2\,\%$.
+
+17. À $P$ et $V$ fixés, $n$ est inversement proportionnelle à $T$ : $160 \times \frac{290}{330} \approx 141\ \text{kg}$. En refroidissant à volume constant : $P = 200 \times \frac{290}{330} \approx 176\ \text{bar}$. Il manque 12 % de gaz : l'autonomie baisse d'autant. Il faut remplir lentement, ou refroidir le gaz.
 
 </DsSolution>
 
----
+## Partie III — Consommer en ville (10 points)
 
-## Partie III — Chaudière à condensation et moteur à essence (8 points)
+Le bus, de masse $18\ \text{t}$, roule à $40\ \text{km}\cdot\text{h}^{-1}$ entre deux arrêts. Il marque trois arrêts par kilomètre.
 
-1. **(1 pt)** Calculer la masse d'eau produite par la combustion complète de $1{,}00\,\text{kg}$ de méthane.
-2. **(2 pts)** Une chaudière à condensation liquéfie toute cette vapeur d'eau. Calculer l'énergie supplémentaire récupérée, puis le $\text{PCS}$ massique du méthane. De combien de pour cent gagne-t-on par rapport au $\text{PCI}$ ?
-3. **(2 pts)** L'essence est assimilée à de l'octane $\text{C}_8\text{H}_{18}$ ($M = 114\,\text{g}\cdot\text{mol}^{-1}$). Ajuster l'équation de sa combustion complète : $\text{C}_8\text{H}_{18} + a\,\text{O}_2 \longrightarrow b\,\text{CO}_2 + c\,\text{H}_2\text{O}$. Combien de moles d'air faut-il pour brûler $1\,\text{mol}$ d'octane ?
-4. **(2 pts)** Une voiture consomme $5{,}7\,\text{L}$ d'essence pour $100\,\text{km}$. La masse volumique de l'essence est $0{,}75\,\text{kg}\cdot\text{L}^{-1}$. Calculer la masse de $\text{CO}_2$ rejetée par kilomètre.
-5. **(1 pt)** Que se passe-t-il si le moteur manque d'air ? Quel gaz dangereux apparaît ?
+<SchemaPlaceholder src="/images/physique-chimie/ds/08-arrets.svg" alt="Vitesse en fonction de la distance sur un kilomètre : trois fois de suite, le bus accélère jusqu'à 40 km/h, roule à vitesse constante puis s'arrête" caption="Figure 2 — Vitesse du bus sur un kilomètre." />
 
-<DsSolution title="Corrigé — Partie III : Chaudière et moteur" points="8 pts">
+18. **(2 pts)** Le moteur à gaz suit un cycle de Beau de Rochas de taux de compression $a = 12$, dont le rendement théorique vaut $1 - \dfrac{1}{a^{\gamma - 1}}$ avec $\gamma = 1{,}4$. Le calculer ; on donne $12^{0{,}4} \approx 2{,}7$. Le rendement réel est de $0{,}36$ : citer deux causes de l'écart.
+19. **(3 pts)** Les résistances au roulement et de l'air équivalent à une force constante de $2{,}5\ \text{kN}$. À chaque arrêt, l'énergie cinétique est perdue dans les freins. On néglige la distance parcourue pendant les freinages. Montrer qu'il faut fournir aux roues environ $5{,}8\ \text{MJ}$ par kilomètre. On donne $\left(\frac{40}{3{,}6}\right)^2 \approx 123$. Quel poste est le plus important ?
+20. **(2,5 pts)** La transmission a un rendement de $0{,}90$. Montrer que le bus consomme environ $0{,}36\ \text{kg}$ de méthane par kilomètre. En déduire son autonomie avec $160\ \text{kg}$ de méthane.
+21. **(2,5 pts)** On rappelle que $1{,}0\ \text{kg}$ de méthane brûlé donne $2{,}75\ \text{kg}$ de $\text{CO}_2$. Quelle masse de $\text{CO}_2$ sort du pot d'échappement par kilomètre ? Les bilans complets, de la production à l'utilisation, comptent pourtant $227\ \text{g}$ par kWh pour le méthane fossile et environ $44\ \text{g}$ pour le biométhane, en « équivalent $\text{CO}_2$ ». Calculer ces émissions par kilomètre dans les deux cas et expliquer pourquoi le biométhane compte si peu.
 
-1. $n(\text{H}_2\text{O}) = 125\,\text{mol}$ et $M(\text{H}_2\text{O}) = 18{,}0\,\text{g}\cdot\text{mol}^{-1}$ : $m = 125 \times 18{,}0 = 2250\,\text{g} = 2{,}25\,\text{kg}$.
+<DsSolution title="Corrigé de la partie III" points="10 pts">
 
-2. Énergie récupérée : $2{,}25 \times 2{,}4 = 5{,}4\,\text{MJ}$. Donc $\text{PCS} = 50{,}0 + 5{,}4 = 55{,}4\,\text{MJ}\cdot\text{kg}^{-1}$. Le gain est $\frac{5{,}4}{50{,}0} \approx 11\,\%$.
+18. $1 - \frac{1}{2{,}7} \approx 0{,}63$. Le rendement réel est plus faible à cause des frottements mécaniques et des pertes thermiques par les parois (la combustion n'est pas non plus instantanée).
 
-3. Carbone : $b = 8$. Hydrogène : $2c = 18$, donc $c = 9$. Oxygène : $2a = 2 \times 8 + 9 = 25$, donc $a = 12{,}5$.
-   $$\text{C}_8\text{H}_{18} + 12{,}5\,\text{O}_2 \longrightarrow 8\,\text{CO}_2 + 9\,\text{H}_2\text{O}$$
-   L'air contient $20\,\%$ de dioxygène : il faut $\frac{12{,}5}{0{,}20} = 62{,}5\,\text{mol}$ d'air.
+19. Résistances : $2{,}5 \times 10^3 \times 1000 = 2{,}5\ \text{MJ}$. Énergie cinétique : $\frac{1}{2} \times 18\,000 \times 123 \approx 1{,}1\ \text{MJ}$ par arrêt, soit $3{,}3\ \text{MJ}$ pour trois arrêts. Total : $5{,}8\ \text{MJ}$ par kilomètre. En ville, ce sont les **arrêts** qui coûtent le plus. (Pendant un freinage, une partie de l'énergie cinétique sert déjà à vaincre les résistances : le vrai total est un peu plus petit.)
 
-4. Pour $100\,\text{km}$ : $m = 5{,}7 \times 0{,}75 = 4{,}275\,\text{kg}$ d'essence, soit $n = \frac{4275}{114} = 37{,}5\,\text{mol}$. On produit $8 \times 37{,}5 = 300\,\text{mol}$ de $\text{CO}_2$, soit $300 \times 44{,}0 = 13{,}2\,\text{kg}$. La voiture rejette $132\,\text{g}$ de $\text{CO}_2$ par kilomètre.
+20. Énergie chimique : $\frac{5{,}8}{0{,}36 \times 0{,}90} \approx 18\ \text{MJ}$ par kilomètre. Masse : $\frac{18}{50} = 0{,}36\ \text{kg}$ par kilomètre. Autonomie : $\frac{160}{0{,}36} \approx 440\ \text{km}$.
 
-5. La combustion est incomplète : elle forme du monoxyde de carbone $\text{CO}$, un gaz incolore, inodore et mortel, et des suies. L'énergie libérée est aussi plus faible.
+21. À l'échappement : $0{,}36 \times 2{,}75 \approx 1{,}0\ \text{kg}$ de $\text{CO}_2$ par kilomètre, quelle que soit l'origine du gaz. Bilans complets : le bus consomme $18\ \text{MJ} = 5{,}0\ \text{kWh}$ par kilomètre. Gaz fossile : $5{,}0 \times 227 \approx 1{,}1\ \text{kg}$ par kilomètre. Biométhane : $5{,}0 \times 44 = 0{,}22\ \text{kg}$. Le carbone du biométhane a été pris récemment dans l'air par les plantes : le rejeter ne fait que le rendre. On ne compte donc que la production et le transport du gaz. Le carbone fossile, lui, s'ajoute à celui de l'atmosphère.
+
+</DsSolution>
+
+## Partie IV — Le bus à hydrogène (19 points)
+
+Une pile à combustible fait réagir le dihydrogène avec le dioxygène de l'air et produit de l'électricité.
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/08-pile.svg" alt="Cellule de pile à combustible : le dihydrogène arrive sur l'électrode négative et libère des électrons qui passent par le moteur ; les ions H+ traversent la membrane ; à l'électrode positive, ils forment de l'eau avec le dioxygène" caption="Figure 3 — Une cellule de la pile à combustible." />
+
+À l'électrode négative : $\text{H}_2 \longrightarrow 2\,\text{H}^+ + 2\,\text{e}^-$. À l'électrode positive : $\text{O}_2 + 4\,\text{H}^+ + 4\,\text{e}^- \longrightarrow 2\,\text{H}_2\text{O}$. La charge d'une mole d'électrons vaut, en valeur absolue, $9{,}65 \times 10^4\ \text{C}$.
+
+22. **(1,5 pt)** Écrire l'équation globale de la réaction. Quelle énergie la combustion d'une mole de dihydrogène libérerait-elle ?
+23. **(1,5 pt)** La pile contient 400 cellules en série. Chacune délivre $0{,}70\ \text{V}$ et $300\ \text{A}$. Calculer la tension et la puissance de la pile.
+24. **(3 pts)** Chaque cellule consomme du dihydrogène. Calculer la quantité de matière consommée par seconde par une cellule, puis la masse consommée par heure par la pile entière.
+25. **(1,5 pt)** Montrer que le rendement de la pile, rapport de la puissance électrique à la puissance chimique, vaut environ $0{,}56$.
+26. **(2 pts)** Que devient le reste de la puissance ? Un circuit d'eau l'évacue en s'échauffant de $10\ \text{K}$ ($c = 4{,}2\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$) : calculer le débit massique d'eau nécessaire.
+27. **(2,5 pts)** À chaque arrêt, le bus électrique récupère 60 % de son énergie cinétique et la rend aux roues au départ suivant. Avec $2{,}5\ \text{MJ}$ de résistances et $3{,}3\ \text{MJ}$ d'énergie cinétique par kilomètre, un rendement électrique de $0{,}90$ et un rendement de pile de $0{,}56$, montrer qu'il consomme environ $63\ \text{g}$ de dihydrogène par kilomètre.
+28. **(1,5 pt)** Quel volume de réservoir faut-il pour $400\ \text{km}$, à $350\ \text{bar}$ et $290\ \text{K}$, si le gaz est parfait ?
+29. **(2,5 pts)** Aujourd'hui, le dihydrogène est surtout fabriqué à partir de méthane fossile, par la réaction $\text{CH}_4 + 2\,\text{H}_2\text{O} \longrightarrow \text{CO}_2 + 4\,\text{H}_2$. Vérifier que l'équation est équilibrée et calculer la masse de $\text{CO}_2$ rejetée par kilogramme de dihydrogène.
+30. **(3 pts)** Brûler une mole de méthane libère $800\ \text{kJ}$ ; brûler une mole de dihydrogène libère $240\ \text{kJ}$. Expliquer pourquoi il faut fournir de l'énergie à la réaction précédente et la calculer pour une mole de méthane transformée. On fournit cette énergie en brûlant du méthane en plus : calculer la masse totale de $\text{CO}_2$ par kilogramme de dihydrogène, puis par kilomètre. Comparer au bus à gaz fossile ($1{,}1\ \text{kg}$ par kilomètre) et au bus au biométhane ($0{,}22\ \text{kg}$).
+
+<DsSolution title="Corrigé de la partie IV" points="19 pts">
+
+22. On multiplie la première équation par 2 et on additionne : $2\,\text{H}_2 + \text{O}_2 \longrightarrow 2\,\text{H}_2\text{O}$. Une mole pèse $2{,}0\ \text{g}$ : $2{,}0 \times 10^{-3} \times 120 = 0{,}24\ \text{MJ} = 240\ \text{kJ}$.
+
+23. En série, les tensions s'ajoutent : $400 \times 0{,}70 = 280\ \text{V}$. $P = 280 \times 300 = 84\ \text{kW}$.
+
+24. En une seconde, une cellule fait circuler $300\ \text{C}$, soit $\frac{300}{9{,}65 \times 10^4} \approx 3{,}1 \times 10^{-3}\ \text{mol}$ d'électrons. Une mole de $\text{H}_2$ en fournit deux : $1{,}55 \times 10^{-3}\ \text{mol}$ de $\text{H}_2$ par seconde. Le même courant traverse les 400 cellules, donc chacune consomme autant : $400 \times 1{,}55 \times 10^{-3} \approx 0{,}62\ \text{mol}$, soit $1{,}24\ \text{g}$ par seconde. Par heure : $1{,}24 \times 3600 \approx 4{,}5\ \text{kg}$.
+
+25. Puissance chimique : $0{,}62 \times 240 \approx 149\ \text{kW}$. $\eta = \frac{84}{149} \approx 0{,}56$.
+
+26. Le reste devient de la chaleur : $149 - 84 = 65\ \text{kW}$. $D_m\,c\,\Delta T = 65\ \text{kW}$, donc $D_m = \dfrac{65}{4{,}2 \times 10} \approx 1{,}5\ \text{kg}\cdot\text{s}^{-1}$.
+
+27. Aux roues : $2{,}5 + 0{,}40 \times 3{,}3 \approx 3{,}8\ \text{MJ}$. Énergie électrique : $\frac{3{,}8}{0{,}90} \approx 4{,}2\ \text{MJ}$. Énergie chimique : $\frac{4{,}2}{0{,}56} \approx 7{,}6\ \text{MJ}$. Masse : $\frac{7{,}6}{120} \approx 0{,}063\ \text{kg} = 63\ \text{g}$ par kilomètre.
+
+28. $0{,}063 \times 400 \approx 25\ \text{kg}$, soit $1{,}26 \times 10^4\ \text{mol}$. $V = \dfrac{nRT}{P} = \dfrac{1{,}26 \times 10^4 \times 8{,}3 \times 290}{350 \times 10^5} \approx 0{,}87\ \text{m}^3$.
+
+29. Carbone : 1 et 1. Hydrogène : $4 + 4 = 8$ et $4 \times 2 = 8$. Oxygène : 2 et 2. Pour $4\ \text{mol}$ de $\text{H}_2$ ($8{,}0\ \text{g}$), il se forme $1\ \text{mol}$ de $\text{CO}_2$ ($44\ \text{g}$) : $5{,}5\ \text{kg}$ de $\text{CO}_2$ par kilogramme de $\text{H}_2$.
+
+30. Les $4\ \text{mol}$ de $\text{H}_2$ obtenues libéreront $4 \times 240 = 960\ \text{kJ}$ en brûlant, alors que la mole de méthane de départ n'en aurait libéré que $800$. L'énergie se conserve : il faut fournir la différence, $160\ \text{kJ}$ par mole de méthane. Cela demande $\frac{160}{800} = 0{,}20\ \text{mol}$ de méthane brûlé en plus. On rejette donc $1{,}2\ \text{mol}$ de $\text{CO}_2$, soit $52{,}8\ \text{g}$, pour $8{,}0\ \text{g}$ de $\text{H}_2$ : $6{,}6\ \text{kg}$ par kilogramme. Par kilomètre : $0{,}063 \times 6{,}6 \approx 0{,}42\ \text{kg}$. C'est mieux que le gaz fossile, mais deux fois plus que le biométhane. (Dans les vraies usines, les pertes portent ce chiffre à environ $10\ \text{kg}$ par kilogramme.)
+
+</DsSolution>
+
+## Partie V — D'où vient l'électricité ? (8 points)
+
+On peut aussi produire le dihydrogène par électrolyse de l'eau, avec l'électricité d'une centrale nucléaire.
+
+31. **(2 pts)** Dans le réacteur, une fission possible s'écrit $^{235}_{92}\text{U} + {}^{1}_{0}\text{n} \longrightarrow {}^{140}_{\ \,54}\text{Xe} + {}^{A}_{Z}\text{Sr} + 2\,{}^{1}_{0}\text{n}$. Énoncer les deux lois de conservation et déterminer $A$ et $Z$.
+32. **(2,5 pts)** Une fission libère environ $3{,}2 \times 10^{-11}\ \text{J}$. Calculer l'énergie libérée par la fission de $1{,}0\ \text{kg}$ d'uranium 235. Quelle masse de méthane libérerait la même énergie ? On donne $N_A = 6{,}0 \times 10^{23}\ \text{mol}^{-1}$ et $\frac{6{,}0}{2{,}35} \approx 2{,}55$.
+33. **(2 pts)** L'électrolyse consomme $55\ \text{kWh}$ d'électricité par kilogramme de dihydrogène, et le bus $63\ \text{g}$ de dihydrogène par kilomètre. Calculer les émissions par kilomètre si l'électricité émet $60\ \text{g}$ de $\text{CO}_2$ par kWh, puis $400\ \text{g}$. Conclure.
+34. **(1,5 pt)** Classer en transformations physiques, chimiques ou nucléaires, en justifiant : a) la liquéfaction du méthane à $-161\ ^\circ\text{C}$ ; b) l'électrolyse de l'eau ; c) $^{14}_{\ 6}\text{C} \longrightarrow {}^{14}_{\ 7}\text{N} + {}^{\ \ 0}_{-1}\text{e}$ ; d) la fermentation des déchets.
+
+<DsSolution title="Corrigé de la partie V" points="8 pts">
+
+31. Conservation du nombre de nucléons : $235 + 1 = 140 + A + 2$, donc $A = 94$. Conservation de la charge : $92 = 54 + Z$, donc $Z = 38$. Le noyau est $^{94}_{38}\text{Sr}$.
+
+32. Nombre de noyaux : $\frac{1000}{235} \times 6{,}0 \times 10^{23} \approx 2{,}55 \times 10^{24}$. Énergie : $2{,}55 \times 10^{24} \times 3{,}2 \times 10^{-11} \approx 8{,}2 \times 10^{13}\ \text{J}$. Masse de méthane : $\frac{8{,}2 \times 10^{13}}{50 \times 10^6} \approx 1{,}6 \times 10^6\ \text{kg}$, soit $1600$ tonnes.
+
+33. Énergie électrique : $0{,}063 \times 55 \approx 3{,}5\ \text{kWh}$ par kilomètre. Émissions : $3{,}5 \times 60 \approx 210\ \text{g}$, autant que le biométhane ; ou $3{,}5 \times 400 = 1{,}4\ \text{kg}$, plus que le gaz fossile. L'hydrogène ne vaut que par l'électricité qui le produit.
+
+34. a) Physique : les molécules $\text{CH}_4$ ne changent pas. b) Chimique : l'eau donne $\text{H}_2$ et $\text{O}_2$, les éléments se conservent. c) Nucléaire : le carbone devient de l'azote, l'élément change. d) Chimique : de nouvelles molécules se forment, les éléments se conservent.
+
+</DsSolution>
+
+## Partie VI — Programmer et décider (11 points)
+
+35. **(3 pts)** Écrire une fonction Python `co2(x, y, z, m)` qui renvoie la masse de $\text{CO}_2$, en grammes, produite par la combustion complète de `m` grammes d'un combustible $\text{C}_x\text{H}_y\text{O}_z$. Que renvoie `co2(2, 6, 1, 46)` ?
+36. **(3,5 pts)** Une réaction a plusieurs réactifs. La liste `n` contient leurs quantités initiales et la liste `nu` leurs nombres stœchiométriques, dans le même ordre. Écrire une fonction `avancement(n, nu)` qui renvoie l'avancement maximal, sans utiliser la fonction `min`. Quel appel permet de vérifier l'avancement maximal du mélange de la partie I ? Que renvoie-t-il ?
+37. **(4,5 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* La ville a 50 bus, qui roulent chacun $60\,000\ \text{km}$ par an et consomment $0{,}36\ \text{kg}$ de méthane par kilomètre. Un habitant jette $60\ \text{kg}$ de déchets alimentaires par an. La fermentation d'une tonne de ces déchets donne $100\ \text{m}^3$ de méthane, mesurés à $1{,}0\ \text{bar}$ et $290\ \text{K}$. Combien d'habitants faut-il pour alimenter tous les bus ? La ville en compte $150\,000$ : que peut-elle faire ?
+
+<DsSolution title="Corrigé de la partie VI" points="11 pts">
+
+35. Une mole de combustible donne $x$ moles de $\text{CO}_2$ :
+
+    ```python
+    def co2(x, y, z, m):
+        M = 12 * x + y + 16 * z
+        return m / M * x * 44
+    ```
+
+    Pour l'éthanol, $M = 46$ : `co2(2, 6, 1, 46)` renvoie `88.0`.
+
+36. On garde le plus petit des quotients :
+
+    ```python
+    def avancement(n, nu):
+        x = n[0] / nu[0]
+        for i in range(1, len(n)):
+            if n[i] / nu[i] < x:
+                x = n[i] / nu[i]
+        return x
+    ```
+
+    Pour le mélange de la question 7 : `avancement([0.02, 0.0525], [1, 2])` renvoie `0.02`, l'avancement maximal trouvé à la main.
+
+37. **Besoin** : $50 \times 60\,000 \times 0{,}36 = 1{,}08 \times 10^6\ \text{kg}$ de méthane par an.
+
+    **Une tonne de déchets** : $n = \dfrac{PV}{RT} = \dfrac{10^5 \times 100}{8{,}3 \times 290} \approx 4{,}2 \times 10^3\ \text{mol}$, soit $4{,}2 \times 10^3 \times 0{,}016 \approx 66\ \text{kg}$ de méthane.
+
+    **Un habitant** : $0{,}060 \times 66 \approx 4{,}0\ \text{kg}$ de méthane par an.
+
+    **Résultat** : $\frac{1{,}08 \times 10^6}{4{,}0} \approx 2{,}7 \times 10^5$ habitants, si tous les déchets sont triés et collectés.
+
+    **Conclusion** : avec $150\,000$ habitants, la ville obtient $6{,}0 \times 10^5\ \text{kg}$ de méthane, de quoi alimenter un peu plus de la moitié de ses bus (27 sur 50). Elle peut compléter avec d'autres déchets (agriculture, boues d'épuration, restaurants) ou réduire la consommation : des bus hybrides récupéreraient l'énergie des freinages, le premier poste de dépense.
 
 </DsSolution>
