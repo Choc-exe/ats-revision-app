@@ -1,123 +1,205 @@
 ---
-title: "DS n°3 — Électrocinétique : Régimes transitoire, sinusoïdal et facteur de puissance"
-subject: "physique-chimie"
-chapter: "03-electrocinetique-regimes-sinusoidaux"
-duration: "1h30"
-points: 20
+title: "DS n°3 — Un défibrillateur"
+duration: "3h"
+points: 80
+program: "circuits électriques : régimes transitoires du premier et du second ordre, énergie, régime sinusoïdal, impédances, puissance et facteur de puissance. Méthode d'Euler en Python."
 ---
 
-# DS n°3 — Électrocinétique (Type Concours ATS)
+Un défibrillateur envoie un courant bref et intense dans le thorax d'un patient pour que son cœur retrouve un rythme normal. On étudie sa charge, sa décharge, la mesure du signal du cœur, puis l'alimentation électrique d'un service d'hôpital. Les parties sont indépendantes ; la partie V reprend les valeurs de la partie II.
 
-<div className="ds-data-box">
+## Partie I — Charger le condensateur (14 points)
 
-**Données :**
-- Partie I : $E = 12{,}0\,\text{V}$, $R_1 = 200\,\Omega$, $R_2 = 200\,\Omega$, $C = 50{,}0\,\mu\text{F}$.
-- Partie II : $R = 20{,}0\,\Omega$, $L = 100\,\text{mH}$, $C_0 = 10{,}0\,\mu\text{F}$, générateur sinusoïdal $e(t) = E_m \cos(\omega t)$ avec $E_m = 10{,}0\,\text{V}$.
-- Partie III : Réseau $U_{\text{eff}} = 230\,\text{V}$, fréquence $f = 50{,}0\,\text{Hz}$, moteur absorbant $P = 12{,}0\,\text{kW}$ sous un facteur de puissance $\cos\varphi_1 = 0{,}60$. On donne $\tan\varphi_1 = \frac{4}{3}$ pour $\cos\varphi_1 = 0{,}60$, $\tan\varphi_2 \approx 0{,}40$ pour $\cos\varphi_2 = 0{,}93$ et $314 \times 230^2 \approx 1{,}66 \times 10^7$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/03-circuit.svg" alt="Circuit du défibrillateur : une source E et une résistance Rc chargent le condensateur C quand l'interrupteur K est en position 1 ; en position 2, C se décharge dans une bobine L et le thorax R en série" caption="Figure 1 — Position 1 : charge. Position 2 : décharge dans le thorax." />
 
-</div>
+L'interrupteur $K$ est en position 1. Le condensateur, $C = 100\ \mu\text{F}$, est déchargé à $t = 0$. La source fournit $E = 2{,}0\ \text{kV}$ à travers $R_c = 10\ \text{k}\Omega$.
 
----
+1. **(2 pts)** Établir l'équation différentielle vérifiée par $u_C(t)$. Calculer la constante de temps $\tau_c$.
+2. **(2 pts)** La résoudre. Tracer l'allure de $u_C(t)$.
+3. **(2 pts)** Au bout de combien de temps la tension atteint-elle 99 % de sa valeur finale ? On donne $\ln 10 \approx 2{,}3$.
+4. **(2 pts)** Calculer l'intensité maximale pendant la charge et la puissance maximale fournie par la source.
+5. **(2 pts)** Calculer l'énergie stockée à la fin de la charge. Montrer que la source a fourni $CE^2$, quelle que soit la valeur de $R_c$. Où est passée la différence ?
+6. **(2 pts)** L'appareil fonctionne avec une batterie de $12\ \text{V}$ et de $2{,}5\ \text{Ah}$. Calculer l'énergie qu'elle contient. Combien de charges permet-elle, si le passage de $12\ \text{V}$ à $2{,}0\ \text{kV}$ se fait sans pertes ?
+7. **(2 pts)** Une fois chargé, le condensateur est isolé, mais il se décharge lentement dans son propre isolant, équivalent à une résistance de $5{,}0\ \text{M}\Omega$. Quelle fraction de l'énergie reste-t-il au bout d'une minute ? On donne $\mathrm{e}^{-0{,}12} \approx 0{,}89$.
 
-## Partie I — Régime transitoire du premier ordre et bilan énergétique (6 points)
+<DsSolution title="Corrigé de la partie I" points="14 pts">
 
-On considère un circuit composé d'un générateur de tension idéal $E$ en série avec un interrupteur $K$, une résistance $R_1$, puis une dérivation comprenant le condensateur $C$ en parallèle avec la résistance $R_2$. À $t < 0$, $K$ est ouvert et le condensateur est complètement déchargé. À $t = 0$, on ferme $K$. On note $u(t)$ la tension aux bornes de $C$.
+1. Loi des mailles, avec $i_c$ le courant de charge : $E = R_c i_c + u_C$ et $i_c = C\frac{\mathrm{d}u_C}{\mathrm{d}t}$. Donc $\tau_c\,\dfrac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = E$ avec $\tau_c = R_cC = 10^4 \times 10^{-4} = 1{,}0\ \text{s}$.
 
-1. **(1,5 pt)** Donner les valeurs de $u(0^+)$ et du courant délivré par le générateur $i(0^+)$ juste après la fermeture de $K$.
-2. **(2 pts)** Établir l'équation différentielle vérifiée par $u(t)$ pour $t \ge 0$, en faisant apparaître la constante de temps $\tau$ et la tension limite $u_\infty$. Calculer numériquement $\tau$ et $u_\infty$.
-3. **(1,5 pt)** En déduire l'expression temporelle de $u(t)$ pour $t \ge 0$.
-4. **(1 pt)** Calculer l'énergie électrostatique finale $E_C(\infty)$ stockée dans le condensateur et la comparer à l'énergie qu'il aurait stockée si $R_2$ était absente.
+2. La tension du condensateur est continue : $u_C(0) = 0$. $u_C(t) = E\left(1 - \mathrm{e}^{-t/\tau_c}\right)$. La courbe part de 0 avec la pente $\frac{E}{\tau_c}$, atteint $0{,}63\,E \approx 1{,}3\ \text{kV}$ à $1{,}0\ \text{s}$ et tend vers $2{,}0\ \text{kV}$.
 
-<DsSolution title="Corrigé — Partie I : Régime transitoire RC" points="6 pts">
+3. $\mathrm{e}^{-t/\tau_c} = 0{,}01$, donc $t = \tau_c\ln 100 = 2\ln 10 \times \tau_c \approx 4{,}6\ \text{s}$.
 
-1. **Conditions initiales à $t = 0^+$** (1,5 pt) :
-   - La tension aux bornes d'un condensateur est continue : $u(0^+) = u(0^-) = 0\,\text{V}$.
-   - La tension aux bornes de $R_2$ étant nulle ($u = 0$), le courant dans $R_2$ est nul à $t = 0^+$, et la loi des mailles dans la boucle de gauche donne $E = R_1 i(0^+) + u(0^+)$, soit :
-     $$i(0^+) = \frac{E}{R_1} = \frac{12{,}0}{200} = 60{,}0\,\text{mA}$$
+4. L'intensité est maximale à $t = 0$, quand $u_C = 0$ : $\frac{E}{R_c} = 0{,}20\ \text{A}$. Puissance : $E\,i_c = 2000 \times 0{,}20 = 400\ \text{W}$.
 
-2. **Équation différentielle, $\tau$ et $u_\infty$** (2 pts) :
-   - Loi des nœuds en haut du condensateur : $i = i_C + i_2$, avec $i = \frac{E - u}{R_1}$, $i_C = C\frac{\mathrm{d}u}{\mathrm{d}t}$ et $i_2 = \frac{u}{R_2}$.
-   - D'où :
-     $$C\frac{\mathrm{d}u}{\mathrm{d}t} + \left(\frac{1}{R_1} + \frac{1}{R_2}\right)u = \frac{E}{R_1}$$
-   - En posant $R_{\text{th}} = R_1 // R_2 = \frac{R_1 R_2}{R_1 + R_2} = 100\,\Omega$, on obtient :
-     $$\tau \frac{\mathrm{d}u}{\mathrm{d}t} + u = u_\infty \quad \text{avec} \quad \tau = R_{\text{th}} C \quad \text{et} \quad u_\infty = \frac{R_2}{R_1 + R_2} E$$
-   - Applications numériques : $\tau = 100 \times 50{,}0 \times 10^{-6} = 5{,}00\,\text{ms}$, et $u_\infty = \frac{200}{400}\times 12{,}0 = 6{,}00\,\text{V}$.
+5. $\frac{1}{2}CE^2 = \frac{1}{2} \times 10^{-4} \times 4{,}0 \times 10^6 = 200\ \text{J}$. La source fournit $\displaystyle\int_0^{\infty} E\,i_c\,\mathrm{d}t = E\int_0^{\infty} C\,\frac{\mathrm{d}u_C}{\mathrm{d}t}\,\mathrm{d}t = E \times C E = CE^2 = 400\ \text{J}$, sans que $R_c$ intervienne. L'autre moitié, $200\ \text{J}$, est dissipée par effet Joule dans $R_c$.
 
-3. **Expression de $u(t)$** (1,5 pt) :
-   - Solution de la forme $u(t) = A e^{-t/\tau} + u_\infty$. Avec $u(0^+) = 0 \implies A = -u_\infty$ :
-     $$u(t) = u_\infty\left(1 - e^{-t/\tau}\right) = 6{,}00\left(1 - e^{-t/5{,}00\,\text{ms}}\right)\,\text{V}$$
+6. $12 \times 2{,}5 = 30\ \text{Wh} = 30 \times 3600 = 1{,}08 \times 10^5\ \text{J}$. Une charge demande $CE^2 = 400\ \text{J}$ à la source (et non $200\ \text{J}$) : $\frac{1{,}08 \times 10^5}{400} = 270$ charges.
 
-4. **Énergie électrostatique finale** (1 pt) :
-   - $E_C(\infty) = \frac{1}{2} C u_\infty^2 = \frac{1}{2} \times 50{,}0 \times 10^{-6} \times 6{,}00^2 = 0{,}900\,\text{mJ}$.
-   - Sans $R_2$, $u_\infty = E = 12{,}0\,\text{V}$ et l'énergie serait $\frac{1}{2} C E^2 = 3{,}60\,\text{mJ}$, soit 4 fois plus élevée.
+7. Constante de temps : $\tau_f = 5{,}0 \times 10^6 \times 10^{-4} = 500\ \text{s}$. Au bout d'une minute, la tension est multipliée par $\mathrm{e}^{-60/500} = \mathrm{e}^{-0{,}12} \approx 0{,}89$. L'énergie est proportionnelle à $u_C^2$ : elle est multipliée par $0{,}89^2 \approx 0{,}79$. Il reste 79 % de l'énergie.
 
 </DsSolution>
 
----
+## Partie II — La décharge dans le thorax (22 points)
 
-## Partie II — Résonance d'intensité dans un circuit RLC série (8 points)
+À $t = 0$, le condensateur, chargé sous $E = 2{,}0\ \text{kV}$, est relié au thorax du patient, assimilé à une résistance $R = 50\ \Omega$. On garde $C = 100\ \mu\text{F}$.
 
-On branche maintenant en série la résistance $R$, la bobine idéale d'inductance $L$ et le condensateur $C_0$, alimentés par $e(t) = E_m\cos(\omega t)$. On note $i(t)$ l'intensité dans la maille et $u_C(t)$ la tension aux bornes de $C_0$.
+**Sans la bobine.** On suppose d'abord $L = 0$.
 
-1. **(2 pts)** Écrire l'impédance complexe équivalente $\underline{Z}(\omega)$ du dipôle RLC série. En déduire l'amplitude complexe $\underline{I}_m$ puis l'amplitude réelle $I_m(\omega)$ du courant.
-2. **(2 pts)** Définir et calculer la pulsation de résonance $\omega_0$, la fréquence de résonance $f_0$ et l'intensité maximale $I_{\max}$.
-3. **(2 pts)** Exprimer puis calculer le facteur de qualité $Q$ du circuit et la largeur de bande passante à $-3\,\text{dB}$, $\Delta f = f_2 - f_1$.
-4. **(2 pts)** À la résonance ($\omega = \omega_0$), calculer le déphasage $\varphi$ du courant par rapport à $e(t)$ et l'amplitude de la tension $U_{C,m}$ aux bornes du condensateur. Expliquer le danger potentiel de ce phénomène sur un réseau industriel.
+8. **(2 pts)** Établir l'expression du courant $i(t)$ dans le thorax. Calculer sa valeur maximale.
+9. **(3 pts)** Exprimer l'énergie reçue par le thorax entre $0$ et $t$. Au bout de combien de temps a-t-il reçu 95 % de l'énergie du condensateur ? On donne $\ln 20 \approx 3{,}0$.
 
-<DsSolution title="Corrigé — Partie II : Résonance d'intensité RLC" points="8 pts">
+**Avec la bobine.** On ajoute la bobine idéale $L = 40\ \text{mH}$, en série.
 
-1. **Impédance et amplitude du courant** (2 pts) :
-   - $\underline{Z}(\omega) = R + j\left(L\omega - \frac{1}{C_0\omega}\right)$.
-   - $\underline{I}_m = \frac{\underline{E}_m}{\underline{Z}} \implies I_m(\omega) = \frac{E_m}{\sqrt{R^2 + \left(L\omega - \frac{1}{C_0\omega}\right)^2}}$.
+10. **(3 pts)** Établir l'équation différentielle vérifiée par $u_C(t)$ et la mettre sous la forme $\ddot{u}_C + \dfrac{\omega_0}{Q}\,\dot{u}_C + \omega_0^2\,u_C = 0$. Exprimer $\omega_0$ et $Q$.
+11. **(2 pts)** Les calculer. Quel est le régime ? Pour quelle résistance de thorax le régime serait-il critique ?
+12. **(2 pts)** Donner $u_C(0^+)$, $i(0^+)$ et $\frac{\mathrm{d}i}{\mathrm{d}t}(0^+)$ en justifiant.
+13. **(3 pts)** Le courant vérifie la même équation différentielle que $u_C$. La résoudre et montrer que $i(t) = A\left(\mathrm{e}^{-250t} - \mathrm{e}^{-1000t}\right)$, avec $t$ en secondes. Calculer $A$.
+14. **(2 pts)** À quel instant le courant est-il maximal ? Calculer ce maximum. On donne $\ln 4 \approx 1{,}39$ et $4^{-1/3} \approx 0{,}63$. Quel est l'intérêt de la bobine pour le patient ?
 
-2. **Résonance en intensité** (2 pts) :
-   - $I_m(\omega)$ est maximale lorsque la réactance s'annule : $L\omega_0 - \frac{1}{C_0\omega_0} = 0$, soit :
-     $$\omega_0 = \frac{1}{\sqrt{LC_0}} = \frac{1}{\sqrt{0{,}100 \times 10{,}0 \times 10^{-6}}} = 1000\,\text{rad}\cdot\text{s}^{-1}$$
-   - $f_0 = \frac{\omega_0}{2\pi} = \frac{1000}{2\pi} = 159\,\text{Hz}$.
-   - $I_{\max} = \frac{E_m}{R} = \frac{10{,}0}{20{,}0} = 0{,}500\,\text{A}$.
+La figure 2 montre le courant pour trois patients de résistances $25$, $50$ et $100\ \Omega$.
 
-3. **Facteur de qualité et bande passante** (2 pts) :
-   - $Q = \frac{L\omega_0}{R} = \frac{0{,}100 \times 1000}{20{,}0} = 5{,}00$.
-   - Bande passante à $-3\,\text{dB}$ (définie par $I_m \ge \frac{I_{\max}}{\sqrt{2}}$) :
-     $$\Delta f = \frac{f_0}{Q} = \frac{159}{5{,}00} \approx 32\,\text{Hz}$$
+<SchemaPlaceholder src="/images/physique-chimie/ds/03-courants.svg" alt="Trois courants en fonction du temps : A monte à 49 A puis devient négatif après 8 ms ; B monte à 31 A et revient à zéro sans changer de signe ; C monte à 18 A et décroît lentement" caption="Figure 2 — Courant dans le thorax pour trois patients." />
 
-4. **Déphasage et surtension à la résonance** (2 pts) :
-   - À $\omega = \omega_0$, $\underline{Z}(\omega_0) = R \in \mathbb{R}^+$, donc $i(t)$ et $e(t)$ sont en phase ($\varphi = 0\,\text{rad}$).
-   - Tension aux bornes de $C_0$ : $U_{C,m} = \frac{I_{\max}}{C_0\omega_0} = \frac{E_m}{R C_0 \omega_0} = Q \cdot E_m = 5{,}00 \times 10{,}0 = 50{,}0\,\text{V}$.
-   - **Surtension** : si $Q \gg 1$, la tension aux bornes de $L$ ou de $C_0$ vaut $Q E_m \gg E_m$, ce qui peut provoquer le claquage diélectrique du condensateur ou la destruction d'isolants.
+15. **(3 pts)** Attribuer chaque courbe à une résistance en justifiant avec le facteur de qualité. Les trois patients reçoivent-ils la même énergie totale ?
+16. **(2 pts)** Ce circuit se comporte comme un oscillateur mécanique amorti, masse-ressort. Donner les grandeurs mécaniques qui correspondent à la charge du condensateur, à $i$, $L$, $\frac{1}{C}$ et $R$. À quoi l'énergie du condensateur correspond-elle ?
+
+<DsSolution title="Corrigé de la partie II" points="22 pts">
+
+8. Maille : $u_C = R\,i$. Le courant $i$ sort de l'armature positive, donc $i = -C\frac{\mathrm{d}u_C}{\mathrm{d}t}$ : $u_C = E\,\mathrm{e}^{-t/\tau}$ avec $\tau = RC = 5{,}0\ \text{ms}$. $i(t) = \dfrac{E}{R}\,\mathrm{e}^{-t/\tau}$, de valeur maximale $\frac{2000}{50} = 40\ \text{A}$, atteinte dès $t = 0$.
+
+9. L'énergie perdue par le condensateur va dans le thorax : $W(t) = \frac{1}{2}CE^2 - \frac{1}{2}Cu_C^2 = \frac{1}{2}CE^2\left(1 - \mathrm{e}^{-2t/\tau}\right)$. 95 % pour $\mathrm{e}^{-2t/\tau} = \frac{1}{20}$ : $t = \frac{\tau}{2}\ln 20 \approx 2{,}5 \times 3{,}0 = 7{,}5\ \text{ms}$.
+
+10. $u_C = L\frac{\mathrm{d}i}{\mathrm{d}t} + R\,i$ avec $i = -C\,\dot{u}_C$ : $LC\,\ddot{u}_C + RC\,\dot{u}_C + u_C = 0$. On divise par $LC$ : $\omega_0 = \dfrac{1}{\sqrt{LC}}$ et $\dfrac{\omega_0}{Q} = \dfrac{R}{L}$, donc $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}}$.
+
+11. $LC = 0{,}040 \times 10^{-4} = 4{,}0 \times 10^{-6}\ \text{s}^2$, donc $\omega_0 = 500\ \text{rad}\cdot\text{s}^{-1}$. $\sqrt{\frac{L}{C}} = \sqrt{400} = 20\ \Omega$, donc $Q = \frac{20}{50} = 0{,}40 < 0{,}5$ : régime **apériodique**. Critique pour $Q = \frac{1}{2}$ : $R = 40\ \Omega$.
+
+12. La tension du condensateur est continue : $u_C(0^+) = E = 2{,}0\ \text{kV}$. Le courant dans la bobine est continu : $i(0^+) = 0$. La loi des mailles donne $L\frac{\mathrm{d}i}{\mathrm{d}t}(0^+) = E$, donc $\frac{\mathrm{d}i}{\mathrm{d}t}(0^+) = \frac{2000}{0{,}040} = 5{,}0 \times 10^4\ \text{A}\cdot\text{s}^{-1}$.
+
+13. Équation caractéristique : $r^2 + \frac{R}{L}r + \omega_0^2 = 0$, soit $r^2 + 1250\,r + 250\,000 = 0$. $\Delta = 1\,562\,500 - 1\,000\,000 = 562\,500 = 750^2$. $r = \frac{-1250 \pm 750}{2}$ : $r_1 = -250$ et $r_2 = -1000\ \text{s}^{-1}$. $i(t) = A\,\mathrm{e}^{-250t} + B\,\mathrm{e}^{-1000t}$. $i(0) = 0$ donne $B = -A$. $\frac{\mathrm{d}i}{\mathrm{d}t}(0) = A(-250 + 1000) = 750A = 5{,}0 \times 10^4$, donc $A \approx 67\ \text{A}$.
+
+14. $\frac{\mathrm{d}i}{\mathrm{d}t} = 0$ : $250\,\mathrm{e}^{-250t} = 1000\,\mathrm{e}^{-1000t}$, donc $\mathrm{e}^{750t} = 4$ et $t = \frac{\ln 4}{750} \approx 1{,}85\ \text{ms}$. Alors $\mathrm{e}^{-250t} = 4^{-1/3} \approx 0{,}63$ et $\mathrm{e}^{-1000t} = 4^{-4/3} = \frac{0{,}63}{4} \approx 0{,}16$. $i_{\max} \approx 66{,}7 \times 0{,}47 \approx 31\ \text{A}$.
+
+    La bobine supprime le saut brutal du courant à $t = 0$ et réduit son maximum ($31$ au lieu de $40\ \text{A}$) : le choc est moins agressif pour les tissus.
+
+15. $Q = \frac{20}{R}$. $R = 25\ \Omega$ : $Q = 0{,}8 > 0{,}5$, pseudopériodique, le courant change de signe : **A**. $R = 50\ \Omega$ : $Q = 0{,}4$, apériodique, sans changement de signe, proche du régime critique : **B**. $R = 100\ \Omega$ : $Q = 0{,}2$, très apériodique, courant le plus faible et le plus lent à revenir à zéro : **C**. À la fin, le condensateur est vide et la bobine idéale ne dissipe rien : les trois reçoivent la même énergie, $200\ \text{J}$.
+
+16. Charge $q$ : position $x$ ; $i$ : vitesse ; $L$ : masse ; $\frac{1}{C}$ : raideur $k$ ; $R$ : coefficient de frottement $h$. L'énergie du condensateur $\frac{q^2}{2C}$ correspond à l'énergie potentielle élastique $\frac{1}{2}kx^2$.
 
 </DsSolution>
 
----
+## Partie III — Mesurer le signal du cœur (18 points)
 
-## Partie III — Puissances en RSE et relèvement du facteur de puissance (6 points)
+Avant de choquer, l'appareil mesure la tension électrique du cœur. Le réseau électrique y ajoute un parasite à $50\ \text{Hz}$.
 
-Un atelier alimenté sous $U_{\text{eff}} = 230\,\text{V}$ ($f = 50{,}0\,\text{Hz}$) consomme une puissance active $P = 12{,}0\,\text{kW}$ avec un facteur de puissance inductif $\cos\varphi_1 = 0{,}60$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/03-ecg.svg" alt="En haut, signal du cœur couvert d'un parasite rapide. En bas, signal filtré : pics d'environ 1,1 mV à 0,36 s, 1,16 s, 1,96 s et 2,76 s" caption="Figure 3 — Signal du cœur avant et après le filtre." />
 
-Rappels (chapitre 04 de SII) : la puissance apparente est $S = U_{\text{eff}}I_{\text{eff}}$ et la puissance réactive $Q = P\tan\varphi$. Les puissances actives s'ajoutent entre elles, les puissances réactives aussi (théorème de Boucherot). Un condensateur $C'$ fournit la puissance réactive $C'\omega U_{\text{eff}}^2$.
+17. **(2 pts)** À l'aide de la figure 3, déterminer la période du signal du cœur et le rythme cardiaque, en battements par minute.
 
-1. **(2 pts)** Calculer la puissance apparente $S_1$, la puissance réactive $Q_1$ absorbée par l'atelier et le courant efficace $I_{1,\text{eff}}$ en ligne.
-2. **(2,5 pts)** On souhaite relever le facteur de puissance à $\cos\varphi_2 = 0{,}93$ (toujours inductif) en branchant un condensateur $C'$ en parallèle sur l'installation. Établir l'expression littérale de la capacité $C'$ en fonction de $P$, $U_{\text{eff}}$, $\omega = 2\pi f$, $\tan\varphi_1$ et $\tan\varphi_2$, puis calculer $C'$.
-3. **(1,5 pt)** Calculer le nouveau courant efficace $I_{2,\text{eff}}$ en ligne et l'intérêt énergétique de ce relèvement pour le transport de l'électricité (pertes Joule en ligne).
+On supprime le parasite avec le circuit de la figure 4, étudié en régime sinusoïdal établi de pulsation $\omega$. On donne $R = 100\ \Omega$ et $L = 1{,}0\ \text{H}$.
 
-<DsSolution title="Corrigé — Partie III : Relèvement du facteur de puissance" points="6 pts">
+<SchemaPlaceholder src="/images/physique-chimie/ds/03-rejecteur.svg" alt="Circuit : source e, résistance R, puis bobine L et condensateur C en série ; la tension de sortie s est prise aux bornes de l'ensemble L et C" caption="Figure 4 — Le filtre." />
 
-1. **Bilan de puissances initial** (2 pts) :
-   - $S_1 = \frac{P}{\cos\varphi_1} = \frac{12{,}0 \times 10^3}{0{,}60} = 20{,}0\,\text{kVA}$.
-   - Atelier inductif $\implies \varphi_1 > 0$ : $\sin\varphi_1 = \sqrt{1 - 0{,}60^2} = 0{,}80$, donc $\tan\varphi_1 = \frac{4}{3}$.
-   - $Q_1 = P\tan\varphi_1 = 12{,}0 \times \frac{4}{3} = +16{,}0\,\text{kvar}$.
-   - $I_{1,\text{eff}} = \frac{S_1}{U_{\text{eff}}} = \frac{20{,}0 \times 10^3}{230} \approx 87\,\text{A}$.
+18. **(2 pts)** Donner l'impédance de la bobine et celle du condensateur. Montrer que celle de l'ensemble $LC$ série s'écrit $jX$ et exprimer $X$.
+19. **(3 pts)** Exprimer $\dfrac{\underline{s}}{\underline{e}}$, puis le rapport des amplitudes, en fonction de $R$ et $X$.
+20. **(2 pts)** Que vaut l'amplitude de sortie quand $\omega = \omega_0 = \dfrac{1}{\sqrt{LC}}$ ? Expliquer sans calcul ce que devient la sortie aux très basses et aux très hautes fréquences.
+21. **(2 pts)** Calculer $C$ pour éliminer le $50\ \text{Hz}$. On prendra $\pi^2 \approx 10$.
+22. **(3 pts)** Le filtre atténue nettement une composante si le rapport des amplitudes est inférieur à $\frac{1}{\sqrt{2}}$. Montrer que cela correspond à $|X| < R$. En déduire les deux pulsations limites $\omega_1 < \omega_2$, puis leur différence en fonction de $R$ et $L$. Calculer la largeur correspondante, en Hz. On donne $\frac{1}{\pi} \approx 0{,}32$.
+23. **(2 pts)** Vérifier que le filtre ne modifie presque pas l'amplitude d'une composante du signal du cœur à $1{,}0\ \text{Hz}$.
+24. **(2 pts)** La bobine réelle a une résistance de $5{,}0\ \Omega$. Quelle fraction de l'amplitude du parasite reste-t-il ?
 
-2. **Dimensionnement du condensateur $C'$** (2,5 pts) :
-   - Par le théorème de Boucherot, le condensateur idéal branché en parallèle consomme $P_{C'} = 0$ et fournit une puissance réactive $Q_{C'} = -C'\omega U_{\text{eff}}^2$.
-   - La puissance active totale reste $P$, et la nouvelle puissance réactive vaut $Q_2 = Q_1 + Q_{C'} = P\tan\varphi_2$.
-   - Donc $Q_1 - C'\omega U_{\text{eff}}^2 = P\tan\varphi_2$, soit :
-     $$C' = \frac{P\left(\tan\varphi_1 - \tan\varphi_2\right)}{\omega U_{\text{eff}}^2}$$
-   - Numériquement : $\tan\varphi_2 \approx 0{,}40$, et $\omega = 2\pi \times 50{,}0 \approx 314\,\text{rad}\cdot\text{s}^{-1}$.
-     $$C' = \frac{16{,}0 \times 10^3 - 4{,}8 \times 10^3}{1{,}66 \times 10^7} \approx 6{,}7 \times 10^{-4}\,\text{F} = 670\,\mu\text{F}$$
+<DsSolution title="Corrigé de la partie III" points="18 pts">
 
-3. **Nouveau courant en ligne et réduction des pertes** (1,5 pt) :
-   - $I_{2,\text{eff}} = \frac{P}{U_{\text{eff}}\cos\varphi_2} = \frac{12{,}0 \times 10^3}{230 \times 0{,}93} \approx 56\,\text{A}$.
-   - Les pertes par effet Joule dans la ligne d'alimentation de résistance $r_{\text{ligne}}$ valent $P_J = r_{\text{ligne}} I_{\text{eff}}^2$. Le rapport vaut $\left(\frac{0{,}60}{0{,}93}\right)^2 \approx 0{,}42$ : les pertes en ligne diminuent d'environ **$58\,\%$** à puissance utile identique.
+17. Les pics sont espacés de deux graduations : $T = 0{,}80\ \text{s}$. Rythme : $\frac{60}{0{,}80} = 75$ battements par minute.
+
+18. $\underline{Z}_L = jL\omega$, $\underline{Z}_C = \dfrac{1}{jC\omega}$, $\underline{Z}_{LC} = j\left(L\omega - \dfrac{1}{C\omega}\right) = jX$.
+
+19. Pont diviseur de tension : $\dfrac{\underline{s}}{\underline{e}} = \dfrac{jX}{R + jX}$. Rapport des amplitudes : $\dfrac{S_m}{E_m} = \dfrac{|X|}{\sqrt{R^2 + X^2}}$.
+
+20. À $\omega_0$, $L\omega_0 = \frac{1}{C\omega_0}$ : $X = 0$, l'ensemble $LC$ se comporte comme un fil et la sortie est **nulle**. Aux très basses fréquences, le condensateur est un circuit ouvert ; aux très hautes fréquences, c'est la bobine. Dans les deux cas, aucun courant ne circule et $s = e$.
+
+21. $\omega_0 = 2\pi \times 50 = 100\pi$, donc $C = \dfrac{1}{L\omega_0^2} = \dfrac{1}{10^4\pi^2} \approx 1{,}0 \times 10^{-5}\ \text{F} = 10\ \mu\text{F}$.
+
+22. $\dfrac{X^2}{R^2 + X^2} < \dfrac{1}{2}$ donne $X^2 < R^2$. Les limites vérifient $L\omega_2 - \dfrac{1}{C\omega_2} = R$ et $L\omega_1 - \dfrac{1}{C\omega_1} = -R$, soit $LC\omega_2^2 - RC\omega_2 - 1 = 0$ et $LC\omega_1^2 + RC\omega_1 - 1 = 0$. Les racines positives sont $\omega_{2,1} = \dfrac{\pm RC + \sqrt{R^2C^2 + 4LC}}{2LC}$, donc $\omega_2 - \omega_1 = \dfrac{R}{L} = 100\ \text{rad}\cdot\text{s}^{-1}$, soit $\frac{100}{2\pi} \approx 16\ \text{Hz}$. Le filtre touche aussi les composantes voisines de $50\ \text{Hz}$ ; une résistance plus petite le rendrait plus sélectif.
+
+23. À $1{,}0\ \text{Hz}$, $\omega = 6{,}3\ \text{rad}\cdot\text{s}^{-1}$ : $L\omega \approx 6{,}3\ \Omega$ et $\frac{1}{C\omega} \approx \frac{1}{10^{-5} \times 6{,}3} \approx 1{,}6 \times 10^4\ \Omega$. Donc $|X| \approx 16\ \text{k}\Omega$, bien plus grand que $R = 100\ \Omega$ : le rapport des amplitudes vaut presque 1 (l'écart est d'environ $\frac{1}{2}\left(\frac{R}{X}\right)^2 \approx 2 \times 10^{-5}$). Cette composante passe presque sans changement.
+
+24. À $50\ \text{Hz}$, il reste la résistance de la bobine : $\frac{5{,}0}{100 + 5{,}0} \approx 5\,\%$ du parasite.
+
+</DsSolution>
+
+## Partie IV — Le facteur de puissance de l'hôpital (15 points)
+
+Un appareil d'imagerie est alimenté par une ligne à $50\ \text{Hz}$, sous une tension efficace $U = 230\ \text{V}$. Il est équivalent à une résistance $R_a = 8{,}0\ \Omega$ en série avec une inductance de réactance $X_a = L_a\omega = 6{,}0\ \Omega$.
+
+25. **(2 pts)** Calculer le module de son impédance et l'intensité efficace du courant.
+26. **(2 pts)** Calculer le facteur de puissance et la puissance moyenne consommée.
+27. **(2 pts)** Le courant est-il en avance ou en retard sur la tension ? De combien de millisecondes ? On donne $\arccos 0{,}80 \approx 37^\circ$.
+28. **(2 pts)** La ligne a une résistance de $0{,}50\ \Omega$. Calculer la puissance perdue par effet Joule. On admet que la tension aux bornes de l'appareil reste égale à $230\ \text{V}$.
+29. **(3 pts)** On branche un condensateur $C_a$ en parallèle sur l'appareil. L'admittance est l'inverse de l'impédance ; en parallèle, les admittances s'ajoutent. Calculer celle de l'ensemble et montrer que le facteur de puissance vaut 1 si $C_a\,\omega = \dfrac{X_a}{R_a^2 + X_a^2}$. Calculer $C_a$. On donne $\frac{6}{\pi} \approx 1{,}91$.
+30. **(2 pts)** La puissance consommée par l'appareil change-t-elle ? Calculer le nouveau courant dans la ligne et les nouvelles pertes.
+31. **(2 pts)** L'électricité arrive à l'hôpital sous $20\ \text{kV}$. Pour la même puissance et le même facteur de puissance, par combien les pertes dans une même ligne sont-elles divisées par rapport à $230\ \text{V}$ ?
+
+<DsSolution title="Corrigé de la partie IV" points="15 pts">
+
+25. $|\underline{Z}| = \sqrt{8{,}0^2 + 6{,}0^2} = 10\ \Omega$. $I = \frac{230}{10} = 23\ \text{A}$.
+
+26. $\cos\varphi = \frac{R_a}{|\underline{Z}|} = 0{,}80$. $P = U I\cos\varphi = 230 \times 23 \times 0{,}80 \approx 4{,}2\ \text{kW}$ (contrôle : $R_aI^2 = 8{,}0 \times 529 \approx 4{,}2\ \text{kW}$).
+
+27. L'appareil est inductif : le courant est en **retard** de $37^\circ$. Une période de $20\ \text{ms}$ correspond à $360^\circ$ : $20 \times \frac{37}{360} \approx 2{,}1\ \text{ms}$.
+
+28. $0{,}50 \times 23^2 \approx 2{,}6 \times 10^2\ \text{W}$.
+
+29. $\underline{Y} = \dfrac{1}{R_a + jX_a} + jC_a\omega = \dfrac{R_a - jX_a}{R_a^2 + X_a^2} + jC_a\omega$. Le courant est en phase avec la tension si la partie imaginaire est nulle : $C_a\omega = \dfrac{X_a}{R_a^2 + X_a^2} = \frac{6{,}0}{100} = 0{,}060\ \text{S}$. $C_a = \frac{0{,}060}{100\pi} \approx 1{,}9 \times 10^{-4}\ \text{F} = 190\ \mu\text{F}$.
+
+30. L'appareil est toujours sous $230\ \text{V}$ : il consomme toujours $4{,}2\ \text{kW}$, et un condensateur ne consomme pas de puissance moyenne. $I' = \frac{P}{U} = 23 \times 0{,}80 = 18{,}4\ \text{A}$. Pertes : $0{,}50 \times 18{,}4^2 \approx 1{,}7 \times 10^2\ \text{W}$, soit 36 % de moins.
+
+31. À $P$ et $\cos\varphi$ constants, le courant est inversement proportionnel à la tension, et les pertes à son carré : elles sont divisées par $\left(\frac{20\,000}{230}\right)^2 \approx 87^2 \approx 7{,}6 \times 10^3$.
+
+</DsSolution>
+
+## Partie V — Simuler et concevoir (11 points)
+
+32. **(4 pts)** On simule la décharge de la partie II, avec la bobine, par la méthode d'Euler. Compléter les trois lignes marquées `...`. Quelle valeur le programme doit-il afficher, à peu de chose près ?
+
+```python
+R, L, C = 50, 0.04, 1e-4
+dt = 1e-6
+t, u, i, W = 0, 2000, 0, 0
+while t < 0.03:
+    di = ...          # variation de i pendant dt
+    du = ...          # variation de u pendant dt
+    i = i + di
+    u = u + du
+    W = W + ...       # énergie reçue pendant dt
+    t = t + dt
+print(W)
+```
+
+33. **(3 pts)** Que faut-il changer dans ce programme pour qu'il affiche la durée au bout de laquelle le patient a reçu 95 % de l'énergie du condensateur ? Il affiche alors $7{,}6\ \text{ms}$ : comparer avec la question 9.
+34. **(4 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Pour un enfant, le thorax est équivalent à $100\ \Omega$ et l'énergie doit être limitée à $50\ \text{J}$. On veut un régime critique avec la même pulsation propre, $\omega_0 = 500\ \text{rad}\cdot\text{s}^{-1}$. Déterminer le condensateur, la bobine et la tension de charge. On donne $\sqrt{10} \approx 3{,}16$. Peut-on utiliser la source de l'appareil pour adulte ?
+
+<DsSolution title="Corrigé de la partie V" points="11 pts">
+
+32. $L\frac{\mathrm{d}i}{\mathrm{d}t} = u - Ri$ ; $C\frac{\mathrm{d}u}{\mathrm{d}t} = -i$ ; puissance reçue par le thorax : $Ri^2$.
+
+    ```python
+        di = (u - R * i) / L * dt
+        du = -i / C * dt
+        i = i + di
+        u = u + du
+        W = W + R * i ** 2 * dt
+    ```
+
+    À $30\ \text{ms}$, la décharge est finie : le programme affiche environ `200` (en joules), l'énergie de départ du condensateur.
+
+33. On remplace la condition de la boucle par `while W < 0.95 * 200:` et la dernière ligne par `print(t)`. On trouve $7{,}6\ \text{ms}$, presque la même durée que sans bobine ($7{,}5\ \text{ms}$) : la bobine adoucit le courant sans allonger la décharge.
+
+34. **Inconnues** : $C$, $L$, $E$. **Conditions** : régime critique, $Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{1}{2}$ ; pulsation, $\frac{1}{\sqrt{LC}} = 500$ ; énergie, $\frac{1}{2}CE^2 = 50\ \text{J}$.
+
+    De la première : $\sqrt{\frac{L}{C}} = \frac{R}{2} = 50\ \Omega$. De la deuxième : $\sqrt{LC} = 2{,}0 \times 10^{-3}\ \text{s}$. On multiplie : $L = 50 \times 2{,}0 \times 10^{-3} = 0{,}10\ \text{H}$. On divise : $C = \frac{2{,}0 \times 10^{-3}}{50} = 4{,}0 \times 10^{-5}\ \text{F} = 40\ \mu\text{F}$.
+
+    Tension : $E = \sqrt{\frac{2 \times 50}{4{,}0 \times 10^{-5}}} = \sqrt{2{,}5 \times 10^6} = 500\sqrt{10} \approx 1{,}6\ \text{kV}$.
+
+    La source de $2{,}0\ \text{kV}$ convient : il suffit d'arrêter la charge quand $u_C$ atteint $1{,}6\ \text{kV}$. Il faut en revanche changer le condensateur et la bobine.
 
 </DsSolution>
