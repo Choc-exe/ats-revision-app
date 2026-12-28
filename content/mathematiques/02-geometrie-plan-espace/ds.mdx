@@ -1,50 +1,189 @@
 ---
-title: "Devoir — Géométrie du plan et de l'espace"
-duration: "1h"
-points: 20
+title: "DS n°2 — Géométrie du plan et de l'espace"
+duration: "3h"
+points: 80
+program: "produit scalaire, déterminant, produit vectoriel, droites, plans, cercles, sphères, distances. Révisions : nombres complexes, trigonométrie, Python."
 ---
 
-L'espace est rapporté à un repère orthonormal direct $(O, \vec{i}, \vec{j}, \vec{k})$.
+Le devoir comporte quatre exercices indépendants. Le plan et l'espace sont rapportés à des repères orthonormaux directs.
 
-## Partie I — Un toit plan (10 points)
+## Exercice 1 — Les points remarquables d'un triangle (20 points)
 
-Un panneau solaire est posé sur le plan $\mathcal{P}$ passant par $A(4, 0, 0)$, $B(0, 4, 0)$ et $C(0, 0, 2)$, en mètres. Le sol est le plan $z = 0$.
+Dans le plan, on place les points $A(-3, -1)$, $B(6, 2)$ et $C(1, 7)$. Une figure est attendue : elle aidera à contrôler les résultats.
 
-1. **(2 pts)** Montrer qu'une équation de $\mathcal{P}$ est $x + y + 2z = 4$.
-2. **(2 pts)** Donner un vecteur normal unitaire de $\mathcal{P}$ dirigé vers le haut.
-3. **(3 pts)** Les rayons du soleil ont pour direction $\vec{s}(-1, -1, -2)$. Montrer qu'ils arrivent perpendiculairement au panneau, puis trouver l'ombre au sol du sommet $C$.
-4. **(3 pts)** Calculer l'aire du triangle $ABC$ de deux façons : avec un produit vectoriel, puis avec le volume du tétraèdre $OABC$ et la distance de $O$ à $\mathcal{P}$.
+1. **(2 pts)** Donner une équation cartésienne de la droite $(AB)$, puis de la hauteur issue de $C$.
+2. **(2,5 pts)** Déterminer les coordonnées du pied $K$ de cette hauteur. En déduire l'aire du triangle $ABC$.
+3. **(1 pt)** Retrouver cette aire avec un déterminant.
+4. **(2 pts)** Montrer que l'angle $\widehat{BAC}$ vaut $\frac{\pi}{4}$.
+5. **(2,5 pts)** Déterminer le centre $\Omega$ et le rayon $R$ du cercle circonscrit au triangle.
+6. **(2 pts)** Donner une équation de ce cercle, puis de sa tangente en $A$.
+7. **(1 pt)** Vérifier que $BC = 2R\sin\widehat{BAC}$.
+8. **(2 pts)** Déterminer les coordonnées de l'orthocentre $H$, point commun aux hauteurs.
+9. **(1,5 pt)** Soit $G$ le point de coordonnées $\left(\frac{4}{3}, \frac{8}{3}\right)$, moyenne des coordonnées des sommets : c'est le centre de gravité. Montrer que $\Omega$, $G$ et $H$ sont alignés.
+10. **(2 pts)** Déterminer le symétrique $H'$ de $H$ par rapport à la droite $(BC)$. Montrer qu'il est sur le cercle circonscrit.
+11. **(1,5 pt)** On considère maintenant un triangle $ABC$ quelconque, de centre de cercle circonscrit $\Omega$. Soit $H$ le point défini par $\vec{\Omega H} = \vec{\Omega A} + \vec{\Omega B} + \vec{\Omega C}$. Montrer que $\vec{AH}\cdot\vec{BC} = 0$. Que peut-on en conclure pour $H$ ?
 
-<DsSolution title="Corrigé de la partie I" points="10 pts">
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-1. $A$ : $4 = 4$. $B$ : $4 = 4$. $C$ : $2 \times 2 = 4$. Les trois points ne sont pas alignés, donc le plan est bien celui-là.
+1. $\vec{AB}(9, 3)$, colinéaire à $(3, 1)$, donc un vecteur normal est $(1, -3)$ : $x - 3y + c = 0$, et $A$ donne $c = 0$. $(AB)$ : $x - 3y = 0$. La hauteur issue de $C$ a pour vecteur normal $(3, 1)$ : $3x + y - 10 = 0$.
 
-2. $\vec{n}(1, 1, 2)$, de norme $\sqrt{6}$ : $\vec{N} = \frac{1}{\sqrt{6}}(1, 1, 2)$. Sa composante verticale est positive.
+2. $K$ vérifie $x = 3y$ et $3x + y = 10$ : $y = 1$ et $x = 3$, $K(3, 1)$. $CK = \sqrt{(3-1)^2 + (1-7)^2} = \sqrt{40} = 2\sqrt{10}$ et $AB = \sqrt{81 + 9} = 3\sqrt{10}$. Aire : $\frac{1}{2} \times 3\sqrt{10} \times 2\sqrt{10} = 30$.
 
-3. $\vec{s} = -\vec{n}$ : les rayons sont colinéaires à la normale, donc perpendiculaires au panneau. L'ombre de $C$ est sur la droite $C + t\,\vec{s}$ : $(-t, -t, 2 - 2t)$. Elle touche le sol pour $t = 1$ : l'ombre est le point $(-1, -1, 0)$.
+3. $\vec{AC}(4, 8)$ : $\frac{1}{2}\left|[\vec{AB}, \vec{AC}]\right| = \frac{1}{2}|9 \times 8 - 3 \times 4| = \frac{60}{2} = 30$.
 
-4. $\vec{AB}(-4, 4, 0)$, $\vec{AC}(-4, 0, 2)$, $\vec{AB} \wedge \vec{AC} = (8, 8, 16)$, de norme $8\sqrt{6}$ : l'aire vaut $4\sqrt{6}\ \text{m}^2$.
-   Autre méthode : le volume de $OABC$ vaut $\frac{1}{3} \times \frac{4 \times 4}{2} \times 2 = \frac{16}{3}$ et $d(O, \mathcal{P}) = \frac{4}{\sqrt{6}}$. L'aire vaut $\frac{3V}{d} = \frac{16\sqrt{6}}{4} = 4\sqrt{6}\ \text{m}^2$. Les deux résultats sont égaux.
+4. $\cos\widehat{BAC} = \dfrac{\vec{AB}\cdot\vec{AC}}{AB \times AC} = \dfrac{36 + 24}{3\sqrt{10} \times 4\sqrt{5}} = \dfrac{60}{60\sqrt{2}} = \dfrac{1}{\sqrt{2}}$. Un angle de triangle est dans $[0, \pi]$ : il vaut $\frac{\pi}{4}$.
+
+5. Médiatrice de $[AB]$ : elle passe par le milieu $\left(\frac{3}{2}, \frac{1}{2}\right)$, de vecteur normal $(3, 1)$ : $3x + y = 5$. Médiatrice de $[AC]$ : milieu $(-1, 3)$, vecteur normal $(1, 2)$ : $x + 2y = 5$. De la première, $y = 5 - 3x$ ; dans la seconde, $x + 10 - 6x = 5$ : $x = 1$ et $y = 2$. $\Omega(1, 2)$ et $R = \Omega A = \sqrt{16 + 9} = 5$.
+
+6. $(x - 1)^2 + (y - 2)^2 = 25$. La tangente en $A$ est perpendiculaire à $\vec{\Omega A}(-4, -3)$ : $4x + 3y + c = 0$, et $A$ donne $c = 15$ : $4x + 3y + 15 = 0$.
+
+7. $BC = \sqrt{25 + 25} = 5\sqrt{2}$ et $2R\sin\frac{\pi}{4} = 10 \times \frac{\sqrt{2}}{2} = 5\sqrt{2}$.
+
+8. Hauteur issue de $C$ : $3x + y = 10$. Hauteur issue de $A$ : vecteur normal $\vec{BC}(-5, 5)$, ou $(1, -1)$ : $x - y = -2$. On ajoute : $4x = 8$, donc $x = 2$ et $y = 4$ : $H(2, 4)$.
+
+9. $\vec{\Omega H}(1, 2)$ et $\vec{\Omega G}\left(\frac{1}{3}, \frac{2}{3}\right)$ : $\vec{\Omega H} = 3\,\vec{\Omega G}$, les trois points sont alignés. C'est la droite d'Euler.
+
+10. $(BC)$ : $x + y - 8 = 0$, de vecteur normal $\vec{n}(1, 1)$. $H' = H + t\,\vec{n}$ et le milieu de $[HH']$ est sur $(BC)$ : $\left(2 + \frac{t}{2}\right) + \left(4 + \frac{t}{2}\right) = 8$, donc $t = 2$ : $H'(4, 6)$. $\Omega H'^2 = 9 + 16 = 25 = R^2$ : il est sur le cercle.
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/02-triangle-corrige.svg" alt="Triangle ABC, son cercle circonscrit de centre oméga, la hauteur issue de C et son pied K, l'orthocentre H, le centre de gravité G, la droite d'Euler et le point H' sur le cercle" caption="La figure complète." />
+
+11. $\vec{AH} = \vec{\Omega H} - \vec{\Omega A} = \vec{\Omega B} + \vec{\Omega C}$ et $\vec{BC} = \vec{\Omega C} - \vec{\Omega B}$. Donc $\vec{AH}\cdot\vec{BC} = \Omega C^2 - \Omega B^2 = R^2 - R^2 = 0$ : $H$ est sur la hauteur issue de $A$. Les trois sommets jouent le même rôle : $H$ est aussi sur les deux autres hauteurs. C'est l'orthocentre du triangle.
 
 </DsSolution>
 
-## Partie II — Sphère et plan (10 points)
+## Exercice 2 — Un tétraèdre et ses sphères (20 points)
 
-Soit $\mathcal{S} : x^2 + y^2 + z^2 - 2x - 4y - 6z + 5 = 0$ et $\mathcal{Q} : 2x - y + 2z = 0$.
+Dans l'espace, on place les points $A(6, 0, 0)$, $B(0, 3, 0)$ et $C(0, 0, 3)$.
 
-1. **(2 pts)** Donner le centre $\Omega$ et le rayon $R$ de $\mathcal{S}$.
-2. **(3 pts)** Montrer que $\mathcal{Q}$ coupe $\mathcal{S}$ suivant un cercle. Donner le rayon et le centre de ce cercle.
-3. **(3 pts)** Trouver les équations des plans parallèles à $\mathcal{Q}$ et tangents à $\mathcal{S}$.
-4. **(2 pts)** Vérifier que $M(1, 2, 0)$ appartient à $\mathcal{S}$ et donner le plan tangent à $\mathcal{S}$ en $M$.
+<SchemaPlaceholder src="/images/mathematiques/ds/02-tetraedre.svg" alt="Tétraèdre OABC : A sur l'axe des x, B sur l'axe des y, C sur l'axe des z ; la face ABC est colorée" caption="Figure 1 — Le tétraèdre OABC (perspective, échelle non respectée)." />
 
-<DsSolution title="Corrigé de la partie II" points="10 pts">
+12. **(2 pts)** Calculer $\vec{AB}\wedge\vec{AC}$. En déduire que le plan $(ABC)$ a pour équation $x + 2y + 2z = 6$.
+13. **(2,5 pts)** Calculer la distance de $O$ au plan $(ABC)$, puis les coordonnées du projeté orthogonal $H$ de $O$ sur ce plan.
+14. **(2 pts)** Montrer que $H$ est l'orthocentre du triangle $ABC$.
+15. **(1,5 pt)** Calculer l'aire du triangle $ABC$.
+16. **(2 pts)** Calculer de deux façons le volume du tétraèdre $OABC$.
+17. **(1,5 pt)** Vérifier que le carré de l'aire de la face $ABC$ est égal à la somme des carrés des aires des trois autres faces.
+18. **(1,5 pt)** Calculer le cosinus de l'angle aigu entre les plans $(ABC)$ et $(OAB)$.
+19. **(2 pts)** Calculer la distance du point $C$ à la droite $(AB)$. Retrouver l'aire du triangle $ABC$.
+20. **(2 pts)** Déterminer le centre et le rayon de la sphère qui passe par $O$, $A$, $B$ et $C$.
+21. **(3 pts)** Une sphère de centre $I$ et de rayon $r$, placée à l'intérieur du tétraèdre, touche ses quatre faces. Justifier que $I$ a pour coordonnées $(r, r, r)$ et calculer $r$.
 
-1. $(x-1)^2 + (y-2)^2 + (z-3)^2 = 1 + 4 + 9 - 5 = 9$ : $\Omega(1, 2, 3)$ et $R = 3$.
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-2. $d(\Omega, \mathcal{Q}) = \frac{|2 - 2 + 6|}{3} = 2 < 3$ : l'intersection est un cercle de rayon $\sqrt{9 - 4} = \sqrt{5}$. Son centre est le projeté de $\Omega$ : $H(1+2t, 2-t, 3+2t)$ avec $6 + 9t = 0$, donc $t = -\frac{2}{3}$ et $H\left(-\frac{1}{3}, \frac{8}{3}, \frac{5}{3}\right)$.
+12. $\vec{AB}(-6, 3, 0)$ et $\vec{AC}(-6, 0, 3)$. $\vec{AB}\wedge\vec{AC} = \big(3 \times 3 - 0,\ 0 \times (-6) - (-6) \times 3,\ 0 - 3 \times (-6)\big) = (9, 18, 18)$, colinéaire à $\vec{n}(1, 2, 2)$. Le plan a pour équation $x + 2y + 2z + d = 0$, et $A$ donne $d = -6$.
 
-3. $2x - y + 2z + d = 0$ est tangent si $\frac{|6 + d|}{3} = 3$, soit $d = 3$ ou $d = -15$. Les plans sont $2x - y + 2z + 3 = 0$ et $2x - y + 2z - 15 = 0$.
+13. $d(O, (ABC)) = \dfrac{|-6|}{\sqrt{1 + 4 + 4}} = 2$. $H = O + t\,\vec{n} = (t, 2t, 2t)$ est dans le plan : $9t = 6$, $t = \frac{2}{3}$ et $H\left(\frac{2}{3}, \frac{4}{3}, \frac{4}{3}\right)$.
 
-4. $1 + 4 + 0 - 2 - 8 - 0 + 5 = 0$ : $M \in \mathcal{S}$. Le plan tangent est orthogonal à $\vec{\Omega M}(0, 0, -3)$ et passe par $M$ : c'est $z = 0$.
+14. $\vec{AH}\left(-\frac{16}{3}, \frac{4}{3}, \frac{4}{3}\right)$ et $\vec{BC}(0, -3, 3)$ : $\vec{AH}\cdot\vec{BC} = -4 + 4 = 0$. $\vec{BH}\left(\frac{2}{3}, -\frac{5}{3}, \frac{4}{3}\right)$ et $\vec{AC}(-6, 0, 3)$ : $\vec{BH}\cdot\vec{AC} = -4 + 4 = 0$. $H$ est dans le plan $(ABC)$, sur deux hauteurs du triangle : c'est l'orthocentre.
+
+15. $\frac{1}{2}\|\vec{AB}\wedge\vec{AC}\| = \frac{1}{2}\|9\,\vec{n}\| = \frac{1}{2} \times 9 \times 3 = \dfrac{27}{2}$.
+
+16. Base $OAB$ : aire $\frac{6 \times 3}{2} = 9$, hauteur $OC = 3$ : $V = \frac{1}{3} \times 9 \times 3 = 9$. Base $ABC$ : $V = \frac{1}{3} \times \frac{27}{2} \times 2 = 9$.
+
+17. $OAB$ : $9$ ; $OAC$ : $\frac{6 \times 3}{2} = 9$ ; $OBC$ : $\frac{3 \times 3}{2} = \frac{9}{2}$. $81 + 81 + \frac{81}{4} = \frac{729}{4} = \left(\frac{27}{2}\right)^2$.
+
+18. L'angle des plans est celui de leurs vecteurs normaux, $\vec{n}(1, 2, 2)$ et $\vec{k}(0, 0, 1)$ : $\cos\theta = \dfrac{|\vec{n}\cdot\vec{k}|}{\|\vec{n}\|\|\vec{k}\|} = \dfrac{2}{3}$.
+
+19. $d(C, (AB)) = \dfrac{\|\vec{AC}\wedge\vec{AB}\|}{\|\vec{AB}\|} = \dfrac{27}{\sqrt{45}} = \dfrac{27}{3\sqrt{5}} = \dfrac{9}{\sqrt{5}}$. Aire : $\frac{1}{2} \times 3\sqrt{5} \times \frac{9}{\sqrt{5}} = \frac{27}{2}$.
+
+20. Une sphère qui passe par $O$ a une équation de la forme $x^2 + y^2 + z^2 + ax + by + cz = 0$. $A$ : $36 + 6a = 0$, $a = -6$. $B$ : $9 + 3b = 0$, $b = -3$. $C$ : $c = -3$. Centre $\left(3, \frac{3}{2}, \frac{3}{2}\right)$, rayon $\sqrt{9 + \frac{9}{4} + \frac{9}{4}} = \sqrt{\frac{27}{2}} = \dfrac{3\sqrt{6}}{2}$.
+
+21. Les faces $OBC$, $OAC$ et $OAB$ sont dans les plans $x = 0$, $y = 0$ et $z = 0$. La sphère les touche : la distance de $I$ à chacun vaut $r$. À l'intérieur du tétraèdre, les coordonnées sont positives : $I(r, r, r)$.
+
+    Distance au plan $(ABC)$ : $\dfrac{|r + 2r + 2r - 6|}{3} = r$. $I$ est du même côté que $O$, donc $5r - 6 < 0$ : $6 - 5r = 3r$, soit $r = \dfrac{3}{4}$.
+
+</DsSolution>
+
+## Exercice 3 — Deux drones (20 points)
+
+Deux drones volent en ligne droite à vitesse constante. L'unité de longueur est le mètre, celle de temps la seconde, et l'axe $(Oz)$ est vertical. À l'instant $t \ge 0$, leurs positions sont $M_1(2t,\ t,\ 10 + 2t)$ et $M_2(16 - t,\ -12 + 2t,\ 2 + 2t)$.
+
+22. **(1,5 pt)** Donner un vecteur directeur de chaque trajectoire et la vitesse de chaque drone.
+23. **(2,5 pts)** Montrer que les deux trajectoires, vues comme des droites, se coupent en un point $P$ dont on donnera les coordonnées.
+24. **(1 pt)** Les drones entrent-ils en collision ?
+25. **(1,5 pt)** Calculer le cosinus de l'angle entre les deux trajectoires.
+26. **(2,5 pts)** Déterminer une équation cartésienne du plan qui contient les deux trajectoires.
+27. **(2 pts)** Montrer que la distance entre les drones à l'instant $t$ vérifie $M_1M_2^{\,2} = 10t^2 - 120t + 464$.
+28. **(2,5 pts)** À quel instant sont-ils le plus proches ? Le règlement impose au moins $10\ \text{m}$ entre deux drones : est-il respecté ? On donne $\sqrt{26} \approx 5{,}1$.
+29. **(3 pts)** Un mât vertical de $30\ \text{m}$ se dresse au point $S(9, 2, 0)$. Calculer la distance entre la trajectoire du premier drone et la droite qui porte le mât. À quelle altitude le drone passe-t-il au plus près ? Conclure.
+30. **(3,5 pts)** Écrire un programme Python qui calcule la distance entre les drones toutes les $0{,}01\ \text{s}$, de $t = 0$ à $t = 20$, et qui affiche la plus petite distance trouvée avec l'instant correspondant. Le module `math` est importé.
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+22. $\vec{v}_1(2, 1, 2)$ et $\vec{v}_2(-1, 2, 2)$ : ce sont aussi les vecteurs vitesse. $\|\vec{v}_1\| = \|\vec{v}_2\| = \sqrt{4 + 1 + 4} = 3\ \text{m}\cdot\text{s}^{-1}$.
+
+23. On cherche $t$ et $s$ tels que $(2t, t, 10 + 2t) = (16 - s, -12 + 2s, 2 + 2s)$. Troisième équation : $s = t + 4$. Première : $2t = 12 - t$, donc $t = 4$ et $s = 8$. Deuxième : $4 = -12 + 16$, vérifiée. $P(8, 4, 18)$.
+
+24. Le premier drone passe en $P$ à $t = 4\ \text{s}$, le second à $t = 8\ \text{s}$ : pas de collision.
+
+25. $\cos\theta = \dfrac{\vec{v}_1\cdot\vec{v}_2}{3 \times 3} = \dfrac{-2 + 2 + 4}{9} = \dfrac{4}{9}$.
+
+26. Vecteur normal : $\vec{v}_1\wedge\vec{v}_2 = (1 \times 2 - 2 \times 2,\ 2 \times (-1) - 2 \times 2,\ 2 \times 2 - 1 \times (-1)) = (-2, -6, 5)$. Équation : $2x + 6y - 5z + d = 0$ ; $M_1(0) = (0, 0, 10)$ donne $d = 50$ : $2x + 6y - 5z + 50 = 0$. Vérification avec $P$ : $16 + 24 - 90 + 50 = 0$.
+
+27. $\vec{M_2M_1}(3t - 16,\ 12 - t,\ 8)$. $M_1M_2^{\,2} = 9t^2 - 96t + 256 + 144 - 24t + t^2 + 64 = 10t^2 - 120t + 464$.
+
+28. Ce trinôme est minimal pour $t = \frac{120}{20} = 6\ \text{s}$ : $M_1M_2^{\,2} = 360 - 720 + 464 = 104$. $M_1M_2 = 2\sqrt{26} \approx 10{,}2\ \text{m}$ : le règlement est respecté, de justesse.
+
+29. Le mât est porté par la droite passant par $S$ et dirigée par $\vec{k}(0, 0, 1)$. La distance d'une droite à une droite verticale se lit en projetant sur un plan horizontal : vu de dessus, le drone suit la droite d'équation $x - 2y = 0$ et le mât est le point $(9, 2)$. Distance : $\dfrac{|9 - 4|}{\sqrt{5}} = \sqrt{5} \approx 2{,}2\ \text{m}$.
+
+    Au plus près, $\vec{SM_1}(2t - 9, t - 2)$ est orthogonal à $(2, 1)$ : $4t - 18 + t - 2 = 0$, donc $t = 4\ \text{s}$. L'altitude vaut alors $10 + 8 = 18\ \text{m}$, plus bas que le sommet du mât : le drone passe vraiment à $2{,}2\ \text{m}$ du mât, c'est dangereux.
+
+30. On garde la plus petite distance rencontrée :
+
+    ```python
+    dmin = 1000
+    tmin = 0
+    for k in range(2001):
+        t = k * 0.01
+        x = 3 * t - 16
+        y = 12 - t
+        z = 8
+        d = math.sqrt(x**2 + y**2 + z**2)
+        if d < dmin:
+            dmin = d
+            tmin = t
+    print(dmin, tmin)
+    ```
+
+    Il affiche environ `10.198` et `6.0`, ce qui confirme la question 28.
+
+</DsSolution>
+
+## Exercice 4 — Des cercles et une sphère (20 points)
+
+Dans le plan, on place $A(-2, 0)$ et $B(1, 0)$.
+
+31. **(2,5 pts)** Montrer que l'ensemble $\mathcal{E}_1$ des points $M$ tels que $MA = 2\,MB$ est un cercle. Préciser son centre et son rayon.
+32. **(1,5 pt)** Écrire cette condition avec l'affixe $z$ de $M$. Déterminer, sous forme exponentielle, les deux affixes des points de $\mathcal{E}_1$ de partie réelle $1$.
+33. **(2 pts)** Déterminer l'ensemble $\mathcal{E}_2$ des points $M$ tels que $\vec{MA}\cdot\vec{MB} = 4$.
+34. **(2,5 pts)** Déterminer les points communs à $\mathcal{E}_1$ et à $\mathcal{E}_2$.
+35. **(3 pts)** Déterminer les équations des tangentes à $\mathcal{E}_1$ qui passent par $A$.
+
+Dans l'espace, on considère la sphère $\mathcal{S}$ d'équation $x^2 + y^2 + z^2 - 2x - 4y + 2z - 19 = 0$ et le plan $\mathcal{P}$ d'équation $2x - y + 2z + 11 = 0$.
+
+36. **(1,5 pt)** Déterminer le centre $\Omega$ et le rayon de $\mathcal{S}$.
+37. **(3 pts)** Montrer que $\mathcal{S}$ et $\mathcal{P}$ se coupent suivant un cercle. Donner son centre et son rayon.
+38. **(2 pts)** Déterminer les plans parallèles à $\mathcal{P}$ et tangents à $\mathcal{S}$.
+39. **(2 pts)** La droite $\mathcal{D}$ passe par $E(1, -3, -1)$ et a pour vecteur directeur $\vec{u}(0, 1, 1)$. Déterminer ses points communs avec $\mathcal{S}$ et la longueur de la corde obtenue.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+31. $MA^2 = 4MB^2$ : $(x + 2)^2 + y^2 = 4(x - 1)^2 + 4y^2$, soit $3x^2 + 3y^2 - 12x = 0$, ou $x^2 + y^2 - 4x = 0$. On écrit $(x - 2)^2 + y^2 = 4$ : cercle de centre $(2, 0)$ et de rayon $2$.
+
+32. $|z + 2| = 2|z - 1|$. Avec $x = 1$ : $1 + y^2 = 4$, donc $y = \pm\sqrt{3}$. $z = 1 \pm i\sqrt{3} = 2e^{\pm i\frac{\pi}{3}}$.
+
+33. $\vec{MA}(-2 - x, -y)$ et $\vec{MB}(1 - x, -y)$ : $\vec{MA}\cdot\vec{MB} = (-2 - x)(1 - x) + y^2 = x^2 + x - 2 + y^2$. La condition devient $x^2 + x + y^2 = 6$, soit $\left(x + \frac{1}{2}\right)^2 + y^2 = \frac{25}{4}$ : cercle de centre $\left(-\frac{1}{2}, 0\right)$, milieu de $[AB]$, et de rayon $\frac{5}{2}$.
+
+34. On soustrait les deux équations, $x^2 + y^2 - 4x = 0$ et $x^2 + y^2 + x = 6$ : $5x = 6$, donc $x = \frac{6}{5}$. $y^2 = 4x - x^2 = \frac{24}{5} - \frac{36}{25} = \frac{84}{25}$. Deux points : $\left(\frac{6}{5}, \frac{2\sqrt{21}}{5}\right)$ et $\left(\frac{6}{5}, -\frac{2\sqrt{21}}{5}\right)$.
+
+35. La droite verticale $x = -2$ est à la distance $4$ du centre : elle n'est pas tangente. Les autres droites passant par $A$ ont pour équation $mx - y + 2m = 0$. Elle est tangente si la distance du centre $(2, 0)$ vaut $2$ : $\dfrac{|4m|}{\sqrt{m^2 + 1}} = 2$, soit $4m^2 = m^2 + 1$ et $m = \pm\dfrac{1}{\sqrt{3}}$. Tangentes : $y = \dfrac{x + 2}{\sqrt{3}}$ et $y = -\dfrac{x + 2}{\sqrt{3}}$.
+
+36. $(x - 1)^2 + (y - 2)^2 + (z + 1)^2 = 19 + 1 + 4 + 1 = 25$ : $\Omega(1, 2, -1)$ et $R = 5$.
+
+37. $d(\Omega, \mathcal{P}) = \dfrac{|2 - 2 - 2 + 11|}{\sqrt{4 + 1 + 4}} = \dfrac{9}{3} = 3 < 5$ : l'intersection est un cercle, de rayon $\sqrt{25 - 9} = 4$. Son centre est le projeté orthogonal de $\Omega$ sur $\mathcal{P}$ : $\Omega + t(2, -1, 2) = (1 + 2t, 2 - t, -1 + 2t)$ avec $2(1 + 2t) - (2 - t) + 2(-1 + 2t) + 11 = 9t + 9 = 0$, donc $t = -1$ : centre $(-1, 3, -3)$.
+
+38. Un plan parallèle à $\mathcal{P}$ a pour équation $2x - y + 2z + d = 0$. Il est tangent si $\dfrac{|d - 2|}{3} = 5$ : $d = 17$ ou $d = -13$. Plans : $2x - y + 2z + 17 = 0$ et $2x - y + 2z - 13 = 0$.
+
+39. $M(1, -3 + t, -1 + t)$. Dans l'équation de la sphère : $(t - 5)^2 + t^2 = 25$, soit $2t^2 - 10t = 0$ : $t = 0$ ou $t = 5$. Points $E(1, -3, -1)$ et $(1, 2, 4)$. Longueur : $5\|\vec{u}\| = 5\sqrt{2}$.
 
 </DsSolution>
