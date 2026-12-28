@@ -158,8 +158,8 @@ export default function KholleHome({ exercises }: { exercises: OralSummary[] }) 
       <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Khôlles</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-          Un oral blanc : tu tires ta planche, tu la prépares, tu passes à voix haute, puis tu te notes. Durées et règles de la
-          notice {NOTICE.year}.
+          Un oral blanc : tu tires ta planche, tu la prépares, tu passes à voix haute, puis tu te notes. Si tu veux, ton
+          navigateur écrit ce que tu dis. Durées et règles de la notice {NOTICE.year}.
         </p>
       </header>
       <KholleSetup

@@ -94,7 +94,7 @@ function renderInline(raw: string, prefix: string): React.ReactNode[] {
 }
 
 /** Affiche un court texte (question, carte, corrigé) avec ses formules et sa mise en forme. */
-export default function MathText({ text, content, className = "", displayMode = false }: MathTextProps) {
+function MathText({ text, content, className = "", displayMode = false }: MathTextProps) {
   // Un bloc de code a déjà ses marges : les retours à la ligne qui l'entourent sont en trop.
   const raw = (text ?? content ?? "").trim().replace(/\n*(```[\s\S]*?```)\n*/g, "$1");
   if (!raw) return null;
@@ -108,3 +108,6 @@ export default function MathText({ text, content, className = "", displayMode = 
   }
   return <span className={className}>{renderInline(raw, "t")}</span>;
 }
+
+/** Les formules ne sont recalculées que si le texte change : un chrono ou une dictée redessine la page sans arrêt. */
+export default React.memo(MathText);

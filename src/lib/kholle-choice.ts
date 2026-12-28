@@ -4,6 +4,9 @@ import type { SubjectId } from "@/types/pedagogy";
 
 const KEY = "ats-kholle-v1";
 
+/** Où la voix devient du texte : sur l'appareil, ou chez l'éditeur du navigateur (Google, Microsoft, Apple). */
+export type VoicePlace = "local" | "online";
+
 /** Où en est l'oral ouvert. */
 export interface RunState {
   /** Faux si l'élève lit seulement les corrigés, sans passer l'oral. */
@@ -19,11 +22,13 @@ export interface RunState {
   asked: Record<string, number>;
   /** Points donnés à chaque question, de 0 à 1 ; en anglais, à chaque critère, de 0 à 5. */
   shares: Record<string, number>;
+  /** Ce que l'élève a dit pendant son passage, question par question. */
+  said: Record<string, string>;
   /** Un exercice a été changé pendant la préparation. */
   replaced: boolean;
 }
 
-export const NEW_RUN: RunState = { oral: false, step: -1, end: null, left: 0, hints: [], asked: {}, shares: {}, replaced: false };
+export const NEW_RUN: RunState = { oral: false, step: -1, end: null, left: 0, hints: [], asked: {}, shares: {}, said: {}, replaced: false };
 
 export interface KholleChoice {
   subject: SubjectId;
@@ -31,6 +36,8 @@ export interface KholleChoice {
   chapters: string[];
   /** Oral commencé, pour le reprendre si la page a été fermée. */
   run?: { ids: string[]; state: RunState };
+  /** Absent tant que l'élève n'a pas activé le micro. */
+  voice?: VoicePlace;
 }
 
 export function readKholle(): KholleChoice {
@@ -43,6 +50,7 @@ export function readKholle(): KholleChoice {
       subject: ORALS.find((oral) => oral.id === saved.subject)?.id ?? start.subject,
       chapters: Array.isArray(saved.chapters) ? saved.chapters.filter(known) : [],
       run: Array.isArray(ids) && typeof state?.step === "number" ? { ids, state: { ...NEW_RUN, ...state } } : undefined,
+      voice: saved.voice === "local" || saved.voice === "online" ? saved.voice : undefined,
     };
   } catch {
     // Réglages illisibles : on garde ceux de départ.

@@ -15,12 +15,15 @@ import {
   type OralFormat,
   type OralSummary,
 } from "@/lib/kholles";
+import { addPhrase, splitAtNext } from "@/lib/spoken-text";
 import { saveDsRecord } from "@/lib/srs-storage";
 import { subjectStyle } from "@/lib/subject-style";
 import ExerciseCard, { questionKey, type ExerciseCardProps } from "./ExerciseCard";
 import KholleResult from "./KholleResult";
 import OralTimeline from "./OralTimeline";
 import Reel from "./Reel";
+import { Listening } from "./Spoken";
+import { useSpeech, type Speech } from "./useSpeech";
 
 interface KholleRunProps {
   oral: OralFormat;
@@ -55,7 +58,7 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
   const result = useRef<HTMLDivElement>(null);
   const english = oral.id === "anglais";
 
-  const { step, hints, asked, shares, replaced } = state;
+  const { step, hints, asked, shares, said, replaced } = state;
   const phase = oral.phases[step];
   const correcting = step >= oral.phases.length;
   const paused = Boolean(phase) && !running && remaining > 0;
@@ -96,17 +99,69 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
 
   const go = (next: number) => {
     stop();
+    speech.stop();
     change({ step: next, oral: state.oral || next < oral.phases.length });
     if (oral.phases[next]) start(oral.phases[next].minutes * 60);
     top.current?.scrollIntoView({ block: "start" });
   };
 
-  // ---------------------------------------------------------------- Note
   const keys = exercises.map((exercise) => ({
     exercise,
     questions: exercise.questions.map((_, index) => questionKey(exercise.id, "q", index)),
     asks: exercise.asks.map((_, index) => questionKey(exercise.id, "a", index)),
   }));
+
+  // ---------------------------------------------------------------- Micro
+  /** Questions auxquelles l'élève répond, dans l'ordre. En anglais, celles du jury attendent l'entretien. */
+  const speakable = keys.flatMap(({ questions, asks }) => {
+    if (phase?.id === "interview") return asks;
+    if (phase?.id !== "talk") return [];
+    return english ? questions : [...questions, ...asks];
+  });
+  /** Écoute la question d'après, et fait parler l'examinateur si c'est son tour. Après la dernière, le micro s'arrête. */
+  const listenAfter = (key: string): string | undefined => {
+    const following = speakable[speakable.indexOf(key) + 1];
+    if (!following) {
+      speech.stop();
+      return undefined;
+    }
+    const owner = keys.find(({ asks }) => asks.includes(following));
+    if (owner) {
+      const { id } = owner.exercise;
+      const rank = owner.asks.indexOf(following) + 1;
+      setState((now) => ({ ...now, asked: { ...now.asked, [id]: Math.max(rank, now.asked[id] ?? 0) } }));
+    }
+    speech.speak(following);
+    return following;
+  };
+  const speech: Speech = useSpeech(english ? "en-US" : "fr-FR", (start, text) => {
+    let key: string | undefined = start;
+    splitAtNext(text).forEach((part, index) => {
+      if (index > 0 && key) key = listenAfter(key);
+      const place = key;
+      if (place && part) setState((now) => ({ ...now, said: { ...now.said, [place]: addPhrase(now.said[place], part) } }));
+    });
+  });
+  // La question écoutée reste visible : au tableau, l'élève est loin de la souris.
+  const spot = speech.asking ?? speech.target;
+  useEffect(() => {
+    if (spot) document.querySelector(`[data-said="${spot}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [spot]);
+  /** Question à reprendre quand le chrono repart. */
+  const interrupted = useRef<string | null>(null);
+  const togglePause = () => {
+    if (paused) {
+      start(remaining);
+      if (interrupted.current) speech.speak(interrupted.current);
+      interrupted.current = null;
+    } else {
+      stop();
+      interrupted.current = speech.target;
+      speech.stop();
+    }
+  };
+
+  // ---------------------------------------------------------------- Note
   const toGrade = english ? ENGLISH_CRITERIA.map(({ id }) => id) : keys.flatMap(({ questions, asks }) => [...questions, ...asks]);
   const graded = toGrade.filter((key) => shares[key] !== undefined).length;
   const complete = correcting && graded === toGrade.length;
@@ -180,13 +235,23 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
         {phase && (
           <div className="flex items-center justify-between gap-3">
             <p role={over ? "alert" : undefined} className={`text-sm leading-snug ${over ? "font-bold text-red-700 dark:text-red-300" : "text-slate-700 dark:text-slate-300"}`}>
-              {over ? "Temps écoulé." : paused ? "En pause." : <span className="max-sm:hidden">{phase.advice}</span>}
+              {over ? (
+                "Temps écoulé."
+              ) : paused ? (
+                "En pause."
+              ) : speech.target ? (
+                <span role="status">
+                  <Listening hearing={speech.hearing} />
+                </span>
+              ) : (
+                <span className="max-sm:hidden">{phase.advice}</span>
+              )}
             </p>
             <div className="shrink-0 flex gap-2">
               {!over && (
                 <button
                   type="button"
-                  onClick={() => (paused ? start(remaining) : stop())}
+                  onClick={togglePause}
                   aria-label={paused ? "Reprendre le chrono" : "Mettre le chrono en pause"}
                   className={`${plain} px-3`}
                 >
@@ -210,6 +275,26 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
 
       {/* Sur téléphone, la consigne défile avec la page : la barre du haut reste petite. */}
       {phase && <p className="no-print sm:hidden text-sm leading-snug text-slate-700 dark:text-slate-300">{phase.advice}</p>}
+      {speakable.length > 0 && (
+        <p className="no-print text-sm leading-snug text-slate-700 dark:text-slate-300">
+          {!speech.supported ? (
+            "Ton navigateur ne sait pas écrire ce que tu dis. Avec Chrome, Edge ou Safari, ta réponse s'écrit sous chaque question."
+          ) : (
+            <>
+              Appuie sur « Parler » : ce que tu dis s&apos;écrit sous la question, et tu le retrouves à la correction.
+              {speech.place && (
+                <>
+                  {" "}
+                  {speech.place === "local" ? "Le son reste sur ton appareil." : "Le son peut passer par Google, Microsoft ou Apple."}{" "}
+                  <button type="button" onClick={speech.forget} className="font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
+                    Changer
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </p>
+      )}
 
       {step < 0 && (
         <section className="no-print rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -260,7 +345,23 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
               hints={hints}
               onHint={(key) => change({ hints: [...hints, key] })}
               asked={asked[exercise.id] ?? 0}
-              onAsk={() => change({ asked: { ...asked, [exercise.id]: (asked[exercise.id] ?? 0) + 1 } })}
+              onAsk={() => {
+                const count = (asked[exercise.id] ?? 0) + 1;
+                change({ asked: { ...asked, [exercise.id]: count } });
+                if (speech.target) speech.speak(questionKey(exercise.id, "a", count - 1));
+              }}
+              said={said}
+              speaking={
+                speech.supported && speakable.length > 0
+                  ? {
+                      speech,
+                      command: english ? "next question" : "question suivante",
+                      keys: speakable,
+                      onNext: listenAfter,
+                      onClear: (key) => setState((now) => ({ ...now, said: { ...now.said, [key]: "" } })),
+                    }
+                  : undefined
+              }
               shares={shares}
               onShare={english ? undefined : (key, value) => change({ shares: { ...shares, [key]: value } })}
               action={
@@ -288,7 +389,12 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
       {correcting && english && (
         <section className="no-print rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
           <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Note-toi</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">Quatre points de vue, 5 points chacun. Si tu t&apos;es enregistré, réécoute-toi avant.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Quatre points de vue, 5 points chacun.{" "}
+            {Object.values(said).some(Boolean)
+              ? "Relis d'abord ce que tu as dit : un mot mal écrit est peut-être un mot mal prononcé."
+              : "Si tu t'es enregistré, réécoute-toi avant."}
+          </p>
           <ul className="mt-3 divide-y divide-slate-200 dark:divide-slate-800">
             {ENGLISH_CRITERIA.map((criterion) => (
               <li key={criterion.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">

@@ -18,6 +18,7 @@ npm run build      # vérifie et construit le site
 | Contenu d'un chapitre | `content/<matière>/<chapitre>/` |
 | Khôlles : exercices d'une matière, et leurs schémas | `content/kholles/<matière>.json`, `public/images/kholles/` |
 | Khôlles : durées, règles du tirage, barème | `src/lib/kholles.ts`, `src/components/kholle/` |
+| Khôlles : le micro écrit ce que dit l'élève | `src/components/kholle/useSpeech.ts`, `src/lib/spoken-text.ts` |
 | Formulaires A4 | `content/formulaires/<matière>.mdx` |
 | Test d'anglais au format du concours | `content/anglais/concours.json` |
 | Concours blanc : les cinq sujets, et le chapitre de chaque question (`revoir`) | `content/concours-blanc/<matière>.mdx` |

@@ -7,6 +7,8 @@ import MathText from "@/components/mdx/MathText";
 import { getChapterById } from "@/lib/curriculum";
 import { PART_LABELS, type OralExercise, type OralImage, type OralQuestion } from "@/lib/kholles";
 import { subjectStyle } from "@/lib/subject-style";
+import Spoken from "./Spoken";
+import type { Speech } from "./useSpeech";
 
 const SHARES = [
   { value: 0, label: "0" },
@@ -55,21 +57,35 @@ function Figure({ image, large }: { image: OralImage; large?: boolean }) {
   );
 }
 
-function Solution({ item, children }: { item: OralQuestion; children?: React.ReactNode }) {
+/** Corrigé, puis ce que l'élève a dit et ses points. */
+function Solution({ item, said, children }: { item: OralQuestion; said?: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
       <div className="math-flow p-3 sm:p-4 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
         <MathText text={item.solution} />
         {item.figure && <Figure image={item.figure} />}
       </div>
-      {children && (
-        <div className="no-print flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-200 dark:border-slate-700 px-3 sm:px-4 py-2.5">
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Ce que tu as dit</span>
-          {children}
+      {(said || children) && (
+        <div className="no-print border-t border-slate-200 dark:border-slate-700 px-3 sm:px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Ce que tu as dit</span>
+            {children}
+          </div>
+          {said && <p className="mt-2 mb-1 whitespace-pre-line break-words text-sm leading-relaxed text-slate-900 dark:text-white">{said}</p>}
         </div>
       )}
     </div>
   );
+}
+
+/** Micro et texte dicté, pendant le passage. */
+export interface SpeakingProps {
+  speech: Speech;
+  command: string;
+  /** Questions auxquelles l'élève répond en ce moment. */
+  keys: string[];
+  onNext: (key: string) => void;
+  onClear: (key: string) => void;
 }
 
 export interface ExerciseCardProps {
@@ -83,6 +99,9 @@ export interface ExerciseCardProps {
   /** Nombre de questions déjà posées par l'examinateur. */
   asked: number;
   onAsk: () => void;
+  /** Ce que l'élève a dit à chaque question. */
+  said: Record<string, string>;
+  speaking?: SpeakingProps;
   shares: Record<string, number>;
   /** Absent en anglais, où la note porte sur tout l'oral. */
   onShare?: (key: string, value: number) => void;
@@ -94,11 +113,22 @@ export interface ExerciseCardProps {
 export const questionKey = (exerciseId: string, kind: "q" | "a", index: number) => `${exerciseId}:${kind}${index}`;
 
 /** Énoncé d'un exercice, indices, questions de l'examinateur, puis corrigé et points. */
-export default function ExerciseCard({ exercise, label, mode, hints, onHint, asked, onAsk, shares, onShare, action }: ExerciseCardProps) {
+export default function ExerciseCard({ exercise, label, mode, hints, onHint, asked, onAsk, said, speaking, shares, onShare, action }: ExerciseCardProps) {
   const { asks, questions } = exercise;
   const chapter = getChapterById(exercise.subjectId, exercise.chapterId);
   const visible = mode === "correct" ? asks : mode === "talk" ? asks.slice(0, asked) : [];
   const english = exercise.subjectId === "anglais";
+  const spoken = (key: string) =>
+    speaking?.keys.includes(key) && (
+      <Spoken
+        id={key}
+        text={said[key]}
+        speech={speaking.speech}
+        command={speaking.command}
+        onNext={speaking.keys.at(-1) === key ? undefined : () => speaking.onNext(key)}
+        onClear={() => speaking.onClear(key)}
+      />
+    );
 
   return (
     <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
@@ -136,15 +166,18 @@ export default function ExerciseCard({ exercise, label, mode, hints, onHint, ask
                   <MathText text={item.prompt} />
                 </div>
               </div>
-              {item.hint && mode !== "ready" && mode !== "correct" && !hinted && (
-                <button
-                  type="button"
-                  onClick={() => onHint(key)}
-                  className="no-print inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
-                >
-                  <Lightbulb className="w-4 h-4" /> Demander un indice
-                </button>
-              )}
+              <div className="no-print flex flex-wrap items-center gap-x-5 gap-y-2.5 empty:hidden">
+                {spoken(key)}
+                {item.hint && mode !== "ready" && mode !== "correct" && !hinted && (
+                  <button
+                    type="button"
+                    onClick={() => onHint(key)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
+                  >
+                    <Lightbulb className="w-4 h-4" /> Demander un indice
+                  </button>
+                )}
+              </div>
               {item.hint && (hinted || mode === "correct") && (
                 <div className="math-flow flex gap-2 text-sm leading-relaxed text-amber-800 dark:text-amber-200">
                   <Lightbulb className="w-4 h-4 mt-0.5 shrink-0" />
@@ -154,7 +187,7 @@ export default function ExerciseCard({ exercise, label, mode, hints, onHint, ask
                 </div>
               )}
               {mode === "correct" && (
-                <Solution item={item}>
+                <Solution item={item} said={said[key]}>
                   {onShare && <Share label={`question ${index + 1}`} value={shares[key]} onChange={(value) => onShare(key, value)} />}
                 </Solution>
               )}
@@ -177,8 +210,9 @@ export default function ExerciseCard({ exercise, label, mode, hints, onHint, ask
                   <div className="math-flow text-base leading-relaxed text-slate-900 dark:text-white">
                     <MathText text={item.prompt} />
                   </div>
+                  <div className="no-print flex flex-wrap items-center gap-x-5 gap-y-2.5 empty:hidden">{spoken(key)}</div>
                   {mode === "correct" && (
-                    <Solution item={item}>
+                    <Solution item={item} said={said[key]}>
                       {onShare && <Share label="question de l'examinateur" value={shares[key]} onChange={(value) => onShare(key, value)} />}
                     </Solution>
                   )}
@@ -186,7 +220,8 @@ export default function ExerciseCard({ exercise, label, mode, hints, onHint, ask
               );
             })}
           </ul>
-          {mode === "talk" && asked < asks.length && (
+          {/* Micro ouvert sur une question du jury : le bouton est déjà dans le cadre du texte. */}
+          {mode === "talk" && asked < asks.length && !speaking?.speech.target?.startsWith(`${exercise.id}:a`) && (
             <button
               type="button"
               onClick={onAsk}

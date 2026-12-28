@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Mentions légales et confidentialité" };
 
-const UPDATED = "26 décembre 2026";
+const UPDATED = "28 décembre 2026";
 
 function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
@@ -177,6 +177,10 @@ export default function LegalPage() {
             [
               "Python",
               "quand tu exécutes un programme, ton navigateur télécharge Python depuis cdn.jsdelivr.net, qui reçoit ton adresse IP. Le programme s'exécute sur ton appareil et n'est envoyé nulle part.",
+            ],
+            [
+              "Ta voix, dans les khôlles",
+              "le micro ne s'ouvre que si tu appuies sur « Parler ». Ton navigateur écrit alors ce que tu dis : soit sur ton appareil, soit en envoyant le son à son éditeur (Google pour Chrome, Microsoft pour Edge, Apple pour Safari), selon ses propres règles. Ce site ne reçoit ni le son ni le texte. Le texte reste dans ton navigateur jusqu'à ta note, ou jusqu'à l'oral suivant.",
             ],
             [
               "ChatGPT, Claude, Gemini et Mistral",
