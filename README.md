@@ -50,7 +50,8 @@ Chaque dossier de chapitre contient :
 - `qcm.json` : les questions ;
 - `exercices.mdx` : les exercices corrigés ;
 - `ds.mdx` : un vrai devoir surveillé, avec la durée et la longueur d'un DS de prépa. Chaque question porte ses points,
-  `1. **(2 pts)** ...`. `points`, en tête du fichier, donne leur total : le site ramène la note sur 20.
+  `1. **(2 pts)** ...` ; une partie sans points par question (résumé, QCM) est notée d'un bloc. `points`, en tête du
+  fichier, donne le total : le site ramène la note sur 20.
 
 ## Comptes (facultatif)
 

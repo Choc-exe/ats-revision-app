@@ -14,8 +14,6 @@ interface DsExamViewerProps {
   source: string;
   frontmatter: Record<string, unknown>;
   subjectTitle: string;
-  /** Français et anglais : pas de calcul ni d'unités dans la consigne. */
-  literary?: boolean;
 }
 
 /** Consignes d'un vrai sujet. */
@@ -25,7 +23,6 @@ const RULES = [
   "Tu peux admettre un résultat donné par l'énoncé pour continuer, en le disant sur ta copie.",
   "Encadre tes résultats. Une valeur sans unité est comptée fausse.",
 ];
-const LITERARY_RULES = ["Aucun document, comme au concours.", "Garde dix minutes pour te relire : la langue compte dans la note."];
 /** Consignes propres à une matière. */
 const SUBJECT_RULES: Record<string, string[]> = {
   mathematiques: [
@@ -40,7 +37,39 @@ const SUBJECT_RULES: Record<string, string[]> = {
     "Tu peux utiliser une fonction demandée plus haut, même si tu ne l'as pas écrite.",
     "Soigne les décalages au début des lignes : en Python, ils font partie du code.",
   ],
+  "francais-philosophie": [
+    "Aucun document, comme au concours.",
+    "Garde dix minutes pour te relire : la langue compte dans la note.",
+  ],
+  anglais: [
+    "Aucun document ni dictionnaire, comme au concours.",
+    "QCM : une seule bonne réponse par question. Ici, une erreur ne retire pas de point.",
+    "Ne reste pas bloqué : passe à la question suivante et reviens à la fin.",
+  ],
 };
+
+/** Les quatre réponses d'une question de QCM, sur 4, 2 ou 1 colonnes selon leur longueur. */
+function Choix({ a, b, c, d }: Record<"a" | "b" | "c" | "d", string>) {
+  const longest = Math.max(a.length, b.length, c.length, d.length);
+  const columns =
+    longest <= 14
+      ? "grid-cols-2 sm:grid-cols-4"
+      : longest <= 20
+        ? "grid-cols-2 print:grid-cols-4"
+        : longest <= 42
+          ? "sm:grid-cols-2"
+          : "";
+  return (
+    <span className={`choix -mt-2 mb-1 grid gap-x-4 gap-y-0.5 text-[15px] leading-6 ${columns}`}>
+      {[a, b, c, d].map((answer, index) => (
+        <span key={answer} className="flex gap-2">
+          <span className="font-bold text-slate-900 dark:text-white">{"ABCD"[index]}.</span>
+          <span>{answer}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 /**
  * Extrait le barème entre parenthèses à la fin d'un titre de partie
@@ -149,6 +178,7 @@ function extractQuestionPoints(children: React.ReactNode): {
 
 const dsComponents = {
   ...mdxComponents,
+  Choix,
 
   // Titre de Partie style sujet officiel avec filet et barème aligné à droite
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => {
@@ -220,7 +250,7 @@ const dsComponents = {
   },
 };
 
-export default function DsExamViewer({ chapter, scale, minutes, source, frontmatter, subjectTitle, literary = false }: DsExamViewerProps) {
+export default function DsExamViewer({ chapter, scale, minutes, source, frontmatter, subjectTitle }: DsExamViewerProps) {
   const text = (key: string, fallback: string) =>
     typeof frontmatter[key] === "string" || typeof frontmatter[key] === "number"
       ? String(frontmatter[key])
@@ -245,7 +275,7 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
           )}
         </div>
         <ul className="border-t border-slate-300 dark:border-slate-600 pl-8 pr-4 py-3 list-disc space-y-0.5 text-xs text-slate-700 dark:text-slate-300">
-          {(literary ? LITERARY_RULES : (SUBJECT_RULES[chapter.subjectId] ?? RULES)).map((rule) => (
+          {(SUBJECT_RULES[chapter.subjectId] ?? RULES).map((rule) => (
             <li key={rule}>{rule}</li>
           ))}
         </ul>

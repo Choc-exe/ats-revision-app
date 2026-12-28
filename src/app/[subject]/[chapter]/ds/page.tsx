@@ -22,7 +22,6 @@ export default async function DsPage({ params }: ChapterPageProps) {
         source={data.content}
         frontmatter={data.frontmatter}
         subjectTitle={getSubjectById(subject)?.shortTitle ?? ""}
-        literary={["francais-philosophie", "anglais"].includes(subject)}
       />
     </div>
   );

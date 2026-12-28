@@ -1144,7 +1144,7 @@ html.dark .ds-data-box {
     margin: 3pt 0 0 !important;
   }
   .print-exam > div:has(> h2) {
-    margin: 16pt 0 7pt !important;
+    margin: 12pt 0 5pt !important;
     padding: 0 0 4pt !important;
     break-after: avoid;
   }
@@ -1156,6 +1156,25 @@ html.dark .ds-data-box {
   .print-exam ol {
     padding-left: 21pt !important;
   }
+  .print-exam ol > li {
+    margin-bottom: 7pt !important;
+  }
+  /* QCM : une question et ses réponses restent sur la même page */
+  .print-exam ol > li:has(.choix) {
+    break-inside: avoid;
+    margin-bottom: 4pt !important;
+  }
+  .print-exam ol:has(.choix) {
+    padding-left: 25pt !important;
+  }
+  .print-exam li:has(.choix) p {
+    margin: 0 !important;
+  }
+  .print-exam .choix {
+    margin: 0 0 2pt !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+  }
   .print-exam figure {
     margin: 6pt 0 !important;
     padding: 0 !important;
@@ -1164,8 +1183,38 @@ html.dark .ds-data-box {
   .print-exam figure img {
     width: auto !important;
     max-width: 100% !important;
-    max-height: 62mm !important;
+    max-height: 58mm !important;
     margin: 0 auto !important;
+  }
+
+  /* Programmes et tableaux des devoirs : même tracé simple que dans le cours, sans double cadre */
+  .print-exam div:has(> pre),
+  .print-exam .table-scroll {
+    margin: 6pt 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .print-exam pre {
+    margin: 0 !important;
+    padding: 0 0 0 9pt !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-left: 2pt solid #94a3b8 !important;
+    border-radius: 0 !important;
+  }
+  .print-exam pre code {
+    background: #ffffff !important;
+    font-weight: 400 !important;
+  }
+  .print-exam table {
+    margin: 0 !important;
+  }
+  /* Le nom d'un corrigé ou une phrase d'annonce ne reste pas seul en bas de page */
+  .print-exam button + div > p:first-child,
+  .print-exam p:has(+ :is(ul, ol, figure, .table-scroll), + div > pre) {
+    break-after: avoid;
   }
 
   /* ---- Le cours : texte un peu plus grand, formules bien lisibles ---- */

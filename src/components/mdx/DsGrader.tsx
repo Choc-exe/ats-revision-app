@@ -21,6 +21,31 @@ const SHARES = [
   { value: 1, label: "Tout" },
 ];
 
+/** Points d'une partie entière (résumé, QCM) ou d'une rédaction : l'élève écrit le nombre, par exemple « 12,5 ». */
+function PartPoints({ item, share, onChange }: { item: DsItem; share: number | null; onChange: (share: number | null) => void }) {
+  const [draft, setDraft] = useState("");
+  const write = (text: string) => {
+    const clean = text.replace(/[^\d.,]/g, "").slice(0, 5);
+    const value = Number(clean.replace(",", "."));
+    setDraft(clean);
+    onChange(clean === "" || Number.isNaN(value) ? null : Math.min(value, item.max) / item.max);
+  };
+  return (
+    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+      <input
+        type="text"
+        inputMode="decimal"
+        value={draft || (share === null ? "" : formatScore(share * item.max))}
+        onChange={(event) => write(event.target.value)}
+        onBlur={() => setDraft("")}
+        aria-label={`Points obtenus sur ${formatScore(item.max)} : ${item.label}`}
+        className="w-16 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1.5 text-center text-sm font-bold text-slate-900 dark:text-white"
+      />
+      / {formatScore(item.max)}
+    </label>
+  );
+}
+
 /** L'élève se note question par question ; le résultat compte dans le niveau du chapitre. */
 export default function DsGrader({ subjectId, chapterId, subjectTitle, title, scale }: DsGraderProps) {
   const key = chapterKey(subjectId, chapterId);
@@ -37,12 +62,20 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
   // Le barème d'un vrai devoir dépasse 20 points : la note est ramenée à 20.
   const score = Math.round((200 * earned) / total) / 10;
   const parts = [...new Set(scale.map((item) => item.part))];
+  const isPart = (item: DsItem) => item.label === item.part;
+  // « Moitié » ne suffit pas pour une rédaction sur 20 points.
+  const isTyped = (item: DsItem) => isPart(item) || item.max >= 8;
+  const setShare = (index: number, share: number | null) => {
+    setShares((all) => all.map((value, i) => (i === index ? share : value)));
+    setJustSaved(false);
+  };
   const save = () => {
     const record: DsRecord = {
       score,
       max: 20,
       date: Date.now(),
-      missed: scale.filter((_, index) => (shares[index] ?? 0) < 1).map((item) => item.label),
+      // Un résumé ou un QCM n'est presque jamais parfait : la partie est à refaire en dessous de 70 %.
+      missed: scale.filter((item, index) => (shares[index] ?? 0) < (isTyped(item) ? 0.7 : 1)).map((item) => item.label),
     };
     saveDsRecord(key, record);
     setSaved(record);
@@ -69,13 +102,17 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
           )}
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Ouvre le corrigé et donne-toi les points. « Moitié » : bonne méthode, mais une erreur ou une justification manque.
+          Ouvre le corrigé et donne-toi les points.{" "}
+          {scale.some(isTyped) && "Pour une partie entière ou une rédaction, écris le nombre de points obtenus. "}
+          {!scale.every(isTyped) && "« Moitié » : bonne méthode, mais une erreur ou une justification manque. "}
           Une question pas traitée vaut 0.
         </p>
         {parts.map((part) => (
           <div key={part}>
-            {part !== scale[0].label && <h3 className="text-sm font-bold text-slate-900 dark:text-white">{part}</h3>}
-            <ul className="grid gap-x-8 lg:grid-cols-2">
+            {!scale.some((item) => item.label === part) && (
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">{part}</h3>
+            )}
+            <ul className={scale.some((item) => item.label === part) ? "" : "grid gap-x-8 lg:grid-cols-2"}>
               {scale.map(
                 (item, index) =>
                   item.part === part && (
@@ -84,31 +121,34 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
                       className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-slate-200 dark:border-slate-700 py-1.5"
                     >
                       <span className="text-sm text-slate-800 dark:text-slate-200">
-                        {item.label}{" "}
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
-                          ({formatScore(item.max)} pt{item.max > 1 ? "s" : ""})
+                        {item.label}
+                        {!isTyped(item) && (
+                          <span className="ml-1 text-xs text-slate-500 dark:text-slate-400">
+                            ({formatScore(item.max)} pt{item.max > 1 ? "s" : ""})
+                          </span>
+                        )}
+                      </span>
+                      {isTyped(item) ? (
+                        <PartPoints item={item} share={shares[index]} onChange={(share) => setShare(index, share)} />
+                      ) : (
+                        <span className="flex gap-1" role="group" aria-label={`Points pour : ${item.label}`}>
+                          {SHARES.map((share) => (
+                            <button
+                              key={share.value}
+                              type="button"
+                              aria-pressed={shares[index] === share.value}
+                              onClick={() => setShare(index, share.value)}
+                              className={`min-w-12 px-2 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                                shares[index] === share.value
+                                  ? "bg-blue-600 border-blue-600 text-white"
+                                  : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200"
+                              }`}
+                            >
+                              {share.label}
+                            </button>
+                          ))}
                         </span>
-                      </span>
-                      <span className="flex gap-1" role="group" aria-label={`Points pour : ${item.label}`}>
-                        {SHARES.map((share) => (
-                          <button
-                            key={share.value}
-                            type="button"
-                            aria-pressed={shares[index] === share.value}
-                            onClick={() => {
-                              setShares((all) => all.map((value, i) => (i === index ? share.value : value)));
-                              setJustSaved(false);
-                            }}
-                            className={`min-w-12 px-2 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
-                              shares[index] === share.value
-                                ? "bg-blue-600 border-blue-600 text-white"
-                                : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200"
-                            }`}
-                          >
-                            {share.label}
-                          </button>
-                        ))}
-                      </span>
+                      )}
                     </li>
                   )
               )}
@@ -147,7 +187,7 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
         {justSaved && saved && (
           <p role="status" className="text-sm text-slate-700 dark:text-slate-300">
             {saved.missed.length === 0
-              ? "Tout est juste. Refais ce devoir dans un mois pour vérifier."
+              ? `${saved.score === 20 ? "Tout est juste" : "Bon résultat"}. Refais ce devoir dans un mois pour vérifier.`
               : `À refaire sans regarder le corrigé : ${saved.missed.join(" ; ")}.`}{" "}
             <Link href="/agent" className="font-semibold text-blue-700 dark:text-sky-300 underline">
               L&apos;agent de révision en tient compte

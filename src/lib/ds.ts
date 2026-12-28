@@ -10,6 +10,7 @@ const points = (text: string) => Number(text.replace(",", "."));
 
 /**
  * Barème d'un devoir, lu dans ds.mdx. Comme sur une vraie copie, il compte plus de 20 points ; la note est ramenée à 20.
+ * Une partie sans points par question (résumé, QCM) forme une seule ligne, notée d'un coup.
  * Le total doit être celui annoncé en tête du fichier (« points: 80 »), sinon la construction du site s'arrête.
  */
 export function readDsScale(mdx: string, name: string, total = 20): DsItem[] {
@@ -28,8 +29,12 @@ export function readDsScale(mdx: string, name: string, total = 20): DsItem[] {
     if (question) questions.push({ label: `Question ${question[1]}`, part, max: points(question[2]) });
   }
   const sum = (items: DsItem[]) => items.reduce((value, item) => value + item.max, 0);
-  const scale = [questions, parts].find((items) => Math.abs(sum(items) - total) < 0.01);
-  if (!scale) throw new Error(`${name} : le barème ne fait pas ${total} (questions ${sum(questions)}, parties ${sum(parts)})`);
+  const mixed = parts.flatMap((item) => {
+    const own = questions.filter((question) => question.part === item.part);
+    return own.length > 0 ? own : [item];
+  });
+  const scale = [questions, mixed].find((items) => Math.abs(sum(items) - total) < 0.01);
+  if (!scale) throw new Error(`${name} : le barème ne fait pas ${total} (questions ${sum(questions)}, parties ${sum(mixed)})`);
   return scale;
 }
 

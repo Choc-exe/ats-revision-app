@@ -38,7 +38,8 @@ Dossier `content/<matière>/<NN-titre-court>/`, en minuscules, sans accent, avec
 ## Écrire un devoir
 
 Le devoir doit occuper toute la durée annoncée et avoir le niveau du concours : 3 h en maths et en physique, 4 h en SII et
-en français, 2 h en anglais et en informatique. Repères : 40 à 50 questions en maths et en physique, 55 à 65 en SII.
+en français, 2 h en anglais et en informatique. Repères : 25 à 40 questions en maths (certaines en plusieurs étapes), 30 à
+40 en physique, 45 à 65 en SII, une vingtaine en informatique, 100 au QCM d'anglais.
 
 - En tête : `title`, `duration`, `points` (la somme des points des questions, en général plus de 20) et `program` (ce que le
   devoir révise : le chapitre, plus les chapitres déjà vus).
@@ -46,6 +47,11 @@ en français, 2 h en anglais et en informatique. Repères : 40 à 50 questions e
   quatre exercices indépendants. Donner les résultats intermédiaires (« Montrer que… ») pour que l'élève puisse continuer.
 - Questions numérotées à la suite d'une partie à l'autre, `12. **(2 pts)** ...`. Un corrigé `<DsSolution>` par partie, avec
   les mêmes numéros. Aucune autre ligne du corrigé ne commence par un nombre suivi d'un point.
+- QCM, résumé, dissertation : la partie a des points dans son titre, pas ses questions ; l'élève écrit sa note. Les quatre
+  réponses d'un QCM s'écrivent `<Choix a="..." b="..." c="..." d="..." />`, sous la question. Dans un texte à compléter, un
+  trou s'écrit `**(51: to load)**` et compte comme une question.
+- Français : texte d'environ 590 mots, résumé de 120 mots, dissertation sur une phrase du texte. Une citation d'œuvre est
+  vérifiée dans le livre, avec son chapitre ; sinon, résumer le passage sans guillemets.
 - Schémas : SVG dans `public/images/<matière>/ds/`, appelés avec `<SchemaPlaceholder>`.
 - Sujet original : ne pas recopier un sujet de concours ou de professeur.
 
