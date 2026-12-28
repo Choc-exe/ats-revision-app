@@ -28,6 +28,12 @@ export function canListenOnline(): boolean {
   return userAgentData.brands.some(({ brand }) => ["Google Chrome", "Microsoft Edge", "Samsung Internet"].includes(brand));
 }
 
+/**
+ * Vrai si ce service est conseillé : ceux de Microsoft et de Google font en général moins d'erreurs que le modèle
+ * de l'appareil dans les comparaisons publiées. Pour Safari, aucune mesure trouvée : pas de conseil.
+ */
+export const onlineIsBetter = () => canListenOnline() && "userAgentData" in navigator;
+
 const PROBLEMS: Record<string, VoiceProblem> = { "not-allowed": "blocked", "audio-capture": "no-micro" };
 
 /** Fin de l'écoute précédente : le navigateur n'en accepte qu'une à la fois. */

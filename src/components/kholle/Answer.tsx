@@ -2,12 +2,15 @@ import React, { useLayoutEffect, useRef } from "react";
 import { ArrowRight, Cloud, Download, Mic, MonitorDown, Square } from "lucide-react";
 import type { VoicePlace } from "@/lib/voice";
 import { LOCAL_SIZE } from "@/lib/voice-local";
+import { onlineIsBetter } from "@/lib/voice-online";
 import { BEFORE, type Speech } from "./useSpeech";
 
 const button =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500 cursor-pointer";
 const main =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-bold text-white cursor-pointer";
+const second =
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-blue-500 px-4 py-2 text-sm font-bold text-slate-800 dark:text-slate-100 cursor-pointer";
 const active = "border-blue-400 dark:border-sky-600 bg-blue-50/60 dark:bg-sky-950/30";
 /** De quoi garder la question visible au-dessus quand la page défile jusqu'ici. */
 const margins = "scroll-mt-64 scroll-mb-40";
@@ -80,6 +83,9 @@ export function VoiceChoice({ speech }: { speech: Speech }) {
     { place: "local", label: "Sur mon appareil", icon: MonitorDown, help: `Le son n'est envoyé nulle part. ${downloaded ? "" : size}` },
     { place: "online", label: "Par internet", icon: Cloud, help: "Rien à télécharger. Le son part chez l'éditeur de ton navigateur : Google, Microsoft ou Apple." },
   ];
+  // La façon conseillée vient en premier, avec le seul bouton bleu.
+  const advised = places.length > 1 && onlineIsBetter();
+  if (advised) choices.reverse();
   const cancel = (
     <button type="button" onClick={stop} className="text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
       Annuler
@@ -130,10 +136,13 @@ export function VoiceChoice({ speech }: { speech: Speech }) {
       <ul className="space-y-2.5">
         {choices.map(({ place, label, icon: Icon, help }) => (
           <li key={place} className="grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center gap-x-4 gap-y-1">
-            <button type="button" onClick={() => accept(place)} className={main}>
+            <button type="button" onClick={() => accept(place)} className={advised && place === "local" ? second : main}>
               <Icon className="w-4 h-4 shrink-0" /> {label}
             </button>
-            <span>{help}</span>
+            <span>
+              {advised && place === "online" && <strong className="font-bold text-slate-900 dark:text-white">Conseillé : moins d&apos;erreurs en général. </strong>}
+              {help}
+            </span>
           </li>
         ))}
       </ul>
