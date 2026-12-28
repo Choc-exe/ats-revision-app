@@ -1,129 +1,206 @@
 ---
-title: "DS n°2 — Thermodynamique : Cycle de Brayton et Machine frigorifique"
-subject: "physique-chimie"
-chapter: "02-energie-conversion-transferts"
-duration: "1h30"
-points: 20
+title: "DS n°2 — Un camion frigorifique"
+duration: "3h"
+points: 80
+program: "thermodynamique (gaz parfaits, premier et second principes, moteurs, machines frigorifiques, systèmes ouverts), méthode d'Euler et méthode des trapèzes en Python. Révision : équations différentielles du premier ordre."
 ---
 
-# DS n°2 — Énergie : Conversion et Transferts (Type Concours ATS)
+Un camion transporte des produits surgelés. On étudie ses pneus, son moteur Diesel, le groupe qui refroidit la caisse, puis ce qui se passe si ce groupe tombe en panne. Les parties I à IV sont indépendantes ; la partie V utilise la partie IV.
 
-<div className="ds-data-box">
+<SchemaPlaceholder src="/images/physique-chimie/ds/02-camion.svg" alt="Camion : caisse isolée à -20 °C contenant 10 tonnes de produits surgelés, groupe froid à l'avant de la caisse, moteur Diesel ; l'extérieur est à 30 °C" caption="Figure 1 — Le camion frigorifique." />
 
-**Données :**
-- L'air est assimilé à un gaz parfait diatomique de masse molaire $M = 29{,}0\,\text{g}\cdot\text{mol}^{-1}$, de rapport des capacités thermiques $\gamma = 1{,}40$ et de capacité thermique massique à pression constante $c_p = 1{,}00\,\text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
-- Valeurs numériques : $8^{2/7} \approx 1{,}8$ ; $\ln 2 \approx 0{,}69$ ; $1/1{,}8 \approx 0{,}556$.
-- Constante des gaz parfaits : $R = 8{,}314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$.
+**Données** :
 
-</div>
+* constante des gaz parfaits : $R = 8{,}3\ \text{J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$ ; $0\ ^\circ\text{C} = 273\ \text{K}$ ;
+* l'air est un gaz parfait diatomique : $C_v = \frac{5}{2}nR$, $C_p = \frac{7}{2}nR$, $\gamma = 1{,}4$, masse molaire $29\ \text{g}\cdot\text{mol}^{-1}$ ;
+* pression atmosphérique : $P_0 = 1{,}0\ \text{bar} = 1{,}0 \times 10^5\ \text{Pa}$.
 
----
+## Partie I — Les pneus (11 points)
 
-## Partie I — Étude élémentaire des transformations d'un gaz parfait (6 points)
+Un pneu contient de l'air à la pression $P_1 = 9{,}0\ \text{bar}$ et à la température $T_1 = 290\ \text{K}$. Son volume est constant : $V = 0{,}15\ \text{m}^3$.
 
-On considère $m = 1{,}00\,\text{kg}$ d'air pris initialement dans l'état $A_1$ ($P_1 = 1{,}00\,\text{bar}$, $T_1 = 300\,\text{K}$). On lui fait subir :
-- Une **compression adiabatique réversible** jusqu'à l'état $A_2$ tel que le rapport des pressions vaut $r_p = \frac{P_2}{P_1} = 8{,}00$.
-- Un **échauffement isobare réversible** de $A_2$ à $A_3$ jusqu'à la température $T_3 = 1080\,\text{K}$.
+1. **(2 pts)** Calculer la quantité d'air et sa masse.
+2. **(2 pts)** Après une heure de route, l'air du pneu est à $340\ \text{K}$. Calculer sa pression.
+3. **(2 pts)** Calculer le travail et le transfert thermique reçus par l'air pendant cet échauffement. D'où vient cette énergie ?
+4. **(2 pts)** Pour gonfler le pneu, une pompe fait passer de l'air de $1{,}0$ à $9{,}0\ \text{bar}$ de façon adiabatique et réversible, à partir de $290\ \text{K}$. Calculer la température atteinte. On donne $9^{2/7} \approx 1{,}87$.
+5. **(3 pts)** Le pneu, à $290\ \text{K}$ et $9{,}0\ \text{bar}$, éclate. L'air se détend brusquement contre la pression atmosphérique $P_0$, sans avoir le temps d'échanger de la chaleur. Avec le premier principe, montrer que sa température finale vaut $T_f = \dfrac{5 + 2\,\frac{P_0}{P_1}}{7}\,T_1$. La calculer. Peut-on utiliser une loi de Laplace ?
 
-1. **(1,5 pt)** Rappeler l'expression de $c_v$ en fonction de $c_p$ et $\gamma$, ainsi que la constante massique $r = R/M$ en fonction de $c_p$ et $\gamma$. Calculer $c_v$ et le volume $V_1$ occupé par l'air en $A_1$.
-2. **(2 pts)** Déterminer la température $T_2$ en fin de compression adiabatique réversible. Calculer le travail massique $w_{12}$ et le transfert thermique massique $q_{12}$ reçus par l'air.
-3. **(2,5 pts)** Pour la transformation $A_2 \to A_3$, calculer les grandeurs massiques $\Delta u_{23}$, $\Delta h_{23}$, $q_{23}$ et $w_{23}$.
+<DsSolution title="Corrigé de la partie I" points="11 pts">
 
-<DsSolution title="Corrigé — Partie I : Transformations du gaz parfait" points="6 pts">
+1. $n = \dfrac{P_1V}{RT_1} = \dfrac{9{,}0 \times 10^5 \times 0{,}15}{8{,}3 \times 290} \approx 56\ \text{mol}$. Masse : $56 \times 0{,}029 \approx 1{,}6\ \text{kg}$.
 
-1. **Grandeurs du gaz parfait** (1,5 pt) :
-   - Relation de Mayer massique : $c_p - c_v = r$ et $\gamma = \frac{c_p}{c_v}$, d'où :
-     $$c_v = \frac{c_p}{\gamma} = \frac{1000}{1{,}40} \approx 714\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
-     $$r = c_p\left(1 - \frac{1}{\gamma}\right) = 1000 \times \frac{0{,}40}{1{,}40} \approx 286\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
-   - Équation d'état $P_1 V_1 = m r T_1 \implies V_1 = \frac{1{,}00 \times 286 \times 300}{1{,}00 \times 10^5} \approx 0{,}86\,\text{m}^3$.
+2. $V$ et $n$ sont constants : $P$ est proportionnelle à $T$. $P = 9{,}0 \times \frac{340}{290} \approx 10{,}6\ \text{bar}$.
 
-2. **Compression adiabatique réversible $A_1 \to A_2$** (2 pts) :
-   - Loi de Laplace en $(T, P)$ : $T_1 P_1^{\frac{1-\gamma}{\gamma}} = T_2 P_2^{\frac{1-\gamma}{\gamma}}$, soit :
-     $$T_2 = T_1 \left(\frac{P_2}{P_1}\right)^{\frac{\gamma - 1}{\gamma}} = 300 \times 8{,}00^{0{,}40/1{,}40} = 300 \times 1{,}8 = 540\,\text{K}$$
-   - Transformation adiabatique $\implies q_{12} = 0$.
-   - Premier principe massique pour un GP : $w_{12} = \Delta u_{12} = c_v(T_2 - T_1) = 714 \times (540 - 300) \approx +171\,\text{kJ}\cdot\text{kg}^{-1}$.
+3. Transformation isochore : $W = 0$. $Q = \Delta U = \frac{5}{2}nR\,\Delta T = 2{,}5 \times 56 \times 8{,}3 \times 50 \approx 5{,}8 \times 10^4\ \text{J}$. Cette énergie vient de la déformation du pneu et des frottements sur la route, qui chauffent la gomme.
 
-3. **Échauffement isobare $A_2 \to A_3$** (2,5 pts) :
-   - $\Delta u_{23} = c_v(T_3 - T_2) = 714 \times (1080 - 540) \approx +386\,\text{kJ}\cdot\text{kg}^{-1}$.
-   - $\Delta h_{23} = c_p(T_3 - T_2) = 1{,}00 \times (1080 - 540) = +540\,\text{kJ}\cdot\text{kg}^{-1}$.
-   - Transformation isobare en système fermé : $q_{23} = \Delta h_{23} = +540\,\text{kJ}\cdot\text{kg}^{-1}$.
-   - Travail des forces de pression à $P_2 = \text{cte}$ : $w_{23} = -P_2(v_3 - v_2) = -r(T_3 - T_2) = \Delta u_{23} - q_{23} \approx -154\,\text{kJ}\cdot\text{kg}^{-1}$.
+4. Loi de Laplace : $P^{1-\gamma}T^{\gamma} = \text{cte}$, donc $T = T_1\left(\frac{P}{P_0}\right)^{\frac{\gamma - 1}{\gamma}}$, avec $\frac{\gamma - 1}{\gamma} = \frac{0{,}4}{1{,}4} = \frac{2}{7}$. $T = 290 \times 1{,}87 \approx 542\ \text{K}$, soit près de $270\ ^\circ\text{C}$. (En réalité, l'air cède de la chaleur au tuyau, qui devient très chaud.)
+
+5. La pression extérieure est constante : $W = -P_0(V_f - V) = -P_0V_f + P_0V$. À la fin, $P_f = P_0$, donc $P_0V_f = nRT_f$ ; au départ $V = \frac{nRT_1}{P_1}$, donc $P_0V = nRT_1\frac{P_0}{P_1}$. Avec $Q = 0$, $\Delta U = W$ :
+
+   $$\tfrac{5}{2}nR\,(T_f - T_1) = -nRT_f + nRT_1\tfrac{P_0}{P_1} \quad \Longrightarrow \quad \tfrac{7}{2}\,T_f = \left(\tfrac{5}{2} + \tfrac{P_0}{P_1}\right)T_1$$
+
+   $T_f = \frac{5 + \frac{2}{9}}{7} \times 290 \approx 216\ \text{K}$, soit $-57\ ^\circ\text{C}$. Non : la détente est brutale, donc **irréversible**. La loi de Laplace demande une transformation adiabatique **et** réversible.
 
 </DsSolution>
 
----
+## Partie II — Le moteur Diesel (24 points)
 
-## Partie II — Cycle moteur de Brayton et Second Principe (8 points)
+Dans un cylindre, l'air décrit le cycle de la figure 2 : compression $1 \to 2$ et détente $3 \to 4$ adiabatiques réversibles, combustion $2 \to 3$ isobare, refroidissement $4 \to 1$ isochore. On donne $V_1 = 2{,}0\ \text{L}$, $T_1 = 300\ \text{K}$, $P_1 = 1{,}0\ \text{bar}$, le taux de compression $a = \frac{V_1}{V_2} = 16$ et $\frac{V_3}{V_2} = 2{,}0$. On néglige la quantité de carburant devant celle de l'air. On donne $16^{0{,}4} \approx 3{,}03$ et $2^{1{,}4} \approx 2{,}64$.
 
-On ferme le cycle moteur (cycle de Joule-Brayton modélisant une turbine à gaz) par :
-- Une **détente adiabatique réversible** $A_3 \to A_4$ ramenant la pression de $P_2$ à $P_1$.
-- Un **refroidissement isobare réversible** $A_4 \to A_1$ ramenant le gaz à $(P_1, T_1)$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/02-diesel.svg" alt="Cycle Diesel dans le diagramme pression-volume : compression de 1 à 2, isobare de 2 à 3, détente de 3 à 4, isochore de 4 à 1 à 2,0 L" caption="Figure 2 — Le cycle Diesel dans le diagramme de Watt." />
 
-1. **(2 pts)** Calculer la température $T_4$ en fin de détente et le transfert thermique massique $q_{41}$ échangé avec la source froide.
-2. **(2,5 pts)** Calculer le travail total massique $w_{\text{cycle}}$ sur un cycle et montrer que le rendement thermodynamique $\eta$ du cycle s'écrit uniquement en fonction de $r_p$ et $\gamma$ :
-   $$\eta = 1 - r_p^{-\frac{\gamma - 1}{\gamma}}$$
-   Calculer $\eta$ et le comparer au rendement maximal de Carnot $\eta_C$ entre les températures extrêmes $T_1$ et $T_3$. Justifier l'écart.
-3. **(2 pts)** Calculer la variation d'entropie massique $\Delta s_{23}$ au cours de la phase d'échauffement isobare $A_2 \to A_3$.
-4. **(1,5 pt)** On suppose maintenant que le refroidissement $A_4 \to A_1$ se fait au contact brutal d'un thermostat à température $T_1 = 300\,\text{K}$. Écrire le bilan entropique massique sur cette étape et calculer l'entropie créée $s_{\text{créée}, 41}$. Vérifier le signe.
+6. **(2 pts)** Comment voit-on sur la figure 2 que ce cycle est moteur ? Quel est le signe du travail reçu par l'air ?
+7. **(3 pts)** Calculer la température et la pression au point 2.
+8. **(2 pts)** Le gazole s'enflamme seul au-dessus de $530\ \text{K}$. À partir de quel taux de compression n'a-t-on plus besoin de bougies ? On donne $\left(\frac{530}{300}\right)^{2{,}5} \approx 4{,}2$.
+9. **(3 pts)** Calculer la quantité d'air $n$, la température $T_3$ et le transfert thermique $Q_{23}$ reçu pendant la combustion.
+10. **(2 pts)** Montrer que $T_4 = T_1\left(\dfrac{V_3}{V_2}\right)^{\gamma}$ et calculer $T_4$.
+11. **(3 pts)** Calculer le transfert thermique $Q_{41}$, le travail fourni par cycle et le rendement.
+12. **(2 pts)** Le moteur a six cylindres et tourne à $1800\ \text{tr}\cdot\text{min}^{-1}$. Chaque cylindre décrit un cycle en deux tours. Calculer la puissance fournie par ce moteur idéal.
+13. **(2 pts)** Calculer le rendement de Carnot entre les températures extrêmes du cycle. Commenter.
+14. **(3 pts)** Pendant le refroidissement $4 \to 1$, l'air cède la chaleur $|Q_{41}|$ au circuit d'eau, assimilé à un thermostat à $300\ \text{K}$. À volume constant, la variation d'entropie de l'air vaut $C_v\ln\dfrac{T_1}{T_4}$. Calculer l'entropie créée. On donne $\ln 2{,}64 \approx 0{,}97$. Conclure.
+15. **(2 pts)** Le vrai moteur a un rendement de $0{,}40$ et fournit $80\ \text{kW}$ sur autoroute. Le gazole libère $43\ \text{MJ}$ par kilogramme, et un litre pèse $0{,}84\ \text{kg}$. Calculer la consommation en litres pour $100\ \text{km}$, à $80\ \text{km}\cdot\text{h}^{-1}$.
 
-<DsSolution title="Corrigé — Partie II : Cycle de Brayton et entropie" points="8 pts">
+<DsSolution title="Corrigé de la partie II" points="24 pts">
 
-1. **État $A_4$ et transfert $q_{41}$** (2 pts) :
-   - Par la loi de Laplace entre $A_3$ et $A_4$ : $T_4 = T_3 \left(\frac{P_1}{P_2}\right)^{\frac{\gamma-1}{\gamma}} = \frac{1080}{1{,}8} = 600\,\text{K}$.
-   - Isobare $A_4 \to A_1$ : $q_{41} = c_p(T_1 - T_4) = 1{,}00 \times (300 - 600) = -300\,\text{kJ}\cdot\text{kg}^{-1}$ (cédé au milieu extérieur).
+6. Il est parcouru dans le sens horaire : la détente se fait à une pression plus grande que la compression. L'aire du cycle est le travail **fourni**, donc le travail reçu $W$ est négatif.
 
-2. **Travail net, rendement et Carnot** (2,5 pts) :
-   - Sur le cycle fermé, $\Delta u_{\text{cycle}} = 0 \implies w_{\text{cycle}} = -(q_{23} + q_{41}) = -(540 - 300) = -240\,\text{kJ}\cdot\text{kg}^{-1} < 0$ (moteur).
-   - Rendement : $\eta = \frac{-w_{\text{cycle}}}{q_{23}} = 1 + \frac{q_{41}}{q_{23}} = 1 - \frac{T_4 - T_1}{T_3 - T_2}$.
-   - Comme $T_2 = T_1 r_p^{\frac{\gamma-1}{\gamma}}$ et $T_3 = T_4 r_p^{\frac{\gamma-1}{\gamma}}$, on factorise : $T_3 - T_2 = (T_4 - T_1) r_p^{\frac{\gamma-1}{\gamma}}$, d'où :
-     $$\eta = 1 - r_p^{-\frac{\gamma-1}{\gamma}} = 1 - \frac{1}{1{,}8} \approx 0{,}44 = 44\,\%$$
-   - Carnot entre $T_1 = 300\,\text{K}$ et $T_3 = 1080\,\text{K}$ : $\eta_C = 1 - \frac{T_1}{T_3} = 1 - \frac{300}{1080} \approx 72\,\%$.
-   - On a $\eta < \eta_C$ car même si le cycle est intérieurement réversible, les échanges thermiques $A_2 \to A_3$ et $A_4 \to A_1$ n'ont pas lieu de façon isotherme à $T_3$ et $T_1$.
+7. Adiabatique réversible : $T_1V_1^{\gamma-1} = T_2V_2^{\gamma-1}$, donc $T_2 = T_1\,a^{0{,}4} = 300 \times 3{,}03 \approx 909\ \text{K}$. Loi des gaz parfaits : $\frac{P_2}{P_1} = \frac{T_2}{T_1} \times \frac{V_1}{V_2} = 3{,}03 \times 16 \approx 48{,}5$, donc $P_2 \approx 48{,}5\ \text{bar}$.
 
-3. **Variation d'entropie $\Delta s_{23}$** (2 pts) :
-   - Pour un GP, $\mathrm{d}s = c_p\frac{\mathrm{d}T}{T} - r\frac{\mathrm{d}P}{P}$. À pression constante ($\mathrm{d}P = 0$) :
-     $$\Delta s_{23} = c_p \ln\left(\frac{T_3}{T_2}\right) = 1000 \times \ln 2 \approx +690\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$$
+8. Il faut $T_1\,a^{0{,}4} \ge 530$, donc $a \ge \left(\frac{530}{300}\right)^{1/0{,}4} = \left(\frac{530}{300}\right)^{2{,}5} \approx 4{,}2$. Avec $a = 16$, l'air atteint $909\ \text{K}$ : la marge est très grande.
 
-4. **Entropie créée lors du refroidissement au contact de $T_1$** (1,5 pt) :
-   - $\Delta s_{41} = c_p\ln\left(\frac{T_1}{T_4}\right) = -1000 \times \ln 2 \approx -690\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
-   - Entropie échangée avec le thermostat à $T_1$ : $s_{\text{éch}, 41} = \frac{q_{41}}{T_1} = \frac{-300 \times 10^3}{300} = -1000\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
-   - D'où $s_{\text{créée}, 41} = \Delta s_{41} - s_{\text{éch}, 41} = -690 - (-1000) = +310\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1} \ge 0$, conforme au second principe.
+9. $n = \dfrac{P_1V_1}{RT_1} = \dfrac{10^5 \times 2{,}0 \times 10^{-3}}{8{,}3 \times 300} \approx 0{,}080\ \text{mol}$. Isobare : $\frac{T_3}{T_2} = \frac{V_3}{V_2} = 2$, donc $T_3 \approx 1820\ \text{K}$. $Q_{23} = \frac{7}{2}nR\,(T_3 - T_2) = 3{,}5 \times 0{,}080 \times 8{,}3 \times 909 \approx 2{,}1 \times 10^3\ \text{J}$.
+
+10. Détente $3 \to 4$, avec $V_4 = V_1$ : $T_4 = T_3\left(\frac{V_3}{V_1}\right)^{\gamma-1}$. Or $T_3 = T_2\frac{V_3}{V_2}$ et $T_2 = T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1}$. En remplaçant : $T_4 = T_1\,\frac{V_3}{V_2}\left(\frac{V_3}{V_2}\right)^{\gamma-1} = T_1\left(\frac{V_3}{V_2}\right)^{\gamma} = 300 \times 2{,}64 \approx 792\ \text{K}$.
+
+11. $Q_{41} = \frac{5}{2}nR\,(T_1 - T_4) = 2{,}5 \times 0{,}080 \times 8{,}3 \times (-492) \approx -8{,}2 \times 10^2\ \text{J}$. Sur un cycle, $\Delta U = 0$ : $-W = Q_{23} + Q_{41} \approx 2110 - 817 \approx 1{,}3 \times 10^3\ \text{J}$. Rendement : $\eta = \frac{-W}{Q_{23}} = 1 - \frac{5}{7} \times \frac{492}{909} \approx 0{,}61$.
+
+12. $1800\ \text{tr}\cdot\text{min}^{-1} = 30\ \text{tr}\cdot\text{s}^{-1}$ : chaque cylindre fait 15 cycles par seconde. $P = 6 \times 15 \times 1{,}3 \times 10^3 \approx 1{,}2 \times 10^5\ \text{W} = 120\ \text{kW}$.
+
+13. $\eta_C = 1 - \frac{300}{1820} \approx 0{,}84$. Le cycle Diesel, même idéal, est moins bon : la chaleur n'est pas reçue à la température la plus haute ni cédée à la température la plus basse.
+
+14. $C_v = \frac{5}{2}nR = 2{,}5 \times 0{,}080 \times 8{,}3 \approx 1{,}66\ \text{J}\cdot\text{K}^{-1}$. $\Delta S = -1{,}66 \times 0{,}97 \approx -1{,}6\ \text{J}\cdot\text{K}^{-1}$. $S_{\text{ech}} = \frac{Q_{41}}{300} = \frac{-817}{300} \approx -2{,}7\ \text{J}\cdot\text{K}^{-1}$. $S_{\text{cre}} = \Delta S - S_{\text{ech}} \approx 1{,}1\ \text{J}\cdot\text{K}^{-1} > 0$ : ce refroidissement est irréversible, car l'air est bien plus chaud que l'eau.
+
+15. Puissance thermique : $\frac{80}{0{,}40} = 200\ \text{kW}$. Pour $100\ \text{km}$, il faut $1{,}25\ \text{h} = 4500\ \text{s}$ : $200 \times 4500 = 9{,}0 \times 10^5\ \text{kJ} = 900\ \text{MJ}$. Masse : $\frac{900}{43} \approx 20{,}9\ \text{kg}$, soit $\frac{20{,}9}{0{,}84} \approx 25\ \text{L}$ pour $100\ \text{km}$.
 
 </DsSolution>
 
----
+## Partie III — Le groupe froid (21 points)
 
-## Partie III — Machine frigorifique en écoulement permanent (6 points)
+Le groupe maintient la caisse à $-20\ ^\circ\text{C}$ quand l'extérieur est à $30\ ^\circ\text{C}$. Un fluide y circule en régime stationnaire à travers quatre organes (figure 3). La figure 4 donne son cycle dans le diagramme pression-enthalpie. Le compresseur et le détendeur sont adiabatiques. On néglige partout les variations d'énergie cinétique et d'énergie potentielle.
 
-On étudie un climatiseur fonctionnant selon un cycle frigorifique en régime stationnaire avec un fluide frigorigène de débit massique $D_m = 0{,}080\,\text{kg}\cdot\text{s}^{-1}$. Les variations d'énergie cinétique et potentielle macroscopiques sont négligées dans les différents organes :
-- Compression adiabatique (non réversible) : $h_1 = 395\,\text{kJ}\cdot\text{kg}^{-1} \to h_2 = 435\,\text{kJ}\cdot\text{kg}^{-1}$.
-- Condenseur isobare (cédant la puissance thermique $|\dot{Q}_C|$ à l'extérieur) : $h_2 = 435\,\text{kJ}\cdot\text{kg}^{-1} \to h_3 = 245\,\text{kJ}\cdot\text{kg}^{-1}$.
-- Détendeur isenthalpique adiabatique : $h_3 \to h_4$.
-- Évaporateur isobare (prélevant la puissance frigorifique $\dot{Q}_F$ dans la pièce refroidie) : $h_4 \to h_1$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/02-groupe.svg" alt="Circuit fermé du groupe froid, dans le sens de circulation : évaporateur (intérieur de la caisse), compresseur, condenseur (extérieur), détendeur, retour à l'évaporateur" caption="Figure 3 — Le circuit du fluide." />
 
-1. **(1,5 pt)** Rappeler le premier principe de la thermodynamique en système ouvert en régime permanent et justifier la valeur de $h_4$.
-2. **(2 pts)** Calculer la puissance mécanique reçue par le fluide au compresseur $\dot{W}_i$ et la puissance frigorifique $\dot{Q}_F$ prélevée dans la pièce.
-3. **(1,5 pt)** Calculer l'efficacité frigorifique réelle $\text{COP}_{\text{froid}}$ de l'installation et vérifier la conservation globale d'énergie avec $|\dot{Q}_C|$.
-4. **(1 pt)** Si la pièce est à $T_F = 293\,\text{K}$ ($20\,^\circ\text{C}$) et l'extérieur à $T_C = 308\,\text{K}$ ($35\,^\circ\text{C}$), calculer le $\text{COP}_{\text{max}}$ de Carnot et commenter.
+<SchemaPlaceholder src="/images/physique-chimie/ds/02-ph.svg" alt="Diagramme pression-enthalpie : courbe de saturation en cloche ; cycle 1 (sur la courbe, à droite, basse pression), 2 (à droite de la cloche, haute pression), 3 (sur la courbe, à gauche, haute pression), 4 (dans la cloche, basse pression) ; paliers à 40 °C et à -30 °C" caption="Figure 4 — Le cycle du fluide." />
 
-<DsSolution title="Corrigé — Partie III : Machine frigorifique en système ouvert" points="6 pts">
+16. **(2 pts)** Placer les points 1, 2, 3 et 4 sur le circuit de la figure 3. Dans quel état physique est le fluide en chacun de ces points ?
+17. **(3 pts)** Relever les enthalpies massiques $h_1$, $h_2$, $h_3$ et $h_4$. Pourquoi le segment $3 \to 4$ est-il vertical ?
+18. **(2 pts)** Au point 4, le fluide est un mélange. Relever, à la même pression, l'enthalpie massique du liquide saturé, et en déduire la fraction massique de vapeur.
+19. **(3 pts)** À l'aide du premier principe en système ouvert, calculer, pour un kilogramme de fluide, le travail indiqué reçu dans le compresseur et les transferts thermiques reçus dans le condenseur et dans l'évaporateur. Vérifier que leur somme est nulle.
+20. **(3 pts)** Définir et calculer l'efficacité (COP) de cette machine. La comparer à celle d'une machine de Carnot entre la caisse et l'extérieur.
+21. **(3 pts)** Les parois laissent entrer $4{,}0\ \text{kW}$ dans la caisse. Calculer le débit massique de fluide nécessaire, puis la puissance du compresseur.
+22. **(3 pts)** Le fluide reçoit $4{,}0\ \text{kW}$ de la caisse et cède $6{,}1\ \text{kW}$ à l'extérieur. En assimilant la caisse et l'extérieur à des thermostats, calculer l'entropie échangée par le fluide en une seconde, puis l'entropie créée. Citer deux causes d'irréversibilité.
+23. **(2 pts)** Pourquoi le fluide doit-il s'évaporer à une température inférieure à $-20\ ^\circ\text{C}$ et se condenser à une température supérieure à $30\ ^\circ\text{C}$ ?
 
-1. **Premier principe industriel et détente isenthalpique** (1,5 pt) :
-   - En régime stationnaire, en négligeant $\Delta e_c$ et $\Delta e_p$, pour un organe traversé par le débit massique $D_m$ :
-     $$\dot{m}\,(h_{\text{sortie}} - h_{\text{entrée}}) = \dot{W}_u + \dot{Q}$$
-   - Dans le détendeur, il n'y a ni pièce mobile ($\dot{W}_u = 0$) ni échange thermique ($\dot{Q} = 0$), donc $h_4 = h_3 = 245\,\text{kJ}\cdot\text{kg}^{-1}$.
+<DsSolution title="Corrigé de la partie III" points="21 pts">
 
-2. **Puissances au compresseur et à l'évaporateur** (2 pts) :
-   - Compresseur adiabatique ($\dot{Q} = 0$) : $\dot{W}_i = D_m (h_2 - h_1) = 0{,}080 \times (435 - 395) = +3{,}20\,\text{kW}$.
-   - Évaporateur ($\dot{W}_u = 0$) : $\dot{Q}_F = D_m (h_1 - h_4) = 0{,}080 \times (395 - 245) = +12{,}0\,\text{kW}$.
+16. 1 : sortie de l'évaporateur, entrée du compresseur, vapeur (juste sèche). 2 : sortie du compresseur, vapeur. 3 : sortie du condenseur, liquide (juste saturé). 4 : sortie du détendeur, entrée de l'évaporateur, mélange de liquide et de vapeur.
 
-3. **Efficacité frigorifique et bilan global** (1,5 pt) :
-   - $\text{COP}_{\text{froid}} = \frac{\dot{Q}_F}{\dot{W}_i} = \frac{12{,}0}{3{,}20} = 3{,}75$.
-   - Au condenseur : $\dot{Q}_C = D_m (h_3 - h_2) = 0{,}080 \times (245 - 435) = -15{,}2\,\text{kW}$.
-   - On vérifie bien le premier principe global : $\dot{W}_i + \dot{Q}_F + \dot{Q}_C = 3{,}20 + 12{,}0 - 15{,}2 = 0$.
+17. $h_1 \approx 380$, $h_2 \approx 444$, $h_3 = h_4 \approx 256\ \text{kJ}\cdot\text{kg}^{-1}$. Le détendeur n'échange ni travail ni chaleur : $\Delta h = 0$, la détente est isenthalpique.
 
-4. **Comparaison avec Carnot** (1 pt) :
-   - $\text{COP}_{\text{max}} = \frac{T_F}{T_C - T_F} = \frac{293}{308 - 293} = \frac{293}{15} = 19{,}5$.
-   - Le COP réel ($3{,}75$) reste bien inférieur à $\text{COP}_{\text{max}}$ ($19{,}5$) à cause des irréversibilités (compression non isentropique, détente isenthalpique, écarts finis de température aux échangeurs).
+18. Sur la courbe, à $0{,}84\ \text{bar}$ : $h_\ell \approx 160$ pour le liquide saturé et $h_v = h_1 \approx 380\ \text{kJ}\cdot\text{kg}^{-1}$ pour la vapeur saturée. $h_4 = (1 - x)\,h_\ell + x\,h_v$, donc $x = \frac{256 - 160}{380 - 160} \approx 0{,}44$ : 44 % de vapeur.
+
+19. Compresseur, adiabatique : $w_i = h_2 - h_1 = 64\ \text{kJ}\cdot\text{kg}^{-1}$. Condenseur : $q_C = h_3 - h_2 = -188\ \text{kJ}\cdot\text{kg}^{-1}$. Évaporateur : $q_F = h_1 - h_4 = 124\ \text{kJ}\cdot\text{kg}^{-1}$. Somme : $64 - 188 + 124 = 0$ : le fluide revient à son état de départ.
+
+20. Ce qui est utile, c'est la chaleur prise à la caisse ; ce qui coûte, c'est le travail : $\text{COP} = \frac{q_F}{w_i} = \frac{124}{64} \approx 1{,}9$. Carnot : $\frac{T_F}{T_C - T_F} = \frac{253}{303 - 253} \approx 5{,}1$. La machine réelle atteint moins de 40 % de l'efficacité maximale.
+
+21. $D_m\,q_F = 4{,}0\ \text{kW}$ : $D_m = \frac{4{,}0}{124} \approx 0{,}032\ \text{kg}\cdot\text{s}^{-1}$. Compresseur : $D_m\,w_i = 4{,}0 \times \frac{64}{124} \approx 2{,}1\ \text{kW}$.
+
+22. En une seconde : $S_{\text{ech}} = \frac{4000}{253} - \frac{6100}{303} \approx 15{,}8 - 20{,}1 = -4{,}3\ \text{J}\cdot\text{K}^{-1}$. En régime stationnaire, l'entropie du fluide contenu dans la machine ne varie pas : $S_{\text{cre}} = -S_{\text{ech}} \approx 4{,}3\ \text{J}\cdot\text{K}^{-1}$, positive comme le veut le second principe. Causes : la détente brutale dans le détendeur, les frottements dans le compresseur, les transferts thermiques entre des corps à des températures différentes.
+
+23. La chaleur va spontanément du corps chaud vers le corps froid. Pour que la caisse à $-20\ ^\circ\text{C}$ cède de la chaleur au fluide, il doit être plus froid qu'elle ; pour que le fluide cède de la chaleur à l'extérieur, il doit être plus chaud que lui.
+
+</DsSolution>
+
+## Partie IV — Le groupe tombe en panne (14 points)
+
+La caisse contient $10$ tonnes de produits surgelés à $-20\ ^\circ\text{C}$, de capacité thermique massique $2{,}0\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$. On les suppose toujours à température uniforme $T(t)$. Les parois laissent entrer la puissance $G\,(T_{\text{ext}} - T)$ avec $T_{\text{ext}} = 30\ ^\circ\text{C}$ constante. Cette puissance vaut $4{,}0\ \text{kW}$ quand la caisse est à $-20\ ^\circ\text{C}$.
+
+24. **(2 pts)** Calculer $G$ et la capacité thermique totale $C$ des produits.
+25. **(2 pts)** Quelle énergie faut-il pour porter les produits à $-15\ ^\circ\text{C}$ ? En supposant la puissance toujours égale à $4{,}0\ \text{kW}$, estimer la durée nécessaire.
+26. **(3 pts)** On néglige la capacité thermique de l'air et des parois. Avec le premier principe appliqué pendant $\mathrm{d}t$, établir l'équation différentielle vérifiée par $T(t)$. Donner l'expression de la constante de temps et la calculer en heures.
+27. **(3 pts)** Résoudre cette équation. En déduire la durée exacte pour atteindre $-15\ ^\circ\text{C}$. On donne $\ln\frac{10}{9} \approx 0{,}105$. L'estimation de la question 25 était-elle bonne ?
+28. **(2 pts)** Une ouverture de porte remplace les $60\ \text{m}^3$ d'air de la caisse par de l'air extérieur à $30\ ^\circ\text{C}$ et $1{,}0\ \text{bar}$. Quel transfert thermique faut-il lui prendre, à pression constante, pour le ramener à $-20\ ^\circ\text{C}$ ?
+29. **(2 pts)** Les produits contiennent 60 % d'eau en masse, dont la chaleur latente de fusion vaut $334\ \text{kJ}\cdot\text{kg}^{-1}$. Quelle énergie faut-il pour la faire fondre ? La comparer à celle de la question 25.
+
+<DsSolution title="Corrigé de la partie IV" points="14 pts">
+
+24. $G = \frac{4000}{30 - (-20)} = 80\ \text{W}\cdot\text{K}^{-1}$. $C = 1{,}0 \times 10^4 \times 2{,}0 \times 10^3 = 2{,}0 \times 10^7\ \text{J}\cdot\text{K}^{-1}$.
+
+25. $C\,\Delta T = 2{,}0 \times 10^7 \times 5 = 1{,}0 \times 10^8\ \text{J}$. Durée : $\frac{1{,}0 \times 10^8}{4000} = 2{,}5 \times 10^4\ \text{s} \approx 6{,}9\ \text{h}$.
+
+26. Pendant $\mathrm{d}t$, les produits reçoivent $G(T_{\text{ext}} - T)\,\mathrm{d}t = C\,\mathrm{d}T$. Donc $\dfrac{\mathrm{d}T}{\mathrm{d}t} + \dfrac{T}{\tau} = \dfrac{T_{\text{ext}}}{\tau}$ avec $\tau = \dfrac{C}{G} = \frac{2{,}0 \times 10^7}{80} = 2{,}5 \times 10^5\ \text{s} \approx 69\ \text{h}$.
+
+27. Solution particulière : $T_{\text{ext}} = 30\ ^\circ\text{C}$. Solution générale : $T(t) = 30 + A\,\mathrm{e}^{-t/\tau}$, et $T(0) = -20$ donne $A = -50$ : $T(t) = 30 - 50\,\mathrm{e}^{-t/\tau}$ (en °C). $T = -15$ donne $\mathrm{e}^{-t/\tau} = \frac{45}{50} = \frac{9}{10}$, donc $t = \tau\ln\frac{10}{9} \approx 2{,}5 \times 10^5 \times 0{,}105 \approx 2{,}63 \times 10^4\ \text{s} \approx 7{,}3\ \text{h}$. L'estimation est bonne (5 % d'écart) : la puissance n'a presque pas changé, puisque l'écart de température passe seulement de 50 à 45 K.
+
+28. $n = \frac{10^5 \times 60}{8{,}3 \times 303} \approx 2{,}4 \times 10^3\ \text{mol}$. À pression constante, $Q = \Delta H = \frac{7}{2}nR\,\Delta T = 3{,}5 \times 2{,}4 \times 10^3 \times 8{,}3 \times (-50) \approx -3{,}5 \times 10^6\ \text{J}$ : il faut lui prendre environ $3{,}5\ \text{MJ}$.
+
+29. $6000 \times 334 \times 10^3 \approx 2{,}0 \times 10^9\ \text{J}$, vingt fois plus. La fusion absorbe énormément d'énergie : c'est elle qui protège longtemps un chargement qui se réchauffe.
+
+</DsSolution>
+
+## Partie V — Programmer et choisir (10 points)
+
+30. **(3 pts)** On simule la panne avec la méthode d'Euler. Compléter les trois lignes marquées `...`, puis dire ce que le programme affiche.
+
+```python
+G, C, Text = ..., ..., 30
+dt = 60
+t, T = 0, -20
+while T < -15:
+    T = ...
+    t = ...
+print(t / 3600)
+```
+
+31. **(3 pts)** Les listes `V` et `P` contiennent les volumes et les pressions relevés le long d'un cycle ; le dernier point est identique au premier. Écrire une fonction `travail(V, P)` qui renvoie le travail reçu par le gaz, calculé par la méthode des trapèzes. Que renvoie `travail([1, 2, 2, 1, 1], [3, 3, 1, 1, 3])` ? Ce cycle est-il moteur ?
+32. **(4 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Pour les livraisons en ville, on veut supprimer le groupe froid. On place dans la caisse des plaques remplies d'un mélange qui fond à $-23\ ^\circ\text{C}$ en absorbant $250\ \text{kJ}$ par kilogramme. Quelle masse de mélange faut-il pour une tournée de $10$ heures avec $8$ ouvertures de porte ? On utilisera les données du sujet, on précisera les hypothèses et on dira si la solution est réaliste pour ce camion.
+
+<DsSolution title="Corrigé de la partie V" points="10 pts">
+
+30. L'équation de la question 26 donne $\mathrm{d}T = \frac{G}{C}(T_{\text{ext}} - T)\,\mathrm{d}t$ :
+
+    ```python
+    G, C, Text = 80, 2e7, 30
+    ```
+
+    ```python
+        T = T + G / C * (Text - T) * dt
+        t = t + dt
+    ```
+
+    Le programme affiche la durée, en heures, pour atteindre $-15\ ^\circ\text{C}$ : environ `7.3`.
+
+31. Travail reçu : $W = -\int P\,\mathrm{d}V$. Sur chaque segment, on prend la moyenne des deux pressions :
+
+    ```python
+    def travail(V, P):
+        W = 0
+        for i in range(len(V) - 1):
+            dV = V[i + 1] - V[i]
+            W = W - dV * (P[i] + P[i + 1]) / 2
+        return W
+    ```
+
+    Le cycle est un rectangle : $W = -3 \times 1 + 0 + 1 \times 1 + 0 = -2$. Elle renvoie `-2.0`. $W < 0$ : le gaz fournit du travail, le cycle est **moteur**.
+
+32. **Hypothèses** : la caisse reste à $-20\ ^\circ\text{C}$ et l'extérieur à $30\ ^\circ\text{C}$ ; les parois laissent donc entrer $4{,}0\ \text{kW}$ en permanence ; chaque ouverture remplace tout l'air de la caisse ; les plaques fondent sans se réchauffer.
+
+    **Parois** : $4000 \times 10 \times 3600 = 1{,}44 \times 10^8\ \text{J}$.
+
+    **Ouvertures** : $8 \times 3{,}5 \times 10^6 = 2{,}8 \times 10^7\ \text{J}$.
+
+    **Total** : $1{,}7 \times 10^8\ \text{J}$, donc une masse $\frac{1{,}7 \times 10^8}{250 \times 10^3} \approx 7 \times 10^2\ \text{kg}$.
+
+    **Conclusion** : environ $700\ \text{kg}$ de mélange, soit 7 % de la charge utile de 10 tonnes. C'est réaliste. Il faut encore les regeler la nuit au dépôt : cela demande une puissance moyenne de $\frac{1{,}7 \times 10^8}{10 \times 3600} \approx 5\ \text{kW}$ de froid pendant 10 heures.
 
 </DsSolution>
