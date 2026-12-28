@@ -1,121 +1,205 @@
 ---
-title: "DS n°6 — Électromagnétisme : Gauss, Ampère et Rails de Laplace"
-subject: "physique-chimie"
-chapter: "06-electromagnetisme"
-duration: "1h30"
-points: 20
+title: "DS n°6 — Un tramway sans caténaire"
+duration: "3h"
+points: 80
+program: "électrostatique, conduction, magnétostatique, induction, rails de Laplace. Révisions : circuits en régime sinusoïdal, mécanique, thermodynamique, intégration numérique en Python."
 ---
 
-# DS n°6 — Électromagnétisme et Induction (Type Concours ATS)
+Un tramway circule sans ligne électrique au-dessus des rues. Il stocke son énergie dans des supercondensateurs, se recharge sans contact à chaque arrêt et freine en partie grâce à l'induction. Les parties sont indépendantes : quand un résultat sert plus loin, l'énoncé le donne.
 
-<div className="ds-data-box">
+<SchemaPlaceholder src="/images/physique-chimie/ds/06-tramway.svg" alt="Tramway à l'arrêt : supercondensateurs sur le toit, bobine sous le plancher en face d'une bobine placée dans le sol de la station, moteurs reliés aux roues" caption="Figure 1 — Le tramway à l'arrêt, pendant la recharge." />
 
-**Données :**
-- Permittivité du vide : $\varepsilon_0 = 8{,}85 \times 10^{-12}\,\text{F}\cdot\text{m}^{-1}$, soit $\frac{1}{2\pi\varepsilon_0} = 1{,}80 \times 10^{10}\,\text{m}\cdot\text{F}^{-1}$ ; $\ln 2 \approx 0{,}693$
-- Perméabilité du vide : $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$
-- Câble coaxial : rayon du conducteur interne $a = 2{,}00\,\text{mm}$, rayon interne de la gaine externe $b = 8{,}00\,\text{mm}$.
-- Rails de Laplace : écartement $L = 0{,}250\,\text{m}$, masse de la barre $m = 0{,}100\,\text{kg}$, résistance totale $R = 0{,}400\,\Omega$, champ magnétique uniforme et stationnaire $\vec{B} = B\vec{u}_z$ avec $B = 0{,}800\,\text{T}$, force de traction constante $\vec{F}_{\text{ext}} = F_{\text{ext}}\vec{u}_x$ avec $F_{\text{ext}} = 0{,}500\,\text{N}$.
+**Données** : $\varepsilon_0 = 8{,}85 \times 10^{-12}\ \text{F}\cdot\text{m}^{-1}$ ; $\mu_0 = 4\pi \times 10^{-7}\ \text{H}\cdot\text{m}^{-1}$ ; charge élémentaire $1{,}6 \times 10^{-19}\ \text{C}$ ; $g = 10\ \text{m}\cdot\text{s}^{-2}$.
 
-</div>
+## Partie I — Stocker l'énergie (15,5 points)
 
----
+On modélise un condensateur par deux plaques planes parallèles, de surface $S$, distantes de $e$, dans l'air (assimilé au vide). Elles portent les charges surfaciques uniformes $+\sigma$ et $-\sigma$. On néglige les effets de bord : chaque plaque est traitée comme un plan infini.
 
-## Partie I — Électrostatique : Capacité d'un câble coaxial (6 points)
+<SchemaPlaceholder src="/images/physique-chimie/ds/06-condensateur.svg" alt="Deux plaques parallèles : la plaque chargée plus sigma en x égale 0, la plaque chargée moins sigma en x égale e ; l'axe x est perpendiculaire aux plaques" caption="Figure 2 — Le condensateur plan." />
 
-On modélise un câble coaxial très long de longueur $\ell \gg b$ par un cylindre conducteur plein de rayon $a$ portant une charge linéique uniforme $+\lambda > 0$ ($\text{C}\cdot\text{m}^{-1}$) et une gaine cylindrique conductrice coaxiale de rayon intérieur $b$ portant la charge linéique opposée $-\lambda$. Entre $a$ et $b$, on suppose le vide.
+1. **(3,5 pts)** *Question de cours.* Étudier les symétries et les invariances d'un plan infini chargé uniformément. En déduire, avec le théorème de Gauss, le champ électrostatique de part et d'autre de ce plan.
+2. **(1,5 pt)** Montrer que le champ créé par les deux plaques vaut $\dfrac{\sigma}{\varepsilon_0}$ entre elles et qu'il est nul ailleurs. Dans quel sens est-il ?
+3. **(2 pts)** Exprimer le potentiel $V(x)$ entre les plaques, avec $V(e) = 0$. En déduire la capacité $C = \dfrac{\varepsilon_0 S}{e}$.
+4. **(2 pts)** L'air devient conducteur si le champ dépasse $3{,}0 \times 10^6\ \text{V}\cdot\text{m}^{-1}$. Pour $S = 1{,}0\ \text{m}^2$ et $e = 1{,}0\ \text{mm}$, calculer la capacité, la tension maximale et l'énergie maximale stockée. Conclure sur l'intérêt de ce condensateur pour un tramway.
+5. **(2,5 pts)** Dans un supercondensateur, les charges sont séparées de $1{,}0\ \text{nm}$ seulement, et le liquide qui les entoure multiplie la capacité par 10. Quelle surface d'électrode faut-il pour obtenir $3{,}0 \times 10^3\ \text{F}$ ? On donne $\frac{3}{8{,}85} \approx 0{,}34$. Un gramme de charbon actif offre une surface de $1500\ \text{m}^2$ : quelle masse de charbon faut-il ?
+6. **(2,5 pts)** On branche en série $300$ supercondensateurs identiques de $3{,}0 \times 10^3\ \text{F}$. Démontrer la formule de la capacité équivalente et montrer qu'elle vaut $10\ \text{F}$. Calculer l'énergie stockée par cette rangée sous $750\ \text{V}$.
+7. **(1,5 pt)** L'électronique du tramway fonctionne tant que la tension reste supérieure à la moitié de $750\ \text{V}$. Quelle fraction de l'énergie stockée peut-on utiliser ?
 
-1. **(2 pts)** À l'aide des symétries et invariances en coordonnées cylindriques $(r, \theta, z)$, déterminer la direction du champ électrostatique $\vec{E}(M)$ et les variables dont dépend sa norme.
-2. **(2 pts)** Appliquer le théorème de Gauss pour établir l'expression de $\vec{E}(r)$ pour $a < r < b$ (et montrer qu'il est nul pour $r > b$).
-3. **(2 pts)** Calculer la différence de potentiel $U = V(a) - V(b)$ entre les deux conducteurs, puis en déduire la capacité linéique $C_{\text{lin}} = \frac{\lambda}{U}$ du câble. Faire l'application numérique en $\text{pF}\cdot\text{m}^{-1}$.
+<DsSolution title="Corrigé de la partie I" points="15,5 pts">
 
-<DsSolution title="Corrigé — Partie I : Théorème de Gauss et câble coaxial" points="6 pts">
+1. Symétries : tout plan perpendiculaire au plan chargé et passant par $M$ est un plan de symétrie des charges ; $\vec{E}$ est contenu dans tous ces plans, donc $\vec{E}$ est perpendiculaire au plan chargé. Invariances : par toute translation parallèle au plan, donc $\vec{E}$ ne dépend que de $x$. Le plan chargé est lui-même un plan de symétrie : $\vec{E}(-x) = -\vec{E}(x)$.
 
-1. **Symétries et invariances** (2 pts) :
-   - **Invariances** : la distribution est invariante par translation selon $(Oz)$ et par rotation d'angle $\theta$ autour de $(Oz)$, donc $\vec{E}(M)$ ne dépend que de $r$.
-   - **Symétries** : tout plan contenant l'axe $(Oz)$ et le plan perpendiculaire à $(Oz)$ passant par $M$ sont des plans de symétrie de la distribution de charges. $\vec{E}(M)$ appartient à l'intersection de ces plans, donc $\vec{E}(M) = E(r)\vec{u}_r$.
+   Surface de Gauss : un cylindre d'axe $(Ox)$, de base $A$, limité par les plans $x$ et $-x$. Le flux est nul à travers la surface latérale et vaut $2E(x)A$ à travers les bases. Charge intérieure : $\sigma A$. Donc $2E(x)A = \dfrac{\sigma A}{\varepsilon_0}$ et $E = \dfrac{\sigma}{2\varepsilon_0}$ : le champ est uniforme de chaque côté. Il s'éloigne du plan si $\sigma > 0$.
 
-2. **Théorème de Gauss** (2 pts) :
-   - On choisit pour surface de Gauss un cylindre fermé coaxial de rayon $r$ et de hauteur $h$.
-   - Le flux à travers les deux bases est nul car $\vec{E} = E(r)\vec{u}_r \perp \pm \vec{u}_z$.
-   - Sur la surface latérale, $\vec{E} \cdot \mathrm{d}\vec{S} = E(r)\,\mathrm{d}S$, d'où $\Phi_E = 2\pi r h E(r)$.
-   - Pour $a < r < b$, $Q_{\text{int}} = \lambda h$, donc $2\pi r h E(r) = \frac{\lambda h}{\varepsilon_0}$, soit :
-     $$\vec{E}(r) = \frac{\lambda}{2\pi\varepsilon_0 r}\vec{u}_r$$
-   - Pour $r > b$, $Q_{\text{int}} = (\lambda - \lambda)h = 0 \implies \vec{E}(r) = \vec{0}$.
+2. On additionne les deux champs. Entre les plaques, celui de la plaque $+$ s'en éloigne et celui de la plaque $-$ va vers elle : les deux sont dans le sens de $+x$, $E = 2 \times \dfrac{\sigma}{2\varepsilon_0} = \dfrac{\sigma}{\varepsilon_0}$. À l'extérieur, ils sont opposés et s'annulent.
 
-3. **Tension $U$ et capacité linéique** (2 pts) :
-   - $\mathrm{d}V = -\vec{E}\cdot\mathrm{d}\vec{r} = -E(r)\,\mathrm{d}r$, d'où :
-     $$U = V(a) - V(b) = \int_a^b E(r)\,\mathrm{d}r = \frac{\lambda}{2\pi\varepsilon_0}\ln\left(\frac{b}{a}\right)$$
-   - Capacité linéique :
-     $$C_{\text{lin}} = \frac{\lambda}{U} = \frac{2\pi\varepsilon_0}{\ln(b/a)} = \frac{1}{1{,}80 \times 10^{10} \times 1{,}39} \approx 40\,\text{pF}\cdot\text{m}^{-1}$$
+3. $E = -\dfrac{\mathrm{d}V}{\mathrm{d}x}$, avec $E$ uniforme et $V(e) = 0$ : $V(x) = E\,(e - x)$, fonction affine. La tension vaut $U = V(0) - V(e) = E\,e = \dfrac{\sigma e}{\varepsilon_0}$. Avec $q = \sigma S$ : $C = \dfrac{q}{U} = \dfrac{\varepsilon_0 S}{e}$.
+
+4. $C = \dfrac{8{,}85 \times 10^{-12} \times 1{,}0}{1{,}0 \times 10^{-3}} \approx 8{,}9 \times 10^{-9}\ \text{F}$. $U_{\max} = 3{,}0 \times 10^6 \times 1{,}0 \times 10^{-3} = 3{,}0\ \text{kV}$. $\mathcal{E} = \frac{1}{2}CU^2 = \frac{1}{2} \times 8{,}85 \times 10^{-9} \times 9{,}0 \times 10^6 \approx 0{,}040\ \text{J}$. C'est minuscule : ce condensateur ne peut pas alimenter un tramway.
+
+5. $C = 10\,\dfrac{\varepsilon_0 S}{e}$ : $S = \dfrac{C\,e}{10\,\varepsilon_0} = \dfrac{3{,}0 \times 10^3 \times 1{,}0 \times 10^{-9}}{8{,}85 \times 10^{-11}} \approx 3{,}4 \times 10^4\ \text{m}^2$, soit presque cinq terrains de football. Masse : $\frac{3{,}4 \times 10^4}{1500} \approx 23\ \text{g}$ de charbon par électrode.
+
+6. En série, tous portent la même charge $q$ et les tensions s'ajoutent : $U = \displaystyle\sum \frac{q}{C_k} = \frac{300\,q}{C}$. Donc $C_{\text{éq}} = \dfrac{C}{300} = \dfrac{3{,}0 \times 10^3}{300} = 10\ \text{F}$. $\mathcal{E} = \frac{1}{2} \times 10 \times 750^2 \approx 2{,}8 \times 10^6\ \text{J} = 2{,}8\ \text{MJ}$.
+
+7. Il reste $\frac{1}{2}C\left(\frac{U}{2}\right)^2$, soit un quart de l'énergie. On peut utiliser **les trois quarts**, environ $2{,}1\ \text{MJ}$.
 
 </DsSolution>
 
----
+## Partie II — Filtrer la poussière des freins (6,5 points)
 
-## Partie II — Magnétostatique : Champ et inductance linéique (6 points)
+Les freins mécaniques produisent des poussières. Un filtre leur donne une charge $q = -1{,}0 \times 10^{-16}\ \text{C}$, puis les fait passer entre deux plaques. Une poussière a une masse $m = 3{,}3 \times 10^{-14}\ \text{kg}$. L'air exerce sur elle, dans la direction perpendiculaire aux plaques, une force de frottement $-k\,v_y$ avec $k = 3{,}4 \times 10^{-10}\ \text{kg}\cdot\text{s}^{-1}$.
 
-Dans le même câble coaxial, le conducteur central est parcouru par un courant stationnaire d'intensité $I$ dirigé selon $+\vec{u}_z$, et le courant revient uniformément en sens opposé ($-I\vec{u}_z$) par la gaine conductrice externe.
+<SchemaPlaceholder src="/images/physique-chimie/ds/06-filtre.svg" alt="Deux plaques horizontales longues de 1,0 m et distantes de 5,0 cm, positive en haut, négative en bas ; l'air entre à gauche à 2,0 m/s ; une poussière de charge négative entre tout près de la plaque négative" caption="Figure 3 — Le filtre électrostatique (échelle non respectée)." />
 
-1. **(2 pts)** Justifier par les symétries et invariances la forme du champ magnétostatique $\vec{B}(M)$ en coordonnées cylindriques.
-2. **(2 pts)** Appliquer le théorème d'Ampère pour déterminer $\vec{B}(r)$ dans l'espace inter-conducteur ($a < r < b$) ainsi que pour $r > b$.
-3. **(2 pts)** En exprimant l'énergie magnétique $\mathrm{d}E_m = \frac{B^2}{2\mu_0}\mathrm{d}\tau$ stockée dans un tronçon de longueur $h$ entre $a$ et $b$, retrouver la formule de l'inductance linéique $L_{\text{lin}} = \frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right)$ (on rappelle que $E_m = \frac{1}{2} L I^2$) et la calculer numériquement en $\text{nH}\cdot\text{m}^{-1}$.
+8. **(3 pts)** La tension entre les plaques vaut $25\ \text{kV}$. Comparer la force électrique et le poids d'une poussière. Établir l'équation différentielle vérifiée par $v_y(t)$. En déduire la vitesse limite et la constante de temps.
+9. **(2 pts)** L'air avance parallèlement aux plaques à $2{,}0\ \text{m}\cdot\text{s}^{-1}$ et entraîne les poussières à cette vitesse. Une poussière entre tout près de la plaque négative. Est-elle captée avant de sortir ?
+10. **(1,5 pt)** Quelle est la tension minimale qui permet de capter toutes les poussières ?
 
-<DsSolution title="Corrigé — Partie II : Théorème d'Ampère et inductance" points="6 pts">
+<DsSolution title="Corrigé de la partie II" points="6,5 pts">
 
-1. **Symétries et invariances magnétiques** (2 pts) :
-   - Invariance par translation selon $z$ et rotation selon $\theta$ : $\vec{B}$ ne dépend que de $r$.
-   - Tout plan méridien contenant $(Oz)$ et $M$ est un plan de symétrie des courants $\vec{j}$, donc $\vec{B}(M)$ (pseudovecteur) lui est **orthogonal** : $\vec{B}(M) = B(r)\vec{u}_\theta$.
+8. $E = \frac{U}{d} = \frac{25 \times 10^3}{0{,}050} = 5{,}0 \times 10^5\ \text{V}\cdot\text{m}^{-1}$. Force électrique : $|q|E = 5{,}0 \times 10^{-11}\ \text{N}$ ; poids : $3{,}3 \times 10^{-13}\ \text{N}$, 150 fois plus petit : on le néglige. Le champ va de la plaque $+$ vers la plaque $-$ ; comme $q < 0$, la force est dirigée vers la plaque $+$ (vers le haut).
 
-2. **Théorème d'Ampère** (2 pts) :
-   - On choisit un cercle d'Ampère de rayon $r$ centré sur $(Oz)$, orienté selon $+\vec{u}_\theta$ (cohérent avec $+\vec{u}_z$ par la règle de la main droite).
-   - Circulation : $\oint \vec{B}\cdot\mathrm{d}\vec{\ell} = 2\pi r B(r) = \mu_0 I_{\text{enlacé}}$.
-   - Pour $a < r < b$ : $I_{\text{enlacé}} = +I \implies \vec{B}(r) = \frac{\mu_0 I}{2\pi r}\vec{u}_\theta$.
-   - Pour $r > b$ : $I_{\text{enlacé}} = I - I = 0 \implies \vec{B}(r) = \vec{0}$ (pas de champ magnétique à l'extérieur du câble).
+   $m\,\dfrac{\mathrm{d}v_y}{\mathrm{d}t} = |q|E - k\,v_y$. Vitesse limite : $v_\ell = \dfrac{|q|E}{k} = \dfrac{5{,}0 \times 10^{-11}}{3{,}4 \times 10^{-10}} \approx 0{,}15\ \text{m}\cdot\text{s}^{-1}$. Constante de temps : $\tau = \dfrac{m}{k} \approx 1{,}0 \times 10^{-4}\ \text{s}$.
 
-3. **Énergie magnétique et inductance linéique** (2 pts) :
-   - Dans une couronne cylindrique de rayon $r$, d'épaisseur $\mathrm{d}r$ et de hauteur $h$, $\mathrm{d}\tau = 2\pi r h\,\mathrm{d}r$ :
-     $$E_m = \int_a^b \frac{1}{2\mu_0}\left(\frac{\mu_0 I}{2\pi r}\right)^2 2\pi r h\,\mathrm{d}r = \frac{\mu_0 h I^2}{4\pi}\int_a^b \frac{\mathrm{d}r}{r} = \frac{1}{2}\left[\frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) h\right] I^2$$
-   - Par identification avec $\frac{1}{2}(L_{\text{lin}} h)I^2$, on obtient :
-     $$L_{\text{lin}} = \frac{\mu_0}{2\pi}\ln\left(\frac{b}{a}\right) = 2 \times 10^{-7} \times 1{,}39 \approx 278\,\text{nH}\cdot\text{m}^{-1}$$
+9. La vitesse limite est atteinte presque tout de suite. La traversée des $5{,}0\ \text{cm}$ dure $\frac{0{,}050}{0{,}147} \approx 0{,}34\ \text{s}$. La poussière reste $\frac{1{,}0}{2{,}0} = 0{,}50\ \text{s}$ entre les plaques : elle est captée.
+
+10. Cas limite : elle traverse $5{,}0\ \text{cm}$ en $0{,}50\ \text{s}$, soit une vitesse de $0{,}10\ \text{m}\cdot\text{s}^{-1}$. La vitesse limite est proportionnelle à la tension : $U_{\min} = 25 \times \frac{0{,}34}{0{,}50} = 17\ \text{kV}$.
 
 </DsSolution>
 
----
+## Partie III — Amener le courant à la station (14,5 points)
 
-## Partie III — Induction et Rails de Laplace (8 points)
+La station est alimentée par deux longs câbles rectilignes et parallèles en cuivre, l'aller et le retour. Chacun mesure $500\ \text{m}$, a une section de $150\ \text{mm}^2$ et transporte un courant continu $I = 600\ \text{A}$. Conductivité du cuivre : $\gamma = 6{,}0 \times 10^7\ \text{S}\cdot\text{m}^{-1}$.
 
-On considère deux rails conducteurs horizontaux parallèles selon $(Ox)$, distants de $L$, fermés à gauche ($x = 0$) par une résistance fixe $R$. Une barre mobile $MN$ (vecteur $\overrightarrow{MN} = L\vec{u}_y$) de masse $m$, de résistance négligeable, glisse sans frottement sur les rails. L'ensemble baigne dans le champ magnétique uniforme $\vec{B} = B\vec{u}_z$. On néglige l'auto-inductance du circuit.
+11. **(2,5 pts)** À partir de la loi d'Ohm locale $\vec{j} = \gamma\vec{E}$, établir l'expression de la résistance d'un câble. Calculer cette résistance, la chute de tension et la puissance perdue dans un câble.
+12. **(2 pts)** Le cuivre contient $8{,}5 \times 10^{28}$ électrons libres par mètre cube. Calculer leur vitesse moyenne. On donne $\frac{4{,}0}{13{,}6} \approx 0{,}29$. Pourquoi la station reçoit-elle pourtant l'énergie dès qu'on ferme l'interrupteur ?
+13. **(2,5 pts)** Un court-circuit fait passer $20\ \text{kA}$ dans un câble pendant $0{,}10\ \text{s}$. Calculer la puissance dissipée par unité de volume, puis l'échauffement du câble, supposé sans perte thermique. Cuivre : $\rho = 8{,}9 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$, $c = 390\ \text{J}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$.
 
-À $t = 0$, la barre est immobile en $x = 0$ et soumise à une force motrice constante $\vec{F}_{\text{ext}} = F_{\text{ext}}\vec{u}_x$. Elle se déplace à la vitesse $\vec{v} = v(t)\vec{u}_x$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/06-cables.svg" alt="À gauche, un câble vertical parcouru par un courant I vers le haut et un point M à la distance r. À droite, les deux câbles en coupe, distants de 10 cm : le courant sort de la feuille à gauche et y entre à droite" caption="Figure 4 — Le champ d'un câble, puis les deux câbles en coupe." />
 
-1. **(2 pts)** En orientant le circuit dans le sens horaire (de $N$ vers $M$ dans la barre, dont le vecteur surface est dirigé selon $-\vec{u}_z$, ou en précisant une autre orientation), exprimer le flux magnétique $\Phi(t)$ à travers le circuit et la force électromotrice induite $e(t)$ par la loi de Faraday. En déduire le courant induit $i(t)$ et vérifier son sens par la loi de Lenz.
-2. **(2 pts)** Exprimer la force de Laplace $\vec{F}_L$ subie par la barre mobile en fonction de $B, L, R$ et $v(t)$.
-3. **(2 pts)** Appliquer le PFD à la barre mobile, établir l'équation différentielle en $v(t)$, puis calculer numériquement la constante de temps $\tau$, la vitesse limite $v_{\text{lim}}$ et le courant limite $i_{\text{lim}}$.
-4. **(2 pts)** Établir le bilan de puissance instantané du système et vérifier qu'en régime permanent, toute la puissance mécanique fournie par l'opérateur est intégralement dissipée par effet Joule dans la résistance $R$.
+14. **(3,5 pts)** *Question de cours.* Étudier les symétries et les invariances d'un câble rectiligne infini parcouru par un courant $I$. En déduire, avec le théorème d'Ampère, le champ magnétique à la distance $r$.
+15. **(1 pt)** Un seul câble passe à $5{,}0\ \text{m}$ d'un passant. Calculer le champ qu'il crée et le comparer au champ terrestre, $5 \times 10^{-5}\ \text{T}$.
+16. **(3 pts)** Les deux câbles sont distants de $10\ \text{cm}$. Calculer la force qui s'exerce sur un mètre de câble. S'attirent-ils ou se repoussent-ils ? Que devient cette force pendant le court-circuit de $20\ \text{kA}$ ? Conclure sur la fixation des câbles.
 
-<DsSolution title="Corrigé — Partie III : Rails de Laplace et couplage électromécanique" points="8 pts">
+<DsSolution title="Corrigé de la partie III" points="14,5 pts">
 
-1. **Flux, loi de Faraday et courant induit** (2 pts) :
-   - Orientons la maille dans le sens horaire : la normale associée (règle de la main droite) est $\vec{n} = -\vec{u}_z$ (ou sens trigonométrique avec $\vec{n} = +\vec{u}_z$, le résultat physique final étant indépendant du choix d'orientation).
-   - Avec sens horaire ($\vec{n} = -\vec{u}_z$, courant positif de $N$ vers $M$ dans la barre) : $\Phi(t) = \vec{B}\cdot\vec{S} = -B L x(t)$.
-   - Loi de Faraday : $e(t) = -\frac{\mathrm{d}\Phi}{\mathrm{d}t} = +B L v(t)$.
-   - Loi des mailles : $e(t) = R i(t) \implies i(t) = \frac{B L v(t)}{R} > 0$ (courant circulant effectivement de $N$ vers $M$ pour $v > 0$).
+11. Le champ et la densité de courant sont uniformes : $I = jS = \gamma E S$ et $U = E\ell$. Donc $R = \dfrac{U}{I} = \dfrac{\ell}{\gamma S} = \dfrac{500}{6{,}0 \times 10^7 \times 1{,}5 \times 10^{-4}} \approx 0{,}056\ \Omega$. Chute de tension : $0{,}056 \times 600 \approx 33\ \text{V}$. Puissance perdue : $33 \times 600 \approx 20\ \text{kW}$.
 
-2. **Force de Laplace** (2 pts) :
-   - $\vec{F}_L = i \overrightarrow{NM} \wedge \vec{B} = i (-L\vec{u}_y) \wedge (B\vec{u}_z) = -i L B \vec{u}_x = -\frac{B^2 L^2}{R}v(t)\,\vec{u}_x$.
-   - Elle s'oppose bien au mouvement (loi de Lenz).
+12. $j = \frac{I}{S} = \frac{600}{1{,}5 \times 10^{-4}} = 4{,}0 \times 10^6\ \text{A}\cdot\text{m}^{-2}$ et $j = n_e\,\mathrm{e}\,v$ : $v = \dfrac{4{,}0 \times 10^6}{8{,}5 \times 10^{28} \times 1{,}6 \times 10^{-19}} = \dfrac{4{,}0 \times 10^6}{13{,}6 \times 10^9} \approx 2{,}9 \times 10^{-4}\ \text{m}\cdot\text{s}^{-1}$, moins d'un millimètre par seconde. Tous les électrons du câble se mettent en mouvement presque en même temps : c'est le champ électrique qui se propage, à une vitesse proche de celle de la lumière.
 
-3. **Équation différentielle et grandeurs limites** (2 pts) :
-   - PFD projeté sur $\vec{u}_x$ : $m\frac{\mathrm{d}v}{\mathrm{d}t} = F_{\text{ext}} - \frac{B^2 L^2}{R}v$, soit :
-     $$\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{v}{\tau} = \frac{F_{\text{ext}}}{m} \quad \text{avec} \quad \tau = \frac{mR}{B^2 L^2} \quad \text{et} \quad v_{\text{lim}} = \frac{F_{\text{ext}} R}{B^2 L^2}$$
-   - Applications numériques :
-     - $B^2 L^2 = 0{,}800^2 \times 0{,}250^2 = 0{,}64 \times 0{,}0625 = 0{,}0400\,\text{T}^2\cdot\text{m}^2$.
-     - $\tau = \frac{0{,}100 \times 0{,}400}{0{,}0400} = 1{,}00\,\text{s}$.
-     - $v_{\text{lim}} = \frac{0{,}500 \times 0{,}400}{0{,}0400} = 5{,}00\,\text{m}\cdot\text{s}^{-1}$.
-     - $i_{\text{lim}} = \frac{0{,}800 \times 0{,}250 \times 5{,}00}{0{,}400} = 2{,}50\,\text{A}$.
+13. $j = \frac{2{,}0 \times 10^4}{1{,}5 \times 10^{-4}} \approx 1{,}33 \times 10^8\ \text{A}\cdot\text{m}^{-2}$. Puissance volumique : $jE = \dfrac{j^2}{\gamma} \approx \dfrac{1{,}78 \times 10^{16}}{6{,}0 \times 10^7} \approx 2{,}96 \times 10^8\ \text{W}\cdot\text{m}^{-3}$. En $0{,}10\ \text{s}$, $2{,}96 \times 10^7\ \text{J}$ par mètre cube : $\Delta T = \dfrac{2{,}96 \times 10^7}{8{,}9 \times 10^3 \times 390} \approx 8{,}5\ \text{K}$. Le câble résiste, si le courant est coupé assez vite.
 
-4. **Bilan de puissance** (2 pts) :
-   - Multiplions le PFD par $v$ : $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}mv^2\right) = F_{\text{ext}} v + F_L v = \mathcal{P}_{\text{ext}} - \frac{B^2 L^2 v^2}{R} = \mathcal{P}_{\text{ext}} - R i^2$.
-   - En régime permanent ($v = v_{\text{lim}}$) : $\mathcal{P}_{\text{ext}} = F_{\text{ext}} v_{\text{lim}} = 0{,}500 \times 5{,}00 = 2{,}50\,\text{W}$, et $\mathcal{P}_{\text{Joule}} = R i_{\text{lim}}^2 = 0{,}400 \times 2{,}50^2 = 2{,}50\,\text{W}$. La conservation de la puissance est vérifiée.
+14. Tout plan contenant le câble est un plan de symétrie des courants : $\vec{B}$ lui est perpendiculaire, donc $\vec{B} = B\,\vec{u}_\theta$. Invariances par rotation autour du câble et par translation le long du câble : $B$ ne dépend que de $r$. Sur un cercle de rayon $r$ centré sur le câble : $\displaystyle\oint \vec{B}\cdot\mathrm{d}\vec{\ell} = 2\pi r\,B(r) = \mu_0 I$. Donc $\vec{B} = \dfrac{\mu_0 I}{2\pi r}\,\vec{u}_\theta$.
+
+15. $B = \dfrac{2 \times 10^{-7} \times 600}{5{,}0} = 2{,}4 \times 10^{-5}\ \text{T}$, environ la moitié du champ terrestre.
+
+16. Le premier câble crée au niveau du second un champ $B = \dfrac{\mu_0 I}{2\pi d}$, perpendiculaire au second. Force de Laplace sur une longueur $\ell$ : $F = I\ell B$, soit pour un mètre $F = \dfrac{\mu_0 I^2}{2\pi d} = \dfrac{2 \times 10^{-7} \times 600^2}{0{,}10} = 0{,}72\ \text{N}$. À l'endroit du câble de droite (courant entrant), le champ du câble de gauche (courant sortant) est dirigé vers le haut de la feuille ; $\vec{F} = I\,\vec{\ell}\wedge\vec{B}$ est dirigée vers la droite : les câbles **se repoussent**. À $20\ \text{kA}$ : $\left(\frac{20\,000}{600}\right)^2 \approx 1{,}1 \times 10^3$ fois plus, soit $800\ \text{N}$ par mètre. Il faut des fixations solides, calculées pour le court-circuit.
+
+</DsSolution>
+
+## Partie IV — Recharger sans contact (15,5 points)
+
+À l'arrêt, une bobine placée dans le sol crée un champ magnétique variable. Une bobine placée sous le tramway récupère l'énergie.
+
+17. **(2,5 pts)** Pour étalonner le capteur de champ, on utilise un long solénoïde de $1000$ spires par mètre, parcouru par $2{,}0\ \text{A}$. On admet que le champ extérieur est nul et que le champ intérieur est parallèle à l'axe. Avec le théorème d'Ampère, établir l'expression du champ intérieur et le calculer.
+18. **(1,5 pt)** Calculer la densité d'énergie du champ électrique le plus intense possible dans l'air ($3{,}0 \times 10^6\ \text{V}\cdot\text{m}^{-1}$), puis celle d'un champ magnétique de $1{,}0\ \text{T}$. Pourquoi les moteurs utilisent-ils des champs magnétiques ? On donne $\frac{1}{8\pi} \approx 0{,}040$.
+
+Le champ de la station, supposé uniforme et perpendiculaire à la bobine du tramway, s'écrit $B(t) = B_m\cos(\omega t)$ avec $B_m = 2{,}0\ \text{mT}$ et une fréquence $f = 20\ \text{kHz}$. La bobine du tramway a $N = 10$ spires de surface $S_b = 0{,}50\ \text{m}^2$ et une inductance $L = 40\ \mu\text{H}$. On donne $\omega = 2\pi f \approx 1{,}26 \times 10^5\ \text{rad}\cdot\text{s}^{-1}$ et $\omega^2 \approx 1{,}6 \times 10^{10}\ \text{rad}^2\cdot\text{s}^{-2}$.
+
+19. **(2,5 pts)** Exprimer la force électromotrice $e(t)$ créée par la station dans la bobine. Montrer que son amplitude est proche de $1{,}3\ \text{kV}$.
+20. **(1 pt)** Que vaudrait cette amplitude à $50\ \text{Hz}$ ? Conclure.
+21. **(1,5 pt)** La bobine alimente le circuit de recharge (redresseur et supercondensateurs), équivalent à une résistance $R = 4{,}0\ \Omega$. Si on néglige $L$, quelle puissance moyenne reçoit-elle ?
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/06-recharge.svg" alt="Circuit du tramway : la bobine placée dans le champ de la station se comporte comme un générateur e(t) ; elle est en série avec son inductance L et une résistance de 4,0 ohms qui représente le redresseur et les supercondensateurs" caption="Figure 5 — Schéma équivalent du circuit du tramway." />
+
+22. **(2,5 pts)** On tient maintenant compte de $L$. Exprimer l'amplitude complexe du courant, puis la puissance moyenne reçue par $R$. Par combien cette puissance est-elle divisée ?
+23. **(3 pts)** On ajoute un condensateur en série avec la bobine. Quelle capacité faut-il choisir pour retrouver la puissance de la question 21 ? Quelle est alors l'amplitude de la tension aux bornes du condensateur ? Commenter.
+24. **(1 pt)** Une canette en aluminium oubliée au-dessus de la bobine du sol devient brûlante. Expliquer.
+
+<DsSolution title="Corrigé de la partie IV" points="15,5 pts">
+
+17. Contour : un rectangle dont un côté, de longueur $a$, est parallèle à l'axe à l'intérieur, et le côté opposé à l'extérieur. Seul le côté intérieur contribue : $B\,a = \mu_0\,n a\,I$, donc $B = \mu_0 n I = 4\pi \times 10^{-7} \times 1000 \times 2{,}0 \approx 2{,}5\ \text{mT}$.
+
+18. Champ électrique : $\frac{1}{2}\varepsilon_0E^2 = \frac{1}{2} \times 8{,}85 \times 10^{-12} \times 9{,}0 \times 10^{12} \approx 40\ \text{J}\cdot\text{m}^{-3}$. Champ magnétique : $\dfrac{B^2}{2\mu_0} = \dfrac{1}{8\pi \times 10^{-7}} \approx 4{,}0 \times 10^5\ \text{J}\cdot\text{m}^{-3}$, dix mille fois plus. À volume égal, un moteur magnétique échange beaucoup plus d'énergie.
+
+19. Flux à travers les $N$ spires : $\Phi = N S_b B_m\cos(\omega t)$. Loi de Faraday : $e(t) = -\dfrac{\mathrm{d}\Phi}{\mathrm{d}t} = N S_b B_m\,\omega\,\sin(\omega t)$. Amplitude : $E_m = 10 \times 0{,}50 \times 2{,}0 \times 10^{-3} \times 1{,}26 \times 10^5 \approx 1{,}26 \times 10^3\ \text{V}$.
+
+20. L'amplitude est proportionnelle à la fréquence : $1260 \times \frac{50}{20\,000} \approx 3{,}1\ \text{V}$. À la fréquence du réseau, la recharge serait impossible : il faut une fréquence élevée.
+
+21. $P = \dfrac{E_m^2}{2R} = \dfrac{1{,}6 \times 10^6}{8{,}0} \approx 2{,}0 \times 10^5\ \text{W} = 200\ \text{kW}$.
+
+22. $\underline{I}_m = \dfrac{\underline{E}_m}{R + \mathrm{j}L\omega}$ et $P = \dfrac{1}{2}R\,I_m^2 = \dfrac{R\,E_m^2}{2\left(R^2 + L^2\omega^2\right)}$. $L\omega = 40 \times 10^{-6} \times 1{,}26 \times 10^5 \approx 5{,}0\ \Omega$. La puissance est divisée par $\dfrac{R^2 + L^2\omega^2}{R^2} = \dfrac{16 + 25}{16} \approx 2{,}6$ : il ne reste qu'environ $77\ \text{kW}$.
+
+23. Impédance : $R + \mathrm{j}\left(L\omega - \frac{1}{C\omega}\right)$. Elle se réduit à $R$ à la résonance : $LC\omega^2 = 1$. $C = \dfrac{1}{L\omega^2} = \dfrac{1}{40 \times 10^{-6} \times 1{,}6 \times 10^{10}} \approx 1{,}6 \times 10^{-6}\ \text{F} = 1{,}6\ \mu\text{F}$. Amplitude du courant : $\frac{1260}{4{,}0} = 315\ \text{A}$. Tension sur le condensateur : $\dfrac{I_m}{C\omega} = L\omega\,I_m = 5{,}0 \times 315 \approx 1{,}6\ \text{kV}$, plus que la force électromotrice : c'est une surtension, le condensateur doit la supporter.
+
+24. Le champ variable induit des courants dans le métal (courants de Foucault). Ils l'échauffent par effet Joule. La station doit détecter les objets métalliques avant de démarrer.
+
+</DsSolution>
+
+## Partie V — Rouler et freiner (18,5 points)
+
+25. **(2,5 pts)** Dans un moteur du tramway, une bobine plate de $50$ spires, de surface $0{,}060\ \text{m}^2$, parcourue par $100\ \text{A}$, est placée dans un champ uniforme de $0{,}80\ \text{T}$. Calculer son moment magnétique et le couple maximal qu'elle subit. Dans quelles positions le couple est-il nul ? Comment fait-on pour que le moteur continue de tourner dans le même sens ?
+
+On teste le freinage par induction sur une maquette. Une barre conductrice de masse $m = 0{,}20\ \text{kg}$ glisse sans frottement sur deux rails distants de $\ell = 0{,}20\ \text{m}$, reliés par une résistance. La résistance totale du circuit vaut $R = 0{,}10\ \Omega$. Un champ uniforme $B = 1{,}0\ \text{T}$, perpendiculaire aux rails, est dirigé vers le lecteur. On néglige l'inductance du circuit. À $t = 0$, la barre a la vitesse $v_0 = 2{,}0\ \text{m}\cdot\text{s}^{-1}$.
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/06-rails.svg" alt="Vue de dessus : deux rails parallèles à l'axe x, distants de l, reliés à gauche par une résistance R ; une barre à la position x(t) se déplace vers la droite ; le champ B sort de la feuille ; le courant i est compté positivement vers la droite dans le rail du bas" caption="Figure 6 — La maquette, vue de dessus. L'orientation choisie pour i est indiquée." />
+
+26. **(2,5 pts)** Exprimer la force électromotrice induite, avec l'orientation de la figure 6, puis le courant $i$. Dans quel sens circule-t-il réellement ? Le résultat est-il en accord avec la loi de Lenz ?
+27. **(3,5 pts)** Exprimer la force de Laplace sur la barre. Établir l'équation différentielle vérifiée par sa vitesse et la résoudre. Calculer la constante de temps $\tau$.
+28. **(2 pts)** Quelle distance la barre parcourt-elle avant de s'arrêter ?
+29. **(3 pts)** Calculer l'énergie dissipée par effet Joule entre $t = 0$ et l'arrêt, à partir de l'intégrale de $R\,i^2$. Comparer à l'énergie cinétique de départ.
+30. **(2 pts)** Tracer l'allure de $v(t)$. Pourquoi ce freinage ne peut-il pas remplacer complètement les freins mécaniques ?
+31. **(3 pts)** On remplace la résistance par un générateur de force électromotrice $E_0 = 1{,}0\ \text{V}$, branché pour faire circuler un courant $i > 0$ ; la résistance totale reste $0{,}10\ \Omega$. La barre part du repos. Décrire son mouvement et calculer sa vitesse limite. Que vaut alors le courant ?
+
+<DsSolution title="Corrigé de la partie V" points="18,5 pts">
+
+25. $\mathcal{M} = N I S = 50 \times 100 \times 0{,}060 = 300\ \text{A}\cdot\text{m}^2$. $\vec{\Gamma} = \vec{\mathcal{M}}\wedge\vec{B}$ : couple maximal $300 \times 0{,}80 = 240\ \text{N}\cdot\text{m}$, quand le moment est perpendiculaire au champ. Il est nul quand le moment est parallèle au champ. Pour continuer à tourner, il faut inverser le courant à chaque demi-tour (collecteur, ou électronique).
+
+26. Flux à travers le circuit : $\Phi = B\,\ell\,x$ (la normale associée à l'orientation sort de la feuille, comme $\vec{B}$). $e = -\dfrac{\mathrm{d}\Phi}{\mathrm{d}t} = -B\ell v$ et $i = \dfrac{e}{R} = -\dfrac{B\ell v}{R}$. $i < 0$ : le courant circule dans l'autre sens, celui des aiguilles d'une montre. Il crée dans le circuit un champ opposé à $\vec{B}$ : le flux augmente, le courant s'y oppose. C'est la loi de Lenz.
+
+27. Dans la barre, le courant $i$ compté positivement va du rail du bas vers le rail du haut : $\vec{F}_L = i\,\ell B\,\vec{x} = -\dfrac{(B\ell)^2}{R}\,v\,\vec{x}$, une force de freinage. $m\,\dfrac{\mathrm{d}v}{\mathrm{d}t} = -\dfrac{(B\ell)^2}{R}\,v$, donc $v(t) = v_0\,\mathrm{e}^{-t/\tau}$ avec $\tau = \dfrac{mR}{(B\ell)^2} = \dfrac{0{,}20 \times 0{,}10}{0{,}20^2} = 0{,}50\ \text{s}$.
+
+28. $x = \displaystyle\int_0^{+\infty} v_0\,\mathrm{e}^{-t/\tau}\,\mathrm{d}t = v_0\,\tau = 1{,}0\ \text{m}$.
+
+29. $E_J = \displaystyle\int_0^{+\infty} R\,i^2\,\mathrm{d}t = \frac{(B\ell)^2}{R}\,v_0^2\int_0^{+\infty}\mathrm{e}^{-2t/\tau}\,\mathrm{d}t = \frac{m}{\tau}\,v_0^2 \times \frac{\tau}{2} = \frac{1}{2}mv_0^2 = 0{,}40\ \text{J}$. Toute l'énergie cinétique finit en chaleur dans la résistance. Dans le tramway, on remplace la résistance par les supercondensateurs pour en récupérer une partie.
+
+30. Exponentielle décroissante, de tangente à l'origine qui coupe l'axe des temps en $\tau$.
+
+    <SchemaPlaceholder src="/images/physique-chimie/ds/06-vitesse-corrige.svg" alt="Vitesse de la barre : elle décroît exponentiellement de 2 m/s vers 0 ; à t égale 0,5 s, il reste 37 % de la vitesse initiale" caption="Vitesse de la barre." />
+
+    La force est proportionnelle à la vitesse : elle disparaît à basse vitesse. Ce frein ne peut ni arrêter complètement le tramway, ni le tenir à l'arrêt dans une pente.
+
+31. $R\,i = E_0 - B\ell v$ et $m\,\dfrac{\mathrm{d}v}{\mathrm{d}t} = i\,\ell B = \dfrac{B\ell}{R}\left(E_0 - B\ell v\right)$. La barre accélère vers la droite, puis sa vitesse tend vers $v_\ell = \dfrac{E_0}{B\ell} = \dfrac{1{,}0}{0{,}20} = 5{,}0\ \text{m}\cdot\text{s}^{-1}$, avec la même constante de temps : $v(t) = v_\ell\left(1 - \mathrm{e}^{-t/\tau}\right)$. Alors $B\ell v_\ell = E_0$ : le courant s'annule, puisqu'il n'y a aucun frottement à vaincre. C'est un moteur.
+
+</DsSolution>
+
+## Partie VI — Compter et dimensionner (9,5 points)
+
+32. **(4 pts)** À la station, un capteur relève l'intensité du courant de recharge toutes les `dt` secondes. Écrire une fonction Python `charge(I, dt)` qui reçoit la liste `I` des intensités, en ampères, et renvoie la charge transportée, calculée par la méthode des trapèzes. Que renvoie `charge([0, 400, 400, 200, 0], 5)` ? De combien la tension d'un ensemble de $20\ \text{F}$ augmente-t-elle ?
+33. **(5,5 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Le tramway, de masse $40\ \text{t}$, roule à $45\ \text{km}\cdot\text{h}^{-1}$ entre deux arrêts distants de $800\ \text{m}$. Les forces de résistance à l'avancement valent en moyenne $4{,}0\ \text{kN}$. Le moteur transforme en énergie mécanique 85 % de l'énergie prise aux supercondensateurs, et le freinage y renvoie 60 % de l'énergie cinétique. Une rangée de supercondensateurs a une capacité de $10\ \text{F}$ ; sa tension passe de $750\ \text{V}$ à $375\ \text{V}$ au minimum. Combien de rangées faut-il ? Quelle puissance la station doit-elle fournir si l'arrêt dure $20\ \text{s}$ ?
+
+<DsSolution title="Corrigé de la partie VI" points="9,5 pts">
+
+32. On additionne les aires des trapèzes :
+
+    ```python
+    def charge(I, dt):
+        q = 0
+        for k in range(len(I) - 1):
+            q = q + (I[k] + I[k + 1]) / 2 * dt
+        return q
+    ```
+
+    Trapèzes : $1000 + 2000 + 1500 + 500 = 5000$ : elle renvoie `5000.0`, en coulombs. $\Delta U = \frac{q}{C} = \frac{5000}{20} = 250\ \text{V}$.
+
+33. **Énergie mécanique d'un trajet.** $45\ \text{km}\cdot\text{h}^{-1} = 12{,}5\ \text{m}\cdot\text{s}^{-1}$. Énergie cinétique : $\frac{1}{2} \times 40 \times 10^3 \times 12{,}5^2 \approx 3{,}1\ \text{MJ}$. Travail contre les forces de résistance : $4{,}0 \times 10^3 \times 800 = 3{,}2\ \text{MJ}$ (on néglige la distance de freinage). Total : $6{,}3\ \text{MJ}$.
+
+    **Énergie prise aux supercondensateurs avant le freinage** : $\frac{6{,}3}{0{,}85} \approx 7{,}4\ \text{MJ}$.
+
+    **Énergie utilisable d'une rangée** : $\frac{1}{2} \times 10 \times \left(750^2 - 375^2\right) \approx 2{,}1\ \text{MJ}$. Il faut $\frac{7{,}4}{2{,}1} \approx 3{,}5$ : **4 rangées**, et une ou deux de plus pour la climatisation, les pentes et l'usure.
+
+    **Recharge** : le freinage rend $0{,}60 \times 3{,}1 \approx 1{,}9\ \text{MJ}$ ; la station doit fournir $7{,}4 - 1{,}9 \approx 5{,}5\ \text{MJ}$ en $20\ \text{s}$, soit environ $280\ \text{kW}$.
+
+    **Critique** : c'est un peu plus que les $200\ \text{kW}$ de la partie IV. Il faut une bobine plus puissante, deux bobines, ou un arrêt de $28\ \text{s}$.
 
 </DsSolution>
