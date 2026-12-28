@@ -1,59 +1,189 @@
 ---
-title: "Devoir — Réduction et espaces euclidiens"
-duration: "1h30"
-points: 20
+title: "DS n°6 — Déterminants, réduction, matrices orthogonales"
+duration: "3h"
+points: 80
+program: "déterminants, valeurs propres, diagonalisation, puissances de matrices, espaces euclidiens, matrices orthogonales, théorème spectral. Révisions : systèmes différentiels, suites, espaces vectoriels, géométrie, Python."
 ---
 
-## Partie I — Diagonalisation (9 points)
+Le devoir comporte quatre exercices indépendants. $I$ désigne une matrice identité et $\text{Sp}(A)$ l'ensemble des valeurs propres de $A$.
 
-Soit $A = \begin{pmatrix} 3 & -1 & 1 \\ 0 & 2 & 0 \\ 1 & -1 & 3 \end{pmatrix}$.
+## Exercice 1 — Valeurs propres et puissances (20 points)
 
-1. **(2 pts)** Montrer que $\chi_A(\lambda) = (\lambda - 2)^2(\lambda - 4)$.
-2. **(3 pts)** Déterminer les sous-espaces propres. $A$ est-elle diagonalisable ?
-3. **(2 pts)** Donner $P$ et $D$ telles que $A = PDP^{-1}$.
-4. **(2 pts)** Résoudre $X' = AX$.
+1. **(2 pts)** Soit $x \in \mathbb{R}$. Calculer et factoriser le déterminant $\begin{vmatrix} 1 & x & x^2 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{vmatrix}$. Pour quelles valeurs de $x$ les trois lignes forment-elles une base de $\mathbb{R}^3$ ?
 
-<DsSolution title="Corrigé de la partie I" points="9 pts">
+On pose $A = \begin{pmatrix} 3 & 2 & 1 \\ 1 & 2 & -1 \\ 2 & 2 & 2 \end{pmatrix}$.
 
-1. On développe $\det(\lambda I - A)$ suivant la deuxième ligne : $(\lambda - 2)\begin{vmatrix} \lambda - 3 & -1 \\ -1 & \lambda - 3 \end{vmatrix} = (\lambda - 2)\big((\lambda - 3)^2 - 1\big) = (\lambda - 2)(\lambda - 2)(\lambda - 4)$.
+2. **(3 pts)** Montrer que $\det(A - \lambda I) = -(\lambda - 1)(\lambda - 2)(\lambda - 4)$. Vérifier la somme et le produit des valeurs propres.
+3. **(3 pts)** Déterminer une base de chaque sous-espace propre de $A$.
+4. **(1,5 pt)** Justifier que $A$ est diagonalisable. Écrire une matrice diagonale $D$ et une matrice inversible $P$ telles que $A = PDP^{-1}$.
+5. **(3 pts)** Calculer $P^{-1}$, puis $A^n$ pour tout $n \in \mathbb{N}$.
+6. **(2 pts)** Trois suites vérifient $x_0 = 1$, $y_0 = z_0 = 0$ et, pour tout $n$, $x_{n+1} = 3x_n + 2y_n + z_n$, $y_{n+1} = x_n + 2y_n - z_n$ et $z_{n+1} = 2x_n + 2y_n + 2z_n$. Donner leur terme général et un équivalent simple de $x_n$.
+7. **(3 pts)** On pose $B = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$. Montrer que $B$ n'est pas diagonalisable. En écrivant $B = 2I + N$, calculer $B^n$ pour tout $n \ge 1$.
+8. **(2,5 pts)** Pour quelles valeurs du réel $a$ la matrice $\begin{pmatrix} 1 & a & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$ est-elle diagonalisable ?
 
-2. Pour $2$ : $x - y + z = 0$, un plan de base $(1, 1, 0)$ et $(1, 0, -1)$. Pour $4$ : $-x - y + z = 0$ et $-2y = 0$, donc $y = 0$ et $z = x$, vecteur $(1, 0, 1)$. La somme des dimensions vaut $2 + 1 = 3$ : $A$ est diagonalisable.
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-3. $P = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 0 & 0 \\ 0 & -1 & 1 \end{pmatrix}$ et $D = \mathrm{diag}(2, 2, 4)$.
+1. On soustrait la deuxième ligne à la première et à la troisième, puis on développe suivant la première colonne : $-\begin{vmatrix} x - 1 & x^2 - 1 \\ 1 & 3 \end{vmatrix} = -(x - 1)\begin{vmatrix} 1 & x + 1 \\ 1 & 3 \end{vmatrix} = -(x - 1)(2 - x) = (x - 1)(x - 2)$. Les lignes forment une base si et seulement si ce déterminant n'est pas nul : $x \ne 1$ et $x \ne 2$.
 
-4. $X(t) = e^{2t}\left(\alpha\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + \beta\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}\right) + \gamma\,e^{4t}\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ avec $\alpha, \beta, \gamma \in \mathbb{R}$.
+2. $\begin{vmatrix} 3 - \lambda & 2 & 1 \\ 1 & 2 - \lambda & -1 \\ 2 & 2 & 2 - \lambda \end{vmatrix}$. On remplace $L_1$ par $L_1 + L_2$ : $(4 - \lambda,\ 4 - \lambda,\ 0) = (4 - \lambda)(1, 1, 0)$. On remplace ensuite $C_2$ par $C_2 - C_1$ : $(4 - \lambda)\begin{vmatrix} 1 & 0 & 0 \\ 1 & 1 - \lambda & -1 \\ 2 & 0 & 2 - \lambda \end{vmatrix} = (4 - \lambda)(1 - \lambda)(2 - \lambda) = -(\lambda - 1)(\lambda - 2)(\lambda - 4)$.
+
+   Somme : $1 + 2 + 4 = 7 = 3 + 2 + 2 = \text{Tr}(A)$. Produit : $8$. Déterminant de $A$ : $3(4 + 2) - 2(2 + 2) + 1(2 - 4) = 18 - 8 - 2 = 8$.
+
+3. $\lambda = 1$ : $2x + 2y + z = 0$, $x + y - z = 0$, $2x + 2y + z = 0$. On obtient $z = 0$ et $y = -x$ : $E_1 = \text{Vect}(1, -1, 0)$.
+
+   $\lambda = 2$ : $x + 2y + z = 0$, $x - z = 0$, $2x + 2y = 0$. $z = x$ et $y = -x$ : $E_2 = \text{Vect}(1, -1, 1)$.
+
+   $\lambda = 4$ : $-x + 2y + z = 0$, $x - 2y - z = 0$, $2x + 2y - 2z = 0$. $z = x + y$, puis $3y = 0$ : $E_4 = \text{Vect}(1, 0, 1)$.
+
+4. $A$ est de taille $3$ et a trois valeurs propres distinctes : elle est diagonalisable. $D = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix}$ et $P = \begin{pmatrix} 1 & 1 & 1 \\ -1 & -1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$.
+
+5. On résout $a + b + c = x$, $-a - b = y$, $b + c = z$ : $a = x - z$, $c = x + y$ et $b = z - c = -x - y + z$. $P^{-1} = \begin{pmatrix} 1 & 0 & -1 \\ -1 & -1 & 1 \\ 1 & 1 & 0 \end{pmatrix}$.
+
+   $A^n = PD^nP^{-1} = \begin{pmatrix} 1 & 2^n & 4^n \\ -1 & -2^n & 0 \\ 0 & 2^n & 4^n \end{pmatrix}P^{-1} = \begin{pmatrix} 1 - 2^n + 4^n & 4^n - 2^n & 2^n - 1 \\ 2^n - 1 & 2^n & 1 - 2^n \\ 4^n - 2^n & 4^n - 2^n & 2^n \end{pmatrix}$. Vérification pour $n = 1$ : on retrouve $A$.
+
+6. Avec $X_n = \begin{pmatrix} x_n \\ y_n \\ z_n \end{pmatrix}$, $X_{n+1} = AX_n$, donc $X_n = A^nX_0$ : c'est la première colonne de $A^n$. $x_n = 1 - 2^n + 4^n$, $y_n = 2^n - 1$, $z_n = 4^n - 2^n$. $x_n \sim 4^n$.
+
+7. $\det(B - \lambda I) = (3 - \lambda)(1 - \lambda) + 1 = (\lambda - 2)^2$ : $2$ est la seule valeur propre. Si $B$ était diagonalisable, on aurait $B = P(2I)P^{-1} = 2I$, ce qui est faux.
+
+   $N = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$ et $N^2 = 0$. $2I$ et $N$ commutent : $B^n = 2^nI + n\,2^{n-1}N = 2^{n-1}\begin{pmatrix} n + 2 & n \\ -n & 2 - n \end{pmatrix}$.
+
+8. La matrice est triangulaire : ses valeurs propres sont $1$ (double) et $2$ (simple). Elle est diagonalisable si et seulement si $\dim E_1 = 2$. $E_1$ : $a y = 0$ et $z = 0$. Si $a = 0$, $E_1$ est le plan $z = 0$, de dimension $2$. Si $a \ne 0$, $y = z = 0$ et $\dim E_1 = 1$. Seule valeur : $a = 0$.
 
 </DsSolution>
 
-## Partie II — Matrice orthogonale (6 points)
+## Exercice 2 — Deux masses et trois ressorts (20 points)
 
-Soit $R = \frac{1}{3}\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$.
+Deux masses identiques glissent sans frottement entre deux murs, reliées par trois ressorts identiques. On note $x_1(t)$ et $x_2(t)$ leurs écarts à leur position d'équilibre. Dans un système d'unités adapté, $x_1'' = -2x_1 + x_2$ et $x_2'' = x_1 - 2x_2$.
 
-1. **(2 pts)** Montrer que $R$ est orthogonale. En déduire $R^{-1}$.
-2. **(2 pts)** Calculer $\det R$.
-3. **(2 pts)** Trouver les vecteurs invariants par $R$.
+<SchemaPlaceholder src="/images/mathematiques/ds/06-masses.svg" alt="Deux masses 1 et 2 alignées entre deux murs ; trois ressorts : du mur de gauche à la masse 1, de la masse 1 à la masse 2, de la masse 2 au mur de droite ; x1 et x2 sont comptés vers la droite" caption="Figure 1 — Les deux masses et les trois ressorts." />
 
-<DsSolution title="Corrigé de la partie II" points="6 pts">
+9. **(1,5 pt)** Écrire ces équations sous la forme $X'' = -KX$, avec $X = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$. Sans calcul, pourquoi la matrice $K$ est-elle diagonalisable ?
+10. **(3 pts)** Déterminer les valeurs propres de $K$ et une base orthonormée de vecteurs propres.
+11. **(2,5 pts)** On note $P$ la matrice orthogonale obtenue et on pose $Y = P^\top X$. Montrer que $Y$ vérifie deux équations différentielles indépendantes et les résoudre.
+12. **(3 pts)** À $t = 0$, $x_1 = 1$, $x_2 = 0$ et les vitesses sont nulles. Montrer que $x_1(t) = \dfrac{\cos t + \cos(\sqrt{3}\,t)}{2}$ et déterminer $x_2(t)$.
+13. **(2 pts)** Comment faut-il écarter les deux masses, sans vitesse, pour que chacune oscille de façon purement sinusoïdale ? Décrire les deux mouvements possibles.
+14. **(2,5 pts)** On pose $E(t) = \dfrac{1}{2}X'^\top X' + \dfrac{1}{2}X^\top KX$. Montrer que $E$ est constante au cours du temps. Que représente cette quantité ?
+15. **(3 pts)** Résoudre le système $\begin{cases} x' = 4x - 2y \\ y' = x + y \end{cases}$ avec $x(0) = 1$ et $y(0) = 0$.
+16. **(2,5 pts)** Soit $m$ un réel. Pour quelles valeurs de $m$ toutes les solutions du système $\begin{cases} x' = -x + my \\ y' = mx - y \end{cases}$ tendent-elles vers $0$ quand $t$ tend vers $+\infty$ ?
 
-1. Chaque colonne a pour norme $\frac{1}{3}\sqrt{4+4+1} = 1$. Produits scalaires des colonnes, au facteur $\frac{1}{9}$ près : $-2 + 4 - 2 = 0$, $4 - 2 - 2 = 0$ et $-2 - 2 + 4 = 0$. Donc ${}^tRR = I$ et $R^{-1} = {}^tR$.
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-2. $\det R = \frac{1}{27}\big(2(4+2) + 1(4-1) + 2(4+2)\big) = \frac{12 + 3 + 12}{27} = 1$. C'est une rotation.
+9. $K = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$. Elle est symétrique réelle : d'après le théorème spectral, elle est diagonalisable dans une base orthonormée.
 
-3. $RX = X$ : $-x - y + 2z = 0$, $2x - y - z = 0$ et $-x + 2y - z = 0$. On trouve $x = y = z$. Les vecteurs invariants sont ceux de la droite dirigée par $(1, 1, 1)$, l'axe de la rotation.
+10. $\det(K - \lambda I) = (2 - \lambda)^2 - 1 = (\lambda - 1)(\lambda - 3)$. $\lambda = 1$ : $x_1 = x_2$, vecteur $\frac{1}{\sqrt{2}}(1, 1)$. $\lambda = 3$ : $x_2 = -x_1$, vecteur $\frac{1}{\sqrt{2}}(1, -1)$. Ces deux vecteurs sont orthogonaux et de norme $1$.
+
+11. $P = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ et $K = PDP^\top$ avec $D = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$. $P$ est constante : $Y'' = P^\top X'' = -P^\top PDP^\top X = -DY$, car $P^\top P = I$. Donc $y_1'' = -y_1$ et $y_2'' = -3y_2$ : $y_1 = a\cos t + b\sin t$ et $y_2 = c\cos(\sqrt{3}\,t) + d\sin(\sqrt{3}\,t)$.
+
+12. $Y(0) = P^\top X(0) = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ et $Y'(0) = 0$ : $y_1 = \dfrac{\cos t}{\sqrt{2}}$ et $y_2 = \dfrac{\cos(\sqrt{3}\,t)}{\sqrt{2}}$. $X = PY$ : $x_1 = \dfrac{y_1 + y_2}{\sqrt{2}} = \dfrac{\cos t + \cos(\sqrt{3}\,t)}{2}$ et $x_2 = \dfrac{y_1 - y_2}{\sqrt{2}} = \dfrac{\cos t - \cos(\sqrt{3}\,t)}{2}$.
+
+13. Sans vitesse au départ, $y_1 = \alpha\cos t$ et $y_2 = \beta\cos(\sqrt{3}\,t)$ : $x_1$ et $x_2$ sont proportionnels à $\alpha\cos t \pm \beta\cos(\sqrt{3}\,t)$. Ces fonctions ne sont sinusoïdales que si $\alpha = 0$ ou $\beta = 0$, c'est-à-dire si $X(0)$ est un vecteur propre de $K$. Premier cas, même écart dans le même sens : $x_1 = x_2$, les masses oscillent ensemble à la pulsation $1$ et le ressort du milieu garde sa longueur. Second cas, écarts opposés : $x_2 = -x_1$, elles oscillent en sens contraires à la pulsation $\sqrt{3}$.
+
+14. $E = \frac{1}{2}\left(x_1'^2 + x_2'^2\right) + \frac{1}{2}X^\top KX$. $K$ est constante et symétrique : la dérivée de $X^\top KX$ est $X'^\top KX + X^\top KX' = 2X'^\top KX$, car un nombre est égal à sa transposée. Donc $E' = X'^\top X'' + X'^\top KX = X'^\top(X'' + KX) = 0$. $E$ est constante : c'est l'énergie mécanique (cinétique plus élastique), conservée sans frottement.
+
+15. $M = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$ : $\det(M - \lambda I) = \lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$. $E_2 = \text{Vect}(1, 1)$ et $E_3 = \text{Vect}(2, 1)$. $\begin{pmatrix} x \\ y \end{pmatrix} = a\,e^{2t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + b\,e^{3t}\begin{pmatrix} 2 \\ 1 \end{pmatrix}$, avec $a + 2b = 1$ et $a + b = 0$ : $b = 1$ et $a = -1$. $x(t) = 2e^{3t} - e^{2t}$ et $y(t) = e^{3t} - e^{2t}$.
+
+16. La matrice $\begin{pmatrix} -1 & m \\ m & -1 \end{pmatrix}$ est symétrique, donc diagonalisable ; ses valeurs propres vérifient $(-1 - \lambda)^2 = m^2$ : $-1 + m$ et $-1 - m$. Les solutions sont des combinaisons de $e^{(-1 + m)t}$ et de $e^{(-1 - m)t}$, multipliés par des vecteurs propres. Elles tendent toutes vers $0$ si et seulement si $-1 + m < 0$ et $-1 - m < 0$, soit $-1 < m < 1$.
 
 </DsSolution>
 
-## Partie III — Distance à un plan (5 points)
+## Exercice 3 — Des vélos en libre-service (20 points)
 
-Dans $\mathbb{R}^3$ euclidien, soit $F = \mathrm{Vect}(u, v)$ avec $u = (1, 1, 0)$ et $v = (1, 0, 1)$.
+Une ville met $500$ vélos en libre-service dans deux zones. Chaque jour, $20\,\%$ des vélos de la zone A finissent dans la zone B, et $30\,\%$ des vélos de la zone B finissent dans la zone A. On note $a_n$ et $b_n$ les nombres de vélos dans chaque zone après $n$ jours (on ne s'occupe pas des arrondis).
 
-1. **(3 pts)** On pose $e_1 = \dfrac{u}{\|u\|}$ et $v' = v - \langle v, e_1\rangle\,e_1$. Montrer que $v'$ est orthogonal à $e_1$, le calculer, puis en déduire une base orthonormale de $F$.
-2. **(2 pts)** Calculer la distance de $x = (1, 1, 1)$ à $F$.
+<SchemaPlaceholder src="/images/mathematiques/ds/06-velos.svg" alt="Deux zones A et B : 20 pour cent des vélos de A passent en B, 30 pour cent de ceux de B passent en A ; 80 pour cent restent en A et 70 pour cent restent en B" caption="Figure 2 — Déplacements des vélos en une journée." />
 
-<DsSolution title="Corrigé de la partie III" points="5 pts">
+17. **(1,5 pt)** Écrire la matrice $M$ telle que $\begin{pmatrix} a_{n+1} \\ b_{n+1} \end{pmatrix} = M\begin{pmatrix} a_n \\ b_n \end{pmatrix}$.
+18. **(2,5 pts)** Montrer que les valeurs propres de $M$ sont $1$ et $\frac{1}{2}$. Déterminer un vecteur propre pour chacune.
+19. **(3 pts)** Au départ, tous les vélos sont en zone A. En décomposant le vecteur de départ sur les vecteurs propres, montrer que $a_n = 300 + \dfrac{200}{2^n}$ et déterminer $b_n$.
+20. **(1,5 pt)** Montrer que la répartition tend vers la même limite quelle que soit la répartition de départ des $500$ vélos.
+21. **(1,5 pt)** Avec le départ de la question 19, au bout de combien de jours est-on à moins d'un vélo de la répartition limite ?
+22. **(3 pts)** On remplace $20\,\%$ et $30\,\%$ par deux proportions $p$ et $q$, avec $0 < p < 1$ et $0 < q < 1$. Déterminer les valeurs propres de la nouvelle matrice et la répartition limite.
+23. **(2,5 pts)** Avec trois zones, la matrice devient $T = \begin{pmatrix} 0{,}5 & 0{,}2 & 0{,}1 \\ 0{,}3 & 0{,}6 & 0{,}1 \\ 0{,}2 & 0{,}2 & 0{,}8 \end{pmatrix}$. Déterminer la répartition de $700$ vélos qui ne change pas d'un jour à l'autre.
+24. **(4,5 pts)** Écrire une fonction Python `etape(M, X)` qui renvoie le produit d'une matrice `M` (liste de lignes) par une colonne `X` (liste de nombres). Écrire ensuite les instructions qui partent de `X = [700, 0, 0]` et qui répètent cette étape avec la matrice $T$ jusqu'à ce qu'aucun nombre ne change de plus de `0.01`, puis qui affichent `X` et le nombre de jours.
 
-1. $\langle v', e_1\rangle = \langle v, e_1\rangle - \langle v, e_1\rangle\,\|e_1\|^2 = 0$, car $\|e_1\| = 1$. $e_1 = \frac{1}{\sqrt{2}}(1, 1, 0)$. $\langle v, e_1\rangle = \frac{1}{\sqrt{2}}$, donc $v' = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \frac{1}{2}(1, -1, 2)$, de norme $\frac{\sqrt{6}}{2}$. Donc $e_2 = \frac{1}{\sqrt{6}}(1, -1, 2)$.
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
 
-2. Un vecteur normal à $F$ est $n = u \wedge v = (1, -1, -1)$. La distance vaut $\frac{|\langle x, n\rangle|}{\|n\|} = \frac{|1 - 1 - 1|}{\sqrt{3}} = \frac{\sqrt{3}}{3}$.
+17. $a_{n+1} = 0{,}8\,a_n + 0{,}3\,b_n$ et $b_{n+1} = 0{,}2\,a_n + 0{,}7\,b_n$ : $M = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix}$.
+
+18. $\det(M - \lambda I) = (0{,}8 - \lambda)(0{,}7 - \lambda) - 0{,}06 = \lambda^2 - 1{,}5\lambda + 0{,}5 = (\lambda - 1)(\lambda - 0{,}5)$. $\lambda = 1$ : $-0{,}2x + 0{,}3y = 0$, vecteur $(3, 2)$. $\lambda = \frac{1}{2}$ : $0{,}3x + 0{,}3y = 0$, vecteur $(1, -1)$.
+
+19. $(500, 0) = \alpha(3, 2) + \beta(1, -1)$ : $3\alpha + \beta = 500$ et $2\alpha - \beta = 0$, donc $\alpha = 100$ et $\beta = 200$. $\begin{pmatrix} a_n \\ b_n \end{pmatrix} = M^n\begin{pmatrix} 500 \\ 0 \end{pmatrix} = 100\begin{pmatrix} 3 \\ 2 \end{pmatrix} + \dfrac{200}{2^n}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$. $a_n = 300 + \dfrac{200}{2^n}$ et $b_n = 200 - \dfrac{200}{2^n}$.
+
+20. Avec un départ quelconque $(a_0, b_0) = \alpha(3, 2) + \beta(1, -1)$, la somme des coordonnées donne $5\alpha = a_0 + b_0 = 500$, donc $\alpha = 100$ dans tous les cas. Le second terme, $\dfrac{\beta}{2^n}(1, -1)$, tend vers $0$ : la limite est toujours $(300, 200)$.
+
+21. $\dfrac{200}{2^n} < 1 \iff 2^n > 200$. $2^7 = 128$ et $2^8 = 256$ : au bout de $8$ jours.
+
+22. $\begin{pmatrix} 1 - p & q \\ p & 1 - q \end{pmatrix}$ : $\det(M - \lambda I) = \lambda^2 - (2 - p - q)\lambda + (1 - p)(1 - q) - pq = \lambda^2 - (2 - p - q)\lambda + 1 - p - q = (\lambda - 1)\big(\lambda - (1 - p - q)\big)$. Valeurs propres : $1$ et $1 - p - q$. Comme $0 < p + q < 2$, $|1 - p - q| < 1$ : sa puissance $n$ tend vers $0$. La limite est le vecteur propre pour $1$ dont la somme vaut $500$ : $-px + qy = 0$, soit $\left(\dfrac{500\,q}{p + q}, \dfrac{500\,p}{p + q}\right)$. Avec $p = 0{,}2$ et $q = 0{,}3$, on retrouve $300$ et $200$.
+
+23. On cherche $TX = X$ : $-0{,}5a + 0{,}2b + 0{,}1c = 0$ et $0{,}3a - 0{,}4b + 0{,}1c = 0$. On soustrait : $-0{,}8a + 0{,}6b = 0$, donc $b = \frac{4}{3}a$. Puis $c = 5a - 2b = \frac{7}{3}a$. La troisième équation est vérifiée, car la somme des trois est nulle. $a + b + c = \frac{14}{3}a = 700$ : $a = 150$, $b = 200$, $c = 350$.
+
+24. Une seule grandeur qui change trop suffit pour continuer :
+
+    ```python
+    def etape(M, X):
+        Y = []
+        for i in range(len(M)):
+            s = 0
+            for j in range(len(X)):
+                s = s + M[i][j] * X[j]
+            Y.append(s)
+        return Y
+
+    T = [[0.5, 0.2, 0.1], [0.3, 0.6, 0.1], [0.2, 0.2, 0.8]]
+    X = [700, 0, 0]
+    jours = 0
+    fini = False
+    while not fini:
+        Y = etape(T, X)
+        jours = jours + 1
+        fini = True
+        for i in range(len(X)):
+            if abs(Y[i] - X[i]) > 0.01:
+                fini = False
+        X = Y
+    print(X, jours)
+    ```
+
+    Le programme affiche des valeurs très proches de $150$, $200$ et $350$.
+
+</DsSolution>
+
+## Exercice 4 — Rotation, ellipse et matrices orthogonales (20 points)
+
+On pose $R = \dfrac{1}{3}\begin{pmatrix} 2 & -1 & 2 \\ 2 & 2 & -1 \\ -1 & 2 & 2 \end{pmatrix}$.
+
+25. **(3 pts)** Montrer que $R$ est une matrice orthogonale et que $\det R = 1$.
+26. **(2,5 pts)** Déterminer les vecteurs $X$ de $\mathbb{R}^3$ tels que $RX = X$.
+27. **(3 pts)** On admet que $R$ est la matrice d'une rotation de l'espace, et que, dans une base orthonormée dont le premier vecteur dirige l'axe, une rotation d'angle $\theta$ a pour matrice $\begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}$. Avec la trace, déterminer $|\theta|$. Que vaut $R^6$ ?
+
+Dans le plan, on considère la courbe $\mathcal{C}$ d'équation $5x^2 + 4xy + 2y^2 = 6$. On pose $S = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ et $X = \begin{pmatrix} x \\ y \end{pmatrix}$.
+
+28. **(1 pt)** Vérifier que l'équation de $\mathcal{C}$ s'écrit $X^\top SX = 6$.
+29. **(3 pts)** Déterminer les valeurs propres de $S$ et une base orthonormée $(\vec{v}_1, \vec{v}_2)$ de vecteurs propres.
+30. **(3 pts)** On note $(x', y')$ les coordonnées d'un point dans le repère $(O, \vec{v}_1, \vec{v}_2)$. Écrire l'équation de $\mathcal{C}$ dans ce repère. Reconnaître la courbe et la tracer.
+31. **(2 pts)** Quelles sont la plus petite et la plus grande valeur de $5x^2 + 4xy + 2y^2$ quand le point $(x, y)$ parcourt le cercle de centre $O$ et de rayon $1$ ?
+32. **(2,5 pts)** Soit $M$ une matrice carrée réelle telle que $M^\top = -M$. Montrer que $X^\top MX = 0$ pour toute colonne $X$. En déduire que la matrice $I + M$ est inversible.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+25. Les colonnes de $R$ : $\frac{1}{3}(2, 2, -1)$, $\frac{1}{3}(-1, 2, 2)$ et $\frac{1}{3}(2, -1, 2)$. Normes : $\frac{1}{9}(4 + 4 + 1) = 1$ pour chacune. Produits scalaires : $\frac{1}{9}(-2 + 4 - 2) = 0$, $\frac{1}{9}(4 - 2 - 2) = 0$ et $\frac{1}{9}(-2 - 2 + 4) = 0$. Elles forment une base orthonormée : $R$ est orthogonale. $\det R = \dfrac{1}{27}\big(2(4 + 2) + 1(4 - 1) + 2(4 + 2)\big) = \dfrac{12 + 3 + 12}{27} = 1$.
+
+26. $3RX = 3X$ : $-x - y + 2z = 0$ ; $2x - y - z = 0$ ; $-x + 2y - z = 0$. On soustrait les deux premières : $-3x + 3z = 0$, donc $z = x$, puis $y = x$. Les solutions sont les vecteurs de $\text{Vect}(1, 1, 1)$ : c'est l'axe de la rotation.
+
+27. Deux matrices semblables ont la même trace : $\text{Tr}(R) = \dfrac{6}{3} = 2 = 1 + 2\cos\theta$, donc $\cos\theta = \dfrac{1}{2}$ et $|\theta| = \dfrac{\pi}{3}$. $R^6$ est la rotation d'angle $6\theta = \pm 2\pi$ : $R^6 = I$.
+
+28. $SX = \begin{pmatrix} 5x + 2y \\ 2x + 2y \end{pmatrix}$ et $X^\top SX = x(5x + 2y) + y(2x + 2y) = 5x^2 + 4xy + 2y^2$.
+
+29. $\det(S - \lambda I) = \lambda^2 - 7\lambda + 6 = (\lambda - 1)(\lambda - 6)$. $\lambda = 6$ : $-x + 2y = 0$, $\vec{v}_1 = \frac{1}{\sqrt{5}}(2, 1)$. $\lambda = 1$ : $2x + y = 0$, $\vec{v}_2 = \frac{1}{\sqrt{5}}(-1, 2)$. Ils sont orthogonaux et de norme $1$.
+
+30. Avec $P$ la matrice orthogonale de colonnes $\vec{v}_1$ et $\vec{v}_2$ : $X = PX'$ et $X^\top SX = X'^\top P^\top SPX' = 6x'^2 + y'^2$. L'équation devient $6x'^2 + y'^2 = 6$, soit $x'^2 + \dfrac{y'^2}{6} = 1$. C'est une ellipse de centre $O$, de demi-axes $1$ suivant $\vec{v}_1$ et $\sqrt{6} \approx 2{,}4$ suivant $\vec{v}_2$.
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/06-ellipse-corrige.svg" alt="Ellipse centrée à l'origine, inclinée : petit axe de demi-longueur 1 suivant v1, grand axe de demi-longueur 2,4 environ suivant v2" caption="La courbe et ses axes." />
+
+31. Une matrice orthogonale conserve la norme : $x'^2 + y'^2 = x^2 + y^2 = 1$. La quantité vaut $6x'^2 + y'^2 = 1 + 5x'^2$ avec $0 \le x'^2 \le 1$ : elle est comprise entre $1$ (atteint en $\pm\vec{v}_2$) et $6$ (atteint en $\pm\vec{v}_1$).
+
+32. $X^\top MX$ est un nombre, donc égal à sa transposée : $X^\top MX = (X^\top MX)^\top = X^\top M^\top X = -X^\top MX$. Il est nul.
+
+    Soit $X$ tel que $(I + M)X = 0$. On multiplie à gauche par $X^\top$ : $X^\top X + X^\top MX = 0$, donc $\|X\|^2 = 0$ et $X = 0$. Le noyau de $I + M$ est réduit à $\{0\}$ : cette matrice carrée est inversible.
 
 </DsSolution>
