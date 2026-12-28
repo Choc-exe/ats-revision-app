@@ -1,51 +1,176 @@
 ---
-title: "Devoir — Fonctions de plusieurs variables"
-duration: "1h"
-points: 20
+title: "DS n°11 — Fonctions de plusieurs variables"
+duration: "3h"
+points: 80
+program: "dérivées partielles, gradient, règle de la chaîne, coordonnées polaires, extremums. Révisions : systèmes, équations aux dérivées partielles simples, développements limités, incertitudes, Python."
 ---
 
-## Partie I — Température d'une plaque (10 points)
+Le devoir comporte quatre exercices indépendants. Sauf indication contraire, les fonctions sont de classe $\mathcal{C}^2$.
 
-La température d'une plaque est $T(x, y) = 40 - x^2 - 2y^2 + 2x + 4y$ (en °C, $x$ et $y$ en dm).
+## Exercice 1 — Points critiques et extremums (20 points)
 
-1. **(2 pts)** Calculer le gradient de $T$.
-2. **(3 pts)** Trouver le point le plus chaud et sa température. Justifier avec les dérivées secondes.
-3. **(2 pts)** Au point $O(0, 0)$, dans quelle direction la température augmente-t-elle le plus vite ?
-4. **(3 pts)** Une fourmi se déplace suivant $x(t) = t$, $y(t) = 1 - t$. Calculer $\frac{\mathrm{d}T}{\mathrm{d}t}$ avec la règle de la chaîne. À quel instant ressent-elle la température maximale ?
+On pose $f(x, y) = x^4 + y^4 - 4xy$ pour $(x, y) \in \mathbb{R}^2$.
 
-<DsSolution title="Corrigé de la partie I" points="10 pts">
+1. **(3 pts)** Calculer les dérivées partielles premières de $f$ et déterminer ses points critiques.
+2. **(3,5 pts)** Déterminer la nature de chaque point critique.
+3. **(3 pts)** Montrer que $f(x, y) + 2 = (x^2 - y^2)^2 + 2(xy - 1)^2$. Que peut-on en déduire pour les minimums trouvés ? $f$ a-t-elle un maximum sur $\mathbb{R}^2$ ?
+4. **(2,5 pts)** Déterminer une équation du plan tangent à la surface $z = f(x, y)$ au point d'abscisse $2$ et d'ordonnée $1$. En déduire une valeur approchée de $f(2{,}01\,;\,0{,}98)$.
+5. **(5 pts)** On pose $g(x, y) = (x^2 + y^2)\,e^{-x}$. Déterminer ses points critiques et leur nature. $g$ a-t-elle un minimum global ?
+6. **(3 pts)** On pose $h(x, y) = e^x\cos y$. Écrire son développement limité à l'ordre $2$ en $(0, 0)$ et en déduire une valeur approchée de $h(0{,}1\,;\,0{,}2)$.
 
-1. $\overrightarrow{\text{grad}}\,T = (2 - 2x,\ 4 - 4y)$.
-2. Le gradient est nul en $(1, 1)$. $r = -2$, $s = 0$, $t = -4$ : $rt - s^2 = 8 > 0$ et $r < 0$, c'est un maximum. $T(1, 1) = 40 - 1 - 2 + 2 + 4 = 43$ °C. Il est global, car $T = 43 - (x-1)^2 - 2(y-1)^2$.
-3. Dans la direction du gradient en $O$ : $(2, 4)$, c'est-à-dire $(1, 2)$.
-4. $\frac{\mathrm{d}T}{\mathrm{d}t} = (2 - 2t) \times 1 + (4 - 4(1 - t)) \times (-1) = 2 - 2t - 4t = 2 - 6t$. Elle s'annule en $t = \frac{1}{3}$ en passant du positif au négatif : c'est l'instant du maximum.
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. $\dfrac{\partial f}{\partial x} = 4x^3 - 4y$ et $\dfrac{\partial f}{\partial y} = 4y^3 - 4x$. Points critiques : $y = x^3$ et $x = y^3$, donc $x = x^9$, soit $x(x^8 - 1) = 0$ : $x \in \{0, 1, -1\}$. Trois points : $(0, 0)$, $(1, 1)$ et $(-1, -1)$.
+
+2. $r = 12x^2$, $s = -4$, $t = 12y^2$. En $(0, 0)$ : $rt - s^2 = -16 < 0$, c'est un point col. En $(1, 1)$ et en $(-1, -1)$ : $rt - s^2 = 144 - 16 = 128 > 0$ et $r = 12 > 0$ : ce sont deux minimums locaux, où $f$ vaut $1 + 1 - 4 = -2$.
+
+3. $(x^2 - y^2)^2 + 2(xy - 1)^2 = x^4 - 2x^2y^2 + y^4 + 2x^2y^2 - 4xy + 2 = f(x, y) + 2$. C'est une somme de carrés, donc $f(x, y) \ge -2$ partout : $-2$ est le minimum **global** de $f$, atteint en $(1, 1)$ et en $(-1, -1)$. $f(x, 0) = x^4$ tend vers $+\infty$ : il n'y a pas de maximum.
+
+4. $f(2, 1) = 16 + 1 - 8 = 9$ ; $\dfrac{\partial f}{\partial x}(2, 1) = 32 - 4 = 28$ ; $\dfrac{\partial f}{\partial y}(2, 1) = 4 - 8 = -4$. Plan tangent : $z = 9 + 28(x - 2) - 4(y - 1)$. $f(2{,}01\,;\,0{,}98) \approx 9 + 28 \times 0{,}01 - 4 \times (-0{,}02) = 9{,}36$.
+
+5. $\dfrac{\partial g}{\partial x} = (2x - x^2 - y^2)\,e^{-x}$ et $\dfrac{\partial g}{\partial y} = 2y\,e^{-x}$. La seconde s'annule pour $y = 0$, puis $2x - x^2 = 0$ : points critiques $(0, 0)$ et $(2, 0)$.
+
+   $r = \big(2 - 2x - (2x - x^2 - y^2)\big)e^{-x} = (x^2 + y^2 - 4x + 2)\,e^{-x}$, $s = -2y\,e^{-x}$ et $t = 2e^{-x}$.
+
+   En $(0, 0)$ : $r = 2$, $s = 0$, $t = 2$, $rt - s^2 = 4 > 0$ et $r > 0$ : minimum local. En $(2, 0)$ : $r = -2e^{-2}$, $s = 0$, $t = 2e^{-2}$, $rt - s^2 < 0$ : point col.
+
+   $g(x, y) \ge 0 = g(0, 0)$ pour tout $(x, y)$ : le minimum en $(0, 0)$ est global.
+
+6. En $(0, 0)$ : $h = 1$ ; $\dfrac{\partial h}{\partial x} = e^x\cos y = 1$ ; $\dfrac{\partial h}{\partial y} = -e^x\sin y = 0$ ; $r = 1$, $s = 0$, $t = -1$. $h(x, y) = 1 + x + \dfrac{x^2 - y^2}{2} + o(x^2 + y^2)$. $h(0{,}1\,;\,0{,}2) \approx 1 + 0{,}1 + \dfrac{0{,}01 - 0{,}04}{2} = 1{,}085$. (La valeur exacte arrondie est $1{,}083$.)
 
 </DsSolution>
 
-## Partie II — Équation aux dérivées partielles (5 points)
+## Exercice 2 — Changer de variables (20 points)
 
-On cherche les fonctions $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ telles que $\dfrac{\partial f}{\partial x} - \dfrac{\partial f}{\partial y} = 0$. On pose $u = x + y$, $v = x - y$ et $f(x, y) = g(u, v)$.
+7. **(2,5 pts)** La température en un point d'une plaque vaut $T(x, y) = \dfrac{100}{1 + x^2 + 2y^2}$. Un robot suit la trajectoire $x(t) = t$, $y(t) = t^2$. Avec la règle de la chaîne, calculer la dérivée par rapport au temps de la température qu'il mesure, à l'instant $t = 1$.
+8. **(4 pts)** On cherche les fonctions $f$, définies sur $\mathbb{R}^2$, telles que $\dfrac{\partial f}{\partial x} - 2\dfrac{\partial f}{\partial y} = 0$. On pose $u = x$, $v = 2x + y$ et $f(x, y) = g(u, v)$. Exprimer les dérivées partielles de $f$ en fonction de celles de $g$, puis résoudre l'équation.
+9. **(3 pts)** Avec le même changement de variables, résoudre $\dfrac{\partial f}{\partial x} - 2\dfrac{\partial f}{\partial y} = y$.
+10. **(4 pts)** Sur le demi-plan $x > 0$, on pose $x = r\cos\theta$, $y = r\sin\theta$ et $f(x, y) = g(r, \theta)$. Montrer que $x\dfrac{\partial f}{\partial x} + y\dfrac{\partial f}{\partial y} = r\dfrac{\partial g}{\partial r}$. En déduire les solutions de $x\dfrac{\partial f}{\partial x} + y\dfrac{\partial f}{\partial y} = \sqrt{x^2 + y^2}$.
+11. **(4,5 pts)** Une onde $s(x, t)$ vérifie $\dfrac{\partial^2 s}{\partial x^2} = \dfrac{1}{c^2}\dfrac{\partial^2 s}{\partial t^2}$, où $c > 0$. On pose $u = x - ct$, $v = x + ct$ et $s(x, t) = g(u, v)$. Montrer que $\dfrac{\partial^2 g}{\partial u\,\partial v} = 0$. En déduire la forme générale de $s(x, t)$ et l'interpréter.
+12. **(2 pts)** Vérifier que $k(x, y) = \ln(x^2 + y^2)$ est solution de $\dfrac{\partial^2 k}{\partial x^2} + \dfrac{\partial^2 k}{\partial y^2} = 0$ pour $(x, y) \ne (0, 0)$.
 
-1. **(3 pts)** Exprimer $\frac{\partial f}{\partial x}$ et $\frac{\partial f}{\partial y}$ avec les dérivées partielles de $g$.
-2. **(2 pts)** En déduire toutes les solutions, puis celle qui vérifie $f(x, 0) = x^2$.
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-<DsSolution title="Corrigé de la partie II" points="5 pts">
+7. $\dfrac{\partial T}{\partial x} = \dfrac{-200x}{(1 + x^2 + 2y^2)^2}$ et $\dfrac{\partial T}{\partial y} = \dfrac{-400y}{(1 + x^2 + 2y^2)^2}$. À $t = 1$, le robot est en $(1, 1)$ et le dénominateur vaut $16$ : $-12{,}5$ et $-25$. $x'(1) = 1$ et $y'(1) = 2$ : $\dfrac{\mathrm{d}T}{\mathrm{d}t} = -12{,}5 \times 1 - 25 \times 2 = -62{,}5$. La température mesurée baisse.
 
-1. $\frac{\partial f}{\partial x} = \frac{\partial g}{\partial u} + \frac{\partial g}{\partial v}$ et $\frac{\partial f}{\partial y} = \frac{\partial g}{\partial u} - \frac{\partial g}{\partial v}$.
-2. L'équation devient $2\frac{\partial g}{\partial v} = 0$ : $g$ ne dépend que de $u$, donc $f(x, y) = \varphi(x + y)$ avec $\varphi$ de classe $\mathcal{C}^1$. $f(x, 0) = \varphi(x) = x^2$, donc $f(x, y) = (x + y)^2$.
+8. $\dfrac{\partial f}{\partial x} = \dfrac{\partial g}{\partial u} \times 1 + \dfrac{\partial g}{\partial v} \times 2$ et $\dfrac{\partial f}{\partial y} = \dfrac{\partial g}{\partial v}$. L'équation devient $\dfrac{\partial g}{\partial u} + 2\dfrac{\partial g}{\partial v} - 2\dfrac{\partial g}{\partial v} = \dfrac{\partial g}{\partial u} = 0$ : $g$ ne dépend que de $v$. Solutions : $f(x, y) = \varphi(2x + y)$, où $\varphi$ est une fonction de classe $\mathcal{C}^2$ quelconque sur $\mathbb{R}$.
+
+9. $y = v - 2u$ : $\dfrac{\partial g}{\partial u} = v - 2u$. On intègre par rapport à $u$, à $v$ fixé : $g(u, v) = uv - u^2 + \varphi(v)$. $f(x, y) = x(2x + y) - x^2 + \varphi(2x + y) = x^2 + xy + \varphi(2x + y)$.
+
+10. $\dfrac{\partial g}{\partial r} = \dfrac{\partial f}{\partial x}\cos\theta + \dfrac{\partial f}{\partial y}\sin\theta$. On multiplie par $r$ : $r\dfrac{\partial g}{\partial r} = x\dfrac{\partial f}{\partial x} + y\dfrac{\partial f}{\partial y}$.
+
+    L'équation devient $r\dfrac{\partial g}{\partial r} = r$, soit $\dfrac{\partial g}{\partial r} = 1$ (car $r > 0$) : $g(r, \theta) = r + \varphi(\theta)$. Comme $x > 0$, $\theta = \arctan\dfrac{y}{x}$ : $f(x, y) = \sqrt{x^2 + y^2} + \varphi\left(\arctan\dfrac{y}{x}\right)$, c'est-à-dire $\sqrt{x^2 + y^2} + \psi\left(\dfrac{y}{x}\right)$ avec $\psi$ quelconque.
+
+11. $\dfrac{\partial s}{\partial x} = \dfrac{\partial g}{\partial u} + \dfrac{\partial g}{\partial v}$, puis $\dfrac{\partial^2 s}{\partial x^2} = \dfrac{\partial^2 g}{\partial u^2} + 2\dfrac{\partial^2 g}{\partial u\,\partial v} + \dfrac{\partial^2 g}{\partial v^2}$ (théorème de Schwarz). $\dfrac{\partial s}{\partial t} = c\left(-\dfrac{\partial g}{\partial u} + \dfrac{\partial g}{\partial v}\right)$, puis $\dfrac{\partial^2 s}{\partial t^2} = c^2\left(\dfrac{\partial^2 g}{\partial u^2} - 2\dfrac{\partial^2 g}{\partial u\,\partial v} + \dfrac{\partial^2 g}{\partial v^2}\right)$. En reportant dans l'équation : $4\dfrac{\partial^2 g}{\partial u\,\partial v} = 0$.
+
+    Donc $\dfrac{\partial g}{\partial v}$ ne dépend pas de $u$ : $\dfrac{\partial g}{\partial v} = \beta(v)$, puis $g(u, v) = F(u) + G(v)$, où $G$ est une primitive de $\beta$. $s(x, t) = F(x - ct) + G(x + ct)$ : la somme d'une onde qui avance vers les $x$ croissants à la vitesse $c$ et d'une onde qui avance dans l'autre sens.
+
+12. $\dfrac{\partial k}{\partial x} = \dfrac{2x}{x^2 + y^2}$ et $\dfrac{\partial^2 k}{\partial x^2} = \dfrac{2(x^2 + y^2) - 4x^2}{(x^2 + y^2)^2} = \dfrac{2(y^2 - x^2)}{(x^2 + y^2)^2}$. $x$ et $y$ jouent le même rôle : $\dfrac{\partial^2 k}{\partial y^2} = \dfrac{2(x^2 - y^2)}{(x^2 + y^2)^2}$. La somme est nulle.
 
 </DsSolution>
 
-## Partie III — Droite des moindres carrés (5 points)
+## Exercice 3 — La droite des moindres carrés (20 points)
 
-On a mesuré les points $(0, 1)$, $(1, 3)$ et $(2, 4)$. On cherche $a$ et $b$ qui rendent minimale $E(a, b) = \displaystyle\sum_{i=1}^{3}(ax_i + b - y_i)^2$.
+On a mesuré $n$ points $(x_i, y_i)$, avec $n \ge 2$. On cherche la droite d'équation $y = ax + b$ qui passe au plus près, c'est-à-dire celle qui rend minimale $S(a, b) = \displaystyle\sum_{i=1}^{n}(y_i - ax_i - b)^2$. On note $\bar{x}$ et $\bar{y}$ les moyennes des $x_i$ et des $y_i$.
 
-1. **(2 pts)** Écrire le système vérifié au point critique.
-2. **(3 pts)** Le résoudre et vérifier que c'est un minimum.
+<SchemaPlaceholder src="/images/mathematiques/ds/11-points.svg" alt="Cinq points de coordonnées (0, 1), (1, 3), (2, 4), (3, 8) et (4, 9), à peu près alignés" caption="Figure 1 — Les cinq points de la question 14." />
 
-<DsSolution title="Corrigé de la partie III" points="5 pts">
+13. **(3 pts)** Calculer les dérivées partielles de $S$. Montrer que $(a, b)$ est un point critique si et seulement si $\begin{cases} a\sum x_i^2 + b\sum x_i = \sum x_iy_i \\ a\sum x_i + nb = \sum y_i \end{cases}$
+14. **(3 pts)** Déterminer $a$ et $b$ pour les cinq points de la figure 1 : $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 8)$ et $(4, 9)$.
+15. **(3 pts)** Montrer que $n\displaystyle\sum_{i=1}^{n}x_i^2 - \left(\sum_{i=1}^{n}x_i\right)^2 = n\sum_{i=1}^{n}(x_i - \bar{x})^2$. À quelle condition cette quantité est-elle strictement positive ? En déduire que le système a alors une solution unique.
+16. **(3 pts)** Montrer que cette solution donne bien un minimum local de $S$.
+17. **(2 pts)** Montrer que la droite obtenue passe par le point moyen $(\bar{x}, \bar{y})$ et que la somme des résidus $y_i - ax_i - b$ est nulle.
+18. **(2 pts)** Pour les cinq points, calculer les résidus et la valeur minimale de $S$. Quelle valeur de $y$ prévoit-on pour $x = 5$ ?
+19. **(4 pts)** Écrire une fonction Python `regression(X, Y)` qui reçoit les listes des $x_i$ et des $y_i$ et qui renvoie $a$ et $b$.
 
-1. $E = (b - 1)^2 + (a + b - 3)^2 + (2a + b - 4)^2$. $\frac{\partial E}{\partial a} = 2(a + b - 3) + 4(2a + b - 4) = 10a + 6b - 22$ et $\frac{\partial E}{\partial b} = 2(b-1) + 2(a+b-3) + 2(2a+b-4) = 6a + 6b - 16$. Le système est $5a + 3b = 11$ et $3a + 3b = 8$.
-2. Par différence, $2a = 3$, donc $a = \frac{3}{2}$ et $b = \frac{7}{6}$. $r = 10$, $s = 6$, $t = 6$ : $rt - s^2 = 24 > 0$ et $r > 0$, c'est un minimum. La droite est $y = \frac{3}{2}x + \frac{7}{6}$.
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+13. $\dfrac{\partial S}{\partial a} = -2\displaystyle\sum x_i(y_i - ax_i - b)$ et $\dfrac{\partial S}{\partial b} = -2\displaystyle\sum(y_i - ax_i - b)$. Elles s'annulent si et seulement si $\sum x_iy_i - a\sum x_i^2 - b\sum x_i = 0$ et $\sum y_i - a\sum x_i - nb = 0$ : c'est le système annoncé.
+
+14. $\sum x_i = 10$, $\sum x_i^2 = 30$, $\sum y_i = 25$ et $\sum x_iy_i = 0 + 3 + 8 + 24 + 36 = 71$. Système : $30a + 10b = 71$ et $10a + 5b = 25$. La seconde donne $b = 5 - 2a$ ; dans la première, $30a + 50 - 20a = 71$, donc $a = 2{,}1$ et $b = 0{,}8$.
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/11-regression-corrige.svg" alt="Les cinq points et la droite y égale 2,1 x plus 0,8, qui passe par le point moyen (2, 5) ; les écarts verticaux sont tracés en pointillés" caption="La droite des moindres carrés, le point moyen et les résidus." />
+
+15. $\displaystyle\sum(x_i - \bar{x})^2 = \sum x_i^2 - 2\bar{x}\sum x_i + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2$, car $\sum x_i = n\bar{x}$. On multiplie par $n$ : $n\sum x_i^2 - (n\bar{x})^2$, d'où l'égalité. C'est une somme de carrés : elle est strictement positive sauf si tous les $x_i$ sont égaux.
+
+    Le déterminant du système est $n\sum x_i^2 - \left(\sum x_i\right)^2$ : s'il n'est pas nul, la solution est unique.
+
+16. $r = 2\sum x_i^2$, $s = 2\sum x_i$ et $t = 2n$. $rt - s^2 = 4\left(n\sum x_i^2 - \left(\sum x_i\right)^2\right) > 0$ et $t > 0$, donc $r > 0$ : c'est un minimum local.
+
+    C'est même le plus petit de tous : $S$ est un polynôme de degré $2$ en $a$ et $b$, dont les dérivées partielles sont nulles en $(a, b)$, donc $S(a + h, b + k) = S(a, b) + \sum (hx_i + k)^2 \ge S(a, b)$.
+
+17. La seconde équation, divisée par $n$, s'écrit $a\bar{x} + b = \bar{y}$ : le point moyen est sur la droite. Elle s'écrit aussi $\sum(y_i - ax_i - b) = 0$ : la somme des résidus est nulle.
+
+18. Valeurs de la droite : $0{,}8$ ; $2{,}9$ ; $5{,}0$ ; $7{,}1$ ; $9{,}2$. Résidus : $0{,}2$ ; $0{,}1$ ; $-1{,}0$ ; $0{,}9$ ; $-0{,}2$, de somme nulle. $S = 0{,}04 + 0{,}01 + 1 + 0{,}81 + 0{,}04 = 1{,}9$. Pour $x = 5$, on prévoit $2{,}1 \times 5 + 0{,}8 = 11{,}3$.
+
+19. On calcule les quatre sommes, puis on résout le système avec les formules de Cramer :
+
+    ```python
+    def regression(X, Y):
+        n = len(X)
+        sx = 0
+        sy = 0
+        sxx = 0
+        sxy = 0
+        for i in range(n):
+            sx = sx + X[i]
+            sy = sy + Y[i]
+            sxx = sxx + X[i]**2
+            sxy = sxy + X[i] * Y[i]
+        d = n * sxx - sx**2
+        a = (n * sxy - sx * sy) / d
+        b = (sxx * sy - sx * sxy) / d
+        return a, b
+    ```
+
+    `regression([0, 1, 2, 3, 4], [1, 3, 4, 8, 9])` renvoie `(2.1, 0.8)`.
+
+</DsSolution>
+
+## Exercice 4 — Optimiser, monter, descendre (20 points)
+
+20. **(4,5 pts)** On veut fabriquer une boîte sans couvercle, de volume $4\ \text{m}^3$, avec le moins de matière possible. Montrer que l'aire de matière vaut $A(x, y) = xy + \dfrac{8}{x} + \dfrac{8}{y}$ pour $x > 0$ et $y > 0$. Déterminer le point critique de $A$ et montrer que c'est un minimum local. On admet que c'est aussi la plus petite valeur de $A$ : donner les dimensions de la boîte.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/11-boite.svg" alt="Boîte rectangulaire ouverte sur le dessus, de largeur x, de profondeur y et de hauteur z" caption="Figure 2 — La boîte sans couvercle." />
+
+21. **(3 pts)** On mesure une tension $U = 12{,}0\ \text{V}$ à $0{,}1\ \text{V}$ près et une résistance $R = 6{,}0\ \Omega$ à $0{,}1\ \Omega$ près. En écrivant la différentielle de $P = \dfrac{U^2}{R}$, estimer l'erreur maximale sur la puissance.
+22. **(4,5 pts)** L'altitude d'une colline, en mètres, vaut $h(x, y) = 500 - 0{,}001x^2 - 0{,}002y^2$. Une promeneuse est au point $A(100, 50)$. Dans quelle direction la pente est-elle la plus forte, vers le haut ? Que vaut cette pente ? Dans quelle direction doit-elle marcher pour rester à la même altitude ? Contrôler avec la figure 3. On donne $\sqrt{2} \approx 1{,}41$.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/11-relief.svg" alt="Lignes de niveau d'une colline : ellipses centrées à l'origine, plus étroites suivant y ; le point A(100, 50) est sur la ligne de niveau 485" caption="Figure 3 — Lignes de niveau de la colline." />
+
+23. **(2 pts)** Plus généralement, une ligne de niveau de $h$ est parcourue par un point $(x(t), y(t))$. Montrer que le gradient de $h$ est orthogonal au vecteur vitesse de ce point.
+24. **(6 pts)** Pour chercher un minimum de la fonction $A$ de la question 20 avec un ordinateur, on part d'un point et on se déplace un peu dans la direction opposée au gradient : $x_{k+1} = x_k - p\,\dfrac{\partial A}{\partial x}(x_k, y_k)$ et $y_{k+1} = y_k - p\,\dfrac{\partial A}{\partial y}(x_k, y_k)$, avec un pas $p > 0$. Justifier ce choix de direction. Écrire une fonction Python `descente(x, y, p, eps)` qui répète ce calcul tant que l'une des deux dérivées partielles est plus grande que `eps` en valeur absolue, et qui renvoie le point obtenu. Que risque-t-il d'arriver si $p$ est trop grand ?
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+20. Volume : $xyz = 4$, donc $z = \dfrac{4}{xy}$. Aire du fond et des quatre côtés : $xy + 2xz + 2yz = xy + \dfrac{8}{y} + \dfrac{8}{x}$.
+
+    $\dfrac{\partial A}{\partial x} = y - \dfrac{8}{x^2}$ et $\dfrac{\partial A}{\partial y} = x - \dfrac{8}{y^2}$. Elles s'annulent si $x^2y = 8$ et $xy^2 = 8$ ; on divise : $x = y$, puis $x^3 = 8$. Point critique : $(2, 2)$.
+
+    $r = \dfrac{16}{x^3} = 2$, $s = 1$, $t = \dfrac{16}{y^3} = 2$ : $rt - s^2 = 3 > 0$ et $r > 0$, c'est un minimum local. $z = \dfrac{4}{4} = 1$. La boîte mesure $2\ \text{m}$ sur $2\ \text{m}$, avec $1\ \text{m}$ de hauteur, et demande $12\ \text{m}^2$ de matière.
+
+21. $\mathrm{d}P = \dfrac{2U}{R}\,\mathrm{d}U - \dfrac{U^2}{R^2}\,\mathrm{d}R$. $\dfrac{2U}{R} = 4$ et $\dfrac{U^2}{R^2} = 4$. Dans le pire des cas, les erreurs s'ajoutent : $|\Delta P| \le 4 \times 0{,}1 + 4 \times 0{,}1 = 0{,}8\ \text{W}$, pour $P = \dfrac{144}{6} = 24\ \text{W}$.
+
+22. $\nabla h = (-0{,}002x,\ -0{,}004y)$. En $A$ : $(-0{,}2\,;\,-0{,}2)$. La pente est la plus forte dans la direction du gradient, celle du vecteur $(-1, -1)$ ; elle vaut $\|\nabla h\| = 0{,}2\sqrt{2} \approx 0{,}28$, soit $28\,\%$.
+
+    Pour rester à la même altitude, elle doit marcher perpendiculairement au gradient, suivant $(1, -1)$ ou $(-1, 1)$. Sur la figure, $h(A) = 500 - 10 - 5 = 485$ : le point est sur la ligne $485$, dont la tangente en $A$ a bien cette direction.
+
+23. $h(x(t), y(t))$ est constante. On dérive avec la règle de la chaîne : $\dfrac{\partial h}{\partial x}x'(t) + \dfrac{\partial h}{\partial y}y'(t) = 0$. C'est le produit scalaire du gradient et du vecteur vitesse : ils sont orthogonaux.
+
+24. Le gradient indique la direction dans laquelle la fonction augmente le plus vite. Dans la direction opposée, elle diminue le plus vite. Pour un petit pas, $\mathrm{d}A = -p\left(\left(\dfrac{\partial A}{\partial x}\right)^2 + \left(\dfrac{\partial A}{\partial y}\right)^2\right) < 0$ tant que le gradient n'est pas nul : $A$ diminue à chaque étape.
+
+    ```python
+    def descente(x, y, p, eps):
+        dx = y - 8 / x**2
+        dy = x - 8 / y**2
+        while abs(dx) > eps or abs(dy) > eps:
+            x = x - p * dx
+            y = y - p * dy
+            dx = y - 8 / x**2
+            dy = x - 8 / y**2
+        return x, y
+    ```
+
+    On calcule les deux dérivées avant de modifier `x` et `y`. `descente(1, 1, 0.1, 0.001)` renvoie un point très proche de $(2, 2)$. Si $p$ est trop grand, on dépasse le minimum : les points oscillent ou s'éloignent, et peuvent même sortir du domaine $x > 0$, $y > 0$.
 
 </DsSolution>
