@@ -1,55 +1,328 @@
 ---
-title: "Devoir — Asservissement en vitesse d'un convoyeur"
-duration: "1h30"
-points: 20
+title: "DS — Convoyeur d'un centre de tri de colis"
+duration: "4h"
+points: 120
+program: "systèmes asservis (modélisation, schémas-blocs, premier et second ordre, précision, rapidité, marges de stabilité, correcteurs P et PI)."
 ---
 
-Un tapis roulant est entraîné par un moteur à courant continu. On note $U(p)$ la tension d'alimentation et $\Omega(p)$ la vitesse. Le capteur donne une tension image de la vitesse. Les conditions initiales sont nulles.
+Dans un centre de tri, un tapis roulant fait défiler des colis devant un lecteur de codes-barres. Un bras pivotant pousse ensuite certains colis vers une goulotte. On étudie l'asservissement de la vitesse du tapis, puis celui de la position du bras.
 
-## Partie I — Modèle du moteur (7 points)
+<SchemaPlaceholder src="/images/sii/ds/01-convoyeur.svg" alt="À gauche, le tapis vu de côté, avec trois colis espacés de 1,60 m, le moteur, son capteur et le réducteur. À droite, le bras vu de dessus, qui pousse un colis vers la goulotte" caption="Figure 1 — Le convoyeur et son bras aiguilleur." />
 
-Le moteur vérifie $u = Ri + e$, $e = k\omega$, $C_m = ki$ et $J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m$. On donne $R = 1{,}0\ \Omega$, $k = 0{,}10\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$ et $J = 2{,}0 \times 10^{-3}\ \text{kg}\cdot\text{m}^2$.
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Cadence | au moins 4000 colis par heure |
+| 1.2 | Précision de la vitesse | erreur statique nulle, avec ou sans colis |
+| 1.3 | Rapidité de la vitesse | temps de réponse à 5 % d'au plus $0{,}20\ \text{s}$ pour une petite variation de consigne |
+| 1.4 | Stabilité | marge de phase d'au moins $45^\circ$, marge de gain d'au moins $10\ \text{dB}$ |
+| 1.5 | Bras | $45^\circ$ parcourus en moins de $0{,}30\ \text{s}$ à 5 % près, dépassement d'au plus 5 % |
 
-1. **(2 pts)** Écrire ces équations dans le domaine de Laplace.
-2. **(3 pts)** Montrer que $H(p) = \frac{\Omega(p)}{U(p)} = \frac{K_m}{1 + \tau_mp}$. Calculer $K_m$ et $\tau_m$.
-3. **(2 pts)** Donner le temps de réponse à $5\,\%$ et la vitesse finale pour $u = 12\ \text{V}$.
+**Données** :
 
-<DsSolution title="Corrigé de la partie I" points="7 pts">
+* vitesse du tapis : $v = 2{,}0\ \text{m}\cdot\text{s}^{-1}$ ; longueur d'un colis : $0{,}40\ \text{m}$ ; distance entre les avants de deux colis successifs : $1{,}60\ \text{m}$ ;
+* tambour de rayon $R_t = 0{,}10\ \text{m}$, entraîné par le moteur à travers un réducteur de rapport $r = \frac{1}{10}$ ;
+* moteur à courant continu : résistance $R = 1{,}0\ \Omega$, inductance $L = 0{,}50\ \text{mH}$, constante de couple et de vitesse $k = 0{,}10\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$, tension d'au plus $24\ \text{V}$ ;
+* inertie totale ramenée à l'arbre du moteur : $J = 2{,}0 \times 10^{-3}\ \text{kg}\cdot\text{m}^2$ ;
+* couple résistant dû aux colis, ramené à l'arbre du moteur : $C_r = 0{,}20\ \text{N}\cdot\text{m}$ ;
+* génératrice tachymétrique (capteur de vitesse) : gain $a = 0{,}050\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$.
 
-1. $U = RI + E$, $E = k\Omega$, $C_m = kI$, $Jp\,\Omega = C_m$.
-2. $I = \frac{Jp\,\Omega}{k}$, donc $U = \left(\frac{RJ}{k}p + k\right)\Omega$ et $H(p) = \frac{1/k}{1 + \frac{RJ}{k^2}p}$. $K_m = 10\ \text{rad}\cdot\text{s}^{-1}\cdot\text{V}^{-1}$ et $\tau_m = \frac{2{,}0 \times 10^{-3}}{0{,}010} = 0{,}20\ \text{s}$.
-3. $t_{r5\%} \approx 0{,}60\ \text{s}$. $\omega_\infty = 10 \times 12 = 120\ \text{rad}\cdot\text{s}^{-1}$.
+Toutes les conditions initiales sont nulles.
+
+## Partie I — Le besoin et la structure (10 points)
+
+1. **(2 pts)** Calculer le nombre de colis qui passent en une heure. Conclure sur l'exigence 1.1.
+2. **(1 pt)** Calculer la vitesse du moteur $\omega$ quand le tapis avance à $2{,}0\ \text{m}\cdot\text{s}^{-1}$.
+3. **(2 pts)** Le bras ne peut bouger que lorsqu'aucun colis n'est devant lui, et il ne fait qu'un mouvement (sortir ou rentrer) entre deux colis. De combien de temps dispose-t-il ? L'exigence 1.5 est-elle suffisante ?
+
+La figure 2 représente la structure de l'asservissement de vitesse. Les composants sont : correcteur, réducteur et tambour, génératrice tachymétrique, moteur, adaptateur de consigne, hacheur (il fournit au moteur une tension réglable).
+
+<SchemaPlaceholder src="/images/sii/ds/01-chaine.svg" alt="Schéma-bloc avec six blocs numérotés : le bloc 1 reçoit la consigne, un comparateur, puis les blocs 2, 3 et 4 donnent la vitesse du moteur, le bloc 5 donne la vitesse du tapis et le bloc 6 est sur la chaîne de retour" caption="Figure 2 — Structure de l'asservissement de vitesse." />
+
+4. **(3 pts)** Associer un composant à chaque bloc numéroté. Donner la grandeur de sortie de chacun, avec son unité.
+5. **(2 pts)** Quel doit être le gain de l'adaptateur pour que l'écart soit nul quand la vitesse est égale à sa consigne ? Que vaut alors la tension de consigne pour $\omega_c = 200\ \text{rad}\cdot\text{s}^{-1}$ ?
+
+<DsSolution title="Corrigé de la partie I" points="10 pts">
+
+1. Il passe un colis tous les $1{,}60\ \text{m}$, soit $\frac{2{,}0}{1{,}60} = 1{,}25$ colis par seconde. En une heure : $1{,}25 \times 3600 = 4500$ colis. L'exigence 1.1 est respectée.
+
+2. $v = R_t\,r\,\omega$, donc $\omega = \frac{v}{r R_t} = \frac{2{,}0}{0{,}10 \times 0{,}10} = 200\ \text{rad}\cdot\text{s}^{-1}$.
+
+3. L'espace libre entre deux colis mesure $1{,}60 - 0{,}40 = 1{,}20\ \text{m}$. Il passe en $\frac{1{,}20}{2{,}0} = 0{,}60\ \text{s}$. Le bras a besoin de $0{,}30\ \text{s}$ au plus : l'exigence suffit, avec une marge d'un facteur 2.
+
+4. Bloc 1 : adaptateur, tension (V). Bloc 2 : correcteur, tension de commande (V). Bloc 3 : hacheur, tension $u$ aux bornes du moteur (V). Bloc 4 : moteur, vitesse $\omega$ ($\text{rad}\cdot\text{s}^{-1}$). Bloc 5 : réducteur et tambour, vitesse $v$ du tapis ($\text{m}\cdot\text{s}^{-1}$). Bloc 6 : génératrice tachymétrique, tension image de la vitesse (V).
+
+5. L'écart vaut $K_a\omega_c - a\,\omega$. Il est nul pour $\omega = \omega_c$ si $K_a = a = 0{,}050\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$. La tension de consigne vaut $0{,}050 \times 200 = 10\ \text{V}$.
 
 </DsSolution>
 
-## Partie II — Correcteur proportionnel (6 points)
+## Partie II — Un modèle du moteur (20 points)
 
-La vitesse est mesurée par une génératrice de gain $a = 0{,}10\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$. La consigne est adaptée avec le même gain. Le correcteur est $C(p) = K_p$.
+Le moteur vérifie les équations
+$$u(t) = R\,i(t) + L\,\frac{\mathrm{d}i}{\mathrm{d}t} + e(t) \quad ; \quad e(t) = k\,\omega(t) \quad ; \quad C_m(t) = k\,i(t) \quad ; \quad J\,\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m(t) - C_r(t)$$
 
-1. **(2 pts)** Calculer la FTBO et la FTBF $\frac{\Omega(p)}{\Omega_c(p)}$.
-2. **(2 pts)** Pour $K_p = 9$, calculer le temps de réponse et l'erreur statique relative.
-3. **(2 pts)** Le cahier des charges demande une erreur statique nulle. Est-ce possible avec ce correcteur ? Quel est l'inconvénient d'un $K_p$ très grand ?
+6. **(2 pts)** Écrire ces quatre équations dans le domaine de Laplace.
+7. **(3 pts)** Dessiner le schéma-bloc du moteur. Ses deux entrées sont $U(p)$ et $C_r(p)$, sa sortie est $\Omega(p)$.
+8. **(3 pts)** On prend $C_r = 0$. Montrer que
 
-<DsSolution title="Corrigé de la partie II" points="6 pts">
+   $$H(p) = \frac{\Omega(p)}{U(p)} = \frac{\frac{1}{k}}{1 + \frac{RJ}{k^2}\,p + \frac{LJ}{k^2}\,p^2}$$
+9. **(2 pts)** Calculer le gain statique, la pulsation propre $\omega_0$ et le coefficient d'amortissement $\xi$. Le moteur peut-il osciller ?
+10. **(2 pts)** Calculer les pôles de $H(p)$. On donne $\sqrt{0{,}0396} \approx 0{,}199$.
+11. **(2 pts)** En déduire que l'on peut négliger l'inductance et écrire $H(p) = \dfrac{K_m}{1 + \tau_m\,p}$. Donner $K_m$ et $\tau_m$.
+12. **(3 pts)** Le moteur au repos reçoit un échelon de tension de $20\ \text{V}$. Donner la vitesse finale, le temps de réponse à 5 % et la pente à l'origine. Tracer l'allure de $\omega(t)$.
+13. **(3 pts)** On garde $L$ négligée et on ajoute les colis. Montrer que $\Omega(p) = \dfrac{K_m}{1 + \tau_m\,p}\left(U(p) - \dfrac{R}{k}\,C_r(p)\right)$. De combien la vitesse finale baisse-t-elle quand les colis arrivent ? Conclure sur la commande en boucle ouverte.
 
-1. $\text{FTBO} = \frac{aK_pK_m}{1 + \tau_mp} = \frac{K_p}{1 + 0{,}20p}$. $\text{FTBF} = \frac{K_p}{1 + K_p + 0{,}20p} = \frac{K_p/(1+K_p)}{1 + \frac{0{,}20}{1+K_p}p}$.
-2. $\tau = \frac{0{,}20}{10} = 0{,}020\ \text{s}$, donc $t_{r5\%} = 0{,}060\ \text{s}$. Gain statique $0{,}9$ : erreur de $10\,\%$.
-3. Non : l'erreur vaut $\frac{1}{1 + K_p}$, elle n'est jamais nulle. Un $K_p$ très grand sature l'alimentation et amplifie le bruit. Avec les dynamiques négligées dans le modèle (inductance, capteur), il peut aussi déstabiliser le système.
+<DsSolution title="Corrigé de la partie II" points="20 pts">
+
+6. $U(p) = (R + Lp)\,I(p) + E(p)$ ; $E(p) = k\,\Omega(p)$ ; $C_m(p) = k\,I(p)$ ; $J\,p\,\Omega(p) = C_m(p) - C_r(p)$.
+
+7. On enchaîne les équations de la tension vers la vitesse. La force électromotrice crée une boucle à l'intérieur du moteur.
+
+<SchemaPlaceholder src="/images/sii/ds/01-moteur-corrige.svg" alt="Schéma-bloc du moteur : U moins E entre dans 1 sur R plus L p, qui donne I, puis k donne Cm ; Cm moins Cr entre dans 1 sur J p, qui donne la vitesse ; retour par le gain k" caption="Schéma-bloc du moteur." />
+
+8. Sans couple résistant, $I = \frac{Jp}{k}\,\Omega$. On remplace : $U = (R + Lp)\frac{Jp}{k}\,\Omega + k\,\Omega$. Donc $\frac{\Omega}{U} = \frac{1}{k + \frac{RJ}{k}p + \frac{LJ}{k}p^2}$. On divise en haut et en bas par $k$.
+
+9. $\frac{1}{k} = 10\ \text{rad}\cdot\text{s}^{-1}\cdot\text{V}^{-1}$ ; $\frac{RJ}{k^2} = \frac{2{,}0 \times 10^{-3}}{0{,}010} = 0{,}20\ \text{s}$ ; $\frac{LJ}{k^2} = \frac{0{,}50 \times 10^{-3} \times 2{,}0 \times 10^{-3}}{0{,}010} = 1{,}0 \times 10^{-4}\ \text{s}^2$.
+
+   $\omega_0 = \frac{1}{\sqrt{1{,}0 \times 10^{-4}}} = 100\ \text{rad}\cdot\text{s}^{-1}$. $\frac{2\xi}{\omega_0} = 0{,}20$ donne $\xi = 10$. Comme $\xi > 1$, le régime est apériodique : pas d'oscillation.
+
+10. $1{,}0 \times 10^{-4}p^2 + 0{,}20p + 1 = 0$ : $\Delta = 0{,}040 - 0{,}0004 = 0{,}0396$. Donc $p = \frac{-0{,}20 \pm 0{,}199}{2{,}0 \times 10^{-4}}$ : $p_1 \approx -5\ \text{rad}\cdot\text{s}^{-1}$ et $p_2 \approx -2000\ \text{rad}\cdot\text{s}^{-1}$.
+
+11. $p_1$ est environ 400 fois plus proche de zéro que $p_2$ : c'est le pôle dominant. Le terme lié à $p_2$ disparaît en moins de $2\ \text{ms}$. Sans l'inductance : $K_m = 10\ \text{rad}\cdot\text{s}^{-1}\cdot\text{V}^{-1}$ et $\tau_m = \frac{RJ}{k^2} = 0{,}20\ \text{s}$.
+
+12. $\omega_\infty = 10 \times 20 = 200\ \text{rad}\cdot\text{s}^{-1}$. $t_{r5\%} = 3\tau_m = 0{,}60\ \text{s}$. Pente à l'origine : $\frac{200}{0{,}20} = 1000\ \text{rad}\cdot\text{s}^{-2}$. La courbe part avec cette pente, passe par $126\ \text{rad}\cdot\text{s}^{-1}$ (63 %) à $0{,}20\ \text{s}$ et par $190\ \text{rad}\cdot\text{s}^{-1}$ (95 %) à $0{,}60\ \text{s}$, puis tend vers $200\ \text{rad}\cdot\text{s}^{-1}$.
+
+13. $I = \frac{Jp\,\Omega + C_r}{k}$, donc $U = \frac{RJ}{k}p\,\Omega + \frac{R}{k}C_r + k\,\Omega$. On isole $\Omega$ : $\left(1 + \frac{RJ}{k^2}p\right)\Omega = \frac{1}{k}\left(U - \frac{R}{k}C_r\right)$.
+
+    En régime permanent, la vitesse baisse de $K_m\frac{R}{k}C_r = 10 \times 10 \times 0{,}20 = 20\ \text{rad}\cdot\text{s}^{-1}$, soit 10 % de la vitesse à vide. En boucle ouverte, l'exigence 1.2 ne peut pas être respectée.
 
 </DsSolution>
 
-## Partie III — Correcteur PI et marge de phase (7 points)
+## Partie III — Comparer le modèle et la mesure (12 points)
 
-On choisit $C(p) = K_p\frac{1 + T_ip}{T_ip}$ avec $T_i = 0{,}20\ \text{s}$. L'étude fine montre que le capteur ajoute une fonction de transfert $\frac{1}{1 + 0{,}01p}$.
+On enregistre la vitesse du moteur, tapis vide, pour un échelon de tension de $20\ \text{V}$.
 
-1. **(2 pts)** Montrer que la FTBO devient $\frac{5K_p}{p(1 + 0{,}01p)}$.
-2. **(2 pts)** Pour quelle pulsation la phase de la FTBO vaut-elle $-135^\circ$ ?
-3. **(3 pts)** En déduire la valeur de $K_p$ qui donne une marge de phase de $45^\circ$. Que vaut alors l'erreur statique ?
+<SchemaPlaceholder src="/images/sii/ds/01-mesure.svg" alt="Vitesse mesurée en fonction du temps : elle part de zéro avec une pente non nulle et tend vers un palier" caption="Figure 3 — Vitesse du moteur mesurée." />
 
-<DsSolution title="Corrigé de la partie III" points="7 pts">
+14. **(2 pts)** Quel modèle cette courbe justifie-t-elle ? Relever la vitesse finale et en déduire le gain statique réel.
+15. **(3 pts)** Déterminer la constante de temps par deux méthodes différentes.
+16. **(2 pts)** Calculer les écarts relatifs du modèle de la partie II par rapport à la mesure, pour le gain et pour la constante de temps. Proposer une cause pour l'écart sur le gain.
 
-1. $\text{FTBO} = K_p\frac{1 + 0{,}20p}{0{,}20p} \times \frac{1}{1 + 0{,}20p} \times \frac{1}{1 + 0{,}01p} = \frac{5K_p}{p(1 + 0{,}01p)}$.
-2. $\varphi = -90^\circ - \arctan(0{,}01\omega) = -135^\circ$ pour $0{,}01\omega = 1$, soit $\omega = 100\ \text{rad}\cdot\text{s}^{-1}$.
-3. Il faut un gain égal à $1$ à cette pulsation : $\frac{5K_p}{100\sqrt{2}} = 1$, donc $K_p = 20\sqrt{2} \approx 28$. L'intégrateur donne une erreur statique nulle.
+On revient au modèle $H(p) = \dfrac{10}{1 + 0{,}20\,p}$.
+
+17. **(3 pts)** Tracer son diagramme de Bode asymptotique, gain et phase, entre $0{,}1$ et $1000\ \text{rad}\cdot\text{s}^{-1}$.
+18. **(2 pts)** On applique une tension sinusoïdale d'amplitude $2{,}0\ \text{V}$ et de pulsation $5{,}0\ \text{rad}\cdot\text{s}^{-1}$. Donner l'amplitude de la vitesse en régime permanent et son déphasage. On donne $\frac{1}{\sqrt{2}} \approx 0{,}71$.
+
+<DsSolution title="Corrigé de la partie III" points="12 pts">
+
+14. La pente à l'origine n'est pas nulle et la courbe monte sans dépasser : c'est un **premier ordre**. La vitesse finale est d'environ $190\ \text{rad}\cdot\text{s}^{-1}$, donc $K = \frac{190}{20} = 9{,}5\ \text{rad}\cdot\text{s}^{-1}\cdot\text{V}^{-1}$.
+
+15. Première méthode : $63\,\%$ de $190$ font $120\ \text{rad}\cdot\text{s}^{-1}$, valeur atteinte à $t = \tau \approx 0{,}22\ \text{s}$. Deuxième méthode : $95\,\%$ de $190$ font $180\ \text{rad}\cdot\text{s}^{-1}$, valeur atteinte à $t_{r5\%} \approx 0{,}66\ \text{s}$, donc $\tau = \frac{0{,}66}{3} = 0{,}22\ \text{s}$. (On peut aussi tracer la tangente à l'origine : elle coupe l'asymptote à $t = \tau$.)
+
+16. Gain : $\frac{|10 - 9{,}5|}{9{,}5} \approx 5\,\%$. Constante de temps : $\frac{|0{,}20 - 0{,}22|}{0{,}22} \approx 9\,\%$. Le modèle oublie les frottements : ils créent un petit couple résistant, donc une vitesse finale plus faible. (Une résistance qui augmente en chauffant explique aussi une constante de temps plus grande.)
+
+17. Gain statique : $20\log 10 = 20\ \text{dB}$. Cassure à $\frac{1}{\tau_m} = 5{,}0\ \text{rad}\cdot\text{s}^{-1}$, puis $-20$ dB par décade. La phase passe de $0^\circ$ à $-90^\circ$ et vaut $-45^\circ$ à la cassure.
+
+<SchemaPlaceholder src="/images/sii/ds/01-bode-moteur-corrige.svg" alt="Gain asymptotique : palier à 20 dB jusqu'à 5 rad/s, puis pente de -20 dB par décade ; phase de 0 à -90 degrés" caption="Asymptotes en rouge, courbe réelle en bleu." />
+
+18. $\omega = \frac{1}{\tau_m}$ : le gain vaut $\frac{10}{\sqrt{2}} \approx 7{,}1$. L'amplitude de la vitesse vaut $7{,}1 \times 2{,}0 \approx 14\ \text{rad}\cdot\text{s}^{-1}$. La vitesse est en retard de $45^\circ$ sur la tension.
+
+</DsSolution>
+
+## Partie IV — Un correcteur proportionnel (18 points)
+
+On ferme la boucle. La figure 4 donne le schéma-bloc, avec $K_m = 10\ \text{rad}\cdot\text{s}^{-1}\cdot\text{V}^{-1}$ et $\tau_m = 0{,}20\ \text{s}$. Le hacheur est ici un gain égal à 1.
+
+<SchemaPlaceholder src="/images/sii/ds/01-boucle.svg" alt="Boucle de vitesse : gain a, comparateur, correcteur C(p), soustraction de R sur k fois Cr, moteur du premier ordre, retour par le gain a" caption="Figure 4 — Asservissement de vitesse du tapis." />
+
+19. **(2 pts)** Transformer le schéma-bloc pour obtenir un retour unitaire.
+
+On choisit $C(p) = K_p$.
+
+20. **(1 pt)** Donner la fonction de transfert en boucle ouverte (FTBO). On note $K_{BO}$ son gain statique.
+21. **(3 pts)** On prend $C_r = 0$. Montrer que la fonction de transfert en boucle fermée est un premier ordre. Exprimer son gain et sa constante de temps en fonction de $K_{BO}$ et $\tau_m$.
+22. **(2 pts)** Quelle est la plus petite valeur de $K_p$ qui respecte l'exigence 1.3 ?
+23. **(2 pts)** Avec cette valeur, quelle vitesse le moteur atteint-il pour une consigne de $200\ \text{rad}\cdot\text{s}^{-1}$, sans colis ? Conclure.
+24. **(2 pts)** Quelle valeur de $K_p$ limiterait l'erreur statique à 5 % ?
+25. **(2 pts)** Avec ce dernier réglage, quelle tension le correcteur demande-t-il à l'instant où l'on applique un échelon de $200\ \text{rad}\cdot\text{s}^{-1}$ ? Que se passe-t-il en réalité ?
+26. **(3 pts)** On prend $\Omega_c = 0$ et un échelon de couple résistant $C_r$. Exprimer la baisse de vitesse en régime permanent en fonction de $K_{BO}$. La calculer pour les deux réglages précédents.
+27. **(1 pt)** Un correcteur proportionnel peut-il respecter l'exigence 1.2 ? Justifier.
+
+<DsSolution title="Corrigé de la partie IV" points="18 pts">
+
+19. Le gain $a$ est présent sur les deux entrées du comparateur : $\varepsilon = a\,\Omega_c - a\,\Omega = a\,(\Omega_c - \Omega)$. On supprime les deux blocs $a$ et on en place un seul juste après le comparateur. Le retour est alors unitaire.
+
+20. $\text{FTBO}(p) = \dfrac{a K_p K_m}{1 + \tau_m p} = \dfrac{0{,}50\,K_p}{1 + 0{,}20\,p}$, donc $K_{BO} = a K_p K_m = 0{,}50\,K_p$.
+
+21. $\text{FTBF}(p) = \dfrac{\text{FTBO}}{1 + \text{FTBO}} = \dfrac{K_{BO}}{1 + K_{BO} + \tau_m p} = \dfrac{\frac{K_{BO}}{1 + K_{BO}}}{1 + \frac{\tau_m}{1 + K_{BO}}\,p}$. Gain : $\dfrac{K_{BO}}{1 + K_{BO}}$. Constante de temps : $\dfrac{\tau_m}{1 + K_{BO}}$.
+
+22. $t_{r5\%} = \frac{3 \times 0{,}20}{1 + K_{BO}} \le 0{,}20$ donne $1 + K_{BO} \ge 3$, donc $K_{BO} \ge 2$ et $K_p \ge 4{,}0$.
+
+23. Le gain de la boucle fermée vaut $\frac{2}{3}$ : la vitesse finale est $\frac{2}{3} \times 200 \approx 133\ \text{rad}\cdot\text{s}^{-1}$. L'erreur est de 33 % : l'exigence 1.2 n'est pas du tout respectée.
+
+24. $\frac{1}{1 + K_{BO}} = 0{,}05$ donne $K_{BO} = 19$, donc $K_p = 38$.
+
+25. À $t = 0^+$, la vitesse est nulle : l'écart vaut $10\ \text{V}$ et la commande demande $38 \times 10 = 380\ \text{V}$. Le hacheur ne fournit que $24\ \text{V}$ : il **sature**. Le modèle linéaire n'est plus valable et la montée est bien plus lente que prévu.
+
+26. $\Omega = \frac{K_m}{1 + \tau_m p}\left(-aK_p\,\Omega - \frac{R}{k}C_r\right)$, donc $\Omega(p) = -\dfrac{K_m\frac{R}{k}}{1 + K_{BO} + \tau_m p}\,C_r(p)$. Théorème de la valeur finale : la vitesse baisse de $\dfrac{K_m\frac{R}{k}C_r}{1 + K_{BO}} = \dfrac{20}{1 + K_{BO}}$.
+
+    Pour $K_{BO} = 2$ : $6{,}7\ \text{rad}\cdot\text{s}^{-1}$. Pour $K_{BO} = 19$ : $1{,}0\ \text{rad}\cdot\text{s}^{-1}$.
+
+27. Non. Les deux erreurs sont divisées par $1 + K_{BO}$ : elles diminuent quand $K_p$ augmente, mais ne s'annulent jamais.
+
+</DsSolution>
+
+## Partie V — Un correcteur proportionnel intégral (20 points)
+
+On choisit maintenant $C(p) = K_p\,\dfrac{1 + T_i\,p}{T_i\,p}$.
+
+28. **(2 pts)** Quelle est la classe de la nouvelle FTBO ? Quelle est l'erreur statique pour un échelon de consigne ?
+29. **(3 pts)** On prend $\Omega_c = 0$. Établir $\dfrac{\Omega(p)}{C_r(p)}$. Montrer que l'arrivée des colis ne crée plus d'erreur en régime permanent.
+30. **(1 pt)** On choisit $T_i = \tau_m$. Simplifier la FTBO.
+
+Le hacheur n'est pas instantané : on le modélise désormais par $\dfrac{1}{1 + T_h\,p}$, avec $T_h = 0{,}010\ \text{s}$, placé juste après le correcteur.
+
+31. **(2 pts)** Montrer que $\text{FTBO}(p) = \dfrac{K}{p\,(1 + T_h\,p)}$ avec $K = 2{,}5\,K_p$.
+32. **(3 pts)** Montrer que la FTBF est un second ordre de gain 1. Exprimer sa pulsation propre $\omega_0$ et son coefficient d'amortissement $\xi$ en fonction de $K$ et $T_h$.
+33. **(2 pts)** Montrer que $K_p = 20$ donne $\xi \approx 0{,}71$. Calculer $\omega_0$. On donne $\sqrt{2} \approx 1{,}41$.
+
+<SchemaPlaceholder src="/images/sii/ds/abaque-second-ordre.svg" alt="À gauche, temps de réponse réduit en fonction de l'amortissement, avec un minimum vers 0,7. À droite, premier dépassement en pourcentage, qui décroît quand l'amortissement augmente" caption="Figure 5 — Abaques d'un second ordre soumis à un échelon." />
+
+34. **(2 pts)** À l'aide de la figure 5, donner le temps de réponse à 5 % et le premier dépassement. Conclure sur l'exigence 1.3.
+
+Ces résultats supposent que la tension ne dépasse jamais $24\ \text{V}$. Au démarrage, la consigne monte donc en rampe jusqu'à $200\ \text{rad}\cdot\text{s}^{-1}$.
+
+35. **(3 pts)** Le tapis est chargé et la vitesse du moteur approche de $200\ \text{rad}\cdot\text{s}^{-1}$. Calculer le courant maximal que la tension de $24\ \text{V}$ peut encore faire passer (on néglige $L$), puis l'accélération angulaire possible. En déduire la durée minimale du démarrage avec une rampe.
+36. **(2 pts)** La consigne est une rampe de pente $80\ \text{rad}\cdot\text{s}^{-2}$, avec $K_p = 20$ et sans colis. Calculer l'erreur de vitesse $\omega_c - \omega$ en régime permanent.
+
+<DsSolution title="Corrigé de la partie V" points="20 pts">
+
+28. Le correcteur apporte un facteur $\frac{1}{p}$ : la FTBO est de classe 1. L'erreur statique est donc **nulle** pour un échelon.
+
+29. $\Omega = \frac{K_m}{1 + \tau_m p}\left(-aK_p\frac{1 + T_ip}{T_ip}\,\Omega - \frac{R}{k}C_r\right)$. On multiplie par $T_i p\,(1 + \tau_m p)$ :
+
+    $$\frac{\Omega(p)}{C_r(p)} = -\frac{K_m\frac{R}{k}\,T_i\,p}{T_i\,p\,(1 + \tau_m p) + K_{BO}(1 + T_ip)}$$
+
+    Pour un échelon $C_r(p) = \frac{C_0}{p}$, $\lim_{p \to 0} p\,\Omega(p) = 0$ grâce au facteur $p$ du numérateur. L'exigence 1.2 est respectée.
+
+30. Le numérateur $1 + T_ip$ se simplifie avec le dénominateur du moteur : $\text{FTBO}(p) = \dfrac{aK_pK_m}{\tau_m\,p}$.
+
+31. $\frac{aK_pK_m}{\tau_m} = \frac{0{,}50\,K_p}{0{,}20} = 2{,}5\,K_p = K$. On multiplie par le hacheur : $\text{FTBO}(p) = \dfrac{K}{p(1 + T_hp)}$.
+
+32. $\text{FTBF}(p) = \dfrac{K}{p(1 + T_hp) + K} = \dfrac{1}{1 + \frac{1}{K}\,p + \frac{T_h}{K}\,p^2}$. On identifie avec $1 + \frac{2\xi}{\omega_0}p + \frac{p^2}{\omega_0^2}$ :
+
+    $$\omega_0 = \sqrt{\frac{K}{T_h}} \quad ; \quad \xi = \frac{\omega_0}{2K} = \frac{1}{2\sqrt{K\,T_h}}$$
+
+33. $K = 2{,}5 \times 20 = 50\ \text{s}^{-1}$ et $K T_h = 0{,}50$. Donc $\xi = \frac{1}{2\sqrt{0{,}50}} = \frac{\sqrt{2}}{2} \approx 0{,}71$ et $\omega_0 = \sqrt{5000} = 50\sqrt{2} \approx 71\ \text{rad}\cdot\text{s}^{-1}$.
+
+34. On lit $t_{r5\%}\,\omega_0 \approx 3$ pour $\xi \approx 0{,}7$ : $t_{r5\%} \approx \frac{3}{71} \approx 0{,}04\ \text{s}$, bien moins que $0{,}20\ \text{s}$. L'exigence 1.3 est respectée. Le premier dépassement est compris entre 4 et 5 %.
+
+35. À cette vitesse, $e = k\,\omega = 0{,}10 \times 200 = 20\ \text{V}$. Il reste $24 - 20 = 4\ \text{V}$ pour faire passer le courant : $i = \frac{4}{1{,}0} = 4\ \text{A}$, donc $C_m = 0{,}40\ \text{N}\cdot\text{m}$. L'accélération possible est $\frac{C_m - C_r}{J} = \frac{0{,}40 - 0{,}20}{2{,}0 \times 10^{-3}} = 100\ \text{rad}\cdot\text{s}^{-2}$. Il faut donc au moins $\frac{200}{100} = 2{,}0\ \text{s}$ pour démarrer.
+
+36. $\Omega_c(p) = \frac{80}{p^2}$. L'erreur vaut $\Omega_c - \Omega = \frac{\Omega_c(p)}{1 + \text{FTBO}(p)} = \frac{80}{p^2} \times \frac{p(1 + T_hp)}{p(1 + T_hp) + K}$. Théorème de la valeur finale : elle tend vers $\frac{80}{K} = \frac{80}{50} = 1{,}6\ \text{rad}\cdot\text{s}^{-1}$. C'est moins de 1 % de la vitesse finale, et seulement pendant la rampe.
+
+</DsSolution>
+
+## Partie VI — Le calculateur retarde la commande (16 points)
+
+La commande est calculée par un microcontrôleur, qui ajoute un retard pur $T_r$. On garde $K_p = 20$, donc $K = 50\ \text{s}^{-1}$ et $T_h = 0{,}010\ \text{s}$.
+
+37. **(3 pts)** Sans le retard, tracer le diagramme de Bode asymptotique de la FTBO, gain et phase, entre $1$ et $1000\ \text{rad}\cdot\text{s}^{-1}$. On donne $20\log 50 \approx 34\ \text{dB}$.
+38. **(2 pts)** Quel est l'effet d'un retard pur $T_r$ sur le gain et sur la phase ? Calculer cet effet pour $T_r = 5{,}0\ \text{ms}$ et $\omega = 100\ \text{rad}\cdot\text{s}^{-1}$, en degrés.
+
+La figure 6 donne le diagramme de Bode réel de la boucle ouverte avec $T_r = 5{,}0\ \text{ms}$.
+
+<SchemaPlaceholder src="/images/sii/ds/01-bode.svg" alt="Diagramme de Bode de la boucle ouverte entre 10 et 300 rad/s : le gain passe de 14 à -26 dB, la phase de -99 à moins de -210 degrés" caption="Figure 6 — Boucle ouverte avec le retard, pour Kp = 20." />
+
+39. **(3 pts)** Relever la marge de phase et la marge de gain. Indiquer les pulsations utilisées.
+40. **(1 pt)** L'exigence 1.4 est-elle respectée ?
+41. **(3 pts)** Jusqu'à quelle valeur peut-on augmenter $K_p$ en gardant une marge de phase de $45^\circ$ ? On donne $10^{0{,}1} \approx 1{,}26$.
+42. **(3 pts)** Un microcontrôleur moins cher porte le retard à $T_r = 20\ \text{ms}$. Calculer la nouvelle marge de phase pour $K_p = 20$. On donne $\arctan 0{,}45 \approx 24^\circ$. Peut-on l'utiliser avec ce réglage ?
+43. **(1 pt)** À quoi ressemblerait la réponse à un échelon avec cette marge de phase ?
+
+<DsSolution title="Corrigé de la partie VI" points="16 pts">
+
+37. Aux basses pulsations, $\text{FTBO} \approx \frac{50}{j\omega}$ : droite de pente $-20$ dB par décade, qui vaut $34\ \text{dB}$ à $1\ \text{rad}\cdot\text{s}^{-1}$ et coupe $0\ \text{dB}$ à $50\ \text{rad}\cdot\text{s}^{-1}$. Cassure à $\frac{1}{T_h} = 100\ \text{rad}\cdot\text{s}^{-1}$, puis $-40$ dB par décade. La phase passe de $-90^\circ$ à $-180^\circ$.
+
+<SchemaPlaceholder src="/images/sii/ds/01-bode-asymptotes-corrige.svg" alt="Gain asymptotique : pente de -20 dB par décade jusqu'à 100 rad/s, puis -40 ; phase de -90 à -180 degrés avec un saut à 100 rad/s" caption="Asymptotes en rouge, courbe réelle sans retard en bleu." />
+
+38. Le retard ne change pas le gain. Il ajoute une phase de $-\omega T_r$ (en radians). Ici : $100 \times 5{,}0 \times 10^{-3} = 0{,}50\ \text{rad}$, soit environ $-29^\circ$.
+
+39. Le gain vaut $0\ \text{dB}$ pour $\omega \approx 45\ \text{rad}\cdot\text{s}^{-1}$. La phase y vaut environ $-127^\circ$, donc $M_\varphi \approx 53^\circ$. La phase vaut $-180^\circ$ pour $\omega \approx 130\ \text{rad}\cdot\text{s}^{-1}$. Le gain y vaut environ $-12{,}5\ \text{dB}$, donc $M_G \approx 12{,}5\ \text{dB}$.
+
+40. Oui : $53^\circ \ge 45^\circ$ et $12{,}5 \ge 10\ \text{dB}$.
+
+41. Il faut que le gain passe par $0\ \text{dB}$ là où la phase vaut $-135^\circ$, c'est-à-dire vers $56\ \text{rad}\cdot\text{s}^{-1}$. Le gain y vaut environ $-2\ \text{dB}$. On peut donc monter la courbe de $2\ \text{dB}$, ce qui multiplie $K_p$ par $10^{2/20} \approx 1{,}26$ : $K_p \approx 25$.
+
+42. Le gain ne change pas, donc $\omega_{0\text{dB}} \approx 45\ \text{rad}\cdot\text{s}^{-1}$. Le retard vaut $45 \times 0{,}020 = 0{,}90\ \text{rad} \approx 52^\circ$. La phase vaut $-90^\circ - 24^\circ - 52^\circ = -166^\circ$, donc $M_\varphi \approx 14^\circ$. C'est bien trop peu : on ne peut pas l'utiliser avec ce réglage. Il faudrait diminuer $K_p$.
+
+43. Elle dépasserait beaucoup la consigne et oscillerait longtemps avant de se stabiliser.
+
+</DsSolution>
+
+## Partie VII — Le bras aiguilleur (22 points)
+
+Le bras est entraîné par un second moteur, à travers un réducteur de rapport $\frac{1}{50}$. Un potentiomètre mesure son angle $\theta$, avec un gain de $2{,}0\ \text{V}\cdot\text{rad}^{-1}$. La tension du moteur est limitée à $24\ \text{V}$.
+
+<SchemaPlaceholder src="/images/sii/ds/01-bras.svg" alt="Boucle de position : gain 2,0, comparateur, correcteur K1, moteur 20 sur 1 plus 0,05 p, réducteur 1 sur 50, intégrateur 1 sur p, retour par le gain 2,0" caption="Figure 7 — Asservissement de position du bras. Les gains sont en unités SI." />
+
+44. **(2 pts)** Montrer que $\text{FTBO}(p) = \dfrac{K_b}{p\,(1 + 0{,}05\,p)}$ et exprimer $K_b$ en fonction de $K_1$.
+45. **(3 pts)** Écrire la FTBF sous forme canonique. Exprimer $\omega_0$ et $\xi$ en fonction de $K_b$.
+46. **(2 pts)** Quelle valeur de $K_1$ donne $\xi = \frac{\sqrt{2}}{2}$ ? Que vaut alors $\omega_0$ ?
+47. **(2 pts)** À l'aide de la figure 5, donner le temps de réponse à 5 % et le premier dépassement.
+48. **(1 pt)** Conclure sur l'exigence 1.5.
+49. **(2 pts)** La consigne passe brusquement de $0$ à $45^\circ$. Vérifier que la tension du moteur ne sature pas. On donne $\frac{\pi}{4} \approx 0{,}785$.
+50. **(2 pts)** On pourrait aussi envoyer une consigne en rampe, à $3{,}0\ \text{rad}\cdot\text{s}^{-1}$, jusqu'à $45^\circ$. Calculer l'écart entre l'angle demandé et l'angle réel en régime permanent. Pourquoi préfère-t-on un échelon ?
+51. **(3 pts)** À cause des frottements secs, le moteur ne tourne pas tant que sa tension est inférieure à $0{,}80\ \text{V}$. Calculer l'erreur maximale $|\theta_c - \theta|$ à l'arrêt, en radians puis en degrés. La FTBO contient pourtant un intégrateur : expliquer.
+
+Pour rendre le bras plus rapide, on ajoute une boucle interne : on mesure la vitesse $\Omega_b$ du moteur et on retranche $K_t\,\Omega_b$ à la sortie du correcteur, avec $K_t = 0{,}050\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$.
+
+52. **(3 pts)** Montrer que le moteur avec sa boucle interne se comporte comme un premier ordre de gain $10$ et de constante de temps $0{,}025\ \text{s}$.
+53. **(2 pts)** On règle à nouveau $K_1$ pour avoir $\xi = \frac{\sqrt{2}}{2}$. Calculer $K_1$ et le nouveau temps de réponse. Quel problème apparaît pour un échelon de $45^\circ$ ?
+
+<DsSolution title="Corrigé de la partie VII" points="22 pts">
+
+44. $\text{FTBO}(p) = 2{,}0 \times K_1 \times \dfrac{20}{1 + 0{,}05p} \times \dfrac{1}{50} \times \dfrac{1}{p}$, donc $K_b = \dfrac{2{,}0 \times 20}{50}\,K_1 = 0{,}80\,K_1$.
+
+45. Comme à la question 19, le même gain $2{,}0$ sur la consigne et sur le retour donne un retour unitaire :
+
+    $$\text{FTBF}(p) = \frac{1}{1 + \frac{1}{K_b}\,p + \frac{0{,}05}{K_b}\,p^2} \quad ; \quad \omega_0 = \sqrt{\frac{K_b}{0{,}05}} \quad ; \quad \xi = \frac{1}{2\sqrt{0{,}05\,K_b}}$$
+
+46. $\xi = \frac{1}{\sqrt{2}}$ demande $0{,}05\,K_b = \frac{1}{2}$, donc $K_b = 10\ \text{s}^{-1}$ et $K_1 = \frac{10}{0{,}80} = 12{,}5$. Alors $\omega_0 = \sqrt{200} \approx 14\ \text{rad}\cdot\text{s}^{-1}$.
+
+47. $t_{r5\%} \approx \frac{3}{14} \approx 0{,}21\ \text{s}$. Premier dépassement : entre 4 et 5 %, comme à la question 34.
+
+48. $0{,}21 < 0{,}30\ \text{s}$ et le dépassement reste sous 5 % : l'exigence 1.5 est respectée.
+
+49. À l'instant initial, $u = K_1 \times 2{,}0 \times 0{,}785 = 12{,}5 \times 1{,}57 \approx 19{,}6\ \text{V}$. C'est moins que $24\ \text{V}$, et la tension diminue ensuite : pas de saturation.
+
+50. La FTBO est de classe 1 : l'écart vaut $\frac{3{,}0}{K_b} = 0{,}30\ \text{rad}$, soit environ $17^\circ$. La rampe dure $\frac{0{,}785}{3{,}0} \approx 0{,}26\ \text{s}$ et le bras a $\frac{1}{K_b} = 0{,}10\ \text{s}$ de retard : il arrive après $0{,}30\ \text{s}$, trop tard pour l'exigence 1.5.
+
+51. Le bras s'arrête dès que $K_1 \times 2{,}0 \times |\theta_c - \theta| \le 0{,}80\ \text{V}$ : l'erreur peut atteindre $\frac{0{,}80}{25} = 0{,}032\ \text{rad} \approx 1{,}8^\circ$ (c'est 4 % de $45^\circ$).
+
+    L'intégrateur de la FTBO est placé **après** le moteur, donc après les frottements. Quand le moteur s'arrête, son entrée est nulle et il ne corrige plus rien. Pour annuler cette erreur, il faudrait une action intégrale avant les frottements, dans le correcteur.
+
+52. En notant $V$ la sortie du correcteur : $\Omega_b = \dfrac{20}{1 + 0{,}05p}\,(V - K_t\,\Omega_b)$, donc $\dfrac{\Omega_b}{V} = \dfrac{20}{1 + 20K_t + 0{,}05p}$. Avec $20K_t = 1$ : $\dfrac{\Omega_b}{V} = \dfrac{20}{2 + 0{,}05p} = \dfrac{10}{1 + 0{,}025p}$.
+
+53. Le nouveau gain vaut $K_b = 2{,}0 \times K_1 \times 10 \times \frac{1}{50} = 0{,}40\,K_1$. Il faut $0{,}025\,K_b = \frac{1}{2}$ : $K_b = 20\ \text{s}^{-1}$ et $K_1 = 50$. Alors $\omega_0 = \sqrt{\frac{20}{0{,}025}} = \sqrt{800} \approx 28\ \text{rad}\cdot\text{s}^{-1}$ et $t_{r5\%} \approx 0{,}11\ \text{s}$ : deux fois plus rapide.
+
+    Mais un échelon de $45^\circ$ demanderait $50 \times 1{,}57 \approx 79\ \text{V}$ : la tension sature et le bras ne va pas aussi vite que le calcul le dit.
+
+</DsSolution>
+
+## Partie VIII — Bilan (2 points)
+
+54. **(2 pts)** Pour chacune des exigences 1.1 à 1.5, dire si elle est respectée et avec quel réglage.
+
+<DsSolution title="Corrigé de la partie VIII" points="2 pts">
+
+54. Réglages retenus : correcteur PI avec $K_p = 20$ et $T_i = 0{,}20\ \text{s}$ pour le tapis, correcteur proportionnel $K_1 = 12{,}5$ pour le bras.
+
+    | Exigence | Résultat |
+    | :---: | :--- |
+    | 1.1 | 4500 colis par heure : respectée |
+    | 1.2 | erreur nulle avec le PI, même avec des colis : respectée |
+    | 1.3 | environ $0{,}04\ \text{s}$ sans le retard du calculateur, moins de $0{,}10\ \text{s}$ avec : respectée |
+    | 1.4 | $53^\circ$ et $12{,}5\ \text{dB}$ avec un retard de $5\ \text{ms}$ : respectée |
+    | 1.5 | $0{,}21\ \text{s}$ et moins de 5 % de dépassement : respectée |
 
 </DsSolution>
