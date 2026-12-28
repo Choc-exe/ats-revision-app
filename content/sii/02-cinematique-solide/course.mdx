@@ -75,6 +75,28 @@ $$\vec{V}(B \in S_2/S_1) = \vec{V}(A \in S_2/S_1) + \vec{BA} \wedge \vec{\Omega}
 $$\mathcal{V}(S_2/S_0) = \mathcal{V}(S_2/S_1) + \mathcal{V}(S_1/S_0) \iff \begin{cases} \vec{\Omega}(S_2/S_0) = \vec{\Omega}(S_2/S_1) + \vec{\Omega}(S_1/S_0) \\ \vec{V}(A \in S_2/S_0) = \vec{V}(A \in S_2/S_1) + \vec{V}(A \in S_1/S_0) \end{cases}$$
 * **Contact ponctuel et Vitesse de glissement** : Soient deux solides $S_1$ et $S_2$ en contact ponctuel en $I$ de normale au plan tangent commun $\vec{n}$. Par non-pénétration, $\vec{V}(I \in S_2/S_1) \cdot \vec{n} = 0$, de sorte que le vecteur **vitesse de glissement de $S_2$ par rapport à $S_1$ en $I$**, défini par $\vec{V}_g(I \in S_2/S_1) = \vec{V}(I \in S_2/S_1) = \vec{V}(I \in S_2/S_0) - \vec{V}(I \in S_1/S_0)$, appartient au plan tangent. Il y a **roulement sans glissement (RSG)** en $I$ si et seulement si **$\vec{V}(I \in S_2/S_1) = \vec{0}$**.
 
+### Liaison équivalente
+Deux liaisons associées peuvent être remplacées par une seule, la **liaison équivalente** : elle permet exactement les mêmes mouvements entre les deux solides étudiés. On la trouve en comparant les torseurs cinématiques, écrits **au même point**.
+
+<SchemaPlaceholder src="/images/sii/liaisons-serie-parallele.svg" alt="Deux graphes de liaisons. En série : le solide 1 est relié au solide 2 par L1, et 2 est relié à 3 par L2. En parallèle : les solides 1 et 2 sont reliés à la fois par L1 et par L2." caption="Figure 2.1 — Deux liaisons en série, puis en parallèle." />
+
+<CriticalFormula title="À connaître absolument — Deux liaisons en série ou en parallèle">
+* **En série**, les mouvements s'ajoutent : $\mathcal{V}_{\text{éq}} = \mathcal{V}(S_3/S_1) = \mathcal{V}(S_3/S_2) + \mathcal{V}(S_2/S_1)$.
+* **En parallèle**, il ne reste que les mouvements permis par les deux liaisons : $\mathcal{V}_{\text{éq}} = \mathcal{V}_{L_1}(S_2/S_1) = \mathcal{V}_{L_2}(S_2/S_1)$.
+</CriticalFormula>
+
+**Méthode.** Écris le torseur de chaque liaison en son centre. Transporte-les au même point avec la formule de Varignon. Additionne-les (série) ou égale-les composante par composante (parallèle). Reconnais enfin la liaison grâce aux mobilités qui restent.
+
+**Exemple en série.** Un pivot d'axe $(A, \vec{x})$ apporte $\omega\,\vec{x}$, une glissière de direction $\vec{x}$ apporte $v\,\vec{x}$. Ensemble, elles permettent une rotation et une translation indépendantes : c'est un **pivot glissant** d'axe $(A, \vec{x})$.
+
+**Exemple en parallèle.** Deux rotules de centres $A$ et $B$ relient les solides 1 et 2, avec $\vec{AB} = L\,\vec{x}$. On note $\vec{\Omega} = p\,\vec{x} + q\,\vec{y} + r\,\vec{z}$. La première rotule impose $\vec{V}(A) = \vec{0}$, donc $\vec{V}(B) = \vec{V}(A) + \vec{\Omega} \wedge \vec{AB} = L\,(r\,\vec{y} - q\,\vec{z})$. La seconde impose $\vec{V}(B) = \vec{0}$, donc $q = r = 0$. Seule la rotation autour de $\vec{x}$ reste possible : c'est un **pivot** d'axe $(A, \vec{x})$.
+
+| Association | Liaison équivalente |
+| :--- | :--- |
+| Pivot et glissière de même direction, en série | Pivot glissant |
+| Deux rotules de centres distincts, en parallèle | Pivot, d'axe la droite des centres |
+| Rotule et linéaire annulaire de centres distincts, en parallèle (l'axe de la seconde passe par le centre de la rotule) | Pivot : c'est le montage courant d'un arbre sur deux roulements |
+
 ---
 
 ## 4. Lois Entrée-Sortie et Transmetteurs de puissance
@@ -84,7 +106,7 @@ Pour déterminer la **loi entrée-sortie** d'un mécanisme à chaîne fermée (e
 1. **Fermeture géométrique** : On écrit la relation de Chasles vectorielle sur une boucle fermée de points caractéristiques $\vec{AB} + \vec{BC} + \vec{CA} = \vec{0}$, puis on projette dans la base fixe $\mathcal{B}_0$ pour obtenir un système de 2 ou 3 équations scalaires reliant le paramètre de sortie au paramètre d'entrée.
 2. **Fermeture cinématique** : On écrit la composition des torseurs cinématiques sur la boucle fermée $\mathcal{V}(S_n/S_0) = \mathcal{V}(S_n/S_{n-1}) + \dots + \mathcal{V}(S_1/S_0) = \{0\}$ au même point, ce qui fournit un système linéaire entre les vitesses.
 
-<SchemaPlaceholder alt="Schéma cinématique d'un mécanisme bielle-manivelle illustrant le triangle de fermeture géométrique OAB" caption="Figure 2.1 — Chaîne fermée de solides (bielle-manivelle) et contour de fermeture géométrique." src="/images/sii/fermeture-geometrique-bielle-manivelle.png"/>
+<SchemaPlaceholder alt="Schéma cinématique d'un mécanisme bielle-manivelle illustrant le triangle de fermeture géométrique OAB" caption="Figure 2.2 — Chaîne fermée de solides (bielle-manivelle) et contour de fermeture géométrique." src="/images/sii/fermeture-geometrique-bielle-manivelle.png"/>
 
 ### Rapport de transmission des transmetteurs de puissance usuels
 <CriticalFormula title="Lois entrée-sortie cinématiques des transmetteurs">

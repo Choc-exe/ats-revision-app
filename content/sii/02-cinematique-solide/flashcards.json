@@ -181,5 +181,18 @@
     "category": "Piège Classique",
     "front": "Le point de contact d'une roue qui roule sans glisser",
     "back": "Sa vitesse est nulle à cet instant, mais son accélération ne l'est pas. À l'instant suivant, c'est un autre point de la roue qui touche le sol."
+  },
+  {
+    "id": "fc-sii-02-27",
+    "category": "Méthode",
+    "front": "Trouver la liaison équivalente à deux liaisons",
+    "back": "On écrit les deux torseurs cinématiques au même point. En série, on les additionne. En parallèle, on les égale : il ne reste que les mouvements communs.",
+    "tip": "Le graphe des liaisons montre la différence : une chaîne 1-2-3 en série, deux arcs entre 1 et 2 en parallèle."
+  },
+  {
+    "id": "fc-sii-02-28",
+    "category": "Théorème",
+    "front": "Rotule et linéaire annulaire en parallèle : quelle liaison équivalente ?",
+    "back": "Un pivot, si l'axe de la linéaire annulaire passe par le centre de la rotule et si les deux centres sont distincts. C'est le montage courant d'un arbre sur deux roulements."
   }
 ]
