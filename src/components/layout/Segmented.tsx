@@ -49,7 +49,7 @@ export default function Segmented<T extends string | number>({ label, options, v
               setMoved(true);
               onChange(option.id);
             }}
-            className={`relative flex items-center justify-center gap-2 rounded-lg px-1 py-2 text-sm font-bold tabular-nums cursor-pointer transition-colors duration-200 ${
+            className={`relative flex items-center justify-center gap-2 rounded-lg px-1 py-2 text-sm ${count > 4 ? "max-sm:text-[13px]" : ""} font-bold tabular-nums cursor-pointer transition-colors duration-200 ${
               active ? "text-blue-700 dark:text-white" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
