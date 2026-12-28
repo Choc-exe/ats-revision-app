@@ -70,6 +70,12 @@ Pour tous réels $(a, b) \neq (0, 0)$, on transforme une combinaison linéaire d
 $$a\cos(\omega t) + b\sin(\omega t) = A\cos(\omega t - \varphi) \quad \text{avec} \quad A = \sqrt{a^2 + b^2} \quad \text{et} \quad \begin{cases} \cos\varphi = \frac{a}{A} \\ \sin\varphi = \frac{b}{A} \end{cases}$$
 </CriticalFormula>
 
+**Angle et rapport de longueurs.** Soit $A$, $B$, $C$ trois points distincts, d'affixes $a$, $b$, $c$ :
+
+$$\left|\frac{c - b}{a - b}\right| = \frac{BC}{BA} \quad ; \quad \arg\left(\frac{c - b}{a - b}\right) = (\overrightarrow{BA}, \overrightarrow{BC}) \text{ à } 2\pi \text{ près}$$
+
+Un quotient **imaginaire pur** signale un angle droit en $B$. Un quotient de **module** $1$ signale $BA = BC$. Exemple : $a = 2$, $b = 1$ et $c = 1 + 2i$ donnent $\frac{c - b}{a - b} = 2i$. Le triangle est rectangle en $B$ et $BC = 2\,BA$.
+
 ---
 
 ## 4. Équations du second degré et Racines $n$-ièmes dans $\mathbb{C}$
@@ -96,6 +102,12 @@ $$z_k = \sqrt[n]{r}\,e^{i\left(\frac{\alpha}{n} + \frac{2k\pi}{n}\right)} \quad 
   alt="Cercle trigonométrique représentant les racines 3-ièmes (triangle équilatéral 1, j, j²) et 4-ièmes (carré 1, i, -1, -i) de l'unité"
   caption="Figure 1.1 — Représentation géométrique des racines n-ièmes de l'unité sur le cercle trigonométrique."
 />
+
+**Factoriser avec les racines.** Si un polynôme $P$ de degré $n$, de coefficient dominant $c$, a $n$ racines distinctes $z_1, \dots, z_n$, alors $P(z) = c\,(z - z_1)\cdots(z - z_n)$. Si $P$ est à coefficients réels, on regroupe les racines conjuguées pour revenir à des coefficients réels :
+
+$$(x - w)(x - \bar{w}) = x^2 - 2\,\mathrm{Re}(w)\,x + |w|^2$$
+
+Exemple avec $j = \mathrm{e}^{\frac{2i\pi}{3}}$ : $x^3 - 1 = (x - 1)(x - j)(x - \bar{j}) = (x - 1)(x^2 + x + 1)$.
 
 ---
 

@@ -57,6 +57,10 @@ $$\dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G)$$
 $$E = F \oplus G \iff \begin{cases} F \cap G = \{0_E\} \\ \dim(F) + \dim(G) = \dim(E) \end{cases}$$
 </CriticalFormula>
 
+**Base d'un ensemble de solutions.** On résout le système, puis on écrit la solution générale en mettant chaque inconnue secondaire en facteur. Les vecteurs obtenus forment une base, et la dimension est le nombre d'inconnues secondaires. Exemple : $x + 2y - z = 0$ dans $\mathbb{R}^3$ donne $x = -2y + z$, donc $(x, y, z) = y\,(-2, 1, 0) + z\,(1, 0, 1)$. La dimension vaut $2$ : c'est un plan.
+
+**Équations d'un $\text{Vect}$.** Un vecteur $v$ est dans $\text{Vect}(u_1, \dots, u_p)$ si et seulement si le système $\lambda_1u_1 + \dots + \lambda_pu_p = v$ a une solution. On échelonne : les conditions de compatibilité sont les équations cherchées. Exemple : pour $v = (x, y, z)$ et $\text{Vect}\big((1, 1, 0), (0, 1, 1)\big)$, on lit $\lambda_1 = x$, puis $\lambda_2 = y - x$, puis la condition $z = y - x$.
+
 ---
 
 ## 3. Applications linéaires et Théorème du rang
@@ -76,6 +80,10 @@ $$\dim(E) = \dim(\text{Ker}(u)) + \text{rg}(u)$$
 $$u \text{ est bijective (isomorphisme)} \iff u \text{ est injective } (\text{Ker}(u) = \{0_E\}) \iff u \text{ est surjective } (\text{rg}(u) = \dim F)$$
 </CriticalFormula>
 
+**Rang d'une matrice.** C'est la dimension de l'espace engendré par ses colonnes. Il est égal au nombre de pivots après échelonnement. Les colonnes **d'origine** situées à la place des pivots forment une base de l'image. Une matrice et sa transposée ont le même rang. Sur un ordinateur, les arrondis peuvent donner un très petit nombre au lieu de $0$ : on teste $|x| < 10^{-10}$ plutôt que $x = 0$.
+
+**Déterminée par une base.** Une application linéaire est entièrement déterminée par les images des vecteurs d'une base. Pour montrer que $u = v$, il suffit donc de vérifier $u(e_k) = v(e_k)$ pour chaque vecteur $e_k$ d'une base.
+
 ---
 
 ## 4. Représentations matricielles, Changement de base et Trace
@@ -90,6 +98,8 @@ Soient $\mathcal{B}$ l'ancienne base de $E$ et $\mathcal{B}'$ la nouvelle base d
 $$A' = P^{-1}\,A\,P$$
 Deux matrices carrées $A$ et $A'$ vérifiant $A' = P^{-1}AP$ (avec $P$ inversible) sont dites **semblables** ; elles ont même rang et même trace.
 </CriticalFormula>
+
+**Puissances.** Si $A' = P^{-1}AP$, alors $A = PA'P^{-1}$. Dans le produit $A \times A \times \dots \times A$, les facteurs $P^{-1}P$ se simplifient : $A^n = P\,A'^n\,P^{-1}$. C'est utile dès que $A'$ est plus simple que $A$.
 
 ### Trace et Transposée d'une matrice
 * **Trace d'une matrice carrée $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{K})$** : Somme des coefficients diagonaux $\text{Tr}(A) = \sum_{i=1}^n a_{i,i}$. La trace est linéaire et vérifie pour toutes matrices $A, B$ : **$\text{Tr}(A\,B) = \text{Tr}(B\,A)$**, d'où l'invariance par similitude $\text{Tr}(P^{-1}AP) = \text{Tr}(A)$.

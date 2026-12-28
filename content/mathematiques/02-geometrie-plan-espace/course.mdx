@@ -46,11 +46,17 @@ Soit $\mathcal{D}$ la droite d'équation cartésienne $ax + by + c = 0$ (de vect
 $$d(M_0, \mathcal{D}) = \frac{|\vec{AM_0}\cdot\vec{n}|}{\|\vec{n}\|} = \frac{|a\,x_0 + b\,y_0 + c|}{\sqrt{a^2 + b^2}}$$
 </CriticalFormula>
 
+**Projeté et symétrique.** Le projeté orthogonal $H$ de $M_0$ sur une droite de vecteur normal $\vec{n}$ vérifie $\overrightarrow{M_0H} = t\,\vec{n}$. On écrit les coordonnées de $H$ en fonction de $t$, puis on traduit que $H$ est sur la droite. Le symétrique $M'$ de $M_0$ vérifie $\overrightarrow{M_0M'} = 2\,\overrightarrow{M_0H}$. Exemple : $M_0(3, 3)$ et la droite $x + y - 2 = 0$. $H(3 + t, 3 + t)$ donne $t = -2$, donc $H(1, 1)$ et $M'(-1, -1)$. La méthode est la même pour un plan de l'espace.
+
 ### Cercles du plan
 Un cercle $\mathcal{C}$ de centre $\Omega(x_0, y_0)$ et de rayon $R > 0$ est caractérisé par :
 * **Équation cartésienne** : $(x - x_0)^2 + (y - y_0)^2 = R^2 \iff x^2 + y^2 - 2x_0 x - 2y_0 y + (x_0^2 + y_0^2 - R^2) = 0$ (pour retrouver le centre et le rayon à partir d'une équation développée $x^2 + y^2 + ax + by + c = 0$, on procède par **mise sous forme canonique** des trinômes en $x$ et en $y$).
 * **Représentation paramétrique** : $x(t) = x_0 + R\cos(t)$ et $y(t) = y_0 + R\sin(t)$ pour $t \in [0, 2\pi[$.
 * **Cercle défini par un diamètre $[AB]$** : $M(x, y) \in \mathcal{C} \iff \vec{MA}\cdot\vec{MB} = 0 \iff (x - x_A)(x - x_B) + (y - y_A)(y - y_B) = 0$.
+
+**Tangente à un cercle.** En un point $T$ du cercle de centre $\Omega$, la tangente est perpendiculaire au rayon : $M$ est sur la tangente si $\overrightarrow{TM} \cdot \overrightarrow{\Omega T} = 0$. Exemple : au point $T(3, 4)$ du cercle $x^2 + y^2 = 25$, la tangente a pour équation $3x + 4y - 25 = 0$.
+
+Une droite est tangente au cercle si et seulement si sa **distance au centre est égale au rayon**. Pour trouver les tangentes qui passent par un point extérieur, on écrit une droite quelconque passant par ce point, puis on impose cette condition.
 
 ---
 
@@ -77,6 +83,8 @@ $$[\vec{u}, \vec{v}, \vec{w}] = (\vec{u}\wedge\vec{v})\cdot\vec{w} = \det(\vec{u
 * Il est **trilinéaire** et **antisymétrique** (il change de signe si l'on échange deux vecteurs, et reste invariant par permutation circulaire : $[\vec{u}, \vec{v}, \vec{w}] = [\vec{v}, \vec{w}, \vec{u}] = [\vec{w}, \vec{u}, \vec{v}]$).
 * **Interprétation géométrique et Coplanarité** : La valeur absolue $|[\vec{u}, \vec{v}, \vec{w}]|$ est égale au **volume du parallélépipède** construit sur $\vec{u}, \vec{v}, \vec{w}$. Trois vecteurs $\vec{u}, \vec{v}, \vec{w}$ sont **coplanaires** (famille liée dans $\mathbb{R}^3$) si et seulement si **$[\vec{u}, \vec{v}, \vec{w}] = 0$**.
 
+**Aires et volumes.** L'aire du triangle $ABC$ vaut $\frac{1}{2}\,\|\overrightarrow{AB} \wedge \overrightarrow{AC}\|$. Le volume du tétraèdre $ABCD$ vaut $\frac{1}{6}$ de la valeur absolue du produit mixte de $\overrightarrow{AB}$, $\overrightarrow{AC}$ et $\overrightarrow{AD}$. Il vaut aussi $\frac{1}{3} \times$ aire d'une face $\times$ hauteur : on en déduit une hauteur, donc une distance. Exemple : avec trois arêtes perpendiculaires de longueurs $1$, $2$ et $3$, le volume vaut $\frac{6}{6} = 1$.
+
 ---
 
 ## 4. Plans, Droites et Sphères de l'espace
@@ -99,6 +107,10 @@ $$d(M_0, \mathcal{P}) = \frac{|\vec{AM_0}\cdot\vec{n}|}{\|\vec{n}\|} = \frac{|a\
 * **Distance d'un point $M_0$ à une droite $\mathcal{D}$** passant par $A$ et dirigée par $\vec{u} \neq \vec{0}$ :
 $$d(M_0, \mathcal{D}) = \frac{\|\vec{AM_0}\wedge\vec{u}\|}{\|\vec{u}\|}$$
 </CriticalFormula>
+
+**Angles.** Pour deux droites, on prend les vecteurs directeurs. Pour deux plans, on prend les vecteurs normaux. Dans les deux cas, l'angle aigu $\theta$ vérifie $\cos\theta = \frac{|\vec{v}_1 \cdot \vec{v}_2|}{\|\vec{v}_1\|\,\|\vec{v}_2\|}$. Exemple : les plans $z = 0$ et $x + z = 0$ ont pour normales $(0, 0, 1)$ et $(1, 0, 1)$, donc $\cos\theta = \frac{1}{\sqrt{2}}$ et $\theta = \frac{\pi}{4}$.
+
+**Intersection de deux droites paramétrées.** On utilise **deux paramètres différents**, $t$ et $s$. On obtient trois équations à deux inconnues : on en résout deux, puis on vérifie la troisième. Exemple : $(t, t, 1)$ et $(2, s, s - 1)$ donnent $t = 2$ et $s = 2$, et la troisième équation $1 = s - 1$ est vraie. Elles se coupent en $(2, 2, 1)$. Attention, deux mobiles ne se rencontrent que s'ils passent en ce point **au même instant**.
 
 ### Sphères et intersection Sphère-Plan
 La sphère $\mathcal{S}$ de centre $\Omega(x_0, y_0, z_0)$ et de rayon $R > 0$ a pour équation cartésienne en repère orthonormé :

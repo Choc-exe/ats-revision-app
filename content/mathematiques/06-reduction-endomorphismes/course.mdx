@@ -26,7 +26,13 @@ $$\det(A\,B) = \det(A)\,\det(B) \quad ; \quad \det(A^\top) = \det(A) \quad ; \qu
 * **Matrice triangulaire ou diagonale (ou triangulaire par blocs)** : Le déterminant d'une matrice triangulaire est égal au **produit de ses coefficients diagonaux** ; et pour une matrice par blocs : $\det\begin{pmatrix} A & B \\ 0 & D \end{pmatrix} = \det(A)\,\det(D)$.
 </CriticalFormula>
 
-* **Méthode pratique de calcul** : On utilise les opérations élémentaires $C_i \leftarrow C_i + \lambda C_j$ ou $L_i \leftarrow L_i + \lambda L_j$ (qui **ne modifient pas** le déterminant) pour faire apparaître un maximum de zéros sur une ligne ou une colonne, puis on développe par rapport à cette ligne ou colonne en appliquant la règle des signes $(-1)^{i+j}$.
+* **Méthode pratique de calcul** : On utilise les opérations élémentaires $C_i \leftarrow C_i + \lambda C_j$ ou $L_i \leftarrow L_i + \lambda L_j$, avec $i \neq j$ (elles **ne modifient pas** le déterminant), pour faire apparaître un maximum de zéros sur une ligne ou une colonne, puis on développe par rapport à cette ligne ou colonne en appliquant la règle des signes $(-1)^{i+j}$.
+
+**Développer selon la première ligne :**
+
+$$\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix} = a\begin{vmatrix} e & f \\ h & i \end{vmatrix} - b\begin{vmatrix} d & f \\ g & i \end{vmatrix} + c\begin{vmatrix} d & e \\ g & h \end{vmatrix}$$
+
+Chaque petit déterminant s'obtient en barrant la ligne et la colonne du coefficient. Exemple : $\begin{vmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 2 \end{vmatrix} = 2 \times 5 - 1 \times 2 + 0 = 8$.
 
 ---
 
@@ -94,10 +100,13 @@ Une famille $(e_1, \dots, e_n)$ de $\mathbb{R}^n$ est une **base orthonormale (B
 
 ### Matrices orthogonales, Isométries et Théorème spectral
 * **Matrice orthogonale et Groupe orthogonal $O_n(\mathbb{R})$** : Une matrice $P \in \mathcal{M}_n(\mathbb{R})$ est dite **orthogonale** si elle vérifie **$P^\top\,P = I_n$** (c'est-à-dire si elle est inversible et **$P^{-1} = P^\top$**), ce qui équivaut à dire que ses colonnes (ainsi que ses lignes) forment une **base orthonormale de $\mathbb{R}^n$**.
-* **Isométries vectorielles** : Un endomorphisme $u \in \mathcal{L}(\mathbb{R}^n)$ conserve la norme ($\forall x, \|u(x)\| = \|x\|$) si et seulement si sa matrice dans une base orthonormale est orthogonale. Le déterminant d'une matrice orthogonale vaut toujours **$\det(P) = +1$** (isométrie directe / rotation en 2D de matrice $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$) ou **$\det(P) = -1$** (isométrie indirecte / réflexion).
+* **Isométries vectorielles** : Un endomorphisme $u \in \mathcal{L}(\mathbb{R}^n)$ conserve la norme ($\forall x, \|u(x)\| = \|x\|$) si et seulement si sa matrice dans une base orthonormale est orthogonale. Le déterminant d'une matrice orthogonale vaut toujours **$\det(P) = +1$** (isométrie directe / rotation en 2D de matrice $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$) ou **$\det(P) = -1$** (isométrie indirecte ; dans le plan, c'est une réflexion).
+* **Dans l'espace**, si $\det(P) = +1$ et $P \neq I_3$, c'est une **rotation**. Son axe est la droite des vecteurs invariants, $\text{Ker}(P - I_3)$. Son angle $\theta$ vérifie $\text{Tr}(P) = 1 + 2\cos\theta$, car la trace ne dépend pas de la base. Le signe de $\theta$ dépend de l'orientation choisie pour l'axe.
 
 <CriticalFormula title="Théorème Spectral (Matrices symétriques réelles)">
 Pour toute **matrice symétrique à coefficients réels** $A \in \mathcal{M}_n(\mathbb{R})$ (c'est-à-dire vérifiant **$A^\top = A$**), $A$ est **diagonalisable dans $\mathbb{R}$ dans une base orthonormale de vecteurs propres** : il existe une matrice **orthogonale** $P \in O_n(\mathbb{R})$ ($P^{-1} = P^\top$) et une matrice diagonale réelle $D$ telles que :
 $$D = P^{-1}\,A\,P = P^\top\,A\,P$$
 *(Application directe en Physique et SII : la **matrice d'inertie** d'un solide étant symétrique réelle, il existe toujours un repère orthonormé principal d'inertie dans lequel elle est diagonale)*.
 </CriticalFormula>
+
+**Application à une courbe du plan.** Soit $S$ symétrique réelle d'ordre $2$, avec $S = PDP^\top$. On étudie la courbe d'équation $X^\top S\,X = k$, avec $k > 0$. On pose $X = PX'$ : ce sont les coordonnées dans la base orthonormale de vecteurs propres. L'équation devient $\lambda_1 x'^2 + \lambda_2 y'^2 = k$ : le terme en $xy$ a disparu. Si $\lambda_1 > 0$ et $\lambda_2 > 0$, c'est une **ellipse**, d'équation $\frac{x'^2}{a^2} + \frac{y'^2}{b^2} = 1$. Ses demi-axes $a = \sqrt{\frac{k}{\lambda_1}}$ et $b = \sqrt{\frac{k}{\lambda_2}}$ sont portés par les nouveaux axes. Exemple : $x'^2 + 3y'^2 = 3$ donne $a = \sqrt{3}$ et $b = 1$.

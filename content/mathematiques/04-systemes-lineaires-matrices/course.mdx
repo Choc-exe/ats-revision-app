@@ -35,6 +35,16 @@ Soit $A \in \mathcal{M}_{n,p}(\mathbb{R})$ la matrice dont les colonnes sont les
 * **Famille génératrice** : $(u_1, \dots, u_p)$ engendre $\mathbb{R}^n$ $\iff$ pour tout second membre $B$, le système $A\,X = B$ est compatible $\iff$ **le nombre de pivots est égal à $n$** (nombre de lignes).
 </CriticalFormula>
 
+**Méthode du pivot.**
+1. Dans la première colonne, on choisit un coefficient non nul, le **pivot**, et on place sa ligne en haut.
+2. On annule les coefficients situés dessous avec $L_i \leftarrow L_i - \lambda L_1$.
+3. On recommence avec les lignes et les colonnes qui restent. Si une colonne n'a pas de pivot, on passe à la suivante.
+4. On résout de bas en haut.
+
+**Exemple.** $\begin{cases} x + y + z = 6 \\ 2x + 3y + z = 11 \\ x + 2y + 2z = 11 \end{cases}$ Avec $L_2 - 2L_1$ et $L_3 - L_1$, on obtient $y - z = -1$ et $y + z = 5$. Puis $L_3 - L_2$ donne $2z = 6$. Donc $z = 3$, $y = 2$ et $x = 1$.
+
+**Avec un paramètre.** On ne divise **jamais** par une expression qui peut s'annuler. On échelonne, puis on étudie à part les valeurs du paramètre qui annulent un pivot. Exemple : $x + y = 2$ et $x + my = 3$ donnent $(m - 1)\,y = 1$. Si $m = 1$, on lit $0 = 1$ : il n'y a aucune solution. Sinon, $y = \frac{1}{m - 1}$ et la solution est unique.
+
 ---
 
 ## 2. Polynômes et Fractions rationnelles
@@ -45,6 +55,12 @@ Soit $\mathbb{K}[X]$ l'ensemble des polynômes à coefficients dans $\mathbb{K} 
 * **Division euclidienne** : Pour tout $A \in \mathbb{K}[X]$ et tout $B \in \mathbb{K}[X] \setminus \{0\}$, il existe un unique couple $(Q, R)$ de polynômes (quotient et reste) tel que **$A = B\,Q + R$** avec **$\deg(R) < \deg(B)$**.
 * **Racines et multiplicité** : Un scalaire $a \in \mathbb{K}$ est une **racine** (ou zéro) de $P$ si $P(a) = 0$, ce qui équivaut à dire que $(X - a)$ divise $P$. Plus généralement, $a$ est racine d'**ordre de multiplicité $\alpha \in \mathbb{N}^*$** si $(X - a)^\alpha$ divise $P$ et $(X - a)^{\alpha+1}$ ne divise pas $P$, ce qui est caractérisé par les dérivées successives :
 $$P(a) = P'(a) = \dots = P^{(\alpha - 1)}(a) = 0 \quad \text{et} \quad P^{(\alpha)}(a) \neq 0$$
+
+* **Nombre de racines** : un polynôme non nul de degré $n$ a au plus $n$ racines. Donc un polynôme de $\mathbb{K}_n[X]$ qui a au moins $n + 1$ racines distinctes est **nul**.
+
+**Trouver un reste sans poser la division.** Pour diviser $A$ par $(X - a)(X - b)$ avec $a \neq b$, on écrit $A = (X - a)(X - b)\,Q + \alpha X + \beta$, puis on évalue en $a$ et en $b$ : $Q$ disparaît. Exemple : pour $X^n$ divisé par $(X - 1)(X - 3)$, on trouve $\alpha + \beta = 1$ et $3\alpha + \beta = 3^n$.
+
+**Appliquer à une matrice.** Une égalité entre polynômes reste vraie si on remplace $X$ par une matrice carrée $M$ et la constante $1$ par $I$. Si $(M - I)(M - 3I) = 0$, l'égalité précédente donne $M^n = \alpha M + \beta I$.
 
 ### Factorisation irréductible, Relations coefficients-racines et Éléments simples
 * **Théorème de d'Alembert-Gauss** : Tout polynôme non constant de $\mathbb{C}[X]$ admet au moins une racine dans $\mathbb{C}$. Par conséquent :
@@ -58,6 +74,8 @@ $$\sum_{k=1}^n x_k = -\frac{a_{n-1}}{a_n} \quad \text{et} \quad \prod_{k=1}^n x_
 Si $\deg(A) \ge \deg(B)$, on effectue d'abord la division euclidienne $A = B\,E + A_1$ pour isoler la **partie entière $E$**. Pour la partie polaire relative à un **pôle simple $a$** ($B(a) = 0$ et $B'(a) \neq 0$ avec $B(X) = (X - a)Q(X)$), le coefficient $\lambda$ de $\frac{\lambda}{X - a}$ s'obtient directement par multiplication par $(X - a)$ puis évaluation en $X = a$ (ou via la dérivée) :
 $$\lambda = \lim_{X \to a} (X - a)\frac{A(X)}{B(X)} = \frac{A(a)}{Q(a)} = \frac{A(a)}{B'(a)}$$
 </CriticalFormula>
+
+**Diviser par un trinôme.** Si $a \neq b$ sont deux racines de $P$, alors $(X - a)(X - b)$ divise $P$. Si $P$ est à coefficients réels et si $z$ est racine, $\bar{z}$ l'est aussi. Exemple : $P = X^3 + 2X^2 + 2X + 1$ et $j = \mathrm{e}^{\frac{2i\pi}{3}}$, qui vérifie $1 + j + j^2 = 0$ et $j^3 = 1$. $P(j) = 2 + 2(j + j^2) = 0$. Comme $P$ est à coefficients réels, $\bar{j}$ est aussi racine, donc $(X - j)(X - \bar{j}) = X^2 + X + 1$ divise $P$. On trouve le quotient en identifiant les coefficients : $P = (X^2 + X + 1)(X + 1)$.
 
 ---
 

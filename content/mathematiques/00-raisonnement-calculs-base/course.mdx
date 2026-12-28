@@ -50,6 +50,10 @@ Pour montrer que $P(n)$ est vraie pour tout $n \ge n_0$ :
 * Pour $n = 1$ : $1 = \frac{1 \times 2}{2}$, vrai.
 * Si la formule est vraie au rang $n$, alors $\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2}$ : elle est vraie au rang $n+1$.
 
+**Disjonction de cas.** On découpe le problème en cas qui couvrent toutes les possibilités, puis on traite chaque cas. Un entier $n$ s'écrit $2k$ ou $2k + 1$. Selon son reste dans la division par $3$, il s'écrit aussi $3k$, $3k + 1$ ou $3k + 2$.
+
+**Exemple.** $n(n + 1)$ est toujours pair. Si $n = 2k$, alors $n$ est pair, donc le produit aussi. Si $n = 2k + 1$, alors $n + 1 = 2(k + 1)$ est pair, donc le produit aussi.
+
 ---
 
 ## 2. Ensembles
@@ -118,10 +122,25 @@ $$\cos(2a) = 2\cos^2 a - 1 = 1 - 2\sin^2 a \quad ; \quad \sin(2a) = 2\sin a\cos 
 $$\cos a\cos b = \frac{1}{2}\big(\cos(a+b) + \cos(a-b)\big)$$
 </CriticalFormula>
 
+**Angles associés.** On les retrouve sur le cercle trigonométrique :
+
+| | $-x$ | $\pi - x$ | $\pi + x$ | $\frac{\pi}{2} - x$ | $\frac{\pi}{2} + x$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| $\cos$ | $\cos x$ | $-\cos x$ | $-\cos x$ | $\sin x$ | $-\sin x$ |
+| $\sin$ | $-\sin x$ | $\sin x$ | $-\sin x$ | $\cos x$ | $\cos x$ |
+
+En remplaçant $b$ par $-b$ dans les formules d'addition : $\cos(a - b) = \cos a\cos b + \sin a\sin b$ et $\sin(a - b) = \sin a\cos b - \cos a\sin b$.
+
+**Regrouper $a\cos x + b\sin x$ en un seul cosinus.** Si $a$ et $b$ ne sont pas tous les deux nuls, on pose $A = \sqrt{a^2 + b^2}$, puis on choisit $\varphi$ tel que $\cos\varphi = \frac{a}{A}$ et $\sin\varphi = \frac{b}{A}$. Alors $a\cos x + b\sin x = A\cos(x - \varphi)$. Exemple : $\cos x + \sin x = \sqrt{2}\cos\left(x - \frac{\pi}{4}\right)$.
+
 **Équations.** Avec $k \in \mathbb{Z}$ :
 * $\cos x = \cos a \iff x = a + 2k\pi$ ou $x = -a + 2k\pi$ ;
 * $\sin x = \sin a \iff x = a + 2k\pi$ ou $x = \pi - a + 2k\pi$ ;
 * $\tan x = \tan a \iff x = a + k\pi$.
+
+**Inéquations.** On résout d'abord l'égalité, puis on lit sur le cercle les arcs qui conviennent. Si l'inconnue est $2x$, on écrit dans quel intervalle varie $2x$. Exemple : $\cos(2x) \ge 0$ avec $x \in [0, \pi]$. On a $2x \in [0, 2\pi]$, donc $2x \in \left[0, \frac{\pi}{2}\right] \cup \left[\frac{3\pi}{2}, 2\pi\right]$, c'est-à-dire $x \in \left[0, \frac{\pi}{4}\right] \cup \left[\frac{3\pi}{4}, \pi\right]$.
+
+**Avoir toutes les solutions.** Un polynôme non nul de degré $n$ a au plus $n$ racines (chapitre 4). Si tu as trouvé $n$ racines distinctes d'une équation polynomiale de degré $n$, par exemple avec des cosinus, tu les as donc toutes.
 
 ---
 

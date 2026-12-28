@@ -37,8 +37,21 @@ L'équation $(E)$ équivaut donc simplement à :
 $$\lambda'(x)\,e^{-A(x)} = b(x) \iff \lambda'(x) = b(x)\,e^{A(x)}$$
 Il suffit alors de calculer une primitive de $x \mapsto b(x)e^{A(x)}$ pour obtenir $\lambda(x)$, puis $y_P(x) = \lambda(x)e^{-A(x)}$.
 
+3. **Recherche directe, si $a$ est constant** : pour $y' + a\,y = P(x)\,e^{\omega x}$, on essaie $y_P = Q(x)\,e^{\omega x}$ avec $\deg Q = \deg P$, ou $x\,Q(x)\,e^{\omega x}$ si $\omega = -a$. Exemple : pour $y' + y = 2x$, on pose $y_P = \alpha x + \beta$ et on trouve $y_P = 2x - 2$. C'est souvent plus rapide que la variation de la constante.
+
 ### Théorème de Cauchy linéaire (Ordre 1)
 Pour tout $x_0 \in I$ et tout $y_0 \in \mathbb{K}$, le **problème de Cauchy** constitué de $(E) : y' + a(x)y = b(x)$ et de la condition initiale **$y(x_0) = y_0$** admet une **unique solution** sur l'intervalle $I$.
+
+**Raccorder deux solutions.** Si le coefficient de $y'$ s'annule en $x_0$, le théorème de Cauchy ne s'applique pas en ce point. On résout séparément de chaque côté, avec **une constante par intervalle**. On cherche ensuite les constantes pour que $y$ soit continue et dérivable en $x_0$. On vérifie enfin l'équation en $x_0$. Exemple : $x\,y' - y = 0$ donne $y = \lambda x$ pour $x > 0$ et $y = \mu x$ pour $x < 0$. La dérivabilité en $0$ impose $\lambda = \mu$.
+
+**Équation avec une intégrale.** Si $g$ est continue, $x \mapsto \int_0^x g(t)\,\mathrm{d}t$ est la primitive de $g$ qui s'annule en $0$. On dérive donc l'équation, et la valeur en $0$ donne la condition initiale. Exemple : $f(x) = 2 + \int_0^x 3f(t)\,\mathrm{d}t$, avec $f$ continue, équivaut à $f' = 3f$ et $f(0) = 2$. Donc $f(x) = 2\,\mathrm{e}^{3x}$.
+
+### Approcher une solution : la méthode d'Euler
+Pour $y' = f(t, y)$ avec $y(0)$ connu et un pas $h$, on remplace la dérivée par un taux d'accroissement : $\frac{y(t + h) - y(t)}{h} \approx y'(t)$. On obtient une suite :
+
+$$y_{k+1} = y_k + h\,f(t_k, y_k) \quad ; \quad t_{k+1} = t_k + h$$
+
+Exemple : $y' = -3y$, $y(0) = 2$ et $h = 0{,}1$ donnent $y_1 = 2 - 0{,}6 = 1{,}4$, puis $y_2 = 1{,}4 - 0{,}42 = 0{,}98$. Pour une équation d'ordre 2, on suit $y$ et $z = y'$ en même temps, et on calcule les deux nouvelles valeurs avec les **anciennes**. Les programmes Python sont dans le chapitre 2 d'informatique.
 
 ---
 
@@ -70,6 +83,10 @@ Lorsque le second membre est de la forme $f(x) = P(x)\,e^{\omega x}$ où $\omega
 * Si **$\omega$ est racine double** ($m = 2$) : on pose **$y_P(x) = x^2\,Q(x)\,e^{\omega x}$**.
 *(Si le second membre est trigonométrique de la forme $P(x)\cos(\beta x)$ ou $P(x)\sin(\beta x)$, on passe en complexe en résolvant avec $P(x)e^{i\beta x}$ puis on prend la partie réelle ou imaginaire de la solution particulière obtenue)*.
 </CriticalFormula>
+
+Dans cette règle, $\omega$ est un nombre complexe, pas une pulsation.
+
+**Solution générale.** Comme à l'ordre 1, $y = y_H + y_P$, et le principe de superposition reste vrai. Les constantes $\lambda$ et $\mu$ se calculent **à la fin**, sur $y$ entière, avec les conditions initiales. Exemple : $y'' - y = 2$ a pour solutions $y = \lambda\,\mathrm{e}^x + \mu\,\mathrm{e}^{-x} - 2$.
 
 ### Problème de Cauchy d'ordre 2
 Pour tout $x_0 \in I$ et tout couple $(y_0, y_0') \in \mathbb{K}^2$, il existe une **unique solution** de $(E)$ sur $I$ vérifiant simultanément les **deux conditions initiales** $y(x_0) = y_0$ et $y'(x_0) = y_0'$.
