@@ -1,53 +1,205 @@
 ---
-title: "Devoir — Polynômes, systèmes et matrices"
-duration: "1h15"
-points: 20
+title: "DS n°4 — Systèmes, matrices et polynômes"
+duration: "3h"
+points: 80
+program: "systèmes linéaires, pivot de Gauss, rang, polynômes, éléments simples, calcul matriciel, inversion. Révisions : récurrence, binôme de Newton, suites, géométrie de l'espace, Python."
 ---
 
-## Partie I — Polynôme (7 points)
+Le devoir comporte quatre exercices indépendants. $I$ désigne la matrice identité.
 
-Soit $P(X) = X^4 - 2X^3 + 2X^2 - 2X + 1$.
+## Exercice 1 — Un rond-point et un paramètre (20 points)
 
-1. **(2 pts)** Montrer que $1$ est racine de $P$ et donner son ordre de multiplicité.
-2. **(2 pts)** Factoriser $P$ sur $\mathbb{R}$, puis sur $\mathbb{C}$.
-3. **(3 pts)** Décomposer en éléments simples sur $\mathbb{R}$ la fraction $\dfrac{2}{(X-1)(X^2+1)}$.
+La figure 1 représente la circulation dans un rond-point, en véhicules par heure. Les quatre débits $x_1, x_2, x_3, x_4$ entre deux branches voisines sont inconnus. Aucun véhicule ne s'arrête : à chaque nœud, il entre autant de véhicules qu'il en sort.
 
-<DsSolution title="Corrigé de la partie I" points="7 pts">
+<SchemaPlaceholder src="/images/mathematiques/ds/04-rond-point.svg" alt="Rond-point à quatre nœuds parcouru dans le sens A, B, C, D. Entre A et B : x1 ; entre B et C : x2 ; entre C et D : x3 ; entre D et A : x4. En A, 500 véhicules entrent et 300 sortent. En B, 300 entrent et 450 sortent. En C, 400 entrent et 350 sortent. En D, 200 entrent et 300 sortent" caption="Figure 1 — Débits en véhicules par heure. Flèches noires : entrées ; flèches grises : sorties." />
 
-1. $P(1) = 1 - 2 + 2 - 2 + 1 = 0$. $P'(X) = 4X^3 - 6X^2 + 4X - 2$ et $P'(1) = 0$. $P''(X) = 12X^2 - 12X + 4$ et $P''(1) = 4 \neq 0$. L'ordre est $2$.
-2. $P = (X-1)^2(X^2+1)$ sur $\mathbb{R}$ (le terme constant et le terme dominant conviennent). Sur $\mathbb{C}$ : $P = (X-1)^2(X-i)(X+i)$.
-3. $\frac{2}{(X-1)(X^2+1)} = \frac{a}{X-1} + \frac{bX+c}{X^2+1}$. $a = \frac{2}{2} = 1$. En $X = 0$ : $-2 = -1 + c$, donc $c = -1$. À l'infini, après multiplication par $X$ : $0 = a + b$, donc $b = -1$. Résultat : $\frac{1}{X-1} - \frac{X+1}{X^2+1}$.
+1. **(2 pts)** Écrire le système linéaire vérifié par $x_1, x_2, x_3, x_4$.
+2. **(3 pts)** Le résoudre par la méthode du pivot. Quel est son rang ?
+3. **(1,5 pt)** Quels sont les plus petits débits possibles ? Que représente le paramètre qui apparaît dans les solutions ?
+4. **(1,5 pt)** On annonce maintenant $350$ véhicules qui sortent en $D$, sans rien changer d'autre. Montrer que le système n'a plus de solution. Donner une explication concrète.
+
+Pour tout réel $m$, on considère le système $(S_m)$ : $\begin{cases} x + 2y + z = 1 \\ 2x + 5y + mz = 3 \\ x + my + 2z = 2 \end{cases}$
+
+5. **(4 pts)** Échelonner ce système et montrer que la dernière équation peut s'écrire $(m - 1)(3 - m)\,z = 3 - m$. Déterminer, selon les valeurs de $m$, le nombre de solutions, et les solutions quand il y en a une seule.
+6. **(2 pts)** Résoudre $(S_3)$. Quelle est la nature géométrique de l'ensemble des solutions ? En donner un point et un vecteur directeur.
+7. **(1,5 pt)** Montrer que $(S_1)$ n'a pas de solution, alors que deux quelconques de ses trois plans se coupent suivant une droite.
+8. **(3 pts)** Pour quelles valeurs de $m$ la famille des vecteurs $\vec{a}(1, 2, 1)$, $\vec{b}(2, 5, m)$ et $\vec{c}(1, m, 2)$ est-elle libre ? Pour $m = 3$, écrire une relation entre ces trois vecteurs.
+9. **(1,5 pt)** Pour quelles valeurs entières de $m$ le système $(S_m)$ a-t-il une solution unique formée de trois entiers ?
+
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. À chaque nœud, ce qui entre est égal à ce qui sort. $A$ : $x_4 + 500 = x_1 + 300$. $B$ : $x_1 + 300 = x_2 + 450$. $C$ : $x_2 + 400 = x_3 + 350$. $D$ : $x_3 + 200 = x_4 + 300$. Soit $x_1 - x_4 = 200$ ; $-x_1 + x_2 = -150$ ; $-x_2 + x_3 = 50$ ; $-x_3 + x_4 = -100$.
+
+2. $L_2 \leftarrow L_2 + L_1$ : $x_2 - x_4 = 50$. $L_3 \leftarrow L_3 + L_2$ : $x_3 - x_4 = 100$. $L_4 \leftarrow L_4 + L_3$ : $0 = 0$. Il reste trois pivots : le rang vaut $3$, avec une inconnue secondaire, $x_4 = t$. Solutions : $(t + 200,\ t + 50,\ t + 100,\ t)$, $t \in \mathbb{R}$.
+
+3. Un débit est positif ou nul : $t \ge 0$. Les plus petits débits sont $x_1 = 200$, $x_2 = 50$, $x_3 = 100$ et $x_4 = 0$. Le paramètre $t$ est le débit entre $D$ et $A$. Il peut être augmenté par des véhicules qui font le tour complet du rond-point, présents sur les quatre arcs : les comptages aux entrées et aux sorties ne peuvent pas les détecter.
+
+4. L'équation en $D$ devient $-x_3 + x_4 = -150$. Le même pivot donne en dernière ligne $0 = -50$ : aucune solution. Il entrerait $500 + 300 + 400 + 200 = 1400$ véhicules par heure et il en sortirait $300 + 450 + 350 + 350 = 1450$ : c'est impossible.
+
+5. $L_2 \leftarrow L_2 - 2L_1$ : $y + (m - 2)z = 1$. $L_3 \leftarrow L_3 - L_1$ : $(m - 2)y + z = 1$. $L_3 \leftarrow L_3 - (m - 2)L_2$ : $\left(1 - (m - 2)^2\right)z = 1 - (m - 2) = 3 - m$. Or $1 - (m - 2)^2 = (1 - m + 2)(1 + m - 2) = (3 - m)(m - 1)$.
+
+   * Si $m \ne 1$ et $m \ne 3$ : une solution unique. $z = \dfrac{1}{m - 1}$, $y = 1 - \dfrac{m - 2}{m - 1} = \dfrac{1}{m - 1}$ et $x = 1 - 2y - z = \dfrac{m - 4}{m - 1}$.
+
+   * Si $m = 3$ : la dernière équation est $0 = 0$, une infinité de solutions.
+
+   * Si $m = 1$ : la dernière équation est $0 = 2$, aucune solution.
+
+6. Il reste $x + 2y + z = 1$ et $y + z = 1$. $y = 1 - z$ et $x = 1 - 2(1 - z) - z = z - 1$. Solutions : $(-1 + z,\ 1 - z,\ z)$. C'est une droite de l'espace, qui passe par $(-1, 1, 0)$, de vecteur directeur $(1, -1, 1)$ : les trois plans ont cette droite en commun.
+
+7. Pour $m = 1$, l'échelonnement donne $0 = 2$ : aucune solution. Les vecteurs normaux $(1, 2, 1)$, $(2, 5, 1)$ et $(1, 1, 2)$ ne sont pas colinéaires deux à deux : deux plans quelconques sont donc sécants suivant une droite. Ces trois droites sont parallèles, comme les arêtes d'un prisme.
+
+8. Ces vecteurs sont les colonnes de la matrice du système. La famille est libre si et seulement si cette matrice est de rang $3$, c'est-à-dire si l'échelonnement donne trois pivots : $(3 - m)(m - 1) \ne 0$, donc $m \ne 1$ et $m \ne 3$.
+
+   Pour $m = 3$, on cherche $\alpha\vec{a} + \beta\vec{b} + \gamma\vec{c} = \vec{0}$ : c'est le système précédent avec un second membre nul, $\beta + \gamma = 0$ et $\alpha + 2\beta + \gamma = 0$. Avec $\gamma = 1$ : $\beta = -1$ et $\alpha = 1$. On a donc $\vec{b} = \vec{a} + \vec{c}$. Vérification : $(1, 2, 1) + (1, 3, 2) = (2, 5, 3)$.
+
+9. $y = z = \dfrac{1}{m - 1}$ est entier si et seulement si $m - 1$ vaut $1$ ou $-1$ : $m = 2$ ou $m = 0$. Alors $x = \dfrac{m - 4}{m - 1}$ vaut $-2$ ou $4$, entier aussi. Solutions : $(-2, 1, 1)$ pour $m = 2$ et $(4, -1, -1)$ pour $m = 0$.
 
 </DsSolution>
 
-## Partie II — Réseau électrique (6 points)
+## Exercice 2 — Trois cuves qui s'échangent de l'eau (20 points)
 
-Les courants d'un circuit vérifient $\begin{cases} I_1 - I_2 - I_3 = 0 \\ 2I_1 + 4I_2 = 14 \\ 4I_2 - 2I_3 = 2 \end{cases}$
+Trois cuves de même volume contiennent de l'eau salée. Chaque jour, une pompe envoie un quart du contenu de chaque cuve dans chacune des deux autres : une cuve garde donc la moitié de son eau et reçoit un quart de chacune des deux autres. On note $a_n$, $b_n$ et $c_n$ les concentrations en sel après $n$ jours, en grammes par litre, et $X_n = \begin{pmatrix} a_n \\ b_n \\ c_n \end{pmatrix}$. On pose $J = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$.
 
-1. **(1 pt)** Écrire le système sous la forme $AX = B$.
-2. **(3 pts)** Le résoudre par la méthode du pivot.
-3. **(2 pts)** Donner le rang de $A$. Que peut-on dire de $A$ ?
+10. **(1,5 pt)** Écrire la matrice $M$ telle que $X_{n+1} = M X_n$.
+11. **(1,5 pt)** Montrer par récurrence que $X_n = M^n X_0$ pour tout entier naturel $n$.
+12. **(1 pt)** Exprimer $M$ en fonction de $I$ et de $J$.
+13. **(2 pts)** Calculer $J^2$. En déduire $J^k$ pour tout entier $k \ge 1$.
+14. **(3 pts)** En justifiant l'emploi de la formule du binôme, montrer que $(I + J)^n = I + \dfrac{4^n - 1}{3}\,J$.
+15. **(2 pts)** En déduire $M^n$. Vers quelle valeur tend chacun de ses coefficients quand $n$ tend vers $+\infty$ ?
+16. **(2 pts)** Au départ, $a_0 = 12$ et $b_0 = c_0 = 0$. Exprimer $a_n$, $b_n$ et $c_n$. Au bout de combien de jours les trois concentrations sont-elles à moins de $0{,}04\ \text{g}\cdot\text{L}^{-1}$ de leur limite ?
+17. **(1 pt)** Montrer que la somme $a_n + b_n + c_n$ ne dépend pas de $n$, quelles que soient les concentrations de départ. Donner une interprétation.
+18. **(2 pts)** On pose $A = 4M$. Montrer que $A^2 = 5A - 4I$. En déduire que $A$ est inversible et que $A^{-1} = \dfrac{1}{4}(5I - A)$.
+19. **(2 pts)** Un autre jour, on mesure les concentrations $5$, $4$ et $3$. Quelles étaient les concentrations la veille ?
+20. **(2 pts)** Peut-on observer un jour les concentrations $6$, $1$ et $5$, si les pompes fonctionnaient déjà la veille ?
 
-<DsSolution title="Corrigé de la partie II" points="6 pts">
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-1. $A = \begin{pmatrix} 1 & -1 & -1 \\ 2 & 4 & 0 \\ 0 & 4 & -2 \end{pmatrix}$, $X = \begin{pmatrix} I_1 \\ I_2 \\ I_3 \end{pmatrix}$, $B = \begin{pmatrix} 0 \\ 14 \\ 2 \end{pmatrix}$.
-2. $L_2 \leftarrow L_2 - 2L_1$ : $6I_2 + 2I_3 = 14$. $L_3 \leftarrow L_3 + L_2$ : $10I_2 = 16$, donc $I_2 = 1{,}6$. Puis $I_3 = \frac{14 - 9{,}6}{2} = 2{,}2$ et $I_1 = I_2 + I_3 = 3{,}8$.
-3. Il y a trois pivots non nuls : le rang vaut $3$ et $A$ est inversible.
+10. $a_{n+1} = \frac{1}{2}a_n + \frac{1}{4}b_n + \frac{1}{4}c_n$, et de même pour les deux autres : $M = \dfrac{1}{4}\begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$.
+
+11. Pour $n = 0$ : $M^0X_0 = I X_0 = X_0$. Si $X_n = M^nX_0$, alors $X_{n+1} = M X_n = M M^n X_0 = M^{n+1}X_0$. La propriété est vraie pour tout $n$.
+
+12. $M = \dfrac{1}{4}(I + J)$.
+
+13. Chaque coefficient de $J^2$ vaut $1 + 1 + 1 = 3$ : $J^2 = 3J$. Par récurrence, $J^k = 3^{k-1}J$ pour $k \ge 1$ : c'est vrai pour $k = 1$, et $J^{k+1} = 3^{k-1}J^2 = 3^kJ$.
+
+14. $I$ et $J$ commutent ($IJ = JI = J$), donc la formule du binôme s'applique : $(I + J)^n = \displaystyle\sum_{k=0}^{n}\binom{n}{k}J^k = I + \sum_{k=1}^{n}\binom{n}{k}3^{k-1}J$. Or $\displaystyle\sum_{k=1}^{n}\binom{n}{k}3^{k-1} = \frac{1}{3}\left(\sum_{k=0}^{n}\binom{n}{k}3^k - 1\right) = \frac{(1 + 3)^n - 1}{3}$, d'où le résultat (vrai aussi pour $n = 0$).
+
+15. $M^n = \dfrac{1}{4^n}I + \dfrac{1}{3}\left(1 - \dfrac{1}{4^n}\right)J$. Comme $\frac{1}{4^n}$ tend vers $0$, chaque coefficient tend vers $\frac{1}{3}$.
+
+16. $X_n = M^nX_0$ est la première colonne de $M^n$, multipliée par $12$. $a_n = 12\left(\frac{1}{4^n} + \frac{1}{3} - \frac{1}{3 \times 4^n}\right) = 4 + \dfrac{8}{4^n}$ et $b_n = c_n = 4 - \dfrac{4}{4^n}$. Elles tendent vers $4$ : le sel se répartit également.
+
+    L'écart le plus grand est $\frac{8}{4^n}$. Il faut $\frac{8}{4^n} < 0{,}04$, soit $4^n > 200$. $4^3 = 64$ et $4^4 = 256$ : au bout de $4$ jours.
+
+17. On additionne les trois lignes de $X_{n+1} = MX_n$ : chaque colonne de $M$ a pour somme $\frac{2 + 1 + 1}{4} = 1$, donc $a_{n+1} + b_{n+1} + c_{n+1} = a_n + b_n + c_n$. Les cuves ont le même volume : la masse totale de sel est conservée.
+
+18. $A = I + J$. $A^2 = I + 2J + J^2 = I + 5J$ et $5A - 4I = 5I + 5J - 4I = I + 5J$ : c'est la même matrice. Donc $5A - A^2 = 4I$, c'est-à-dire $A \times \dfrac{1}{4}(5I - A) = I$ : $A$ est inversible, d'inverse $\dfrac{1}{4}(5I - A)$.
+
+19. $X_{n} = M^{-1}X_{n+1} = 4A^{-1}X_{n+1} = (5I - A)X_{n+1}$. $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 3 & -1 \\ -1 & -1 & 3 \end{pmatrix}\begin{pmatrix} 5 \\ 4 \\ 3 \end{pmatrix} = \begin{pmatrix} 8 \\ 4 \\ 0 \end{pmatrix}$ : les concentrations étaient $8$, $4$ et $0$.
+
+20. La veille, les concentrations auraient été $18 - 1 - 5 = 12$, $-6 + 3 - 5 = -8$ et $-6 - 1 + 15 = 8$. Une concentration ne peut pas être négative : c'est impossible.
 
 </DsSolution>
 
-## Partie III — Puissances d'une matrice (7 points)
+## Exercice 3 — Polynômes et fractions (20 points)
 
-Soit $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}$ et $N = A - 2I$.
+21. **(1,5 pt)** On pose $P = X^4 - X^2 - 2X + 2$. Montrer que $1$ est une racine de $P$ de multiplicité exactement $2$.
+22. **(2,5 pts)** Factoriser $P$ dans $\mathbb{R}[X]$, puis dans $\mathbb{C}[X]$.
+23. **(2 pts)** Déterminer les réels $a$ et $b$ pour que $X^4 + aX^2 + bX + 1$ soit divisible par $X^2 + X + 1$. On pourra utiliser le nombre $j = e^{\frac{2i\pi}{3}}$. Factoriser alors ce polynôme dans $\mathbb{R}[X]$.
+24. **(2 pts)** Décomposer $F = \dfrac{3X + 4}{X(X + 1)(X + 2)}$ en éléments simples.
+25. **(2,5 pts)** En déduire $\displaystyle\sum_{k=1}^{n}\frac{3k + 4}{k(k+1)(k+2)}$ en fonction de $n$, puis sa limite quand $n$ tend vers $+\infty$.
+26. **(2,5 pts)** Soit $n \in \mathbb{N}$. Déterminer le reste de la division euclidienne de $X^n$ par $X^2 - 3X + 2$.
+27. **(2,5 pts)** On pose $C = \begin{pmatrix} 0 & 2 \\ -1 & 3 \end{pmatrix}$. Calculer $C^2 - 3C + 2I$. En déduire $C^n$ avec la question précédente.
+28. **(2,5 pts)** Déterminer le polynôme $Q$ de degré inférieur ou égal à $3$ tel que $Q(0) = 0$ et $Q(X + 1) - Q(X) = X^2$. En déduire une expression de $\displaystyle\sum_{k=0}^{n-1} k^2$ en fonction de $n$.
+29. **(2 pts)** Déterminer les couples de réels $(x, y)$ tels que $x + y = 4$ et $x^3 + y^3 = 28$. On pourra chercher d'abord le produit $xy$.
 
-1. **(2 pts)** Calculer $N^2$ et $N^3$.
-2. **(3 pts)** En déduire $A^n$ pour $n \ge 2$.
-3. **(2 pts)** Vérifier que la formule donne $A^{-1}$ pour $n = -1$.
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
 
-<DsSolution title="Corrigé de la partie III" points="7 pts">
+21. $P(1) = 1 - 1 - 2 + 2 = 0$. $P' = 4X^3 - 2X - 2$ et $P'(1) = 0$. $P'' = 12X^2 - 2$ et $P''(1) = 10 \ne 0$. Donc $1$ est racine de multiplicité exactement $2$.
 
-1. $N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$, $N^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et $N^3 = 0$.
-2. $2I$ et $N$ commutent : $A^n = 2^nI + n\,2^{n-1}N + \frac{n(n-1)}{2}\,2^{n-2}N^2$, soit $A^n = \begin{pmatrix} 2^n & n2^{n-1} & n(n-1)2^{n-3} \\ 0 & 2^n & n2^{n-1} \\ 0 & 0 & 2^n \end{pmatrix}$.
-3. Pour $n = -1$ : $B = \begin{pmatrix} 1/2 & -1/4 & 1/8 \\ 0 & 1/2 & -1/4 \\ 0 & 0 & 1/2 \end{pmatrix}$. On calcule $AB$ : la première ligne donne $1$, $-\frac{1}{2} + \frac{1}{2} = 0$ et $\frac{1}{4} - \frac{1}{4} = 0$ ; la deuxième $0$, $1$, $-\frac{1}{2} + \frac{1}{2} = 0$ ; la troisième $0$, $0$, $1$. Donc $AB = I$ et $B = A^{-1}$.
+22. $P$ est divisible par $(X - 1)^2 = X^2 - 2X + 1$. La division donne $P = (X - 1)^2(X^2 + 2X + 2)$. Le trinôme a pour discriminant $-4 < 0$ : c'est la factorisation dans $\mathbb{R}[X]$. Ses racines complexes sont $-1 \pm i$ : dans $\mathbb{C}[X]$, $P = (X - 1)^2(X + 1 - i)(X + 1 + i)$.
+
+23. Les racines de $X^2 + X + 1$ sont $j$ et $\bar{j}$. Le polynôme est à coefficients réels : il suffit que $j$ soit racine. $j^4 = j$ et $j^2 = -1 - j$ : $j + a(-1 - j) + bj + 1 = (1 - a) + (1 - a + b)\,j = 0$. Comme $j$ n'est pas réel : $1 - a = 0$ et $1 - a + b = 0$, donc $a = 1$ et $b = 0$. $X^4 + X^2 + 1 = (X^2 + 1)^2 - X^2 = (X^2 + X + 1)(X^2 - X + 1)$, deux trinômes de discriminant $-3$.
+
+24. $F = \dfrac{a}{X} + \dfrac{b}{X + 1} + \dfrac{c}{X + 2}$. $a = \dfrac{4}{1 \times 2} = 2$ ; $b = \dfrac{-3 + 4}{(-1) \times 1} = -1$ ; $c = \dfrac{-6 + 4}{(-2)(-1)} = -1$. $F = \dfrac{2}{X} - \dfrac{1}{X + 1} - \dfrac{1}{X + 2}$.
+
+25. $\dfrac{3k + 4}{k(k+1)(k+2)} = \left(\dfrac{1}{k} - \dfrac{1}{k + 1}\right) + \left(\dfrac{1}{k} - \dfrac{1}{k + 2}\right)$. Deux sommes télescopiques : $\left(1 - \dfrac{1}{n + 1}\right) + \left(1 + \dfrac{1}{2} - \dfrac{1}{n + 1} - \dfrac{1}{n + 2}\right) = \dfrac{5}{2} - \dfrac{2}{n + 1} - \dfrac{1}{n + 2}$. Limite : $\dfrac{5}{2}$.
+
+26. $X^n = (X - 1)(X - 2)\,Q + aX + b$. On remplace $X$ par $1$, puis par $2$ : $a + b = 1$ et $2a + b = 2^n$. Donc $a = 2^n - 1$ et $b = 2 - 2^n$. Reste : $(2^n - 1)X + 2 - 2^n$.
+
+27. $C^2 = \begin{pmatrix} -2 & 6 \\ -3 & 7 \end{pmatrix}$ et $C^2 - 3C + 2I = 0$. On remplace $X$ par $C$ dans l'égalité précédente (les puissances de $C$ commutent entre elles) : $C^n = (2^n - 1)C + (2 - 2^n)I = \begin{pmatrix} 2 - 2^n & 2^{n+1} - 2 \\ 1 - 2^n & 2^{n+1} - 1 \end{pmatrix}$. Vérification pour $n = 1$ : on retrouve $C$.
+
+28. $Q = aX^3 + bX^2 + cX$ (car $Q(0) = 0$). $Q(X + 1) - Q(X) = 3aX^2 + (3a + 2b)X + a + b + c$. Par identification : $3a = 1$, $3a + 2b = 0$, $a + b + c = 0$, donc $a = \frac{1}{3}$, $b = -\frac{1}{2}$ et $c = \frac{1}{6}$. $Q = \dfrac{2X^3 - 3X^2 + X}{6} = \dfrac{X(X - 1)(2X - 1)}{6}$.
+
+    Somme télescopique : $\displaystyle\sum_{k=0}^{n-1} k^2 = \sum_{k=0}^{n-1}\big(Q(k + 1) - Q(k)\big) = Q(n) - Q(0) = \frac{n(n - 1)(2n - 1)}{6}$.
+
+29. $x^3 + y^3 = (x + y)^3 - 3xy(x + y) = 64 - 12\,xy = 28$, donc $xy = 3$. $x$ et $y$ ont pour somme $4$ et pour produit $3$ : ce sont les racines de $X^2 - 4X + 3 = (X - 1)(X - 3)$. Couples : $(1, 3)$ et $(3, 1)$, qui conviennent bien ($1 + 27 = 28$).
+
+</DsSolution>
+
+## Exercice 4 — Des matrices à la main et en Python (20 points)
+
+On pose $N = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 3 \\ 0 & 0 & 0 \end{pmatrix}$ et $T = I - N$.
+
+30. **(1 pt)** Calculer $N^2$ et $N^3$.
+31. **(1,5 pt)** Montrer que $T$ est inversible et que $T^{-1} = I + N + N^2$. Écrire cette matrice.
+32. **(1,5 pt)** Résoudre le système $T X = Y$ avec $Y = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$ de deux façons : avec $T^{-1}$, puis en partant de la dernière équation.
+33. **(2,5 pts)** Calculer $T^n$ pour tout $n \in \mathbb{N}$, sous la forme d'une matrice dont les coefficients dépendent de $n$.
+34. **(2 pts)** Plus généralement, soit $K$ une matrice carrée telle que $K^p = 0$ pour un entier $p \ge 1$. Montrer que $I - K$ est inversible et que $K$ ne l'est pas.
+35. **(4 pts)** En Python, une matrice est une liste de lignes : `N = [[0, 1, 2], [0, 0, 3], [0, 0, 0]]`. Écrire une fonction `produit(A, B)` qui renvoie le produit de deux matrices de tailles compatibles, sans module et avec des boucles. Combien de multiplications fait-elle pour deux matrices carrées de taille $n$ ?
+36. **(3,5 pts)** Écrire une fonction `remonter(T, Y)` qui résout un système dont la matrice `T` est triangulaire supérieure, avec une diagonale sans zéro. `Y` est la liste des seconds membres. La fonction renvoie la liste des solutions, en commençant le calcul par la dernière.
+37. **(2,5 pts)** Déterminer toutes les matrices $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ qui commutent avec $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.
+38. **(1,5 pt)** Soit $B$ une matrice carrée telle que $B^2 = B$ et $B \ne I$. Montrer que $B$ n'est pas inversible.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+30. $N^2 = \begin{pmatrix} 0 & 0 & 3 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ et $N^3 = 0$.
+
+31. $(I - N)(I + N + N^2) = I + N + N^2 - N - N^2 - N^3 = I$. Donc $T$ est inversible et $T^{-1} = I + N + N^2 = \begin{pmatrix} 1 & 1 & 5 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+32. $X = T^{-1}Y = \begin{pmatrix} 1 + 2 + 15 \\ 2 + 9 \\ 3 \end{pmatrix} = \begin{pmatrix} 18 \\ 11 \\ 3 \end{pmatrix}$. En remontant : le système est $x_1 - x_2 - 2x_3 = 1$, $x_2 - 3x_3 = 2$, $x_3 = 3$ ; donc $x_2 = 2 + 9 = 11$, puis $x_1 = 1 + 11 + 6 = 18$.
+
+33. $I$ et $-N$ commutent, et $N^k = 0$ pour $k \ge 3$. Formule du binôme : $T^n = (I - N)^n = I - nN + \dfrac{n(n-1)}{2}N^2 = \begin{pmatrix} 1 & -n & \frac{3n(n-1)}{2} - 2n \\ 0 & 1 & -3n \\ 0 & 0 & 1 \end{pmatrix}$, soit $\dfrac{n(3n - 7)}{2}$ en haut à droite. Vérification pour $n = 1$ : $\dfrac{1 \times (-4)}{2} = -2$.
+
+34. $(I - K)(I + K + K^2 + \dots + K^{p-1}) = I - K^p = I$ : $I - K$ est inversible. Si $K$ était inversible, $K^p$ le serait aussi, comme produit de matrices inversibles ; or $K^p = 0$ n'est pas inversible. Donc $K$ n'est pas inversible.
+
+35. Le coefficient $(i, j)$ du produit est la somme des `A[i][k] * B[k][j]` :
+
+    ```python
+    def produit(A, B):
+        C = []
+        for i in range(len(A)):
+            ligne = []
+            for j in range(len(B[0])):
+                s = 0
+                for k in range(len(B)):
+                    s = s + A[i][k] * B[k][j]
+                ligne.append(s)
+            C.append(ligne)
+        return C
+    ```
+
+    Trois boucles emboîtées de $n$ tours : $n^3$ multiplications.
+
+36. Ligne $i$ : $T_{ii}\,x_i = y_i - \displaystyle\sum_{j > i} T_{ij}\,x_j$, et les $x_j$ avec $j > i$ sont déjà connus.
+
+    ```python
+    def remonter(T, Y):
+        n = len(Y)
+        X = []
+        for i in range(n):
+            X.append(0)
+        for i in range(n - 1, -1, -1):
+            s = Y[i]
+            for j in range(i + 1, n):
+                s = s - T[i][j] * X[j]
+            X[i] = s / T[i][i]
+        return X
+    ```
+
+    `remonter([[1, -1, -2], [0, 1, -3], [0, 0, 1]], [1, 2, 3])` renvoie `[18.0, 11.0, 3.0]`.
+
+37. $\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix}$ et $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix}$. Elles sont égales si et seulement si $c = 0$ et $a = d$ : ce sont les matrices $\begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$, avec $a$ et $b$ réels.
+
+38. Si $B$ était inversible, on multiplierait $B^2 = B$ par $B^{-1}$ : $B = I$, ce qui est exclu. Donc $B$ n'est pas inversible.
 
 </DsSolution>
