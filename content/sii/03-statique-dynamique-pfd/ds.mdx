@@ -1,49 +1,403 @@
 ---
-title: "Devoir — Monte-charge"
-duration: "1h30"
-points: 20
+title: "DS — Monte-charge d'un entrepôt"
+duration: "4h"
+points: 120
+program: "statique, dynamique et résistance des matériaux. Révisions : systèmes asservis, cinématique, analyse de système et logique."
 ---
 
-Une cabine de masse $M = 400\ \text{kg}$ est reliée par un câble à un contrepoids de masse $M_c = 300\ \text{kg}$. Le câble passe sans glisser sur une poulie motrice de rayon $R = 0{,}20\ \text{m}$. On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$ et on néglige la masse du câble.
+Un entrepôt logistique installe un monte-charge entre le quai et les rayonnages, sur une hauteur $H = 12\ \text{m}$. On vérifie dans ce sujet que la solution retenue respecte le cahier des charges, puis on règle son asservissement de vitesse.
 
-## Partie I — Statique (6 points)
+<SchemaPlaceholder src="/images/sii/ds/03-monte-charge.svg" alt="Monte-charge : un moteur entraîne une poulie par un réducteur ; la cabine et le contrepoids pendent de chaque côté de la poulie" caption="Figure 1 — Le monte-charge. L'axe y, perpendiculaire à la figure, complète le repère direct. Le réducteur, le frein et le moteur sont dessinés à plat : leurs axes sont parallèles à y." />
 
-1. **(2 pts)** À l'arrêt, calculer la tension du câble de chaque côté de la poulie.
-2. **(2 pts)** Quel couple le frein doit-il exercer sur la poulie pour maintenir la cabine ?
-3. **(2 pts)** Quel est l'intérêt du contrepoids ?
+Une cabine guidée par des rails est suspendue à quatre câbles identiques. Ces câbles passent sur une poulie et portent à l'autre bout un contrepoids. Un moteur asynchrone, alimenté par un variateur de vitesse, entraîne la poulie à travers un réducteur. Un frein à ressort agit sur l'arbre du moteur.
 
-<DsSolution title="Corrigé de la partie I" points="6 pts">
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Cadence | au moins 35 montées en charge par heure |
+| 1.2 | Arrêt d'urgence en descente, à pleine charge | décélération d'au plus $2{,}5\ \text{m}\cdot\text{s}^{-2}$, arrêt en moins de $0{,}50\ \text{m}$ |
+| 1.3 | Niveau de la cabine | la cabine descend d'au plus $10\ \text{mm}$ pendant le chargement |
+| 1.4 | Câbles | coefficient de sécurité d'au moins 12 |
+| 1.5 | Poutre porteuse | coefficient de sécurité d'au moins 2, flèche d'au plus $\frac{L}{500}$ |
+| 1.6 | Vitesse | erreur statique nulle, temps de réponse à 5 % d'au plus $0{,}30\ \text{s}$ |
 
-1. Cabine isolée : $T_1 = Mg = 4000\ \text{N}$. Contrepoids isolé : $T_2 = M_cg = 3000\ \text{N}$.
-2. Équilibre de la poulie : $C = (T_1 - T_2)R = 1000 \times 0{,}20 = 200\ \text{N}\cdot\text{m}$.
-3. Sans contrepoids, il faudrait $800\ \text{N}\cdot\text{m}$ : le contrepoids divise le couple par $4$ ici, donc la puissance du moteur en régime établi aussi.
+**Données** (on prendra $g = 10\ \text{m}\cdot\text{s}^{-2}$ et on négligera la masse des câbles) :
+
+* cabine vide : $m_c = 400\ \text{kg}$ ; charge maximale : $m_u = 600\ \text{kg}$ ; contrepoids : $m_p = 700\ \text{kg}$ ;
+* vitesse maximale de la cabine : $V = 1{,}0\ \text{m}\cdot\text{s}^{-1}$ ; accélération et freinage : $a = 0{,}50\ \text{m}\cdot\text{s}^{-2}$ ;
+* rayon de la poulie : $R = 0{,}25\ \text{m}$ ; son moment d'inertie : $J_p = 5{,}0\ \text{kg}\cdot\text{m}^2$ ;
+* moment d'inertie du rotor et du frein : $J_m = 0{,}050\ \text{kg}\cdot\text{m}^2$ ; l'inertie du réducteur est négligée ;
+* tous les frottements sont ramenés à l'arbre du moteur : ils équivalent à un couple constant $C_f = 10\ \text{N}\cdot\text{m}$, opposé au mouvement.
+
+## Partie I — La cadence est-elle atteinte ? (12 points)
+
+La cabine part du repos, accélère, roule à vitesse constante, puis freine jusqu'à l'arrêt. On vérifie l'exigence 1.1.
+
+1. **(2 pts)** Placer dans la chaîne de puissance les composants suivants, avec leur fonction : réseau électrique, variateur, moteur, réducteur, poulie et câbles.
+2. **(2 pts)** Tracer la loi de vitesse $v(t)$ pour un trajet de $12\ \text{m}$. Préciser la durée des phases d'accélération et de freinage.
+3. **(2 pts)** Calculer la distance parcourue pendant chaque phase. En déduire la durée totale $T$ du trajet.
+4. **(1 pt)** Montrer que, plus généralement, $T = \dfrac{H}{V} + \dfrac{V}{a}$.
+5. **(2 pts)** Charger la cabine prend $40\ \text{s}$ et la décharger $30\ \text{s}$. Elle redescend à vide avec la même loi de vitesse. Calculer la durée d'un cycle, puis conclure sur l'exigence 1.1.
+6. **(3 pts)** Un client demande 40 montées par heure sans changer l'accélération. Quelle vitesse maximale $V$ faut-il choisir ? Vérifier que cette vitesse est bien atteinte pendant le trajet.
+
+<DsSolution title="Corrigé de la partie I" points="12 pts">
+
+1. Réseau électrique : **alimenter**. Variateur : **moduler**. Moteur : **convertir**. Réducteur, poulie et câbles : **transmettre**. L'effecteur est la cabine, qui agit sur la charge.
+
+2. Trapèze. Durée de l'accélération : $t_a = \frac{V}{a} = \frac{1{,}0}{0{,}50} = 2{,}0\ \text{s}$. Même durée pour le freinage. Entre les deux, un palier à $1{,}0\ \text{m}\cdot\text{s}^{-1}$.
+
+<SchemaPlaceholder src="/images/sii/ds/03-vitesse-corrige.svg" alt="Vitesse en trapèze : montée de 0 à 1,0 m/s en 2 s, palier jusqu'à 12 s, descente à zéro à 14 s" caption="Les aires donnent les distances (question 3)." />
+
+3. Accélération : $\frac{1}{2}Vt_a = 1{,}0\ \text{m}$. Freinage : $1{,}0\ \text{m}$. Il reste $12 - 2 = 10\ \text{m}$ à vitesse constante, soit $10\ \text{s}$. Donc $T = 2 + 10 + 2 = 14\ \text{s}$.
+
+4. L'aire du trapèze vaut $H = V(T - t_a)$ avec $t_a = \frac{V}{a}$. Donc $T = \frac{H}{V} + \frac{V}{a}$. Contrôle : $12 + 2 = 14\ \text{s}$.
+
+5. Un cycle dure $14 + 30 + 14 + 40 = 98\ \text{s}$. En une heure : $\frac{3600}{98} \approx 36{,}7$, donc 36 montées complètes. C'est plus que 35 : l'exigence 1.1 est respectée.
+
+6. Un cycle doit durer $\frac{3600}{40} = 90\ \text{s}$, donc un trajet $\frac{90 - 70}{2} = 10\ \text{s}$. Il faut $\frac{12}{V} + 2V = 10$, soit $V^2 - 5V + 6 = 0$ : $V = 2$ ou $V = 3\ \text{m}\cdot\text{s}^{-1}$.
+
+   La vitesse $V$ n'est atteinte que si l'accélération et le freinage tiennent dans le trajet : $\frac{V^2}{a} \le H$. Pour $2\ \text{m}\cdot\text{s}^{-1}$ : $8 \le 12$, c'est possible. Pour $3\ \text{m}\cdot\text{s}^{-1}$ : $18 > 12$, c'est impossible. On choisit $V = 2{,}0\ \text{m}\cdot\text{s}^{-1}$.
 
 </DsSolution>
 
-## Partie II — Dynamique (8 points)
+## Partie II — Du moteur à la cabine (12 points)
 
-La cabine monte. L'inertie de la poulie et du moteur ramenée à l'axe de la poulie est $J = 12\ \text{kg}\cdot\text{m}^2$. Le moteur exerce un couple $C_p$ sur la poulie. On néglige les frottements.
+La poulie est guidée en rotation par rapport au bâti, repéré 0, autour de l'axe $(O, \vec{y})$. Sa vitesse angulaire est $\omega_p$, positive quand la cabine monte. Le câble de la cabine quitte la poulie au point $I$, avec $\overrightarrow{OI} = -R\,\vec{x}$. Il ne glisse pas sur la poulie.
 
-1. **(3 pts)** Exprimer l'énergie cinétique de l'ensemble en fonction de la vitesse angulaire $\omega$ de la poulie. En déduire l'inertie équivalente et la calculer.
-2. **(3 pts)** Avec le théorème de l'énergie cinétique, établir l'équation du mouvement.
-3. **(2 pts)** On veut une accélération de la cabine de $1{,}0\ \text{m}\cdot\text{s}^{-2}$. Calculer $C_p$.
+Le réducteur est un train d'engrenages à deux étages. Le pignon moteur ($Z_1 = 20$ dents) entraîne une roue ($Z_2 = 100$ dents). Sur l'arbre de cette roue, un second pignon ($Z_3 = 20$ dents) entraîne la roue de la poulie ($Z_4 = 100$ dents). Tous les contacts sont extérieurs.
 
-<DsSolution title="Corrigé de la partie II" points="8 pts">
+7. **(2 pts)** Nommer la liaison entre la poulie et le bâti. Écrire son torseur cinématique au point $O$.
+8. **(2 pts)** Calculer la vitesse $\vec{V}(I \in \text{poulie}/0)$ par un changement de point. En déduire la vitesse $v$ de la cabine en fonction de $\omega_p$.
+9. **(1 pt)** Donner la vitesse du contrepoids en justifiant.
+10. **(2 pts)** Exprimer le rapport $r = \dfrac{\omega_p}{\omega_m}$ en fonction des nombres de dents et montrer que $r = \dfrac{1}{25}$. La poulie tourne-t-elle dans le même sens que le moteur ?
+11. **(2 pts)** Pour $v = 1{,}0\ \text{m}\cdot\text{s}^{-1}$, calculer $\omega_p$, puis la vitesse du moteur $\omega_m$ en $\text{rad}\cdot\text{s}^{-1}$ et en tours par minute. On donne $\frac{30}{\pi} \approx 9{,}55$.
+12. **(2 pts)** Calculer l'accélération angulaire $\dot{\omega}_m$ du moteur pendant l'accélération de la cabine.
+13. **(1 pt)** Quelle liaison modélise le guidage de la cabine par les deux rails ? Combien de degrés de liberté laisse-t-elle ?
 
-1. $E_c = \frac{1}{2}J\omega^2 + \frac{1}{2}(M + M_c)R^2\omega^2$, donc $J_{eq} = J + (M + M_c)R^2 = 12 + 700 \times 0{,}04 = 40\ \text{kg}\cdot\text{m}^2$.
-2. Puissances extérieures : $C_p\omega$ (moteur), $-MgR\omega$ (cabine qui monte), $+M_cgR\omega$ (contrepoids qui descend). $\frac{\mathrm{d}E_c}{\mathrm{d}t} = J_{eq}\omega\frac{\mathrm{d}\omega}{\mathrm{d}t}$, donc $J_{eq}\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_p - (M - M_c)gR$.
-3. $\frac{\mathrm{d}\omega}{\mathrm{d}t} = \frac{1{,}0}{0{,}20} = 5{,}0\ \text{rad}\cdot\text{s}^{-2}$. $C_p = 200 + 40 \times 5{,}0 = 400\ \text{N}\cdot\text{m}$.
+<DsSolution title="Corrigé de la partie II" points="12 pts">
+
+7. Liaison **pivot** d'axe $(O, \vec{y})$. Torseur cinématique en $O$ : résultante $\vec{\Omega} = \omega_p\,\vec{y}$, vitesse $\vec{V}(O \in \text{poulie}/0) = \vec{0}$.
+
+8. $\vec{V}(I) = \vec{V}(O) + \overrightarrow{IO} \wedge \vec{\Omega} = R\,\vec{x} \wedge \omega_p\,\vec{y} = R\omega_p\,\vec{z}$. Le câble ne glisse pas : en $I$, il a la même vitesse que la poulie. La cabine est accrochée au câble, donc $v = R\omega_p$.
+
+9. Du côté du contrepoids, $\overrightarrow{OI'} = +R\,\vec{x}$ : la vitesse vaut $-R\omega_p\,\vec{z}$. Le contrepoids descend à la vitesse $v$ quand la cabine monte.
+
+10. $r = (-1)^2\,\dfrac{Z_1 Z_3}{Z_2 Z_4} = \dfrac{20 \times 20}{100 \times 100} = \dfrac{1}{25}$. Il y a deux contacts extérieurs, donc deux inversions : les deux arbres tournent dans le **même sens**.
+
+11. $\omega_p = \frac{v}{R} = \frac{1{,}0}{0{,}25} = 4{,}0\ \text{rad}\cdot\text{s}^{-1}$. $\omega_m = 25\,\omega_p = 100\ \text{rad}\cdot\text{s}^{-1}$, soit $100 \times 9{,}55 = 955$ tours par minute.
+
+12. $v = Rr\,\omega_m$, donc $\dot{\omega}_m = \dfrac{a}{Rr} = \dfrac{0{,}50 \times 25}{0{,}25} = 50\ \text{rad}\cdot\text{s}^{-2}$.
+
+13. Une liaison **glissière** de direction $\vec{z}$ : un seul degré de liberté, la translation verticale.
 
 </DsSolution>
 
-## Partie III — Résistance du câble et de la poutre (6 points)
+## Partie III — Le monte-charge à l'arrêt (16 points)
 
-1. **(3 pts)** Pendant l'accélération, calculer la tension maximale du câble. Sa section utile est de $80\ \text{mm}^2$. Calculer la contrainte et le coefficient de sécurité ($R_e = 1100\ \text{MPa}$).
-2. **(3 pts)** La poulie est portée par le milieu d'une poutre de longueur $1{,}2\ \text{m}$ sur deux appuis. L'ensemble exerce $10\ \text{kN}$ vers le bas. Le module de flexion de la poutre est $\frac{I}{v} = 60\ \text{cm}^3$. Calculer la contrainte maximale.
+Dans la suite du sujet, le rapport de réduction vaut $r = \dfrac{1}{25}$ et le moteur tourne à $\omega_m = 25\,\omega_p$.
 
-<DsSolution title="Corrigé de la partie III" points="6 pts">
+### La cabine et le contrepoids
 
-1. Cabine : $T_1 = M(g + a) = 400 \times 11 = 4400\ \text{N}$. $\sigma = \frac{4400}{80} = 55\ \text{MPa}$. Coefficient de sécurité : $\frac{1100}{55} = 20$. Une valeur élevée est normale pour un appareil de levage.
-2. $M_{\max} = \frac{FL}{4} = \frac{10\,000 \times 1{,}2}{4} = 3000\ \text{N}\cdot\text{m}$. $\sigma = \frac{M}{I/v} = \frac{3000}{60 \times 10^{-6}} = 50\ \text{MPa}$.
+14. **(2 pts)** La cabine est à l'arrêt avec la charge maximale. En isolant la cabine puis le contrepoids, calculer la tension totale des câbles $T_1$ côté cabine et $T_2$ côté contrepoids.
+15. **(1 pt)** Calculer le couple qu'il faut exercer sur la poulie pour maintenir l'équilibre, puis ce couple ramené à l'arbre du moteur. On néglige ici les frottements.
+16. **(2 pts)** Faire le même calcul cabine vide, puis avec la charge maximale mais sans contrepoids. Pourquoi a-t-on choisi $m_p = m_c + \frac{m_u}{2}$ ?
+
+### Le guidage
+
+La charge est mal placée : son centre de gravité est à $e = 0{,}30\ \text{m}$ de l'axe des câbles, suivant $\vec{x}$. Le centre de gravité de la cabine vide est sur cet axe. Les galets du haut et ceux du bas sont distants de $h = 2{,}0\ \text{m}$. Leur contact avec les rails se fait sans frottement.
+
+17. **(2 pts)** Écrire l'équilibre des moments de la cabine chargée. Montrer que chaque rangée de galets exerce une force horizontale $X = \dfrac{m_u\,g\,e}{h}$ et la calculer.
+18. **(1 pt)** Comment modifier la cabine pour réduire cette force ?
+
+### Le frein
+
+<SchemaPlaceholder src="/images/sii/ds/03-frein.svg" alt="Frein à deux mâchoires articulées en bas, serrées sur un tambour par un ressort placé en haut" caption="Figure 2 — Le frein. Le ressort tire les deux leviers l'un vers l'autre." />
+
+Chaque mâchoire est articulée en $A$ par une liaison pivot parfaite. Le ressort exerce en $C$ une force horizontale $F_r = 400\ \text{N}$. Au point $B$, le tambour exerce sur la mâchoire un effort normal $N$ horizontal et un effort tangentiel vertical. La droite d'action de l'effort tangentiel passe par $A$ (en pointillé). On donne $b = 150\ \text{mm}$, $c = 300\ \text{mm}$, $r_t = 100\ \text{mm}$ et le coefficient de frottement $f = 0{,}40$.
+
+19. **(2 pts)** Isoler une mâchoire et son levier. Écrire l'équation de moment en $A$ et en déduire $N$. Pourquoi cette équation suffit-elle ?
+20. **(2 pts)** Exprimer le couple maximal $C_{\text{frein}}$ que le frein peut exercer sur le tambour en fonction de $f$, $N$ et $r_t$. Le calculer.
+21. **(2 pts)** La norme demande que le frein retienne la cabine avec une charge de $1{,}25\,m_u$. Montrer que c'est le cas et donner le coefficient de sécurité.
+22. **(1 pt)** Pourquoi place-t-on le frein sur l'arbre du moteur et non sur la poulie ?
+23. **(1 pt)** Le frein est serré par un ressort et desserré par un électroaimant. Quel est l'intérêt de ce choix ?
+
+<DsSolution title="Corrigé de la partie III" points="16 pts">
+
+14. Cabine et charge isolées, à l'équilibre : $T_1 = (m_c + m_u)g = 1000 \times 10 = 10\,000\ \text{N}$. Contrepoids isolé : $T_2 = m_p\,g = 7000\ \text{N}$.
+
+15. Poulie isolée, moment en $O$ : $C = (T_1 - T_2)R = 3000 \times 0{,}25 = 750\ \text{N}\cdot\text{m}$. Le réducteur divise ce couple par 25 : $\frac{750}{25} = 30\ \text{N}\cdot\text{m}$ sur l'arbre du moteur.
+
+16. Cabine vide : $(m_c - m_p)gRr = -300 \times 10 \times 0{,}25 \times \frac{1}{25} = -30\ \text{N}\cdot\text{m}$ : c'est le contrepoids qui entraîne. Sans contrepoids : $1000 \times 10 \times 0{,}25 \times \frac{1}{25} = 100\ \text{N}\cdot\text{m}$.
+
+    Avec $m_p = m_c + \frac{m_u}{2}$, le couple va de $-30$ à $+30\ \text{N}\cdot\text{m}$. C'est le réglage qui rend le plus grand des deux couples le plus petit possible, plus de trois fois plus faible que sans contrepoids.
+
+17. On isole la cabine chargée. Les forces suivant $\vec{x}$ sont celles des deux rangées de galets : leur somme est nulle, elles sont donc opposées, de norme $X$, et leur moment vaut $X h$. On écrit les moments en un point de l'axe des câbles, en projection sur $\vec{y}$ : la tension et le poids de la cabine vide n'en ont pas, le poids de la charge donne $m_u\,g\,e$. À l'équilibre, $m_u\,g\,e - X h = 0$. Donc $X = \frac{m_u\,g\,e}{h} = \frac{6000 \times 0{,}30}{2{,}0} = 900\ \text{N}$.
+
+18. Écarter les deux rangées de galets : $X$ est inversement proportionnel à $h$. On peut aussi centrer la charge avec des butées, ce qui réduit $e$.
+
+19. Moment en $A$ : le ressort serre avec un bras de levier $c$, le tambour repousse avec un bras de levier $b$. L'effort tangentiel et la réaction du pivot passent par $A$ : leur moment est nul, c'est pourquoi cette équation suffit. $F_r\,c - N\,b = 0$, donc $N = F_r\,\frac{c}{b} = 400 \times 2 = 800\ \text{N}$.
+
+20. À la limite du glissement, chaque mâchoire exerce $T = fN$ à la distance $r_t$ de l'axe. Pour les deux : $C_{\text{frein}} = 2fNr_t = 2 \times 0{,}40 \times 800 \times 0{,}10 = 64\ \text{N}\cdot\text{m}$.
+
+21. Charge de $750\ \text{kg}$ : couple à retenir $(400 + 750 - 700) \times 10 \times 0{,}25 \times \frac{1}{25} = 45\ \text{N}\cdot\text{m}$. Le frein peut exercer $64\ \text{N}\cdot\text{m}$, donc il retient la cabine. Coefficient de sécurité : $\frac{64}{45} \approx 1{,}4$.
+
+22. Sur la poulie, le couple à retenir serait 25 fois plus grand : il faudrait un frein beaucoup plus gros.
+
+23. En cas de coupure de courant, l'électroaimant ne tire plus et le ressort serre le frein tout seul. La cabine s'arrête même en panne : c'est un frein **à manque de courant**.
+
+</DsSolution>
+
+## Partie IV — Choisir le moteur et vérifier l'arrêt d'urgence (31 points)
+
+Sauf indication contraire, la cabine porte la charge maximale et **monte**.
+
+### Les câbles glissent-ils sur la poulie ?
+
+Les câbles entourent la poulie sur un angle $\alpha = \pi$. Ils ne glissent pas tant que le rapport entre la plus grande et la plus petite tension reste inférieur à $\mathrm{e}^{f'\alpha}$, avec $f' = 0{,}25$. On donne $\mathrm{e}^{0{,}25\pi} \approx 2{,}2$.
+
+24. **(2 pts)** Pendant l'accélération vers le haut, appliquer le théorème de la résultante dynamique à la cabine chargée. En déduire $T_1$.
+25. **(1 pt)** Calculer de même $T_2$.
+26. **(1 pt)** Les câbles glissent-ils pendant cette phase ?
+27. **(2 pts)** Reprendre l'étude pour la cabine **vide** qui accélère vers le **bas** avec la même accélération. Conclure sur l'adhérence.
+
+### L'équation du mouvement
+
+28. **(3 pts)** Exprimer l'énergie cinétique de l'ensemble (rotor, frein, poulie, cabine, charge, contrepoids) en fonction de $\omega_m$. En déduire l'inertie équivalente $J_{eq}$ ramenée à l'arbre du moteur.
+29. **(1 pt)** Calculer $J_{eq}$.
+30. **(1 pt)** Quelle part de $J_{eq}$ vient des masses en translation ?
+31. **(2 pts)** Faire le bilan des puissances extérieures et intérieures en fonction de $\omega_m$. On note $C_m$ le couple du moteur.
+32. **(3 pts)** Avec le théorème de l'énergie cinétique, montrer que
+
+    $$J_{eq}\,\dot{\omega}_m = C_m - C_f - (m_c + m_u - m_p)\,g\,R\,r$$
+
+### Le choix du moteur
+
+33. **(3 pts)** Calculer $C_m$ pendant l'accélération, à vitesse constante et pendant le freinage.
+34. **(1 pt)** Calculer la puissance maximale fournie par le moteur.
+35. **(2 pts)** Le couple à vitesse constante ne doit pas dépasser le couple nominal, et le couple d'accélération ne doit pas dépasser le couple maximal. Choisir un moteur dans le tableau.
+
+    | Moteur | Puissance nominale | Couple nominal | Couple maximal |
+    | :---: | :---: | :---: | :---: |
+    | A | $4{,}0\ \text{kW}$ | $39\ \text{N}\cdot\text{m}$ | $95\ \text{N}\cdot\text{m}$ |
+    | B | $5{,}5\ \text{kW}$ | $55\ \text{N}\cdot\text{m}$ | $130\ \text{N}\cdot\text{m}$ |
+    | C | $7{,}5\ \text{kW}$ | $74\ \text{N}\cdot\text{m}$ | $180\ \text{N}\cdot\text{m}$ |
+
+36. **(2 pts)** À vitesse constante, calculer la puissance utile (celle qui élève la charge, contrepoids déduit) et le rendement de la transmission.
+37. **(2 pts)** La cabine redescend à vitesse constante avec sa charge maximale. Quel couple le moteur doit-il exercer, et dans quel sens ? Calculer la puissance échangée et dire où peut aller cette énergie.
+
+### L'arrêt d'urgence
+
+La cabine descend à $1{,}0\ \text{m}\cdot\text{s}^{-1}$ avec sa charge maximale. Le courant est coupé : le moteur n'exerce plus de couple et le frein serre avec un couple de $64\ \text{N}\cdot\text{m}$.
+
+38. **(3 pts)** Calculer la décélération du moteur, puis celle de la cabine et la distance d'arrêt. Conclure sur l'exigence 1.2.
+39. **(2 pts)** Calculer l'énergie dissipée dans le frein pendant l'arrêt. La comparer à l'énergie cinétique initiale et expliquer l'écart.
+
+<DsSolution title="Corrigé de la partie IV" points="31 pts">
+
+24. Cabine et charge isolées, en projection sur $\vec{z}$ : $T_1 - (m_c + m_u)g = (m_c + m_u)a$, donc $T_1 = (m_c + m_u)(g + a) = 1000 \times 10{,}5 = 10\,500\ \text{N}$.
+
+25. Le contrepoids accélère vers le bas : $T_2 = m_p(g - a) = 700 \times 9{,}5 = 6650\ \text{N}$.
+
+26. $\frac{T_1}{T_2} = \frac{10\,500}{6650} \approx 1{,}6 < 2{,}2$ : les câbles ne glissent pas.
+
+27. Cabine vide qui accélère vers le bas : $T_1 = m_c(g - a) = 400 \times 9{,}5 = 3800\ \text{N}$. Le contrepoids accélère vers le haut : $T_2 = m_p(g + a) = 700 \times 10{,}5 = 7350\ \text{N}$. Rapport : $\frac{7350}{3800} \approx 1{,}9 < 2{,}2$. Il n'y a pas de glissement, mais la marge est plus faible : c'est ce cas qui limite l'accélération.
+
+28. $E_c = \frac{1}{2}J_m\omega_m^2 + \frac{1}{2}J_p\omega_p^2 + \frac{1}{2}(m_c + m_u + m_p)v^2$, avec $\omega_p = r\omega_m$ et $v = Rr\omega_m$ :
+
+    $$E_c = \frac{1}{2}J_{eq}\omega_m^2 \quad \text{avec} \quad J_{eq} = J_m + r^2\big(J_p + (m_c + m_u + m_p)R^2\big)$$
+
+29. $1700 \times 0{,}0625 = 106{,}25$, donc $J_{eq} = 0{,}050 + \frac{5{,}0 + 106{,}25}{625} = 0{,}050 + 0{,}178 \approx 0{,}23\ \text{kg}\cdot\text{m}^2$.
+
+30. $\frac{106{,}25}{625} = 0{,}17\ \text{kg}\cdot\text{m}^2$, soit $\frac{0{,}17}{0{,}228} \approx 75\,\%$. Les masses en translation comptent pour les trois quarts.
+
+31. Puissances extérieures : moteur $+C_m\omega_m$ ; poids de la cabine et de la charge, qui montent, $-(m_c + m_u)gRr\omega_m$ ; poids du contrepoids, qui descend, $+m_p\,gRr\omega_m$ ; les actions des liaisons parfaites avec le bâti ne travaillent pas. Les pertes, extérieures et intérieures, sont regroupées dans $-C_f\omega_m$.
+
+32. $\frac{\mathrm{d}E_c}{\mathrm{d}t} = J_{eq}\omega_m\dot{\omega}_m$ est égal à la somme des puissances. On simplifie par $\omega_m \neq 0$ :
+
+    $$J_{eq}\,\dot{\omega}_m = C_m - C_f - (m_c + m_u - m_p)\,g\,R\,r$$
+
+33. Couple de la charge : $30\ \text{N}\cdot\text{m}$ (question 15). Terme d'inertie : $J_{eq}\dot{\omega}_m = 0{,}228 \times 50 = 11{,}4\ \text{N}\cdot\text{m}$.
+
+    * Accélération : $C_m = 30 + 10 + 11{,}4 \approx 51\ \text{N}\cdot\text{m}$.
+
+    * Vitesse constante : $C_m = 40\ \text{N}\cdot\text{m}$.
+
+    * Freinage : $C_m = 40 - 11{,}4 \approx 29\ \text{N}\cdot\text{m}$. Le moteur tire encore : sans lui, la charge et les frottements arrêteraient la cabine plus vite que prévu.
+
+34. À la fin de l'accélération : $P_{\max} = 51{,}4 \times 100 \approx 5{,}1\ \text{kW}$.
+
+35. Il faut un couple nominal d'au moins $40\ \text{N}\cdot\text{m}$ : le moteur A ne convient pas ($39\ \text{N}\cdot\text{m}$). Le moteur **B** convient : $55 > 40$ et $130 > 51$. Le C aussi, mais il est surdimensionné, donc plus cher et plus lourd.
+
+36. $P_u = (m_c + m_u - m_p)\,g\,v = 300 \times 10 \times 1{,}0 = 3{,}0\ \text{kW}$. Le moteur fournit $40 \times 100 = 4{,}0\ \text{kW}$. Rendement : $\frac{3{,}0}{4{,}0} = 75\,\%$.
+
+37. La charge entraîne avec $30\ \text{N}\cdot\text{m}$ et les frottements en retiennent $10$. Le moteur doit retenir les $20\ \text{N}\cdot\text{m}$ restants : son couple s'oppose à la rotation, il travaille en **génératrice**. Il reçoit $20 \times 100 = 2{,}0\ \text{kW}$. Cette énergie part dans une résistance de freinage, ou retourne au réseau si le variateur est réversible.
+
+38. Le frein et les frottements s'opposent au mouvement, la charge l'entretient : $J_{eq}|\dot{\omega}_m| = 64 + 10 - 30 = 44\ \text{N}\cdot\text{m}$, donc $|\dot{\omega}_m| = \frac{44}{0{,}228} \approx 193\ \text{rad}\cdot\text{s}^{-2}$. Pour la cabine : $193 \times \frac{0{,}25}{25} = 1{,}93\ \text{m}\cdot\text{s}^{-2}$. Distance : $\frac{V^2}{2 \times 1{,}93} \approx 0{,}26\ \text{m}$. On a $1{,}93 < 2{,}5$ et $0{,}26 < 0{,}50$ : l'exigence 1.2 est respectée.
+
+39. Pendant l'arrêt, le tambour tourne de $\frac{0{,}26}{Rr} = 26\ \text{rad}$. Le frein dissipe $64 \times 26 \approx 1{,}7\ \text{kJ}$. L'énergie cinétique initiale vaut $\frac{1}{2} \times 0{,}228 \times 100^2 = 1{,}14\ \text{kJ}$.
+
+    Le frein absorbe plus que l'énergie cinétique, car la charge continue de descendre : elle fournit $30 \times 26 = 0{,}78\ \text{kJ}$, et les frottements n'en prennent que $10 \times 26 = 0{,}26\ \text{kJ}$. Bilan : $1{,}14 + 0{,}78 - 0{,}26 \approx 1{,}7\ \text{kJ}$.
+
+</DsSolution>
+
+## Partie V — Les câbles et la poutre (24 points)
+
+### Les câbles
+
+Les quatre câbles se partagent l'effort à égalité. Chacun a une section utile $S = 40\ \text{mm}^2$, un module d'Young $E_{\text{câble}} = 100\ \text{GPa}$ et une résistance à la rupture $R_r = 1600\ \text{MPa}$.
+
+40. **(1 pt)** En service normal, l'effort le plus grand est celui de l'accélération : $T_1 = 10\,500\ \text{N}$. Calculer l'effort dans un câble.
+41. **(2 pts)** Calculer la contrainte, puis le coefficient de sécurité à la rupture. Conclure sur l'exigence 1.4.
+42. **(2 pts)** La cabine est au niveau le plus bas : la longueur de câble qui la porte est $\ell = 15\ \text{m}$. On y dépose la charge maximale. Calculer l'allongement supplémentaire des câbles et conclure sur l'exigence 1.3.
+43. **(1 pt)** Le même monte-charge est proposé pour un bâtiment où $\ell = 45\ \text{m}$. L'exigence 1.3 tient-elle encore ? Proposer une solution.
+
+### Les efforts dans la poutre
+
+L'axe de la poulie repose sur une poutre en acier, modélisée par la figure 3. Le poids de la poulie est de $850\ \text{N}$. Le poids de la poutre est négligé et le réducteur n'exerce sur la poulie qu'un couple.
+
+<SchemaPlaceholder src="/images/sii/ds/03-poutre.svg" alt="Poutre sur deux appuis A et B, chargée par une force F verticale au point C, à la distance d = 0,80 m de A" caption="Figure 3 — La poutre porteuse." />
+
+44. **(2 pts)** Avec les tensions trouvées pendant l'accélération (questions 24 et 25), montrer que la poutre reçoit une force $F = 18\ \text{kN}$ en $C$.
+45. **(2 pts)** Calculer les réactions $R_A$ et $R_B$ des appuis.
+46. **(4 pts)** Déterminer le torseur de cohésion en un point $G$ d'abscisse $x$, d'abord entre $A$ et $C$, puis entre $C$ et $B$.
+47. **(2 pts)** Tracer les diagrammes de l'effort tranchant et du moment fléchissant. Donner la valeur maximale du moment fléchissant et l'endroit où elle est atteinte.
+48. **(3 pts)** L'acier a une limite d'élasticité $R_e = 235\ \text{MPa}$. Choisir le profilé le plus léger qui respecte le coefficient de sécurité de l'exigence 1.5. Calculer alors la contrainte maximale.
+
+    | Profilé | $I$ (cm⁴) | $\frac{I}{y_{\max}}$ (cm³) | Masse (kg/m) |
+    | :---: | :---: | :---: | :---: |
+    | IPE 120 | 318 | 53,0 | 10,4 |
+    | IPE 140 | 541 | 77,3 | 12,9 |
+    | IPE 160 | 869 | 109 | 15,8 |
+
+### La flèche
+
+Pour simplifier, on place maintenant la poulie au **milieu** de la poutre, avec la même force $F$ : c'est là qu'elle la fait fléchir le plus. On garde le profilé IPE 140, avec $E = 210\ \text{GPa}$.
+
+49. **(1 pt)** Justifier que $M_{fz}(x) = \dfrac{F}{2}\,x$ pour $0 \le x \le \dfrac{L}{2}$, et que $y'\!\left(\dfrac{L}{2}\right) = 0$.
+50. **(3 pts)** Intégrer $E\,I\,y''(x) = M_{fz}(x)$ et montrer que la flèche au milieu vaut $\left|y\!\left(\dfrac{L}{2}\right)\right| = \dfrac{F L^3}{48\,E I}$.
+51. **(1 pt)** La calculer et conclure sur l'exigence 1.5. On donne $48 \times 210 \times 5{,}41 \approx 5{,}45 \times 10^4$.
+
+<DsSolution title="Corrigé de la partie V" points="24 pts">
+
+40. $N = \frac{10\,500}{4} = 2625\ \text{N}$.
+
+41. $\sigma = \frac{N}{S} = \frac{2625}{40} \approx 66\ \text{MPa}$. Coefficient de sécurité : $\frac{1600}{65{,}6} \approx 24$. C'est plus que 12 : l'exigence 1.4 est respectée.
+
+42. La charge ajoute $6000\ \text{N}$ répartis sur $4 \times 40 = 160\ \text{mm}^2$ : $\Delta\sigma = 37{,}5\ \text{MPa}$. Loi de Hooke : $\Delta\ell = \frac{\Delta\sigma}{E_{\text{câble}}}\,\ell = \frac{37{,}5}{100\,000} \times 15\,000 \approx 5{,}6\ \text{mm}$. C'est moins de $10\ \text{mm}$ : l'exigence 1.3 est respectée.
+
+43. L'allongement est proportionnel à $\ell$ : trois fois plus long, donc $\approx 17\ \text{mm}$. L'exigence n'est plus respectée. On peut doubler la section totale des câbles ($8{,}4\ \text{mm}$), ou corriger la position de la cabine avec le moteur pendant le chargement.
+
+44. $F = T_1 + T_2 + P = 10\,500 + 6650 + 850 = 18\,000\ \text{N}$, car les deux brins tirent la poulie vers le bas.
+
+45. Moment en $A$ : $R_B L = F d$, donc $R_B = \frac{18 \times 0{,}80}{2{,}00} = 7{,}2\ \text{kN}$. Résultante : $R_A = 18 - 7{,}2 = 10{,}8\ \text{kN}$.
+
+46. Entre $A$ et $C$, on isole le tronçon $[AG]$ : la seule action extérieure est $R_A\,\vec{y}$ en $A$. Le torseur de cohésion est l'opposé de cette action en $G$ :
+
+    $$N = 0 \quad ; \quad T_y = -R_A = -10{,}8\ \text{kN} \quad ; \quad M_{fz} = R_A\,x$$
+
+    Entre $C$ et $B$, il est plus rapide d'utiliser le tronçon $[GB]$, soumis à $R_B\,\vec{y}$ en $B$ :
+
+    $$N = 0 \quad ; \quad T_y = R_B = 7{,}2\ \text{kN} \quad ; \quad M_{fz} = R_B\,(L - x)$$
+
+    Contrôle : $\frac{\mathrm{d}M_{fz}}{\mathrm{d}x} = -T_y$ sur les deux tronçons.
+
+47. $T_y$ est constant par morceaux : $-10{,}8\ \text{kN}$ puis $+7{,}2\ \text{kN}$, avec un saut de $18\ \text{kN}$ en $C$. $M_{fz}$ est un triangle : nul en $A$, maximal en $C$, nul en $B$. $M_{\max} = 10{,}8 \times 0{,}80 = 8{,}64\ \text{kN}\cdot\text{m}$. Contrôle par l'autre côté : $7{,}2 \times 1{,}20 = 8{,}64$.
+
+<SchemaPlaceholder src="/images/sii/ds/03-diagrammes-corrige.svg" alt="Effort tranchant : -10,8 kN de A à C, puis +7,2 kN de C à B. Moment fléchissant : triangle de sommet 8,64 kN·m en C" caption="Effort tranchant et moment fléchissant." />
+
+48. Il faut $\sigma_{\max} = \frac{M_{\max}}{I}\,y_{\max} \le \frac{235}{2} = 117{,}5\ \text{MPa}$, donc $\frac{I}{y_{\max}} \ge \frac{8640}{117{,}5 \times 10^6} \approx 73{,}5\ \text{cm}^3$. Le profilé le plus léger qui convient est l'**IPE 140** ($77{,}3\ \text{cm}^3$). Alors $\sigma_{\max} = \frac{8640}{77{,}3 \times 10^{-6}} \approx 112\ \text{MPa}$ et le coefficient de sécurité vaut $\frac{235}{112} \approx 2{,}1$.
+
+49. Par symétrie, $R_A = R_B = \frac{F}{2}$. La question 46 donne $M_{fz} = R_A x = \frac{F}{2}x$ sur la première moitié. La déformée est symétrique : sa tangente est horizontale au milieu.
+
+50. Première intégration : $EI\,y' = \frac{F}{4}x^2 + C_1$. $y'\!\left(\frac{L}{2}\right) = 0$ donne $C_1 = -\frac{FL^2}{16}$. Seconde intégration : $EI\,y = \frac{F}{12}x^3 - \frac{FL^2}{16}x + C_2$, avec $C_2 = 0$ car $y(0) = 0$. Au milieu : $EI\,y = \frac{FL^3}{96} - \frac{FL^3}{32} = -\frac{FL^3}{48}$. Le signe moins indique une flèche vers le bas.
+
+51. $\frac{18\,000 \times 2{,}00^3}{48 \times 210 \times 10^9 \times 5{,}41 \times 10^{-6}} = \frac{1{,}44 \times 10^5}{5{,}45 \times 10^7} \approx 2{,}6 \times 10^{-3}\ \text{m}$. La limite est $\frac{L}{500} = 4\ \text{mm}$ : l'exigence 1.5 est respectée. (Avec la poulie au milieu, $M_{\max} = 9{,}0\ \text{kN}\cdot\text{m}$ et le coefficient de sécurité reste supérieur à 2.)
+
+</DsSolution>
+
+## Partie VI — L'asservissement de vitesse (19 points)
+
+Le variateur règle directement le couple du moteur. On regroupe la charge et les frottements dans un couple résistant $C_R$. L'équation de la partie IV devient $J_{eq}\,\dot{\omega}_m = C_m - C_R$, avec $J_{eq} = 0{,}23\ \text{kg}\cdot\text{m}^2$. Les conditions initiales sont nulles.
+
+<SchemaPlaceholder src="/images/sii/ds/03-asservissement.svg" alt="Schéma-bloc : consigne de vitesse, comparateur, correcteur C(p), couple moteur moins couple résistant, bloc 1 sur J p, vitesse du moteur, retour unitaire" caption="Figure 4 — L'asservissement de vitesse. Le capteur est supposé parfait : le retour est unitaire." />
+
+52. **(1 pt)** Passer l'équation dans le domaine de Laplace et justifier le bloc $\dfrac{1}{J_{eq}\,p}$ de la figure 4.
+
+On choisit d'abord un correcteur proportionnel : $C(p) = K_p$.
+
+53. **(3 pts)** Montrer que
+
+    $$\Omega_m(p) = \frac{1}{1 + \frac{J_{eq}}{K_p}\,p}\,\Omega_c(p) - \frac{\frac{1}{K_p}}{1 + \frac{J_{eq}}{K_p}\,p}\,C_R(p)$$
+54. **(2 pts)** Quelle valeur de $K_p$ donne un temps de réponse à 5 % de $0{,}30\ \text{s}$ ?
+55. **(2 pts)** La consigne vaut $100\ \text{rad}\cdot\text{s}^{-1}$ et le couple résistant $C_R = 40\ \text{N}\cdot\text{m}$. Calculer l'erreur en régime permanent. Conclure sur l'exigence 1.6.
+
+On ajoute une action intégrale : $C(p) = K_p\,\dfrac{1 + T_i\,p}{T_i\,p}$, avec $K_p = 2{,}3\ \text{N}\cdot\text{m}\cdot\text{s}\cdot\text{rad}^{-1}$.
+
+56. **(2 pts)** On prend $\Omega_c = 0$. Calculer $\dfrac{\Omega_m(p)}{C_R(p)}$. Montrer qu'un couple résistant constant ne crée plus d'erreur en régime permanent.
+57. **(3 pts)** On prend maintenant $C_R = 0$. Montrer que le dénominateur de la FTBF est celui d'un second ordre. Exprimer $\omega_0$ et $\xi$ en fonction de $K_p$, $T_i$ et $J_{eq}$.
+58. **(2 pts)** Quelle valeur de $T_i$ donne $\xi = 1$ ? Quelle est alors la valeur de $\omega_0$ ?
+59. **(2 pts)** Avec ce réglage, le gain de la boucle ouverte vaut $0\ \text{dB}$ pour $\omega \approx 10\ \text{rad}\cdot\text{s}^{-1}$. Exprimer la phase de la boucle ouverte et en déduire la marge de phase. On donne $\arctan 4 \approx 76^\circ$. Que peut-on en dire ?
+
+On garde $\xi = 1$ et on essaie trois réglages, numérotés 1, 2 et 3 : $\omega_0 = 5$, $10$ et $15\ \text{rad}\cdot\text{s}^{-1}$. La consigne augmente brusquement de $5\ \text{rad}\cdot\text{s}^{-1}$.
+
+<SchemaPlaceholder src="/images/sii/ds/03-reponses.svg" alt="Trois réponses à un échelon de 5 rad/s : le réglage 1 est le plus lent, le réglage 3 le plus rapide ; toutes dépassent la consigne puis y reviennent" caption="Figure 5 — Variation de la vitesse du moteur pour les trois réglages." />
+
+60. **(2 pts)** Relever le temps de réponse à 5 % de chaque réglage. Lequel respecte l'exigence 1.6 ? Calculer sa valeur de $K_p$.
+
+<DsSolution title="Corrigé de la partie VI" points="19 pts">
+
+52. Conditions initiales nulles : $J_{eq}\,p\,\Omega_m(p) = C_m(p) - C_R(p)$, donc $\Omega_m(p) = \frac{1}{J_{eq}\,p}\big(C_m(p) - C_R(p)\big)$. Le bloc reçoit bien la différence des deux couples.
+
+53. $C_m = K_p(\Omega_c - \Omega_m)$. On remplace : $J_{eq}\,p\,\Omega_m = K_p\Omega_c - K_p\Omega_m - C_R$, donc $(K_p + J_{eq}\,p)\,\Omega_m = K_p\Omega_c - C_R$. On divise par $K_p$ et on obtient la formule.
+
+54. C'est un premier ordre de constante de temps $\tau = \frac{J_{eq}}{K_p}$. $3\tau = 0{,}30$ donne $\tau = 0{,}10\ \text{s}$ et $K_p = \frac{0{,}23}{0{,}10} = 2{,}3\ \text{N}\cdot\text{m}\cdot\text{s}\cdot\text{rad}^{-1}$.
+
+55. Théorème de la valeur finale : $\omega_m(\infty) = 100 - \frac{C_R}{K_p} = 100 - \frac{40}{2{,}3} \approx 83\ \text{rad}\cdot\text{s}^{-1}$. L'erreur est d'environ $17\ \text{rad}\cdot\text{s}^{-1}$, soit 17 % : l'exigence 1.6 n'est pas respectée. Augmenter $K_p$ réduit l'erreur mais ne l'annule jamais.
+
+56. $J_{eq}\,p\,\Omega_m = -K_p\frac{1 + T_ip}{T_ip}\Omega_m - C_R$. On multiplie par $T_i p$ :
+
+    $$\frac{\Omega_m(p)}{C_R(p)} = -\frac{T_i\,p}{K_p(1 + T_ip) + J_{eq}T_i\,p^2}$$
+
+    Pour $C_R(p) = \frac{C_0}{p}$ : $\lim_{p \to 0} p\,\Omega_m(p) = 0$. Le facteur $p$ du numérateur, apporté par l'intégrateur du correcteur, annule l'effet du couple résistant.
+
+57. $\text{FTBO} = \frac{K_p(1 + T_ip)}{J_{eq}T_i\,p^2}$, donc $\text{FTBF} = \frac{1 + T_ip}{1 + T_i\,p + \frac{J_{eq}T_i}{K_p}p^2}$. On identifie avec $1 + \frac{2\xi}{\omega_0}p + \frac{p^2}{\omega_0^2}$ :
+
+    $$\omega_0 = \sqrt{\frac{K_p}{J_{eq}T_i}} \quad ; \quad \xi = \frac{T_i\omega_0}{2} = \frac{1}{2}\sqrt{\frac{K_pT_i}{J_{eq}}}$$
+
+58. $\xi = 1$ pour $\frac{K_pT_i}{J_{eq}} = 4$, soit $T_i = \frac{4 \times 0{,}23}{2{,}3} = 0{,}40\ \text{s}$. Alors $\omega_0 = \sqrt{\frac{10}{0{,}40}} = 5{,}0\ \text{rad}\cdot\text{s}^{-1}$.
+
+59. Le double intégrateur donne $-180^\circ$ et le numérateur $+\arctan(T_i\omega)$ : $\varphi = -180^\circ + \arctan(0{,}40 \times 10) = -180^\circ + 76^\circ = -104^\circ$. La marge de phase vaut $76^\circ$. C'est bien plus que les $45^\circ$ souvent demandés : le système est stable avec une bonne marge.
+
+60. On cherche le moment où la courbe entre dans la bande à $\pm 5\,\%$ pour ne plus en sortir : environ $0{,}83\ \text{s}$, $0{,}41\ \text{s}$ et $0{,}28\ \text{s}$. Seul le **réglage 3** répond en moins de $0{,}30\ \text{s}$. Avec $\xi = 1$, le terme en $p$ donne $T_i = \frac{2}{\omega_0}$. Donc $K_p = \omega_0^2 J_{eq} T_i = 2\omega_0 J_{eq} = 2 \times 15 \times 0{,}23 = 6{,}9\ \text{N}\cdot\text{m}\cdot\text{s}\cdot\text{rad}^{-1}$. L'erreur statique est nulle grâce à l'intégrateur : l'exigence 1.6 est respectée. (Le dépassement, malgré $\xi = 1$, vient du numérateur $1 + T_i\,p$ de la FTBF.)
+
+</DsSolution>
+
+## Partie VII — La commande du frein (6 points)
+
+Un automate commande le frein. Variables : `p` (portes fermées), `u` (arrêt d'urgence enclenché), `m` (demande de mouvement), `n` (la cabine est au niveau demandé), `c` (le moteur a établi son couple). Sorties : `F` (desserrer le frein) et `M` (alimenter le moteur).
+
+61. **(1 pt)** Le mouvement est autorisé si les portes sont fermées et si l'arrêt d'urgence n'est pas enclenché. Écrire l'équation logique de cette autorisation $A$, puis celle de son complément $\overline{A}$ sous forme de somme.
+62. **(3 pts)** Au repos, le moteur est coupé et le frein serré. Une demande de mouvement alimente le moteur. Quand son couple est établi, on desserre le frein : la cabine se déplace. Quand elle est arrivée, on serre le frein, on attend $0{,}5\ \text{s}$, puis on coupe le moteur. Dessiner le diagramme d'états : quatre états, leurs sorties et leurs transitions. L'autorisation $A$ est vérifiée au départ.
+63. **(1 pt)** Pourquoi alimente-t-on le moteur **avant** de desserrer le frein ?
+64. **(1 pt)** Comment compléter le diagramme pour qu'une perte de l'autorisation $A$ arrête la cabine depuis n'importe quel état ?
+
+<DsSolution title="Corrigé de la partie VII" points="6 pts">
+
+61. $A = p \cdot \overline{u}$. Avec la loi de De Morgan : $\overline{A} = \overline{p} + u$.
+
+62. Quatre états :
+
+    * **Repos** : aucune sortie. Transition vers Préparation : `m [A]`.
+
+    * **Préparation** : `M`. Transition vers Déplacement : `c`.
+
+    * **Déplacement** : `M` et `F`. Transition vers Arrêt : `n`.
+
+    * **Arrêt** : `M` seul, le frein se serre. Transition vers Repos : `after(0,5 s)`.
+
+<SchemaPlaceholder src="/images/sii/ds/03-etats-corrige.svg" alt="Diagramme d'états : Repos, Préparation, Déplacement, Arrêt, puis retour à Repos" caption="Diagramme d'états du frein et du moteur." />
+
+63. Sans couple moteur, la charge entraînerait la cabine dès que le frein s'ouvre : elle partirait vers le bas (ou vers le haut si elle est vide).
+
+64. On regroupe Préparation, Déplacement et Arrêt dans un état composite. Une seule transition, déclenchée quand $\overline{A}$ devient vrai, part de son bord et va vers Repos : le moteur est coupé et le frein serre.
 
 </DsSolution>
