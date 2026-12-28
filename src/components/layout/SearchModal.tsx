@@ -13,6 +13,7 @@ import {
   ArrowRight,
   ClipboardList,
   FileText,
+  Presentation,
   Wrench,
 } from "lucide-react";
 import { normalizeText } from "@/lib/text";
@@ -30,6 +31,7 @@ const TYPE_LABELS: Record<SearchTypeFilter, string> = {
   Fiche: "Fiche",
   Exercices: "Exos",
   DS: "DS",
+  Khôlle: "Khôlles",
   Flashcard: "Cartes",
   QCM: "QCM",
   Page: "Page",
@@ -40,12 +42,13 @@ const TYPE_ICONS: Record<SearchEntry["type"], typeof BookOpen> = {
   Fiche: FileText,
   Exercices: ClipboardList,
   DS: ClipboardList,
+  Khôlle: Presentation,
   Flashcard: Layers,
   QCM: CheckSquare,
   Page: Wrench,
 };
 /** À pertinence égale, le cours passe avant la fiche, les exercices, les cartes et les QCM. */
-const TYPE_ORDER: SearchEntry["type"][] = ["Page", "Cours", "Fiche", "Exercices", "DS", "Flashcard", "QCM"];
+const TYPE_ORDER: SearchEntry["type"][] = ["Page", "Cours", "Fiche", "Exercices", "DS", "Khôlle", "Flashcard", "QCM"];
 
 interface IndexedEntry extends SearchEntry {
   normTitle: string;
@@ -239,7 +242,7 @@ export default function SearchModal({ compact = false }: { compact?: boolean }) 
 
               {/* Filtres rapides par type */}
               <div className="flex items-center gap-1.5 px-4 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 overflow-x-auto">
-                {(["all", "Cours", "Fiche", "Exercices", "DS", "Flashcard", "QCM"] as SearchTypeFilter[]).map(
+                {(["all", "Cours", "Fiche", "Exercices", "DS", "Khôlle", "Flashcard", "QCM"] as SearchTypeFilter[]).map(
                   (t) => (
                     <button
                       key={t}

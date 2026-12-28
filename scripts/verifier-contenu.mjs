@@ -18,6 +18,8 @@ const target = process.argv[2] ? path.resolve(process.argv[2]) : CONTENT;
 
 const CATEGORIES = ["Formule Critique", "Théorème", "Définition", "Méthode", "Piège Classique"];
 const DIFFICULTIES = ["Application directe", "Calculatoire", "Intermédiaire", "Type Concours"];
+/** L'oral de maths tire un exercice de chaque partie, celui de SII deux exercices de la même. */
+const ORAL_PARTS = { mathematiques: ["analyse", "algebre"], sii: ["mecanique", "electrique"], anglais: ["article", "image"] };
 const CHAPTER_FILES = ["course.mdx", "summary.mdx", "flashcards.json", "qcm.json", "exercices.mdx", "ds.mdx"];
 
 /** Certains schémas sont dessinés dans le code au lieu d'être un fichier de public/. */
@@ -84,6 +86,29 @@ function checkQuestion(file, question) {
   if (question.keyFormula) {
     if (/[$`]/.test(question.keyFormula)) checkText(file, question.keyFormula, where);
     else checkFormula(file, question.keyFormula, where);
+  }
+}
+
+/** Exercice de khôlle : content/kholles/<matière>.json. */
+function checkOral(file, exercise) {
+  checkId(file, exercise.id);
+  const subject = path.basename(file, ".json");
+  const where = `${exercise.id}, `;
+  // La note de l'élève est rangée sous « kholle/<id> » : même forme que dans src/lib/clean-progress.ts.
+  if (!/^[a-z]+(?:-[a-z0-9]+)+$/.test(exercise.id ?? "")) report(file, `${where}identifiant à écrire en minuscules, avec des tirets`);
+  if (!fs.existsSync(path.join(CONTENT, subject, exercise.chapterId ?? "?"))) report(file, `${where}chapitre inconnu`);
+  if (ORAL_PARTS[subject] && !ORAL_PARTS[subject].includes(exercise.part)) report(file, `${where}« part » : ${ORAL_PARTS[subject].join(" ou ")}`);
+  if (!exercise.title) report(file, `${where}pas de titre`);
+  checkText(file, exercise.title, where);
+  checkText(file, exercise.context, where);
+  if (exercise.image) {
+    if (!exercise.image.alt) report(file, `${where}l'image n'a pas de description (alt)`);
+    if (!fs.existsSync(path.join(ROOT, "public", exercise.image.src ?? ""))) report(file, `${where}image absente : public${exercise.image.src}`);
+  }
+  if (!exercise.questions?.length) report(file, `${where}aucune question`);
+  for (const question of [...(exercise.questions ?? []), ...(exercise.asks ?? [])]) {
+    if (!question.prompt || !question.solution) report(file, `${where}une question ou un corrigé est vide`);
+    for (const text of [question.prompt, question.hint, question.solution]) checkText(file, text, where);
   }
 }
 
@@ -204,15 +229,8 @@ for (const entry of fs.readdirSync(CONTENT, { recursive: true, withFileTypes: tr
   } else if (entry.name === "concours.json") {
     const exam = readJson(file);
     [...(exam?.language ?? []), ...(exam?.articles ?? []).flatMap((a) => a.questions)].forEach((q) => checkQuestion(file, q));
-  } else if (entry.name === "kholles.json") {
-    for (const kholle of readJson(file) ?? []) {
-      checkId(file, kholle.id);
-      if (!fs.existsSync(path.join(CONTENT, kholle.subjectId, kholle.chapterId))) report(file, `${kholle.id}, chapitre inconnu`);
-      for (const question of kholle.exercises.flatMap((e) => e.questions)) {
-        checkText(file, question.prompt, `${kholle.id}, `);
-        checkText(file, question.solution, `${kholle.id}, `);
-      }
-    }
+  } else if (parts[0] === "kholles") {
+    readJson(file)?.forEach((exercise) => checkOral(file, exercise));
   }
 }
 

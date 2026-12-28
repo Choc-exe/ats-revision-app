@@ -2,9 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { NOTICE } from "@/lib/concours";
-import { getContentCounts } from "@/lib/content-loader";
+import { getContentCounts, getOralSummaries } from "@/lib/content-loader";
 import { SCHOOLS } from "@/lib/ecoles";
-import { KHOLLES } from "@/lib/kholles";
 import Dashboard from "@/components/home/Dashboard";
 import ProfileCard from "@/components/home/ProfileCard";
 import SubjectList from "@/components/home/SubjectList";
@@ -35,7 +34,7 @@ const TOOLS = [
   {
     href: "/kholle",
     title: "Khôlles",
-    text: "Sujets d'oral corrigés",
+    text: "Un oral blanc quand tu veux",
     Icon: Presentation,
   },
   {
@@ -88,7 +87,7 @@ export default function HomePage() {
           qcm: counts.qcm,
           cards: counts.cards,
           ds: counts.ds,
-          kholles: KHOLLES.length,
+          kholles: getOralSummaries().length,
         }}
       />
 

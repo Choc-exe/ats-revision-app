@@ -1,17 +1,19 @@
 import { NextResponse } from "next/server";
 import { MOCK_EXAM, MOCK_PAPERS } from "@/lib/concours-blanc";
-import { ATS_CURRICULUM } from "@/lib/curriculum";
 import {
   getFlashcardsData,
   getMdxContent,
   getMockPaper,
+  getOralExercises,
   getQcmData,
   getSections,
   type MdxContent,
   type MdxFile,
 } from "@/lib/content-loader";
 import { createSlugger } from "@/components/mdx/heading-ids";
+import { ATS_CURRICULUM, getChapterById, getSubjectById } from "@/lib/curriculum";
 import { DOMAINS, SCHOOLS } from "@/lib/ecoles";
+import { ORALS } from "@/lib/kholles";
 import { toPlainText } from "@/lib/plain-text";
 import type { SearchEntry } from "@/types/pedagogy";
 
@@ -49,7 +51,7 @@ export async function GET() {
     { title: "Concours blanc", text: "cinq épreuves écrites sujet corrigé barème moyenne coefficients horaires", href: `/${MOCK_EXAM}` },
     { title: "Annales officielles", text: "sujets rapports de jury concours", href: "/annales" },
     { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
-    { title: "Khôlles", text: "colle oral planche tirage", href: "/kholle" },
+    { title: "Khôlles", text: "colle oral blanc planche tirage passage au tableau examinateur entretien", href: "/kholle" },
     { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },
     { title: "Travailler l'anglais", text: "entraînement qcm cartes grammaire vocabulaire articles mélange", href: "/entrainement-anglais" },
     {
@@ -103,6 +105,17 @@ export async function GET() {
     if (!data) continue;
     const common = { subjectTitle: paper.title, chapterTitle: "Concours blanc", type: "DS" as const };
     entries.push(...pageEntries(common, `/${MOCK_EXAM}/${paper.id}`, String(data.frontmatter.title), data));
+  }
+  for (const exercise of ORALS.flatMap((oral) => getOralExercises(oral.id))) {
+    entries.push({
+      id: exercise.id,
+      type: "Khôlle",
+      subjectTitle: getSubjectById(exercise.subjectId)?.shortTitle ?? "",
+      chapterTitle: getChapterById(exercise.subjectId, exercise.chapterId)?.title ?? "",
+      title: exercise.title,
+      text: toPlainText([exercise.context, ...exercise.questions.map((question) => question.prompt)].filter(Boolean).join(" ")),
+      href: `/kholle?sujet=${exercise.id}`,
+    });
   }
   return NextResponse.json(entries);
 }

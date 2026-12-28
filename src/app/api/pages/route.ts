@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { MOCK_EXAM, MOCK_PAPERS } from "@/lib/concours-blanc";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { ORALS } from "@/lib/kholles";
 import { getFormulaSheet, hasMdx } from "@/lib/content-loader";
 
 export const dynamic = "force-static";
@@ -22,5 +23,6 @@ export async function GET() {
   );
   const sheets = ATS_CURRICULUM.filter((s) => getFormulaSheet(s.id)).map((s) => `/formulaires/${s.id}`);
   const papers = MOCK_PAPERS.map((paper) => `/${MOCK_EXAM}/${paper.id}`);
-  return NextResponse.json([...pages, ...sheets, ...papers]);
+  const orals = ORALS.map((oral) => `/api/kholles/${oral.id}`);
+  return NextResponse.json([...pages, ...sheets, ...papers, ...orals]);
 }

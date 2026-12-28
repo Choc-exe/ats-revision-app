@@ -5,6 +5,7 @@ import { Check, ChevronDown, Minus } from "lucide-react";
 import { ATS_CURRICULUM, isInProgram, SUBJECT_COLUMNS } from "@/lib/curriculum";
 import { chapterKey } from "@/lib/srs-storage";
 import { subjectStyle } from "@/lib/subject-style";
+import type { SubjectId } from "@/types/pedagogy";
 import Dialog from "@/components/layout/Dialog";
 
 interface TickProps {
@@ -54,10 +55,21 @@ interface ChapterPickerProps {
   session: number;
   /** Niveau des chapitres déjà commencés, en pour cent. */
   levels: Map<string, number>;
+  /** La fenêtre ne montre que cette matière. */
+  subjectId?: SubjectId;
+  help?: string;
 }
 
 /** Fenêtre de choix des chapitres. Tout tient sur deux colonnes ; sur téléphone, chaque matière se déplie. */
-export default function ChapterPicker({ chosen, onChange, onClose, session, levels }: ChapterPickerProps) {
+export default function ChapterPicker({
+  chosen,
+  onChange,
+  onClose,
+  session,
+  levels,
+  subjectId,
+  help = "La séance ne portera que sur eux. Coche une matière pour la prendre en entier.",
+}: ChapterPickerProps) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const selected = new Set(chosen);
@@ -78,14 +90,16 @@ export default function ChapterPicker({ chosen, onChange, onClose, session, leve
       return next;
     });
   const line = "border-slate-200 dark:border-slate-800";
+  const columns = subjectId ? [ATS_CURRICULUM.filter((subject) => subject.id === subjectId)] : SUBJECT_COLUMNS;
 
   return (
     <Dialog
       dialog={dialog}
       title="Choisis tes chapitres"
-      help="La séance ne portera que sur eux. Coche une matière pour la prendre en entier."
+      help={help}
       onClose={onClose}
-      bodyClassName="md:py-4 flex flex-col md:grid md:grid-cols-2 md:gap-x-10"
+      className={subjectId ? "max-w-lg" : undefined}
+      bodyClassName={subjectId ? "py-1 md:py-4" : "md:py-4 flex flex-col md:grid md:grid-cols-2 md:gap-x-10"}
       footer={
         <>
           <div className="flex flex-wrap items-baseline gap-x-4 text-sm">
@@ -111,14 +125,14 @@ export default function ChapterPicker({ chosen, onChange, onClose, session, leve
         </>
       }
     >
-      {SUBJECT_COLUMNS.map((column) => (
+      {columns.map((column) => (
         <div key={column[0].id} className="contents md:block md:space-y-4">
           {column.map((subject) => {
             const chapters = subject.chapters.filter((chapter) => isInProgram(subject.id, chapter.id, session));
             const keys = chapters.map((chapter) => chapterKey(subject.id, chapter.id));
             const count = keys.filter((key) => selected.has(key)).length;
             const full = count === keys.length;
-            const isOpen = open.has(subject.id);
+            const isOpen = subjectId === subject.id || open.has(subject.id);
             const name = <span className={`text-base font-extrabold ${subjectStyle(subject.id).text}`}>{subject.shortTitle}</span>;
             const total = (
               <span className="shrink-0 text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-400">

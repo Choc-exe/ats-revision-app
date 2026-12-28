@@ -85,7 +85,7 @@ export interface QcmBankItem {
 
 export interface SearchEntry {
   id: string;
-  type: "Cours" | "Fiche" | "Exercices" | "DS" | "Flashcard" | "QCM" | "Page";
+  type: "Cours" | "Fiche" | "Exercices" | "DS" | "Khôlle" | "Flashcard" | "QCM" | "Page";
   subjectTitle: string;
   chapterTitle: string;
   title: string;

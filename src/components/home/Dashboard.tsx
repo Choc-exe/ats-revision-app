@@ -117,7 +117,7 @@ export default function Dashboard({ chapters, totals }: DashboardProps) {
             <Row figure={String(totals.chapterCount)} title="chapitres" detail="cours, fiche, exercices et devoir corrigés" />
             <Row figure={totals.qcm.toLocaleString("fr-FR")} title="questions de QCM" />
             <Row figure={totals.cards.toLocaleString("fr-FR")} title="cartes de révision" />
-            <Row figure={String(totals.kholles)} title="sujets de khôlle" href="/kholle" />
+            <Row figure={String(totals.kholles)} title="exercices de khôlle" href="/kholle" />
           </>
         ) : (
           <>

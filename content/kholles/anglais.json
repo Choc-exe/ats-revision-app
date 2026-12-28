@@ -1,0 +1,68 @@
+[
+  {
+    "id": "anglais-trains-de-nuit",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "article",
+    "title": "Night trains are back, but who will pay for them?",
+    "context": "Ten years ago, Europe's night trains seemed to be heading for a museum. Low-cost airlines offered the same journeys for the price of a sandwich, and national railways closed one sleeper service after another. Today the trend has turned. New routes open every year, and on popular dates berths sell out months in advance.\n\nThe most obvious explanation is the climate. A passenger who crosses the continent by rail is responsible for only a small fraction of the emissions of a flight. But when travellers are asked about their choice, few of them start with the planet. They mention the hours saved by moving while they sleep, the hotel night they do not have to pay for, and the pleasure of waking up in the centre of a city rather than in an airport car park.\n\nPopularity, however, does not mean profit. A sleeping car carries about thirty people, where an ordinary carriage carries eighty. Staff must be paid at night rates, and each country charges its own fees for the use of its tracks. Carriages are the biggest problem: hardly any were built for two decades, and a new train costs millions and takes years to deliver. As a result, most lines survive thanks to public money.\n\nIs that fair? Airlines complain that their competitors are subsidised. Rail companies reply that jet fuel is hardly taxed on international flights, which is a subsidy under another name. Economists point out that the real question is not who gets help, but what society wants to encourage.\n\nMeanwhile, passengers are discovering old difficulties. Snoring neighbours and missed connections have not disappeared with the new paint. \"It was not comfortable, and I arrived two hours late,\" one traveller wrote on a railway forum last winter. \"I have already booked the next one.\"",
+    "questions": [
+      {
+        "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
+        "hint": "Introduction (sujet, idée générale), puis deux ou trois idées dans tes mots. Pas d'avis personnel.",
+        "solution": "*This article deals with the return of night trains in Europe and with the question of who should pay for them.*\n*First, the journalist explains that these trains, which had almost disappeared because of cheap flights, are now very popular. Travellers like them mainly for practical reasons: they save time and a hotel night.*\n*The author then points out that they are hard to run at a profit. There are few beds per carriage, night staff are expensive and new trains are rare.*\n*Finally, the article presents the debate about public money: airlines say it is unfair, whereas rail companies answer that jet fuel is hardly taxed.*"
+      },
+      {
+        "prompt": "Commente l'article en quatre à cinq minutes.",
+        "hint": "Une question, deux arguments avec des exemples, une nuance, une réponse.",
+        "solution": "*This raises the question of whether governments should support cleaner means of transport.*\n*On the one hand, public money can be justified. Night trains replace flights, and the market alone will not build them. The same thing is done for schools or roads.*\n*On the other hand, money is limited. A daily commuter train takes far more cars off the road than a sleeper used by a few tourists.*\n*To my mind, the best solution would be to make each means of transport pay for its pollution. Then travellers could compare real prices. In France, for instance, some short flights have been restricted when a fast train exists.*"
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "*Would you take a night train yourself?*",
+        "solution": "*I would, especially to go abroad. I am a light sleeper, so I might not rest much, but I would save a day. I would hesitate if it cost twice as much as a flight.*"
+      },
+      {
+        "prompt": "*Do you think people really change their habits for the environment?*",
+        "solution": "*Some do, but most people change when the greener choice is also cheaper or easier. That is precisely what the article suggests.*"
+      },
+      {
+        "prompt": "*As a future engineer, how could you improve these trains?*",
+        "solution": "*I would work on lighter carriages and better insulation against noise. Smaller private cabins could also attract business travellers.*"
+      }
+    ]
+  },
+  {
+    "id": "anglais-usine",
+    "chapterId": "02-methodologie-qcm-oral",
+    "part": "article",
+    "title": "The factory that hired its critics",
+    "context": "When a battery plant was announced near the town of Orrin, Paula Reyes organised the protest. She feared for the river, the traffic and the quiet valley where she had grown up. Two years later she goes through the factory gates every Monday morning, with a badge that reads \"independent observer\". The company pays for her time, but it cannot end her contract: only the town council can.\n\nThe idea came from the plant's director, who had seen a similar project collapse abroad after months of anger. Instead of holding a single public meeting, he invited eight residents, including the loudest opponents, to follow the construction and to read every environmental report. They may bring in an expert of their choice, and they publish what they find, whether the company likes it or not.\n\nThe results have surprised both sides. The observers forced the company to change its water system, which now takes almost half as much from the river as in the first design. The engineers, for their part, discovered that the residents knew things that no study had mentioned, such as the exact field that floods every tenth spring.\n\nNot everyone is convinced. Some of Reyes's former allies accuse her of having been bought. A few investors think that the company is taking a dangerous risk by paying people to find its faults. And eight observers cannot answer the larger question: does the world need more batteries, or fewer cars?\n\nReyes does not pretend that they can. \"I haven't become a supporter,\" she says. \"I have become a better opponent. Before, I was shouting at a wall. Now I know which door to knock on.\"",
+    "questions": [
+      {
+        "prompt": "Présente l'article, puis résume-le en deux ou trois minutes.",
+        "hint": "Introduction (sujet, idée générale), puis deux ou trois idées dans tes mots. Pas d'avis personnel.",
+        "solution": "*This article is about a battery factory which decided to work with the people who were protesting against it.*\n*First, the journalist tells the story of Paula Reyes, a former protester who is now an independent observer. She is paid by the company, but only the town council can dismiss her.*\n*The author then explains the results: the factory now takes much less water from the river, and the engineers have learnt from local people.*\n*However, the article also mentions criticism. Some activists think that she has been bought, and some investors find the method risky.*"
+      },
+      {
+        "prompt": "Commente l'article en quatre à cinq minutes.",
+        "hint": "Une question, deux arguments avec des exemples, une nuance, une réponse.",
+        "solution": "*This raises the question of how citizens should take part in industrial projects.*\n*On the one hand, involving residents makes projects better. They know the area, as the example of the flooded field shows. It also creates trust, which saves time in the long run.*\n*On the other hand, there is a risk that such a group is only used for communication. If the observers can only improve details, the main decision is never discussed.*\n*I would argue that independence is the key. The observers can publish everything and choose their own expert: without these two rules, it would just be public relations.*"
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "*Has Paula Reyes betrayed her friends?*",
+        "solution": "*I don't think so. She has not changed her goal, she has changed her method. She obtained a new water system, which the protest alone had not achieved.*"
+      },
+      {
+        "prompt": "*Would you like a factory to be built near your home?*",
+        "solution": "*It would depend on the risks and on the jobs. I would want to read independent reports before making up my mind.*"
+      },
+      {
+        "prompt": "*Do we need more batteries or fewer cars?*",
+        "solution": "*Probably both. We need batteries for the vehicles that remain, but lighter cars and better public transport would reduce the demand.*"
+      }
+    ]
+  }
+]

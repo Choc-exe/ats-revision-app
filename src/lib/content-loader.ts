@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import type { FlashcardItem, QcmBankItem, QcmSource } from "@/types/pedagogy";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { ORALS, type OralExercise, type OralSummary } from "@/lib/kholles";
 
 /**
  * Lecture du dossier content/<matière>/<chapitre>/ :
@@ -160,6 +161,27 @@ export function getEnglishExamBank(): QcmBankItem[] {
     ),
   ];
 }
+
+/** Exercices de khôlle d'une matière : content/kholles/<matière>.json */
+export function getOralExercises(subjectId: string): OralExercise[] {
+  return readJsonList<Omit<OralExercise, "subjectId">>("kholles", "", `${subjectId}.json`).map((exercise) => ({
+    ...exercise,
+    subjectId: subjectId as OralExercise["subjectId"],
+  }));
+}
+
+/** Titre et chapitre de tous les exercices de khôlle : le tirage n'a besoin de rien d'autre. */
+export const getOralSummaries = (): OralSummary[] =>
+  ORALS.flatMap((oral) =>
+    getOralExercises(oral.id).map(({ id, subjectId, chapterId, part, title, questions }) => ({
+      id,
+      subjectId,
+      chapterId,
+      part,
+      title,
+      questions: questions.length,
+    }))
+  );
 
 /** Un fichier par matière, hors des chapitres : content/<dossier>/<matière>.mdx */
 function getSubjectFile(folder: string, subjectId: string): MdxContent | null {

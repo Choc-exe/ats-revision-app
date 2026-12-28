@@ -1,0 +1,233 @@
+[
+  {
+    "id": "sii-correcteurs",
+    "chapterId": "01-systemes-asservis-slci",
+    "part": "electrique",
+    "title": "Correcteurs P et PI",
+    "context": "Un moteur est modélisé par $H(p) = \\frac{K}{1 + Tp}$, avec $K = 2$ et $T = 0{,}5\\ \\mathrm{s}$. Il est placé dans une boucle à retour unitaire avec un correcteur proportionnel $K_p$.",
+    "questions": [
+      {
+        "prompt": "Donner la fonction de transfert en boucle fermée sous forme canonique.",
+        "solution": "$$F(p) = \\frac{K_p H}{1 + K_p H} = \\frac{K_{BF}}{1 + T_{BF}\\,p}, \\quad K_{BF} = \\frac{K_pK}{1 + K_pK}, \\quad T_{BF} = \\frac{T}{1 + K_pK}$$"
+      },
+      {
+        "prompt": "Pour $K_p = 4{,}5$, calculer l'erreur statique pour un échelon unitaire et le temps de réponse à $5\\,\\%$.",
+        "hint": "Un premier ordre atteint $95\\,\\%$ de sa valeur finale en $3$ constantes de temps.",
+        "solution": "$K_pK = 9$. Erreur statique : $\\frac{1}{1 + 9} = 10\\,\\%$. $T_{BF} = \\frac{0{,}5}{10} = 0{,}05\\ \\mathrm{s}$ et $t_{5\\%} \\approx 3T_{BF} = 0{,}15\\ \\mathrm{s}$."
+      },
+      {
+        "prompt": "On remplace le correcteur par $C(p) = K_p\\left(1 + \\frac{1}{T_i p}\\right)$ avec $T_i = T$. Que vaut l'erreur statique ? Choisir $K_p$ pour garder $t_{5\\%} = 0{,}15\\ \\mathrm{s}$.",
+        "hint": "Mettre le correcteur au même dénominateur, puis simplifier.",
+        "solution": "$C(p) = K_p\\frac{1 + T_ip}{T_ip}$, et avec $T_i = T$ : $C(p)H(p) = \\frac{K_pK}{Tp}$. La boucle ouverte contient un intégrateur : l'erreur statique est nulle. $F(p) = \\frac{1}{1 + \\frac{T}{K_pK}p}$. On veut $\\frac{T}{K_pK} = 0{,}05\\ \\mathrm{s}$, donc $K_p = \\frac{0{,}5}{0{,}05 \\times 2} = 5$."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-axe-asservi",
+    "chapterId": "01-systemes-asservis-slci",
+    "part": "electrique",
+    "title": "Un axe asservi",
+    "context": "La boucle ouverte d'un axe asservi est $L(p) = \\frac{10}{p(1 + 0{,}1p)}$, à retour unitaire.",
+    "questions": [
+      {
+        "prompt": "Donner la pulsation propre et l'amortissement de la boucle fermée.",
+        "solution": "$F(p) = \\frac{10}{10 + p + 0{,}1p^2} = \\frac{1}{1 + 0{,}1p + 0{,}01p^2}$. $\\omega_0 = \\frac{1}{\\sqrt{0{,}01}} = 10\\ \\mathrm{rad \\cdot s^{-1}}$. $\\frac{2\\xi}{\\omega_0} = 0{,}1$, donc $\\xi = 0{,}5$."
+      },
+      {
+        "prompt": "La réponse à un échelon a-t-elle un dépassement ?",
+        "solution": "$\\xi < 1$ : oui. Le premier dépassement vaut $\\mathrm{e}^{-\\pi\\xi/\\sqrt{1 - \\xi^2}} \\approx 16\\,\\%$. Sans calculatrice, on lit cette valeur sur l'abaque."
+      },
+      {
+        "prompt": "À la pulsation $\\omega_c = 7{,}9\\ \\mathrm{rad \\cdot s^{-1}}$, le gain de $L$ vaut $0\\ \\mathrm{dB}$ et $\\arctan(0{,}79) \\approx 38°$. Calculer la marge de phase et conclure.",
+        "hint": "L'intégrateur apporte $-90°$.",
+        "solution": "$\\varphi = -90° - 38° = -128°$. Marge de phase : $180° - 128° = 52°$. Elle dépasse $45°$ : le système est stable avec une marge correcte."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-roue",
+    "chapterId": "02-cinematique-solide",
+    "part": "mecanique",
+    "title": "Roulement sans glissement",
+    "context": "Une roue de rayon $R = 0{,}30\\ \\mathrm{m}$ roule sans glisser sur un sol horizontal. Son centre $C$ a une vitesse $\\vec{V}(C) = V\\,\\vec{x}$ avec $V = 6{,}0\\ \\mathrm{m \\cdot s^{-1}}$. On note $I$ le point de contact et $\\vec{y}$ la verticale vers le haut.",
+    "questions": [
+      {
+        "prompt": "Écrire la condition de roulement sans glissement et calculer la vitesse de rotation.",
+        "hint": "$\\vec{y} \\wedge \\vec{z} = \\vec{x}$.",
+        "solution": "$\\vec{V}(I, \\text{roue}/\\text{sol}) = \\vec{0}$. Avec $\\vec{V}(C) = \\vec{V}(I) + \\overrightarrow{CI} \\wedge \\vec{\\Omega}$, $\\overrightarrow{CI} = -R\\vec{y}$ et $\\vec{\\Omega} = \\omega\\vec{z}$ : $V\\vec{x} = -R\\omega\\,\\vec{x}$. Donc $\\omega = -\\frac{V}{R} = -20\\ \\mathrm{rad \\cdot s^{-1}}$."
+      },
+      {
+        "prompt": "Quelle est la vitesse du point $A$ situé en haut de la roue ?",
+        "solution": "$\\vec{V}(A) = \\vec{V}(I) + \\overrightarrow{AI} \\wedge \\vec{\\Omega}$ avec $\\overrightarrow{AI} = -2R\\vec{y}$ : $\\vec{V}(A) = -2R\\omega\\,\\vec{x} = 2V\\vec{x}$, soit $12\\ \\mathrm{m \\cdot s^{-1}}$."
+      },
+      {
+        "prompt": "Convertir la vitesse de rotation en tours par minute.",
+        "solution": "$N = \\frac{60 \\times 20}{2\\pi} \\approx 191\\ \\mathrm{tr \\cdot min^{-1}}$."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-trapeze",
+    "chapterId": "02-cinematique-solide",
+    "part": "mecanique",
+    "title": "Loi de vitesse en trapèze",
+    "context": "Un chariot doit parcourir $D = 1{,}2\\ \\mathrm{m}$ avec une loi de vitesse en trapèze : accélération et freinage à $a = 2{,}0\\ \\mathrm{m \\cdot s^{-2}}$, vitesse maximale $V = 0{,}80\\ \\mathrm{m \\cdot s^{-1}}$.",
+    "questions": [
+      {
+        "prompt": "Calculer la durée et la distance de la phase d'accélération.",
+        "solution": "$t_a = \\frac{V}{a} = 0{,}40\\ \\mathrm{s}$. $d_a = \\frac{V t_a}{2} = 0{,}16\\ \\mathrm{m}$."
+      },
+      {
+        "prompt": "En déduire la durée totale.",
+        "hint": "La distance est l'aire sous la courbe de vitesse.",
+        "solution": "Distance à vitesse constante : $1{,}2 - 2 \\times 0{,}16 = 0{,}88\\ \\mathrm{m}$, parcourue en $\\frac{0{,}88}{0{,}80} = 1{,}1\\ \\mathrm{s}$. Total : $0{,}40 + 1{,}1 + 0{,}40 = 1{,}9\\ \\mathrm{s}$."
+      },
+      {
+        "prompt": "Pour quelle distance le chariot n'atteint-il plus la vitesse maximale ?",
+        "solution": "Si $D < 2d_a = 0{,}32\\ \\mathrm{m}$ : la loi devient un triangle."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-reducteur",
+    "chapterId": "03-statique-dynamique-pfd",
+    "part": "mecanique",
+    "title": "Réducteur et inertie équivalente",
+    "context": "Un moteur tourne à $1500\\ \\mathrm{tr \\cdot min^{-1}}$ et fournit un couple de $2{,}0\\ \\mathrm{N \\cdot m}$. Il entraîne un réducteur à deux étages d'engrenages extérieurs : $Z_1 = 20$, $Z_2 = 60$, puis $Z_3 = 15$, $Z_4 = 45$. Le rendement total est $\\eta = 0{,}90$.",
+    "questions": [
+      {
+        "prompt": "Calculer la vitesse de sortie. Le sens de rotation est-il conservé ?",
+        "hint": "Produit des dents des roues menantes sur produit des dents des roues menées.",
+        "solution": "$\\frac{\\omega_s}{\\omega_e} = \\frac{Z_1 Z_3}{Z_2 Z_4} = \\frac{20 \\times 15}{60 \\times 45} = \\frac{1}{9}$, donc $N_s \\approx 167\\ \\mathrm{tr \\cdot min^{-1}}$. Deux engrènements extérieurs : le sens est conservé."
+      },
+      {
+        "prompt": "Calculer le couple de sortie.",
+        "solution": "$P_s = \\eta P_e$, donc $C_s = \\eta\\,C_e\\,\\frac{\\omega_e}{\\omega_s} = 0{,}90 \\times 2{,}0 \\times 9 = 16{,}2\\ \\mathrm{N \\cdot m}$."
+      },
+      {
+        "prompt": "La charge a un moment d'inertie $J_c = 0{,}81\\ \\mathrm{kg \\cdot m^2}$. Quelle inertie équivalente voit le moteur ?",
+        "solution": "On égale les énergies cinétiques : $\\frac{1}{2}J_{eq}\\omega_e^2 = \\frac{1}{2}J_c\\omega_s^2$, donc $J_{eq} = \\frac{J_c}{9^2} = 0{,}010\\ \\mathrm{kg \\cdot m^2}$."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-bras",
+    "chapterId": "03-statique-dynamique-pfd",
+    "part": "mecanique",
+    "title": "Un bras en rotation",
+    "context": "Un bras homogène de longueur $L = 0{,}50\\ \\mathrm{m}$ et de masse $m = 4{,}0\\ \\mathrm{kg}$ est en liaison pivot parfaite d'axe horizontal $(O, \\vec{z})$ avec un bâti. Un moteur exerce sur lui un couple $C$. On prend $g = 10\\ \\mathrm{m \\cdot s^{-2}}$.",
+    "questions": [
+      {
+        "prompt": "Calculer le couple qui maintient le bras horizontal.",
+        "hint": "Le poids s'applique au centre de gravité, au milieu du bras.",
+        "solution": "Théorème du moment statique en $O$, projeté sur $\\vec{z}$ : $C - mg\\frac{L}{2} = 0$, donc $C = 4{,}0 \\times 10 \\times 0{,}25 = 10\\ \\mathrm{N \\cdot m}$. L'action de la liaison n'intervient pas : son moment sur $\\vec{z}$ est nul."
+      },
+      {
+        "prompt": "Le moteur fournit $12\\ \\mathrm{N \\cdot m}$. Calculer l'accélération angulaire au départ. On donne $J_O = \\frac{mL^2}{3}$.",
+        "solution": "$J_O = \\frac{4{,}0 \\times 0{,}25}{3} \\approx 0{,}33\\ \\mathrm{kg \\cdot m^2}$. Théorème du moment dynamique : $J_O\\ddot{\\theta} = 12 - 10 = 2{,}0$, donc $\\ddot{\\theta} = 6{,}0\\ \\mathrm{rad \\cdot s^{-2}}$."
+      },
+      {
+        "prompt": "Comment évolue le couple nécessaire si le bras fait un angle $\\theta$ avec l'horizontale, à l'équilibre ?",
+        "solution": "Le bras de levier du poids devient $\\frac{L}{2}\\cos\\theta$ : $C = mg\\frac{L}{2}\\cos\\theta$. Il est maximal à l'horizontale et nul à la verticale."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-hacheur",
+    "chapterId": "04-convertisseurs-machines",
+    "part": "electrique",
+    "title": "Hacheur et moteur à courant continu",
+    "context": "Un hacheur série alimenté sous $V = 48\\ \\mathrm{V}$ commande un moteur à courant continu : résistance $R = 1{,}0\\ \\Omega$, constante $k = 0{,}10\\ \\mathrm{V \\cdot s \\cdot rad^{-1}}$. Le rapport cyclique vaut $\\alpha = 0{,}50$ et le courant moyen $I = 4{,}0\\ \\mathrm{A}$.",
+    "questions": [
+      {
+        "prompt": "Calculer la tension moyenne, la force électromotrice et la vitesse.",
+        "solution": "$\\langle u \\rangle = \\alpha V = 24\\ \\mathrm{V}$. $E = \\langle u \\rangle - RI = 20\\ \\mathrm{V}$, car la tension moyenne d'une bobine est nulle en régime permanent. $\\Omega = \\frac{E}{k} = 200\\ \\mathrm{rad \\cdot s^{-1}}$, soit environ $1910\\ \\mathrm{tr \\cdot min^{-1}}$."
+      },
+      {
+        "prompt": "Calculer le couple électromagnétique et le rendement, en ne comptant que les pertes Joule.",
+        "solution": "$C = kI = 0{,}40\\ \\mathrm{N \\cdot m}$. Puissance utile : $EI = 80\\ \\mathrm{W}$. Puissance reçue : $24 \\times 4{,}0 = 96\\ \\mathrm{W}$. Rendement : $\\frac{80}{96} \\approx 83\\,\\%$."
+      },
+      {
+        "prompt": "L'ondulation du courant vaut $\\Delta i = \\frac{\\alpha(1 - \\alpha)V}{Lf}$. La calculer pour $L = 3{,}0\\ \\mathrm{mH}$ et $f = 10\\ \\mathrm{kHz}$. Pourquoi ajoute-t-on une diode de roue libre ?",
+        "hint": "$Lf = 30\\ \\mathrm{\\Omega}$.",
+        "solution": "$\\Delta i = \\frac{0{,}25 \\times 48}{3{,}0 \\times 10^{-3} \\times 10^4} = 0{,}40\\ \\mathrm{A}$. Quand le transistor est ouvert, la diode laisse passer le courant de la bobine, qui ne peut pas s'annuler d'un coup."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-asynchrone",
+    "chapterId": "04-convertisseurs-machines",
+    "part": "electrique",
+    "title": "Un moteur asynchrone",
+    "context": "Un moteur asynchrone triphasé $400\\ \\mathrm{V}$ entre phases, $50\\ \\mathrm{Hz}$, absorbe $I = 10\\ \\mathrm{A}$ en ligne avec $\\cos\\varphi = 0{,}85$. Il tourne à $1450\\ \\mathrm{tr \\cdot min^{-1}}$ avec un rendement de $90\\,\\%$.",
+    "questions": [
+      {
+        "prompt": "Donner le nombre de paires de pôles et le glissement.",
+        "hint": "$n_s = \\frac{60f}{p}$.",
+        "solution": "La vitesse de synchronisme juste au-dessus de $1450$ est $1500\\ \\mathrm{tr \\cdot min^{-1}}$ : $p = \\frac{60 \\times 50}{1500} = 2$ paires de pôles. Glissement : $g = \\frac{1500 - 1450}{1500} \\approx 3{,}3\\,\\%$."
+      },
+      {
+        "prompt": "Calculer la puissance absorbée et la puissance utile. On donne $\\sqrt{3} \\approx 1{,}73$.",
+        "solution": "$P_a = \\sqrt{3}\\,UI\\cos\\varphi = 1{,}73 \\times 400 \\times 10 \\times 0{,}85 \\approx 5{,}9\\ \\mathrm{kW}$. $P_u = 0{,}90 \\times 5{,}9 \\approx 5{,}3\\ \\mathrm{kW}$."
+      },
+      {
+        "prompt": "Calculer le couple utile, puis citer deux façons de faire varier la vitesse.",
+        "solution": "$\\Omega = \\frac{2\\pi \\times 1450}{60} \\approx 152\\ \\mathrm{rad \\cdot s^{-1}}$, donc $C_u = \\frac{5300}{152} \\approx 35\\ \\mathrm{N \\cdot m}$. On fait varier la vitesse avec un onduleur, qui change la fréquence en gardant $\\frac{V}{f}$ constant, ou en choisissant un moteur avec un autre nombre de pôles."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-vote",
+    "chapterId": "06-logique-etats-chronogrammes",
+    "part": "electrique",
+    "title": "Un vote entre trois capteurs",
+    "context": "Une sécurité utilise trois capteurs $a$, $b$, $c$. L'alarme $S$ vaut $1$ si au moins deux capteurs valent $1$.",
+    "questions": [
+      {
+        "prompt": "Dresser la table de vérité et écrire $S$ sous forme d'une somme de produits.",
+        "solution": "$S = 1$ pour $abc = 011, 101, 110, 111$. Donc $S = \\overline{a}bc + a\\overline{b}c + ab\\overline{c} + abc$."
+      },
+      {
+        "prompt": "Simplifier $S$.",
+        "hint": "$abc = abc + abc + abc$.",
+        "solution": "On ajoute deux fois $abc$, ce qui ne change rien : $S = bc(\\overline{a} + a) + ac(\\overline{b} + b) + ab(\\overline{c} + c) = ab + bc + ac$."
+      },
+      {
+        "prompt": "Quel est l'intérêt de trois capteurs plutôt qu'un seul ?",
+        "solution": "Un capteur en panne ne déclenche pas de fausse alarme et n'empêche pas une vraie alarme : les deux autres décident. C'est une redondance."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "sii-acquisition",
+    "chapterId": "07-acquerir-communiquer",
+    "part": "electrique",
+    "title": "Une chaîne d'acquisition",
+    "context": "Un capteur de température délivre $10\\ \\mathrm{mV}$ par degré, avec $0\\ \\mathrm{V}$ à $0\\ \\mathrm{°C}$. Il est relié à un convertisseur analogique-numérique $10$ bits, de plage $0$ à $5\\ \\mathrm{V}$.",
+    "questions": [
+      {
+        "prompt": "Calculer le quantum et la plus petite variation de température visible.",
+        "solution": "$q = \\frac{5}{2^{10}} = \\frac{5}{1024} \\approx 4{,}9\\ \\mathrm{mV}$, soit environ $0{,}5\\ \\mathrm{°C}$."
+      },
+      {
+        "prompt": "Quel nombre obtient-on pour $40\\ \\mathrm{°C}$ ? Quelle partie de la plage est utilisée si la température ne dépasse pas $100\\ \\mathrm{°C}$ ?",
+        "solution": "$40\\ \\mathrm{°C}$ donne $0{,}40\\ \\mathrm{V}$ : $N = \\frac{0{,}40}{5} \\times 1024 \\approx 81{,}9$, donc $N = 81$ (partie entière). À $100\\ \\mathrm{°C}$, la tension est de $1\\ \\mathrm{V}$ : seulement $20\\,\\%$ de la plage. On ajoute un amplificateur de gain $5$ avant le convertisseur."
+      },
+      {
+        "prompt": "On veut mesurer un signal qui contient des fréquences jusqu'à $200\\ \\mathrm{Hz}$. Quelle fréquence d'échantillonnage choisir ?",
+        "hint": "Penser au repliement.",
+        "solution": "Condition de Shannon : $f_e > 2f_{max} = 400\\ \\mathrm{Hz}$. En pratique, on prend plutôt $1$ à $2\\ \\mathrm{kHz}$, avec un filtre anti-repliement avant le convertisseur."
+      }
+    ],
+    "asks": []
+  }
+]

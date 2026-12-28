@@ -1,0 +1,71 @@
+[
+  {
+    "id": "info-trapezes-euler",
+    "chapterId": "02-algorithmique-numerique",
+    "title": "Trapèzes et méthode d'Euler",
+    "context": "On souhaite calculer numériquement en Python une valeur approchée de $\\ln(2) = \\int_1^2 \\frac{1}{x}\\,\\mathrm{d}x$ et simuler la décharge d'un condensateur régie par $u'(t) = -\\frac{u(t)}{\\tau}$ avec $u(0) = E_0$.",
+    "questions": [
+      {
+        "prompt": "Écrire une fonction Python `trapezes(f, a, b, n)` de complexité $\\mathcal{O}(n)$ qui retourne l'approximation $I_n$ sans utiliser de bibliothèque externe.",
+        "hint": "Initialisez l'accumulateur avec `s = 0.5 * (f(a) + f(b))` puis parcourez `k` de `1` à `n - 1`.",
+        "solution": "`def trapezes(f, a: float, b: float, n: int) -> float:`\n`    h = (b - a) / n`\n`    s = 0.5 * (f(a) + f(b))`\n`    for k in range(1, n):`\n`        s += f(a + k * h)`\n`    return h * s`"
+      },
+      {
+        "prompt": "En appliquant le schéma d'Euler explicite de pas $h > 0$ à l'équation $u'(t) = -\\frac{u(t)}{\\tau}$, exprimer $u_k$ en fonction de $u_0 = E_0$, $h$, $\\tau$ et $k$. À quelle condition sur le pas $h$ la suite numérique $(u_k)$ converge-t-elle vers $0$ sans osciller ?",
+        "hint": "Écrivez $u_{k+1} = u_k - \\frac{h}{\\tau}u_k = \\left(1 - \\frac{h}{\\tau}\\right)u_k$ et reconnaissez une suite géométrique.",
+        "solution": "La relation de récurrence donne $u_{k+1} = \\left(1 - \\frac{h}{\\tau}\\right)u_k$, soit $u_k = E_0\\left(1 - \\frac{h}{\\tau}\\right)^k$. Pour que $(u_k)$ converge vers $0$ (stabilité numérique) il faut $|1 - h/\\tau| < 1 \\iff h < 2\\tau$, et pour qu'elle décroisse de façon monotone sans changer de signe à chaque pas, il faut : $$0 < h < \\tau$$"
+      },
+      {
+        "prompt": "Quel est l'ordre de convergence de la méthode des trapèzes et celui de la méthode d'Euler explicite lorsque le pas $h \\to 0$ ? Conclure sur l'effet d'une division par $10$ du pas $h$.",
+        "hint": "Trapèzes est d'ordre 2 ($\\mathcal{O}(h^2)$) et Euler explicite est d'ordre 1 ($\\mathcal{O}(h)$).",
+        "solution": "L'erreur globale de la méthode des trapèzes est en $\\mathcal{O}(h^2)$ (diviser $h$ par $10$ divise l'erreur par $100$), tandis que l'erreur globale d'Euler explicite est en $\\mathcal{O}(h)$ (diviser $h$ par $10$ ne divise l'erreur que par $10$)."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Donner la formule géométrique d'approximation de $I = \\int_a^b f(x)\\,\\mathrm{d}x$ par la méthode des trapèzes composite sur $n$ sous-intervalles de pas $h = \\frac{b-a}{n}$, ainsi que la récurrence du schéma d'Euler explicite pour résoudre le problème de Cauchy $y'(t) = F(t, y(t))$ avec $y(t_0) = y_0$.",
+        "solution": "En notant $x_k = a + k\\,h$ pour $k \\in \\{0, \\dots, n\\}$ avec $h = \\frac{b-a}{n}$, la formule composite des trapèzes s'écrit : $$I_n = h\\left(\\frac{f(a) + f(b)}{2} + \\sum_{k=1}^{n-1} f(x_k)\\right)$$ Pour le schéma d'Euler explicite de pas $h$ : $t_{k+1} = t_k + h$ et $y_{k+1} = y_k + h\\,F(t_k, y_k)$."
+      }
+    ]
+  },
+  {
+    "id": "info-tri-selection",
+    "chapterId": "01-bases-tableaux",
+    "title": "Le tri par sélection",
+    "context": "On travaille sur le tableau `[7, 2, 9, 4]`.",
+    "questions": [
+      {
+        "prompt": "Décrire le tri par sélection, puis donner le tableau après chaque passage.",
+        "solution": "À chaque passage, on cherche le minimum de la partie non triée et on l'échange avec son premier élément. `[2, 7, 9, 4]`, puis `[2, 4, 9, 7]`, puis `[2, 4, 7, 9]`."
+      },
+      {
+        "prompt": "Combien de comparaisons fait-on pour $n$ éléments ? Comment la durée évolue-t-elle quand $n$ est multiplié par $10$ ?",
+        "hint": "Compter les comparaisons de chaque passage.",
+        "solution": "$(n-1) + (n-2) + \\dots + 1 = \\frac{n(n-1)}{2}$. La durée est à peu près proportionnelle à $n^2$ : elle est multipliée par $100$."
+      }
+    ],
+    "asks": []
+  },
+  {
+    "id": "info-histogramme",
+    "chapterId": "01-bases-tableaux",
+    "title": "Histogramme d'une image",
+    "context": "Une image en niveaux de gris est un tableau 2D `img` d'entiers entre $0$ et $255$.",
+    "questions": [
+      {
+        "prompt": "Écrire `histogramme(img)`, qui renvoie un tableau `H` de $256$ cases où `H[v]` est le nombre de pixels de valeur `v`.",
+        "hint": "La valeur du pixel sert d'indice.",
+        "solution": "On crée `H` avec $256$ zéros à l'aide de `append`. Puis, avec deux boucles : `for i in range(0, len(img)):`, `for j in range(0, len(img[0])):`, on écrit `v = img[i][j]` et `H[v] = H[v] + 1`. On renvoie `H` après les boucles."
+      },
+      {
+        "prompt": "Comment vérifier rapidement que le résultat est juste ?",
+        "solution": "La somme des cases de `H` doit être égale au nombre de pixels, `len(img) * len(img[0])`."
+      },
+      {
+        "prompt": "Comment en déduire la valeur moyenne des pixels ?",
+        "solution": "On calcule $\\frac{\\sum v \\times H[v]}{\\sum H[v]}$ avec une boucle sur `v` de $0$ à $255$."
+      }
+    ],
+    "asks": []
+  }
+]

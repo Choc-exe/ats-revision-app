@@ -1,0 +1,201 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Lightbulb, MessageCircleQuestion } from "lucide-react";
+import MathText from "@/components/mdx/MathText";
+import { getChapterById } from "@/lib/curriculum";
+import { PART_LABELS, type OralExercise, type OralQuestion } from "@/lib/kholles";
+import { subjectStyle } from "@/lib/subject-style";
+
+const SHARES = [
+  { value: 0, label: "0" },
+  { value: 0.5, label: "Moitié" },
+  { value: 1, label: "Tout" },
+];
+
+/** Points d'une question, comme dans les devoirs. */
+function Share({ label, value, onChange }: { label: string; value?: number; onChange: (value: number) => void }) {
+  return (
+    <span className="flex gap-1" role="group" aria-label={`Points pour : ${label}`}>
+      {SHARES.map((share) => (
+        <button
+          key={share.value}
+          type="button"
+          aria-pressed={value === share.value}
+          onClick={() => onChange(share.value)}
+          className={`min-w-12 px-2.5 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
+            value === share.value
+              ? "bg-blue-600 border-blue-600 text-white"
+              : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-blue-500"
+          }`}
+        >
+          {share.label}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+function Solution({ item, children }: { item: OralQuestion; children?: React.ReactNode }) {
+  return (
+    <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+      <div className="math-flow p-3 sm:p-4 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+        <MathText text={item.solution} />
+      </div>
+      {children && (
+        <div className="no-print flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-200 dark:border-slate-700 px-3 sm:px-4 py-2.5">
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Ce que tu as dit</span>
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export interface ExerciseCardProps {
+  exercise: OralExercise;
+  /** Titre de la carte : « Exercice 1 ». */
+  label: string;
+  /** « ready » : pas commencé. « search » : préparation. « talk » : au tableau. « correct » : correction. */
+  mode: "ready" | "search" | "talk" | "correct";
+  hints: string[];
+  onHint: (key: string) => void;
+  /** Nombre de questions déjà posées par l'examinateur. */
+  asked: number;
+  onAsk: () => void;
+  shares: Record<string, number>;
+  /** Absent en anglais, où la note porte sur tout l'oral. */
+  onShare?: (key: string, value: number) => void;
+  /** Bouton à droite du titre. */
+  action?: React.ReactNode;
+}
+
+/** Identifiant d'une question dans la note : « math-suite-racine:q0 », « math-suite-racine:a1 ». */
+export const questionKey = (exerciseId: string, kind: "q" | "a", index: number) => `${exerciseId}:${kind}${index}`;
+
+/** Énoncé d'un exercice, indices, questions de l'examinateur, puis corrigé et points. */
+export default function ExerciseCard({ exercise, label, mode, hints, onHint, asked, onAsk, shares, onShare, action }: ExerciseCardProps) {
+  const { asks, questions } = exercise;
+  const chapter = getChapterById(exercise.subjectId, exercise.chapterId);
+  const visible = mode === "correct" ? asks : mode === "talk" ? asks.slice(0, asked) : [];
+  const english = exercise.subjectId === "anglais";
+
+  return (
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p className={`text-sm font-bold ${subjectStyle(exercise.subjectId).text}`}>
+            {label}
+            {exercise.part && !english && ` : ${PART_LABELS[exercise.part].toLowerCase()}`}
+          </p>
+          <h2 className="text-lg font-extrabold leading-snug text-slate-900 dark:text-white">{exercise.title}</h2>
+        </div>
+        {action}
+      </div>
+
+      {exercise.context && (
+        <div
+          className={`math-flow mt-3 text-base leading-relaxed text-slate-800 dark:text-slate-200 ${
+            english ? "rounded-xl bg-slate-100 dark:bg-slate-800/60 px-4 py-3.5 sm:px-5 sm:py-4" : ""
+          }`}
+        >
+          <MathText text={exercise.context} />
+        </div>
+      )}
+      {exercise.image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={exercise.image.src}
+          alt={exercise.image.alt}
+          width={exercise.image.width}
+          height={exercise.image.height}
+          className="mt-4 mx-auto h-auto w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-700 bg-[#fff]"
+        />
+      )}
+
+      <ol className="mt-2">
+        {questions.map((item, index) => {
+          const key = questionKey(exercise.id, "q", index);
+          const hinted = hints.includes(key);
+          return (
+            <li key={key} className="space-y-3 border-t border-slate-200 dark:border-slate-800 py-4 first:border-0 last:pb-0">
+              <div className="flex gap-2.5 text-base leading-relaxed text-slate-900 dark:text-white">
+                <strong className="shrink-0 tabular-nums">{index + 1}.</strong>
+                <div className="math-flow min-w-0 flex-1">
+                  <MathText text={item.prompt} />
+                </div>
+              </div>
+              {item.hint && mode !== "ready" && mode !== "correct" && !hinted && (
+                <button
+                  type="button"
+                  onClick={() => onHint(key)}
+                  className="no-print inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
+                >
+                  <Lightbulb className="w-4 h-4" /> Demander un indice
+                </button>
+              )}
+              {item.hint && (hinted || mode === "correct") && (
+                <div className="math-flow flex gap-2 text-sm leading-relaxed text-amber-800 dark:text-amber-200">
+                  <Lightbulb className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span className="min-w-0">
+                    <MathText text={item.hint} />
+                  </span>
+                </div>
+              )}
+              {mode === "correct" && (
+                <Solution item={item}>
+                  {onShare && <Share label={`question ${index + 1}`} value={shares[key]} onChange={(value) => onShare(key, value)} />}
+                </Solution>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+
+      {asks.length > 0 && (visible.length > 0 || mode === "talk") && (
+        <div className="mt-5 rounded-xl border border-blue-200 dark:border-sky-900 bg-blue-50/60 dark:bg-sky-950/30 p-4">
+          <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white">
+            <MessageCircleQuestion className="w-4 h-4 shrink-0 text-blue-600 dark:text-sky-400" />
+            {english ? "Le jury te demande" : "L'examinateur te demande"}
+          </h3>
+          <ul className="space-y-4 empty:hidden mt-3">
+            {visible.map((item, index) => {
+              const key = questionKey(exercise.id, "a", index);
+              return (
+                <li key={key} className={`space-y-2.5 ${mode === "talk" ? "step-in" : ""}`}>
+                  <div className="math-flow text-base leading-relaxed text-slate-900 dark:text-white">
+                    <MathText text={item.prompt} />
+                  </div>
+                  {mode === "correct" && (
+                    <Solution item={item}>
+                      {onShare && <Share label="question de l'examinateur" value={shares[key]} onChange={(value) => onShare(key, value)} />}
+                    </Solution>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {mode === "talk" && asked < asks.length && (
+            <button
+              type="button"
+              onClick={onAsk}
+              className="mt-3 inline-flex items-center gap-2 rounded-xl border border-blue-300 dark:border-sky-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-bold text-blue-700 dark:text-sky-300 hover:border-blue-500 dark:hover:border-sky-400 cursor-pointer"
+            >
+              {asked === 0 ? (english ? "Écouter la première question" : "J'ai fini, pose-moi une question") : "Question suivante"}
+            </button>
+          )}
+        </div>
+      )}
+
+      {mode === "correct" && chapter && (
+        <Link
+          href={`/${exercise.subjectId}/${exercise.chapterId}/synthese`}
+          className="no-print mt-5 inline-block text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline"
+        >
+          Revoir la fiche : {chapter.title}
+        </Link>
+      )}
+    </section>
+  );
+}
