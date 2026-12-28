@@ -1,71 +1,284 @@
 [
   {
-    "id": "info-trapezes-euler",
-    "chapterId": "02-algorithmique-numerique",
-    "title": "Trapèzes et méthode d'Euler",
-    "context": "On souhaite calculer numériquement en Python une valeur approchée de $\\ln(2) = \\int_1^2 \\frac{1}{x}\\,\\mathrm{d}x$ et simuler la décharge d'un condensateur régie par $u'(t) = -\\frac{u(t)}{\\tau}$ avec $u(0) = E_0$.",
+    "id": "info-tri-selection",
+    "chapterId": "01-bases-tableaux",
+    "title": "Le tri par sélection",
+    "context": "On veut trier un tableau `T` de $n$ nombres, du plus petit au plus grand. On prend comme exemple `[7, 2, 9, 4]`.",
     "questions": [
       {
-        "prompt": "Écrire une fonction Python `trapezes(f, a, b, n)` de complexité $\\mathcal{O}(n)$ qui retourne l'approximation $I_n$ sans utiliser de bibliothèque externe.",
-        "hint": "Initialisez l'accumulateur avec `s = 0.5 * (f(a) + f(b))` puis parcourez `k` de `1` à `n - 1`.",
-        "solution": "`def trapezes(f, a: float, b: float, n: int) -> float:`\n`    h = (b - a) / n`\n`    s = 0.5 * (f(a) + f(b))`\n`    for k in range(1, n):`\n`        s += f(a + k * h)`\n`    return h * s`"
+        "prompt": "Décrire le tri par sélection, puis donner le tableau de l'exemple après chaque passage.",
+        "solution": "À chaque passage, on cherche le minimum de la partie qui n'est pas encore triée et on l'échange avec le premier élément de cette partie. On obtient `[2, 7, 9, 4]`, puis `[2, 4, 9, 7]`, puis `[2, 4, 7, 9]`."
       },
       {
-        "prompt": "En appliquant le schéma d'Euler explicite de pas $h > 0$ à l'équation $u'(t) = -\\frac{u(t)}{\\tau}$, exprimer $u_k$ en fonction de $u_0 = E_0$, $h$, $\\tau$ et $k$. À quelle condition sur le pas $h$ la suite numérique $(u_k)$ converge-t-elle vers $0$ sans osciller ?",
-        "hint": "Écrivez $u_{k+1} = u_k - \\frac{h}{\\tau}u_k = \\left(1 - \\frac{h}{\\tau}\\right)u_k$ et reconnaissez une suite géométrique.",
-        "solution": "La relation de récurrence donne $u_{k+1} = \\left(1 - \\frac{h}{\\tau}\\right)u_k$, soit $u_k = E_0\\left(1 - \\frac{h}{\\tau}\\right)^k$. Pour que $(u_k)$ converge vers $0$ (stabilité numérique) il faut $|1 - h/\\tau| < 1 \\iff h < 2\\tau$, et pour qu'elle décroisse de façon monotone sans changer de signe à chaque pas, il faut : $$0 < h < \\tau$$"
+        "prompt": "Écrire une fonction `tri_selection(T)` qui trie le tableau `T` sans en créer un nouveau.",
+        "hint": "Garder en mémoire l'**indice** du minimum, pas seulement sa valeur.",
+        "solution": "```python\ndef tri_selection(T):\n    n = len(T)\n    for i in range(0, n - 1):\n        k = i\n        for j in range(i + 1, n):\n            if T[j] < T[k]:\n                k = j\n        temp = T[i]\n        T[i] = T[k]\n        T[k] = temp\n```\n`k` est l'indice du plus petit élément trouvé. La fonction modifie `T` : elle ne renvoie rien."
       },
       {
-        "prompt": "Quel est l'ordre de convergence de la méthode des trapèzes et celui de la méthode d'Euler explicite lorsque le pas $h \\to 0$ ? Conclure sur l'effet d'une division par $10$ du pas $h$.",
-        "hint": "Trapèzes est d'ordre 2 ($\\mathcal{O}(h^2)$) et Euler explicite est d'ordre 1 ($\\mathcal{O}(h)$).",
-        "solution": "L'erreur globale de la méthode des trapèzes est en $\\mathcal{O}(h^2)$ (diviser $h$ par $10$ divise l'erreur par $100$), tandis que l'erreur globale d'Euler explicite est en $\\mathcal{O}(h)$ (diviser $h$ par $10$ ne divise l'erreur que par $10$)."
+        "prompt": "Combien de comparaisons fait-on pour $n$ éléments ? Comment la durée évolue-t-elle quand $n$ est multiplié par $10$ ?",
+        "hint": "Compter les comparaisons de chaque passage, puis les ajouter.",
+        "solution": "$(n - 1) + (n - 2) + \\dots + 1 = \\frac{n(n - 1)}{2}$ comparaisons. Pour $n$ grand, c'est à peu près $\\frac{n^2}{2}$ : la durée est multipliée par $100$."
+      },
+      {
+        "prompt": "Un ordinateur fait environ $10^7$ comparaisons par seconde avec ce programme. Combien de temps faut-il pour trier $10^4$ valeurs ? Et $10^6$ ?",
+        "solution": "$n = 10^4$ : $\\frac{n^2}{2} = 5 \\times 10^7$ comparaisons, soit $5\\ \\mathrm{s}$. $n = 10^6$ : $5 \\times 10^{11}$ comparaisons, soit $5 \\times 10^4\\ \\mathrm{s}$, environ $14\\ \\mathrm{h}$. Pour de grands tableaux, on utilise d'autres méthodes, comme `sorted`."
+      },
+      {
+        "prompt": "Si le tableau est déjà trié, ce tri est-il plus rapide ?",
+        "solution": "Non : les deux boucles font toujours le même nombre de tours, quelles que soient les valeurs. On fait encore $\\frac{n(n - 1)}{2}$ comparaisons. Seule l'instruction `k = j` n'est jamais exécutée."
       }
     ],
     "asks": [
       {
-        "prompt": "Donner la formule géométrique d'approximation de $I = \\int_a^b f(x)\\,\\mathrm{d}x$ par la méthode des trapèzes composite sur $n$ sous-intervalles de pas $h = \\frac{b-a}{n}$, ainsi que la récurrence du schéma d'Euler explicite pour résoudre le problème de Cauchy $y'(t) = F(t, y(t))$ avec $y(t_0) = y_0$.",
-        "solution": "En notant $x_k = a + k\\,h$ pour $k \\in \\{0, \\dots, n\\}$ avec $h = \\frac{b-a}{n}$, la formule composite des trapèzes s'écrit : $$I_n = h\\left(\\frac{f(a) + f(b)}{2} + \\sum_{k=1}^{n-1} f(x_k)\\right)$$ Pour le schéma d'Euler explicite de pas $h$ : $t_{k+1} = t_k + h$ et $y_{k+1} = y_k + h\\,F(t_k, y_k)$."
-      }
-    ]
-  },
-  {
-    "id": "info-tri-selection",
-    "chapterId": "01-bases-tableaux",
-    "title": "Le tri par sélection",
-    "context": "On travaille sur le tableau `[7, 2, 9, 4]`.",
-    "questions": [
-      {
-        "prompt": "Décrire le tri par sélection, puis donner le tableau après chaque passage.",
-        "solution": "À chaque passage, on cherche le minimum de la partie non triée et on l'échange avec son premier élément. `[2, 7, 9, 4]`, puis `[2, 4, 9, 7]`, puis `[2, 4, 7, 9]`."
+        "prompt": "Écrire une fonction qui dit si un tableau est trié.",
+        "solution": "```python\ndef est_trie(T):\n    for i in range(0, len(T) - 1):\n        if T[i] > T[i + 1]:\n            return False\n    return True\n```\nOn s'arrête dès qu'on trouve deux voisins mal rangés. Le `return True` est **après** la boucle."
       },
       {
-        "prompt": "Combien de comparaisons fait-on pour $n$ éléments ? Comment la durée évolue-t-elle quand $n$ est multiplié par $10$ ?",
-        "hint": "Compter les comparaisons de chaque passage.",
-        "solution": "$(n-1) + (n-2) + \\dots + 1 = \\frac{n(n-1)}{2}$. La durée est à peu près proportionnelle à $n^2$ : elle est multipliée par $100$."
+        "prompt": "Une fois le tableau trié, comment lit-on sa médiane ?",
+        "solution": "Si $n$ est impair, c'est l'élément du milieu, `T[n // 2]`. Si $n$ est pair, on prend la moyenne des deux éléments du milieu, `T[n // 2 - 1]` et `T[n // 2]`. Pour l'exemple : $\\frac{4 + 7}{2} = 5{,}5$."
       }
-    ],
-    "asks": []
+    ]
   },
   {
     "id": "info-histogramme",
     "chapterId": "01-bases-tableaux",
     "title": "Histogramme d'une image",
-    "context": "Une image en niveaux de gris est un tableau 2D `img` d'entiers entre $0$ et $255$.",
+    "context": "Une image en niveaux de gris est un tableau 2D `img` d'entiers entre $0$ (noir) et $255$ (blanc). `img[i][j]` est la valeur du pixel de la ligne $i$ et de la colonne $j$. Toutes les fonctions sont à écrire en Python.",
     "questions": [
       {
         "prompt": "Écrire `histogramme(img)`, qui renvoie un tableau `H` de $256$ cases où `H[v]` est le nombre de pixels de valeur `v`.",
-        "hint": "La valeur du pixel sert d'indice.",
-        "solution": "On crée `H` avec $256$ zéros à l'aide de `append`. Puis, avec deux boucles : `for i in range(0, len(img)):`, `for j in range(0, len(img[0])):`, on écrit `v = img[i][j]` et `H[v] = H[v] + 1`. On renvoie `H` après les boucles."
+        "hint": "La valeur du pixel sert d'indice dans `H`.",
+        "solution": "```python\ndef histogramme(img):\n    H = []\n    for v in range(0, 256):\n        H.append(0)\n    for i in range(0, len(img)):\n        for j in range(0, len(img[0])):\n            v = img[i][j]\n            H[v] = H[v] + 1\n    return H\n```\nOn ne parcourt l'image qu'une seule fois."
       },
       {
-        "prompt": "Comment vérifier rapidement que le résultat est juste ?",
-        "solution": "La somme des cases de `H` doit être égale au nombre de pixels, `len(img) * len(img[0])`."
+        "prompt": "Comment vérifier rapidement que le résultat est cohérent ?",
+        "solution": "Chaque pixel est compté une fois : la somme des cases de `H` doit être égale au nombre de pixels, `len(img) * len(img[0])`. On peut l'écrire avec une instruction `assert`."
       },
       {
-        "prompt": "Comment en déduire la valeur moyenne des pixels ?",
-        "solution": "On calcule $\\frac{\\sum v \\times H[v]}{\\sum H[v]}$ avec une boucle sur `v` de $0$ à $255$."
+        "prompt": "Écrire `moyenne(H)`, qui calcule la valeur moyenne des pixels à partir de l'histogramme seulement.",
+        "solution": "```python\ndef moyenne(H):\n    somme = 0\n    total = 0\n    for v in range(0, 256):\n        somme = somme + v * H[v]\n        total = total + H[v]\n    return somme / total\n```\nIl y a seulement $256$ tours de boucle, même pour une image de plusieurs millions de pixels."
+      },
+      {
+        "prompt": "Écrire `mediane(H)`, qui renvoie la plus petite valeur `v` telle qu'au moins la moitié des pixels aient une valeur inférieure ou égale à `v`.",
+        "hint": "Ajouter les cases de `H` une à une, jusqu'à atteindre la moitié du total.",
+        "solution": "```python\ndef mediane(H):\n    total = 0\n    for v in range(0, 256):\n        total = total + H[v]\n    v = 0\n    cumul = H[0]\n    while cumul < total / 2:\n        v = v + 1\n        cumul = cumul + H[v]\n    return v\n```\n`cumul` est le nombre de pixels de valeur au plus `v`. La boucle s'arrête toujours, car `cumul` finit par atteindre `total`."
+      },
+      {
+        "prompt": "Écrire `noir_et_blanc(img, s)`, qui renvoie une nouvelle image où les pixels de valeur au plus `s` deviennent noirs et les autres blancs.",
+        "solution": "```python\ndef noir_et_blanc(img, s):\n    res = []\n    for i in range(0, len(img)):\n        ligne = []\n        for j in range(0, len(img[0])):\n            if img[i][j] <= s:\n                ligne.append(0)\n            else:\n                ligne.append(255)\n        res.append(ligne)\n    return res\n```\nAvec `s = mediane(H)`, on obtient au moins une moitié de pixels noirs."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Tous les pixels d'une photo ont une valeur entre $0$ et $60$. À quoi ressemble-t-elle ? Comment l'améliorer ?",
+        "solution": "Elle est très sombre et peu contrastée. On peut étaler les valeurs : remplacer `v` par `v * 255 // 60`. Le noir reste noir, et les pixels les plus clairs deviennent blancs."
+      },
+      {
+        "prompt": "Deux images différentes peuvent-elles avoir le même histogramme ?",
+        "solution": "Oui. L'histogramme compte les valeurs, mais il oublie leur place. Une image retournée, ou dont on a mélangé les pixels, garde le même histogramme. On ne peut donc pas retrouver l'image à partir de lui."
+      }
+    ]
+  },
+  {
+    "id": "info-meilleure-hausse",
+    "chapterId": "01-bases-tableaux",
+    "title": "La plus forte hausse",
+    "context": "Un tableau `T` contient les températures relevées heure après heure. On cherche la plus forte hausse : la plus grande valeur de `T[j] - T[i]` avec $i < j$. On prend comme exemple `T = [7, 3, 6, 1, 5, 4]`. On suppose que `T` contient au moins deux valeurs.",
+    "questions": [
+      {
+        "prompt": "Donner la réponse pour l'exemple. Pourquoi ne suffit-il pas de calculer le maximum moins le minimum ?",
+        "solution": "La plus forte hausse est $5 - 1 = 4$, entre les indices $3$ et $4$. Le maximum moins le minimum donne $7 - 1 = 6$, mais le maximum est **avant** le minimum : c'est une baisse, pas une hausse."
+      },
+      {
+        "prompt": "Écrire une fonction `hausse(T)` qui essaie tous les couples $(i, j)$ avec $i < j$.",
+        "hint": "Deux boucles imbriquées, et une variable qui garde la meilleure hausse.",
+        "solution": "```python\ndef hausse(T):\n    meilleure = T[1] - T[0]\n    for i in range(0, len(T) - 1):\n        for j in range(i + 1, len(T)):\n            if T[j] - T[i] > meilleure:\n                meilleure = T[j] - T[i]\n    return meilleure\n```\nOn part d'une vraie hausse du tableau, et non de $0$ : la réponse peut être négative."
+      },
+      {
+        "prompt": "Combien de couples essaie-t-on pour $n$ valeurs ? Et pour un an de relevés, heure par heure ?",
+        "solution": "Il y a $\\frac{n(n - 1)}{2}$ couples. Pour un an, $n = 365 \\times 24 = 8\\,760$ : environ $38$ millions de couples. Pour dix ans, il y en aurait $100$ fois plus."
+      },
+      {
+        "prompt": "Écrire une fonction `hausse_rapide(T)` qui ne parcourt le tableau qu'une seule fois. La dérouler sur l'exemple.",
+        "hint": "Pour chaque `j`, le meilleur `i` est celui de la plus petite valeur déjà rencontrée.",
+        "solution": "```python\ndef hausse_rapide(T):\n    mini = T[0]\n    meilleure = T[1] - T[0]\n    for j in range(1, len(T)):\n        if T[j] - mini > meilleure:\n            meilleure = T[j] - mini\n        if T[j] < mini:\n            mini = T[j]\n    return meilleure\n```\n`mini` est la plus petite valeur vue avant l'indice `j`. Sur l'exemple, `meilleure` part de $-4$, puis vaut $-4$, $3$, $3$, $4$, $4$, et `mini` vaut $3$, $3$, $1$, $1$, $1$. On fait seulement $n - 1$ tours."
+      },
+      {
+        "prompt": "Modifier la fonction pour qu'elle renvoie les indices de début et de fin de cette hausse.",
+        "solution": "```python\ndef indices_hausse(T):\n    i_mini = 0\n    debut = 0\n    fin = 1\n    for j in range(1, len(T)):\n        if T[j] - T[i_mini] > T[fin] - T[debut]:\n            debut = i_mini\n            fin = j\n        if T[j] < T[i_mini]:\n            i_mini = j\n    return debut, fin\n```\nOn garde des indices au lieu des valeurs. Sur l'exemple, on obtient `(3, 4)`."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Que renvoie `hausse_rapide([9, 7, 4])` ? Est-ce normal ?",
+        "solution": "Elle renvoie $-2$. Le tableau diminue toujours : la « plus forte hausse » est la plus petite baisse, $7 - 9 = -2$. C'est cohérent avec la définition. Si l'on avait commencé avec `meilleure = 0`, on aurait trouvé $0$, ce qui ne correspond à aucun couple $i < j$."
+      },
+      {
+        "prompt": "Dans la boucle de `hausse_rapide`, on met à jour deux variables : la meilleure hausse et le minimum. Peut-on mettre à jour le minimum en premier ?",
+        "solution": "Non. Si on met d'abord `mini` à jour, `T[j] - mini` vaut $0$ quand `T[j]` est un nouveau minimum : on comparerait `T[j]` avec lui-même, donc $i = j$. Pour un tableau qui diminue toujours, on renverrait $0$ au lieu d'une valeur négative."
+      }
+    ]
+  },
+  {
+    "id": "info-trapezes-euler",
+    "chapterId": "02-algorithmique-numerique",
+    "title": "Trapèzes et méthode d'Euler",
+    "context": "On veut calculer une valeur approchée de $\\ln 2 = \\displaystyle\\int_1^2\\frac{\\mathrm{d}x}{x}$, puis simuler la décharge d'un condensateur : $u'(t) = -\\frac{u(t)}{\\tau}$, avec $u(0) = E$. On n'utilise aucune bibliothèque.",
+    "questions": [
+      {
+        "prompt": "Écrire une fonction `trapezes(f, a, b, n)` qui calcule une valeur approchée de l'intégrale de $f$ sur $[a, b]$, avec $n$ trapèzes.",
+        "hint": "Chaque point intérieur compte deux fois un demi : seules les deux bornes gardent le facteur $\\frac{1}{2}$.",
+        "solution": "Avec $h = \\frac{b - a}{n}$ : $\\displaystyle I_n = h\\left(\\frac{f(a) + f(b)}{2} + \\sum_{k=1}^{n-1}f(a + kh)\\right)$.\n```python\ndef trapezes(f, a, b, n):\n    h = (b - a) / n\n    s = (f(a) + f(b)) / 2\n    for k in range(1, n):\n        s = s + f(a + k * h)\n    return h * s\n\ndef inverse(x):\n    return 1 / x\n\nprint(trapezes(inverse, 1, 2, 100))\n```"
+      },
+      {
+        "prompt": "Calculer à la main le résultat pour $\\ln 2$ avec $n = 2$, sous forme de fraction. On donne $\\ln 2 \\approx 0{,}693$. Pouvait-on prévoir le signe de l'erreur ?",
+        "solution": "$h = \\frac{1}{2}$ : $I_2 = \\frac{1}{2}\\left(\\frac{1 + \\frac{1}{2}}{2} + \\frac{1}{1{,}5}\\right) = \\frac{1}{2}\\left(\\frac{3}{4} + \\frac{2}{3}\\right) = \\frac{17}{24} \\approx 0{,}708$. Le résultat est trop grand. C'était prévisible : la courbe de $\\frac{1}{x}$ est convexe, donc elle est en dessous de ses cordes, qui forment le haut des trapèzes."
+      },
+      {
+        "prompt": "Écrire la relation de récurrence de la méthode d'Euler pour la décharge, avec un pas $h$. Écrire une fonction `decharge(E, tau, h, n)` qui renvoie le tableau des $n + 1$ premières valeurs.",
+        "solution": "$u'(t_k) \\approx \\frac{u_{k+1} - u_k}{h}$, donc $u_{k+1} = u_k - \\frac{h}{\\tau}u_k$.\n```python\ndef decharge(E, tau, h, n):\n    U = [E]\n    for k in range(0, n):\n        U.append(U[k] - h / tau * U[k])\n    return U\n```"
+      },
+      {
+        "prompt": "Exprimer $u_k$ en fonction de $k$. Pour quels pas $h$ la suite tend-elle vers $0$ ? Pour quels pas le fait-elle sans changer de signe ?",
+        "hint": "Reconnaître une suite géométrique.",
+        "solution": "C'est une suite géométrique : $u_k = E\\left(1 - \\frac{h}{\\tau}\\right)^k$. Elle tend vers $0$ si $\\left|1 - \\frac{h}{\\tau}\\right| < 1$, donc si $h < 2\\tau$. Elle ne change pas de signe si $h \\le \\tau$. Entre $\\tau$ et $2\\tau$, elle oscille autour de $0$ : ce n'est pas physique. Au-delà de $2\\tau$, elle diverge."
+      },
+      {
+        "prompt": "On divise le pas par $10$. Comment évolue l'erreur pour chaque méthode ? Et la durée du calcul ?",
+        "solution": "Pour une fonction assez régulière, l'erreur de la méthode des trapèzes est proportionnelle à $h^2$ : elle est divisée par $100$. Celle de la méthode d'Euler, à un instant donné, est proportionnelle à $h$ : elle est seulement divisée par $10$. Dans les deux cas, il faut $10$ fois plus de points, donc $10$ fois plus de temps."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Comment s'écrit la méthode d'Euler pour une équation quelconque $y'(t) = F(t, y(t))$ ?",
+        "solution": "On part de $y_0 = y(t_0)$. À chaque pas, $y_{k+1} = y_k + h\\,F(t_k, y_k)$ et $t_{k+1} = t_k + h$. On remplace la courbe par sa tangente pendant une durée $h$."
+      },
+      {
+        "prompt": "Pourquoi ne choisit-on pas toujours un pas minuscule ?",
+        "solution": "Pour simuler une durée $T$, il faut $\\frac{T}{h}$ étapes : le calcul devient long et le tableau très grand. De plus, chaque opération ajoute une petite erreur d'arrondi. Quand il y a énormément d'étapes, ces erreurs finissent par compter."
+      }
+    ]
+  },
+  {
+    "id": "info-tableau-trie",
+    "chapterId": "02-algorithmique-numerique",
+    "title": "Chercher dans un tableau trié",
+    "context": "Le tableau `T` est trié dans l'ordre croissant. On cherche l'indice de la valeur `x`, ou $-1$ si elle est absente. On utilise la dichotomie : on compare `x` à l'élément du milieu, puis on garde la moitié du tableau où `x` peut se trouver.",
+    "questions": [
+      {
+        "prompt": "Appliquer la méthode à la main avec `T = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` et `x = 23`.",
+        "solution": "On note $g$ et $d$ les indices des bords, et $m$ celui du milieu.\n$g = 0$, $d = 9$ : $m = 4$ et $16 < 23$, on garde la droite. $g = 5$, $d = 9$ : $m = 7$ et $56 > 23$, on garde la gauche. $g = 5$, $d = 6$ : $m = 5$, c'est $23$. Il a fallu trois étapes."
+      },
+      {
+        "prompt": "Écrire la fonction `recherche(T, x)`.",
+        "hint": "Utiliser deux indices, `g` et `d`, qui entourent la zone où `x` peut encore se trouver.",
+        "solution": "```python\ndef recherche(T, x):\n    g = 0\n    d = len(T) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if T[m] == x:\n            return m\n        elif T[m] < x:\n            g = m + 1\n        else:\n            d = m - 1\n    return -1\n```\nSi la boucle se termine, il ne reste plus aucune case : `x` est absent."
+      },
+      {
+        "prompt": "Combien d'étapes faut-il au plus pour un tableau d'un million de valeurs ? Comparer à un parcours simple.",
+        "hint": "Combien de fois peut-on diviser un million par $2$ ?",
+        "solution": "À chaque étape, la zone est divisée par $2$ au moins. $2^{20} = 1\\,048\\,576$ : au bout de $20$ étapes, il ne reste plus rien. Un parcours simple peut demander un million de comparaisons. Si le tableau est mille fois plus grand, la dichotomie ne demande que $10$ étapes de plus."
+      },
+      {
+        "prompt": "Montrer que la boucle s'arrête toujours.",
+        "solution": "À chaque tour, soit on trouve `x`, soit `g` augmente (il devient $m + 1 > g$), soit `d` diminue (il devient $m - 1 < d$). L'entier $d - g$ diminue donc d'au moins $1$ à chaque tour. Il finit par devenir négatif, et la condition `g <= d` devient fausse."
+      },
+      {
+        "prompt": "Un élève écrit `g = m` au lieu de `g = m + 1`. Trouver un exemple simple où le programme ne s'arrête jamais.",
+        "hint": "Essayer avec un tableau de deux éléments.",
+        "solution": "`T = [1, 3]` et `x = 3`. $g = 0$, $d = 1$, donc $m = 0$. $1 < 3$ : on fait $g = 0$. Rien n'a changé, et le tour suivant est identique : la boucle est infinie."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Quel est le lien avec la dichotomie qui sert à résoudre $f(x) = 0$ ?",
+        "solution": "C'est la même idée : on divise par $2$ la zone de recherche. Pour une fonction continue qui change de signe sur $[a, b]$, on regarde le signe de $f$ au milieu, et on garde la moitié où elle change de signe. Ici on s'arrête quand on a trouvé ; pour une fonction, on s'arrête quand la largeur est plus petite que la précision voulue."
+      },
+      {
+        "prompt": "On cherche une seule valeur dans un tableau non trié. Vaut-il la peine de le trier d'abord ?",
+        "solution": "Non. Un tri par sélection demande environ $\\frac{n^2}{2}$ comparaisons, alors qu'un simple parcours en demande au plus $n$. Trier devient intéressant si on fait beaucoup de recherches dans le même tableau."
+      }
+    ]
+  },
+  {
+    "id": "info-lapins-renards",
+    "chapterId": "02-algorithmique-numerique",
+    "title": "Des lapins et des renards",
+    "context": "Sur une île, on note $x(t)$ le nombre de lapins et $y(t)$ le nombre de renards, en centaines. Le temps $t$ est en années. On utilise le modèle $$x' = x(2 - y), \\qquad y' = y(x - 1), \\qquad x(0) = 2, \\quad y(0) = 1$$",
+    "questions": [
+      {
+        "prompt": "Interpréter le modèle. Que se passerait-il sans renards ? Et sans lapins ?",
+        "hint": "Développer chaque équation, puis remplacer $y$ ou $x$ par $0$.",
+        "solution": "Sans renards, $x' = 2x$ : les lapins se multiplient de façon exponentielle. Sans lapins, $y' = -y$ : les renards meurent de faim. Le produit $xy$ représente les rencontres : elles font baisser le nombre de lapins et augmenter celui des renards."
+      },
+      {
+        "prompt": "Écrire la méthode d'Euler pour ce système. Calculer à la main les deux premières étapes avec $h = 0{,}1$.",
+        "solution": "$x_{k+1} = x_k + h\\,x_k(2 - y_k)$ et $y_{k+1} = y_k + h\\,y_k(x_k - 1)$.\nÉtape 1 : $x_1 = 2 + 0{,}1 \\times 2 \\times 1 = 2{,}2$ et $y_1 = 1 + 0{,}1 \\times 1 \\times 1 = 1{,}1$.\nÉtape 2 : $x_2 = 2{,}2 + 0{,}1 \\times 2{,}2 \\times 0{,}9 = 2{,}398$ et $y_2 = 1{,}1 + 0{,}1 \\times 1{,}1 \\times 1{,}2 = 1{,}232$."
+      },
+      {
+        "prompt": "Écrire une fonction `simule(x0, y0, h, n)` qui renvoie les tableaux `X` et `Y` après $n$ étapes.",
+        "solution": "```python\ndef simule(x0, y0, h, n):\n    X = [x0]\n    Y = [y0]\n    for k in range(0, n):\n        x = X[k]\n        y = Y[k]\n        X.append(x + h * x * (2 - y))\n        Y.append(y + h * y * (x - 1))\n    return X, Y\n```"
+      },
+      {
+        "prompt": "Un élève écrit dans sa boucle `x = x + h * x * (2 - y)`, puis `y = y + h * y * (x - 1)`. Est-ce la méthode d'Euler ?",
+        "hint": "Quelle est la valeur de `x` quand on exécute la seconde ligne ?",
+        "solution": "Non. Dans la seconde ligne, `x` a déjà changé : on utilise $x_{k+1}$ au lieu de $x_k$. Il faut calculer les deux nouvelles valeurs avec les anciennes, puis les remplacer ensemble. On peut utiliser des variables temporaires, ou des tableaux comme à la question 3."
+      },
+      {
+        "prompt": "On admet que, pour la solution exacte, la quantité $V = x - \\ln x + y - 2\\ln y$ reste constante. Comment s'en servir pour choisir le pas $h$ ?",
+        "solution": "On calcule $V$ au début et à chaque étape de la simulation. Avec la méthode d'Euler, $V$ augmente peu à peu : cet écart mesure l'erreur. On divise $h$ par $10$, et on recommence jusqu'à ce que $V$ ne varie presque plus. C'est utile quand on ne connaît pas la solution exacte."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Démontrer que $V$ est constante pour la solution exacte.",
+        "solution": "$V' = x'\\left(1 - \\frac{1}{x}\\right) + y'\\left(1 - \\frac{2}{y}\\right) = (2 - y)(x - 1) + (x - 1)(y - 2) = 0$. Donc $V$ est constante. Les populations suivent des cycles : elles repassent par les mêmes valeurs."
+      },
+      {
+        "prompt": "Comment trouver, avec les tableaux, la date du premier maximum de lapins ?",
+        "solution": "On avance tant que le nombre de lapins augmente :\n```python\ndef date_maximum(X, h):\n    k = 0\n    while k < len(X) - 1 and X[k + 1] > X[k]:\n        k = k + 1\n    return k * h\n```\nLe premier test évite de sortir du tableau. Au maximum, $x' = 0$, donc $y = 2$ : c'est une façon de contrôler le résultat."
+      }
+    ]
+  },
+  {
+    "id": "info-pas-derivee",
+    "chapterId": "02-algorithmique-numerique",
+    "title": "Le bon pas pour dériver",
+    "context": "En Python, un nombre à virgule garde environ $16$ chiffres significatifs. Pour calculer une dérivée, on utilise la formule $\\frac{f(x + h) - f(x)}{h}$ avec un petit pas $h$.",
+    "questions": [
+      {
+        "prompt": "`0.1 + 0.2 == 0.3` renvoie `False`. Pourquoi ? Comment faut-il comparer deux nombres à virgule ?",
+        "solution": "L'ordinateur écrit les nombres en base $2$. Dans cette base, $0{,}1$, $0{,}2$ et $0{,}3$ ont une écriture infinie : ils sont arrondis. Les petites erreurs ne se compensent pas, et les deux résultats diffèrent d'environ $5 \\times 10^{-17}$. On ne teste donc pas l'égalité : on vérifie que l'écart est très petit, par exemple `abs(a - b) < 1e-9`."
+      },
+      {
+        "prompt": "Écrire une fonction `derivee(f, x, h)`. Pour $f(x) = x^2$ en $x = 1$, quel résultat donnerait la formule avec des calculs exacts ? Quelle est l'erreur ?",
+        "hint": "Développer $(1 + h)^2$.",
+        "solution": "```python\ndef derivee(f, x, h):\n    return (f(x + h) - f(x)) / h\n```\n$\\frac{(1 + h)^2 - 1}{h} = 2 + h$, alors que $f'(1) = 2$. L'erreur de la formule est exactement $h$."
+      },
+      {
+        "prompt": "Toujours pour $f(x) = x^2$ en $x = 1$, voici l'erreur obtenue avec la machine : $$\\begin{array}{c|c} h & \\text{erreur} \\\\ \\hline 10^{-4} & 10^{-4} \\\\ 10^{-8} & 10^{-8} \\\\ 10^{-12} & 2 \\times 10^{-4} \\\\ 10^{-15} & 0{,}2 \\\\ 10^{-17} & 2 \\end{array}$$ Expliquer pourquoi elle augmente quand $h$ devient très petit. Pourquoi vaut-elle $2$ pour la dernière valeur ?",
+        "hint": "Combien de chiffres exacts reste-t-il dans la différence $f(x + h) - f(x)$ ?",
+        "solution": "$f(x + h)$ et $f(x)$ sont presque égaux. Chacun est connu à $10^{-16}$ près environ. Leur différence a donc une erreur de cet ordre, que l'on divise ensuite par $h$ : l'erreur est de l'ordre de $\\frac{10^{-16}}{h}$. Elle est énorme si $h$ est très petit.\nPour $h = 10^{-17}$, `1 + h` est arrondi à `1` : la différence vaut $0$, la dérivée calculée aussi, et l'erreur est $2$."
+      },
+      {
+        "prompt": "Estimer le meilleur pas.",
+        "hint": "Ajouter l'erreur de la formule et l'erreur d'arrondi, puis chercher le minimum.",
+        "solution": "L'erreur totale est à peu près $h + \\frac{10^{-16}}{h}$. Le premier terme augmente avec $h$, le second diminue. La somme est minimale quand ils sont égaux : $h^2 = 10^{-16}$, donc $h \\approx 10^{-8}$. C'est bien ce que montre le tableau."
+      },
+      {
+        "prompt": "On essaie la formule centrée $\\frac{f(x + h) - f(x - h)}{2h}$. Calculer son erreur pour $f(x) = x^3$. Conclure.",
+        "solution": "$(x + h)^3 - (x - h)^3 = 6x^2h + 2h^3$. La formule donne $3x^2 + h^2$ : l'erreur vaut $h^2$. Avec la première formule, on aurait $3x^2 + 3xh + h^2$, donc une erreur proche de $3xh$, bien plus grande. La formule centrée est d'ordre $2$ : avec $h = 10^{-4}$, on a déjà une erreur de $10^{-8}$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Un tableau `X` contient des positions mesurées toutes les `dt` secondes. Écrire une fonction qui renvoie le tableau des vitesses.",
+        "solution": "```python\ndef vitesses(X, dt):\n    V = []\n    for i in range(0, len(X) - 1):\n        V.append((X[i + 1] - X[i]) / dt)\n    return V\n```\nLe résultat a une case de moins que `X` : la dernière position n'a pas de suivante."
+      },
+      {
+        "prompt": "Ces positions sont mesurées à $0{,}1\\ \\mathrm{mm}$ près, toutes les $0{,}01\\ \\mathrm{s}$. Quelle est l'erreur possible sur la vitesse ? Que peut-on faire ?",
+        "solution": "La différence de deux positions peut se tromper de $0{,}2\\ \\mathrm{mm}$. On la divise par $0{,}01\\ \\mathrm{s}$ : l'erreur atteint $20\\ \\mathrm{mm \\cdot s^{-1}}$. Dériver amplifie le bruit. On peut faire une moyenne sur plusieurs points avant de dériver, ou calculer la pente sur un intervalle plus long."
+      }
+    ]
   }
 ]
