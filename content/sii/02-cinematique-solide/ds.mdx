@@ -1,51 +1,298 @@
 ---
-title: "Devoir — Chariot de manutention"
-duration: "1h15"
-points: 20
+title: "DS — Chariot autonome à plateau élévateur"
+duration: "4h"
+points: 120
+program: "modélisation cinématique (liaisons, torseurs, roulement sans glissement, lois entrée-sortie, transmetteurs). Révisions : systèmes asservis."
 ---
 
-## Partie I — Liaisons (6 points)
+Dans une usine, un chariot sans conducteur transporte des palettes. Deux roues motrices indépendantes, à l'arrière, le font avancer et tourner. Une roulette folle, à l'avant, s'oriente librement. Un plateau à ciseaux monte et descend la palette.
 
-1. **(3 pts)** Donner le nom et les degrés de liberté de la liaison entre : une porte et son cadre ; un tiroir et son meuble ; une bille posée sur une table.
-2. **(3 pts)** Un arbre est guidé par une rotule en $A$ et une liaison linéaire annulaire d'axe $(B, \vec{x})$ en $B$, avec $\overrightarrow{AB}$ dirigé par $\vec{x}$. En utilisant les degrés de liberté, montrer que l'ensemble équivaut à une liaison pivot d'axe $(A, \vec{x})$.
+<SchemaPlaceholder src="/images/sii/ds/02-chariot.svg" alt="À gauche, le chariot vu de côté : châssis, roue motrice de centre C, roulette, plateau à ciseaux et palette. À droite, vue de dessus : roues gauche et droite de centres Cg et Cd, distantes de e, et roulette en A à la distance d de C" caption="Figure 1 — Le chariot. Sur chaque vue, l'axe z pointe vers le lecteur : il est horizontal à gauche, vertical à droite." />
 
-<DsSolution title="Corrigé de la partie I" points="6 pts">
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Trajet | $24\ \text{m}$ en ligne droite en moins de $20\ \text{s}$, accélération d'au plus $0{,}75\ \text{m}\cdot\text{s}^{-2}$ |
+| 1.2 | Vitesse d'une roue | au plus $1{,}5\ \text{m}\cdot\text{s}^{-1}$ |
+| 1.3 | Plateau | montée de $0{,}28\ \text{m}$ à $0{,}80\ \text{m}$ en moins de $5\ \text{s}$, vitesse d'au plus $0{,}15\ \text{m}\cdot\text{s}^{-1}$ |
+| 1.4 | Position finale | à $\pm 5\ \text{mm}$ près |
+| 1.5 | Sécurité | aucun contact avec un obstacle détecté |
 
-1. * Porte et cadre : pivot, une rotation.
-   * Tiroir et meuble : glissière, une translation.
-   * Bille et table : ponctuelle (sphère-plan), trois rotations et deux translations.
-2. La rotule en $A$ bloque les trois translations de $A$ : il reste trois rotations autour de $A$. La liaison linéaire annulaire impose au point $B$ de rester sur l'axe $(A, \vec{x})$ : ses vitesses suivant $\vec{y}$ et $\vec{z}$ sont nulles. Or une rotation autour de $\vec{y}$ ou de $\vec{z}$ déplacerait $B$ perpendiculairement à $\vec{x}$ : ces deux rotations sont donc bloquées. Il reste la rotation autour de $\vec{x}$ : c'est une liaison pivot d'axe $(A, \vec{x})$.
+**Données** :
+
+* rayon des roues motrices : $R = 0{,}10\ \text{m}$ ; distance entre leurs centres : $e = 0{,}60\ \text{m}$ ;
+* distance de l'essieu à la roulette : $d = 0{,}80\ \text{m}$ ; rayon de la roulette : $0{,}060\ \text{m}$ ;
+* chaque roue motrice a son moteur et son réducteur ; un capteur sur l'arbre du moteur donne 500 impulsions par tour ;
+* les roues roulent sans glisser sur le sol.
+
+## Partie I — Le trajet en ligne droite (12 points)
+
+Le chariot part du repos et s'arrête à l'arrivée. Il roule au maximum à $V = 1{,}5\ \text{m}\cdot\text{s}^{-1}$ ; son accélération et son freinage valent $a = 0{,}75\ \text{m}\cdot\text{s}^{-2}$.
+
+1. **(3 pts)** Pour un trajet de $24\ \text{m}$, tracer la loi de vitesse la plus rapide. Calculer la durée et la longueur de chaque phase, puis conclure sur l'exigence 1.1.
+2. **(2 pts)** Montrer que la durée d'un trajet de longueur $D$ vaut $T = \dfrac{D}{V} + \dfrac{V}{a}$, si la vitesse $V$ est atteinte.
+3. **(2 pts)** À partir de quelle longueur de trajet la vitesse $V$ est-elle atteinte ?
+4. **(3 pts)** Le chariot doit parcourir $1{,}92\ \text{m}$. Quelle loi de vitesse faut-il choisir ? Calculer la vitesse maximale atteinte et la durée du trajet.
+5. **(2 pts)** Pour le trajet de $24\ \text{m}$, tracer l'accélération en fonction du temps. À quels instants la palette reçoit-elle un à-coup, et pourquoi ?
+
+<DsSolution title="Corrigé de la partie I" points="12 pts">
+
+1. Loi en trapèze, avec l'accélération maximale autorisée, $0{,}75\ \text{m}\cdot\text{s}^{-2}$. Accélération : $\frac{V}{a} = 2{,}0\ \text{s}$ sur $\frac{1}{2} \times 1{,}5 \times 2{,}0 = 1{,}5\ \text{m}$. Freinage : la même durée et la même longueur. Il reste $24 - 3 = 21\ \text{m}$ à vitesse constante, soit $\frac{21}{1{,}5} = 14\ \text{s}$. Durée totale : $2 + 14 + 2 = 18\ \text{s}$. La courbe passe par $(0\,;\,0)$, $(2\,;\,1{,}5)$, $(16\,;\,1{,}5)$ et $(18\,;\,0)$. C'est moins que $20\ \text{s}$ : l'exigence 1.1 est respectée.
+
+2. L'aire du trapèze donne $D = V\,(T - t_a)$ avec $t_a = \frac{V}{a}$. Donc $T = \frac{D}{V} + \frac{V}{a}$. Contrôle : $\frac{24}{1{,}5} + 2 = 18\ \text{s}$.
+
+3. Il faut la place d'accélérer puis de freiner : $D \ge \frac{V^2}{a} = \frac{2{,}25}{0{,}75} = 3{,}0\ \text{m}$.
+
+4. $1{,}92 < 3{,}0$ : la loi est un **triangle**. Le chariot accélère sur la moitié du trajet : $\frac{D}{2} = \frac{v_{\max}^2}{2a}$, donc $v_{\max} = \sqrt{aD} = \sqrt{1{,}44} = 1{,}2\ \text{m}\cdot\text{s}^{-1}$. Durée : $2\,\frac{v_{\max}}{a} = 2 \times 1{,}6 = 3{,}2\ \text{s}$.
+
+5. L'accélération vaut $+0{,}75$ pendant $2\ \text{s}$, $0$ pendant $14\ \text{s}$, puis $-0{,}75\ \text{m}\cdot\text{s}^{-2}$ pendant $2\ \text{s}$. Elle saute brusquement à $t = 0$, $2$, $16$ et $18\ \text{s}$ : à ces instants, l'effort sur la palette change d'un coup. On l'évite avec une loi dont l'accélération varie progressivement.
 
 </DsSolution>
 
-## Partie II — Chaîne de transmission (7 points)
+## Partie II — Du moteur au sol (13 points)
 
-Un moteur tourne à $\omega_m = 300\ \text{rad}\cdot\text{s}^{-1}$. Il entraîne un réducteur de rapport $\frac{1}{20}$, puis une roue de rayon $R = 0{,}10\ \text{m}$ qui roule sans glisser sur le sol.
+Entre un moteur et sa roue, un premier pignon de 20 dents entraîne une roue dentée de 80 dents. Sur le même arbre que celle-ci, un second pignon de 20 dents entraîne une roue dentée de 100 dents, solidaire de la roue du chariot. Tous les engrènements sont extérieurs.
 
-1. **(2 pts)** Calculer la vitesse angulaire de la roue et la vitesse du chariot.
-2. **(3 pts)** On note $C$ le centre de la roue et $I$ le point de contact. Écrire la condition de roulement sans glissement, puis démontrer $v = R\omega_r$ avec la formule de changement de point.
-3. **(2 pts)** Quelle est la vitesse par rapport au sol du point le plus haut de la roue ?
+6. **(2 pts)** Calculer le rapport de réduction $r = \dfrac{\omega_r}{\omega_m}$. La roue tourne-t-elle dans le même sens que le moteur ?
+7. **(2 pts)** Quelle doit être la vitesse du moteur, en $\text{rad}\cdot\text{s}^{-1}$, quand le chariot roule à $1{,}5\ \text{m}\cdot\text{s}^{-1}$ ?
+8. **(3 pts)** On note $C$ le centre d'une roue et $I$ son point de contact avec le sol. Le chariot avance suivant $+\vec{x}$. Écrire la condition de roulement sans glissement, puis démontrer que $v = R\,\omega_r$ avec la formule de changement de point.
+9. **(2 pts)** À $1{,}5\ \text{m}\cdot\text{s}^{-1}$, calculer la vitesse par rapport au sol du point le plus haut de la roue, puis celle du point le plus en avant (direction et norme).
+10. **(2 pts)** De quelle distance le chariot avance-t-il entre deux impulsions du capteur ? La mesure est-elle assez fine pour l'exigence 1.4 ?
+11. **(2 pts)** L'usure réduit le rayon des roues de 1 %. Le calculateur ne le sait pas. Quelle erreur de position cela crée-t-il sur un trajet de $24\ \text{m}$ ? Proposer une solution.
 
-<DsSolution title="Corrigé de la partie II" points="7 pts">
+<DsSolution title="Corrigé de la partie II" points="13 pts">
 
-1. $\omega_r = \frac{300}{20} = 15\ \text{rad}\cdot\text{s}^{-1}$ et $v = 0{,}10 \times 15 = 1{,}5\ \text{m}\cdot\text{s}^{-1}$.
-2. Roulement sans glissement : $\vec{V}(I \in \text{roue/sol}) = \vec{0}$. $\vec{V}(C) = \vec{V}(I) + \overrightarrow{CI}\wedge\vec{\Omega}$. Avec $\overrightarrow{CI} = -R\,\vec{y}$ et $\vec{\Omega} = -\omega_r\,\vec{z}$ : $\vec{V}(C) = (-R\,\vec{y})\wedge(-\omega_r\,\vec{z}) = R\omega_r\,\vec{x}$.
-3. Le point haut est à $2R$ de $I$ : sa vitesse vaut $2R\omega_r = 3{,}0\ \text{m}\cdot\text{s}^{-1}$.
+6. $r = (-1)^2\,\dfrac{20 \times 20}{80 \times 100} = \dfrac{1}{20}$. Deux engrènements extérieurs : deux inversions, donc le **même sens**.
+
+7. $\omega_r = \frac{v}{R} = 15\ \text{rad}\cdot\text{s}^{-1}$, donc $\omega_m = 20 \times 15 = 300\ \text{rad}\cdot\text{s}^{-1}$.
+
+8. Roulement sans glissement : $\vec{V}(I \in \text{roue/sol}) = \vec{0}$. La roue avance vers $+\vec{x}$ : elle tourne dans le sens horaire, donc $\vec{\Omega} = -\omega_r\,\vec{z}$. Avec $\overrightarrow{CI} = -R\,\vec{y}$ :
+
+   $$\vec{V}(C) = \vec{V}(I) + \overrightarrow{CI} \wedge \vec{\Omega} = (-R\,\vec{y}) \wedge (-\omega_r\,\vec{z}) = R\,\omega_r\,\vec{x}$$
+
+   Or $\vec{V}(C) = v\,\vec{x}$, donc $v = R\,\omega_r$.
+
+9. Point le plus haut : il est à $2R$ de $I$, sa vitesse vaut $2v = 3{,}0\ \text{m}\cdot\text{s}^{-1}$ suivant $\vec{x}$.
+
+   Point $M$ le plus en avant, $\overrightarrow{CM} = R\,\vec{x}$ : $\vec{V}(M) = \vec{V}(C) + \overrightarrow{MC} \wedge \vec{\Omega} = v\,\vec{x} + (-R\,\vec{x}) \wedge (-\omega_r\,\vec{z}) = v\,\vec{x} - v\,\vec{y}$. Sa norme vaut $v\sqrt{2} \approx 2{,}1\ \text{m}\cdot\text{s}^{-1}$ ; elle est dirigée à $45^\circ$ vers le bas et vers l'avant.
+
+10. Un tour de moteur fait avancer de $\frac{2\pi R}{20} \approx 31\ \text{mm}$. Une impulsion : $\frac{31}{500} \approx 0{,}06\ \text{mm}$. C'est environ 80 fois plus fin que $5\ \text{mm}$ : la mesure est assez fine.
+
+11. Le calculateur surestime la distance de 1 % : quand il croit avoir parcouru $24\ \text{m}$, il en manque $0{,}24\ \text{m}$. C'est près de 50 fois trop. Il faut recaler la position sur des repères fixes (étiquettes au sol, laser et balises).
 
 </DsSolution>
 
-## Partie III — Loi de mouvement (7 points)
+## Partie III — Le chariot tourne (26 points)
 
-Le chariot doit parcourir $6{,}0\ \text{m}$. Sa vitesse maximale est $1{,}5\ \text{m}\cdot\text{s}^{-1}$ et son accélération est limitée à $0{,}75\ \text{m}\cdot\text{s}^{-2}$.
+On utilise la vue de dessus de la figure 1. Le repère $(C, \vec{x}_1, \vec{y}_1, \vec{z})$ est lié au châssis 1, et $C$ est maintenant le milieu de $[C_g C_d]$. On note $\psi = (\vec{x}, \vec{x}_1)$ l'angle du châssis par rapport au sol 0. Les vitesses des centres des roues sont $\vec{V}(C_g \in 1/0) = v_g\,\vec{x}_1$ et $\vec{V}(C_d \in 1/0) = v_d\,\vec{x}_1$.
 
-1. **(3 pts)** Tracer la loi de vitesse la plus rapide et calculer la durée de chaque phase.
-2. **(2 pts)** Calculer la durée totale.
-3. **(2 pts)** À partir de quelle distance la vitesse maximale n'est-elle plus atteinte ?
+12. **(1 pt)** Le châssis reste à plat sur le sol. Sans tenir compte du roulement sans glissement, combien de degrés de liberté possède-t-il par rapport au sol ? Les nommer.
+13. **(3 pts)** On note $\vec{V}(C \in 1/0) = v\,\vec{x}_1$. Exprimer $v_g$ et $v_d$ en fonction de $v$, $\dot{\psi}$ et $e$.
+14. **(2 pts)** En déduire $v$ et $\dot{\psi}$ en fonction de $v_g$, $v_d$ et $e$. Que se passe-t-il si $v_g = v_d$ ?
+15. **(2 pts)** On suppose $\dot{\psi} \ne 0$. Montrer que le point $K$ défini par $\overrightarrow{CK} = \rho\,\vec{y}_1$ avec $\rho = \dfrac{v}{\dot{\psi}}$ a une vitesse nulle. Que représente $\rho$ ?
+16. **(2 pts)** Le chariot prend un virage de rayon $\rho = 1{,}2\ \text{m}$ à la vitesse $v = 1{,}0\ \text{m}\cdot\text{s}^{-1}$. Calculer $\dot{\psi}$, $v_g$ et $v_d$.
+17. **(1 pt)** Quelle est la plus grande vitesse $v$ possible dans ce virage, d'après l'exigence 1.2 ?
+18. **(2 pts)** Pour faire demi-tour sur place, on impose $v_d = -v_g = 0{,}60\ \text{m}\cdot\text{s}^{-1}$. Calculer la durée de la manœuvre, en négligeant le démarrage et l'arrêt.
+19. **(3 pts)** Avec la formule de dérivation vectorielle, montrer que $\vec{\Gamma}(C \in 1/0) = \dot{v}\,\vec{x}_1 + v\,\dot{\psi}\,\vec{y}_1$. Calculer sa valeur dans le virage de la question 16 et interpréter sa direction.
+20. **(3 pts)** La roulette est fixée au châssis en $A$, avec $\overrightarrow{CA} = d\,\vec{x}_1$. Calculer $\vec{V}(A \in 1/0)$, puis l'angle $\delta$ que prend la roulette par rapport à $\vec{x}_1$ dans ce virage. On donne $\arctan\frac{2}{3} \approx 34^\circ$ et $\arctan\frac{3}{2} \approx 56^\circ$.
+21. **(2 pts)** Calculer la vitesse de rotation de la roulette dans ce virage. On donne $\sqrt{13} \approx 3{,}6$.
+22. **(2 pts)** Un technicien bloque par erreur l'orientation de la roulette dans l'axe $\vec{x}_1$. Quelle est sa vitesse de glissement sur le sol dans ce virage ?
+23. **(3 pts)** Les roues n'ont pas exactement le même rayon : $R_d = 100{,}5\ \text{mm}$ et $R_g = 99{,}5\ \text{mm}$. Le calculateur leur impose la même vitesse de rotation en croyant aller droit. Calculer le rayon de la trajectoire, puis l'écart latéral après $6{,}0\ \text{m}$. On utilisera $1 - \cos\alpha \approx \frac{\alpha^2}{2}$.
 
-<DsSolution title="Corrigé de la partie III" points="7 pts">
+<DsSolution title="Corrigé de la partie III" points="26 pts">
 
-1. Trapèze. Accélération : $t_a = \frac{1{,}5}{0{,}75} = 2{,}0\ \text{s}$, sur une distance $\frac{1}{2} \times 1{,}5 \times 2{,}0 = 1{,}5\ \text{m}$. Freinage : la même chose. Il reste $3{,}0\ \text{m}$ à vitesse constante : $2{,}0\ \text{s}$.
-2. $T = 2{,}0 + 2{,}0 + 2{,}0 = 6{,}0\ \text{s}$. Contrôle : $V(T - t_a) = 1{,}5 \times 4{,}0 = 6{,}0\ \text{m}$.
-3. Si la distance est inférieure à $1{,}5 + 1{,}5 = 3{,}0\ \text{m}$, le chariot doit freiner avant d'atteindre $1{,}5\ \text{m}\cdot\text{s}^{-1}$ : la loi devient un triangle.
+12. Trois : deux translations dans le plan du sol et une rotation autour de $\vec{z}$ (mouvement plan).
+
+13. $\vec{\Omega}(1/0) = \dot{\psi}\,\vec{z}$ et $\overrightarrow{C_dC} = \frac{e}{2}\,\vec{y}_1$. Donc $\vec{V}(C_d) = \vec{V}(C) + \overrightarrow{C_dC} \wedge \dot{\psi}\,\vec{z} = v\,\vec{x}_1 + \frac{e}{2}\dot{\psi}\,\vec{x}_1$. De même pour $C_g$ avec $\overrightarrow{C_gC} = -\frac{e}{2}\,\vec{y}_1$ :
+
+    $$v_d = v + \frac{e}{2}\,\dot{\psi} \quad ; \quad v_g = v - \frac{e}{2}\,\dot{\psi}$$
+
+14. Somme et différence : $v = \dfrac{v_d + v_g}{2}$ et $\dot{\psi} = \dfrac{v_d - v_g}{e}$. Si $v_g = v_d$, alors $\dot{\psi} = 0$ : le chariot va tout droit.
+
+15. $\vec{V}(K) = \vec{V}(C) + \overrightarrow{KC} \wedge \dot{\psi}\,\vec{z} = v\,\vec{x}_1 + (-\rho\,\vec{y}_1) \wedge \dot{\psi}\,\vec{z} = (v - \rho\,\dot{\psi})\,\vec{x}_1 = \vec{0}$. $K$ est le centre instantané de rotation : $\rho$ est le rayon du virage décrit par $C$.
+
+16. $\dot{\psi} = \frac{v}{\rho} = \frac{1{,}0}{1{,}2} \approx 0{,}83\ \text{rad}\cdot\text{s}^{-1}$. $\frac{e}{2}\dot{\psi} = 0{,}30 \times 0{,}83 = 0{,}25$, donc $v_d = 1{,}25$ et $v_g = 0{,}75\ \text{m}\cdot\text{s}^{-1}$. La roue extérieure, à droite, va plus vite.
+
+17. $v_d = v\left(1 + \frac{e}{2\rho}\right) = 1{,}25\,v \le 1{,}5$, donc $v \le 1{,}2\ \text{m}\cdot\text{s}^{-1}$.
+
+18. $\dot{\psi} = \frac{0{,}60 + 0{,}60}{0{,}60} = 2{,}0\ \text{rad}\cdot\text{s}^{-1}$. Un demi-tour fait $\pi\ \text{rad}$ : $\frac{\pi}{2{,}0} \approx 1{,}6\ \text{s}$.
+
+19. $\left(\frac{\mathrm{d}\vec{x}_1}{\mathrm{d}t}\right)_0 = \dot{\psi}\,\vec{z} \wedge \vec{x}_1 = \dot{\psi}\,\vec{y}_1$. On dérive $v\,\vec{x}_1$ : $\vec{\Gamma}(C) = \dot{v}\,\vec{x}_1 + v\,\dot{\psi}\,\vec{y}_1$. Ici $v$ est constante : $\Gamma = 1{,}0 \times 0{,}83 = 0{,}83\ \text{m}\cdot\text{s}^{-2}$, suivant $\vec{y}_1$, donc vers le centre du virage.
+
+20. $\vec{V}(A) = \vec{V}(C) + \overrightarrow{AC} \wedge \dot{\psi}\,\vec{z} = v\,\vec{x}_1 + (-d\,\vec{x}_1) \wedge \dot{\psi}\,\vec{z} = v\,\vec{x}_1 + d\,\dot{\psi}\,\vec{y}_1$. La roulette s'aligne sur cette vitesse : $\tan\delta = \dfrac{d\,\dot{\psi}}{v} = \dfrac{d}{\rho} = \dfrac{0{,}80}{1{,}2} = \dfrac{2}{3}$, donc $\delta \approx 34^\circ$.
+
+21. $\|\vec{V}(A)\| = v\sqrt{1 + \frac{4}{9}} = \frac{\sqrt{13}}{3} \approx 1{,}2\ \text{m}\cdot\text{s}^{-1}$. Elle roule sans glisser : $\frac{1{,}2}{0{,}060} = 20\ \text{rad}\cdot\text{s}^{-1}$.
+
+22. Bloquée dans l'axe $\vec{x}_1$, la roulette ne peut rouler que suivant $\vec{x}_1$. La composante suivant $\vec{y}_1$ devient du glissement : $d\,\dot{\psi} = 0{,}80 \times 0{,}83 \approx 0{,}67\ \text{m}\cdot\text{s}^{-1}$. Elle ripe et s'use.
+
+23. À la vitesse de rotation $\omega$ : $v_d - v_g = (R_d - R_g)\,\omega = 0{,}001\,\omega$ et $v = 0{,}10\,\omega$. Donc $\rho = \dfrac{e\,v}{v_d - v_g} = \dfrac{0{,}60 \times 0{,}10}{0{,}001} = 60\ \text{m}$. Après $6{,}0\ \text{m}$, le chariot a tourné de $\alpha = \frac{6{,}0}{60} = 0{,}10\ \text{rad}$. Écart latéral : $\rho\,(1 - \cos\alpha) \approx 60 \times \frac{0{,}010}{2} = 0{,}30\ \text{m}$. Un millimètre d'écart sur les rayons suffit à sortir de l'allée.
+
+</DsSolution>
+
+## Partie IV — Les liaisons du plateau (12 points)
+
+<SchemaPlaceholder src="/images/sii/ds/02-table.svg" alt="Schéma cinématique du plateau à ciseaux : barre 4 de A à D, barre 5 de B à C, articulées en I ; A et C sont fixes horizontalement, B est poussé par une vis" caption="Figure 2 — Le plateau à ciseaux. Dans cette partie et la suivante, les points sont ceux de cette figure." />
+
+Les barres 4 $(AD)$ et 5 $(BC)$ ont la même longueur $\ell = 1{,}0\ \text{m}$ et sont articulées en leur milieu $I$. La barre 4 est articulée en $A$ sur la base 0 (le châssis, chariot à l'arrêt), la barre 5 est articulée en $C$ sur le plateau 6. En $B$ et en $D$, un galet au bout de la barre roule dans un rail horizontal.
+
+24. **(4 pts)** On étudie le mécanisme dans le plan $(\vec{x}, \vec{y})$. Pour chacun des cinq points $A$, $B$, $C$, $D$ et $I$, donner les deux solides reliés, parmi 0, 4, 5 et 6 (les galets ne comptent pas), les mouvements relatifs possibles et le nombre de degrés de liberté dans ce plan.
+25. **(2 pts)** Tracer le graphe des liaisons des solides 0, 4, 5 et 6.
+
+L'écrou, monté sur l'axe du galet $B$, est déplacé par une vis d'axe $\vec{x}$.
+
+<SchemaPlaceholder src="/images/sii/ds/02-vis.svg" alt="La vis est guidée par une rotule en P et une liaison linéaire annulaire en Q ; le moteur est au bout et l'écrou entre les deux" caption="Figure 3 — Guidage de la vis." />
+
+26. **(3 pts)** La vis est guidée dans la base par une rotule en $P$ et une liaison linéaire annulaire d'axe $(Q, \vec{x})$, avec $\overrightarrow{PQ} = c\,\vec{x}$. En comparant les deux torseurs cinématiques, montrer que l'ensemble équivaut à une liaison pivot d'axe $(P, \vec{x})$.
+27. **(2 pts)** La vis a un pas de $5{,}0\ \text{mm}$. Quelle est la vitesse de l'écrou quand elle tourne à $1200\ \text{tr}\cdot\text{min}^{-1}$ ?
+28. **(1 pt)** Pourquoi faut-il empêcher l'écrou de tourner autour de $\vec{x}$ ?
+
+<DsSolution title="Corrigé de la partie IV" points="12 pts">
+
+24. Dans le plan $(\vec{x}, \vec{y})$ :
+
+    | Point | Solides | Mouvements possibles | Degrés de liberté |
+    | :---: | :---: | :--- | :---: |
+    | $A$ | 0 et 4 | rotation autour de $\vec{z}$ (pivot) | 1 |
+    | $C$ | 5 et 6 | rotation autour de $\vec{z}$ (pivot) | 1 |
+    | $I$ | 4 et 5 | rotation autour de $\vec{z}$ (pivot) | 1 |
+    | $B$ | 0 et 5 | translation suivant $\vec{x}$, rotation autour de $\vec{z}$ | 2 |
+    | $D$ | 4 et 6 | translation suivant $\vec{x}$, rotation autour de $\vec{z}$ | 2 |
+
+25. Quatre sommets : 0, 4, 5 et 6. Cinq liaisons : 0–4 (pivot en $A$), 0–5 (galet en $B$), 4–5 (pivot en $I$), 5–6 (pivot en $C$), 4–6 (galet en $D$).
+
+26. Rotule en $P$ : $\vec{\Omega} = p\,\vec{x} + q\,\vec{y} + r\,\vec{z}$ quelconque et $\vec{V}(P) = \vec{0}$. On calcule la vitesse en $Q$ : $\vec{V}(Q) = \overrightarrow{QP} \wedge \vec{\Omega} = -c\,\vec{x} \wedge (p\,\vec{x} + q\,\vec{y} + r\,\vec{z}) = c\,r\,\vec{y} - c\,q\,\vec{z}$.
+
+    La liaison linéaire annulaire impose $\vec{V}(Q) \cdot \vec{y} = 0$ et $\vec{V}(Q) \cdot \vec{z} = 0$, donc $r = 0$ et $q = 0$. Il reste $\vec{\Omega} = p\,\vec{x}$ et $\vec{V}(P) = \vec{0}$ : c'est une liaison pivot d'axe $(P, \vec{x})$.
+
+27. $1200\ \text{tr}\cdot\text{min}^{-1} = 20\ \text{tr}\cdot\text{s}^{-1}$. L'écrou avance d'un pas par tour : $20 \times 5{,}0 = 100\ \text{mm}\cdot\text{s}^{-1} = 0{,}10\ \text{m}\cdot\text{s}^{-1}$.
+
+28. S'il tournait avec la vis, il n'avancerait pas : la liaison hélicoïdale lie la translation à la rotation **relative** entre la vis et l'écrou. Ici, l'axe du galet l'empêche de tourner autour de $\vec{x}$.
+
+</DsSolution>
+
+## Partie V — La loi de montée du plateau (26 points)
+
+On note $x = AB$, $h = AC$ et $\theta = (\vec{x}, \overrightarrow{AD})$.
+
+29. **(3 pts)** Par une fermeture géométrique, montrer que $x = \ell\cos\theta$ et $h = \ell\sin\theta$, puis que le plateau reste horizontal.
+30. **(1 pt)** En déduire une relation entre $x$, $h$ et $\ell$ seulement.
+31. **(2 pts)** Quelle distance l'écrou doit-il parcourir pour lever le plateau de $0{,}28\ \text{m}$ à $0{,}80\ \text{m}$ ? Dans quel sens ? On remarquera que $0{,}28^2 + 0{,}96^2 = 1$.
+32. **(3 pts)** Exprimer la vitesse du plateau $\dot{h}$ en fonction de $\dot{x}$, $x$ et $h$. Commenter le signe.
+33. **(2 pts)** On propose de faire tourner la vis à vitesse constante, pour que la montée dure $4{,}0\ \text{s}$. Calculer la vitesse du plateau au début de la montée. Conclure sur l'exigence 1.3.
+
+On choisit plutôt une vitesse de plateau constante : $\dot{h} = 0{,}13\ \text{m}\cdot\text{s}^{-1}$ (on néglige le démarrage et l'arrêt).
+
+34. **(3 pts)** Calculer la durée de la montée, puis la vitesse de rotation de la vis, en $\text{tr}\cdot\text{min}^{-1}$, pour $h = 0{,}28$, $0{,}60$ et $0{,}80\ \text{m}$.
+35. **(1 pt)** Le moteur de la vis peut tourner à $2400\ \text{tr}\cdot\text{min}^{-1}$. Conclure sur l'exigence 1.3.
+36. **(3 pts)** Montrer que, pour cette loi, $\ddot{x} = -\dfrac{\dot{x}^2 + \dot{h}^2}{x}$. Calculer sa valeur en haut de la course.
+37. **(2 pts)** Calculer la vitesse angulaire $\dot{\theta}$ de la barre 4 en haut de la course.
+38. **(3 pts)** Calculer $\vec{V}(I \in 4/0)$ par un changement de point. Quelle est la trajectoire de $I$ ? Calculer la norme de sa vitesse en haut de la course.
+39. **(3 pts)** Par composition des mouvements, déterminer $\vec{V}(D \in 4/6)$. En déduire la vitesse de rotation du galet $D$, de rayon $20\ \text{mm}$, qui roule sans glisser dans le rail du plateau, en haut de la course.
+
+<DsSolution title="Corrigé de la partie V" points="26 pts">
+
+29. Les barres se coupent en leur milieu : $IA = IB = \frac{\ell}{2}$. Le triangle $AIB$ est isocèle, donc la barre 5 fait aussi l'angle $\theta$ avec l'horizontale. Fermeture $\overrightarrow{AB} = \overrightarrow{AI} + \overrightarrow{IB}$ : suivant $\vec{x}$, $x = 2 \times \frac{\ell}{2}\cos\theta = \ell\cos\theta$ ; suivant $\vec{y}$, les deux termes s'annulent. De même, $\overrightarrow{AC} = \overrightarrow{AI} + \overrightarrow{IC}$ donne $h = \ell\sin\theta$ et une composante nulle suivant $\vec{x}$.
+
+    $D$ est à la hauteur $\ell\sin\theta$, comme $C$ : le plateau reste horizontal.
+
+30. $\cos^2\theta + \sin^2\theta = 1$, donc $x^2 + h^2 = \ell^2$.
+
+31. Pour $h = 0{,}28\ \text{m}$ : $x = 0{,}96\ \text{m}$. Pour $h = 0{,}80\ \text{m}$ : $x = 0{,}60\ \text{m}$. L'écrou parcourt $0{,}36\ \text{m}$ vers $A$.
+
+32. On dérive $x^2 + h^2 = \ell^2$ : $2x\dot{x} + 2h\dot{h} = 0$, donc $\dot{h} = -\dfrac{x}{h}\,\dot{x}$. Le signe moins signifie que le plateau monte ($\dot{h} > 0$) quand l'écrou se rapproche de $A$ ($\dot{x} < 0$).
+
+33. $|\dot{x}| = \frac{0{,}36}{4{,}0} = 0{,}090\ \text{m}\cdot\text{s}^{-1}$. Au début : $\dot{h} = \frac{0{,}96}{0{,}28} \times 0{,}090 \approx 0{,}31\ \text{m}\cdot\text{s}^{-1}$. C'est deux fois plus que la limite de $0{,}15$ : l'exigence 1.3 n'est pas respectée.
+
+34. Durée : $\frac{0{,}80 - 0{,}28}{0{,}13} = 4{,}0\ \text{s}$. Vitesse de l'écrou : $|\dot{x}| = \frac{h}{x}\,\dot{h}$, et la vis tourne à $\frac{|\dot{x}|}{0{,}005}$ tours par seconde.
+
+    | $h$ | $x$ | $\lvert\dot{x}\rvert$ | Vitesse de la vis |
+    | :---: | :---: | :---: | :---: |
+    | $0{,}28\ \text{m}$ | $0{,}96\ \text{m}$ | $0{,}038\ \text{m}\cdot\text{s}^{-1}$ | environ $455\ \text{tr}\cdot\text{min}^{-1}$ |
+    | $0{,}60\ \text{m}$ | $0{,}80\ \text{m}$ | $0{,}098\ \text{m}\cdot\text{s}^{-1}$ | environ $1170\ \text{tr}\cdot\text{min}^{-1}$ |
+    | $0{,}80\ \text{m}$ | $0{,}60\ \text{m}$ | $0{,}173\ \text{m}\cdot\text{s}^{-1}$ | environ $2080\ \text{tr}\cdot\text{min}^{-1}$ |
+
+35. $4{,}0 < 5\ \text{s}$, $0{,}13 < 0{,}15\ \text{m}\cdot\text{s}^{-1}$ et $2080 < 2400\ \text{tr}\cdot\text{min}^{-1}$ : l'exigence 1.3 est respectée.
+
+36. On dérive $x\dot{x} + h\dot{h} = 0$ : $\dot{x}^2 + x\ddot{x} + \dot{h}^2 + h\ddot{h} = 0$. Comme $\ddot{h} = 0$ : $\ddot{x} = -\dfrac{\dot{x}^2 + \dot{h}^2}{x}$. En haut : $-\frac{0{,}030 + 0{,}017}{0{,}60} \approx -0{,}078\ \text{m}\cdot\text{s}^{-2}$.
+
+37. On dérive $h = \ell\sin\theta$ : $\dot{h} = \ell\cos\theta\,\dot{\theta} = x\,\dot{\theta}$. Donc $\dot{\theta} = \frac{0{,}13}{0{,}60} \approx 0{,}22\ \text{rad}\cdot\text{s}^{-1}$.
+
+38. $A$ est fixe : $\vec{V}(I \in 4/0) = \overrightarrow{IA} \wedge \dot{\theta}\,\vec{z}$. Avec $\overrightarrow{IA} = -\frac{x}{2}\,\vec{x} - \frac{h}{2}\,\vec{y}$ : $\vec{V}(I) = -\frac{h}{2}\dot{\theta}\,\vec{x} + \frac{x}{2}\dot{\theta}\,\vec{y} = \frac{\dot{x}}{2}\,\vec{x} + \frac{\dot{h}}{2}\,\vec{y}$.
+
+    $I$ décrit un arc de cercle de centre $A$ et de rayon $\frac{\ell}{2}$. Norme : $\frac{\ell}{2}\,\dot{\theta} = 0{,}50 \times 0{,}22 \approx 0{,}11\ \text{m}\cdot\text{s}^{-1}$.
+
+39. $\vec{V}(D \in 4/6) = \vec{V}(D \in 4/0) - \vec{V}(D \in 6/0)$. $\overrightarrow{AD} = x\,\vec{x} + h\,\vec{y}$ donne $\vec{V}(D \in 4/0) = \dot{x}\,\vec{x} + \dot{h}\,\vec{y}$. Le plateau est en translation verticale : $\vec{V}(D \in 6/0) = \dot{h}\,\vec{y}$. Il reste $\vec{V}(D \in 4/6) = \dot{x}\,\vec{x}$ : le galet roule dans le rail. Vitesse de rotation : $\frac{0{,}173}{0{,}020} \approx 8{,}7\ \text{rad}\cdot\text{s}^{-1}$.
+
+</DsSolution>
+
+## Partie VI — S'arrêter au bon endroit (25 points)
+
+Le chariot roule en ligne droite. Ses deux moteurs ont déjà un asservissement de vitesse. On enregistre la vitesse du chariot pour un échelon de consigne de $1{,}0\ \text{m}\cdot\text{s}^{-1}$.
+
+<SchemaPlaceholder src="/images/sii/ds/02-vitesse.svg" alt="Réponse de l'asservissement de vitesse : la vitesse part de zéro avec une pente non nulle et rejoint la consigne de 1,0 m/s" caption="Figure 4 — Réponse de l'asservissement de vitesse." />
+
+40. **(2 pts)** Montrer que la figure 4 justifie le modèle $\dfrac{V(p)}{V_c(p)} = \dfrac{1}{1 + 0{,}10\,p}$.
+
+On ajoute une boucle de position, avec un correcteur proportionnel $K_x$ (en $\text{s}^{-1}$).
+
+<SchemaPlaceholder src="/images/sii/ds/02-position.svg" alt="Boucle de position : comparateur, correcteur Kx, bloc 1 sur 1 plus 0,10 p, intégrateur 1 sur p, retour unitaire" caption="Figure 5 — Asservissement de position." />
+
+41. **(2 pts)** Que représente le bloc $\frac{1}{p}$ ? Donner la FTBO.
+42. **(3 pts)** Écrire la FTBF sous forme canonique. Exprimer $\omega_0$ et $\xi$ en fonction de $K_x$.
+43. **(2 pts)** Pour un échelon de position, le chariot ne doit pas dépasser la consigne. Quelle est la plus grande valeur de $K_x$ possible ? Calculer alors $\omega_0$.
+44. **(2 pts)** À l'aide de la figure 6, donner le temps de réponse à 5 %.
+
+<SchemaPlaceholder src="/images/sii/ds/abaque-second-ordre.svg" alt="À gauche, temps de réponse réduit en fonction de l'amortissement, avec un minimum vers 0,7. À droite, premier dépassement en pourcentage, qui décroît quand l'amortissement augmente" caption="Figure 6 — Abaques d'un second ordre soumis à un échelon." />
+
+45. **(2 pts)** Quelle est l'erreur statique pour un échelon de position ? Justifier par la classe de la FTBO.
+46. **(2 pts)** En réalité, la consigne de position suit la loi de la partie I. Calculer l'écart de position en régime permanent pendant la phase à $1{,}5\ \text{m}\cdot\text{s}^{-1}$, avec $K_x = 2{,}5\ \text{s}^{-1}$.
+
+Pour réduire cet écart, on ajoute une anticipation : la consigne de vitesse devient $V_c(p) = K_x\,\varepsilon(p) + p\,X_c(p)$.
+
+47. **(3 pts)** Montrer que $\varepsilon(p) = \dfrac{0{,}10\,p^2}{0{,}10\,p^2 + p + K_x}\,X_c(p)$.
+48. **(2 pts)** Calculer l'écart en régime permanent pendant la phase à vitesse constante, puis pendant une phase d'accélération constante de $0{,}75\ \text{m}\cdot\text{s}^{-2}$. La transformée de $\frac{1}{2}at^2$ est $\frac{a}{p^3}$.
+49. **(3 pts)** Sans anticipation, le gain de la boucle ouverte vaut $0\ \text{dB}$ pour $\omega \approx 2{,}4\ \text{rad}\cdot\text{s}^{-1}$. Calculer la marge de phase. On donne $\arctan 0{,}24 \approx 13{,}5^\circ$. L'anticipation modifie-t-elle cette marge ?
+50. **(2 pts)** À cause des frottements, les roues ne tournent plus quand la consigne de vitesse est inférieure à $0{,}010\ \text{m}\cdot\text{s}^{-1}$. Calculer l'erreur maximale à l'arrêt et conclure sur l'exigence 1.4.
+
+<DsSolution title="Corrigé de la partie VI" points="25 pts">
+
+40. La pente à l'origine n'est pas nulle et il n'y a pas de dépassement : premier ordre. La vitesse finale est égale à la consigne : gain 1. Elle atteint $0{,}63\ \text{m}\cdot\text{s}^{-1}$ vers $0{,}10\ \text{s}$ : $\tau = 0{,}10\ \text{s}$ (contrôle : $0{,}95$ vers $0{,}30\ \text{s}$).
+
+41. C'est une intégration : la position est l'intégrale de la vitesse. $\text{FTBO}(p) = \dfrac{K_x}{p\,(1 + 0{,}10\,p)}$.
+
+42. $\text{FTBF}(p) = \dfrac{K_x}{p + 0{,}10p^2 + K_x} = \dfrac{1}{1 + \frac{1}{K_x}\,p + \frac{0{,}10}{K_x}\,p^2}$. Donc $\omega_0 = \sqrt{\dfrac{K_x}{0{,}10}}$ et $\xi = \dfrac{\omega_0}{2K_x} = \dfrac{1}{2\sqrt{0{,}10\,K_x}}$.
+
+43. Pas de dépassement : $\xi \ge 1$, donc $0{,}10\,K_x \le \frac{1}{4}$ et $K_x \le 2{,}5\ \text{s}^{-1}$. On prend $K_x = 2{,}5\ \text{s}^{-1}$ : $\omega_0 = \sqrt{25} = 5{,}0\ \text{rad}\cdot\text{s}^{-1}$.
+
+44. Pour $\xi = 1$, on lit $t_{r5\%}\,\omega_0 \approx 4{,}7$, donc $t_{r5\%} \approx \frac{4{,}7}{5{,}0} = 0{,}94\ \text{s}$.
+
+45. La FTBO contient un intégrateur (classe 1) : l'erreur statique est nulle.
+
+46. Consigne en rampe : $X_c(p) = \frac{1{,}5}{p^2}$. $\varepsilon_\infty = \lim_{p \to 0} p \times \dfrac{1}{1 + \text{FTBO}} \times \dfrac{1{,}5}{p^2} = \dfrac{1{,}5}{K_x} = 0{,}60\ \text{m}$. Le chariot a $60\ \text{cm}$ de retard sur sa consigne.
+
+47. $X = \dfrac{1}{p(1 + 0{,}10p)}\left(K_x\,\varepsilon + p\,X_c\right)$ et $X = X_c - \varepsilon$. Donc $(X_c - \varepsilon)(p + 0{,}10p^2) = K_x\,\varepsilon + p\,X_c$. On regroupe : $0{,}10p^2\,X_c = (0{,}10p^2 + p + K_x)\,\varepsilon$.
+
+48. Rampe, $X_c = \frac{1{,}5}{p^2}$ : $\varepsilon_\infty = \lim p \times \frac{0{,}10p^2}{K_x} \times \frac{1{,}5}{p^2} = 0$. Accélération constante, $X_c = \frac{0{,}75}{p^3}$ : $\varepsilon_\infty = \frac{0{,}10 \times 0{,}75}{2{,}5} = 0{,}030\ \text{m}$. L'écart passe de $60\ \text{cm}$ à $3\ \text{cm}$ au plus. (Au freinage, il vaut $-3\ \text{cm}$ : le chariot est un peu en avance, puis il revient à sa place.)
+
+49. $\varphi = -90^\circ - \arctan(0{,}10 \times 2{,}4) = -103{,}5^\circ$, donc $M_\varphi \approx 76^\circ$. L'anticipation ajoute un signal issu de la consigne seule : elle ne passe pas dans la boucle. La FTBO, donc la marge de phase, ne change pas.
+
+50. Les roues s'arrêtent dès que $K_x\,|\varepsilon| \le 0{,}010$ : $|\varepsilon| \le \frac{0{,}010}{2{,}5} = 4{,}0\ \text{mm}$. C'est moins que $5\ \text{mm}$ : l'exigence 1.4 est respectée, avec peu de marge.
+
+</DsSolution>
+
+## Partie VII — S'arrêter devant un obstacle (6 points)
+
+Un scanner laser surveille l'avant du chariot. Entre la détection d'un obstacle et le début du freinage, il s'écoule $0{,}20\ \text{s}$. Le freinage d'urgence vaut $1{,}5\ \text{m}\cdot\text{s}^{-2}$.
+
+51. **(2 pts)** En ligne droite, le scanner voit à $1{,}2\ \text{m}$. Le chariot roule à $1{,}5\ \text{m}\cdot\text{s}^{-1}$. L'exigence 1.5 est-elle respectée ?
+52. **(3 pts)** On raisonne avec la vitesse $v$ du point $C$. En virage, le scanner ne voit plus qu'à $0{,}72\ \text{m}$. Calculer la vitesse maximale à ne pas dépasser et la comparer au résultat de la question 17.
+53. **(1 pt)** Calculer la décélération angulaire d'un moteur pendant ce freinage d'urgence, en ligne droite.
+
+<DsSolution title="Corrigé de la partie VII" points="6 pts">
+
+51. Distance d'arrêt : $1{,}5 \times 0{,}20 + \frac{1{,}5^2}{2 \times 1{,}5} = 0{,}30 + 0{,}75 = 1{,}05\ \text{m}$. C'est moins que $1{,}2\ \text{m}$ : le chariot s'arrête à temps.
+
+52. Il faut $0{,}20\,v + \frac{v^2}{3} \le 0{,}72$, soit $v^2 + 0{,}60\,v - 2{,}16 \le 0$. $\Delta = 0{,}36 + 8{,}64 = 9$, donc $v \le \frac{-0{,}60 + 3}{2} = 1{,}2\ \text{m}\cdot\text{s}^{-1}$. C'est la même limite que celle de la question 17 : dans un virage de $1{,}2\ \text{m}$ de rayon, les deux exigences imposent $1{,}2\ \text{m}\cdot\text{s}^{-1}$.
+
+53. $\dot{\omega}_m = \frac{1{,}5}{R\,r} = \frac{1{,}5 \times 20}{0{,}10} = 300\ \text{rad}\cdot\text{s}^{-2}$.
 
 </DsSolution>
