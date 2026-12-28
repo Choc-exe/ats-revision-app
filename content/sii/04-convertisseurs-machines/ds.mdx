@@ -1,57 +1,259 @@
 ---
-title: "Devoir — Motorisation d'une trottinette électrique"
-duration: "1h15"
-points: 20
+title: "DS — Trottinette électrique en libre-service"
+duration: "4h"
+points: 120
+program: "stockage et modulation de l'énergie, machines électriques, triphasé, dimensionnement. Révisions : statique, dynamique, systèmes asservis."
 ---
 
-Une trottinette est entraînée par un moteur à courant continu à aimants permanents, alimenté par une batterie de tension $U_b = 36\ \text{V}$ à travers un hacheur quatre quadrants. $R = 0{,}20\ \Omega$ et $K = 0{,}10\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$.
+Une société loue des trottinettes électriques. On étudie la motorisation d'une trottinette, sa batterie, son chargeur, puis le local où l'on recharge le parc.
 
-## Partie I — Moteur en régime établi (8 points)
+<SchemaPlaceholder src="/images/sii/ds/04-trottinette.svg" alt="À gauche, la trottinette sur sol plat, roue motrice à l'arrière. À droite, la chaîne de puissance : batterie 36 V, hacheur commandé, moteur, réducteur de rapport 1/4, roue" caption="Figure 1 — La trottinette et sa chaîne de puissance." />
 
-Sur le plat, la trottinette roule à vitesse constante. Le moteur tourne à $200\ \text{rad}\cdot\text{s}^{-1}$ et fournit un couple électromagnétique de $1{,}0\ \text{N}\cdot\text{m}$.
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Vitesse sur le plat | $25\ \text{km}\cdot\text{h}^{-1}$, soit $7{,}0\ \text{m}\cdot\text{s}^{-1}$, sans jamais la dépasser |
+| 1.2 | Côte | pente de 10 % à $3{,}0\ \text{m}\cdot\text{s}^{-1}$ au moins |
+| 1.3 | Autonomie | au moins $30\ \text{km}$ sur le plat |
+| 1.4 | Ondulation du courant | au plus $3{,}0\ \text{A}$ |
+| 1.5 | Échauffement | couple thermique inférieur au couple nominal |
 
-1. **(2 pts)** Calculer le courant et la force électromotrice.
-2. **(2 pts)** Calculer la tension moyenne nécessaire et le rapport cyclique du hacheur, commandé de façon bipolaire.
-3. **(2 pts)** Faire le bilan des puissances du moteur et calculer son rendement, en négligeant les pertes mécaniques.
-4. **(2 pts)** Quelle est la vitesse maximale du moteur pour ce couple ?
+**Données** :
 
-<DsSolution title="Corrigé de la partie I" points="8 pts">
+* masse totale avec l'utilisateur : $m = 100\ \text{kg}$ ; $g = 10\ \text{m}\cdot\text{s}^{-2}$ ; pour une pente de $p\,\%$, on prendra $\sin\alpha \approx \frac{p}{100}$ et $\cos\alpha \approx 1$ ;
+* résistance au roulement : $12\ \text{N}$ ; résistance de l'air : $\frac{1}{2}\rho\,S C_x\,v^2$ avec $\rho = 1{,}2\ \text{kg}\cdot\text{m}^{-3}$ et $S C_x = 0{,}41\ \text{m}^2$, négligée à $3{,}0\ \text{m}\cdot\text{s}^{-1}$ ;
+* rayon des roues : $R_r = 0{,}10\ \text{m}$ ; réducteur de rapport $\frac{1}{4}$, de rendement $\eta_t = 0{,}80$ dans les deux sens ;
+* moteur à courant continu à aimants permanents : $K = 0{,}10\ \text{V}\cdot\text{s}\cdot\text{rad}^{-1}$, $R = 0{,}10\ \Omega$, $L = 0{,}30\ \text{mH}$ ; pertes mécaniques négligées ; couple nominal $C_{nom} = 1{,}5\ \text{N}\cdot\text{m}$ ;
+* batterie : tension $U_b = 36\ \text{V}$ ; courant du moteur limité à $40\ \text{A}$ par la commande.
 
-1. $I = \frac{C}{K} = 10\ \text{A}$ et $E = K\Omega = 20\ \text{V}$.
-2. $U = E + RI = 22\ \text{V}$. $(2\alpha - 1) \times 36 = 22$, donc $\alpha = \frac{1}{2}\left(1 + \frac{22}{36}\right) \approx 0{,}81$.
-3. Absorbée : $22 \times 10 = 220\ \text{W}$. Pertes Joule : $0{,}20 \times 100 = 20\ \text{W}$. Utile : $200\ \text{W}$. $\eta = \frac{200}{220} \approx 0{,}91$.
-4. La tension est au plus $36\ \text{V}$ : $E = 36 - 2 = 34\ \text{V}$, donc $\Omega_{\max} = 340\ \text{rad}\cdot\text{s}^{-1}$.
+## Partie I — Les efforts et le couple moteur (16 points)
+
+1. **(2 pts)** La trottinette roule sur le plat à $7{,}0\ \text{m}\cdot\text{s}^{-1}$, à vitesse constante. Calculer la force motrice que le sol exerce sur la roue arrière.
+2. **(2 pts)** Même question dans une côte de 10 %, à $3{,}0\ \text{m}\cdot\text{s}^{-1}$.
+3. **(2 pts)** La roue arrière porte 60 % du poids. Sur sol mouillé, le coefficient de frottement vaut $0{,}30$. La roue patine-t-elle dans la côte ?
+4. **(2 pts)** Calculer la vitesse angulaire du moteur dans les deux cas.
+5. **(3 pts)** Par un bilan de puissance, calculer le couple du moteur dans les deux cas.
+6. **(3 pts)** Au démarrage sur le plat, la commande impose un couple moteur de $3{,}5\ \text{N}\cdot\text{m}$. Calculer l'accélération, en négligeant la résistance de l'air et l'inertie des pièces en rotation, puis le temps mis pour atteindre $7{,}0\ \text{m}\cdot\text{s}^{-1}$.
+7. **(2 pts)** Sur sol sec, on veut freiner avec une décélération de $3{,}5\ \text{m}\cdot\text{s}^{-2}$. Calculer la distance d'arrêt depuis $7{,}0\ \text{m}\cdot\text{s}^{-1}$. Le moteur peut-il fournir seul la force totale nécessaire, de $350\ \text{N}$ ?
+
+<DsSolution title="Corrigé de la partie I" points="16 pts">
+
+1. Air : $\frac{1}{2} \times 1{,}2 \times 0{,}41 \times 49 \approx 12\ \text{N}$. À vitesse constante, la force motrice équilibre les résistances : $F = 12 + 12 = 24\ \text{N}$.
+
+2. Le poids ajoute $mg\sin\alpha = 100 \times 10 \times 0{,}10 = 100\ \text{N}$. $F = 100 + 12 = 112\ \text{N}$.
+
+3. $N = 0{,}60 \times 1000 = 600\ \text{N}$. La roue adhère tant que $F \le 0{,}30 \times 600 = 180\ \text{N}$. $112 < 180$ : elle ne patine pas.
+
+4. $\omega_m = 4\,\frac{v}{R_r}$. Sur le plat : $4 \times 70 = 280\ \text{rad}\cdot\text{s}^{-1}$. Dans la côte : $4 \times 30 = 120\ \text{rad}\cdot\text{s}^{-1}$.
+
+5. $\eta_t\,C\,\omega_m = F v$. Sur le plat : $F v = 168\ \text{W}$, donc $C\omega_m = 210\ \text{W}$ et $C = \frac{210}{280} = 0{,}75\ \text{N}\cdot\text{m}$. Dans la côte : $F v = 336\ \text{W}$, $C\omega_m = 420\ \text{W}$ et $C = \frac{420}{120} = 3{,}5\ \text{N}\cdot\text{m}$.
+
+6. Couple sur la roue : $\eta_t \times 4 \times 3{,}5 = 11{,}2\ \text{N}\cdot\text{m}$, donc une force motrice de $\frac{11{,}2}{0{,}10} = 112\ \text{N}$. Résultante dynamique : $m\,a = 112 - 12 = 100\ \text{N}$, donc $a = 1{,}0\ \text{m}\cdot\text{s}^{-2}$. Il faut $\frac{7{,}0}{1{,}0} = 7{,}0\ \text{s}$ (un peu plus en réalité, à cause de l'air).
+
+7. $d = \frac{v^2}{2a} = \frac{49}{7{,}0} = 7{,}0\ \text{m}$. Le moteur est limité à $40\ \text{A}$, soit $4{,}0\ \text{N}\cdot\text{m}$. En freinage, la puissance va de la roue vers le moteur : $\eta_t F v = C\omega_m$, donc $F = \frac{4 \times 4{,}0}{0{,}80 \times 0{,}10} = 200\ \text{N}$. Non : il manque $150\ \text{N}$. Les résistances en apportent $12$ à $24$, le frein mécanique fournit le reste.
 
 </DsSolution>
 
-## Partie II — Freinage récupératif (6 points)
+## Partie II — Le moteur en régime permanent (20 points)
 
-Dans une descente, le moteur retient la trottinette : $\Omega = 200\ \text{rad}\cdot\text{s}^{-1}$ et $C_{em} = -1{,}5\ \text{N}\cdot\text{m}$.
+8. **(2 pts)** Dessiner le schéma électrique équivalent du moteur, avec $u$, $i$, $e$, $R$ et $L$. Écrire les équations en régime permanent.
+9. **(3 pts)** Calculer le courant, la force électromotrice et la tension du moteur sur le plat ($0{,}75\ \text{N}\cdot\text{m}$ à $280\ \text{rad}\cdot\text{s}^{-1}$), puis dans la côte ($3{,}5\ \text{N}\cdot\text{m}$ à $120\ \text{rad}\cdot\text{s}^{-1}$). Conclure sur l'exigence 1.2.
+10. **(3 pts)** Faire le bilan des puissances et calculer le rendement du moteur dans les deux cas. Expliquer la différence.
+11. **(3 pts)** Établir la caractéristique mécanique $C(\Omega)$ pour une tension $U$ constante. Donner le couple au démarrage et la vitesse à vide pour $U = 36\ \text{V}$.
 
-1. **(2 pts)** Dans quel quadrant travaille-t-on ? Calculer le courant.
-2. **(2 pts)** Calculer la tension moyenne et la puissance rendue à la batterie, hacheur supposé parfait.
-3. **(2 pts)** La descente dure $2{,}0\ \text{min}$. Quelle énergie est récupérée, en Wh ? Comparer à une batterie de $280\ \text{Wh}$.
+La figure 2 donne cette caractéristique pour trois tensions, et le couple résistant ramené à l'arbre du moteur sur le plat et dans la côte.
 
-<DsSolution title="Corrigé de la partie II" points="6 pts">
+<SchemaPlaceholder src="/images/sii/ds/04-caracteristiques.svg" alt="Couple en fonction de la vitesse du moteur : trois droites presque verticales pour 15, 30 et 36 V, coupant l'axe à 150, 300 et 360 rad/s ; courbe de charge sur le plat de 0,4 à 1,1 N·m et courbe de charge en côte de 3,5 à 4,3 N·m" caption="Figure 2 — Caractéristiques du moteur et de la charge." />
 
-1. Vitesse positive, couple négatif : freinage (génératrice). $I = \frac{-1{,}5}{0{,}10} = -15\ \text{A}$.
-2. $U = 20 - 0{,}20 \times 15 = 17\ \text{V}$. $P = UI = -255\ \text{W}$ : le moteur rend $255\ \text{W}$.
-3. $255 \times \frac{2}{60} = 8{,}5\ \text{Wh}$, soit environ $3\,\%$ de la batterie.
+12. **(3 pts)** Relever les points de fonctionnement pour $U = 30\ \text{V}$, sur le plat puis dans la côte. Sont-ils stables ? Justifier.
+13. **(2 pts)** Quel courant circulerait si l'on appliquait $36\ \text{V}$ au moteur arrêté ? Montrer que la roue patinerait sur sol mouillé.
+14. **(2 pts)** La commande maintient un couple de $3{,}5\ \text{N}\cdot\text{m}$ pendant le démarrage. Quelle tension faut-il appliquer à l'arrêt ? Comment doit-elle évoluer avec la vitesse ?
+15. **(2 pts)** Pour $U = 36\ \text{V}$ sur le plat, relever la vitesse du moteur. En déduire la vitesse de la trottinette en $\text{km}\cdot\text{h}^{-1}$. Que doit faire la commande ?
+
+<DsSolution title="Corrigé de la partie II" points="20 pts">
+
+8. En série : la résistance $R$, l'inductance $L$ et la source $e$, avec le courant $i$ qui entre par la borne $+$ de $u$ ; les flèches de $u$ et de $e$ ont le même sens, opposé à celui de $i$. $u = e + Ri + L\frac{\mathrm{d}i}{\mathrm{d}t}$. En régime permanent, le courant est constant : $U = E + RI$, $E = K\Omega$ et $C = KI$.
+
+9. Plat : $I = \frac{0{,}75}{0{,}10} = 7{,}5\ \text{A}$ ; $E = 28\ \text{V}$ ; $U = 28 + 0{,}75 = 28{,}75\ \text{V}$. Côte : $I = 35\ \text{A}$ ; $E = 12\ \text{V}$ ; $U = 12 + 3{,}5 = 15{,}5\ \text{V}$. $35 < 40\ \text{A}$ et $15{,}5 < 36\ \text{V}$ : l'exigence 1.2 est respectée, mais pas longtemps, car ce couple dépasse le couple nominal.
+
+10. Plat : absorbée $28{,}75 \times 7{,}5 = 215{,}6\ \text{W}$ ; Joule $0{,}10 \times 7{,}5^2 = 5{,}6\ \text{W}$ ; utile $210\ \text{W}$ ; $\eta = \frac{E}{U} = \frac{28}{28{,}75} \approx 97\,\%$. Côte : absorbée $15{,}5 \times 35 = 542{,}5\ \text{W}$ ; Joule $0{,}10 \times 35^2 = 122{,}5\ \text{W}$ ; utile $420\ \text{W}$ ; $\eta = \frac{12}{15{,}5} \approx 77\,\%$.
+
+    Les pertes Joule sont proportionnelles au carré du courant, donc du couple : le moteur est bien moins efficace quand il force à basse vitesse.
+
+11. $I = \frac{U - K\Omega}{R}$ et $C = KI$ : $C = \dfrac{K}{R}\,U - \dfrac{K^2}{R}\,\Omega = U - 0{,}10\,\Omega$ (en unités SI). Pour $36\ \text{V}$ : $36\ \text{N}\cdot\text{m}$ au démarrage, et $360\ \text{rad}\cdot\text{s}^{-1}$ à vide.
+
+12. Sur le plat : environ $292\ \text{rad}\cdot\text{s}^{-1}$ et $0{,}8\ \text{N}\cdot\text{m}$. Dans la côte : environ $262\ \text{rad}\cdot\text{s}^{-1}$ et $3{,}8\ \text{N}\cdot\text{m}$. Ils sont stables : le couple moteur diminue avec la vitesse alors que le couple résistant augmente, donc $\frac{\mathrm{d}C_{\text{charge}}}{\mathrm{d}\Omega} > \frac{\mathrm{d}C_{\text{moteur}}}{\mathrm{d}\Omega}$. Si la vitesse augmente un peu, la charge l'emporte et la ramène.
+
+13. À l'arrêt, $E = 0$ : $I = \frac{36}{0{,}10} = 360\ \text{A}$, donc $C = 36\ \text{N}\cdot\text{m}$. Force sur la roue : $\frac{0{,}80 \times 4 \times 36}{0{,}10} \approx 1150\ \text{N}$, bien plus que les $180\ \text{N}$ de l'adhérence : la roue patinerait. Un tel courant détruirait aussi le hacheur.
+
+14. $I = 35\ \text{A}$. À l'arrêt : $U = RI = 3{,}5\ \text{V}$. Ensuite, $U = 3{,}5 + 0{,}10\,\Omega$ : la tension doit augmenter avec la vitesse, pour garder le même courant.
+
+15. On lit environ $350\ \text{rad}\cdot\text{s}^{-1}$. $v = \frac{350}{4} \times 0{,}10 \approx 8{,}75\ \text{m}\cdot\text{s}^{-1}$, soit environ $31{,}5\ \text{km}\cdot\text{h}^{-1}$. L'exigence 1.1 interdit de dépasser $25\ \text{km}\cdot\text{h}^{-1}$ : la commande doit limiter la tension.
 
 </DsSolution>
 
-## Partie III — Ondulation du courant (6 points)
+## Partie III — Le hacheur (20 points)
 
-On remplace le hacheur par un hacheur série, à la fréquence $f = 20\ \text{kHz}$. L'inductance du moteur est $L = 0{,}15\ \text{mH}$.
+Le hacheur est un pont en H, commandé de façon bipolaire à la fréquence $f = 20\ \text{kHz}$. Pendant $[0, \alpha T]$, $K_1$ et $K_4$ sont fermés ; pendant $[\alpha T, T]$, ce sont $K_2$ et $K_3$. Les interrupteurs sont parfaits et laissent passer le courant dans les deux sens.
 
-1. **(3 pts)** Tracer $u(t)$ et $i(t)$ en conduction continue. Établir $\Delta i = \frac{\alpha(1-\alpha)U_b}{Lf}$ en négligeant $R$.
-2. **(2 pts)** Calculer l'ondulation maximale.
-3. **(1 pt)** Citer deux moyens de la réduire.
+<SchemaPlaceholder src="/images/sii/ds/04-pont.svg" alt="Pont en H : la batterie alimente deux bras, K1 au-dessus de K2 à gauche, K3 au-dessus de K4 à droite ; le moteur est branché entre les milieux des bras" caption="Figure 3 — Le hacheur quatre quadrants." />
 
-<DsSolution title="Corrigé de la partie III" points="6 pts">
+16. **(2 pts)** Pourquoi $K_1$ et $K_2$ ne doivent-ils jamais être fermés en même temps ? Pourquoi ne faut-il pas non plus ouvrir les quatre interrupteurs quand le courant n'est pas nul ?
+17. **(2 pts)** Donner la valeur de $u_s$ sur chacun des deux intervalles.
+18. **(2 pts)** Démontrer que $\langle u_s \rangle = (2\alpha - 1)\,U_b$.
+19. **(2 pts)** Calculer $\alpha$ sur le plat ($28{,}75\ \text{V}$) et dans la côte ($15{,}5\ \text{V}$).
+20. **(4 pts)** On néglige $R$. Montrer que l'ondulation du courant vaut $\Delta i = \dfrac{2\,\alpha\,(1 - \alpha)\,U_b}{L\,f}$.
+21. **(2 pts)** Pour quelle valeur de $\alpha$ est-elle maximale ? Conclure sur l'exigence 1.4.
+22. **(3 pts)** Tracer $u_s(t)$ et $i(t)$ sur deux périodes, pour $\alpha = 0{,}75$ et un courant moyen de $20\ \text{A}$. Indiquer les valeurs extrêmes.
+23. **(3 pts)** Un hacheur série (un transistor et une diode) aurait une ondulation maximale de $\dfrac{U_b}{4Lf}$. La calculer. Pourquoi ne l'a-t-on pas choisi, bien qu'elle soit plus faible ?
 
-1. Sur $[0, \alpha T]$ : $u = U_b$, $L\frac{\mathrm{d}i}{\mathrm{d}t} = U_b - E$ avec $E = \langle u\rangle = \alpha U_b$. Le courant monte de $\Delta i = \frac{(1-\alpha)U_b}{L} \times \alpha T$. Sur $[\alpha T, T]$, $u = 0$ : il redescend de la même quantité.
-2. Pour $\alpha = \frac{1}{2}$ : $\Delta i_{\max} = \frac{36}{4 \times 0{,}15 \times 10^{-3} \times 20 \times 10^3} = \frac{36}{12} = 3{,}0\ \text{A}$.
-3. Augmenter la fréquence de découpage ou ajouter une bobine de lissage.
+<DsSolution title="Corrigé de la partie III" points="20 pts">
+
+16. $K_1$ et $K_2$ fermés ensemble court-circuiteraient la batterie, qui est une source de tension. Le moteur est inductif : c'est une source de courant, qu'on ne doit pas ouvrir, sinon une forte surtension apparaît.
+
+17. Sur $[0, \alpha T]$ : $u_s = +U_b$. Sur $[\alpha T, T]$ : $u_s = -U_b$.
+
+18. $\langle u_s \rangle = \frac{1}{T}\big(\alpha T\,U_b - (T - \alpha T)\,U_b\big) = (2\alpha - 1)\,U_b$.
+
+19. $\alpha = \frac{1}{2}\left(1 + \frac{\langle u_s \rangle}{U_b}\right)$. Plat : $\frac{1}{2}\left(1 + \frac{28{,}75}{36}\right) \approx 0{,}90$. Côte : $\frac{1}{2}\left(1 + \frac{15{,}5}{36}\right) \approx 0{,}72$.
+
+20. En régime périodique, la tension moyenne aux bornes de $L$ est nulle : $E = (2\alpha - 1)\,U_b$. Sur $[0, \alpha T]$ : $L\frac{\mathrm{d}i}{\mathrm{d}t} = U_b - E = 2(1 - \alpha)\,U_b$. Le courant monte à pente constante pendant $\alpha T = \frac{\alpha}{f}$, donc $\Delta i = \dfrac{2(1 - \alpha)\,U_b}{L} \times \dfrac{\alpha}{f}$.
+
+21. $\alpha(1 - \alpha)$ est maximal pour $\alpha = \frac{1}{2}$ et vaut $\frac{1}{4}$. $\Delta i_{\max} = \frac{U_b}{2Lf} = \frac{36}{2 \times 0{,}30 \times 10^{-3} \times 20 \times 10^3} = \frac{36}{12} = 3{,}0\ \text{A}$. L'exigence 1.4 est tout juste respectée.
+
+22. $T = 50\ \mu\text{s}$ et $\alpha T = 37{,}5\ \mu\text{s}$. $\Delta i = \frac{2 \times 0{,}75 \times 0{,}25 \times 36}{6{,}0} = 2{,}25\ \text{A}$ : le courant varie entre $18{,}9$ et $21{,}1\ \text{A}$.
+
+<SchemaPlaceholder src="/images/sii/ds/04-ondulation-corrige.svg" alt="Tension en créneaux entre +36 V pendant 37,5 µs et -36 V pendant 12,5 µs, de moyenne 18 V ; courant en triangle entre 18,9 et 21,1 A" caption="Tension et courant pour un rapport cyclique de 0,75." />
+
+23. $\frac{36}{4 \times 0{,}30 \times 10^{-3} \times 20 \times 10^3} = 1{,}5\ \text{A}$, deux fois moins. Mais la diode et le transistor ne laissent passer le courant que dans un sens : le couple ne peut pas devenir négatif. On ne pourrait ni freiner avec le moteur, ni récupérer d'énergie.
+
+</DsSolution>
+
+## Partie IV — Récupérer l'énergie en descente (14 points)
+
+La trottinette descend une pente de 8 %, longue de $1500\ \text{m}$, à la vitesse constante de $5{,}0\ \text{m}\cdot\text{s}^{-1}$.
+
+24. **(2 pts)** Calculer la force avec laquelle il faut la retenir.
+25. **(3 pts)** Calculer la puissance reçue par l'arbre du moteur, puis son couple et son courant. Dans quel quadrant travaille-t-il (couple en abscisse, vitesse en ordonnée) ?
+26. **(3 pts)** Calculer la tension du moteur, puis la puissance renvoyée vers la batterie (hacheur parfait).
+27. **(3 pts)** Calculer l'énergie récupérée pendant la descente, en Wh, et l'énergie potentielle perdue. Quelle part récupère-t-on ? Citer les trois endroits où le reste a disparu.
+28. **(3 pts)** La tension moyenne du moteur est plus faible que celle de la batterie. Montrer que le courant moyen de la batterie vaut $\langle i_b \rangle = (2\alpha - 1)\,I$, puis le calculer. Vérifier avec la question 26.
+
+<DsSolution title="Corrigé de la partie IV" points="14 pts">
+
+24. Le poids tire avec $100 \times 10 \times 0{,}08 = 80\ \text{N}$. L'air résiste avec $\frac{1}{2} \times 1{,}2 \times 0{,}41 \times 25 \approx 6\ \text{N}$ : les résistances en retiennent $12 + 6 = 18\ \text{N}$. Il faut retenir $62\ \text{N}$.
+
+25. Puissance à la roue : $62 \times 5{,}0 = 310\ \text{W}$. L'arbre du moteur en reçoit $0{,}80 \times 310 = 248\ \text{W}$. $\omega_m = 4 \times 50 = 200\ \text{rad}\cdot\text{s}^{-1}$, donc $C = -\frac{248}{200} = -1{,}24\ \text{N}\cdot\text{m}$ et $I = -12{,}4\ \text{A}$. Vitesse positive, couple négatif : quadrant 2, le moteur est en **génératrice**.
+
+26. $E = 0{,}10 \times 200 = 20\ \text{V}$. $U = E + RI = 20 - 1{,}24 = 18{,}8\ \text{V}$. Puissance renvoyée : $248 - 0{,}10 \times 12{,}4^2 \approx 248 - 15 = 233\ \text{W}$.
+
+27. Durée : $\frac{1500}{5{,}0} = 300\ \text{s}$. Énergie récupérée : $\frac{233 \times 300}{3600} \approx 19{,}4\ \text{Wh}$. La trottinette descend de $1500 \times 0{,}08 = 120\ \text{m}$ : $mgh = 1{,}2 \times 10^5\ \text{J} \approx 33\ \text{Wh}$. On récupère environ **58 %**. Le reste : résistances au roulement et de l'air, pertes du réducteur, pertes Joule du moteur.
+
+28. La batterie est traversée par $+I$ pendant $\alpha T$ et par $-I$ pendant $(1 - \alpha)T$ : $\langle i_b \rangle = \alpha I - (1 - \alpha)I = (2\alpha - 1)\,I$. $2\alpha - 1 = \frac{18{,}76}{36} \approx 0{,}521$, donc $\langle i_b \rangle \approx -0{,}521 \times 12{,}4 \approx -6{,}46\ \text{A}$. Contrôle : $36 \times 6{,}46 \approx 233\ \text{W}$. Le signe moins montre que la batterie se recharge.
+
+</DsSolution>
+
+## Partie V — La batterie et sa charge (18 points)
+
+29. **(2 pts)** La batterie contient 40 éléments de $3{,}6\ \text{V}$ et $2{,}5\ \text{Ah}$ : 4 branches en parallèle de 10 éléments en série. Calculer sa tension, sa capacité et son énergie.
+30. **(2 pts)** On n'utilise que 90 % de cette énergie. À $25\ \text{km}\cdot\text{h}^{-1}$ sur le plat, le moteur et l'électronique consomment $220\ \text{W}$. Calculer l'autonomie et conclure sur l'exigence 1.3.
+
+Le chargeur contient un pont redresseur. La tension d'entrée est $v_e(t) = V_{\max}\sin(\omega t)$, de valeur efficace $48\ \text{V}$. La charge absorbe un courant constant $I_0$.
+
+<SchemaPlaceholder src="/images/sii/ds/04-redresseur.svg" alt="Pont de quatre diodes : D1 au-dessus de D4 à gauche, D3 au-dessus de D2 à droite, source alternative entre les milieux, charge traversée par le courant I0" caption="Figure 4 — Le pont redresseur du chargeur." />
+
+31. **(3 pts)** Quelles diodes conduisent quand $v_e > 0$ ? quand $v_e < 0$ ? Tracer $u_s(t)$ et démontrer que $\langle u_s \rangle = \dfrac{2V_{\max}}{\pi}$.
+32. **(2 pts)** Calculer $\langle u_s \rangle$. On donne $\frac{2\sqrt{2}}{\pi} \approx 0{,}90$. Un hacheur série suit le pont : quel rapport cyclique faut-il pour obtenir $36\ \text{V}$ ?
+33. **(3 pts)** La charge se fait à courant constant, $4{,}0\ \text{A}$ sous $36\ \text{V}$. Combien de temps faut-il pour rendre 90 % de la capacité ? Quelle puissance le chargeur prend-il au réseau si son rendement vaut $0{,}85$ ?
+
+Le local de recharge est alimenté en triphasé équilibré, $400\ \text{V}$ entre phases. L'ensemble des chargeurs absorbe $6{,}0\ \text{kW}$ avec un facteur de puissance de $0{,}80$. On assimile les courants à des sinusoïdes.
+
+34. **(3 pts)** Calculer la puissance apparente, la puissance réactive et le courant de ligne. On donne $\sqrt{3} \approx 1{,}73$.
+35. **(3 pts)** Un condensateur fournit de la puissance réactive. Des condensateurs ramènent le facteur de puissance à 1. Quelle puissance réactive doivent-ils fournir ? Calculer le nouveau courant. De combien les pertes Joule dans la ligne diminuent-elles ?
+
+<DsSolution title="Corrigé de la partie V" points="18 pts">
+
+29. 10 éléments en série : $36\ \text{V}$. 4 branches en parallèle : $4 \times 2{,}5 = 10\ \text{Ah}$. Énergie : $36 \times 10 = 360\ \text{Wh}$.
+
+30. $0{,}90 \times 360 = 324\ \text{Wh}$. Durée : $\frac{324}{220} \approx 1{,}47\ \text{h}$. Distance : $1{,}47 \times 25 \approx 37\ \text{km}$. L'exigence 1.3 est respectée.
+
+31. $v_e > 0$ : le courant sort de la source vers le bras gauche, passe par $D_1$, traverse la charge et revient par $D_2$ : $u_s = v_e$. $v_e < 0$ : $D_3$ et $D_4$ conduisent, $u_s = -v_e$. Donc $u_s = |v_e|$, de période $\frac{T}{2}$.
+
+    $\langle u_s \rangle = \dfrac{1}{\pi}\displaystyle\int_0^{\pi} V_{\max}\sin\theta\,\mathrm{d}\theta = \dfrac{V_{\max}}{\pi}\big[-\cos\theta\big]_0^{\pi} = \dfrac{2V_{\max}}{\pi}$.
+
+<SchemaPlaceholder src="/images/sii/ds/04-redresse-corrige.svg" alt="Tension redressée : arches positives de 68 V d'amplitude, de moyenne 43,2 V ; D1 et D2 conduisent pendant la première demi-période, D3 et D4 pendant la seconde" caption="Tension de sortie du pont (en rouge) et sa valeur moyenne (en bleu)." />
+
+32. $V_{\max} = 48\sqrt{2}$, donc $\langle u_s \rangle = \frac{2\sqrt{2}}{\pi} \times 48 \approx 43\ \text{V}$. $\alpha = \frac{36}{43{,}2} \approx 0{,}83$.
+
+33. $0{,}90 \times 10 = 9{,}0\ \text{Ah}$ : $\frac{9{,}0}{4{,}0} = 2{,}25\ \text{h}$, soit 2 h 15 min. Puissance reçue par la batterie : $36 \times 4{,}0 = 144\ \text{W}$. Au réseau : $\frac{144}{0{,}85} \approx 170\ \text{W}$.
+
+34. $S = \frac{P}{\cos\varphi} = \frac{6{,}0}{0{,}80} = 7{,}5\ \text{kVA}$. $Q = \sqrt{S^2 - P^2} = \sqrt{56{,}25 - 36} = 4{,}5\ \text{kvar}$. $I = \frac{S}{\sqrt{3}\,U} = \frac{7500}{1{,}73 \times 400} \approx 10{,}8\ \text{A}$.
+
+35. Ils fournissent toute la puissance réactive : $4{,}5\ \text{kvar}$. Alors $S = P$ et $I' = \frac{6000}{1{,}73 \times 400} \approx 8{,}7\ \text{A}$. Le courant est multiplié par $0{,}80$, donc les pertes Joule par $0{,}80^2 = 0{,}64$ : elles baissent de **36 %**.
+
+</DsSolution>
+
+## Partie VI — Ventiler le local (14 points)
+
+Un ventilateur renouvelle l'air du local. Il est entraîné par une machine asynchrone à 4 pôles, branchée sur le réseau $50\ \text{Hz}$. En régime nominal, elle tourne à $1440\ \text{tr}\cdot\text{min}^{-1}$ avec un couple électromagnétique de $10\ \text{N}\cdot\text{m}$. Les pertes au stator et les pertes mécaniques sont négligées.
+
+36. **(2 pts)** Calculer la vitesse de synchronisme et le glissement.
+37. **(3 pts)** Calculer la puissance transmise au rotor, les pertes Joule au rotor et la puissance mécanique. On donne $50\pi \approx 157$.
+38. **(3 pts)** Un variateur commande la machine à $\frac{V}{f}$ constant. Près du synchronisme, le couple est proportionnel à l'écart $N_s - N$, avec le même coefficient à toutes les fréquences. Le couple du ventilateur est proportionnel à $N^2$. Quelle fréquence faut-il pour tourner à $1200\ \text{tr}\cdot\text{min}^{-1}$ ? On donne $\left(\frac{1200}{1440}\right)^2 \approx 0{,}69$.
+39. **(2 pts)** Quelle part de la puissance mécanique économise-t-on ainsi ?
+40. **(2 pts)** Une machine asynchrone alimentée à fréquence fixe a une caractéristique en cloche : le couple augmente, passe par un maximum, puis s'annule au synchronisme. Sur quelle partie le fonctionnement avec le ventilateur est-il toujours stable ? Justifier.
+41. **(2 pts)** La prochaine trottinette aura une machine synchrone autopilotée à 5 paires de pôles. Quelle est la fréquence des courants à $280\ \text{rad}\cdot\text{s}^{-1}$ ? À quoi sert le capteur de position du rotor ?
+
+<DsSolution title="Corrigé de la partie VI" points="14 pts">
+
+36. 4 pôles : $p = 2$. $N_s = \frac{60 \times 50}{2} = 1500\ \text{tr}\cdot\text{min}^{-1}$. $g = \frac{1500 - 1440}{1500} = 4\,\%$.
+
+37. $\Omega_s = 50\pi \approx 157\ \text{rad}\cdot\text{s}^{-1}$. $P_{tr} = C\,\Omega_s \approx 1570\ \text{W}$. $P_{Jr} = g\,P_{tr} \approx 63\ \text{W}$. $P_m = P_{tr} - P_{Jr} \approx 1510\ \text{W}$.
+
+38. Couple du ventilateur : $10 \times 0{,}69 = 6{,}9\ \text{N}\cdot\text{m}$. L'écart $N_s - N$ valait $60\ \text{tr}\cdot\text{min}^{-1}$ pour $10\ \text{N}\cdot\text{m}$ : il vaut maintenant $60 \times 0{,}69 \approx 41\ \text{tr}\cdot\text{min}^{-1}$. $N_s = 1241\ \text{tr}\cdot\text{min}^{-1}$, donc $f = \frac{p\,N_s}{60} = \frac{2 \times 1241}{60} \approx 41\ \text{Hz}$.
+
+39. La puissance, produit du couple et de la vitesse, est proportionnelle à $N^3$ : elle est multipliée par $\left(\frac{5}{6}\right)^3 = \frac{125}{216} \approx 0{,}58$. On économise **42 %** pour une vitesse réduite de 17 % seulement.
+
+40. Sur la partie proche du synchronisme : le couple moteur y **diminue** quand la vitesse augmente, alors que celui du ventilateur augmente. Un écart de vitesse se corrige donc tout seul. Avant le maximum, le couple moteur augmente avec la vitesse : le point peut être instable.
+
+41. $f = \dfrac{p\,\Omega}{2\pi} = \dfrac{5 \times 280}{2\pi} \approx 220\ \text{Hz}$. Le capteur donne la position du rotor : l'onduleur alimente les bobines au bon moment, le champ tourne toujours à la vitesse du rotor et le couple est proportionnel au courant, comme pour un moteur à courant continu.
+
+</DsSolution>
+
+## Partie VII — Commander le couple (18 points)
+
+Le couple est proportionnel au courant : on asservit donc le courant du moteur. Le hacheur est un gain de $36\ \text{V}$ entre la commande $2\alpha - 1$ et la tension. La force électromotrice agit comme une perturbation.
+
+<SchemaPlaceholder src="/images/sii/ds/04-courant.svg" alt="Boucle de courant : consigne Ic, comparateur, correcteur C(p), gain 36 du hacheur, soustraction de E(p), bloc 1 sur R plus L p, courant I(p), retour unitaire" caption="Figure 5 — La boucle de courant." />
+
+42. **(2 pts)** Justifier le bloc $\dfrac{1}{R + L\,p}$ et calculer la constante de temps électrique du moteur.
+43. **(3 pts)** On prend $C(p) = K_p$ et $E = 0$. Calculer l'erreur statique relative en fonction de $K_p$. Quelle valeur de $K_p$ la limite à 5 % ?
+44. **(3 pts)** Avec ce réglage, quelle erreur de courant la force électromotrice crée-t-elle à $280\ \text{rad}\cdot\text{s}^{-1}$ ? Conclure.
+45. **(3 pts)** On choisit $C(p) = K_p\,\dfrac{1 + T_i\,p}{T_i\,p}$ avec $T_i = \dfrac{L}{R}$. Montrer que la boucle fermée est un premier ordre et calculer $K_p$ pour un temps de réponse à 5 % de $1{,}0\ \text{ms}$.
+46. **(2 pts)** Que devient l'erreur créée par une force électromotrice constante ? Justifier sans calcul.
+47. **(2 pts)** Une boucle de vitesse entoure la boucle de courant. Pourquoi peut-on y remplacer la boucle de courant par un gain égal à 1 ?
+
+La figure 6 donne le couple du moteur pendant un trajet typique en ville, qui se répète toutes les $60\ \text{s}$.
+
+<SchemaPlaceholder src="/images/sii/ds/04-cycle.svg" alt="Couple en fonction du temps : 3,5 N·m de 0 à 7 s, 0,75 N·m de 7 à 47 s, -2 N·m de 47 à 52 s, zéro de 52 à 60 s" caption="Figure 6 — Couple du moteur sur un cycle." />
+
+48. **(3 pts)** Calculer le couple thermique équivalent et conclure sur l'exigence 1.5. Pourquoi utilise-t-on le carré du couple ?
+
+<DsSolution title="Corrigé de la partie VII" points="18 pts">
+
+42. $u - e = Ri + L\frac{\mathrm{d}i}{\mathrm{d}t}$ donne $U(p) - E(p) = (R + Lp)\,I(p)$. $\tau_e = \frac{L}{R} = \frac{0{,}30 \times 10^{-3}}{0{,}10} = 3{,}0\ \text{ms}$.
+
+43. $\text{FTBO}(p) = \dfrac{36\,K_p}{R + Lp}$, de gain statique $K_{BO} = \dfrac{36K_p}{0{,}10} = 360\,K_p$. Classe 0 : l'erreur relative vaut $\dfrac{1}{1 + 360K_p}$. Elle vaut 5 % pour $360\,K_p = 19$, soit $K_p \approx 0{,}053\ \text{A}^{-1}$.
+
+44. Avec $I_c = 0$ : $(R + Lp)\,I = -36K_p\,I - E$, donc en régime permanent $I = -\dfrac{E}{R + 36K_p} = -\dfrac{E/R}{1 + K_{BO}}$. Pour $E = 28\ \text{V}$ : $\frac{280}{20} = 14\ \text{A}$. C'est presque le double du courant utile sur le plat ($7{,}5\ \text{A}$) : ce correcteur ne convient pas.
+
+45. $R + Lp = R(1 + T_ip)$ : le numérateur du correcteur se simplifie. $\text{FTBO}(p) = \dfrac{36K_p}{R\,T_i\,p} = \dfrac{36K_p}{L\,p}$. $\text{FTBF}(p) = \dfrac{1}{1 + \frac{L}{36K_p}\,p}$. $3\,\frac{L}{36K_p} = 1{,}0 \times 10^{-3}$ donne $K_p = \frac{3 \times 0{,}30 \times 10^{-3}}{36 \times 1{,}0 \times 10^{-3}} = 0{,}025\ \text{A}^{-1}$.
+
+46. Elle devient nulle : le correcteur contient un intégrateur placé avant la perturbation. Tant qu'il reste une erreur, sa sortie continue de varier et corrige l'effet de $e$.
+
+47. Le courant s'établit en $1\ \text{ms}$ environ, alors que la vitesse de la trottinette met plusieurs secondes à varier. À l'échelle de la vitesse, le courant est toujours égal à sa consigne.
+
+48. $C_{th} = \sqrt{\dfrac{3{,}5^2 \times 7 + 0{,}75^2 \times 40 + 2^2 \times 5}{60}} = \sqrt{\dfrac{85{,}75 + 22{,}5 + 20}{60}} = \sqrt{2{,}14}\ \text{N}\cdot\text{m}$. Comme $2{,}14 < 1{,}5^2 = 2{,}25$, il est inférieur à $1{,}5\ \text{N}\cdot\text{m}$ (il vaut environ $1{,}46$) : l'exigence 1.5 est respectée, de peu.
+
+    Le moteur chauffe par effet Joule, $RI^2$. Le courant est proportionnel au couple, donc la chaleur au **carré** du couple, quel que soit son signe.
 
 </DsSolution>
