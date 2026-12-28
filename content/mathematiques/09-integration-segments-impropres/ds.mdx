@@ -174,7 +174,7 @@ Pour calculer $\displaystyle\int_a^b f(t)\,\mathrm{d}t$, on découpe $[a, b]$ en
 
 25. Pour $x > 0$, on intègre une fonction positive entre $x$ et $2x$, avec $x < 2x$ : $F(x) \ge 0$. De plus, $\sqrt{1 + t^4} \ge t^2$ : $F(x) \le \displaystyle\int_x^{2x}\frac{\mathrm{d}t}{t^2} = \frac{1}{x} - \frac{1}{2x} = \frac{1}{2x}$. Par encadrement, $F$ tend vers $0$ en $+\infty$.
 
-26. $\dfrac{1}{\sqrt{1 + u}} = 1 + O(u)$ avec $u = x^4$ ou $16x^4$, donc $F'(x) = 2 - 1 + o(x^3) = 1 + o(x^3)$. On intègre, avec $F(0) = 0$ : $F(x) = x + o(x^4)$. La tangente en $0$ est la droite $y = x$, et la courbe en reste très proche près de $0$.
+26. $\dfrac{1}{\sqrt{1 + u}} = 1 - \dfrac{u}{2} + o(u)$ avec $u = x^4$ ou $16x^4$ : les termes qui suivent $1$ sont des $o(x^3)$, donc $F'(x) = 2 - 1 + o(x^3) = 1 + o(x^3)$. On intègre, avec $F(0) = 0$ : $F(x) = x + o(x^4)$. La tangente en $0$ est la droite $y = x$, et la courbe en reste très proche près de $0$.
 
 27. Aire du trapèze entre $t$ et $t + h$ : $\dfrac{f(t) + f(t + h)}{2}\,h$.
 

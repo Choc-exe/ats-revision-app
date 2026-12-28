@@ -176,5 +176,24 @@
     "category": "Piège Classique",
     "front": "$\\int_1^{+\\infty} f$ converge : est-ce que $f \\to 0$ ?",
     "back": "Pas toujours, mais si $f$ a une limite, c'est $0$. Dans l'autre sens, $f \\to 0$ ne suffit pas pour converger : $\\frac{1}{t}$ le montre."
+  },
+  {
+    "id": "fc-math-09-28",
+    "category": "Méthode",
+    "front": "Comment montrer que $\\int_1^{+\\infty} f$ converge quand $f$ contient $\\mathrm{e}^{-t}$ ?",
+    "back": "On montre que $t^2 f(t) \\to 0$. Alors $0 \\le f(t) \\le \\frac{1}{t^2}$ pour $t$ assez grand, et on compare à une intégrale de Riemann.",
+    "tip": "$f$ doit être positive, sinon on raisonne avec $|f|$."
+  },
+  {
+    "id": "fc-math-09-29",
+    "category": "Méthode",
+    "front": "Suite d'intégrales $I_n = \\int_0^1 f_n(x)\\,\\mathrm{d}x$ : comment trouver la limite et la monotonie sans calculer $I_n$ ?",
+    "back": "Limite : on encadre $f_n(x)$ sur $[0, 1]$, puis on intègre l'encadrement. Monotonie : on étudie le signe de $f_{n+1}(x) - f_n(x)$."
+  },
+  {
+    "id": "fc-math-09-30",
+    "category": "Piège Classique",
+    "front": "$\\int_0^1 \\frac{\\sin t}{t}\\,\\mathrm{d}t$ est-elle impropre ?",
+    "back": "Non, pas vraiment : $\\frac{\\sin t}{t} \\to 1$ en $0$. La fonction se prolonge par continuité, donc l'intégrale converge sans autre étude."
   }
 ]

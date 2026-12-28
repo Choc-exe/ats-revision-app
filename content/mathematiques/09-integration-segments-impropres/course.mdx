@@ -12,6 +12,34 @@ Toute fonction $f$ continue sur un intervalle $I$ admet des **primitives** sur $
 
 $$\lim_{n\to+\infty} \frac{1}{n}\sum_{k=1}^n f\left(\frac{k}{n}\right) = \int_0^1 f(t)\,\mathrm{d}t$$
 
+**Exemple.** $\displaystyle\sum_{k=1}^{n}\frac{k^2}{n^3} = \frac{1}{n}\sum_{k=1}^{n}\left(\frac{k}{n}\right)^2 \to \int_0^1 t^2\,\mathrm{d}t = \frac{1}{3}$. On met $\frac{1}{n}$ en facteur, puis on fait apparaître $\frac{k}{n}$.
+
+**Parité et période.** Sur $[-a, a]$, l'intégrale d'une fonction impaire est nulle ; celle d'une fonction paire vaut $2\int_0^a f$. Pour une fonction $T$-périodique, l'intégrale est la même sur tout intervalle de longueur $T$.
+
+**Aire.** Si $f \ge g$ sur $[a, b]$, l'aire comprise entre les deux courbes vaut $\int_a^b \big(f(t) - g(t)\big)\,\mathrm{d}t$.
+
+### Encadrer une intégrale
+Pour $a < b$, si $m \le f(t) \le M$ sur $[a, b]$, alors $m\,(b - a) \le \int_a^b f(t)\,\mathrm{d}t \le M\,(b - a)$. Plus généralement, on encadre la fonction, puis on intègre l'inégalité.
+
+**Exemple d'une suite d'intégrales.** $I_n = \displaystyle\int_0^1 x^n\,\mathrm{e}^{-x}\,\mathrm{d}x$.
+* **Limite.** Sur $[0, 1]$, $0 \le x^n\,\mathrm{e}^{-x} \le x^n$, donc $0 \le I_n \le \frac{1}{n + 1}$ : $I_n \to 0$.
+* **Sens de variation.** $I_{n+1} - I_n = \int_0^1 x^n\,(x - 1)\,\mathrm{e}^{-x}\,\mathrm{d}x \le 0$ : la suite est décroissante.
+* **Relation de récurrence.** Avec une intégration par parties (partie 2), $I_{n+1} = (n + 1)\,I_n - \frac{1}{\mathrm{e}}$.
+
+### Dériver une intégrale dont les bornes varient
+Soit $f$ une fonction continue, $G$ une primitive de $f$, $u$ et $v$ deux fonctions dérivables. Alors $\int_{u(x)}^{v(x)} f(t)\,\mathrm{d}t = G(v(x)) - G(u(x))$. On dérive cette différence :
+
+$$\frac{\mathrm{d}}{\mathrm{d}x}\int_{u(x)}^{v(x)} f(t)\,\mathrm{d}t = v'(x)\,f(v(x)) - u'(x)\,f(u(x))$$
+
+**Exemple.** Pour $x > 0$ et $H(x) = \displaystyle\int_x^{x^2}\frac{\mathrm{d}t}{1 + t^3}$, on trouve $H'(x) = \dfrac{2x}{1 + x^6} - \dfrac{1}{1 + x^3}$. On n'a pas eu besoin de calculer $H$.
+
+### Calcul approché
+On découpe $[a, b]$ en $n$ intervalles de longueur $h = \frac{b - a}{n}$ et on note $t_k = a + kh$.
+* **Rectangles à gauche :** $R_n = h\displaystyle\sum_{k=0}^{n-1} f(t_k)$. Si $f$ est de classe $\mathcal{C}^1$, l'erreur est au plus proportionnelle à $\frac{1}{n}$.
+* **Trapèzes :** $T_n = h\left(\dfrac{f(a) + f(b)}{2} + \displaystyle\sum_{k=1}^{n-1} f(t_k)\right)$. Si $f$ est de classe $\mathcal{C}^2$, l'erreur est au plus proportionnelle à $\frac{1}{n^2}$ : avec dix fois plus de points, cette majoration est divisée par $100$.
+
+Les programmes Python sont dans le chapitre 2 d'informatique.
+
 ---
 
 ### Valeur moyenne et valeur efficace
@@ -39,6 +67,35 @@ $$\int_a^b u(x)\,v'(x)\,\mathrm{d}x = \Big[u(x)\,v(x)\Big]_a^b - \int_a^b u'(x)\
 $$\int_{\varphi(\alpha)}^{\varphi(\beta)} f(x)\,\mathrm{d}x = \int_\alpha^\beta f(\varphi(t))\,\varphi'(t)\,\mathrm{d}t$$
 </CriticalFormula>
 
+### Primitives à reconnaître
+$u$ est une fonction dérivable dont la dérivée est continue.
+
+| Fonction | Une primitive | Condition |
+| :--- | :--- | :--- |
+| $u'\,u^\alpha$, avec $\alpha \neq -1$ | $\frac{u^{\alpha+1}}{\alpha + 1}$ | $u \neq 0$ si $\alpha$ est un entier négatif, $u > 0$ si $\alpha$ n'est pas entier |
+| $\frac{u'}{u}$ | $\ln\lvert u\rvert$ | $u \neq 0$ |
+| $u'\,\mathrm{e}^u$ | $\mathrm{e}^u$ | |
+| $u'\cos u$ et $u'\sin u$ | $\sin u$ et $-\cos u$ | |
+| $\frac{u'}{1 + u^2}$ | $\arctan u$ | |
+| $\frac{u'}{\sqrt{1 - u^2}}$ | $\arcsin u$ | $-1 < u < 1$ |
+| $\frac{1}{x^2 + a^2}$ | $\frac{1}{a}\arctan\frac{x}{a}$ | $a > 0$ |
+
+### Méthode : choisir la bonne technique
+1. **Reconnaître $u'\,f(u)$.** On regarde d'abord le tableau, à une constante près : $\int_0^1 x\,\mathrm{e}^{x^2}\,\mathrm{d}x = \left[\frac{\mathrm{e}^{x^2}}{2}\right]_0^1 = \frac{\mathrm{e} - 1}{2}$.
+2. **Fraction rationnelle.** Si le numérateur a un degré supérieur ou égal à celui du dénominateur, on fait d'abord la division. Ensuite, on décompose en éléments simples (chapitre 4). Un trinôme sans racine réelle s'écrit sous forme canonique : $\frac{1}{x^2 + 4x + 13} = \frac{1}{(x + 2)^2 + 9}$ a pour primitive $\frac{1}{3}\arctan\frac{x + 2}{3}$.
+3. **Polynôme fois $\mathrm{e}^{ax}$, $\cos$ ou $\sin$.** Intégration par parties : on dérive le polynôme.
+4. **$\ln$ ou $\arctan$.** Intégration par parties : on dérive $\ln$ ou $\arctan$, quitte à prendre $v' = 1$.
+5. **Puissances de $\cos$ et $\sin$.** On linéarise. Si une puissance est impaire, on pose $u = \sin t$ ou $u = \cos t$.
+6. **Racine, ou exponentielle au dénominateur.** On essaie un changement de variable.
+
+**Intégration par parties.** Pour $\int_0^\pi x\sin x\,\mathrm{d}x$, on prend $u = x$ et $v' = \sin x$, donc $u' = 1$ et $v = -\cos x$ :
+
+$$\int_0^\pi x\sin x\,\mathrm{d}x = \Big[-x\cos x\Big]_0^\pi + \int_0^\pi \cos x\,\mathrm{d}x = \pi + 0 = \pi$$
+
+**Changement de variable.** On change trois choses : la fonction, $\mathrm{d}x$ et les **bornes**. Pour $\displaystyle\int_0^1 \frac{\mathrm{d}x}{1 + \mathrm{e}^x}$, on pose $u = \mathrm{e}^x$. Alors $\mathrm{d}u = u\,\mathrm{d}x$, et $u$ va de $1$ à $\mathrm{e}$ :
+
+$$\int_0^1 \frac{\mathrm{d}x}{1 + \mathrm{e}^x} = \int_1^{\mathrm{e}} \frac{\mathrm{d}u}{u\,(1 + u)} = \int_1^{\mathrm{e}}\left(\frac{1}{u} - \frac{1}{1 + u}\right)\mathrm{d}u = 1 - \ln\left(\frac{1 + \mathrm{e}}{2}\right)$$
+
 ---
 
 ## 3. Intégrales impropres (généralisées) sur un intervalle semi-ouvert ou non borné
@@ -50,17 +107,45 @@ Soit $f : [a, +\infty[ \to \mathbb{R}$ continue par morceaux. On dit que l'**int
 
 $$\int_1^{+\infty} \frac{\mathrm{d}t}{t^\alpha} \text{ converge} \iff \alpha > 1$$
 
-* **Critère de Riemann au voisinage de $0^+$ (ou d'une borne finie $a$) :**
+* **Critère de Riemann au voisinage de $0^+$** (en une autre borne finie $a$, on remplace $t$ par $t - a$) **:**
 
 $$\int_0^1 \frac{\mathrm{d}t}{t^\alpha} \text{ converge} \iff \alpha < 1$$
 
 * **Intégrale exponentielle :** Pour tout réel $\lambda$, $\int_0^{+\infty} \mathrm{e}^{-\lambda t}\,\mathrm{d}t$ converge $\iff \lambda > 0$ (et vaut alors $\frac{1}{\lambda}$).
+* **Logarithme en $0$ :** $\int_0^1 \ln t\,\mathrm{d}t$ converge et vaut $-1$.
 </CriticalFormula>
 
 ### Théorèmes de comparaison pour les fonctions de signe constant
 Si $f$ et $g$ sont continues et **positives** sur $[a, +\infty[$ :
 * **Majoration :** Si $0 \le f(t) \le g(t)$ au voisinage de $+\infty$, alors la convergence de $\int_a^{+\infty} g(t)\,\mathrm{d}t$ entraîne celle de $\int_a^{+\infty} f(t)\,\mathrm{d}t$.
 * **Équivalence :** Si $f(t) \underset{t\to+\infty}{\sim} g(t)$ avec $g(t) > 0$, alors $\int_a^{+\infty} f(t)\,\mathrm{d}t$ et $\int_a^{+\infty} g(t)\,\mathrm{d}t$ sont de **même nature**.
-* **Convergence absolue :** Si $\int_a^{+\infty} |f(t)|\,\mathrm{d}t$ converge, alors $\int_a^{+\infty} f(t)\,\mathrm{d}t$ converge (on dit qu'elle est absolument convergente).
+
+**Si $f$ change de signe**, on étudie $|f|$. Si $\int_a^{+\infty} |f(t)|\,\mathrm{d}t$ converge, alors $\int_a^{+\infty} f(t)\,\mathrm{d}t$ converge aussi : on dit qu'elle est **absolument convergente**.
+
+Les règles de majoration et d'équivalence sont les mêmes en $a^+$, pour une fonction positive non bornée.
 
 <SchemaPlaceholder src="/images/mathematiques/integrales-comparaison.svg" alt="Rectangles sous la courbe de 1/x et aires sous 1/x² et 1/√x" caption="Figure 9.1 — À gauche, l'encadrement d'une somme par une intégrale. À droite, une aire finie et une aire infinie." />
+
+**Encadrer une somme.** Si $f$ est décroissante, on a $f(k + 1) \le \int_k^{k+1} f(t)\,\mathrm{d}t \le f(k)$. En additionnant ces inégalités, on encadre $\sum f(k)$. Sur la figure de gauche, on voit l'inégalité $f(k + 1) \le \int_k^{k+1} f(t)\,\mathrm{d}t$ : les rectangles sont sous la courbe.
+
+### Méthode : étudier une intégrale impropre
+1. **Repérer les problèmes.** On cherche où $f$ est continue. Chaque borne infinie et chaque point où $f$ n'est pas définie demande une étude. S'il y a deux problèmes, on coupe l'intégrale en deux : elle converge si les **deux** morceaux convergent.
+2. **Vérifier le signe** de $f$. S'il n'est pas constant, on étudie $\lvert f\rvert$ : si $\int \lvert f\rvert$ converge, $\int f$ converge aussi.
+3. **Comparer** à une intégrale de Riemann ou à une exponentielle : par équivalent, ou par majoration.
+4. **Conclure** avec le critère. Le calcul vient après.
+
+| Intégrale | Argument | Nature |
+| :--- | :--- | :--- |
+| $\int_1^{+\infty} \frac{\mathrm{d}t}{t^2 + \sqrt{t}}$ | équivalente à $\frac{1}{t^2}$ en $+\infty$ | converge |
+| $\int_0^1 \frac{\mathrm{d}t}{\sqrt{t}\,(1 + t)}$ | équivalente à $\frac{1}{\sqrt{t}}$ en $0$, et $\frac{1}{2} < 1$ | converge |
+| $\int_1^{+\infty} \frac{t}{t^2 + 1}\,\mathrm{d}t$ | équivalente à $\frac{1}{t}$ en $+\infty$ | diverge |
+| $\int_1^{+\infty} \sqrt{t}\,\mathrm{e}^{-t}\,\mathrm{d}t$ | $t^2 \times \sqrt{t}\,\mathrm{e}^{-t} \to 0$, donc $\sqrt{t}\,\mathrm{e}^{-t} \le \frac{1}{t^2}$ pour $t$ assez grand | converge |
+| $\int_0^1 \frac{\sin t}{t}\,\mathrm{d}t$ | la fonction se prolonge par continuité en $0$ | rien à étudier : elle converge |
+
+**Calculer.** On calcule d'abord sur un segment $[a, X]$, puis on fait tendre $X$ vers $+\infty$. On peut aussi faire directement un changement de variable de classe $\mathcal{C}^1$ et strictement monotone : les deux intégrales ont la même nature et, si elles convergent, la même valeur.
+
+**Exemple.** $\displaystyle\int_0^X t\,\mathrm{e}^{-t}\,\mathrm{d}t = \Big[-t\,\mathrm{e}^{-t}\Big]_0^X + \int_0^X \mathrm{e}^{-t}\,\mathrm{d}t = 1 - (X + 1)\,\mathrm{e}^{-X}$, donc $\displaystyle\int_0^{+\infty} t\,\mathrm{e}^{-t}\,\mathrm{d}t = 1$.
+
+<WarningBox title="Piège classique — Couper une intégrale impropre">
+On n'écrit $\int (f + g) = \int f + \int g$ que si les deux intégrales de droite convergent. Exemple : $\int_1^{+\infty}\left(\frac{1}{t} - \frac{1}{t + 1}\right)\mathrm{d}t$ converge et vaut $\ln 2$, mais $\int_1^{+\infty}\frac{\mathrm{d}t}{t}$ diverge.
+</WarningBox>
