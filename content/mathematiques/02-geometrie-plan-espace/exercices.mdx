@@ -1,4 +1,21 @@
-## Exercice 1 — Droites et cercle
+## Exercice 1 — Droite, distance et projeté
+
+On donne $A(1, 2)$, $B(4, -2)$ et $C(5, 5)$ dans un repère orthonormal.
+1. Écrire une équation cartésienne de la droite $(AB)$.
+2. Calculer la distance de $C$ à cette droite.
+3. Déterminer le projeté orthogonal de $C$ sur $(AB)$. Que peut-on dire du triangle $ABC$ ?
+4. Calculer l'aire du triangle de deux façons.
+
+<DsSolution title="Corrigé">
+
+1. $\overrightarrow{AB} = (3, -4)$, donc $\vec{n} = (4, 3)$ est normal à la droite : $4(x - 1) + 3(y - 2) = 0$, soit $4x + 3y - 10 = 0$.
+2. $\dfrac{|4 \times 5 + 3 \times 5 - 10|}{\sqrt{16 + 9}} = \dfrac{25}{5} = 5$.
+3. $H = C + t\,\vec{n} = (5 + 4t, 5 + 3t)$. $H$ est sur la droite si $20 + 16t + 15 + 9t - 10 = 0$, donc $t = -1$ et $H(1, 2)$ : c'est le point $A$. Le triangle est rectangle en $A$. De plus, $AB = AC = 5$ : il est aussi isocèle.
+4. $AB = 5$ et $AC = 5$ : l'aire vaut $\frac{25}{2}$. Avec le déterminant : $\overrightarrow{AC} = (4, 3)$ et $\frac{1}{2}\,|3 \times 3 - (-4) \times 4| = \frac{25}{2}$.
+
+</DsSolution>
+
+## Exercice 2 — Droites et cercle
 
 Dans le plan rapporté à un repère orthonormal, soit le cercle $\mathcal{C} : x^2 + y^2 - 6x - 2y + 5 = 0$ et la droite $\mathcal{D} : 2x - y = 0$.
 1. Donner le centre et le rayon de $\mathcal{C}$.
@@ -15,7 +32,7 @@ Dans le plan rapporté à un repère orthonormal, soit le cercle $\mathcal{C} : 
 
 </DsSolution>
 
-## Exercice 2 — Plan défini par trois points
+## Exercice 3 — Plan défini par trois points
 
 Soit $A(1, 0, 1)$, $B(2, 1, 0)$ et $C(0, 2, 1)$.
 1. Calculer $\vec{AB} \wedge \vec{AC}$. Les points sont-ils alignés ?
@@ -32,7 +49,7 @@ Soit $A(1, 0, 1)$, $B(2, 1, 0)$ et $C(0, 2, 1)$.
 
 </DsSolution>
 
-## Exercice 3 — Intersection de deux plans
+## Exercice 4 — Intersection de deux plans
 
 Soit $\mathcal{P}_1 : x + y - z = 1$ et $\mathcal{P}_2 : x - y + 2z = 3$.
 1. Montrer que ces plans se coupent suivant une droite $\Delta$ et en donner une représentation paramétrique.
@@ -46,7 +63,24 @@ Soit $\mathcal{P}_1 : x + y - z = 1$ et $\mathcal{P}_2 : x - y + 2z = 3$.
 
 </DsSolution>
 
-## Exercice 4 — Distance entre deux droites
+## Exercice 5 — Dans un cube
+
+Un cube de côté $1$ a un sommet en $O$ et ses arêtes portées par les axes. On note $A(1, 0, 0)$, $B(0, 1, 0)$, $C(0, 0, 1)$ et $G(1, 1, 1)$.
+1. Montrer que la grande diagonale $(OG)$ est perpendiculaire au plan $(ABC)$, et donner une équation de ce plan.
+2. Calculer la distance de $O$ au plan $(ABC)$. À quelle fraction de $OG$ correspond-elle ?
+3. Calculer le volume du tétraèdre $OABC$. Quelle part du cube représente-t-il ?
+4. Calculer le cosinus de l'angle aigu entre deux grandes diagonales, par exemple $(OG)$ et la droite qui joint $A$ à $(0, 1, 1)$.
+
+<DsSolution title="Corrigé">
+
+1. $\overrightarrow{AB} = (-1, 1, 0)$ et $\overrightarrow{AC} = (-1, 0, 1)$. $\overrightarrow{OG} = (1, 1, 1)$ est orthogonal à ces deux vecteurs, non colinéaires : la droite est perpendiculaire au plan. Une équation est $x + y + z = 1$.
+2. $\dfrac{|0 - 1|}{\sqrt{3}} = \dfrac{1}{\sqrt{3}}$. Comme $OG = \sqrt{3}$, c'est le tiers de la diagonale.
+3. $\dfrac{1}{6}\left|\left[\overrightarrow{OA}, \overrightarrow{OB}, \overrightarrow{OC}\right]\right| = \dfrac{1}{6}$ : un sixième du cube.
+4. Les vecteurs directeurs sont $(1, 1, 1)$ et $(-1, 1, 1)$ : $\cos\theta = \dfrac{|-1 + 1 + 1|}{\sqrt{3} \times \sqrt{3}} = \dfrac{1}{3}$.
+
+</DsSolution>
+
+## Exercice 6 — Distance entre deux droites
 
 Soit $\mathcal{D}_1$ passant par $A(1, 0, 0)$, dirigée par $\vec{u}(0, 1, 1)$, et $\mathcal{D}_2$ passant par $B(0, 1, 2)$, dirigée par $\vec{v}(1, 0, 1)$.
 1. Montrer que les droites ne sont pas coplanaires.
@@ -57,5 +91,56 @@ Soit $\mathcal{D}_1$ passant par $A(1, 0, 0)$, dirigée par $\vec{u}(0, 1, 1)$, 
 1. $\vec{AB}(-1, 1, 2)$ et $\vec{u} \wedge \vec{v} = (1, 1, -1)$. Le produit mixte vaut $[\vec{AB}, \vec{u}, \vec{v}] = -1 + 1 - 2 = -2 \neq 0$ : les droites ne sont pas coplanaires.
 
 2. $d = \dfrac{|[\vec{AB}, \vec{u}, \vec{v}]|}{\|\vec{u} \wedge \vec{v}\|} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$.
+
+</DsSolution>
+
+## Exercice 7 — Un laser et un miroir (niveau DS)
+
+Un miroir plan a pour équation $\mathcal{P} : x - y + z = 3$. Un laser est placé en $A(1, 0, 5)$. On veut que son rayon, après réflexion sur le miroir, éclaire le capteur $B(4, 1, 3)$. On admet que le rayon réfléchi semble venir du point $A'$, symétrique de $A$ par rapport à $\mathcal{P}$.
+1. Montrer que $A$ et $B$ sont du même côté du miroir.
+2. Calculer la distance de $A$ au miroir, puis les coordonnées de $A'$.
+3. Déterminer le point $I$ du miroir que le laser doit viser.
+4. Calculer la longueur du trajet $A \to I \to B$.
+5. Vérifier que les droites $(IA)$ et $(IB)$ font le même angle avec la normale au miroir.
+6. Montrer que tout autre trajet $A \to J \to B$, avec $J$ sur le miroir, est plus long.
+
+<DsSolution title="Corrigé">
+
+1. On calcule $x - y + z - 3$ : pour $A$, on trouve $3$, et pour $B$, $4 - 1 + 3 - 3 = 3$. Les deux ont le même signe : ils sont du même côté.
+2. $d = \dfrac{3}{\sqrt{3}} = \sqrt{3}$. Le projeté est $H = A + t\,(1, -1, 1) = (1 + t, -t, 5 + t)$, avec $1 + t + t + 5 + t = 3$, donc $t = -1$ et $H(0, 1, 4)$. $\overrightarrow{AA'} = 2\,\overrightarrow{AH}$ donne $A'(-1, 2, 3)$.
+3. $I$ est l'intersection de la droite $(A'B)$ et du plan. $\overrightarrow{A'B} = (5, -1, 0)$. Un point de la droite est $(-1 + 5t, 2 - t, 3)$. Il est sur $\mathcal{P}$ si $-1 + 5t - 2 + t + 3 = 3$, donc $t = \frac{1}{2}$ et $I\left(\frac{3}{2}, \frac{3}{2}, 3\right)$.
+4. $IA = IA'$ par symétrie, donc $AI + IB = A'I + IB = A'B = \sqrt{25 + 1} = \sqrt{26} \approx 5{,}1$.
+5. $\overrightarrow{IA} = \left(-\frac{1}{2}, -\frac{3}{2}, 2\right)$ et $\overrightarrow{IB} = \left(\frac{5}{2}, -\frac{1}{2}, 0\right)$. Avec $\vec{n} = (1, -1, 1)$ : $\overrightarrow{IA}\cdot\vec{n} = 3$ et $\overrightarrow{IB}\cdot\vec{n} = 3$. De plus, $IA = IB = \sqrt{6{,}5}$. Les deux cosinus sont égaux : c'est la loi de la réflexion.
+6. $AJ + JB = A'J + JB \ge A'B$, d'après l'inégalité triangulaire. Il y a égalité seulement si $J$ est sur le segment $[A'B]$, c'est-à-dire si $J = I$. La lumière prend donc le chemin le plus court.
+
+</DsSolution>
+
+## Exercice 8 — Se repérer avec trois balises (niveau DS)
+
+Un robot $M(x, y, z)$, avec $z > 0$, mesure sa distance à trois balises posées au sol : $A(0, 0, 0)$, $B(4, 0, 0)$ et $C(0, 4, 0)$. Il trouve $MA^2 = 14$, $MB^2 = 22$ et $MC^2 = 14$. L'unité est le mètre.
+1. Écrire les équations des trois sphères sur lesquelles se trouve $M$.
+2. En soustrayant deux équations, montrer que $M$ est sur le plan $x = 1$. Trouver de même un second plan.
+3. Quelle est l'intersection de ces deux plans ? En déduire les coordonnées de $M$.
+4. Pourquoi faut-il savoir que $z > 0$ ? Que donnerait une quatrième balise, placée au sol elle aussi ?
+5. Plus généralement, on note $a = MA^2$, $b = MB^2$ et $c = MC^2$. Exprimer $x$, $y$ et $z$ en fonction de $a$, $b$ et $c$.
+6. Écrire une fonction Python `position(a, b, c)` qui renvoie $x$, $y$ et $z$. Le module `math` est importé.
+
+<DsSolution title="Corrigé">
+
+1. $x^2 + y^2 + z^2 = 14$, $(x - 4)^2 + y^2 + z^2 = 22$ et $x^2 + (y - 4)^2 + z^2 = 14$.
+2. La première moins la deuxième : $8x - 16 = -8$, donc $x = 1$. La première moins la troisième : $8y - 16 = 0$, donc $y = 2$.
+3. C'est la droite verticale passant par $(1, 2, 0)$. On remplace dans la première équation : $z^2 = 14 - 1 - 4 = 9$. Comme $z > 0$, $M(1, 2, 3)$.
+4. Les trois balises sont dans le plan $z = 0$ : le point symétrique $(1, 2, -3)$ est à la même distance de chacune. Une quatrième balise au sol ne permettrait pas non plus de choisir. Il faut une balise en hauteur, ou savoir de quel côté on est.
+5. $8x - 16 = a - b$, donc $x = \dfrac{a - b + 16}{8}$. De même, $y = \dfrac{a - c + 16}{8}$. Enfin $z = \sqrt{a - x^2 - y^2}$.
+6. Si $a - x^2 - y^2 < 0$, les mesures sont incohérentes : l'instruction `assert` arrête le programme.
+
+```python
+def position(a, b, c):
+    x = (a - b + 16) / 8
+    y = (a - c + 16) / 8
+    reste = a - x * x - y * y
+    assert reste >= 0
+    return x, y, math.sqrt(reste)
+```
 
 </DsSolution>

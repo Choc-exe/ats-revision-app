@@ -1,4 +1,23 @@
-## Exercice 1 — Base et coordonnées
+## Exercice 1 — Sous-espace vectoriel ou non ?
+
+Dire si l'ensemble est un sous-espace vectoriel de l'espace indiqué. Si oui, donner une base et la dimension.
+1. $\{(x, y) \in \mathbb{R}^2,\ x + 2y = 0\}$
+2. $\{(x, y) \in \mathbb{R}^2,\ x + 2y = 1\}$
+3. $\{(x, y) \in \mathbb{R}^2,\ x \ge 0\}$
+4. $\{P \in \mathbb{R}_2[X],\ P(1) = 0\}$
+5. $\{(x, y, z) \in \mathbb{R}^3,\ x + y = 0 \text{ et } y - z = 0\}$
+
+<DsSolution title="Corrigé">
+
+1. Oui : $(x, y) = y\,(-2, 1)$. C'est $\text{Vect}\big((-2, 1)\big)$, de dimension $1$.
+2. Non : il ne contient pas $(0, 0)$.
+3. Non : il contient $(1, 0)$, mais pas $-1 \times (1, 0) = (-1, 0)$.
+4. Oui. $P(1) = 0$ équivaut à : $(X - 1)$ divise $P$. Donc $P = (X - 1)(aX + b) = a\,X(X - 1) + b\,(X - 1)$. Une base est $\big(X - 1,\ X(X - 1)\big)$, et la dimension est $2$.
+5. Oui : $x = -y$ et $z = y$, donc $(x, y, z) = y\,(-1, 1, 1)$. C'est une droite, de dimension $1$.
+
+</DsSolution>
+
+## Exercice 2 — Base et coordonnées
 
 Soit $u = (1, 1, 0)$, $v = (0, 1, 1)$ et $w = (1, 0, 1)$ dans $\mathbb{R}^3$.
 1. Montrer que $(u, v, w)$ est une base de $\mathbb{R}^3$.
@@ -11,7 +30,23 @@ Soit $u = (1, 1, 0)$, $v = (0, 1, 1)$ et $w = (1, 0, 1)$ dans $\mathbb{R}^3$.
 
 </DsSolution>
 
-## Exercice 2 — Sous-espaces supplémentaires
+## Exercice 3 — Libre ou liée ?
+
+1. La famille $\big((1, 2, 3), (4, 5, 6), (7, 8, 9)\big)$ est-elle libre dans $\mathbb{R}^3$ ? Si elle est liée, donner une relation entre les vecteurs et la dimension de l'espace engendré.
+2. Pour quelles valeurs du réel $m$ la famille $\big((1, 1, m), (1, m, 1), (m, 1, 1)\big)$ est-elle une base de $\mathbb{R}^3$ ? Donner le rang dans les autres cas.
+3. Les fonctions $x \mapsto 1$, $x \mapsto \cos^2 x$ et $x \mapsto \cos(2x)$ forment-elles une famille libre ?
+4. Montrer que les fonctions $x \mapsto 1$, $x \mapsto \mathrm{e}^x$ et $x \mapsto \mathrm{e}^{2x}$ forment une famille libre.
+
+<DsSolution title="Corrigé">
+
+1. On cherche une relation : $u_1 - 2u_2 + u_3 = (1 - 8 + 7,\ 2 - 10 + 8,\ 3 - 12 + 9) = (0, 0, 0)$. La famille est liée. $u_1$ et $u_2$ ne sont pas colinéaires : l'espace engendré est de dimension $2$.
+2. On échelonne la matrice des lignes $(1, 1, m)$, $(1, m, 1)$ et $(m, 1, 1)$. $L_2 - L_1 = (0, m - 1, 1 - m)$ et $L_3 - mL_1 = (0, 1 - m, 1 - m^2)$. En ajoutant ces deux lignes : $(0, 0, 2 - m - m^2) = (0, 0, (1 - m)(m + 2))$. Si $m \neq 1$ et $m \neq -2$, il y a trois pivots : c'est une base. Si $m = 1$, le rang est $1$. Si $m = -2$, le rang est $2$.
+3. Non : $\cos(2x) = 2\cos^2 x - 1$ est une relation entre les trois fonctions.
+4. Supposons $a + b\,\mathrm{e}^x + c\,\mathrm{e}^{2x} = 0$ pour tout réel $x$. Quand $x \to -\infty$, on trouve $a = 0$. On divise alors par $\mathrm{e}^x$ : $b + c\,\mathrm{e}^x = 0$. Quand $x \to -\infty$, $b = 0$. Il reste $c = 0$ : la famille est libre.
+
+</DsSolution>
+
+## Exercice 4 — Sous-espaces supplémentaires
 
 Soit $F = \{(x, y, z) \in \mathbb{R}^3,\ x + y + z = 0\}$ et $G = \mathrm{Vect}\big((1, 1, 1)\big)$.
 1. Donner une base de $F$.
@@ -26,7 +61,7 @@ Soit $F = \{(x, y, z) \in \mathbb{R}^3,\ x + y + z = 0\}$ et $G = \mathrm{Vect}\
 
 </DsSolution>
 
-## Exercice 3 — Noyau et image
+## Exercice 5 — Noyau et image
 
 Soit $f : \mathbb{R}^3 \to \mathbb{R}^3$ de matrice $A = \begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$ dans la base canonique.
 1. Déterminer le noyau de $f$.
@@ -39,7 +74,7 @@ Soit $f : \mathbb{R}^3 \to \mathbb{R}^3$ de matrice $A = \begin{pmatrix} 1 & 1 &
 
 </DsSolution>
 
-## Exercice 4 — Polynômes
+## Exercice 6 — Polynômes
 
 Dans $\mathbb{R}_2[X]$, soit $\varphi(P) = P - (X+1)P'$.
 1. Montrer que $\varphi$ est un endomorphisme de $\mathbb{R}_2[X]$.
@@ -51,5 +86,47 @@ Dans $\mathbb{R}_2[X]$, soit $\varphi(P) = P - (X+1)P'$.
 1. La dérivation et la multiplication par $X+1$ sont linéaires, donc $\varphi$ aussi. Si $\deg P \le 2$, alors $\deg\big((X+1)P'\big) \le 2$, donc $\varphi(P) \in \mathbb{R}_2[X]$.
 2. $\varphi(1) = 1$, $\varphi(X) = X - (X+1) = -1$, $\varphi(X^2) = X^2 - 2X(X+1) = -X^2 - 2X$. Matrice : $\begin{pmatrix} 1 & -1 & 0 \\ 0 & 0 & -2 \\ 0 & 0 & -1 \end{pmatrix}$.
 3. Pour $P = a + bX + cX^2$ : $a - b = 0$ et $c = 0$. $\ker\varphi = \mathrm{Vect}(1 + X)$.
+
+</DsSolution>
+
+## Exercice 7 — Reconnaître un projecteur (niveau DS)
+
+Soit $f$ l'endomorphisme de $\mathbb{R}^3$ de matrice $A = \begin{pmatrix} 2 & -2 & -4 \\ -1 & 3 & 4 \\ 1 & -2 & -3 \end{pmatrix}$ dans la base canonique.
+1. Calculer $A^2$. Que peut-on en déduire sur $f$ ?
+2. Déterminer une base de $\text{Ker}(f)$.
+3. Montrer que $\text{Im}(f)$ est le plan d'équation $x - 2y - 4z = 0$. On pourra chercher les vecteurs tels que $f(v) = v$.
+4. Donner une base $\mathcal{B}'$ de $\mathbb{R}^3$ dans laquelle la matrice de $f$ est diagonale. Écrire cette matrice. Vérifier avec la trace.
+5. Décomposer $w = (3, 0, 1)$ comme somme d'un vecteur de $\text{Im}(f)$ et d'un vecteur de $\text{Ker}(f)$.
+6. On pose $S = 2A - I$. Calculer $S^2$ sans calcul matriciel. Quelle est la transformation associée ?
+
+<DsSolution title="Corrigé">
+
+1. On trouve $A^2 = A$ : $f$ est un projecteur, sur $\text{Im}(f)$ parallèlement à $\text{Ker}(f)$.
+2. La première équation divisée par $2$ donne $x = y + 2z$. Dans la troisième : $y + 2z - 2y - 3z = 0$, donc $y = -z$, puis $x = z$. $\text{Ker}(f) = \text{Vect}\big((1, -1, 1)\big)$.
+3. Pour un projecteur, $\text{Im}(f)$ est l'ensemble des vecteurs tels que $f(v) = v$. $(A - I)v = 0$ donne trois fois la même équation, au signe près : $x - 2y - 4z = 0$. C'est un plan, de dimension $2$. Cela respecte le théorème du rang : $2 + 1 = 3$.
+4. $\mathcal{B}' = \big((2, 1, 0), (4, 0, 1), (1, -1, 1)\big)$ : les deux premiers vecteurs sont une base du plan, le troisième engendre le noyau. La matrice est $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$. Sa trace vaut $2$, comme celle de $A$ : $2 + 3 - 3 = 2$.
+5. $f(w) = (6 - 4,\ -3 + 4,\ 3 - 3) = (2, 1, 0)$, qui est bien dans le plan. Le reste est $w - f(w) = (1, -1, 1)$, qui est dans le noyau.
+6. $S^2 = 4A^2 - 4A + I = 4A - 4A + I = I$. C'est la **symétrie** par rapport au plan $\text{Im}(f)$, parallèlement à la droite $\text{Ker}(f)$.
+
+</DsSolution>
+
+## Exercice 8 — Une équation sur les matrices (niveau DS)
+
+On travaille dans $E = \mathcal{M}_2(\mathbb{R})$. On note $\mathcal{S}$ l'ensemble des matrices symétriques ($M^\top = M$) et $\mathcal{A}$ celui des matrices antisymétriques ($M^\top = -M$).
+1. Montrer que $\mathcal{S}$ et $\mathcal{A}$ sont deux sous-espaces vectoriels de $E$. Donner une base et la dimension de chacun.
+2. Montrer que $E = \mathcal{S} \oplus \mathcal{A}$. Décomposer $M = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$.
+3. On pose $f(M) = M + 2M^\top$. Montrer que $f$ est un endomorphisme de $E$.
+4. Que vaut $f(M)$ si $M \in \mathcal{S}$ ? Et si $M \in \mathcal{A}$ ? En déduire une base de $E$ dans laquelle la matrice de $f$ est diagonale.
+5. En déduire que $f$ est bijectif.
+6. Résoudre l'équation $M + 2M^\top = \begin{pmatrix} 3 & 1 \\ 5 & 9 \end{pmatrix}$.
+
+<DsSolution title="Corrigé">
+
+1. Si $M$ et $N$ sont symétriques, $(\lambda M + \mu N)^\top = \lambda M + \mu N$, et la matrice nulle est symétrique : $\mathcal{S}$ est un sous-espace. De même pour $\mathcal{A}$. $\begin{pmatrix} a & b \\ b & d \end{pmatrix}$ montre que $\mathcal{S}$ a pour base $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ : dimension $3$. $\mathcal{A}$ est engendré par $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ : dimension $1$.
+2. Une matrice à la fois symétrique et antisymétrique vérifie $M = -M$, donc $M = 0$. De plus, $3 + 1 = 4 = \dim E$. On décompose avec $M = \dfrac{M + M^\top}{2} + \dfrac{M - M^\top}{2} = \begin{pmatrix} 1 & 1 \\ 1 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$.
+3. $f(M)$ est dans $E$, et $f(\lambda M + \mu N) = \lambda f(M) + \mu f(N)$, car la transposition est linéaire.
+4. Si $M$ est symétrique, $f(M) = 3M$. Si $M$ est antisymétrique, $f(M) = M - 2M = -M$. En réunissant les bases de la question 1, on obtient une base de $E$ où la matrice de $f$ est diagonale, de coefficients $3$, $3$, $3$ et $-1$.
+5. Les quatre coefficients diagonaux sont non nuls : le noyau est réduit à $\{0\}$. En dimension finie, un endomorphisme injectif est bijectif.
+6. On décompose $B = \begin{pmatrix} 3 & 1 \\ 5 & 9 \end{pmatrix} = \begin{pmatrix} 3 & 3 \\ 3 & 9 \end{pmatrix} + \begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$. On divise la partie symétrique par $3$ et la partie antisymétrique par $-1$ : $M = \begin{pmatrix} 1 & 1 \\ 1 & 3 \end{pmatrix} + \begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ -1 & 3 \end{pmatrix}$.
 
 </DsSolution>

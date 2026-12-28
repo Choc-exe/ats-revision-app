@@ -1,4 +1,23 @@
-## Exercice 1 — Suite $u_{n+1} = au_n + b$ (méthode guidée)
+## Exercice 1 — Limites directes
+
+Calculer la limite de chaque suite, en citant le théorème ou l'outil utilisé.
+1. $\dfrac{5n^2 - n}{2n^2 + 3}$
+2. $\dfrac{(-1)^n + \cos n}{n}$
+3. $\dfrac{(\ln n)^3}{\sqrt{n}}$
+4. $n - \sqrt{n}$
+5. $\dfrac{n + 2^n}{n!}$
+
+<DsSolution title="Corrigé">
+
+1. On met $n^2$ en facteur : $\dfrac{5 - \frac{1}{n}}{2 + \frac{3}{n^2}} \to \dfrac{5}{2}$.
+2. Le numérateur est compris entre $-2$ et $2$, donc $-\frac{2}{n} \le u_n \le \frac{2}{n}$. D'après le théorème des gendarmes, $u_n \to 0$.
+3. Croissances comparées : $(\ln n)^3$ est négligeable devant $\sqrt{n} = n^{\frac{1}{2}}$. La limite est $0$.
+4. C'est une forme $\infty - \infty$. On écrit $n - \sqrt{n} = n\left(1 - \frac{1}{\sqrt{n}}\right)$ : la limite est $+\infty$.
+5. $\frac{n}{n!} = \frac{1}{(n - 1)!} \to 0$ et $\frac{2^n}{n!} \to 0$ (croissances comparées). La limite est $0$.
+
+</DsSolution>
+
+## Exercice 2 — Suite $u_{n+1} = au_n + b$ (méthode guidée)
 
 Soit $u_0 = 10$ et $u_{n+1} = \frac{1}{2}u_n + 3$.
 1. Trouver le réel $\alpha$ tel que $\alpha = \frac{1}{2}\alpha + 3$.
@@ -15,7 +34,7 @@ Soit $u_0 = 10$ et $u_{n+1} = \frac{1}{2}u_n + 3$.
 
 </DsSolution>
 
-## Exercice 2 — Limites
+## Exercice 3 — Limites
 
 Calculer les limites :
 1. $\dfrac{2^n + 3^n}{3^{n+1} + 1}$
@@ -32,7 +51,7 @@ Calculer les limites :
 
 </DsSolution>
 
-## Exercice 3 — Suite récurrente
+## Exercice 4 — Suite récurrente
 
 Soit $f(x) = \sqrt{1 + x}$, $u_0 = 0$ et $u_{n+1} = f(u_n)$.
 1. Montrer que $f$ a un seul point fixe positif $\varphi$ et le calculer.
@@ -47,7 +66,7 @@ Soit $f(x) = \sqrt{1 + x}$, $u_0 = 0$ et $u_{n+1} = f(u_n)$.
 
 </DsSolution>
 
-## Exercice 4 — Continuité et équation
+## Exercice 5 — Continuité et équation
 
 1. Montrer que l'équation $\cos x = x$ a une seule solution dans $\left[0, \frac{\pi}{2}\right]$.
 2. Combien d'étapes de dichotomie faut-il pour la connaître à $10^{-3}$ près, en partant de $[0, 1]$ ?
@@ -56,5 +75,75 @@ Soit $f(x) = \sqrt{1 + x}$, $u_0 = 0$ et $u_{n+1} = f(u_n)$.
 
 1. $g(x) = x - \cos x$ est continue, et $g'(x) = 1 + \sin x > 0$ sur cet intervalle : $g$ est strictement croissante. $g(0) = -1 < 0$ et $g\left(\frac{\pi}{2}\right) = \frac{\pi}{2} > 0$. D'après le théorème de la bijection, il y a une solution et une seule.
 2. Après $n$ étapes, l'intervalle mesure $\frac{1}{2^n}$. Il faut $2^n \ge 1000$, donc $n = 10$, car $2^{10} = 1024$.
+
+</DsSolution>
+
+## Exercice 6 — Deux moyennes qui se rejoignent
+
+On pose $a_0 = 2$, $b_0 = 1$ et, pour tout $n \in \mathbb{N}$, $a_{n+1} = \dfrac{a_n + b_n}{2}$ et $b_{n+1} = \sqrt{a_n b_n}$.
+1. Montrer que $a_{n+1} - b_{n+1} = \dfrac{\left(\sqrt{a_n} - \sqrt{b_n}\right)^2}{2}$. En déduire que $b_n \le a_n$ pour tout $n$.
+2. Montrer que $(a_n)$ est décroissante et que $(b_n)$ est croissante.
+3. Montrer que $a_{n+1} - b_{n+1} \le \dfrac{a_n - b_n}{2}$. En déduire que les deux suites convergent vers la même limite.
+4. Combien d'étapes suffisent, d'après cette inégalité, pour que $a_n - b_n \le 10^{-3}$ ? Calculer $a_2$ et $b_2$, sachant que $\sqrt{2} \approx 1{,}41421$ et $\sqrt{2{,}12132} \approx 1{,}45648$. Que constate-t-on ?
+
+<DsSolution title="Corrigé">
+
+1. $a_{n+1} - b_{n+1} = \dfrac{a_n - 2\sqrt{a_n}\sqrt{b_n} + b_n}{2} = \dfrac{\left(\sqrt{a_n} - \sqrt{b_n}\right)^2}{2} \ge 0$. Tous les termes sont strictement positifs, par récurrence. Donc $b_n \le a_n$ pour tout $n \ge 1$, et aussi pour $n = 0$.
+2. $a_{n+1} - a_n = \dfrac{b_n - a_n}{2} \le 0$. Et $\dfrac{b_{n+1}}{b_n} = \sqrt{\dfrac{a_n}{b_n}} \ge 1$.
+3. $b_{n+1} \ge b_n$, donc $a_{n+1} - b_{n+1} \le a_{n+1} - b_n = \dfrac{a_n - b_n}{2}$. Par récurrence, $0 \le a_n - b_n \le \dfrac{1}{2^n}$, qui tend vers $0$. Les suites sont **adjacentes** : elles convergent vers la même limite.
+4. Il suffit que $2^n \ge 1000$, donc $n = 10$. En réalité, $a_1 = 1{,}5$ et $b_1 \approx 1{,}41421$, puis $a_2 \approx 1{,}45711$ et $b_2 \approx 1{,}45648$ : l'écart est déjà plus petit que $10^{-3}$. La majoration est vraie, mais très large.
+
+</DsSolution>
+
+## Exercice 7 — Une suite en spirale (niveau DS)
+
+On pose $u_0 = 1$ et $u_{n+1} = \dfrac{1}{1 + u_n}$.
+1. Calculer $u_1$, $u_2$, $u_3$ et $u_4$ sous forme de fractions. La suite semble-t-elle monotone ?
+2. Montrer que $u_n \in \left[\frac{1}{2}, 1\right]$ pour tout $n$.
+3. Montrer que $f(x) = \dfrac{1}{1 + x}$ a un seul point fixe $\ell$ positif et le calculer.
+4. Montrer que $u_{n+1} - \ell = -\dfrac{u_n - \ell}{(1 + u_n)(1 + \ell)}$. Qu'en déduit-on sur la position des termes par rapport à $\ell$ ?
+5. Montrer que $|u_{n+1} - \ell| \le \dfrac{4}{9}\,|u_n - \ell|$, puis que la suite converge vers $\ell$.
+6. À partir de quel rang cette inégalité garantit-elle que $u_n$ est une valeur approchée de $\ell$ à $10^{-3}$ près ? On donne $\ell \approx 0{,}618$, $\ln 400 \approx 5{,}99$ et $\ln\frac{9}{4} \approx 0{,}81$.
+
+<DsSolution title="Corrigé">
+
+1. $u_1 = \frac{1}{2}$, $u_2 = \frac{2}{3}$, $u_3 = \frac{3}{5}$, $u_4 = \frac{5}{8}$. La suite n'est pas monotone : elle baisse, monte, baisse, monte.
+2. Par récurrence. $u_0 = 1$ convient. Si $\frac{1}{2} \le u_n \le 1$, alors $\frac{3}{2} \le 1 + u_n \le 2$, donc $\frac{1}{2} \le u_{n+1} \le \frac{2}{3} \le 1$.
+3. $x = \frac{1}{1 + x}$ équivaut, pour $x > 0$, à $x^2 + x - 1 = 0$. La seule solution positive est $\ell = \dfrac{\sqrt{5} - 1}{2} \approx 0{,}618$.
+4. $u_{n+1} - \ell = \dfrac{1}{1 + u_n} - \dfrac{1}{1 + \ell} = \dfrac{\ell - u_n}{(1 + u_n)(1 + \ell)}$. Le dénominateur est positif, donc le signe change à chaque étape : les termes sont alternativement au-dessus et au-dessous de $\ell$.
+5. $1 + u_n \ge \frac{3}{2}$. Comme $\ell \ge \frac{1}{2}$, on a aussi $1 + \ell \ge \frac{3}{2}$. Le produit est au moins $\frac{9}{4}$, d'où l'inégalité. Par récurrence, $|u_n - \ell| \le \left(\frac{4}{9}\right)^n|u_0 - \ell|$, qui tend vers $0$.
+6. $|u_0 - \ell| \approx 0{,}382 \le 0{,}4$. Il suffit que $0{,}4 \times \left(\frac{4}{9}\right)^n \le 10^{-3}$, donc que $\left(\frac{9}{4}\right)^n \ge 400$ : $n \ge \dfrac{5{,}99}{0{,}81} \approx 7{,}4$, donc $n = 8$.
+
+</DsSolution>
+
+## Exercice 8 — Une équation pour chaque entier (niveau DS)
+
+Pour $n \ge 1$, on pose $f_n(x) = x^n + x - 1$ sur $[0, 1]$.
+1. Montrer que l'équation $f_n(x) = 0$ a une seule solution dans $[0, 1]$. On la note $x_n$. Calculer $x_1$ et $x_2$.
+2. Montrer que $f_{n+1}(x_n) = x_n^n\,(x_n - 1)$. En déduire que la suite $(x_n)$ est croissante.
+3. Montrer que $(x_n)$ converge vers un réel $\ell \in \left[\frac{1}{2}, 1\right]$.
+4. On suppose que $\ell < 1$. Montrer que $x_n^n$ tend vers $0$ et trouver une contradiction. Conclure.
+5. Écrire une fonction Python `solution(n, eps)` qui renvoie une valeur approchée de $x_n$ à `eps` près, par dichotomie.
+
+<DsSolution title="Corrigé">
+
+1. $f_n$ est continue et strictement croissante sur $[0, 1]$, comme somme de deux fonctions strictement croissantes. $f_n(0) = -1$ et $f_n(1) = 1$ : d'après le théorème de la bijection, il y a une seule solution. $x_1 = \frac{1}{2}$, et $x_2 = \frac{\sqrt{5} - 1}{2} \approx 0{,}618$.
+2. $f_n(x_n) = 0$ donne $x_n - 1 = -x_n^n$. Donc $f_{n+1}(x_n) = x_n^{n+1} + x_n - 1 = x_n^{n+1} - x_n^n = x_n^n(x_n - 1)$. Or $0 < x_n < 1$, donc $f_{n+1}(x_n) < 0 = f_{n+1}(x_{n+1})$. Comme $f_{n+1}$ est strictement croissante, $x_n < x_{n+1}$.
+3. La suite est croissante et majorée par $1$, donc elle converge. Tous ses termes sont dans $\left[\frac{1}{2}, 1\right]$, donc sa limite aussi.
+4. La suite est croissante, donc $x_n \le \ell$ et $0 \le x_n^n \le \ell^n$. Si $\ell < 1$, alors $\ell^n \to 0$, donc $x_n^n \to 0$. Mais $x_n = 1 - x_n^n$ tend alors vers $1$, ce qui contredit $\ell < 1$. Donc $\ell = 1$.
+5. On garde un intervalle $[a, b]$ tel que $f_n(a) \le 0 \le f_n(b)$.
+
+```python
+def solution(n, eps):
+    a = 0
+    b = 1
+    while b - a > eps:
+        m = (a + b) / 2
+        if m ** n + m - 1 <= 0:
+            a = m
+        else:
+            b = m
+    return (a + b) / 2
+```
 
 </DsSolution>

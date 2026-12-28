@@ -1,4 +1,20 @@
-## Exercice 1 — Forme algébrique et forme exponentielle
+## Exercice 1 — Calculs directs
+
+1. Écrire sous forme algébrique $(2 + 3i)(1 - i)$, puis $\dfrac{4 + 2i}{1 + i}$.
+2. Calculer le module de $(3 - 4i)^2$ sans développer.
+3. Résoudre dans $\mathbb{C}$ l'équation $z + 2\bar{z} = 6 + i$.
+4. Écrire $-5$, $2i$ et $-1 - i$ sous forme exponentielle.
+
+<DsSolution title="Corrigé">
+
+1. $(2 + 3i)(1 - i) = 2 - 2i + 3i + 3 = 5 + i$. Pour le quotient, on multiplie en haut et en bas par le conjugué $1 - i$ : $\dfrac{(4 + 2i)(1 - i)}{2} = \dfrac{6 - 2i}{2} = 3 - i$.
+2. $|z^2| = |z|^2 = 3^2 + 4^2 = 25$.
+3. On pose $z = x + iy$ : $3x - iy = 6 + i$. On identifie : $x = 2$ et $y = -1$, donc $z = 2 - i$.
+4. $-5 = 5\,\mathrm{e}^{i\pi}$, $2i = 2\,\mathrm{e}^{i\frac{\pi}{2}}$ et $-1 - i = \sqrt{2}\,\mathrm{e}^{-\frac{3i\pi}{4}}$.
+
+</DsSolution>
+
+## Exercice 2 — Forme algébrique et forme exponentielle
 
 Soit $z_1 = 1 + i\sqrt{3}$ et $z_2 = 1 - i$.
 1. Écrire $z_1$ et $z_2$ sous forme exponentielle.
@@ -15,7 +31,22 @@ Soit $z_1 = 1 + i\sqrt{3}$ et $z_2 = 1 - i$.
 
 </DsSolution>
 
-## Exercice 2 — Linéarisation
+## Exercice 3 — Équations dans C
+
+Résoudre dans $\mathbb{C}$ :
+1. $z^2 - 2z + 5 = 0$ ;
+2. $z^4 + 3z^2 - 4 = 0$ ;
+3. $z^2 - (3 + 4i)z - 1 + 5i = 0$.
+
+<DsSolution title="Corrigé">
+
+1. $\Delta = 4 - 20 = -16 = (4i)^2$ : $z = \dfrac{2 \pm 4i}{2} = 1 \pm 2i$.
+2. On pose $Z = z^2$ : $Z^2 + 3Z - 4 = 0$ donne $Z = 1$ ou $Z = -4$. Donc $z \in \{1, -1, 2i, -2i\}$.
+3. $\Delta = (3 + 4i)^2 - 4(-1 + 5i) = -7 + 24i + 4 - 20i = -3 + 4i$. On cherche $\delta = a + ib$ tel que $\delta^2 = -3 + 4i$ : $a^2 - b^2 = -3$, $2ab = 4$ et $a^2 + b^2 = 5$. Donc $\delta = 1 + 2i$ convient. Les solutions sont $\dfrac{3 + 4i + 1 + 2i}{2} = 2 + 3i$ et $\dfrac{3 + 4i - 1 - 2i}{2} = 1 + i$. Vérification : leur somme est $3 + 4i$ et leur produit $-1 + 5i$.
+
+</DsSolution>
+
+## Exercice 4 — Linéarisation
 
 1. Linéariser $\sin^4 x$.
 2. En déduire $\displaystyle\int_0^{\pi} \sin^4 x\,\mathrm{d}x$.
@@ -28,7 +59,23 @@ Soit $z_1 = 1 + i\sqrt{3}$ et $z_2 = 1 - i$.
 
 </DsSolution>
 
-## Exercice 3 — Somme trigonométrique
+## Exercice 5 — Racines n-ièmes et géométrie
+
+1. Résoudre $z^3 = 8i$. Donner les solutions sous forme algébrique.
+2. Montrer que les points images forment un triangle équilatéral.
+
+<DsSolution title="Corrigé">
+
+1. $8i = 8e^{i\pi/2}$. Donc $z_k = 2e^{i\left(\frac{\pi}{6} + \frac{2k\pi}{3}\right)}$, $k \in \{0, 1, 2\}$ :
+   * $z_0 = 2e^{i\pi/6} = \sqrt{3} + i$ ;
+   * $z_1 = 2e^{5i\pi/6} = -\sqrt{3} + i$ ;
+   * $z_2 = 2e^{3i\pi/2} = -2i$.
+
+2. On passe d'un point au suivant en multipliant par $e^{2i\pi/3}$, donc par la rotation de centre $O$ et d'angle $\frac{2\pi}{3}$. Les trois côtés ont la même longueur : le triangle est équilatéral.
+
+</DsSolution>
+
+## Exercice 6 — Somme trigonométrique
 
 Pour $x \in ]0, 2\pi[$, calculer $S = \displaystyle\sum_{k=0}^{n} \cos(kx)$.
 
@@ -42,18 +89,42 @@ Donc $S = \cos\left(\dfrac{nx}{2}\right)\dfrac{\sin\frac{(n+1)x}{2}}{\sin\frac{x
 
 </DsSolution>
 
-## Exercice 4 — Racines n-ièmes et géométrie
+## Exercice 7 — Une transformation du plan (niveau DS)
 
-1. Résoudre $z^3 = 8i$. Donner les solutions sous forme algébrique.
-2. Montrer que les points images forment un triangle équilatéral.
+À tout complexe $z \neq -i$, on associe $z' = \dfrac{z - i}{z + i}$. On note $M$ le point d'affixe $z$, $A$ celui d'affixe $i$ et $B$ celui d'affixe $-i$.
+1. Calculer $z'$ pour $z = 1$, puis pour $z = 2i$.
+2. On pose $z = x + iy$. Montrer que $z' = \dfrac{x^2 + y^2 - 1 - 2ix}{x^2 + (y + 1)^2}$.
+3. Déterminer l'ensemble des points $M$ tels que $z'$ soit imaginaire pur, puis tels que $z'$ soit réel.
+4. Interpréter $|z'|$ comme un quotient de deux distances. En déduire, sans calcul, l'ensemble des points $M$ tels que $|z'| = 1$.
+5. Montrer que $|z'| < 1$ si et seulement si $M$ est au-dessus de l'axe des abscisses.
+6. Exprimer $z$ en fonction de $z'$. Quelle valeur $z'$ ne prend-il jamais ?
 
 <DsSolution title="Corrigé">
 
-1. $8i = 8e^{i\pi/2}$. Donc $z_k = 2e^{i\left(\frac{\pi}{6} + \frac{2k\pi}{3}\right)}$, $k \in \{0, 1, 2\}$ :
-   * $z_0 = 2e^{i\pi/6} = \sqrt{3} + i$ ;
-   * $z_1 = 2e^{5i\pi/6} = -\sqrt{3} + i$ ;
-   * $z_2 = 2e^{3i\pi/2} = -2i$.
+1. Pour $z = 1$ : $\dfrac{1 - i}{1 + i} = \dfrac{(1 - i)^2}{2} = -i$. Pour $z = 2i$ : $\dfrac{i}{3i} = \dfrac{1}{3}$.
+2. $z' = \dfrac{\big(x + i(y - 1)\big)\big(x - i(y + 1)\big)}{x^2 + (y + 1)^2}$. Le numérateur vaut $x^2 - ix(y + 1) + ix(y - 1) + (y - 1)(y + 1) = x^2 + y^2 - 1 - 2ix$.
+3. $z'$ est imaginaire pur si $x^2 + y^2 = 1$ : c'est le cercle de centre $O$ et de rayon $1$, privé de $B$. $z'$ est réel si $x = 0$ : c'est l'axe des ordonnées, privé de $B$.
+4. $|z'| = \dfrac{|z - i|}{|z + i|} = \dfrac{AM}{BM}$. Il vaut $1$ si $AM = BM$ : $M$ est sur la médiatrice de $[AB]$, qui est l'axe des abscisses.
+5. $|z'| < 1$ équivaut à $AM^2 < BM^2$, soit $x^2 + (y - 1)^2 < x^2 + (y + 1)^2$, c'est-à-dire $-2y < 2y$, donc $y > 0$.
+6. $z'(z + i) = z - i$ donne $z\,(1 - z') = i\,(1 + z')$, donc $z = \dfrac{i\,(1 + z')}{1 - z'}$ si $z' \neq 1$. La valeur $1$ n'est jamais prise : $z - i = z + i$ est impossible.
 
-2. On passe d'un point au suivant en multipliant par $e^{2i\pi/3}$, donc par la rotation de centre $O$ et d'angle $\frac{2\pi}{3}$. Les trois côtés ont la même longueur : le triangle est équilatéral.
+</DsSolution>
+
+## Exercice 8 — Le cercle d'un filtre (niveau DS)
+
+La fonction de transfert d'un circuit s'écrit $H(x) = \dfrac{1}{1 + ix}$, où $x \ge 0$ est la fréquence divisée par une fréquence de référence. On note $M$ le point d'affixe $H(x)$.
+1. Écrire $H(x)$ sous forme algébrique.
+2. Montrer que $\left|H(x) - \dfrac{1}{2}\right| = \dfrac{1}{2}$. Sur quelle courbe se trouve $M$ ?
+3. Quels points de cette courbe sont atteints quand $x$ parcourt $[0, +\infty[$ ? Préciser les positions pour $x = 0$, $x = 1$ et $x \to +\infty$.
+4. On note $\varphi$ l'argument de $H(x)$ dans $\left]-\frac{\pi}{2}, 0\right]$. Montrer que $|H(x)| = \cos\varphi$. Retrouver ce résultat géométriquement, avec le point $A$ d'affixe $1$.
+5. Pour quelle valeur de $x$ le module vaut-il $\dfrac{1}{\sqrt{2}}$ ? Que vaut alors le déphasage ?
+
+<DsSolution title="Corrigé">
+
+1. $H(x) = \dfrac{1 - ix}{1 + x^2} = \dfrac{1}{1 + x^2} - i\,\dfrac{x}{1 + x^2}$.
+2. $H(x) - \dfrac{1}{2} = \dfrac{2 - (1 + ix)}{2(1 + ix)} = \dfrac{1 - ix}{2(1 + ix)}$. Or $|1 - ix| = |1 + ix|$, donc le module vaut $\frac{1}{2}$. $M$ est sur le cercle de centre $\left(\frac{1}{2}, 0\right)$ et de rayon $\frac{1}{2}$.
+3. La partie imaginaire est négative ou nulle : $M$ est sur le demi-cercle inférieur. En $x = 0$, $M$ est en $(1, 0)$. En $x = 1$, en $\left(\frac{1}{2}, -\frac{1}{2}\right)$, le point le plus bas. Quand $x \to +\infty$, $M$ tend vers $O$, sans l'atteindre. La partie réelle $\frac{1}{1 + x^2}$ décroît de $1$ à $0$ sans saut : tous les points du demi-cercle inférieur sont atteints, sauf $O$.
+4. $\varphi = -\arg(1 + ix)$, donc $\tan\varphi = -x$ et $\cos\varphi = \dfrac{1}{\sqrt{1 + \tan^2\varphi}} = \dfrac{1}{\sqrt{1 + x^2}} = |H(x)|$. Géométriquement, $[OA]$ est un diamètre du cercle. Si $M \neq A$, le triangle $OMA$ est donc rectangle en $M$, et $OM = OA\cos\varphi = \cos\varphi$. Si $M = A$, $\varphi = 0$ et l'égalité est encore vraie.
+5. $1 + x^2 = 2$ donne $x = 1$. Alors $\varphi = -\frac{\pi}{4}$ : c'est la fréquence de coupure à $-3\ \text{dB}$.
 
 </DsSolution>

@@ -1,4 +1,20 @@
-## Exercice 1 — Récurrence
+## Exercice 1 — Quantificateurs, négation, contraposée
+
+1. Écrire avec des quantificateurs : « la fonction $f$ est majorée sur $\mathbb{R}$ ». Écrire ensuite sa négation.
+2. Écrire avec des quantificateurs : « la suite $(u_n)$ est croissante ». Écrire ensuite sa négation. Une suite qui n'est pas croissante est-elle décroissante ?
+3. Dire si chaque proposition est vraie ou fausse : a) $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ x + y = 0$ ; b) $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ x + y = 0$.
+4. Écrire la contraposée de « si $x + y > 2$, alors $x > 1$ ou $y > 1$ », puis la démontrer.
+
+<DsSolution title="Corrigé">
+
+1. $\exists M \in \mathbb{R},\ \forall x \in \mathbb{R},\ f(x) \le M$. Négation : $\forall M \in \mathbb{R},\ \exists x \in \mathbb{R},\ f(x) > M$.
+2. $\forall n \in \mathbb{N},\ u_n \le u_{n+1}$. Négation : $\exists n \in \mathbb{N},\ u_n > u_{n+1}$. Non : il suffit d'une seule baisse pour ne pas être croissante. Par exemple, $(-1)^n$ n'est ni croissante ni décroissante.
+3. a) Vraie : on prend $y = -x$, qui dépend de $x$. b) Fausse : le même $y$ devrait convenir pour tous les $x$, or $x = 0$ donne $y = 0$ et $x = 1$ donne $y = -1$.
+4. Contraposée : « si $x \le 1$ et $y \le 1$, alors $x + y \le 2$ ». On additionne les deux inégalités : c'est vrai. L'implication de départ est donc vraie aussi.
+
+</DsSolution>
+
+## Exercice 2 — Récurrence
 
 Montrer que pour tout $n \ge 1$ : $\displaystyle\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$.
 
@@ -16,7 +32,7 @@ Or $2n^2 + 7n + 6 = (n+2)(2n+3)$. On obtient $\frac{(n+1)(n+2)(2n+3)}{6}$ : la f
 
 </DsSolution>
 
-## Exercice 2 — Inéquations
+## Exercice 3 — Inéquations
 
 Résoudre dans $\mathbb{R}$ :
 1. $|x + 2| > 3$
@@ -37,7 +53,7 @@ Résoudre dans $\mathbb{R}$ :
 
 </DsSolution>
 
-## Exercice 3 — Sommes
+## Exercice 4 — Sommes
 
 Calculer, en fonction de $n \in \mathbb{N}^*$ :
 1. $\displaystyle\sum_{k=1}^{n} (4k - 1)$
@@ -54,7 +70,7 @@ Calculer, en fonction de $n \in \mathbb{N}^*$ :
 
 </DsSolution>
 
-## Exercice 4 — Équation trigonométrique
+## Exercice 5 — Équation trigonométrique
 
 Résoudre dans $\mathbb{R}$ l'équation $\cos(2x) + \cos(x) = 0$, puis donner les solutions dans $[0, 2\pi[$.
 
@@ -67,5 +83,67 @@ Résoudre dans $\mathbb{R}$ l'équation $\cos(2x) + \cos(x) = 0$, puis donner le
 **Vérification.** Avec $c = \cos x$ : $2c^2 + c - 1 = 0$, donc $c = \frac{1}{2}$ ou $c = -1$.
 
 Dans $[0, 2\pi[$ : $x \in \left\{\frac{\pi}{3},\ \pi,\ \frac{5\pi}{3}\right\}$.
+
+</DsSolution>
+
+## Exercice 6 — Par l'absurde et par cas
+
+1. Montrer par l'absurde que $\dfrac{\ln 2}{\ln 3}$ est irrationnel.
+2. Montrer que $n^3 - n$ est divisible par $3$ pour tout entier $n$, en distinguant trois cas.
+3. Montrer que le reste de $n^2$ dans la division par $4$ est $0$ ou $1$.
+4. En déduire que l'équation $x^2 + y^2 = 2027$ n'a pas de solution avec $x$ et $y$ entiers.
+
+<DsSolution title="Corrigé">
+
+1. Ce nombre est strictement positif. S'il était rationnel, on aurait $\dfrac{\ln 2}{\ln 3} = \dfrac{p}{q}$ avec $p$ et $q$ entiers, $p \ge 1$ et $q \ge 1$. Alors $q\ln 2 = p\ln 3$, donc $2^q = 3^p$. Or $2^q$ est pair et $3^p$ est impair : c'est une contradiction.
+2. $n^3 - n = (n - 1)\,n\,(n + 1)$. Si $n = 3k$, le facteur $n$ est divisible par $3$. Si $n = 3k + 1$, c'est $n - 1$. Si $n = 3k + 2$, c'est $n + 1 = 3k + 3$. Le produit est toujours divisible par $3$.
+3. Si $n = 2k$, $n^2 = 4k^2$ : le reste est $0$. Si $n = 2k + 1$, $n^2 = 4(k^2 + k) + 1$ : le reste est $1$.
+4. D'après la question 3, le reste de $x^2 + y^2$ dans la division par $4$ est $0$, $1$ ou $2$. Or $2027 = 4 \times 506 + 3$ a pour reste $3$ : l'égalité est impossible.
+
+</DsSolution>
+
+## Exercice 7 — Une somme de sinus (niveau DS)
+
+Soit $x$ un réel qui n'est pas un multiple de $2\pi$, et $n \ge 1$. On pose $S_n(x) = \displaystyle\sum_{k=1}^{n} \sin(kx)$.
+1. Montrer que $2\sin a\sin b = \cos(a - b) - \cos(a + b)$ pour tous réels $a$ et $b$.
+2. En déduire que $2\sin\dfrac{x}{2}\,\sin(kx) = \cos\left(\left(k - \frac{1}{2}\right)x\right) - \cos\left(\left(k + \frac{1}{2}\right)x\right)$.
+3. Montrer que $S_n(x) = \dfrac{\cos\frac{x}{2} - \cos\left(\left(n + \frac{1}{2}\right)x\right)}{2\sin\frac{x}{2}}$.
+4. Montrer que $|S_n(x)| \le \dfrac{1}{\left|\sin\frac{x}{2}\right|}$. Pourquoi cette majoration est-elle remarquable quand $n$ est grand ?
+5. On suppose $n \ge 2$ et $x = \dfrac{\pi}{n}$. Montrer que $S_n(x) = \dfrac{1}{\tan\frac{\pi}{2n}}$. Vérifier pour $n = 2$.
+
+<DsSolution title="Corrigé">
+
+1. $\cos(a - b) = \cos a\cos b + \sin a\sin b$ et $\cos(a + b) = \cos a\cos b - \sin a\sin b$. La différence vaut $2\sin a\sin b$.
+2. On prend $a = kx$ et $b = \frac{x}{2}$.
+3. On additionne pour $k$ allant de $1$ à $n$. La somme de droite est télescopique : il reste le premier terme, $\cos\frac{x}{2}$, moins le dernier, $\cos\left(\left(n + \frac{1}{2}\right)x\right)$. $x$ n'est pas un multiple de $2\pi$, donc $\sin\frac{x}{2} \neq 0$ et on peut diviser.
+4. Le numérateur est la différence de deux nombres de $[-1, 1]$ : sa valeur absolue est au plus $2$. La majoration ne dépend pas de $n$ : même avec un million de termes, la somme reste bornée, car les termes se compensent.
+5. $\left(n + \frac{1}{2}\right)\dfrac{\pi}{n} = \pi + \dfrac{\pi}{2n}$ et $\cos\left(\pi + \frac{\pi}{2n}\right) = -\cos\frac{\pi}{2n}$. Donc $S_n = \dfrac{2\cos\frac{\pi}{2n}}{2\sin\frac{\pi}{2n}} = \dfrac{1}{\tan\frac{\pi}{2n}}$. Pour $n = 2$ : $\sin\frac{\pi}{2} + \sin\pi = 1$ et $\dfrac{1}{\tan\frac{\pi}{4}} = 1$.
+
+</DsSolution>
+
+## Exercice 8 — Encadrer une somme (niveau DS)
+
+Pour $n \ge 1$, on pose $S_n = \displaystyle\sum_{k=1}^{n} \frac{1}{\sqrt{k}}$.
+1. Montrer que, pour tout $k \ge 1$, $\sqrt{k + 1} - \sqrt{k} = \dfrac{1}{\sqrt{k + 1} + \sqrt{k}}$.
+2. En déduire que $2\left(\sqrt{k + 1} - \sqrt{k}\right) \le \dfrac{1}{\sqrt{k}} \le 2\left(\sqrt{k} - \sqrt{k - 1}\right)$ pour tout $k \ge 1$.
+3. En additionnant ces inégalités, montrer que $2\sqrt{n + 1} - 2 \le S_n \le 2\sqrt{n} - 1$. On traitera à part le terme $k = 1$ pour la majoration.
+4. Quelle est la partie entière de $S_{10\,000}$ ?
+5. Écrire une fonction Python `somme(n)` qui calcule $S_n$. Le module `math` est importé.
+
+<DsSolution title="Corrigé">
+
+1. On multiplie et on divise par la quantité conjuguée : $\dfrac{(k + 1) - k}{\sqrt{k + 1} + \sqrt{k}}$.
+2. $\sqrt{k + 1} \ge \sqrt{k}$, donc $\sqrt{k + 1} + \sqrt{k} \ge 2\sqrt{k}$ et $2\left(\sqrt{k + 1} - \sqrt{k}\right) \le \dfrac{2}{2\sqrt{k}} = \dfrac{1}{\sqrt{k}}$. De même, $2\left(\sqrt{k} - \sqrt{k - 1}\right) = \dfrac{2}{\sqrt{k} + \sqrt{k - 1}} \ge \dfrac{2}{2\sqrt{k}} = \dfrac{1}{\sqrt{k}}$.
+3. À gauche, la somme est télescopique : $S_n \ge 2\left(\sqrt{n + 1} - 1\right)$. À droite, on garde le terme $k = 1$, qui vaut $1$, et on majore les autres, de $k = 2$ à $n$ : $S_n \le 1 + 2\left(\sqrt{n} - 1\right) = 2\sqrt{n} - 1$.
+4. $2\sqrt{10\,001} - 2 > 2 \times 100 - 2 = 198$ et $2\sqrt{10\,000} - 1 = 199$. De plus, l'inégalité de droite est stricte dès que $n \ge 2$, car $\sqrt{k - 1} < \sqrt{k}$. Donc $198 < S_{10\,000} < 199$ : la partie entière est $198$.
+5. On additionne les termes un par un.
+
+```python
+def somme(n):
+    s = 0
+    for k in range(1, n + 1):
+        s = s + 1 / math.sqrt(k)
+    return s
+```
 
 </DsSolution>

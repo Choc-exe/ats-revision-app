@@ -1,4 +1,21 @@
-## Exercice 1 — Déterminants
+## Exercice 1 — Vérifier un vecteur propre
+
+On donne $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$.
+1. Montrer que $V = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ est un vecteur propre de $A$. Pour quelle valeur propre ?
+2. Sans calculer le polynôme caractéristique, trouver l'autre valeur propre avec la trace. Contrôler avec le déterminant.
+3. Donner un vecteur propre pour cette seconde valeur propre.
+4. Calculer $A^{10}V$ sans calculer $A^{10}$.
+
+<DsSolution title="Corrigé">
+
+1. $AV = \begin{pmatrix} 5 \\ 5 \end{pmatrix} = 5V$ : $V$ est un vecteur propre pour la valeur propre $5$.
+2. La trace vaut $4 + 3 = 7$ : c'est la somme des valeurs propres, donc l'autre vaut $2$. Le déterminant vaut $12 - 2 = 10 = 5 \times 2$.
+3. $(A - 2I)X = 0$ donne $2x + y = 0$ : par exemple $\begin{pmatrix} 1 \\ -2 \end{pmatrix}$.
+4. $A^{10}V = 5^{10}V$ : les deux coordonnées valent $5^{10} = 9\,765\,625$.
+
+</DsSolution>
+
+## Exercice 2 — Déterminants
 
 1. Calculer $D_1 = \begin{vmatrix} 1 & 2 & 3 \\ 2 & 3 & 1 \\ 3 & 1 & 2 \end{vmatrix}$.
 2. Factoriser $D_2 = \begin{vmatrix} a & 1 & 1 \\ 1 & a & 1 \\ 1 & 1 & a \end{vmatrix}$.
@@ -11,7 +28,7 @@
 
 </DsSolution>
 
-## Exercice 2 — Diagonalisation
+## Exercice 3 — Diagonalisation
 
 Soit $A = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}$.
 1. Diagonaliser $A$.
@@ -25,7 +42,26 @@ Soit $A = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}$.
 
 </DsSolution>
 
-## Exercice 3 — Suites couplées
+## Exercice 4 — Diagonalisable ou non ?
+
+Dire si la matrice est diagonalisable dans $\mathbb{R}$, en justifiant avec le moins de calculs possible.
+1. $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 2 & 1 \\ 0 & 0 & 3 \end{pmatrix}$
+2. $B = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$
+3. $C = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Et dans $\mathbb{C}$ ?
+4. $D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 0 & 3 \end{pmatrix}$
+5. $S = \begin{pmatrix} 1 & 7 & -2 \\ 7 & 0 & 5 \\ -2 & 5 & 4 \end{pmatrix}$
+
+<DsSolution title="Corrigé">
+
+1. Oui : $A$ est triangulaire, ses valeurs propres sont $1$, $2$ et $3$. Une matrice d'ordre $3$ qui a trois valeurs propres distinctes est diagonalisable.
+2. Non : la seule valeur propre est $2$. Si $B$ était diagonalisable, on aurait $B = P(2I)P^{-1} = 2I$, ce qui est faux.
+3. Non dans $\mathbb{R}$ : le polynôme caractéristique $\lambda^2 + 1$ n'a pas de racine réelle. C'est la rotation d'angle $\frac{\pi}{2}$ : aucune direction n'est conservée. Oui dans $\mathbb{C}$ : il y a deux valeurs propres distinctes, $i$ et $-i$.
+4. Non : $3$ est une valeur propre de multiplicité $2$, mais $(D - 3I)X = 0$ donne $x = 0$ et $z = 0$. Le sous-espace propre est de dimension $1$, plus petite que $2$.
+5. Oui : $S$ est symétrique réelle, c'est le théorème spectral.
+
+</DsSolution>
+
+## Exercice 5 — Suites couplées
 
 Deux réservoirs échangent de l'eau : $\begin{cases} x_{n+1} = 0{,}9\,x_n + 0{,}2\,y_n \\ y_{n+1} = 0{,}1\,x_n + 0{,}8\,y_n \end{cases}$ avec $x_0 = 300$ et $y_0 = 0$.
 1. Montrer que $1$ et $0{,}7$ sont valeurs propres de la matrice et donner des vecteurs propres.
@@ -39,7 +75,7 @@ Deux réservoirs échangent de l'eau : $\begin{cases} x_{n+1} = 0{,}9\,x_n + 0{,
 
 </DsSolution>
 
-## Exercice 4 — Matrice symétrique
+## Exercice 6 — Matrice symétrique
 
 Soit $S = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$.
 1. Sans calcul, dire pourquoi $S$ est diagonalisable.
@@ -51,5 +87,47 @@ Soit $S = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$.
 
 2. $S(1, 1, 1) = 4(1, 1, 1)$ : $4$ est valeur propre. $S - I$ est la matrice remplie de $1$, de rang $1$ : $1$ est valeur propre, avec un sous-espace propre de dimension $2$, d'équation $x + y + z = 0$. La trace vaut bien $4 + 1 + 1 = 6$.
    Base orthonormale : $\frac{1}{\sqrt{3}}(1, 1, 1)$, $\frac{1}{\sqrt{2}}(1, -1, 0)$, $\frac{1}{\sqrt{6}}(1, 1, -2)$.
+
+</DsSolution>
+
+## Exercice 7 — Un miroir en trois dimensions (niveau DS)
+
+On pose $S = \dfrac{1}{3}\begin{pmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{pmatrix}$.
+1. Montrer que $S$ est symétrique et orthogonale. En déduire $S^2$ sans calcul.
+2. En déduire que les seules valeurs propres possibles de $S$ sont $1$ et $-1$.
+3. Déterminer les deux sous-espaces propres. Montrer qu'ils sont orthogonaux.
+4. Écrire $S = PDP^\top$, avec $P$ orthogonale et $D$ diagonale. Donner le déterminant de $S$.
+5. Décrire géométriquement la transformation $X \mapsto SX$.
+6. Un rayon lumineux de direction $(1, 0, 0)$ se réfléchit sur un miroir plan parallèle au plan $x + y + z = 0$. Donner la direction du rayon réfléchi et vérifier que sa norme est conservée.
+
+<DsSolution title="Corrigé">
+
+1. $S^\top = S$. Les colonnes sont de norme $\frac{1}{3}\sqrt{1 + 4 + 4} = 1$, et deux colonnes différentes ont pour produit scalaire $\frac{1}{9}(-2 - 2 + 4) = 0$ : $S$ est orthogonale. Donc $S^{-1} = S^\top = S$, et $S^2 = I$.
+2. Si $SX = \lambda X$ avec $X \neq 0$, alors $X = S^2X = \lambda^2X$, donc $\lambda^2 = 1$.
+3. $SX = X$ donne trois fois l'équation $x + y + z = 0$ : le sous-espace propre de $1$ est ce plan. $SX = -X$ donne $x = y = z$ : c'est la droite engendrée par $(1, 1, 1)$, qui est justement normale au plan.
+4. On prend $\vec{v}_1 = \frac{1}{\sqrt{2}}(1, -1, 0)$ et $\vec{v}_2 = \frac{1}{\sqrt{6}}(1, 1, -2)$, base orthonormale du plan, puis $\vec{v}_3 = \frac{1}{\sqrt{3}}(1, 1, 1)$. $P$ a pour colonnes ces trois vecteurs et $D = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}$. $\det S = \det D = -1$.
+5. Les vecteurs du plan $x + y + z = 0$ ne changent pas, ceux qui lui sont orthogonaux changent de sens : c'est la **réflexion** par rapport à ce plan.
+6. $S\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} = \frac{1}{3}\begin{pmatrix} 1 \\ -2 \\ -2 \end{pmatrix}$. Sa norme vaut $\frac{1}{3}\sqrt{9} = 1$, comme celle du vecteur de départ : une matrice orthogonale conserve les normes.
+
+</DsSolution>
+
+## Exercice 8 — Suivre une population (niveau DS)
+
+On suit une population d'oiseaux. L'année $n$, il y a $j_n$ jeunes et $a_n$ adultes. Chaque année, chaque adulte survit et donne en moyenne $4$ jeunes. La moitié des jeunes survivent et deviennent adultes. On a donc $j_{n+1} = 4a_n$ et $a_{n+1} = \frac{1}{2}j_n + a_n$. Au départ, $j_0 = 0$ et $a_0 = 6$.
+1. Écrire la matrice $L$ telle que $X_{n+1} = LX_n$, avec $X_n = \begin{pmatrix} j_n \\ a_n \end{pmatrix}$.
+2. Montrer que les valeurs propres de $L$ sont $2$ et $-1$. Donner un vecteur propre pour chacune.
+3. Décomposer $X_0$ sur ces vecteurs propres. En déduire $j_n$ et $a_n$, puis vérifier pour $n = 1$.
+4. Vers quelle proportion de jeunes la population tend-elle ? Par combien l'effectif total est-il à peu près multiplié chaque année ?
+5. Une maladie apparaît : la moitié seulement des adultes survivent, et chaque adulte donne en moyenne $f$ jeunes. Écrire la nouvelle matrice. Pour quelle valeur de $f$ a-t-elle $1$ comme valeur propre ?
+6. Pour cette valeur de $f$, montrer que la population tend vers un état stable. Quelle est alors la proportion de jeunes ?
+
+<DsSolution title="Corrigé">
+
+1. $L = \begin{pmatrix} 0 & 4 \\ \frac{1}{2} & 1 \end{pmatrix}$.
+2. $\det(L - \lambda I) = -\lambda(1 - \lambda) - 2 = \lambda^2 - \lambda - 2 = (\lambda - 2)(\lambda + 1)$. Pour $2$ : $4a = 2j$, donc $V_1 = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$. Pour $-1$ : $4a = -j$, donc $V_2 = \begin{pmatrix} 4 \\ -1 \end{pmatrix}$.
+3. $\begin{pmatrix} 0 \\ 6 \end{pmatrix} = \alpha V_1 + \beta V_2$ donne $2\alpha + 4\beta = 0$ et $\alpha - \beta = 6$, donc $\alpha = 4$ et $\beta = -2$. $j_n = 8 \times 2^n - 8 \times (-1)^n$ et $a_n = 4 \times 2^n + 2 \times (-1)^n$. Pour $n = 1$ : $j_1 = 24 = 4 \times 6$ et $a_1 = 6$, ce qui est correct.
+4. Le terme en $2^n$ l'emporte : $\dfrac{j_n}{j_n + a_n} \to \dfrac{8}{12} = \dfrac{2}{3}$. L'effectif est à peu près multiplié par $2$ chaque année.
+5. $L' = \begin{pmatrix} 0 & f \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix}$ et $\det(L' - I) = \begin{vmatrix} -1 & f \\ \frac{1}{2} & -\frac{1}{2} \end{vmatrix} = \dfrac{1 - f}{2}$. Il faut $f = 1$.
+6. La trace vaut $\frac{1}{2}$, donc l'autre valeur propre est $-\frac{1}{2}$. Les deux sont distinctes : $X_n = \alpha V_1' + \beta\left(-\frac{1}{2}\right)^nV_2'$ tend vers $\alpha V_1'$, où $V_1'$ est un vecteur propre pour $1$. $(L' - I)X = 0$ donne $j = a$ : il y a autant de jeunes que d'adultes, soit une proportion de $\frac{1}{2}$. Il faut encore $\alpha \ne 0$ : avec $V_1' = (1, 1)$ et $V_2' = (2, -1)$, un départ de $j$ jeunes et $a$ adultes donne $\alpha = \dfrac{j + 2a}{3}$, strictement positif si la population n'est pas nulle.
 
 </DsSolution>

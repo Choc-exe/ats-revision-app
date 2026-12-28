@@ -1,4 +1,21 @@
-## Exercice 1 — Pivot de Gauss
+## Exercice 1 — Produits et inverse d'une matrice 2×2
+
+On donne $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ et $Y = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$.
+1. Calculer $AB$ et $BA$. Que remarque-t-on ? Que fait la multiplication par $B$ à droite, puis à gauche ?
+2. Montrer que $A$ est inversible et calculer $A^{-1}$ en résolvant le système $AX = \begin{pmatrix} a \\ b \end{pmatrix}$.
+3. Résoudre $AX = Y$ de deux façons.
+4. Calculer $(AB)^{-1}$ sans résoudre de nouveau système.
+
+<DsSolution title="Corrigé">
+
+1. $AB = \begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix}$ et $BA = \begin{pmatrix} 5 & 3 \\ 2 & 1 \end{pmatrix}$ : les deux produits sont différents. À droite, $B$ échange les colonnes de $A$. À gauche, elle échange les lignes.
+2. $2x + y = a$ et $5x + 3y = b$. $3 \times$ la première moins la seconde : $x = 3a - b$. Puis $y = a - 2x = -5a + 2b$. Le système a toujours une solution unique, donc $A$ est inversible et $A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$.
+3. $X = A^{-1}Y = \begin{pmatrix} 3 - 2 \\ -5 + 4 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$. Directement : $2x + y = 1$ et $5x + 3y = 2$ donnent bien $x = 1$ et $y = -1$.
+4. $(AB)^{-1} = B^{-1}A^{-1}$ et $B^{-1} = B$, car $B^2 = I$. Donc $(AB)^{-1} = \begin{pmatrix} -5 & 2 \\ 3 & -1 \end{pmatrix}$ : on échange les lignes de $A^{-1}$.
+
+</DsSolution>
+
+## Exercice 2 — Pivot de Gauss
 
 Résoudre le système $\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases}$
 
@@ -12,7 +29,7 @@ Avec $y = 2z - 4$ dans la deuxième ligne : $-6z + 12 - z = -9$, donc $z = 3$, p
 
 </DsSolution>
 
-## Exercice 2 — Système à paramètre
+## Exercice 3 — Système à paramètre
 
 Discuter selon $m \in \mathbb{R}$ les solutions de $\begin{cases} mx + y = 1 \\ x + my = 1 \end{cases}$
 
@@ -25,7 +42,21 @@ Le déterminant est $m^2 - 1$.
 
 </DsSolution>
 
-## Exercice 3 — Décomposition en éléments simples
+## Exercice 4 — Division euclidienne et racine double
+
+1. Effectuer la division euclidienne de $X^4 - 3X^3 + 2X - 1$ par $X^2 - X + 1$.
+2. Déterminer les réels $a$ et $b$ pour que $1$ soit racine double de $P = X^3 + aX^2 + bX + 2$. Factoriser alors $P$.
+3. Déterminer le reste de la division de $X^{2027} + 1$ par $X^2 - 1$.
+
+<DsSolution title="Corrigé">
+
+1. On retire successivement $X^2(X^2 - X + 1)$, $-2X(X^2 - X + 1)$ et $-3(X^2 - X + 1)$. Le quotient est $X^2 - 2X - 3$ et le reste $X + 2$.
+2. $P(1) = 3 + a + b = 0$ et $P'(1) = 3 + 2a + b = 0$. En soustrayant, $a = 0$, puis $b = -3$. $P = X^3 - 3X + 2 = (X - 1)^2(X + 2)$ : le terme constant donne la troisième racine. $1$ est bien racine double, car $P''(1) = 6 \neq 0$.
+3. Le reste s'écrit $\alpha X + \beta$. On évalue en $1$ et en $-1$ : $\alpha + \beta = 2$ et $-\alpha + \beta = (-1)^{2027} + 1 = 0$. Donc $\alpha = \beta = 1$ : le reste est $X + 1$.
+
+</DsSolution>
+
+## Exercice 5 — Décomposition en éléments simples
 
 1. Décomposer $F(X) = \dfrac{5X - 1}{(X-1)(X+1)}$.
 2. Décomposer $G(X) = \dfrac{1}{X^2(X+1)}$.
@@ -38,7 +69,7 @@ Le déterminant est $m^2 - 1$.
 
 </DsSolution>
 
-## Exercice 4 — Inverse et puissances
+## Exercice 6 — Inverse et puissances
 
 Soit $A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}$.
 1. Calculer $A^2$ et montrer que $A^2 = A + 2I$.
@@ -52,5 +83,47 @@ Soit $A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}$.
 2. $A(A - I) = 2I$, donc $A^{-1} = \frac{1}{2}(A - I) = \frac{1}{2}\begin{pmatrix} -1 & 1 & 1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{pmatrix}$.
 
 3. Vrai pour $n = 0$ avec $a_0 = 0$ et $b_0 = 1$. Si $A^n = a_nA + b_nI$, alors $A^{n+1} = a_nA^2 + b_nA = (a_n + b_n)A + 2a_nI$. Donc $a_{n+1} = a_n + b_n$ et $b_{n+1} = 2a_n$.
+
+</DsSolution>
+
+## Exercice 7 — Deux batteries et une lampe (niveau DS)
+
+Deux batteries alimentent la même lampe, de résistance $R \ge 0$. La première a une tension à vide de $12\ \text{V}$ et une résistance interne de $2\ \Omega$. La seconde a une tension à vide de $6\ \text{V}$ et une résistance interne de $1\ \Omega$. On note $I_1$ et $I_2$ les intensités fournies par les batteries, et $I$ celle qui traverse la lampe. Les lois des circuits donnent $I = I_1 + I_2$, $12 = 2I_1 + RI$ et $6 = I_2 + RI$.
+1. Écrire ce système sous la forme $AX = Y$, avec $X = \begin{pmatrix} I \\ I_1 \\ I_2 \end{pmatrix}$.
+2. Résoudre le système par la méthode du pivot, en fonction de $R$. Montrer que $I = \dfrac{24}{2 + 3R}$.
+3. Pourquoi la matrice $A$ est-elle inversible pour tout $R \ge 0$ ?
+4. Exprimer $I_1$ et $I_2$. Pour quelle valeur de $R$ la seconde batterie ne fournit-elle plus rien ?
+5. Que se passe-t-il pour $R > 2\ \Omega$ ? Interpréter le signe de $I_2$.
+6. On branche ensemble les deux batteries sans la lampe. Trouver $I_1$ et $I_2$ en faisant tendre $R$ vers $+\infty$, puis retrouver ce résultat avec une seule maille.
+
+<DsSolution title="Corrigé">
+
+1. $\begin{pmatrix} 1 & -1 & -1 \\ R & 2 & 0 \\ R & 0 & 1 \end{pmatrix}\begin{pmatrix} I \\ I_1 \\ I_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 12 \\ 6 \end{pmatrix}$.
+2. $L_2 \leftarrow L_2 - RL_1$ et $L_3 \leftarrow L_3 - RL_1$ : $(2 + R)I_1 + RI_2 = 12$ et $RI_1 + (1 + R)I_2 = 6$. $2 + R \neq 0$, donc on fait $L_3 \leftarrow (2 + R)L_3 - RL_2$ : $\big((2 + R)(1 + R) - R^2\big)I_2 = 6(2 + R) - 12R$, soit $(2 + 3R)\,I_2 = 12 - 6R$. On remonte : $I_1 = \dfrac{6(2 + R)}{2 + 3R}$, puis $I = I_1 + I_2 = \dfrac{24}{2 + 3R}$.
+3. Les trois pivots, $1$, $2 + R$ et un multiple non nul de $2 + 3R$, sont non nuls pour $R \ge 0$ : le système a toujours une solution unique.
+4. $I_1 = \dfrac{6(2 + R)}{2 + 3R}$ et $I_2 = \dfrac{6(2 - R)}{2 + 3R}$. $I_2 = 0$ pour $R = 2\ \Omega$ : la tension de la lampe vaut alors $2 \times 3 = 6\ \text{V}$, exactement la tension à vide de la seconde batterie.
+5. $I_2 < 0$ : le courant entre dans la seconde batterie. La première alimente la lampe **et** recharge la seconde.
+6. $I_1 \to \dfrac{6}{3} = 2\ \text{A}$ et $I_2 \to -2\ \text{A}$. Avec une seule maille, les deux tensions s'opposent : $I_1 = \dfrac{12 - 6}{2 + 1} = 2\ \text{A}$, et ce courant recharge la seconde batterie.
+
+</DsSolution>
+
+## Exercice 8 — La suite de Fibonacci par les matrices (niveau DS)
+
+La suite de Fibonacci est définie par $F_0 = 0$, $F_1 = 1$ et $F_{n+2} = F_{n+1} + F_n$. On pose $A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$.
+1. Calculer $F_2$ à $F_{11}$.
+2. Montrer que $\begin{pmatrix} F_{n+1} \\ F_{n+2} \end{pmatrix} = A\begin{pmatrix} F_n \\ F_{n+1} \end{pmatrix}$.
+3. Montrer par récurrence que, pour tout $n \ge 1$, $A^n = \begin{pmatrix} F_{n-1} & F_n \\ F_n & F_{n+1} \end{pmatrix}$.
+4. En écrivant $A^{2n} = A^n \times A^n$, montrer que $F_{2n} = F_n\,(F_{n-1} + F_{n+1})$ et $F_{2n+1} = F_n^2 + F_{n+1}^2$.
+5. En déduire $F_{20}$ et $F_{21}$ sans calculer les termes de $F_{12}$ à $F_{19}$.
+6. Montrer que $A^2 = A + I$. En déduire que $A$ est inversible et donner $A^{-1}$.
+
+<DsSolution title="Corrigé">
+
+1. $1$, $2$, $3$, $5$, $8$, $13$, $21$, $34$, $55$, $89$.
+2. La première ligne donne $F_{n+1}$, la seconde $F_n + F_{n+1} = F_{n+2}$.
+3. Pour $n = 1$ : $\begin{pmatrix} F_0 & F_1 \\ F_1 & F_2 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} = A$. Si la formule est vraie au rang $n$, alors $A^{n+1} = A \times A^n = \begin{pmatrix} F_n & F_{n+1} \\ F_{n-1} + F_n & F_n + F_{n+1} \end{pmatrix} = \begin{pmatrix} F_n & F_{n+1} \\ F_{n+1} & F_{n+2} \end{pmatrix}$.
+4. Le coefficient en haut à droite de $A^n \times A^n$ est $F_{n-1}F_n + F_nF_{n+1}$. Celui en bas à droite est $F_n^2 + F_{n+1}^2$. On les compare à ceux de $A^{2n}$ : $F_{2n}$ et $F_{2n+1}$.
+5. Avec $n = 10$ : $F_{20} = 55 \times (34 + 89) = 55 \times 123 = 6765$ et $F_{21} = 55^2 + 89^2 = 3025 + 7921 = 10\,946$.
+6. $A^2 = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} = A + I$. Donc $A(A - I) = I$ : $A$ est inversible et $A^{-1} = A - I = \begin{pmatrix} -1 & 1 \\ 1 & 0 \end{pmatrix}$.
 
 </DsSolution>

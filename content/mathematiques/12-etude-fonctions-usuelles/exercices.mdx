@@ -1,4 +1,21 @@
-## Exercice 1 — Valeurs et simplifications
+## Exercice 1 — Domaine et parité
+
+Donner le domaine de définition et la parité éventuelle de chaque fonction.
+1. $f(x) = \ln\left(\dfrac{1 - x}{1 + x}\right)$
+2. $g(x) = \sqrt{x^2 - 4}$
+3. $h(x) = \arcsin(2x - 1)$
+4. $k(x) = \ln\left(1 + \mathrm{e}^x\right) - \dfrac{x}{2}$
+
+<DsSolution title="Corrigé">
+
+1. Il faut $\dfrac{1 - x}{1 + x} > 0$, donc $x \in {]-1, 1[}$. $f(-x) = \ln\left(\dfrac{1 + x}{1 - x}\right) = -f(x)$ : $f$ est impaire.
+2. Il faut $x^2 \ge 4$ : le domaine est $]-\infty, -2] \cup [2, +\infty[$. $g(-x) = g(x)$ : $g$ est paire.
+3. Il faut $-1 \le 2x - 1 \le 1$, donc $x \in [0, 1]$. Ce domaine n'est pas symétrique par rapport à $0$ : $h$ n'est ni paire ni impaire.
+4. $1 + \mathrm{e}^x > 0$ : le domaine est $\mathbb{R}$. $k(-x) = \ln\left(1 + \mathrm{e}^{-x}\right) + \dfrac{x}{2}$. Or $1 + \mathrm{e}^{-x} = \mathrm{e}^{-x}\left(1 + \mathrm{e}^x\right)$, donc $k(-x) = \ln\left(1 + \mathrm{e}^x\right) - x + \dfrac{x}{2} = k(x)$ : $k$ est paire.
+
+</DsSolution>
+
+## Exercice 2 — Valeurs et simplifications
 
 1. Calculer $\arcsin\left(-\frac{\sqrt{3}}{2}\right)$, $\arccos\left(\cos\frac{4\pi}{3}\right)$ et $\arctan(1) + \arctan(2) + \arctan(3)$.
 2. Simplifier $\sin(2\arctan x)$.
@@ -12,7 +29,7 @@
 
 </DsSolution>
 
-## Exercice 2 — Étude avec logarithme
+## Exercice 3 — Étude avec logarithme
 
 Étudier $f(x) = x - \ln(1 + x)$ sur $]-1, +\infty[$ et en déduire que $\ln(1+x) \le x$.
 
@@ -24,7 +41,37 @@ Donc $f(x) \ge 0$ pour tout $x > -1$, soit $\ln(1+x) \le x$.
 
 </DsSolution>
 
-## Exercice 3 — Réciproque du sinus hyperbolique
+## Exercice 4 — Fonction trigonométrique
+
+Soit $f(x) = \dfrac{\sin x}{2 + \cos x}$.
+1. Donner le domaine, la période et la parité de $f$. Sur quel intervalle l'étudier ?
+2. Étudier ses variations et donner son maximum.
+
+<DsSolution title="Corrigé">
+
+1. $2 + \cos x \ge 1$ : $f$ est définie sur $\mathbb{R}$, de période $2\pi$, impaire. On l'étudie sur $[0, \pi]$.
+2. $f'(x) = \frac{\cos x(2 + \cos x) + \sin^2 x}{(2+\cos x)^2} = \frac{2\cos x + 1}{(2 + \cos x)^2}$. Elle s'annule en $\frac{2\pi}{3}$, en passant du positif au négatif. Le maximum est $f\left(\frac{2\pi}{3}\right) = \frac{\sqrt{3}/2}{3/2} = \frac{\sqrt{3}}{3}$.
+
+</DsSolution>
+
+## Exercice 5 — Étudier, puis compter les solutions
+
+On pose $f(x) = x\,\mathrm{e}^{-\frac{x^2}{2}}$ sur $\mathbb{R}$.
+1. Étudier la parité de $f$. Sur quel intervalle suffit-il de l'étudier ?
+2. Déterminer ses variations et ses limites.
+3. Donner le nombre de solutions de l'équation $f(x) = m$ selon la valeur du réel $m > 0$.
+4. Et si $m < 0$ ? Et si $m = 0$ ?
+
+<DsSolution title="Corrigé">
+
+1. $f(-x) = -f(x)$ : $f$ est impaire. On l'étudie sur $[0, +\infty[$ et on complète par symétrie par rapport à $O$.
+2. $f'(x) = (1 - x^2)\,\mathrm{e}^{-\frac{x^2}{2}}$, du signe de $1 - x^2$. $f$ croît de $0$ à $f(1) = \frac{1}{\sqrt{\mathrm{e}}} \approx 0{,}61$ sur $[0, 1]$, puis décroît. En posant $X = \frac{x^2}{2}$, $f(x) = \sqrt{2X}\,\mathrm{e}^{-X} \to 0$ en $+\infty$ (croissances comparées).
+3. Pour $m > 0$, les solutions sont strictement positives. Si $0 < m < \frac{1}{\sqrt{\mathrm{e}}}$ : deux solutions, une dans $]0, 1[$ et une dans $]1, +\infty[$. Si $m = \frac{1}{\sqrt{\mathrm{e}}}$ : une seule, $x = 1$. Si $m > \frac{1}{\sqrt{\mathrm{e}}}$ : aucune.
+4. $f$ est impaire : pour $m < 0$, il y a autant de solutions que pour $-m$. Pour $m = 0$, la seule solution est $x = 0$, car l'exponentielle ne s'annule pas.
+
+</DsSolution>
+
+## Exercice 6 — Réciproque du sinus hyperbolique
 
 On pose $\mathrm{sh}(x) = \dfrac{e^x - e^{-x}}{2}$ et $\mathrm{ch}(x) = \dfrac{e^x + e^{-x}}{2}$. On admet que $\mathrm{ch}^2(x) - \mathrm{sh}^2(x) = 1$.
 
@@ -40,15 +87,40 @@ On pose $\mathrm{sh}(x) = \dfrac{e^x - e^{-x}}{2}$ et $\mathrm{ch}(x) = \dfrac{e
 
 </DsSolution>
 
-## Exercice 4 — Fonction trigonométrique
+## Exercice 7 — Une asymptote oblique (niveau DS)
 
-Soit $f(x) = \dfrac{\sin x}{2 + \cos x}$.
-1. Donner le domaine, la période et la parité de $f$. Sur quel intervalle l'étudier ?
-2. Étudier ses variations et donner son maximum.
+On pose $f(x) = x\,\mathrm{e}^{\frac{1}{x}}$ pour $x \neq 0$.
+1. Étudier les limites de $f$ en $0^+$ et en $0^-$. Montrer que $f$ se prolonge par continuité à gauche en $0$, et préciser la demi-tangente au point obtenu.
+2. Calculer $f'(x)$ et dresser le tableau de variations.
+3. Avec un développement limité en $\frac{1}{x}$, montrer que la courbe a une asymptote oblique en $+\infty$ et en $-\infty$. Préciser la position de la courbe.
+4. Tracer l'allure de la courbe.
+5. Donner, selon la valeur du réel $m$, le nombre de solutions de l'équation $f(x) = m$ sur $\mathbb{R}^*$.
 
 <DsSolution title="Corrigé">
 
-1. $2 + \cos x \ge 1$ : $f$ est définie sur $\mathbb{R}$, de période $2\pi$, impaire. On l'étudie sur $[0, \pi]$.
-2. $f'(x) = \frac{\cos x(2 + \cos x) + \sin^2 x}{(2+\cos x)^2} = \frac{2\cos x + 1}{(2 + \cos x)^2}$. Elle s'annule en $\frac{2\pi}{3}$, en passant du positif au négatif. Le maximum est $f\left(\frac{2\pi}{3}\right) = \frac{\sqrt{3}/2}{3/2} = \frac{\sqrt{3}}{3}$.
+1. En $0^+$, on pose $X = \frac{1}{x} \to +\infty$ : $f(x) = \frac{\mathrm{e}^X}{X} \to +\infty$. L'axe des ordonnées est asymptote. En $0^-$, $\frac{1}{x} \to -\infty$, donc $\mathrm{e}^{\frac{1}{x}} \to 0$ et $f(x) \to 0$ : on prolonge par $f(0) = 0$ à gauche. Le taux d'accroissement est $\frac{f(x)}{x} = \mathrm{e}^{\frac{1}{x}} \to 0$ : la demi-tangente à gauche est horizontale.
+2. $f'(x) = \mathrm{e}^{\frac{1}{x}} - \frac{1}{x}\,\mathrm{e}^{\frac{1}{x}} = \dfrac{x - 1}{x}\,\mathrm{e}^{\frac{1}{x}}$. Sur $]-\infty, 0[$, $f' > 0$ : $f$ croît de $-\infty$ à $0$. Sur $]0, 1]$, $f$ décroît de $+\infty$ à $f(1) = \mathrm{e}$. Sur $[1, +\infty[$, $f$ croît de $\mathrm{e}$ à $+\infty$.
+3. $\mathrm{e}^{\frac{1}{x}} = 1 + \frac{1}{x} + \frac{1}{2x^2} + o\left(\frac{1}{x^2}\right)$, donc $f(x) = x + 1 + \frac{1}{2x} + o\left(\frac{1}{x}\right)$. La droite $y = x + 1$ est asymptote des deux côtés. L'écart est du signe de $\frac{1}{2x}$ : la courbe est au-dessus en $+\infty$, en dessous en $-\infty$.
+4. On place les deux asymptotes, le minimum $(1, \mathrm{e})$, le point $(0, 0)$ avec sa demi-tangente horizontale, puis les deux branches.
+5. Si $m < 0$ : une solution, négative. Si $0 \le m < \mathrm{e}$ : aucune. Si $m = \mathrm{e}$ : une, $x = 1$. Si $m > \mathrm{e}$ : deux, de part et d'autre de $1$.
+
+</DsSolution>
+
+## Exercice 8 — La meilleure place devant un tableau (niveau DS)
+
+Un tableau est accroché à un mur. Son bord inférieur est à $1\ \text{m}$ au-dessus des yeux d'une visiteuse, son bord supérieur à $4\ \text{m}$ au-dessus de ses yeux. Elle se place à la distance $x > 0$ du mur. On note $\theta(x)$ l'angle sous lequel elle voit le tableau.
+1. Montrer que $\theta(x) = \arctan\dfrac{4}{x} - \arctan\dfrac{1}{x}$.
+2. Étudier les limites de $\theta$ en $0^+$ et en $+\infty$. Était-ce prévisible ?
+3. Montrer que $\theta'(x) = \dfrac{3\,(4 - x^2)}{(x^2 + 16)(x^2 + 1)}$. À quelle distance doit-elle se placer pour voir le tableau sous l'angle le plus grand ?
+4. Montrer que cet angle maximal vaut $\arctan\dfrac{3}{4}$. En donner une valeur approchée en degrés, sachant que $\arctan 0{,}75 \approx 0{,}644\ \text{rad}$.
+5. Généraliser : les bords sont à $a$ et $b$ mètres au-dessus des yeux, avec $0 < a < b$. Quelle est la meilleure distance ?
+
+<DsSolution title="Corrigé">
+
+1. Le regard vers le haut du tableau fait avec l'horizontale un angle dont la tangente est $\frac{4}{x}$, et le regard vers le bas un angle de tangente $\frac{1}{x}$. Les deux angles sont dans $\left]0, \frac{\pi}{2}\right[$, donc ce sont les arctangentes. $\theta$ est leur différence.
+2. En $0^+$, les deux arctangentes tendent vers $\frac{\pi}{2}$, donc $\theta \to 0$. En $+\infty$, elles tendent vers $0$, donc $\theta \to 0$ aussi. C'est prévisible : collée au mur ou très loin, elle ne voit presque rien. Il y a donc une meilleure place entre les deux.
+3. $\left(\arctan\frac{c}{x}\right)' = \dfrac{-\frac{c}{x^2}}{1 + \frac{c^2}{x^2}} = -\dfrac{c}{x^2 + c^2}$. Donc $\theta'(x) = \dfrac{1}{x^2 + 1} - \dfrac{4}{x^2 + 16} = \dfrac{x^2 + 16 - 4x^2 - 4}{(x^2 + 16)(x^2 + 1)} = \dfrac{3(4 - x^2)}{(x^2 + 16)(x^2 + 1)}$. $\theta$ croît sur $]0, 2]$ puis décroît : la meilleure distance est $2\ \text{m}$.
+4. $\theta(2) = \arctan 2 - \arctan\frac{1}{2}$. $\tan\theta(2) = \dfrac{2 - \frac{1}{2}}{1 + 2 \times \frac{1}{2}} = \dfrac{3}{4}$. Comme $\theta(2) \in \left]0, \frac{\pi}{2}\right[$, $\theta(2) = \arctan\frac{3}{4} \approx 0{,}644 \times \dfrac{180}{\pi} \approx 37^\circ$.
+5. De même, $\theta'(x) = \dfrac{a}{x^2 + a^2} - \dfrac{b}{x^2 + b^2} = \dfrac{(b - a)(ab - x^2)}{(x^2 + a^2)(x^2 + b^2)}$ : la meilleure distance est $\sqrt{ab}$.
 
 </DsSolution>

@@ -1,4 +1,18 @@
-## Exercice 1 — Nature de séries
+## Exercice 1 — Séries géométriques
+
+1. Calculer $\displaystyle\sum_{n=0}^{+\infty} \frac{3}{2^n}$, $\displaystyle\sum_{n=2}^{+\infty} \frac{1}{3^n}$ et $\displaystyle\sum_{n=0}^{+\infty} \left(-\frac{1}{4}\right)^n$.
+2. On prend chaque jour $100\ \text{mg}$ d'un médicament, et il en reste $40\,\%$ dans le corps le lendemain. Vers quelle valeur tend la quantité présente juste après la prise ?
+3. La série $\displaystyle\sum 1{,}01^n$ converge-t-elle ? Et $\displaystyle\sum \mathrm{e}^{-0{,}01n}$ ?
+
+<DsSolution title="Corrigé">
+
+1. $\dfrac{3}{1 - \frac{1}{2}} = 6$. La deuxième commence au rang $2$ : $\dfrac{\frac{1}{9}}{1 - \frac{1}{3}} = \dfrac{1}{6}$. La troisième vaut $\dfrac{1}{1 + \frac{1}{4}} = \dfrac{4}{5}$.
+2. Juste après la prise numéro $n + 1$, il reste $100 \times 0{,}4^k$ de la dose prise $k$ jours plus tôt. La quantité vaut $\displaystyle\sum_{k=0}^{n} 100 \times 0{,}4^k$, qui tend vers $\dfrac{100}{1 - 0{,}4} \approx 167\ \text{mg}$.
+3. Non : $1{,}01^n$ tend vers $+\infty$, donc la série diverge grossièrement. $\mathrm{e}^{-0{,}01n} = q^n$ avec $q = \mathrm{e}^{-0{,}01} \in {]0, 1[}$ : la série converge.
+
+</DsSolution>
+
+## Exercice 2 — Nature de séries
 
 Donner la nature des séries :
 1. $\displaystyle\sum \frac{n + 1}{n^3 + 2}$
@@ -15,7 +29,7 @@ Donner la nature des séries :
 
 </DsSolution>
 
-## Exercice 2 — Calcul de sommes
+## Exercice 3 — Calcul de sommes
 
 1. Calculer $\displaystyle\sum_{n=1}^{+\infty} \frac{1}{4^n}$.
 2. Calculer $\displaystyle\sum_{n=2}^{+\infty} \frac{1}{n^2 - 1}$.
@@ -29,7 +43,39 @@ Donner la nature des séries :
 
 </DsSolution>
 
-## Exercice 3 — Dent de scie
+## Exercice 4 — Selon la valeur du paramètre
+
+Étudier la nature de la série selon la valeur du réel :
+1. $\displaystyle\sum_{n \ge 1} \frac{a^n}{n}$, avec $a > 0$ ;
+2. $\displaystyle\sum_{n \ge 1} \ln\left(1 + \frac{1}{n^\alpha}\right)$, avec $\alpha > 0$ ;
+3. $\displaystyle\sum_{n \ge 1} \frac{\sqrt{n + 1} - \sqrt{n}}{n^\alpha}$, avec $\alpha \in \mathbb{R}$.
+
+<DsSolution title="Corrigé">
+
+1. $\dfrac{u_{n+1}}{u_n} = a\,\dfrac{n}{n + 1} \to a$. D'après la règle de d'Alembert, la série converge si $a < 1$ et diverge si $a > 1$. Si $a = 1$, c'est la série harmonique : elle diverge.
+2. $\frac{1}{n^\alpha} \to 0$, donc $u_n \sim \dfrac{1}{n^\alpha}$, à termes positifs. La série converge si et seulement si $\alpha > 1$.
+3. Avec la quantité conjuguée, $\sqrt{n + 1} - \sqrt{n} = \dfrac{1}{\sqrt{n + 1} + \sqrt{n}} \sim \dfrac{1}{2\sqrt{n}}$. Donc $u_n \sim \dfrac{1}{2n^{\alpha + \frac{1}{2}}}$. La série converge si et seulement si $\alpha + \frac{1}{2} > 1$, c'est-à-dire $\alpha > \frac{1}{2}$.
+
+</DsSolution>
+
+## Exercice 5 — Le flocon de Koch
+
+On part d'un triangle équilatéral de côté $a$ et d'aire $A_0$. À chaque étape, on partage chaque côté en trois, on construit vers l'extérieur un petit triangle équilatéral sur la partie du milieu, puis on efface cette partie du milieu.
+1. Combien la figure a-t-elle de côtés après $n$ étapes ? Quelle est la longueur de chacun ?
+2. Exprimer le périmètre $P_n$. Quelle est sa limite ?
+3. Montrer que l'étape $n$ (avec $n \ge 1$) ajoute l'aire $\dfrac{A_0}{3}\left(\dfrac{4}{9}\right)^{n-1}$.
+4. En déduire l'aire limite de la figure. Commenter.
+
+<DsSolution title="Corrigé">
+
+1. Chaque côté est remplacé par $4$ côtés trois fois plus petits : il y a $3 \times 4^n$ côtés de longueur $\dfrac{a}{3^n}$.
+2. $P_n = 3a\left(\dfrac{4}{3}\right)^n \to +\infty$, car $\frac{4}{3} > 1$.
+3. À l'étape $n$, on ajoute un triangle par côté existant, soit $3 \times 4^{n-1}$ triangles. Leur côté est $\frac{a}{3^n}$, donc leur aire est $\frac{A_0}{9^n}$. Au total : $3 \times 4^{n-1} \times \dfrac{A_0}{9^n} = \dfrac{A_0}{3}\left(\dfrac{4}{9}\right)^{n-1}$.
+4. C'est une série géométrique de raison $\frac{4}{9}$ : $A = A_0 + \dfrac{A_0}{3} \times \dfrac{1}{1 - \frac{4}{9}} = A_0 + \dfrac{3A_0}{5} = \dfrac{8A_0}{5}$. Le périmètre est infini, mais l'aire est finie.
+
+</DsSolution>
+
+## Exercice 6 — Dent de scie
 
 Soit $f$ de période $2\pi$ avec $f(t) = t$ sur $]-\pi, \pi]$.
 1. Calculer les coefficients de Fourier de $f$.
@@ -42,7 +88,7 @@ Soit $f$ de période $2\pi$ avec $f(t) = t$ sur $]-\pi, \pi]$.
 
 </DsSolution>
 
-## Exercice 4 — Spectre et puissance
+## Exercice 7 — Spectre et puissance
 
 Un signal impair de période $T$ vaut $E$ sur $\left]0, \frac{T}{2}\right[$ et $-E$ sur $\left]\frac{T}{2}, T\right[$.
 1. Donner l'amplitude du fondamental et de l'harmonique 3.
@@ -52,5 +98,26 @@ Un signal impair de période $T$ vaut $E$ sur $\left]0, \frac{T}{2}\right[$ et $
 
 1. $b_n = \frac{4E}{n\pi}$ pour $n$ impair, $0$ sinon : $b_1 = \frac{4E}{\pi}$ et $b_3 = \frac{4E}{3\pi}$.
 2. La puissance totale est $\langle f^2\rangle = E^2$ et le fondamental porte $\frac{b_1^2}{2} = \frac{8E^2}{\pi^2}$, soit $\frac{8}{\pi^2} \approx 81\,\%$.
+
+</DsSolution>
+
+## Exercice 8 — Trois sommes célèbres (niveau DS)
+
+$f$ est la fonction de période $2\pi$ telle que $f(t) = t^2$ sur $[-\pi, \pi]$.
+1. Tracer $f$ sur deux périodes. Est-elle continue sur $\mathbb{R}$ ? Que peut-on dire de ses coefficients $b_n$ ?
+2. Calculer $a_0$. Montrer que $a_n = \dfrac{4(-1)^n}{n^2}$ pour $n \ge 1$.
+3. Écrire l'égalité entre $f(t)$ et sa série de Fourier, en citant le théorème et ses hypothèses.
+4. En déduire $\displaystyle\sum_{n=1}^{+\infty} \frac{1}{n^2}$ et $\displaystyle\sum_{n=1}^{+\infty} \frac{(-1)^{n+1}}{n^2}$.
+5. Avec la formule de Parseval, montrer que $\displaystyle\sum_{n=1}^{+\infty} \frac{1}{n^4} = \frac{\pi^4}{90}$.
+6. Majorer l'erreur commise en remplaçant cette dernière somme par ses $10$ premiers termes. On utilisera une intégrale.
+
+<DsSolution title="Corrigé">
+
+1. La courbe est formée d'arcs de parabole qui se raccordent en $\pi$, $3\pi$, etc., à la hauteur $\pi^2$, car $f(\pi) = f(-\pi)$ : $f$ est continue. Elle est paire, donc $b_n = 0$.
+2. $a_0 = \dfrac{1}{\pi}\displaystyle\int_0^\pi t^2\,\mathrm{d}t = \dfrac{\pi^2}{3}$. Avec $\omega = 1$ et deux intégrations par parties, $a_n = \dfrac{2}{\pi}\displaystyle\int_0^\pi t^2\cos(nt)\,\mathrm{d}t = \dfrac{2}{\pi}\left(0 - \dfrac{2}{n}\int_0^\pi t\sin(nt)\,\mathrm{d}t\right)$. Or $\displaystyle\int_0^\pi t\sin(nt)\,\mathrm{d}t = \left[-\dfrac{t\cos(nt)}{n}\right]_0^\pi + \dfrac{1}{n}\int_0^\pi \cos(nt)\,\mathrm{d}t = -\dfrac{\pi(-1)^n}{n}$. Donc $a_n = \dfrac{4(-1)^n}{n^2}$.
+3. $f$ est $2\pi$-périodique, continue et de classe $\mathcal{C}^1$ par morceaux. D'après le théorème de Dirichlet, pour tout $t \in [-\pi, \pi]$ : $t^2 = \dfrac{\pi^2}{3} + 4\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^n\cos(nt)}{n^2}$.
+4. En $t = \pi$, $\cos(n\pi) = (-1)^n$ : $\pi^2 = \dfrac{\pi^2}{3} + 4\displaystyle\sum\frac{1}{n^2}$, donc la somme vaut $\dfrac{\pi^2}{6}$. En $t = 0$ : $0 = \dfrac{\pi^2}{3} - 4\displaystyle\sum\frac{(-1)^{n+1}}{n^2}$, donc la seconde somme vaut $\dfrac{\pi^2}{12}$.
+5. $\dfrac{1}{\pi}\displaystyle\int_0^\pi t^4\,\mathrm{d}t = \dfrac{\pi^4}{5}$. Parseval donne $\dfrac{\pi^4}{5} = \dfrac{\pi^4}{9} + \dfrac{1}{2}\displaystyle\sum_{n=1}^{+\infty}\frac{16}{n^4}$. Donc $\displaystyle\sum\frac{1}{n^4} = \dfrac{1}{8} \times \dfrac{4\pi^4}{45} = \dfrac{\pi^4}{90}$.
+6. $t \mapsto \frac{1}{t^4}$ est positive et décroissante, donc $0 \le R_{10} \le \displaystyle\int_{10}^{+\infty}\frac{\mathrm{d}t}{t^4} = \frac{1}{3 \times 10^3} \approx 3{,}3 \times 10^{-4}$.
 
 </DsSolution>
