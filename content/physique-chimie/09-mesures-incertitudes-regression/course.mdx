@@ -20,6 +20,8 @@ $$u(g) = \frac{a}{\sqrt{3}}$$
 *(Pour une lecture directe sur une échelle graduée au pas $\Delta_{\text{grad}}$, en prenant $a = \frac{\Delta_{\text{grad}}}{2}$, on obtient $u(g) = \frac{\Delta_{\text{grad}}}{\sqrt{12}}$).*
 </CriticalFormula>
 
+**Appareil numérique.** La notice donne souvent « $\pm$ ($p\,\%$ de la lecture $+\ n$ unités du dernier chiffre) ». L'unité du dernier chiffre est le plus petit écart affichable. On additionne les deux termes pour obtenir $a$, puis $u = \frac{a}{\sqrt{3}}$. Exemple : l'affichage est $12{,}50\text{ V}$ et la notice indique $\pm(1\,\% + 3$ unités$)$. $a = 0{,}125 + 0{,}03 = 0{,}155\text{ V}$, donc $u \approx 0{,}09\text{ V}$.
+
 **Règle d'arrondi et d'écriture du résultat final :** On conserve en général **1 ou 2 chiffres significatifs** sur l'incertitude-type $u(G)$ (souvent majorée par sécurité), et le dernier chiffre significatif de la valeur mesurée $g_{\text{mes}}$ doit occuper **exactement la même position décimale** que celui de $u(G)$ :
 
 $$G = (g_{\text{mes}} \pm u(G))\text{ unité} \quad \text{ex. : } R = (47{,}3 \pm 0{,}4)\,\Omega$$
@@ -42,7 +44,11 @@ $$\frac{u(G)}{|G|} = \sqrt{\alpha^2\left(\frac{u(X)}{X}\right)^2 + \beta^2\left(
 * **Cas général ($G = f(X, Y)$)** :
 
 $$u(G) = \sqrt{\left(\frac{\partial f}{\partial X}\right)^2 u(X)^2 + \left(\frac{\partial f}{\partial Y}\right)^2 u(Y)^2}$$
+
+* **Une seule variable ($G = f(X)$)** : $u(G) = |f'(X)|\,u(X)$, avec les angles en radians.
 </CriticalFormula>
+
+**Exemple.** $G = \ln X$, avec $X = 5{,}0$ et $u(X) = 0{,}10$ : $u(G) = \frac{0{,}10}{5{,}0} = 0{,}020$. Si la dérivée est pénible, on calcule l'écart directement : $u(G) \approx |f(X + u(X)) - f(X)|$.
 
 ### Méthode de Monte-Carlo
 Quand la formule est compliquée, on **simule** la mesure : on tire au hasard un grand nombre de valeurs de chaque grandeur, on calcule le résultat à chaque tirage, puis on prend la moyenne et l'écart-type.
@@ -99,11 +105,17 @@ $$z = \frac{|g_{\text{exp}} - g_{\text{réf}}|}{u(g_{\text{exp}})} \quad \text{(
 
 Pour vérifier expérimentalement une loi physique non linéaire, la méthode consiste à **linéariser** l'expression théorique afin de se ramener à une droite $Y = a\,X + b$ :
 * *Exemple 1 (Pendule simple)* : $T_0 = 2\pi\sqrt{\frac{L}{g}} \iff \underbrace{T_0^2}_{Y} = \underbrace{\frac{4\pi^2}{g}}_{a} \cdot \underbrace{L}_{X}$. La pente $a$ permet d'extraire $g = \frac{4\pi^2}{a}$.
-* *Exemple 2 (Loi d'Arrhenius ou décharge d'un condensateur)* : $u_C(t) = E\,\mathrm{e}^{-t/\tau} \iff \underbrace{\ln(u_C)}_{Y} = \underbrace{-\frac{1}{\tau}}_{a}\,t + \underbrace{\ln E}_{b}$.
+* *Exemple 2 (décharge d'un condensateur)* : $u_C(t) = E\,\mathrm{e}^{-t/\tau} \iff \underbrace{\ln(u_C)}_{Y} = \underbrace{-\frac{1}{\tau}}_{a}\,t + \underbrace{\ln E}_{b}$.
+
+**À la main.** On trace une droite qui passe au plus près des points, avec des points des deux côtés. Pour la pente, on choisit deux points **de la droite**, éloignés l'un de l'autre : $a = \frac{Y_2 - Y_1}{X_2 - X_1}$, avec son unité. Puis $b = Y_1 - a\,X_1$. On ne lit $b$ sur l'axe vertical que si l'axe horizontal commence à $0$. Exemple : avec $(2 ; 7{,}0)$ et $(10 ; 23{,}0)$, $a = 2{,}0$ et $b = 3{,}0$.
 
 **Critères rigoureux de validation d'une régression linéaire :**
 1. **Alignement aux incertitudes près :** La droite modèle doit passer par les rectangles (ou barres) d'incertitude de la majorité des points expérimentaux.
 2. **Analyse des résidus $e_i = Y_i - (a X_i + b)$ :** Les écarts verticaux entre les points mesurés et la droite doivent être **répartis aléatoirement de part et d'autre de zéro**. Si les résidus dessinent une courbe en « U » ou en « S », le modèle affine est invalidé.
 3. **Ordonnée à l'origine $b$ :** Si la théorie prévoit une loi de proportionnalité pure ($Y = aX$), il faut vérifier que $|b| \le 2\,u(b)$ (l'ordonnée à l'origine est compatible avec $0$).
+
+<WarningBox title="Piège classique — Se fier au coefficient de corrélation">
+Un logiciel affiche souvent $r$ ou $r^2$. Une valeur proche de $1$ ne prouve pas que les points sont alignés. Exemple : $y = x^2$ pour $x = 1, 2, 3, 4, 5$ donne $r \approx 0{,}98$, alors que ce n'est pas une droite. Seuls les résidus et les barres d'incertitude permettent de conclure.
+</WarningBox>
 
 <SchemaPlaceholder src="/images/physique-chimie/regression-residus.svg" alt="Régression linéaire avec barres d'incertitude et graphe des résidus" caption="Figure 9.2 — Valider une droite : elle passe dans les barres d'incertitude et les résidus n'ont pas de forme particulière." />

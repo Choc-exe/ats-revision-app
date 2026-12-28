@@ -12,6 +12,8 @@ $$^A_Z\text{X}$$
 * **$A$** désigne le **nombre de masse** : c'est le nombre total de **nucléons** (protons + neutrons) du noyau.
 * **$N = A - Z$** désigne le nombre de **neutrons** électriquement neutres.
 
+La masse molaire d'un nucléide, en $\text{g}\cdot\text{mol}^{-1}$, est presque égale à $A$. Exemple : $56\text{ g}$ de fer $56$ contiennent environ $6{,}0 \times 10^{23}$ noyaux.
+
 Deux noyaux sont dits **isotopes** s'ils possèdent le même numéro atomique $Z$ (ils appartiennent au même élément chimique et ont les mêmes propriétés chimiques) mais des nombres de masse $A$ différents (nombre de neutrons $N$ différent). Par exemple, le carbone possède trois isotopes naturels principaux : $^{12}_6\text{C}$ (stable, $98{,}9\,\%$), $^{13}_6\text{C}$ (stable, $1{,}1\,\%$) et $^{14}_6\text{C}$ (radioactif $\beta^-$).
 
 <CriticalFormula title="À connaître absolument — Quantité de matière et Relations fondamentales">
@@ -46,6 +48,13 @@ $$\frac{n_{A,0}}{\nu_A} = \frac{n_{B,0}}{\nu_B}$$
 Le réactif limitant n'est pas celui qui a la plus petite quantité de matière. On compare les quotients $\frac{n_0}{\nu}$, pas les $n_0$.
 </WarningBox>
 
+### Réaction et courant électrique
+Dans une pile, une batterie ou une électrolyse, la réaction échange des électrons avec le circuit. Un courant $I$ pendant une durée $\Delta t$ transporte la charge $q = I\,\Delta t$. Une mole d'électrons porte la charge $F = N_A\,e \approx 9{,}65 \times 10^4\text{ C}$ (en valeur absolue), donc :
+
+$$n_{e^-} = \frac{I\,\Delta t}{F}$$
+
+La demi-équation donne ensuite la quantité d'espèce formée ou consommée. Exemple : $\text{Cu}^{2+} + 2\,\text{e}^- \rightarrow \text{Cu}$, avec $9{,}65\text{ A}$ pendant $1000\text{ s}$. $n_{e^-} = 0{,}100\text{ mol}$, donc il se dépose $0{,}050\text{ mol}$ de cuivre, soit $3{,}2\text{ g}$.
+
 ---
 
 ## 3. Combustions, Pouvoir Calorifique (PCI) et Émissions de $\text{CO}_2$
@@ -66,6 +75,10 @@ L'énergie thermique libérée par la combustion complète d'une masse $m_{\text
 $$Q_{\text{libérée}} = \vert{}\Delta H_{\text{comb}}\vert{} = m_{\text{carb}} \cdot \text{PCI}$$
 </CriticalFormula>
 
+$\Delta H_{\text{comb}}$ est la variation d'enthalpie due à la combustion. Elle est négative : le système cède de l'énergie. Une réaction qui en libère est **exothermique**, une réaction qui en demande est **endothermique**.
+
+**Bilan carbone sur tout le cycle.** Le $\text{CO}_2$ rejeté par un biocarburant est dit **biogénique** : les plantes l'ont pris dans l'air peu de temps avant, donc on ne l'ajoute pas au bilan. Celui d'un carburant fossile vient d'un carbone enfoui depuis des millions d'années : il s'ajoute. Un bilan complet compte aussi la production et le transport. Il s'exprime en « équivalent $\text{CO}_2$ », ce qui permet d'inclure d'autres gaz à effet de serre, comme le méthane.
+
 ---
 
 ### PCI et PCS
@@ -80,6 +93,11 @@ $$m_{\text{carb}} \cdot \text{PCS} = m_{\text{carb}} \cdot \text{PCI} + m_{\text
 
 Une chaudière à condensation récupère cette énergie. C'est pourquoi son rendement, calculé avec le PCI, peut dépasser $100\,\%$. Pour le méthane, le PCI vaut environ $50\text{ MJ}\cdot\text{kg}^{-1}$ et le PCS environ $55\text{ MJ}\cdot\text{kg}^{-1}$.
 
+### Énergie d'une réaction à partir des combustions
+L'énergie se conserve. On compare l'énergie libérée si on brûlait les réactifs à celle libérée si on brûlait les produits ($\text{CO}_2$ et $\text{H}_2\text{O}$ ne brûlent pas). Si les produits en libèrent plus, il a fallu fournir la différence : la réaction est endothermique.
+
+**Exemple** (méthanol liquide, eau en vapeur). $\text{CH}_3\text{OH} + \text{H}_2\text{O} \rightarrow \text{CO}_2 + 3\,\text{H}_2$. Brûler une mole de méthanol libère environ $640\text{ kJ}$, brûler trois moles de $\text{H}_2$ libère $3 \times 242 = 726\text{ kJ}$. Il faut donc fournir environ $86\text{ kJ}$ par mole de méthanol.
+
 ---
 
 ## 4. Physique, chimique ou nucléaire ?
@@ -92,4 +110,4 @@ Une chaudière à condensation récupère cette énergie. C'est pourquoi son ren
 | **Chimique** | Les éléments et la charge | Les entités (molécules, ions) | $\text{CH}_4 + 2\,\text{O}_2 \rightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$ |
 | **Nucléaire** | Le nombre de nucléons et la charge | Les noyaux, donc les éléments | $^{2}_{1}\text{H} + \,^{3}_{1}\text{H} \rightarrow \,^{4}_{2}\text{He} + \,^{1}_{0}\text{n}$ |
 
-**Méthode.** On cherche si de nouveaux éléments apparaissent. Si oui, la transformation est nucléaire. Sinon, on regarde si les formules changent : si oui, elle est chimique ; sinon, elle est physique.
+**Méthode.** On regarde si les **noyaux** changent ($A$ ou $Z$). Si oui, la transformation est nucléaire. Sinon, on regarde si les formules changent : si oui, elle est chimique ; sinon, elle est physique.

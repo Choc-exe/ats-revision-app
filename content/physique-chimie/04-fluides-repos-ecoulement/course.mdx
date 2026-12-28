@@ -31,6 +31,15 @@ Pour un fluide au repos soumis uniquement au champ de pesanteur uniforme $\vec{g
 $$\overrightarrow{\text{grad}}\,P = \rho\,\vec{g} \quad \Longleftrightarrow \quad \frac{\mathrm{d}P}{\mathrm{d}z} = -\rho\,g \quad \text{(axe } Oz \text{ vertical ascendant)}$$
 </CriticalFormula>
 
+### Force sur une paroi quand la pression varie
+On découpe la paroi en bandes horizontales de largeur $L$ et de hauteur $\mathrm{d}z$, où la pression est uniforme. Si l'air appuie sur l'autre face, seul l'écart avec la pression atmosphérique compte :
+
+$$\mathrm{d}F = (P - P_{\text{atm}})\,L\,\mathrm{d}z \quad \text{puis} \quad F = \int \mathrm{d}F$$
+
+**Exemple.** Une trappe verticale de largeur $2{,}0\text{ m}$ est placée entre $1{,}0$ et $3{,}0\text{ m}$ sous la surface de l'eau. À la profondeur $h$, $P - P_{\text{atm}} = \rho\,g\,h$, donc $F = \int_1^3 \rho\,g\,h \times 2{,}0\,\mathrm{d}h = 9800 \times (3^2 - 1^2) = 78{,}4\text{ kN}$.
+
+**Basculement.** Le moment d'une force par rapport à une arête est le produit de sa norme par son **bras de levier**, la distance entre l'arête et la droite qui porte la force. Pour une pression variable, on additionne les moments des bandes. Un bloc bascule autour de son arête si le moment qui le renverse dépasse le moment de son poids. Exemple : un bloc homogène de poids $1960\text{ N}$ et de largeur $0{,}60\text{ m}$ est poussé horizontalement par une force de $500\text{ N}$, à $1{,}2\text{ m}$ de haut. $500 \times 1{,}2 = 600\text{ N}\cdot\text{m}$ dépasse $1960 \times 0{,}30 = 588\text{ N}\cdot\text{m}$ : il bascule.
+
 ### Applications de la statique des fluides et Poussée d'Archimède
 1. **Fluide incompressible et homogène ($\rho = \rho_0 = \text{cte}$)** : Par intégration directe entre deux altitudes $z_0$ et $z$ (axe $Oz$ vers le haut) :
 $$P(z) = P(z_0) - \rho_0\,g\,(z - z_0) \quad \text{soit} \quad P + \rho_0\,g\,z = \text{cte}$$
@@ -42,6 +51,8 @@ où $H = \frac{R\,T_0}{M\,g} \approx 8\text{ km}$ est la hauteur caractéristiqu
 
 3. **Poussée d'Archimède** : Elle a pour origine la résultante des forces de pression exercées par le fluide statique sur la surface fermée d'un corps immergé (la pression étant plus forte sur la partie inférieure que sur la partie supérieure). Tout corps totalement ou partiellement immergé dans un fluide au repos subit une force verticale ascendante opposée au poids du volume $V_{\text{imm}}$ de fluide déplacé :
 $$\vec{\Pi}_A = -\rho_{\text{fluide}}\,V_{\text{imm}}\,\vec{g}$$
+
+**Lire un manomètre.** Dans un même fluide au repos, d'un seul tenant, deux points à la même hauteur ont la même pression. On part d'un côté du tube et on avance jusqu'à l'autre : on ajoute $\rho\,g\,h$ quand on descend de $h$, on le retire quand on monte. Exemple : un tube en U contient du mercure. Une branche est ouverte à l'air, l'autre est reliée à un gaz de pression $P$, et l'écart de niveau vaut $10\text{ cm}$. Si le mercure est plus **bas** du côté du gaz, $P - P_{\text{atm}} = 13\,600 \times 9{,}8 \times 0{,}10 \approx 13{,}3\text{ kPa}$. S'il est plus haut, $P$ est inférieure à $P_{\text{atm}}$ de la même valeur.
 
 ### Pression dans l'atmosphère avec Python
 Dans une atmosphère **isotherme** de gaz parfait, $\rho = \frac{MP}{RT}$ et $\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g$ donnent $P(z) = P_0\,e^{-z/H}$ avec $H = \frac{RT}{Mg}$. Si la température baisse avec l'altitude, la **méthode d'Euler** donne la réponse sans calcul de primitive.

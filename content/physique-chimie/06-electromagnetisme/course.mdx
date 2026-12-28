@@ -25,6 +25,8 @@ Par principe de superposition, cette loi s'étend aux distributions continues de
 * **Plan d'antisymétrie ($\Pi^-$)** : Si la distribution change de signe par symétrie par rapport à $\Pi^-$, alors en tout point $M \in \Pi^-$, **$\vec{E}(M)$ est orthogonal au plan $\Pi^-$**.
 </CriticalFormula>
 
+**Force électrique.** Une charge $q$ placée dans un champ $\vec{E}$ subit la force $\vec{F} = q\,\vec{E}$ : dans le sens du champ si $q > 0$, dans le sens opposé si $q < 0$. Entre deux plaques parallèles distantes de $d$ sous une tension $U$, le champ a pour norme $E = \frac{U}{d}$. Exemple : $q = 2{,}0 \times 10^{-15}\text{ C}$, $U = 1{,}0\text{ kV}$ et $d = 2{,}0\text{ cm}$ donnent $F = 1{,}0 \times 10^{-10}\text{ N}$.
+
 ### Potentiel électrostatique et Théorème de Gauss
 * **Circulation et potentiel** : La différence de potentiel s'exprime comme l'opposé de la circulation du champ électrostatique : $\mathrm{d}V = -\vec{E}\cdot\mathrm{d}\vec{\ell}$, soit localement **$\vec{E} = -\overrightarrow{\text{grad}}\,V$**. Les lignes de champ sont orthogonales aux surfaces équipotentielles et orientées vers les potentiels décroissants. Pour une charge ponctuelle $q$ en $O$ : $V(r) = \frac{q}{4\pi\varepsilon_0\,r}$ (en prenant $V(\infty) = 0$).
 
@@ -35,6 +37,14 @@ $$\Phi_E = \oiint_{\Sigma} \vec{E}\cdot\mathrm{d}\vec{S} = \frac{Q_{\text{int}}}
 * **Distribution à symétrie sphérique** : Surface de Gauss sphérique de rayon $r$ centrée en $O \implies 4\pi r^2 E(r) = \frac{Q_{\text{int}}(r)}{\varepsilon_0}$.
 * Dans une région vide de charge ($Q_{\text{int}} = 0$), le flux de $\vec{E}$ se conserve le long d'un tube de champ : un resserrement des lignes de champ traduit une augmentation de la norme $E$.
 </CriticalFormula>
+
+**Méthode : calculer un champ avec Gauss.** Elle est la même avec le théorème d'Ampère (partie 3).
+1. **Symétries** : les plans de symétrie qui passent par $M$ donnent la direction du champ.
+2. **Invariances** : elles donnent les variables dont dépend sa norme.
+3. **Surface fermée** (Gauss) : sur chaque morceau, le champ doit être perpendiculaire à la surface et de norme constante, ou parallèle à la surface (flux nul). Avec Ampère, on choisit un **contour fermé** : sur chaque morceau, le champ est parallèle au contour et de norme constante, ou perpendiculaire (circulation nulle).
+4. On calcule le flux (ou la circulation), puis la charge intérieure (ou le courant enlacé). On applique le théorème.
+
+**Exemple : fil infini de densité linéique $\lambda$.** Le plan qui contient $M$ et le fil est un plan de symétrie, de même que le plan perpendiculaire au fil en $M$. $\vec{E}$ est dans ces deux plans : il est radial. Par invariance, $\vec{E} = E(r)\,\vec{u}_r$. On prend un cylindre de rayon $r$ et de hauteur $h$. Le flux est nul à travers les deux bases, donc $2\pi r h\,E(r) = \frac{\lambda h}{\varepsilon_0}$ et $E(r) = \frac{\lambda}{2\pi\varepsilon_0\,r}$.
 
 ### Condensateur plan et Énergie électrostatique
 Dans un condensateur plan (deux armatures de surface $S$ séparées d'une épaisseur $e \ll \sqrt{S}$ portant $+q$ et $-q$, en négligeant les effets de bords), le champ entre les armatures est uniforme et vaut $E = \frac{\sigma}{\varepsilon_0} = \frac{q}{\varepsilon_0 S}$. La tension vaut $u = E\,e = \frac{q\,e}{\varepsilon_0 S}$, d'où la capacité $C = \frac{q}{u}$ :
@@ -92,6 +102,8 @@ En **régime stationnaire** ($\frac{\partial \rho}{\partial t} = 0$), on a **$\t
 * **Loi d'Ohm locale** : Dans un conducteur ohmique de conductivité $\sigma$ (ou $\gamma$, en $\text{S}\cdot\text{m}^{-1}$), **$\vec{j} = \sigma\,\vec{E}$**. Pour un conducteur cylindrique homogène de longueur $\ell$ et de section $S$ en conduction unidirectionnelle, $U = E\,\ell$ et $I = j\,S = \sigma\,E\,S$, d'où la loi d'Ohm macroscopique $U = R\,I$ avec **$R = \frac{\ell}{\sigma\,S}$**. La puissance volumique dissipée par effet Joule vaut $\vec{j}\cdot\vec{E} = \sigma E^2$ (soit $P_J = R\,I^2$ globalement).
 </CriticalFormula>
 
+**Des électrons lents, un signal rapide.** Dans un fil, les électrons dérivent de moins d'un millimètre par seconde. Pourtant, la lampe s'allume tout de suite : quand on ferme l'interrupteur, le champ électrique s'établit dans tout le circuit à une vitesse proche de celle de la lumière. Tous les électrons se mettent en mouvement presque en même temps.
+
 ---
 
 ## 3. Magnétostatique du vide
@@ -100,6 +112,8 @@ En **régime stationnaire** ($\frac{\partial \rho}{\partial t} = 0$), on a **$\t
 * **Force magnétique sur une charge ponctuelle** : $\vec{F}_m = q\,\vec{v}\wedge\vec{B}$. Sa puissance instantanée est toujours nulle ($\mathcal{P} = \vec{F}_m\cdot\vec{v} = 0$) : **un champ magnétique stationnaire peut courber la trajectoire d'une particule mais ne peut pas modifier son énergie cinétique** (contrairement au champ électrique).
 * **Force de Laplace** : Un conducteur filiforme rectiligne $AB$ parcouru par un courant $I$ placé dans un champ magnétique uniforme $\vec{B}_{\text{ext}}$ subit la force **$\vec{F}_L = I\,\vec{AB}\wedge\vec{B}_{\text{ext}}$**.
 * **Dipôle magnétique** : Une boucle plane d'aire $S$ parcourue par un courant $I$ (orientée par la règle de la main droite selon la normale $\vec{n}$) possède un **moment magnétique** **$\vec{m} = I\,S\,\vec{n}$** (en $\text{A}\cdot\text{m}^2$, dirigé du pôle Sud vers le pôle Nord de l'aimant équivalent). Placé dans un champ uniforme $\vec{B}$, il subit un couple **$\vec{\Gamma} = \vec{m}\wedge\vec{B}$** qui tend à aligner $\vec{m}$ sur $\vec{B}$ (principe de la boussole).
+
+* **Bobine de $N$ spires** : son moment magnétique vaut $m = N\,I\,S$. Le couple a pour norme $m\,B\,|\sin\theta|$, où $\theta$ est l'angle entre $\vec{m}$ et $\vec{B}$. Il s'annule pour $\theta = 0$ (équilibre stable) et pour $\theta = \pi$ (équilibre instable). Pour qu'un moteur tourne toujours dans le même sens, on inverse le courant à chaque demi-tour. Exemple : $100$ spires de $0{,}010\text{ m}^2$ parcourues par $2{,}0\text{ A}$ dans $0{,}50\text{ T}$ donnent un couple maximal de $1{,}0\text{ N}\cdot\text{m}$.
 
 ### Propriétés du champ magnétostatique et Théorème d'Ampère
 * **Conservation du flux magnétique** : Le flux de $\vec{B}$ à travers toute surface fermée est nul ($\oiint \vec{B}\cdot\mathrm{d}\vec{S} = 0$) ; par conséquent, **le flux magnétique se conserve le long de tout tube de champ**.
@@ -111,6 +125,8 @@ $$\oint_{\mathcal{C}} \vec{B}\cdot\mathrm{d}\vec{\ell} = \mu_0\,I_{\text{enlacé
 * **Fil rectiligne infini d'axe $(Oz)$ parcouru par $I$** (contour circulaire de rayon $r$) : $2\pi r B(r) = \mu_0 I \implies$ **$\vec{B}(r) = \frac{\mu_0\,I}{2\pi\,r}\,\vec{u}_\theta$** (à l'extérieur du fil).
 * **Solénoïde infini d'axe $(Oz)$ comportant $n = N/\ell$ spires par mètre** : Le champ est nul à l'extérieur et uniforme à l'intérieur : **$\vec{B}_{\text{int}} = \mu_0\,n\,I\,\vec{u}_z$**.
 </CriticalFormula>
+
+**Choisir un contour d'Ampère.** Chaque morceau doit être parallèle à $\vec{B}$ (avec une norme constante), perpendiculaire à $\vec{B}$, ou dans une zone où $\vec{B} = \vec{0}$. Seuls les morceaux parallèles comptent dans la circulation. Pour un solénoïde infini, on prend un rectangle à cheval sur les spires : un côté à l'intérieur, parallèle à l'axe, et l'autre à l'extérieur. On compte ensuite les spires qui traversent le rectangle.
 
 ### Application : la pince ampèremétrique
 Une pince ampèremétrique entoure un fil **sans ouvrir le circuit**. Pour un courant alternatif $i(t)$, elle utilise un tore de $N$ spires, de rayon moyen $R$ et de section $S$ :

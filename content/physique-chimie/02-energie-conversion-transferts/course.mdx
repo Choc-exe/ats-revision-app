@@ -39,7 +39,9 @@ Le premier principe est un principe de conservation de l'énergie. Pour une tran
 $$\Delta U = U_2 - U_1 = W + Q$$
 </CriticalFormula>
 
-* **Travail des forces de pression** : Au cours d'une transformation mécaniquement réversible (où la pression du système reste à chaque instant égale à la pression extérieure $P_{\text{ext}}$), le travail élémentaire reçu s'exprime par $\delta W = -P_{\text{ext}}\,\mathrm{d}V$. Dans un **diagramme de Watt $(P,V)$**, le travail reçu lors d'un cycle ou d'une transformation correspond à l'opposé de l'aire sous la courbe.
+* **Travail des forces de pression** : le travail élémentaire reçu vaut **toujours** $\delta W = -P_{\text{ext}}\,\mathrm{d}V$, où $P_{\text{ext}}$ est la pression extérieure.
+  * Si $P_{\text{ext}}$ est constante, même dans une transformation brutale : $W = -P_{\text{ext}}\,(V_2 - V_1)$. Exemple : un gaz passe brusquement de $2{,}0\text{ L}$ à $1{,}0\text{ L}$ sous $3{,}0\text{ bar}$, donc $W = +300\text{ J}$.
+  * Si la transformation est **mécaniquement réversible**, la pression $P$ du système est égale à $P_{\text{ext}}$ à chaque instant : $\delta W = -P\,\mathrm{d}V$. Dans un **diagramme de Watt $(P, V)$**, le travail reçu est alors l'opposé de l'aire sous la courbe si le volume augmente. Il est égal à cette aire si le volume diminue.
 * **Capacités thermiques** : Pour un gaz parfait ou une phase condensée incompressible et indilatable, la variation d'énergie interne élémentaire s'exprime à l'aide de la capacité thermique à volume constant $C_v$ :
 $$\mathrm{d}U = C_v\,\mathrm{d}T$$
 
@@ -66,6 +68,10 @@ $$\Delta H = Q_{\text{monobare}}$$
 La variation élémentaire s'exprime à l'aide de la capacité thermique à pression constante $C_p$ : $\mathrm{d}H = C_p\,\mathrm{d}T$. Pour un gaz parfait, la relation de Mayer relie les capacités molaires : $C_{p,\text{m}} - C_{v,\text{m}} = R$.
 </CriticalFormula>
 
+**Solide ou liquide.** Pour une masse $m$ de capacité thermique massique $c$ : $\Delta U \approx \Delta H = m\,c\,\Delta T$. Exemple : chauffer $2{,}0\text{ kg}$ d'eau de $10\text{ K}$ demande $2{,}0 \times 4180 \times 10 = 83{,}6\text{ kJ}$.
+
+**Quand la température varie dans le temps**, on écrit le bilan pendant une petite durée $\mathrm{d}t$ : $m\,c\,\mathrm{d}T = \Phi\,\mathrm{d}t$, où $\Phi$ est la puissance thermique **reçue** (négative si le système en perd). On obtient une équation différentielle sur $T(t)$.
+
 ### Changements d'état d'un corps pur
 Lors d'un changement d'état à pression constante (fusion, vaporisation, sublimation), la température du corps pur reste constante (palier de température). Le transfert thermique reçu s'exprime par :
 $$Q = m\,\ell \quad \text{ou} \quad Q = n\,L$$
@@ -87,6 +93,8 @@ Sur un palier, avec $L$ le point de liquide saturé, $V$ le point de vapeur satu
 $$x_v = \frac{m_v}{m} = \frac{v_M - v_L}{v_V - v_L} = \frac{h_M - h_L}{h_V - h_L}$$
 </CriticalFormula>
 
+**Nommer un état** sur l'un ou l'autre diagramme : à gauche de la courbe de saturation, le fluide est un **liquide** seul ; sur son bord gauche, un liquide saturé ; à l'intérieur, un **mélange** liquide-vapeur ; sur son bord droit, une vapeur saturée ; à droite, une **vapeur sèche**, dite aussi surchauffée.
+
 ---
 
 ## 4. Second principe de la thermodynamique et Entropie
@@ -104,6 +112,14 @@ $$\Delta S = S_{\text{ech}} + S_{\text{cre}} \quad \text{avec} \quad S_{\text{cr
 Si le système échange de la chaleur avec un thermostat unique de température constante $T_0$, l'entropie échangée vaut $S_{\text{ech}} = \frac{Q}{T_0}$. Pour un gaz parfait subissant une transformation adiabatique et réversible (isentropique, $S_{\text{cre}} = 0$), les **lois de Laplace** s'appliquent :
 $$P^{1-\gamma}T^\gamma = \text{cte} \quad ; \quad P\,V^\gamma = \text{cte} \quad ; \quad T\,V^{\gamma-1} = \text{cte}$$
 où $\gamma = \frac{C_p}{C_v}$ est le coefficient isentropique.
+
+Les lois de Laplace sont **fausses** pour une transformation brutale, même adiabatique : l'entropie créée n'est pas nulle.
+
+**Entropie créée sur un cycle.** À la fin d'un cycle, $\Delta U = 0$ et $\Delta S = 0$. Avec deux thermostats, $S_{\text{ech}} = \frac{Q_C}{T_C} + \frac{Q_F}{T_F}$, donc :
+
+$$S_{\text{cre}} = -\left(\frac{Q_C}{T_C} + \frac{Q_F}{T_F}\right) \ge 0$$
+
+Exemple : un moteur reçoit $Q_C = 1000\text{ J}$ à $500\text{ K}$ et cède $700\text{ J}$ à $300\text{ K}$, donc $Q_F = -700\text{ J}$. $S_{\text{cre}} = -(2{,}00 - 2{,}33) = 0{,}33\text{ J}\cdot\text{K}^{-1}$ : ce cycle est possible, mais irréversible. Un résultat négatif voudrait dire que la machine est impossible.
 
 ---
 
@@ -195,6 +211,8 @@ où $h$ est l'enthalpie massique et $w_{\text{indiqué}}$ le travail indiqué re
 * **Détendeur adiabatique** : $q_{\text{ext}} = 0$, $w_{\text{indiqué}} = 0$, et les variations cinétiques/potentielles sont négligeables $\implies \Delta h = 0$ : la détente est **isenthalpique**.
 * **Turbine / Compresseur** : l'analyse s'effectue à l'aide des diagrammes thermodynamiques d'état de l'eau ou des fluides frigorigènes ((T,s), (p,h)).
 </CriticalFormula>
+
+**Passer aux puissances.** On multiplie les grandeurs massiques par le débit massique $D_m$, en $\text{kg}\cdot\text{s}^{-1}$ : $\mathcal{P}_i = D_m\,w_i$ et $\Phi = D_m\,q$. Exemple : $D_m = 0{,}020\text{ kg}\cdot\text{s}^{-1}$ et $q = 150\text{ kJ}\cdot\text{kg}^{-1}$ donnent $\Phi = 3{,}0\text{ kW}$.
 
 ### Lire un cycle sur un diagramme $(P, h)$
 Pour une machine frigorifique, chaque étape se lit directement (figure 2.1, à droite) :

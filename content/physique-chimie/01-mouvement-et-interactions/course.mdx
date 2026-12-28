@@ -75,6 +75,31 @@ $$\tau = \frac{m}{h} \quad \text{et} \quad v_{\text{lim}} = \frac{m\,g}{h} = g\,
 
 Si la force de frottement n'est pas proportionnelle à la vitesse (ex: frottement quadratique $f = k\,v^2$), la vitesse limite se détermine directement en imposant la condition de régime permanent $\dot{v}_z = 0$, soit $m\,g - k\,v_{\text{lim}}^2 = 0 \implies v_{\text{lim}} = \sqrt{\frac{m\,g}{k}}$.
 
+### Résoudre avec un ordinateur : la méthode d'Euler
+Quand l'équation n'a pas de solution simple, on avance par petits pas de durée $\mathrm{d}t$. Pendant un pas, on suppose que la vitesse et l'accélération ne changent pas :
+1. on calcule l'accélération $a$ avec le principe fondamental ;
+2. on met à jour la position : $z$ devient $z + v\,\mathrm{d}t$ ;
+3. on met à jour la vitesse : $v$ devient $v + a\,\mathrm{d}t$.
+
+```python
+g = 9.8      # m/s²
+m = 0.10     # kg
+h = 0.050    # kg/s
+dt = 0.01    # s
+v_lim = m * g / h
+t = 0
+z = 0
+v = 0
+while v < 0.95 * v_lim:
+    a = g - h * v / m
+    z = z + v * dt      # avec l'ancienne vitesse
+    v = v + a * dt
+    t = t + dt
+print(t, z)
+```
+
+Le programme trouve $t \approx 6{,}0\text{ s}$. C'est bien $3\tau$, avec $\tau = \frac{m}{h} = 2{,}0\text{ s}$. Plus $\mathrm{d}t$ est petit, plus le résultat est précis.
+
 ---
 
 ## 3. Énergie mécanique
@@ -83,6 +108,8 @@ Si la force de frottement n'est pas proportionnelle à la vitesse (ex: frottemen
 * **Travail et puissance** : La puissance instantanée d'une force $\vec{F}$ appliquée à un point animé d'une vitesse $\vec{v}$ vaut $\mathcal{P} = \vec{F} \cdot \vec{v}$. Pour une force constante $\vec{F}$ lors d'un déplacement de $A$ vers $B$, le travail vaut $W_{A \to B}(\vec{F}) = \vec{F} \cdot \vec{AB}$. Le travail est **moteur** si $W > 0$, **résistant** si $W < 0$, et **nul** si la force est constamment orthogonale au déplacement ($\vec{F} \perp \vec{v}$).
 * **Théorème de l'énergie cinétique (TEC)** : Dans un référentiel galiléen, la variation de l'énergie cinétique $E_c = \frac{1}{2}m\,v^2$ entre deux états $A$ et $B$ est égale à la somme des travaux de toutes les forces extérieures :
 $$\Delta E_c = E_c(B) - E_c(A) = \sum W_{A \to B}(\vec{F}_{\text{ext}})$$
+
+* **Frottement de norme constante $f$** : il est toujours opposé à la vitesse. Sur un trajet de longueur $\ell$, même s'il est courbe, son travail vaut $W = -f\,\ell$. Il dépend du chemin : cette force n'est pas conservative. Exemple : $f = 200\text{ N}$ sur $30\text{ m}$ donne $W = -6{,}0\text{ kJ}$.
 
 ### Forces conservatives, énergie potentielle et énergie mécanique
 Une force est dite **conservative** si son travail ne dépend pas du chemin suivi et dérive d'une énergie potentielle $E_p$ telle que $W_{A \to B}(\vec{F}_{\text{cons}}) = E_p(A) - E_p(B) = -\Delta E_p$.
@@ -95,6 +122,8 @@ $$F_x(x) = -\frac{\mathrm{d}E_p}{\mathrm{d}x}$$
 Les deux expressions fondamentales d'énergie potentielle à connaître par cœur sont (à une constante additive près) :
 * **Pesanteur uniforme** (axe $Oz$ vertical ascendant) : **$E_{pp}(z) = m\,g\,z$**.
 * **Élastique (ressort idéal de raideur $k$ et d'allongement $x$)** : **$E_{pe}(x) = \frac{1}{2}k\,x^2$**.
+
+Regarde toujours le sens de l'axe : s'il est orienté vers le bas, $E_{pp}(z) = -m\,g\,z$. Le long d'un rail, même courbe, si $x$ est la distance mesurée sur le rail, $-\frac{\mathrm{d}E_p}{\mathrm{d}x}$ donne la composante de la force conservative dans la direction du mouvement.
 
 L'**énergie mécanique** est définie par $E_m = E_c + E_p$. En présence de forces non conservatives $\vec{F}_{\text{nc}}$ (comme les frottements), le **théorème de la puissance mécanique** s'écrit :
 $$\frac{\mathrm{d}E_m}{\mathrm{d}t} = \sum \mathcal{P}(\vec{F}_{\text{nc}})$$
@@ -117,6 +146,8 @@ $$F_x(x_{\text{eq}}) = 0 \iff \left(\frac{\mathrm{d}E_p}{\mathrm{d}x}\right)_{x_
 * **Équilibre instable** : Correspond à un **maximum local** d'énergie potentielle ($\frac{\mathrm{d}^2 E_p}{\mathrm{d}x^2}(x_{\text{eq}}) < 0$, sommet d'une colline). Tout petit déplacement écarte définitivement le point de $x_{\text{eq}}$.
 * Comme $E_c = E_m - E_p(x) \ge 0$, le mouvement n'est physiquement possible que dans les régions où **$E_p(x) \le E_m$**.
 
+**Lire un diagramme d'énergie.** On trace la droite horizontale $E = E_m$. Aux points où elle coupe la courbe $E_p(x)$, la vitesse est nulle : le point matériel fait demi-tour. Coincé entre deux de ces **points de rebroussement**, il oscille : c'est un **état lié**. S'il n'est arrêté que d'un côté, il finit par partir à l'infini : c'est un **état non lié**.
+
 ---
 
 ## 5. Oscillations libres au voisinage d'un équilibre stable
@@ -130,6 +161,10 @@ $$\ddot{x} + \omega_0^2\,x = 0 \quad \text{avec} \quad \omega_0 = \sqrt{\frac{k}
 
 La solution générale s'écrit $x(t) = A\cos(\omega_0 t) + B\sin(\omega_0 t) = X_m \cos(\omega_0 t + \varphi)$, où les constantes se déterminent à l'aide des conditions initiales $x(0)$ et $\dot{x}(0)$. L'énergie mécanique totale est constante et vaut **$E_m = \frac{1}{2}k\,X_m^2 = \frac{1}{2}m\,\omega_0^2\,X_m^2$** ; au cours du temps, $E_c(t)$ et $E_p(t)$ s'échangent périodiquement avec une période égale à $\frac{T_0}{2}$.
 
+**Trouver l'équation avec l'énergie.** Sans frottement, on écrit $\frac{\mathrm{d}E_m}{\mathrm{d}t} = 0$, puis on simplifie par la vitesse. Pour le ressort : $m\,\dot{x}\,\ddot{x} + k\,x\,\dot{x} = 0$, donc $m\,\ddot{x} + k\,x = 0$. Cette méthode marche aussi quand le mouvement n'est pas rectiligne. Si l'équation contient $\sin\theta$ et si l'angle reste petit, on utilise $\sin\theta \approx \theta$, avec $\theta$ en radians.
+
+**Ressort vertical.** Une masse est suspendue à un ressort, et $x$ est l'allongement, compté vers le bas. Le poids déplace la position d'équilibre : le ressort est allongé de $x_{\text{éq}}$, tel que $k\,x_{\text{éq}} = m\,g$. On pose $X = x - x_{\text{éq}}$ : le poids disparaît de l'équation, et $\ddot{X} + \omega_0^2\,X = 0$. La pulsation est la même qu'à l'horizontale. Exemple : $m = 2{,}0\text{ kg}$, $k = 400\text{ N}\cdot\text{m}^{-1}$ et $g = 10\text{ m}\cdot\text{s}^{-2}$ donnent $x_{\text{éq}} = 5{,}0\text{ cm}$.
+
 ### Oscillateur harmonique amorti
 En ajoutant une force de frottement fluide visqueux $\vec{f} = -h\,\dot{x}\,\vec{u}_x$, le PFD donne $m\ddot{x} + h\dot{x} + kx = 0$.
 
@@ -142,3 +177,11 @@ L'étude du discriminant de l'équation caractéristique $r^2 + \frac{\omega_0}{
 1. **Régime pseudopériodique ($Q > \frac{1}{2}$, $\Delta < 0$)** : Le système oscille avec une amplitude qui décroît exponentiellement selon un temps caractéristique d'amortissement $\tau_{\text{amort}} = \frac{2Q}{\omega_0}$ et une pseudopériode $T = \frac{T_0}{\sqrt{1 - \frac{1}{4Q^2}}}$. Plus $Q$ est grand devant $1$, plus le nombre d'oscillations visibles avant amortissement est élevé ($N_{\text{osc}} \approx Q$).
 2. **Régime critique ($Q = \frac{1}{2}$, $\Delta = 0$)** : Retour à l'équilibre le plus rapide possible sans dépassement ni oscillation.
 3. **Régime apériodique ($Q < \frac{1}{2}$, $\Delta > 0$)** : Amortissement fort ; le système revient lentement vers sa position d'équilibre sans jamais osciller.
+
+**Solutions.** Les constantes $A$ et $B$ se trouvent avec $x(0)$ et $\dot{x}(0)$.
+
+| Régime | Racines de l'équation caractéristique | Solution $x(t)$ |
+| :--- | :--- | :--- |
+| Pseudopériodique | $-\frac{\omega_0}{2Q} \pm j\,\Omega$, avec $\Omega = \omega_0\sqrt{1 - \frac{1}{4Q^2}}$ | $e^{-\frac{\omega_0 t}{2Q}}\left(A\cos\Omega t + B\sin\Omega t\right)$ |
+| Critique | $-\omega_0$ (racine double) | $(A + B\,t)\,e^{-\omega_0 t}$ |
+| Apériodique | $r_1$ et $r_2$, réelles négatives | $A\,e^{r_1 t} + B\,e^{r_2 t}$ |

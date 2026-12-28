@@ -42,6 +42,10 @@ $$s(x, t) = A\cos(\omega t - kx) + A\cos(\omega t + kx) = 2A\cos(kx)\,\cos(\omeg
 * **Ventres de vibration** : Points d'amplitude maximale $2A$ ($|\cos(kx_V)| = 1 \iff kx_V = p\pi$).
 * La distance entre **deux nœuds consécutifs** (ou entre **deux ventres consécutifs**) est toujours égale à **$\frac{\lambda}{2}$** (et la distance entre un nœud et le ventre voisin vaut $\frac{\lambda}{4}$).
 
+**Corde fixée à ses deux bouts.** Les extrémités sont forcément des nœuds. Une onde stationnaire de longueur d'onde donnée n'existe donc que si la corde contient un nombre entier $n$ de **fuseaux**, longs chacun de $\frac{\lambda}{2}$ : c'est le **mode** $n$. Le mode $1$ est le **fondamental**, les suivants sont les **harmoniques**, dont les fréquences sont des multiples de celle du fondamental. Une corde pincée vibre selon plusieurs modes à la fois. Si on immobilise un point, il ne reste que les modes qui ont un nœud à cet endroit.
+
+**Exemple.** Une corde de $1{,}2\text{ m}$, où la célérité vaut $240\text{ m}\cdot\text{s}^{-1}$, montre trois fuseaux. Chacun mesure $0{,}40\text{ m}$, donc $\lambda = 0{,}80\text{ m}$ et $f = \frac{c}{\lambda} = 300\text{ Hz}$.
+
 ---
 
 <SchemaPlaceholder src="/images/physique-chimie/onde-stationnaire.svg" alt="Onde stationnaire du troisième mode, avec ses nœuds et ses ventres" caption="Figure 7.1 — Mode n = 3 d'une onde stationnaire entre deux extrémités fixes." />
@@ -63,6 +67,11 @@ Dans le vide, l'évolution locale des champs est régie par les quatre **équati
 Dans une zone de l'espace vide de charge et de courant, le couplage entre les dérivées spatiales et temporelles de $\vec{E}$ et $\vec{B}$ (via Maxwell-Faraday et Maxwell-Ampère) conduit pour une onde plane dépendant de $x$ et $t$ à l'équation de d'Alembert 1D : $\frac{\partial^2 \vec{E}}{\partial x^2} - \mu_0\varepsilon_0\frac{\partial^2 \vec{E}}{\partial t^2} = \vec{0}$.
 * **Célérité de la lumière dans le vide** : **$c = \frac{1}{\sqrt{\varepsilon_0\,\mu_0}} \approx 3{,}00 \times 10^8\text{ m}\cdot\text{s}^{-1}$**.
 * **Relation de dispersion dans le vide** : En injectant une solution harmonique en $\cos(\omega t - kx)$, on obtient $\left(-k^2 + \frac{\omega^2}{c^2}\right)\vec{E} = \vec{0} \implies$ **$k = \frac{\omega}{c}$** (le vide est un milieu non dispersif).
+
+**Démonstration à savoir refaire.** On cherche une onde de la forme $\vec{E} = E(x, t)\,\vec{u}_y$ et $\vec{B} = B(x, t)\,\vec{u}_z$, sans charge ni courant.
+* Maxwell-Faraday, projetée sur $\vec{u}_z$ : $\frac{\partial E}{\partial x} = -\frac{\partial B}{\partial t}$.
+* Maxwell-Ampère, projetée sur $\vec{u}_y$ : $-\frac{\partial B}{\partial x} = \mu_0\varepsilon_0\,\frac{\partial E}{\partial t}$.
+* On dérive la première par rapport à $x$ et la seconde par rapport à $t$. D'après le théorème de Schwarz, $\frac{\partial^2 B}{\partial x\,\partial t} = \frac{\partial^2 B}{\partial t\,\partial x}$. On élimine $B$ : $\frac{\partial^2 E}{\partial x^2} = \mu_0\varepsilon_0\,\frac{\partial^2 E}{\partial t^2}$.
 
 ---
 
@@ -108,3 +117,5 @@ $$\langle \Pi \rangle = \frac{1}{2}\,\varepsilon_0\,c\,E_0^2 = \frac{E_0^2}{2\,\
 * **Effet photovoltaïque** : Dans une jonction semi-conductrice éclairée, l'absorption de photons d'énergie suffisante crée des paires électron-trou qui sont séparées par le champ électrique interne de la jonction, générant un courant électrique continu : l'énergie électromagnétique est directement convertie en énergie électrique.
 * **Point de puissance maximale (MPP) et Rendement** : Sur la caractéristique courant-tension $I = f(U)$ d'une cellule photovoltaïque éclairée (en convention générateur, entre la tension à vide $U_{\text{co}}$ et le courant de court-circuit $I_{\text{cc}}$), la puissance électrique fournie est $P_{\text{élec}}(U) = U \cdot I(U)$. Elle passe par un maximum **$P_{\max} = U_m\,I_m$** au point de fonctionnement optimal $(U_m, I_m)$. Si la cellule de surface utile $S$ reçoit une puissance surfacique lumineuse $\varphi_{\text{inc}}$, son **rendement de conversion maximal** vaut :
 $$\eta_{\max} = \frac{P_{\max}}{\mathcal{P}_{\text{reçue}}} = \frac{U_m\,I_m}{\varphi_{\text{inc}}\,S}$$
+
+* **Point de fonctionnement** : une résistance $R$ branchée sur la cellule impose $I = \frac{U}{R}$. On trace cette droite sur la caractéristique de la cellule : l'intersection donne $U$ et $I$. Exemple : si la droite de $R = 5{,}0\ \Omega$ coupe la courbe en $U = 20\text{ V}$, alors $I = 4{,}0\text{ A}$ et $\mathcal{P} = 80\text{ W}$. La puissance n'est maximale que pour une seule valeur de $R$.

@@ -54,6 +54,8 @@ $$\tau\frac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = E \quad \text{avec} \quad \tau =
 * **Décharge ($E = 0$, $u_C(0) = U_0$)** : $\tau\frac{\mathrm{d}u_C}{\mathrm{d}t} + u_C = 0 \implies u_C(t) = U_0\,e^{-\frac{t}{\tau}}$.
 * La durée du régime transitoire est de l'ordre de **$3\tau$ à $5\tau$** (à $t = 3\tau$, $95\,\%$ de l'évolution est accomplie ; à $t = 5\tau$, $99\,\%$).
 
+**Attention au signe.** $i = C\,\frac{\mathrm{d}u_C}{\mathrm{d}t}$ suppose que $i$ **arrive** sur l'armature positive : c'est la convention récepteur. Si le sujet note $i$ le courant de décharge, qui en part, alors $i = -C\,\frac{\mathrm{d}u_C}{\mathrm{d}t}$. Regarde les flèches avant d'écrire la loi des mailles.
+
 ### Circuit RL série (Premier ordre)
 Lors de l'établissement du courant ($i(0) = 0$) sous un échelon de tension $E$, la loi des mailles $R\,i + L\frac{\mathrm{d}i}{\mathrm{d}t} = E$ conduit à une constante de temps **$\tau = \frac{L}{R}$**, soit $i(t) = \frac{E}{R}\left(1 - e^{-\frac{t}{\tau}}\right)$ et une tension aux bornes de la bobine $u_L(t) = E\,e^{-\frac{t}{\tau}}$.
 
@@ -84,6 +86,10 @@ Comme en mécanique, trois régimes transitoires existent selon la valeur de $Q$
 
 <SchemaPlaceholder src="/images/physique-chimie/regimes-transitoires.svg" alt="Charge et décharge d'un condensateur, réponse d'un circuit RLC selon Q" caption="Figure 3.1 — Régimes transitoires d'un circuit RC et d'un circuit RLC série." />
 
+**Solutions.** Elles ont la même forme que pour l'oscillateur amorti (tableau du chapitre 1). Avec un échelon $E$, on ajoute la solution constante $u_C = E$. Les deux constantes se trouvent avec $u_C(0)$ et $i(0) = C\,\frac{\mathrm{d}u_C}{\mathrm{d}t}(0)$, qui sont continues. Exemple sans second membre : $r_1 = -2\text{ s}^{-1}$, $r_2 = -3\text{ s}^{-1}$, $u_C(0) = 1\text{ V}$ et $i(0) = 0$ donnent $u_C(t) = 3\,e^{-2t} - 2\,e^{-3t}$, en volts.
+
+**Avec un ordinateur.** On suit deux grandeurs à la fois, $u_C$ et $i$. À chaque pas, on calcule d'abord les **deux** variations avec les anciennes valeurs, $\frac{i}{C}\,\mathrm{d}t$ et $\frac{E - R\,i - u_C}{L}\,\mathrm{d}t$, puis on met à jour $u_C$ et $i$. Pour cumuler une énergie, on ajoute à chaque pas la puissance multipliée par $\mathrm{d}t$.
+
 ---
 
 ## 3. Circuits linéaires en régime sinusoïdal établi (RSE)
@@ -98,6 +104,24 @@ L'impédance complexe d'un dipôle passif est définie par $\underline{Z} = \fra
 * **Condensateur $C$** : **$\underline{Z}_C = \frac{1}{j\,C\,\omega} = -\frac{j}{C\,\omega}$** ($Z_C = \frac{1}{C\omega}$, tension en retard de $\varphi = -\frac{\pi}{2}$ sur le courant).
 * **Associations** : En série, $\underline{Z}_{\text{eq}} = \underline{Z}_1 + \underline{Z}_2$ ; en parallèle, $\frac{1}{\underline{Z}_{\text{eq}}} = \frac{1}{\underline{Z}_1} + \frac{1}{\underline{Z}_2}$.
 </CriticalFormula>
+
+### Diviseur de tension et comportements limites
+
+<CriticalFormula title="À connaître absolument — Diviseur de tension">
+$\underline{Z}_1$ et $\underline{Z}_2$ sont en série sous la tension $\underline{e}$, et aucun courant n'est prélevé en sortie. La tension $\underline{s}$ aux bornes de $\underline{Z}_2$ vaut :
+$$\underline{s} = \frac{\underline{Z}_2}{\underline{Z}_1 + \underline{Z}_2}\,\underline{e}$$
+</CriticalFormula>
+
+Le module de $\frac{\underline{s}}{\underline{e}}$ donne le rapport des amplitudes, son argument donne l'avance de phase de la sortie. Exemple : une résistance $R$ puis une bobine $L$, avec la sortie sur la bobine. $\frac{\underline{s}}{\underline{e}} = \frac{jL\omega}{R + jL\omega}$, de module $\frac{L\omega}{\sqrt{R^2 + (L\omega)^2}}$.
+
+**Pour vérifier un résultat**, on regarde les fréquences extrêmes :
+
+| | Très basse fréquence | Très haute fréquence |
+| :--- | :--- | :--- |
+| Condensateur | interrupteur ouvert | fil |
+| Bobine idéale | fil | interrupteur ouvert |
+
+**Décalage dans le temps.** Un déphasage $\varphi$, en radians, correspond à une durée $\Delta t = \frac{|\varphi|}{2\pi}\,T$. Exemple : $\frac{\pi}{4}$ à $100\text{ Hz}$ donne $\Delta t = 1{,}25\text{ ms}$.
 
 ### Puissance moyenne, Facteur de puissance et Transport d'énergie
 En régime sinusoïdal établi, la valeur efficace d'un signal sinusoïdal d'amplitude $X_m$ vaut **$X_{\text{eff}} = \frac{X_m}{\sqrt{2}}$**.

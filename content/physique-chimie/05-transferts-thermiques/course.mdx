@@ -71,6 +71,10 @@ En régime stationnaire (ou quasi stationnaire), la loi de Fourier intégrée es
 
 <SchemaPlaceholder alt="Schéma d'une paroi multicouche (brique, isolant, plâtre) et son schéma électrique équivalent de résistances thermiques en série" caption="Figure 5.1 — Paroi composite en régime stationnaire et schéma électrique équivalent de résistances thermiques en série." src="/images/physique-chimie/resistances-thermiques-serie.png"/>
 
+**Températures aux interfaces.** En série, le même flux $\Phi$ traverse toutes les couches. Chaque résistance fait baisser la température de $R_{\text{th}}\,\Phi$. Exemple : de $20\text{ °C}$ à $0\text{ °C}$ à travers $0{,}20$, $0{,}50$ et $0{,}10\text{ K}\cdot\text{W}^{-1}$. $\Phi = \frac{20}{0{,}80} = 25\text{ W}$, donc les deux interfaces sont à $15\text{ °C}$ et à $2{,}5\text{ °C}$. C'est la couche la plus isolante qui prend le plus grand écart.
+
+**Pont thermique.** C'est une zone où l'isolant est interrompu : bord d'une dalle, angle, tour de fenêtre. Ses pertes s'ajoutent à celles du mur : $\Phi = \psi\,L\,\Delta T$, où $\psi$ (en $\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$) est donné et $L$ est la longueur du pont.
+
 ---
 
 ## 3. Transfert conducto-convectif pariétal et Régime quasi stationnaire
@@ -84,12 +88,22 @@ $$\Phi = h\,S\,(T_p - T_f) = \frac{T_p - T_f}{R_{\text{th, conv}}} \quad \text{a
 où $h$ (en $\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$) est le coefficient de transfert thermique conducto-convectif pariétal.
 </CriticalFormula>
 
+**Lame d'air.** L'air conduit très mal la chaleur, donc il isole bien, à condition de rester **immobile**. Dans une lame trop épaisse, l'air chaud monte et l'air froid descend : cette convection transporte de l'énergie, et élargir la lame ne sert plus à rien.
+
+**Condensation.** L'air contient de la vapeur d'eau, de pression partielle $p_v$. De la buée se dépose sur une surface si $p_v$ dépasse la pression de vapeur saturante à la température **de cette surface**. Exemple : $p_v = 1{,}70\text{ kPa}$ et une vitre à $13\text{ °C}$, où $p_{\text{sat}} \approx 1{,}50\text{ kPa}$ : il y a de la buée.
+
 ### Bilan d'énergie en régime quasi stationnaire (ARQS thermique)
 Considérons un système condensé de capacité thermique $C$ et de température uniforme $T(t)$ relié par une résistance thermique globale $R_{\text{th}}$ à un thermostat de température constante $T_{\text{ext}}$.
 * En appliquant le premier principe sur une durée $\mathrm{d}t$ : $\mathrm{d}U = C\,\mathrm{d}T = \delta Q_{\text{reçu}} = \Phi_{\text{reçu}}\,\mathrm{d}t = \frac{T_{\text{ext}} - T(t)}{R_{\text{th}}}\,\mathrm{d}t$.
 * On obtient une équation différentielle linéaire du premier ordre à coefficients constants :
 $$\tau\frac{\mathrm{d}T}{\mathrm{d}t} + T(t) = T_{\text{ext}} \quad \text{avec} \quad \tau = R_{\text{th}}\,C$$
 La température évolue exponentiellement vers $T_{\text{ext}}$ selon la loi **$T(t) = T_{\text{ext}} + \big(T(0) - T_{\text{ext}}\big)\,e^{-\frac{t}{\tau}}$**.
+
+**Avec un chauffage de puissance $\mathcal{P}$**, on ajoute ce terme au bilan :
+
+$$C\,\frac{\mathrm{d}T}{\mathrm{d}t} = \mathcal{P} - \frac{T - T_{\text{ext}}}{R_{\text{th}}}$$
+
+La constante de temps reste $\tau = R_{\text{th}}\,C$, mais la température tend vers $T_{\text{ext}} + R_{\text{th}}\,\mathcal{P}$. Exemple : $R_{\text{th}} = 5{,}0 \times 10^{-3}\text{ K}\cdot\text{W}^{-1}$, $\mathcal{P} = 3{,}0\text{ kW}$ et $T_{\text{ext}} = 5\text{ °C}$ donnent une température finale de $20\text{ °C}$. Quand la température revient à sa valeur de départ, l'énergie fournie par le chauffage est égale à l'énergie perdue.
 
 ---
 
@@ -106,6 +120,8 @@ $$\varphi = \sigma\,T^4 \quad \implies \quad \Phi_{\text{émis}} = S\,\sigma\,T^
 </CriticalFormula>
 
 *Application* : Le Soleil ($T_S \approx 5\,800\text{ K}$) émet principalement dans le domaine **visible** ($\lambda_{\max} \approx 500\text{ nm}$), tandis que la Terre ($T_T \approx 288\text{ K} = 15^\circ\text{C}$) émet dans l'**infrarouge lointain** ($\lambda_{\max} \approx 10\,\mu\text{m}$), ce qui permet l'utilisation de caméras thermiques infrarouges.
+
+**À distance d'une source.** La puissance $\mathcal{P}$ émise dans toutes les directions se répartit sur des sphères de plus en plus grandes. À la distance $d$, le flux surfacique vaut $\varphi = \frac{\mathcal{P}}{4\pi d^2}$ : il est divisé par $4$ quand la distance double. Exemple : $100\text{ W}$ à $2{,}0\text{ m}$ donnent $2{,}0\text{ W}\cdot\text{m}^{-2}$.
 
 ### Bilan radiatif de la Terre : Albédo et Effet de serre
 * **Albédo $A$** : Fraction de la puissance solaire incidente qui est directement réfléchie ou diffusée vers l'espace par la Terre (nuages, glaces, océans, sols) sans être absorbée ($0 \le A \le 1$, avec $A \approx 0{,}30$ pour la Terre).
