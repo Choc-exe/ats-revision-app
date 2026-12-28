@@ -1,66 +1,331 @@
 ---
-title: "Devoir — Barrière de parking"
-duration: "1h"
-points: 20
+title: "DS — Barrière automatique de parking"
+duration: "4h"
+points: 120
+program: "logique combinatoire et séquentielle, diagrammes d'états, chronogrammes, programme Python. Révisions : analyse de système, cinématique et systèmes asservis."
 ---
 
-Une barrière de parking est commandée par un automate. Entrées : `t` (ticket valide), `p` (présence d'un véhicule sous la barrière), `h` (barrière en haut), `b` (barrière en bas), `u` (arrêt d'urgence). Sorties : `KM` (moteur, montée), `KD` (moteur, descente), `F` (feu vert).
+Une barrière contrôle l'entrée d'un parking. Un visiteur prend un ticket, un abonné est reconnu par la lecture de sa plaque. La lisse se lève, le véhicule passe, puis la lisse redescend.
 
-## Partie I — Logique combinatoire (7 points)
+<SchemaPlaceholder src="/images/sii/ds/06-barriere.svg" alt="À gauche, la barrière vue de face : motoréducteur, lisse qui tourne d'un angle thêta, feu. À droite, la voie vue de dessus : un véhicule passe d'abord sur la boucle e, à côté de la borne, puis sur la boucle v, sous la lisse" caption="Figure 1 — La barrière. Les boucles, enterrées dans la chaussée, détectent les véhicules." />
 
-1. **(2 pts)** Le feu est vert si la barrière est en haut et si l'arrêt d'urgence n'est pas enclenché. Écrire $F$.
-2. **(2 pts)** Une alarme $A$ se déclenche si les capteurs $h$ et $b$ valent $1$ en même temps, ou si un véhicule est présent alors que la barrière est en bas. Écrire et factoriser $A$.
-3. **(3 pts)** Le moteur ne doit jamais recevoir $K_M$ et $K_D$ ensemble. À partir de deux demandes $d_M$ et $d_D$, écrire $K_M$ et $K_D$ pour que la montée soit prioritaire. Vérifier avec une table de vérité.
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Ouverture | lisse levée en au plus $2{,}5\ \text{s}$ |
+| 1.2 | Débit | au moins 300 véhicules par heure |
+| 1.3 | Sécurité | la lisse ne touche jamais un véhicule |
+| 1.4 | Incendie | l'alarme lève la lisse dans tous les cas |
+| 1.5 | Vent | écart de position de la lisse d'au plus $2^\circ$ sous l'effet du vent |
 
-<DsSolution title="Corrigé de la partie I" points="7 pts">
+**Variables logiques d'entrée** : `t` (ticket pris), `a` (abonné reconnu), `c` (parking complet), `f` (alarme incendie), `u` (arrêt d'urgence), `h` (lisse en haut), `b` (lisse en bas), `v` (véhicule sous la lisse), `e` (véhicule devant la lisse), `r` (remise en service). **Sorties** : `KM` (monter), `KD` (descendre), `FV` (feu vert ; sinon le feu est rouge).
 
-1. $F = h \cdot \overline{u}$.
-2. $A = h\,b + p\,b = b\,(h + p)$.
-3. $K_M = d_M$ et $K_D = d_D \cdot \overline{d_M}$.
+## Partie I — Analyse et débit (12 points)
 
-   | $d_M$ | $d_D$ | $K_M$ | $K_D$ |
-   | :---: | :---: | :---: | :---: |
-   | 0 | 0 | 0 | 0 |
-   | 0 | 1 | 0 | 1 |
-   | 1 | 0 | 1 | 0 |
-   | 1 | 1 | 1 | 0 |
+1. **(3 pts)** Placer dans la chaîne d'information et dans la chaîne de puissance, avec leur fonction : boucles magnétiques, automate, panneau « complet », réseau électrique, variateur, moteur asynchrone, réducteur et mécanisme à bielle, lisse.
+2. **(2 pts)** Proposer un essai chiffré qui permettrait de vérifier l'exigence 1.3. Par quel lien SysML le relie-t-on à cette exigence ?
+3. **(3 pts)** Pour un visiteur, on compte : ticket $3\ \text{s}$, montée $2\ \text{s}$, passage $3\ \text{s}$, attente $2\ \text{s}$, descente $2\ \text{s}$. Calculer le débit et conclure sur l'exigence 1.2.
+4. **(2 pts)** Quand des abonnés se suivent, la lisse reste levée et il en passe un toutes les $4\ \text{s}$. À l'heure de pointe, 40 % des véhicules sont des abonnés, et on admet qu'un abonné compte toujours pour $4\ \text{s}$. Calculer la durée moyenne par véhicule, puis le débit.
+5. **(2 pts)** Pendant $20$ minutes, il n'arrive que des visiteurs, à raison de 360 par heure. Combien de véhicules attendent à la fin ? Au bout de combien de temps le dernier arrivé sera-t-il passé ?
 
-   $K_M$ et $K_D$ ne valent jamais $1$ ensemble.
+<DsSolution title="Corrigé de la partie I" points="12 pts">
 
-</DsSolution>
+1. Chaîne d'information : boucles magnétiques (acquérir), automate (traiter), panneau « complet » (communiquer). Chaîne de puissance : réseau électrique (alimenter), variateur (moduler), moteur asynchrone (convertir), réducteur et mécanisme à bielle (transmettre), lisse (agir).
 
-## Partie II — Diagramme d'états (8 points)
+2. Par exemple : 100 fermetures avec un véhicule d'essai arrêté sous la lisse, à différentes positions ; aucun contact n'est admis. L'essai est relié à l'exigence par un lien « verify ».
 
-Fonctionnement : la barrière est en bas. Un ticket valide la fait monter. Une fois en haut, elle attend que le véhicule soit passé (front descendant de $p$), puis encore $2\ \text{s}$, et descend. Si un véhicule est détecté pendant la descente, elle remonte. L'arrêt d'urgence stoppe tout, quel que soit l'état ; le retour à la normale se fait en position basse après une remise à zéro `r`.
+3. Un cycle dure $3 + 2 + 3 + 2 + 2 = 12\ \text{s}$ : $\frac{3600}{12} = 300$ véhicules par heure. L'exigence 1.2 est tout juste respectée.
 
-1. **(2 pts)** Donner les états nécessaires et les sorties actives dans chacun.
-2. **(4 pts)** Écrire les transitions sous la forme `événement [garde] / effet`.
-3. **(2 pts)** Comment traiter l'arrêt d'urgence sans dessiner une transition depuis chaque état ?
+4. $0{,}40 \times 4 + 0{,}60 \times 12 = 8{,}8\ \text{s}$ par véhicule, soit $\frac{3600}{8{,}8} \approx 410$ véhicules par heure.
 
-<DsSolution title="Corrigé de la partie II" points="8 pts">
-
-1. **Bas** (aucune sortie), **Montée** ($K_M$), **Haut** ($F$), **Temporisation** ($F$), **Descente** ($K_D$), **Arrêt d'urgence** (aucune sortie).
-2. * Bas → Montée : `t`
-   * Montée → Haut : `h`
-   * Haut → Temporisation : front descendant de `p`
-   * Temporisation → Descente : `after(2 s) [p = 0]`
-   * Temporisation → Haut : `p` (un autre véhicule arrive)
-   * Descente → Bas : `b`
-   * Descente → Montée : `p`
-3. On regroupe les cinq premiers états dans un **état composite** « Marche normale ». Une seule transition `u` part de son bord vers « Arrêt d'urgence ». Le retour se fait par `r [b = 1]` vers l'état Bas.
+5. Il arrive 360 véhicules par heure et il en passe 300 : la file s'allonge de 60 par heure. En 20 minutes : **20 véhicules**. Le dernier sera passé quand les 20 cycles seront finis : $20 \times 12 = 240\ \text{s}$, soit $4$ minutes.
 
 </DsSolution>
 
-## Partie III — Chronogramme et programme (5 points)
+## Partie II — Autoriser l'ouverture (24 points)
 
-À $t = 0$, un ticket valide est présenté. La montée dure $3\ \text{s}$. Le véhicule est présent de $t = 4\ \text{s}$ à $t = 7\ \text{s}$. La descente dure $3\ \text{s}$.
+Un abonné a une place réservée : il entre toujours. Un visiteur n'entre que si le parking n'est pas complet. On note $G$ cette autorisation, fonction de $a$, $t$ et $c$.
 
-1. **(3 pts)** Donner les intervalles pendant lesquels $K_M$, $F$ et $K_D$ valent $1$.
-2. **(2 pts)** Un second véhicule arrive à $t = 10\ \text{s}$ sans ticket. Que fait la barrière ?
+6. **(3 pts)** Écrire la table de vérité de $G$.
+7. **(3 pts)** Écrire $G$ comme une somme de produits à partir de cette table, puis la simplifier avec l'algèbre de Boole.
 
-<DsSolution title="Corrigé de la partie III" points="5 pts">
+L'autorisation générale $A$ tient compte de deux cas de plus. L'alarme incendie autorise l'ouverture dans tous les cas. Sinon, l'arrêt d'urgence l'interdit.
 
-1. $K_M = 1$ de $0$ à $3\ \text{s}$. $F = 1$ de $3$ à $9\ \text{s}$ (en haut jusqu'à $7\ \text{s}$, puis temporisation de $2\ \text{s}$). $K_D = 1$ de $9$ à $12\ \text{s}$.
-2. À $t = 10\ \text{s}$, la barrière descend et $p$ passe à $1$ : elle remonte. La sécurité est prioritaire, mais le véhicule passe sans payer. On peut l'éviter en plaçant un capteur de présence **avant** la barrière, différent de celui placé dessous.
+8. **(2 pts)** Écrire $A$ en fonction de $f$, $u$ et $G$.
+9. **(3 pts)** Exprimer $\overline{A}$ en fonction de $a$, $t$, $c$, $f$ et $u$, sans barre au-dessus d'une somme ou d'un produit.
+10. **(2 pts)** Un technicien a câblé $A' = \overline{u}\,(f + G)$. Donner une combinaison des entrées pour laquelle $A$ et $A'$ sont différentes. Quelle exigence n'est plus respectée ?
+11. **(4 pts)** On ne dispose que de portes NON-ET à deux entrées. Écrire $G$ avec cet opérateur seulement, puis dessiner le schéma. Combien de portes faut-il ?
+
+Le badge d'un technicien contient quatre bits $b_3 b_2 b_1 b_0$ et un bit de contrôle $P = b_3 \oplus b_2 \oplus b_1 \oplus b_0$. Le lecteur calcule $E = b_3 \oplus b_2 \oplus b_1 \oplus b_0 \oplus P$ avec les bits qu'il a lus.
+
+12. **(2 pts)** Calculer $P$ pour les codes 1011 et 0110.
+13. **(2 pts)** Montrer que $E = 0$ si tous les bits sont bien lus. Que vaut $E$ si un seul bit est mal lu ? Et si deux bits sont mal lus ?
+14. **(3 pts)** Le variateur ne doit jamais recevoir les deux ordres à la fois. On le commande donc avec $M = KM \cdot \overline{KD}$ et $D = KD \cdot \overline{KM}$. Démontrer que $M \cdot D = 0$, puis simplifier $M + D$. Que se passe-t-il si `KM` et `KD` valent 1 ensemble ?
+
+<DsSolution title="Corrigé de la partie II" points="24 pts">
+
+6. $G$ vaut 1 si $a = 1$, ou si $t = 1$ et $c = 0$ :
+
+    | $a$ | $t$ | $c$ | $G$ |
+    | :---: | :---: | :---: | :---: |
+    | 0 | 0 | 0 | 0 |
+    | 0 | 0 | 1 | 0 |
+    | 0 | 1 | 0 | 1 |
+    | 0 | 1 | 1 | 0 |
+    | 1 | 0 | 0 | 1 |
+    | 1 | 0 | 1 | 1 |
+    | 1 | 1 | 0 | 1 |
+    | 1 | 1 | 1 | 1 |
+
+7. $G = \overline{a}\,t\,\overline{c} + a\,\overline{t}\,\overline{c} + a\,\overline{t}\,c + a\,t\,\overline{c} + a\,t\,c$. Les quatre termes qui contiennent $a$ donnent $a\,(\overline{t} + t)(\overline{c} + c) = a$. Il reste $G = a + \overline{a}\,t\,\overline{c} = a + t\,\overline{c}$, avec la règle $x + \overline{x}y = x + y$.
+
+8. $A = f + \overline{u}\,G$.
+
+9. $\overline{A} = \overline{f} \cdot \overline{\overline{u}\,G} = \overline{f}\,(u + \overline{G})$. Or $\overline{G} = \overline{a} \cdot \overline{t\,\overline{c}} = \overline{a}\,(\overline{t} + c)$. Donc $\overline{A} = \overline{f}\,\big(u + \overline{a}\,(\overline{t} + c)\big)$.
+
+10. $f = 1$ et $u = 1$ : $A = 1$ mais $A' = 0$. Pendant un incendie, un arrêt d'urgence resté enfoncé bloquerait la lisse : l'exigence **1.4** n'est plus respectée.
+
+11. $G = a + t\,\overline{c} = \overline{\overline{a} \cdot \overline{t\,\overline{c}}}$ : c'est le NON-ET de $\overline{a}$ et de $\overline{t\,\overline{c}}$. Une porte NON-ET dont les deux entrées sont reliées fait l'inversion : $\overline{x \cdot x} = \overline{x}$. Il faut **quatre portes** : une pour $\overline{a}$, une pour $\overline{c}$, une pour $\overline{t\,\overline{c}}$ et une pour $G$.
+
+<SchemaPlaceholder src="/images/sii/ds/06-nand-corrige.svg" alt="Quatre portes NON-ET : la première donne non a, la deuxième non c, la troisième combine t et non c, la quatrième donne G" caption="G réalisée avec quatre portes NON-ET." />
+
+12. Le OU exclusif de plusieurs bits vaut 1 si le nombre de 1 est impair. Code 1011, trois 1 : $P = 1$. Code 0110, deux 1 : $P = 0$.
+
+13. Sans erreur : $E = P \oplus P = 0$. Si un seul bit change, un terme du OU exclusif change, donc $E$ change : $E = 1$, l'erreur est **détectée**. Si deux bits changent, $E$ change deux fois et revient à 0 : l'erreur n'est **pas détectée**.
+
+14. $M \cdot D = KM \cdot \overline{KD} \cdot KD \cdot \overline{KM} = 0$, car $x \cdot \overline{x} = 0$. $M + D = KM \cdot \overline{KD} + \overline{KM} \cdot KD = KM \oplus KD$. Si les deux valent 1, $M = D = 0$ : aucun ordre n'est envoyé, la lisse s'arrête.
+
+</DsSolution>
+
+## Partie III — Mémoriser (10 points)
+
+15. **(2 pts)** À un instant donné, toutes les entrées valent 0. Peut-on savoir si la lisse est en train de monter ? En déduire si la commande de la barrière est combinatoire ou séquentielle.
+
+Le bouton $m$ met l'éclairage du parking en marche, le bouton $s$ l'arrête. La commande de l'éclairage est $X = \overline{s}\,(m + X)$, où le $X$ de droite est la valeur juste avant.
+
+<SchemaPlaceholder src="/images/sii/ds/06-memoire.svg" alt="Chronogramme de 0 à 11 s : m vaut 1 de 1 à 2 s, de 4 à 4,5 s et de 7 à 9 s ; s vaut 1 de 3 à 3,5 s et de 8 à 8,5 s ; la ligne X est vide" caption="Figure 2 — Chronogramme à compléter. X vaut 0 au départ." />
+
+16. **(3 pts)** Reproduire la figure 2 et compléter la ligne $X$.
+17. **(2 pts)** Quel bouton est prioritaire quand les deux sont enfoncés ? Écrire l'équation qui donnerait la priorité à l'autre.
+18. **(3 pts)** L'automate lit la boucle `v` toutes les $10\ \text{ms}$. Une voiture tire une remorque ; entre les deux, un vide de $0{,}50\ \text{m}$ passe au-dessus de la boucle à $2{,}5\ \text{m}\cdot\text{s}^{-1}$. On néglige la largeur de la boucle. Pendant combien de lectures `v` vaut-elle 0 ? Écrire l'équation qui détecte la fin d'un véhicule à partir de `v` et de sa valeur à la lecture précédente, notée $v'$. Pourquoi ne faut-il pas fermer la barrière dès ce front ?
+
+<DsSolution title="Corrigé de la partie III" points="10 pts">
+
+15. Non : toutes les entrées peuvent valoir 0 aussi bien pendant une montée que pendant une descente. Une même entrée peut donner deux sorties : la commande doit garder la mémoire du passé, elle est **séquentielle**.
+
+16. $X$ passe à 1 quand $m$ passe à 1, reste à 1 quand $m$ retombe, et tombe à 0 quand $s$ passe à 1. À $8{,}5\ \text{s}$, $s$ retombe alors que $m$ est encore à 1 : $X$ repasse à 1.
+
+<SchemaPlaceholder src="/images/sii/ds/06-memoire-corrige.svg" alt="X vaut 1 de 1 à 3 s, de 4 à 8 s, puis à partir de 8,5 s" caption="X vaut 1 de 1 à 3 s, de 4 à 8 s, puis à partir de 8,5 s." />
+
+17. L'**arrêt** $s$ : si $s = 1$, $X = 0$ quel que soit $m$. Marche prioritaire : $X = m + \overline{s}\,X$.
+
+18. Le vide passe en $\frac{0{,}50}{2{,}5} = 0{,}20\ \text{s}$, soit **20 lectures**. Fin d'un véhicule (front descendant) : $d = v' \cdot \overline{v}$. La voiture et sa remorque créent deux fronts descendants : en fermant dès le premier, la lisse descendrait sur la remorque. Il faut attendre un peu et vérifier que `v` reste à 0.
+
+</DsSolution>
+
+## Partie IV — Le diagramme d'états (24 points)
+
+Voici le fonctionnement voulu :
+
+* la lisse est en bas ; quand $A$ vaut 1, elle monte ; le feu n'est vert que dans l'état Haut ;
+* quand le véhicule a fini de passer, on attend $2\ \text{s}$, puis la lisse descend ; si un véhicule arrive sous la lisse pendant l'attente, on revient à l'état Haut ;
+* si un véhicule arrive sous la lisse pendant la descente, la lisse remonte ;
+* l'arrêt d'urgence coupe tout ; on repart en position basse avec `r`. L'alarme incendie lève la lisse et la garde en haut.
+
+<SchemaPlaceholder src="/images/sii/ds/06-etats.svg" alt="Diagramme d'états à compléter : dans l'état composite Marche normale, Bas, Montée, Haut, Tempo et Descente sont reliés par sept transitions numérotées ; à l'extérieur, Arrêt (transition u) et Incendie (transition f)" caption="Figure 3 — Diagramme d'états à compléter." />
+
+19. **(3 pts)** Donner les sorties actives (`KM`, `KD`, `FV`) dans chacun des sept états.
+20. **(6 pts)** Donner les transitions 1 à 7, sous la forme `événement [garde]`.
+21. **(2 pts)** Un second véhicule arrive $1{,}5\ \text{s}$ après le début de l'attente. Au bout de combien de temps après son départ la lisse descendra-t-elle ? Justifier.
+22. **(3 pts)** À quoi sert l'état composite « Marche normale » ? Combien de transitions `u` et `f` faudrait-il dessiner sans lui ? L'exigence 1.4 est-elle respectée si `u` et `f` arrivent l'un après l'autre ?
+23. **(3 pts)** La variable `n` contient le nombre de places libres. Sur quelle transition placer l'effet `n := n − 1` ? On suppose que les véhicules n'ont pas de remorque. Un élève le place sur la transition 1 : montrer, avec les deux véhicules de la figure 4, que le comptage devient faux.
+
+À l'instant 0, la lisse est en bas et $A$ passe à 1 pendant un court instant. Une montée ou une descente complète dure $2\ \text{s}$ ; le moteur tourne à vitesse constante. Un premier véhicule est sous la lisse de $3$ à $5\ \text{s}$, un second de $8$ à $9{,}5\ \text{s}$.
+
+<SchemaPlaceholder src="/images/sii/ds/06-chronogramme.svg" alt="Chronogramme de 0 à 15 s : A vaut 1 au début ; v vaut 1 de 3 à 5 s et de 8 à 9,5 s ; les lignes KM, KD et FV sont vides" caption="Figure 4 — Chronogramme à compléter." />
+
+24. **(5 pts)** Reproduire la figure 4. Ajouter l'état actif à chaque instant et compléter `KM`, `KD` et `FV`.
+25. **(2 pts)** Un conducteur prend un ticket, puis renonce et repart en marche arrière. Que fait la barrière ? Proposer une transition pour corriger ce défaut.
+
+<DsSolution title="Corrigé de la partie IV" points="24 pts">
+
+19. Bas : aucune (feu rouge). Montée : `KM`. Haut : `FV`. Tempo : aucune (feu rouge). Descente : `KD`. Arrêt : aucune. Incendie : `KM` tant que `h` vaut 0.
+
+20. 1 : `A`. 2 : `h`. 3 : front descendant de `v`. 4 : `v`. 5 : `after(2 s)`. 6 : `b`. 7 : `v`.
+
+<SchemaPlaceholder src="/images/sii/ds/06-etats-corrige.svg" alt="Diagramme complet : Bas vers Montée par A, Montée vers Haut par h, Haut vers Tempo par front descendant de v, Tempo vers Haut par v, Tempo vers Descente après 2 s, Descente vers Bas par b, Descente vers Montée par v" caption="Diagramme d'états complété." />
+
+21. Exactement $2\ \text{s}$ après son départ. À son arrivée, on quitte Tempo pour Haut. À son départ, on **rentre à nouveau** dans Tempo : la durée de `after` repart de zéro.
+
+22. Il permet d'écrire une seule transition `u` et une seule transition `f`, valables depuis les cinq états qu'il contient. Sans lui, il faudrait $2 \times 5 = 10$ transitions au lieu de 2. Si `u` arrive d'abord, on passe dans Arrêt, puis la transition `f` mène à Incendie. Si `f` arrive d'abord, on va dans Incendie, où `u` n'a plus d'effet. L'exigence 1.4 est respectée dans les deux cas.
+
+23. Sur la transition 3, le front descendant de `v` : un véhicule vient d'entrer. Sur la figure 4, deux véhicules entrent, mais $A$ ne passe à 1 qu'une fois : avec l'effet sur la transition 1, une seule place serait retirée au lieu de deux.
+
+24. La descente commencée à $7\ \text{s}$ est interrompue à $8\ \text{s}$, à mi-course. La remontée dure donc $1\ \text{s}$ : `h` à $9\ \text{s}$. Le véhicule part à $9{,}5\ \text{s}$ : attente jusqu'à $11{,}5\ \text{s}$, puis descente complète jusqu'à $13{,}5\ \text{s}$.
+
+<SchemaPlaceholder src="/images/sii/ds/06-chronogramme-corrige.svg" alt="États : Montée de 0 à 2 s, Haut de 2 à 5, Tempo de 5 à 7, Descente de 7 à 8, Montée de 8 à 9, Haut de 9 à 9,5, Tempo de 9,5 à 11,5, Descente de 11,5 à 13,5, puis Bas" caption="Chronogramme complété." />
+
+25. Aucun véhicule ne passe : il n'y a jamais de front descendant de `v`, la lisse reste levée sans fin. On ajoute une transition de Haut vers Descente : `after(20 s) [v = 0 et e = 0]`. La garde n'est lue qu'une fois, au bout de $20\ \text{s}$ : il faut aussi une transition de Haut vers lui-même, `after(20 s) [v = 1 ou e = 1]`, qui relance la durée si un véhicule est encore là.
+
+</DsSolution>
+
+## Partie V — Le programme (16 points)
+
+On simule la barrière en Python, avec une mesure par seconde. La fonction `etape` reçoit l'état, les entrées, la valeur précédente de `v` (notée `va`) et le nombre `d` de secondes déjà passées dans l'état au moment de la mesure.
+
+```python
+def etape(etat, A, h, b, v, va, d):
+    """Renvoie le nouvel état de la barrière."""
+    if etat == "bas" and A == 1:
+        return "montee"
+    if etat == "montee" and h == 1:
+        return "haut"
+    # partie à compléter
+    return etat
+```
+
+26. **(4 pts)** Écrire la partie à compléter : elle contient cinq tests.
+27. **(2 pts)** Pour quitter l'état « haut », un élève écrit `if etat == "haut" and v == 0:`. Le véhicule met $4\ \text{s}$ à arriver sous la lisse levée. Que se passerait-il ?
+28. **(3 pts)** Donner, dans l'ordre, les huit lignes affichées par le programme suivant.
+
+```python
+mesures = [(1, 0, 1, 0), (0, 0, 0, 0),
+           (0, 1, 0, 0), (0, 1, 0, 1),
+           (0, 1, 0, 0), (0, 1, 0, 0),
+           (0, 1, 0, 0), (0, 0, 0, 1)]
+etat, va, d = "bas", 0, 0
+for A, h, b, v in mesures:
+    nouveau = etape(etat, A, h, b, v, va, d)
+    if nouveau == etat:
+        d = d + 1
+    else:
+        d = 1
+    etat, va = nouveau, v
+    print(etat)
+```
+
+29. **(4 pts)** Écrire une fonction `passages(v)` qui reçoit la liste des valeurs lues sur la boucle `v` et renvoie le nombre de véhicules qui ont fini de passer. Que renvoie-t-elle pour `[0, 1, 1, 0, 0, 1, 0, 1]` ?
+30. **(3 pts)** La liste `mouvements` contient, dans l'ordre, `1` pour chaque entrée et `-1` pour chaque sortie. Écrire une fonction `minimum_libre(mouvements, libres)` qui renvoie le plus petit nombre de places libres atteint, si `libres` places sont libres au départ. Que renvoie `minimum_libre([1, 1, -1, 1, 1, 1, -1], 5)` ?
+
+<DsSolution title="Corrigé de la partie V" points="16 pts">
+
+26. Quand deux tests partent du même état, la sécurité passe d'abord : le `return` empêche d'atteindre le second.
+
+    ```python
+        if etat == "haut" and va == 1 and v == 0:
+            return "tempo"
+        if etat == "tempo" and v == 1:
+            return "haut"
+        if etat == "tempo" and d >= 2:
+            return "descente"
+        if etat == "descente" and v == 1:
+            return "montee"
+        if etat == "descente" and b == 1:
+            return "bas"
+    ```
+
+27. Dès que la lisse est en haut, `v` vaut 0 : le programme passerait tout de suite dans « tempo », puis dans « descente » au bout de $2\ \text{s}$. La lisse descendrait devant le véhicule, qui n'est pas encore passé.
+
+28. `montee`, `montee`, `haut`, `haut`, `tempo`, `tempo`, `descente`, `montee`. À la cinquième mesure, `va` vaut 1 et `v` vaut 0 : c'est le front descendant. Ensuite, `d` vaut 1, puis 2 au moment du test : la descente commence à la septième mesure. À la huitième, un véhicule est détecté : la lisse remonte.
+
+29. On compare chaque valeur à la précédente :
+
+    ```python
+    def passages(v):
+        n = 0
+        for i in range(1, len(v)):
+            if v[i - 1] == 1 and v[i] == 0:
+                n = n + 1
+        return n
+    ```
+
+    Elle renvoie `2` : le dernier véhicule est encore sur la boucle.
+
+30. On met à jour le nombre de places et on garde le minimum :
+
+    ```python
+    def minimum_libre(mouvements, libres):
+        mini = libres
+        for m in mouvements:
+            libres = libres - m
+            if libres < mini:
+                mini = libres
+        return mini
+    ```
+
+    Les valeurs successives sont $4, 3, 4, 3, 2, 1, 2$ : elle renvoie `1`.
+
+</DsSolution>
+
+## Partie VI — Le mécanisme de la lisse (16 points)
+
+<SchemaPlaceholder src="/images/sii/ds/06-mecanisme.svg" alt="Mécanisme dans les deux positions : manivelle OM, bielle MN, levier NC solidaire de la lisse. Lisse baissée, M est sous O ; lisse levée, M est au-dessus de O ; dans les deux cas O, M et N sont alignés" caption="Figure 5 — Le mécanisme dans ses deux positions extrêmes." />
+
+Le motoréducteur fait tourner la manivelle 1 autour de $O$. La bielle 2 entraîne le levier 3, solidaire de la lisse, qui tourne autour de $C$. On note $OM = \rho$, $MN = \ell$ et $CN = R = 85\ \text{mm}$. La lisse tourne de $90^\circ$ entre ses deux positions extrêmes, où $O$, $M$ et $N$ sont alignés.
+
+31. **(2 pts)** Nommer les liaisons en $O$, $M$, $N$ et $C$. Quelles sont les trajectoires des points $M$ et $N$ par rapport au bâti ?
+32. **(2 pts)** Exprimer $ON$ en fonction de $\rho$ et $\ell$ dans chacune des deux positions extrêmes. En déduire que la distance entre les deux positions de $N$ vaut $2\rho$.
+33. **(3 pts)** Montrer que $\rho = \dfrac{R}{\sqrt{2}}$ et calculer $\rho$. On donne $\sqrt{2} \approx 1{,}41$.
+34. **(2 pts)** La manivelle fait un demi-tour en $2{,}0\ \text{s}$. Calculer sa vitesse en $\text{tr}\cdot\text{min}^{-1}$ et le rapport du réducteur si le moteur tourne à $1500\ \text{tr}\cdot\text{min}^{-1}$. L'exigence 1.1 est-elle respectée ?
+35. **(3 pts)** Quand la bielle est longue, l'angle de la lisse vaut à peu près $\theta(t) = \dfrac{\pi}{4}\left(1 - \cos\left(\dfrac{\pi}{2}\,t\right)\right)$, avec $t$ en secondes. Vérifier cette loi à $t = 0$, $1$ et $2\ \text{s}$. Calculer la vitesse angulaire maximale, puis la vitesse du bout de la lisse, longue de $3{,}0\ \text{m}$. On prendra $\pi^2 \approx 10$.
+36. **(2 pts)** Calculer l'accélération angulaire de la lisse à $t = 0$. Quel est l'intérêt de cette loi, comparée à une vitesse constante ?
+37. **(2 pts)** Le vent pousse sur la lisse baissée. Quelle est la direction de la force que la bielle transmet à la manivelle ? Pourquoi le vent ne peut-il pas lever la lisse, même sans frein ?
+
+<DsSolution title="Corrigé de la partie VI" points="16 pts">
+
+31. Quatre liaisons **pivot**, d'axes parallèles perpendiculaires à la figure. $M$ décrit un cercle de centre $O$ et de rayon $\rho$. $N$ décrit un arc de cercle de centre $C$ et de rayon $R$.
+
+32. Lisse levée, $M$ est entre $O$ et $N$ : $ON = \ell + \rho$. Lisse baissée, $O$ est entre $M$ et $N$ : $ON = \ell - \rho$. Les deux positions de $N$ sont sur la même droite passant par $O$ : leur distance vaut $(\ell + \rho) - (\ell - \rho) = 2\rho$.
+
+33. Le levier tourne de $90^\circ$ : les deux positions de $N$ et le point $C$ forment un triangle rectangle isocèle de côtés $R$. Leur distance vaut $R\sqrt{2}$. Donc $2\rho = R\sqrt{2}$ et $\rho = \frac{R}{\sqrt{2}} = \frac{85}{1{,}41} \approx 60\ \text{mm}$.
+
+34. Un demi-tour en $2{,}0\ \text{s}$, donc un tour en $4{,}0\ \text{s}$ : $15\ \text{tr}\cdot\text{min}^{-1}$. Rapport : $\frac{15}{1500} = \frac{1}{100}$. La lisse est levée en $2{,}0\ \text{s}$, moins que $2{,}5\ \text{s}$ : l'exigence 1.1 est respectée.
+
+35. $\theta(0) = 0$ ; $\theta(1) = \frac{\pi}{4}$, soit $45^\circ$ ; $\theta(2) = \frac{\pi}{2}$, soit $90^\circ$. $\dot{\theta} = \frac{\pi^2}{8}\sin\left(\frac{\pi}{2}t\right)$ : maximum $\frac{\pi^2}{8} \approx 1{,}25\ \text{rad}\cdot\text{s}^{-1}$, à mi-course. Bout de la lisse : $3{,}0 \times 1{,}25 \approx 3{,}8\ \text{m}\cdot\text{s}^{-1}$.
+
+36. $\ddot{\theta} = \frac{\pi^3}{16}\cos\left(\frac{\pi}{2}t\right)$, donc $\ddot{\theta}(0) = \frac{\pi^3}{16} \approx \frac{31}{16} \approx 1{,}9\ \text{rad}\cdot\text{s}^{-2}$. La vitesse part de zéro et revient à zéro toute seule : la lisse démarre et s'arrête sans choc, alors que le moteur tourne à vitesse constante.
+
+37. La bielle n'est soumise qu'à deux forces, en $M$ et en $N$ (on néglige son poids) : elles sont dirigées suivant $(MN)$. Dans la position extrême, cette droite passe par $O$ : la force n'a pas de moment par rapport à $O$ et ne peut pas faire tourner la manivelle. La lisse est bloquée par la géométrie.
+
+</DsSolution>
+
+## Partie VII — Une barrière sans bielle (18 points)
+
+Sur un nouveau modèle, un moteur asservi entraîne directement la lisse, par un réducteur. On relève le diagramme de Bode de la boucle ouverte pour un correcteur $K_p = 1$.
+
+<SchemaPlaceholder src="/images/sii/ds/06-bode.svg" alt="Diagramme de Bode mesuré : le gain vaut 32 dB à 0,1 rad/s, 12 dB à 1 rad/s et -11 dB à 10 rad/s ; la phase passe de -90 à -180 degrés et vaut -135 degrés à 10 rad/s" caption="Figure 6 — Diagramme de Bode de la boucle ouverte pour Kp = 1." />
+
+38. **(2 pts)** Montrer que les pentes et les phases extrêmes justifient le modèle $\text{FTBO}(p) = \dfrac{K_p\,K}{p\,(1 + T\,p)}$.
+39. **(2 pts)** Déterminer $K$ à partir du gain à $1\ \text{rad}\cdot\text{s}^{-1}$. On donne $\log 2 \approx 0{,}30$.
+40. **(2 pts)** Déterminer $T$ à partir de la phase.
+41. **(2 pts)** Relever la marge de phase pour $K_p = 1$.
+42. **(3 pts)** Le retour est unitaire. Écrire la fonction de transfert en boucle fermée. Quelle valeur de $K_p$ donne $\xi = \frac{\sqrt{2}}{2}$ ? Calculer alors $\omega_0$ et le temps de réponse à 5 %, sachant que $t_{r5\%}\,\omega_0 \approx 3$.
+
+Le vent exerce sur la lisse un couple $C_v$. Il agit entre le correcteur et le moteur comme une perturbation $\mu\,C_v$, avec $\mu = 1{,}5 \times 10^{-3}\ \text{N}^{-1}\cdot\text{m}^{-1}$ et $C_v = 40\ \text{N}\cdot\text{m}$.
+
+<SchemaPlaceholder src="/images/sii/ds/06-boucle.svg" alt="Boucle de position de la lisse : comparateur, correcteur Kp, soustraction de mu fois Cv, bloc K sur p fois (1 + T p), retour unitaire" caption="Figure 7 — La boucle de position, avec le vent." />
+
+43. **(3 pts)** On prend $\Theta_c = 0$. Montrer que l'écart en régime permanent vaut $|\varepsilon_\infty| = \dfrac{\mu\,C_v}{K_p}$. Le calculer pour $K_p = 1{,}25$, en degrés, et conclure sur l'exigence 1.5. On donne $1\ \text{rad} \approx 57^\circ$.
+44. **(2 pts)** Quelle valeur minimale de $K_p$ respecte l'exigence 1.5 ? Quel est l'effet sur l'amortissement ?
+45. **(2 pts)** On remplace le correcteur par un correcteur proportionnel intégral. Quel est l'effet sur l'écart dû au vent ? Quel est le risque pour la stabilité ?
+
+<DsSolution title="Corrigé de la partie VII" points="18 pts">
+
+38. Aux basses pulsations, le gain descend de $20\ \text{dB}$ par décade et la phase vaut $-90^\circ$ : c'est un intégrateur, $\frac{1}{p}$. Aux hautes pulsations, la pente est de $-40\ \text{dB}$ par décade et la phase tend vers $-180^\circ$ : il s'ajoute un premier ordre $\frac{1}{1 + Tp}$.
+
+39. À $1\ \text{rad}\cdot\text{s}^{-1}$, bien avant la cassure, $\text{FTBO} \approx \frac{K}{j\omega}$, de module $K$. On lit $12\ \text{dB}$, donc $20\log K = 12$ et $\log K = 0{,}60 = 2\log 2$ : $K = 2^2 = 4\ \text{s}^{-1}$.
+
+40. La phase vaut $-90^\circ - \arctan(T\omega)$. Elle vaut $-135^\circ$ quand $T\omega = 1$. On lit $\omega = 10\ \text{rad}\cdot\text{s}^{-1}$, donc $T = 0{,}10\ \text{s}$.
+
+41. Le gain vaut $0\ \text{dB}$ pour $\omega \approx 3{,}7\ \text{rad}\cdot\text{s}^{-1}$. La phase y vaut environ $-110^\circ$ : $M_\varphi \approx 70^\circ$.
+
+42. $\text{FTBF}(p) = \dfrac{1}{1 + \frac{1}{4K_p}\,p + \frac{0{,}10}{4K_p}\,p^2}$, donc $\omega_0 = \sqrt{40\,K_p}$ et $\xi = \dfrac{\omega_0}{8K_p} = \dfrac{1}{2\sqrt{0{,}40\,K_p}}$. $\xi = \frac{1}{\sqrt{2}}$ demande $0{,}40\,K_p = \frac{1}{2}$ : $K_p = 1{,}25$. Alors $\omega_0 = \sqrt{50} \approx 7{,}1\ \text{rad}\cdot\text{s}^{-1}$ et $t_{r5\%} \approx \frac{3}{7{,}1} \approx 0{,}42\ \text{s}$.
+
+43. $\Theta = \dfrac{4}{p(1 + 0{,}10p)}\left(-K_p\,\Theta - \mu C_v\right)$, donc $\Theta(p) = -\dfrac{4}{p(1 + 0{,}10p) + 4K_p}\,\mu\,C_v(p)$. Pour un échelon, le théorème de la valeur finale donne $\theta_\infty = -\frac{\mu C_v}{K_p}$, et $\varepsilon = -\theta$.
+
+    $\mu C_v = 0{,}060$, donc $|\varepsilon_\infty| = \frac{0{,}060}{1{,}25} = 0{,}048\ \text{rad} \approx 2{,}7^\circ$. C'est plus que $2^\circ$ : l'exigence 1.5 n'est pas respectée.
+
+44. $2^\circ \approx 0{,}035\ \text{rad}$ : $K_p \ge \frac{0{,}060}{0{,}035} \approx 1{,}7$. L'amortissement diminue : $\xi = \frac{1}{2\sqrt{0{,}40 \times 1{,}7}} \approx 0{,}6$. La lisse dépasse davantage sa consigne avant de s'arrêter.
+
+45. L'intégrateur du correcteur est placé **avant** la perturbation : l'écart dû au vent devient nul en régime permanent. Mais il ajoute jusqu'à $-90^\circ$ de phase aux basses pulsations : la phase devient $-180^\circ + \arctan(T_i\,\omega) - \arctan(T\,\omega)$. Si $T_i \le T$, elle reste sous $-180^\circ$ : la boucle est instable. Il faut choisir $T_i$ nettement plus grand que $T = 0{,}10\ \text{s}$.
 
 </DsSolution>
