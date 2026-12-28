@@ -1,55 +1,166 @@
 ---
-title: "Devoir — Équations différentielles"
-duration: "1h15"
-points: 20
+title: "DS n°3 — Équations différentielles"
+duration: "3h"
+points: 80
+program: "équations linéaires du premier et du second ordre, problème de Cauchy, changement de fonction, systèmes simples. Révisions : nombres complexes, étude de fonctions, suites, méthode d'Euler en Python."
 ---
 
-## Partie I — Équation du premier ordre (6 points)
+Le devoir comporte quatre exercices indépendants. Sauf indication contraire, les fonctions cherchées sont à valeurs réelles.
 
-On considère $(E) : (1 + x^2)\,y' + 2x\,y = 1$ sur $\mathbb{R}$.
+## Exercice 1 — Premier ordre (20 points)
 
-1. **(2 pts)** Résoudre l'équation homogène.
-2. **(2 pts)** Montrer que $(E)$ s'écrit $\big((1+x^2)\,y\big)' = 1$ et en déduire toutes les solutions.
-3. **(2 pts)** Trouver la solution $f$ telle que $f(0) = 0$, puis son maximum sur $\mathbb{R}$.
+1. **(2 pts)** Résoudre sur $\mathbb{R}$ l'équation $y' + 2y = 4x$.
+2. **(2,5 pts)** Résoudre sur $\mathbb{R}$ l'équation $y' + 2y = e^{-2x}\cos x$.
+3. **(2 pts)** En déduire l'unique solution de $y' + 2y = 4x + 3e^{-2x}\cos x$ qui vérifie $y(0) = 1$.
+4. **(2,5 pts)** Résoudre sur $\mathbb{R}$ l'équation $(1 + x^2)\,y' + 2x\,y = 3x^2 + 1$. On pourra reconnaître la dérivée d'un produit.
+5. **(3 pts)** Résoudre sur ${]0, +\infty[}$ l'équation $(E)$ : $x\,y' - 2y = x^3e^x$.
+6. **(3 pts)** On admet que les solutions de $(E)$ sur ${]-\infty, 0[}$ ont la même forme, avec une autre constante. Déterminer toutes les fonctions dérivables sur $\mathbb{R}$ qui vérifient $(E)$ pour tout réel $x$. Combien y en a-t-il qui vérifient $y(0) = 0$ ? Pourquoi cela ne contredit-il pas le théorème de Cauchy ?
+7. **(2 pts)** Déterminer la fonction $f$ dérivable sur $\mathbb{R}$ telle que $f(0) = 1$ et $f'(x) = 2x\,f(x) + 2x$ pour tout réel $x$.
+8. **(3 pts)** Déterminer les fonctions $f$ continues sur $\mathbb{R}$ telles que, pour tout réel $x$, $f(x) = 1 + \displaystyle\int_0^x \big(2f(t) - t\big)\,\mathrm{d}t$.
 
-<DsSolution title="Corrigé de la partie I" points="6 pts">
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-1. $y' = -\frac{2x}{1+x^2}\,y$ : $y_h = C\,e^{-\ln(1+x^2)} = \frac{C}{1+x^2}$.
-2. $(1+x^2)' = 2x$, donc $\big((1+x^2)\,y\big)' = (1+x^2)\,y' + 2x\,y$. L'équation devient $(1+x^2)\,y = x + C$, soit $y = \frac{x + C}{1+x^2}$.
-3. $f(x) = \frac{x}{1+x^2}$. $f'(x) = \frac{1 - x^2}{(1+x^2)^2}$ : $f$ croît sur $[-1, 1]$ et décroît ailleurs. Son maximum est $f(1) = \frac{1}{2}$ (et $f(x) < 0$ pour $x < 0$).
+1. Équation homogène : $y_H = \lambda e^{-2x}$. On cherche $y_P = \alpha x + \beta$ : $\alpha + 2\alpha x + 2\beta = 4x$, donc $\alpha = 2$ et $\beta = -1$. Solutions : $y = \lambda e^{-2x} + 2x - 1$, $\lambda \in \mathbb{R}$.
+
+2. Variation de la constante : $y_P = \lambda(x)e^{-2x}$ avec $\lambda'(x)e^{-2x} = e^{-2x}\cos x$, donc $\lambda'(x) = \cos x$ et $\lambda(x) = \sin x$. Solutions : $y = (\lambda + \sin x)\,e^{-2x}$.
+
+3. Principe de superposition : $y = 2x - 1 + (\lambda + 3\sin x)\,e^{-2x}$. $y(0) = -1 + \lambda = 1$ donne $\lambda = 2$ : $y = 2x - 1 + (2 + 3\sin x)\,e^{-2x}$.
+
+4. Le premier membre est la dérivée de $(1 + x^2)\,y$. Donc $(1 + x^2)\,y = x^3 + x + \lambda$, soit $y = \dfrac{x(x^2 + 1) + \lambda}{1 + x^2} = x + \dfrac{\lambda}{1 + x^2}$.
+
+5. Sur ${]0, +\infty[}$, on normalise : $y' - \dfrac{2}{x}\,y = x^2e^x$. Homogène : $y_H = \lambda e^{2\ln x} = \lambda x^2$. Variation de la constante : $\lambda'(x)\,x^2 = x^2e^x$, donc $\lambda(x) = e^x$. Solutions : $y = x^2\,(e^x + \lambda)$.
+
+6. Une solution $y$ sur $\mathbb{R}$ s'écrit $x^2(e^x + \lambda)$ pour $x > 0$ et $x^2(e^x + \mu)$ pour $x < 0$. En $0$, l'équation donne $-2y(0) = 0$, donc $y(0) = 0$. On vérifie la dérivabilité en $0$ : $\dfrac{y(x) - y(0)}{x} = x(e^x + \lambda)$ ou $x(e^x + \mu)$ tend vers $0$ des deux côtés, donc $y'(0) = 0$, et l'équation est vérifiée en $0$. Toutes ces fonctions conviennent, quels que soient $\lambda$ et $\mu$.
+
+   Elles vérifient toutes $y(0) = 0$ : il y en a une infinité. Le théorème de Cauchy s'applique à une équation normalisée sur un intervalle où le coefficient de $y'$ ne s'annule pas ; ici, il s'annule en $0$.
+
+7. $f' - 2x f = 2x$. Homogène : $\lambda e^{x^2}$. Solution particulière évidente : la constante $-1$. $f(x) = \lambda e^{x^2} - 1$ et $f(0) = 1$ donne $\lambda = 2$ : $f(x) = 2e^{x^2} - 1$.
+
+8. Si $f$ convient, le second membre est dérivable (primitive d'une fonction continue), donc $f$ aussi : $f'(x) = 2f(x) - x$ et $f(0) = 1$. Solution particulière affine $\alpha x + \beta$ : $\alpha = 2\alpha x + 2\beta - x$ donne $\alpha = \frac{1}{2}$ et $\beta = \frac{1}{4}$. $f(x) = \lambda e^{2x} + \dfrac{x}{2} + \dfrac{1}{4}$ et $f(0) = 1$ donne $\lambda = \frac{3}{4}$. Réciproquement, en intégrant $f' = 2f - x$ entre $0$ et $x$, on retrouve l'égalité de départ. Une seule fonction convient : $f(x) = \dfrac{3e^{2x} + 2x + 1}{4}$.
 
 </DsSolution>
 
-## Partie II — Oscillateur amorti (8 points)
+## Exercice 2 — Second ordre et résonance (20 points)
 
-Une masse vérifie $y'' + 2\lambda\,y' + 9y = 0$ avec $\lambda \ge 0$, $y(0) = 1$ et $y'(0) = 0$.
+9. **(2,5 pts)** Résoudre $y'' + 2y' + 5y = 0$. Déterminer la solution qui vérifie $y(0) = 0$ et $y'(0) = 2$.
+10. **(2 pts)** Résoudre $y'' + 2y' + 5y = 5x^2 + 4x + 2$.
+11. **(3,5 pts)** Résoudre $y'' + 2y' + 5y = 4e^{-x}\cos(2x)$. On pourra remplacer le second membre par $4e^{(-1 + 2i)x}$, puis prendre une partie réelle.
+12. **(3 pts)** Résoudre $y'' - 4y' + 4y = 6x\,e^{2x}$.
+13. **(2 pts)** Résoudre $y'' - y' - 2y = 3e^{-x}$.
 
-1. **(2 pts)** Pour quelle valeur de $\lambda$ a-t-on une racine double ?
-2. **(3 pts)** Donner $y(t)$ pour $\lambda = 0$, puis pour $\lambda = 3$.
-3. **(3 pts)** On prend $\lambda = 5$. Donner $y(t)$ et dire si la masse passe par $y = 0$ pour $t > 0$.
+La hauteur $y(t)$ d'un véhicule qui roule à vitesse constante sur une route ondulée vérifie, dans un système d'unités adapté, $y'' + 2y' + 5y = \cos(\omega t)$, où $\omega > 0$ augmente avec la vitesse du véhicule.
 
-<DsSolution title="Corrigé de la partie II" points="8 pts">
+14. **(3 pts)** Cette équation a une solution de la forme $y_P(t) = A\cos(\omega t + \varphi)$ avec $A > 0$. À l'aide des complexes, montrer que $A = \dfrac{1}{\sqrt{(5 - \omega^2)^2 + 4\omega^2}}$.
+15. **(2,5 pts)** Pour quelle valeur de $\omega$ l'amplitude $A$ est-elle maximale ? Calculer ce maximum. On pourra écrire $(5 - \omega^2)^2 + 4\omega^2$ comme la somme d'un carré et d'une constante.
+16. **(1,5 pt)** Montrer que, quelles que soient les conditions de départ, $y(t) - y_P(t)$ tend vers $0$ quand $t$ tend vers $+\infty$. Que signifie ce résultat pour les passagers ?
 
-1. $\Delta = 4\lambda^2 - 36 = 0$ pour $\lambda = 3$.
-2. $\lambda = 0$ : $y(t) = \cos(3t)$. $\lambda = 3$ : $y = (A + Bt)\,e^{-3t}$, $A = 1$ et $B - 3A = 0$, donc $y(t) = (1 + 3t)\,e^{-3t}$.
-3. $r^2 + 10r + 9 = (r+1)(r+9)$ : $y = A\,e^{-t} + B\,e^{-9t}$, $A + B = 1$ et $-A - 9B = 0$. Donc $B = -\frac{1}{8}$, $A = \frac{9}{8}$ et $y(t) = \frac{1}{8}\left(9\,e^{-t} - e^{-9t}\right)$. Pour $t > 0$, $e^{-9t} < e^{-t}$, donc $y(t) > e^{-t} > 0$ : la masse ne repasse pas par $0$.
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
+
+9. $r^2 + 2r + 5 = 0$ : $\Delta = -16$, $r = -1 \pm 2i$. Solutions : $y = e^{-x}\big(\lambda\cos(2x) + \mu\sin(2x)\big)$. $y(0) = \lambda = 0$ ; alors $y'(0) = 2\mu = 2$ : $y = e^{-x}\sin(2x)$.
+
+10. On cherche un polynôme du second degré $\alpha x^2 + \beta x + \gamma$ : $2\alpha + 2(2\alpha x + \beta) + 5(\alpha x^2 + \beta x + \gamma) = 5x^2 + 4x + 2$. $\alpha = 1$ ; $4\alpha + 5\beta = 4$, $\beta = 0$ ; $2\alpha + 2\beta + 5\gamma = 2$, $\gamma = 0$. $y = x^2 + e^{-x}\big(\lambda\cos(2x) + \mu\sin(2x)\big)$.
+
+11. $r = -1 + 2i$ est racine simple de l'équation caractéristique. On cherche $z = q\,x\,e^{rx}$ : $z'' + 2z' + 5z = q\,(2r + 2)\,e^{rx} = 4iq\,e^{rx}$, car $r^2 + 2r + 5 = 0$. Donc $4iq = 4$ et $q = -i$. $z = -i\,x\,e^{-x}\big(\cos(2x) + i\sin(2x)\big)$, de partie réelle $x\,e^{-x}\sin(2x)$. $y = e^{-x}\big(\lambda\cos(2x) + (\mu + x)\sin(2x)\big)$.
+
+12. $r^2 - 4r + 4 = (r - 2)^2$ : racine double $2$. On cherche $y_P = Q(x)\,e^{2x}$ : $y_P'' - 4y_P' + 4y_P = Q''(x)\,e^{2x}$, donc $Q'' = 6x$ et $Q = x^3$ convient. $y = (\lambda + \mu x + x^3)\,e^{2x}$.
+
+13. $r^2 - r - 2 = (r + 1)(r - 2)$ : $-1$ est racine simple. On cherche $y_P = q\,x\,e^{-x}$ : $y_P' = q(1 - x)e^{-x}$ et $y_P'' = q(x - 2)e^{-x}$. $q\big(x - 2 - 1 + x - 2x\big) = -3q = 3$, donc $q = -1$. $y = \lambda e^{-x} + \mu e^{2x} - x\,e^{-x}$.
+
+14. On remplace $\cos(\omega t)$ par $e^{i\omega t}$ et on cherche $z = \underline{A}\,e^{i\omega t}$ : $\underline{A}\,(-\omega^2 + 2i\omega + 5) = 1$, donc $\underline{A} = \dfrac{1}{5 - \omega^2 + 2i\omega}$ (le dénominateur n'est pas nul, car $\omega \ne 0$). $y_P = \text{Re}(z) = |\underline{A}|\cos\big(\omega t + \arg\underline{A}\big)$ : $A = |\underline{A}| = \dfrac{1}{\sqrt{(5 - \omega^2)^2 + 4\omega^2}}$.
+
+15. $(5 - \omega^2)^2 + 4\omega^2 = \omega^4 - 6\omega^2 + 25 = (\omega^2 - 3)^2 + 16$. C'est minimal pour $\omega^2 = 3$, soit $\omega = \sqrt{3}$. Alors $A = \dfrac{1}{\sqrt{16}} = \dfrac{1}{4}$, le maximum.
+
+16. $y - y_P$ est solution de l'équation homogène : $e^{-t}\big(\lambda\cos(2t) + \mu\sin(2t)\big)$, dont la valeur absolue est au plus $e^{-t}\big(|\lambda| + |\mu|\big)$, qui tend vers $0$. Après un court instant, le véhicule oscille toujours de la même façon, à la fréquence des bosses. Les oscillations de hauteur sont les plus amples à la vitesse qui correspond à $\omega = \sqrt{3}$.
 
 </DsSolution>
 
-## Partie III — Système à matrice trigonalisable (6 points)
+## Exercice 3 — Un médicament dans le sang (20 points)
 
-Soit $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$ et le système $X' = AX$.
+Un patient avale un comprimé à $t = 0$. On note $a(t)$ la quantité de médicament dans l'estomac et $b(t)$ la quantité dans le sang. Avec une unité de temps et une unité de quantité bien choisies : $a(0) = 1$, $b(0) = 0$, $a' = -2a$ et $b' = 2a - b$.
 
-1. **(2 pts)** Montrer que $2$ est la seule valeur propre de $A$ et que $A$ n'est pas diagonalisable.
-2. **(2 pts)** Soit $P = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$. Vérifier que $AP = PT$ avec $T = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$.
-3. **(2 pts)** Résoudre le système.
+17. **(1 pt)** Déterminer $a(t)$.
+18. **(3 pts)** En déduire que $b(t) = 2\left(e^{-t} - e^{-2t}\right)$.
+19. **(2,5 pts)** Étudier les variations de $b$ sur $[0, +\infty[$. À quel instant la quantité dans le sang est-elle maximale ? Quel est ce maximum ?
+20. **(2,5 pts)** Le médicament est efficace quand $b(t) \ge \frac{3}{8}$. Pendant combien de temps l'est-il ? On pourra poser $u = e^{-t}$.
+21. **(3 pts)** À l'hôpital, on injecte directement le médicament dans le sang : la quantité augmente de $1$ à chaque injection, toutes les $T$ unités de temps. Avant la première injection, le sang ne contient pas de médicament. Entre deux injections, $b' = -b$. On note $u_n$ la quantité juste après la $n$-ième injection. Montrer que $u_{n+1} = 1 + e^{-T}u_n$, exprimer $u_n$ en fonction de $n$ et déterminer sa limite. Quelle durée minimale faut-il laisser entre deux injections pour que la quantité ne dépasse jamais $2$ ?
+22. **(4 pts)** Écrire une fonction Python `euler(dt, n)` qui calcule des valeurs approchées de $a$ et de $b$ par la méthode d'Euler, avec un pas de temps `dt` et `n` pas, à partir de $a = 1$ et $b = 0$. Elle renvoie la liste des $n + 1$ valeurs de $b$. Compléter par les instructions qui affichent, pour `dt = 0.01` et `n = 300`, la plus grande valeur de la liste, sans utiliser la fonction `max`.
+23. **(2,5 pts)** On note $a_k$ la valeur approchée de $a$ après $k$ pas. Exprimer $a_k$ en fonction de $k$ et du pas $\delta$. On fixe $t > 0$ et on prend $\delta = \frac{t}{n}$. Montrer que $a_n$ tend vers $a(t)$ quand $n$ tend vers $+\infty$. On rappelle que $\dfrac{\ln(1 + u)}{u}$ tend vers $1$ quand $u$ tend vers $0$.
+24. **(1,5 pt)** Que donne la suite $(a_k)$ avec un pas $\delta = \frac{3}{2}$ ? Que faut-il en retenir pour le choix du pas ?
 
-<DsSolution title="Corrigé de la partie III" points="6 pts">
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
 
-1. $\chi_A(\lambda) = \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2$. Si $A$ était diagonalisable, elle serait égale à $2I_2$, ce qui est faux.
-2. $AP = \begin{pmatrix} 2 & 3 \\ -2 & -1 \end{pmatrix}$ et $PT = \begin{pmatrix} 2 & 1 + 2 \\ -2 & -1 \end{pmatrix}$ : c'est la même matrice.
-3. $Y = P^{-1}X$ vérifie $Y' = TY$ : $y_2 = C_2\,e^{2t}$, puis $y_1' = 2y_1 + C_2\,e^{2t}$, donc $y_1 = (C_1 + C_2 t)\,e^{2t}$. Alors $X = PY$ :
+17. $a(t) = e^{-2t}$.
 
-$$x(t) = (C_1 + C_2 + C_2 t)\,e^{2t} \quad ; \quad y(t) = -(C_1 + C_2 t)\,e^{2t}$$
+18. $b' + b = 2e^{-2t}$. Homogène : $\lambda e^{-t}$. Solution particulière $q\,e^{-2t}$ : $-2q + q = 2$, donc $q = -2$. $b(t) = \lambda e^{-t} - 2e^{-2t}$ et $b(0) = 0$ donne $\lambda = 2$ : $b(t) = 2\left(e^{-t} - e^{-2t}\right)$.
+
+19. $b'(t) = 2\left(-e^{-t} + 2e^{-2t}\right) = 2e^{-2t}\left(2 - e^{t}\right)$, du signe de $2 - e^t$ : $b$ est croissante sur $[0, \ln 2]$, puis décroissante. Le maximum est atteint à $t = \ln 2$ et vaut $2\left(\frac{1}{2} - \frac{1}{4}\right) = \frac{1}{2}$. $b$ tend vers $0$ en $+\infty$.
+
+20. Avec $u = e^{-t} \in {]0, 1]}$ : $2(u - u^2) \ge \frac{3}{8} \iff u^2 - u + \frac{3}{16} \le 0$. Discriminant : $1 - \frac{3}{4} = \frac{1}{4}$ ; racines $\frac{1}{4}$ et $\frac{3}{4}$. Il faut $\frac{1}{4} \le e^{-t} \le \frac{3}{4}$, soit $\ln\frac{4}{3} \le t \le \ln 4$. Durée : $\ln 4 - \ln\frac{4}{3} = \ln 3 \approx 1{,}1$ unité de temps.
+
+21. Entre deux injections, la quantité est multipliée par $e^{-T}$ ; puis on ajoute $1$ : $u_{n+1} = 1 + e^{-T}u_n$, avec $u_1 = 1$. Donc $u_n = 1 + e^{-T} + e^{-2T} + \dots + e^{-(n-1)T} = \dfrac{1 - e^{-nT}}{1 - e^{-T}}$, qui tend vers $\dfrac{1}{1 - e^{-T}}$ en croissant.
+
+    La quantité ne dépasse jamais $2$ si cette limite est au plus $2$ : $1 - e^{-T} \ge \frac{1}{2}$, soit $T \ge \ln 2$.
+
+22. Les deux nouvelles valeurs se calculent avec les anciennes :
+
+    ```python
+    def euler(dt, n):
+        a = 1
+        b = 0
+        B = [b]
+        for k in range(n):
+            a2 = a - 2 * a * dt
+            b2 = b + (2 * a - b) * dt
+            a = a2
+            b = b2
+            B.append(b)
+        return B
+
+    B = euler(0.01, 300)
+    m = B[0]
+    for v in B:
+        if v > m:
+            m = v
+    print(m)
+    ```
+
+    Il affiche environ `0.504`, proche du maximum exact $0{,}5$.
+
+23. $a_{k+1} = a_k - 2a_k\delta = (1 - 2\delta)\,a_k$ : $a_k = (1 - 2\delta)^k$. Avec $\delta = \frac{t}{n}$ et $n > 2t$ : $a_n = \left(1 - \frac{2t}{n}\right)^n = \exp\left(n\ln\left(1 - \frac{2t}{n}\right)\right)$. On pose $u = -\frac{2t}{n}$, qui tend vers $0$ : $n\ln(1 + u) = -2t\,\dfrac{\ln(1 + u)}{u}$ tend vers $-2t$. Donc $a_n$ tend vers $e^{-2t} = a(t)$.
+
+24. $a_k = (1 - 3)^k = (-2)^k$ : $1$, $-2$, $4$, $-8$… Ces valeurs n'ont aucun sens pour une quantité de médicament. Le pas doit être petit devant la durée caractéristique du phénomène : ici, il faut $\delta < \frac{1}{2}$ pour que $a_k$ reste positive et décroissante, comme $a(t)$.
+
+</DsSolution>
+
+## Exercice 4 — Changer de fonction ou de variable (20 points)
+
+25. **(3,5 pts)** On cherche les fonctions $y$, deux fois dérivables sur ${]0, +\infty[}$, solutions de $(E_0)$ : $x^2y'' + xy' - 4y = 0$. On pose $z(t) = y(e^t)$ pour $t \in \mathbb{R}$. Exprimer $z'(t)$ et $z''(t)$, puis montrer que $z'' - 4z = 0$. En déduire les solutions de $(E_0)$.
+26. **(2 pts)** Résoudre sur ${]0, +\infty[}$ l'équation $x^2y'' + xy' - 4y = 5x^3$.
+27. **(3 pts)** Une rumeur se répand dans une ville : la proportion $p(t)$ d'habitants qui la connaissent vérifie $p' = p\,(1 - p)$ et $p(0) = \frac{1}{10}$. On admet que $p$ ne s'annule pas. En posant $z = \dfrac{1}{p}$, montrer que $p(t) = \dfrac{1}{1 + 9e^{-t}}$.
+28. **(2 pts)** Au bout de combien de temps la moitié des habitants connaissent-ils la rumeur ? Montrer que la rumeur se propage le plus vite à cet instant.
+29. **(3,5 pts)** Deux pièces échangent de la chaleur entre elles et avec l'extérieur. Leurs écarts de température avec l'extérieur vérifient $x' = -2x + y$ et $y' = x - 2y$, avec $x(0) = 1$ et $y(0) = 0$. En étudiant $u = x + y$ et $v = x - y$, déterminer $x(t)$ et $y(t)$.
+30. **(1,5 pt)** Montrer que la fonction $x$ de la question précédente vérifie une équation différentielle linéaire du second ordre à coefficients constants, que l'on déterminera.
+31. **(3 pts)** Un point mobile a pour coordonnées $x(t)$ et $y(t)$ avec $x' = -x - 2y$, $y' = 2x - y$, $x(0) = 1$ et $y(0) = 0$. On pose $z(t) = x(t) + i\,y(t)$. Montrer que $z' = (-1 + 2i)\,z$ et en déduire $x(t)$ et $y(t)$.
+32. **(1,5 pt)** Exprimer la distance du mobile à l'origine en fonction de $t$. Au bout de combien de temps a-t-elle été divisée par 2 ? Décrire la trajectoire.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+25. $z'(t) = e^t\,y'(e^t)$ et $z''(t) = e^t\,y'(e^t) + e^{2t}\,y''(e^t)$. Avec $x = e^t$ : $z' = x\,y'(x)$ et $z'' = x\,y'(x) + x^2\,y''(x)$. L'équation $(E_0)$ s'écrit donc $z'' - 4z = 0$.
+
+    $r^2 = 4$ : $z = \lambda e^{2t} + \mu e^{-2t}$. Comme $t = \ln x$ : $y = \lambda x^2 + \dfrac{\mu}{x^2}$.
+
+26. On cherche $y_P = q\,x^3$ : $6q + 3q - 4q = 5q = 5$, donc $q = 1$. $y = \lambda x^2 + \dfrac{\mu}{x^2} + x^3$.
+
+27. $z' = -\dfrac{p'}{p^2} = -\dfrac{1 - p}{p} = -\dfrac{1}{p} + 1 = -z + 1$. Donc $z = 1 + \lambda e^{-t}$ et $z(0) = 10$ donne $\lambda = 9$ : $p(t) = \dfrac{1}{1 + 9e^{-t}}$.
+
+28. $p = \frac{1}{2} \iff 9e^{-t} = 1 \iff t = \ln 9 = 2\ln 3$. La vitesse de propagation est $p' = p(1 - p) = \frac{1}{4} - \left(p - \frac{1}{2}\right)^2$ : elle est maximale quand $p = \frac{1}{2}$.
+
+29. $u' = x' + y' = -x - y = -u$ et $v' = x' - y' = -3x + 3y = -3v$. Avec $u(0) = v(0) = 1$ : $u = e^{-t}$ et $v = e^{-3t}$. $x = \dfrac{u + v}{2} = \dfrac{e^{-t} + e^{-3t}}{2}$ et $y = \dfrac{u - v}{2} = \dfrac{e^{-t} - e^{-3t}}{2}$.
+
+30. $x$ est combinaison de $e^{-t}$ et de $e^{-3t}$ : les racines de l'équation caractéristique sont $-1$ et $-3$, de somme $-4$ et de produit $3$. $x'' + 4x' + 3x = 0$.
+
+31. $z' = x' + iy' = -x - 2y + 2ix - iy$ et $(-1 + 2i)(x + iy) = -x - 2y + i(2x - y)$ : c'est la même expression. Avec $z(0) = 1$ : $z(t) = e^{(-1 + 2i)t}$, donc $x(t) = e^{-t}\cos(2t)$ et $y(t) = e^{-t}\sin(2t)$.
+
+32. $|z(t)| = e^{-t}$. Elle est divisée par $2$ quand $t = \ln 2$. Le mobile tourne autour de l'origine dans le sens direct, à la vitesse angulaire $2$, en s'en rapprochant : sa trajectoire est une spirale.
 
 </DsSolution>
