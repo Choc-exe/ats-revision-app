@@ -10,6 +10,7 @@ import SchemaPlaceholder from "./SchemaPlaceholder";
 import PythonSandbox from "./PythonSandbox";
 import PrintPdfButton from "./PrintPdfButton";
 import DsSolution from "./DsSolution";
+import Choix from "./Choix";
 import ScrollHints from "./ScrollHints";
 import { extractText } from "./extract-text";
 import { remarkHeadingIds, remarkFrench } from "./heading-ids";
@@ -34,6 +35,7 @@ export const mdxComponents = {
   WarningBox,
   SchemaPlaceholder,
   DsSolution,
+  Choix,
 
   // Le titre du chapitre est déjà dans l'en-tête de la page.
   h1: () => null,
