@@ -1,43 +1,187 @@
 ---
-title: "Devoir — Étude de fonctions"
-duration: "1h15"
-points: 20
+title: "DS n°12 — Études de fonctions et fonctions usuelles"
+duration: "3h"
+points: 80
+program: "plan d'étude, asymptotes, bijections réciproques, fonctions hyperboliques, arcsin, arccos, arctan, partie entière. Révisions : développements limités, trigonométrie, équations différentielles, dichotomie en Python."
 ---
 
-## Partie I — Une fonction trigonométrique réciproque (9 points)
+Le devoir comporte quatre exercices indépendants. On rappelle que $\text{ch}\,x = \dfrac{e^x + e^{-x}}{2}$ et $\text{sh}\,x = \dfrac{e^x - e^{-x}}{2}$.
 
-Soit $f(x) = \arcsin\left(\dfrac{2x}{1 + x^2}\right)$.
+## Exercice 1 — Fonctions trigonométriques réciproques (20 points)
 
-1. **(2 pts)** Montrer que $\left|\frac{2x}{1+x^2}\right| \le 1$ pour tout réel $x$. En déduire le domaine de $f$.
-2. **(1 pt)** Étudier la parité de $f$.
-3. **(3 pts)** Calculer $f'(x)$ pour $0 \le x < 1$, puis pour $x > 1$.
-4. **(3 pts)** En déduire une expression simple de $f$ sur $[0, 1]$ et sur $[1, +\infty[$.
+1. **(3 pts)** Calculer $\arcsin\frac{\sqrt{3}}{2}$, $\arccos\left(-\frac{1}{2}\right)$, $\arctan(-1)$, $\arcsin\left(\sin\frac{5\pi}{6}\right)$, $\cos\left(\arcsin\frac{3}{5}\right)$ et $\tan\left(\arccos\frac{1}{3}\right)$.
+2. **(2,5 pts)** Montrer que $\arctan x + \arctan\dfrac{1}{x} = \dfrac{\pi}{2}$ pour tout $x > 0$. Que vaut cette somme pour $x < 0$ ?
+3. **(2,5 pts)** Montrer que $\arctan\dfrac{1}{2} + \arctan\dfrac{1}{3} = \dfrac{\pi}{4}$.
+4. **(2 pts)** Résoudre l'équation $\arccos x = 2\arccos\dfrac{3}{4}$. Vérifier que la solution trouvée convient.
 
-<DsSolution title="Corrigé de la partie I" points="9 pts">
+On pose $f(x) = \arcsin\left(\dfrac{2x}{1 + x^2}\right)$.
 
-1. $(1 - |x|)^2 \ge 0$ donne $2|x| \le 1 + x^2$. Donc $f$ est définie sur $\mathbb{R}$.
-2. $f(-x) = \arcsin\left(-\frac{2x}{1+x^2}\right) = -f(x)$ : $f$ est impaire.
-3. Avec $u = \frac{2x}{1+x^2}$ : $u' = \frac{2(1 - x^2)}{(1+x^2)^2}$ et $1 - u^2 = \frac{(1-x^2)^2}{(1+x^2)^2}$. Donc $f'(x) = \frac{2(1-x^2)}{(1+x^2)^2} \times \frac{1+x^2}{|1-x^2|}$ : $\frac{2}{1+x^2}$ pour $0 \le x < 1$ et $-\frac{2}{1+x^2}$ pour $x > 1$.
-4. Sur $[0, 1]$ : $f(x) = 2\arctan x + C$ avec $f(0) = 0$, donc $f(x) = 2\arctan x$. Sur $[1, +\infty[$ : $f(x) = -2\arctan x + C'$ avec $f(1) = \frac{\pi}{2}$, donc $C' = \pi$ et $f(x) = \pi - 2\arctan x$.
+5. **(1,5 pt)** Montrer que $f$ est définie et continue sur $\mathbb{R}$, et qu'elle est impaire.
+6. **(3 pts)** Soit $x \in \mathbb{R}$. On pose $\theta = \arctan x$. Montrer que $f(x) = \arcsin(\sin 2\theta)$. En déduire une expression simple de $f(x)$ pour $x \in [0, 1]$, puis pour $x \ge 1$.
+7. **(2,5 pts)** Calculer les dérivées à gauche et à droite de $f$ en $1$. $f$ est-elle dérivable en $1$ ? Tracer l'allure de sa courbe.
+8. **(3 pts)** Montrer que, pour tout entier naturel $k$, $\arctan(k + 1) - \arctan k = \arctan\left(\dfrac{1}{k^2 + k + 1}\right)$. En déduire la limite de $\displaystyle\sum_{k=0}^{n}\arctan\left(\frac{1}{k^2 + k + 1}\right)$ quand $n$ tend vers $+\infty$.
+
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. $\frac{\pi}{3}$ ; $\frac{2\pi}{3}$ ; $-\frac{\pi}{4}$. $\sin\frac{5\pi}{6} = \frac{1}{2}$, donc $\arcsin\left(\sin\frac{5\pi}{6}\right) = \frac{\pi}{6}$ (l'arcsinus est toujours entre $-\frac{\pi}{2}$ et $\frac{\pi}{2}$). $\cos\left(\arcsin\frac{3}{5}\right) = \sqrt{1 - \frac{9}{25}} = \frac{4}{5}$. Si $\alpha = \arccos\frac{1}{3}$, $\alpha \in \left[0, \frac{\pi}{2}\right]$ et $\sin\alpha = \sqrt{1 - \frac{1}{9}} = \frac{2\sqrt{2}}{3}$ : $\tan\alpha = 2\sqrt{2}$.
+
+2. Sur ${]0, +\infty[}$, la dérivée de $x \mapsto \arctan x + \arctan\frac{1}{x}$ est $\dfrac{1}{1 + x^2} - \dfrac{1}{x^2} \times \dfrac{1}{1 + \frac{1}{x^2}} = \dfrac{1}{1 + x^2} - \dfrac{1}{x^2 + 1} = 0$. La fonction est constante sur cet intervalle, égale à sa valeur en $1$ : $\frac{\pi}{4} + \frac{\pi}{4} = \frac{\pi}{2}$. L'arctangente est impaire : pour $x < 0$, la somme vaut $-\frac{\pi}{2}$.
+
+3. On note $\alpha = \arctan\frac{1}{2}$ et $\beta = \arctan\frac{1}{3}$. $\tan(\alpha + \beta) = \dfrac{\frac{1}{2} + \frac{1}{3}}{1 - \frac{1}{6}} = \dfrac{5/6}{5/6} = 1$. Comme $0 < \frac{1}{3} < \frac{1}{2} < 1$, $\alpha$ et $\beta$ sont dans ${\left]0, \frac{\pi}{4}\right[}$, donc $\alpha + \beta \in {\left]0, \frac{\pi}{2}\right[}$ : $\alpha + \beta = \frac{\pi}{4}$.
+
+4. Si $x$ est solution, $x = \cos\left(2\arccos\frac{3}{4}\right) = 2 \times \frac{9}{16} - 1 = \frac{1}{8}$. Réciproquement, $\frac{3}{4} \ge 0$, donc $\arccos\frac{3}{4} \in \left[0, \frac{\pi}{2}\right]$ et $2\arccos\frac{3}{4} \in [0, \pi]$, où $\arccos(\cos t) = t$ : $\arccos\frac{1}{8} = 2\arccos\frac{3}{4}$. Une solution : $\frac{1}{8}$.
+
+5. $(1 - |x|)^2 \ge 0$ donne $2|x| \le 1 + x^2$ : $\left|\dfrac{2x}{1 + x^2}\right| \le 1$ pour tout $x$, et $f$ est définie sur $\mathbb{R}$. Elle est continue, comme composée de fonctions continues. $x \mapsto \dfrac{2x}{1 + x^2}$ et $\arcsin$ sont impaires : $f$ est impaire.
+
+6. $\dfrac{2\tan\theta}{1 + \tan^2\theta} = 2\tan\theta\cos^2\theta = 2\sin\theta\cos\theta = \sin 2\theta$, donc $f(x) = \arcsin(\sin 2\theta)$.
+
+   Pour $x \in [0, 1]$ : $\theta \in \left[0, \frac{\pi}{4}\right]$ et $2\theta \in \left[0, \frac{\pi}{2}\right]$, donc $f(x) = 2\theta = 2\arctan x$.
+
+   Pour $x \ge 1$ : $2\theta \in {\left[\frac{\pi}{2}, \pi\right[}$ et $\sin 2\theta = \sin(\pi - 2\theta)$ avec $\pi - 2\theta \in {\left]0, \frac{\pi}{2}\right]}$, donc $f(x) = \pi - 2\arctan x$.
+
+7. Sur $[0, 1]$, $f = 2\arctan$, dérivable, et sa dérivée en $1$ vaut $\dfrac{2}{1 + 1} = 1$ : c'est la dérivée à gauche de $f$. Sur $[1, +\infty[$, $f = \pi - 2\arctan$ : la dérivée à droite vaut $-1$. Elles sont différentes : $f$ n'est pas dérivable en $1$, la courbe a un point anguleux. On complète par symétrie par rapport à l'origine.
+
+   <SchemaPlaceholder src="/images/mathematiques/ds/12-arcsin-corrige.svg" alt="Courbe de f : impaire, elle monte de 0 à pi sur 2 en x égale 1 avec un point anguleux, puis redescend vers 0 en plus l'infini" caption="Courbe de f." />
+
+8. On note $a = \arctan(k + 1)$ et $b = \arctan k$ : $\tan(a - b) = \dfrac{(k + 1) - k}{1 + k(k + 1)} = \dfrac{1}{k^2 + k + 1}$. Comme $0 \le b < a < \frac{\pi}{2}$, $a - b \in {\left]0, \frac{\pi}{2}\right[}$ : $a - b = \arctan\left(\dfrac{1}{k^2 + k + 1}\right)$. La somme est télescopique : elle vaut $\arctan(n + 1) - \arctan 0 = \arctan(n + 1)$, qui tend vers $\dfrac{\pi}{2}$.
 
 </DsSolution>
 
-## Partie II — Une fonction avec exponentielle (11 points)
+## Exercice 2 — Une étude complète (20 points)
 
-Soit $g(x) = \dfrac{x}{e^x - 1}$ pour $x \neq 0$ et $g(0) = 1$.
+On pose $f(x) = x\sqrt{\dfrac{x + 1}{x - 1}}$. On note $\varphi = \dfrac{1 + \sqrt{5}}{2}$ le nombre d'or.
 
-1. **(2 pts)** Montrer que $g$ est continue en $0$.
-2. **(2 pts)** Calculer $g(-x) - g(x)$. Que peut-on en déduire pour $h(x) = g(x) + \frac{x}{2}$ ?
-3. **(2 pts)** Déterminer les limites de $g$ en $+\infty$ et en $-\infty$. Montrer que la droite $y = -x$ est asymptote en $-\infty$.
-4. **(3 pts)** Montrer que $g$ est strictement décroissante sur $\mathbb{R}$. On étudiera $\varphi(x) = e^x - 1 - x\,e^x$.
-5. **(2 pts)** Montrer que $g$ réalise une bijection de $\mathbb{R}$ sur un intervalle à préciser.
+9. **(1,5 pt)** Déterminer l'ensemble de définition de $f$.
+10. **(2 pts)** Étudier les limites de $f$ en $-\infty$, en $1$ (à droite) et en $+\infty$.
+11. **(3,5 pts)** Montrer que, au voisinage de $+\infty$ et de $-\infty$, $f(x) = x + 1 + \dfrac{1}{2x} + o\left(\dfrac{1}{x}\right)$. En déduire l'asymptote oblique et la position de la courbe par rapport à elle, des deux côtés.
+12. **(3,5 pts)** Pour $x > 1$, calculer $\dfrac{f'(x)}{f(x)}$ en dérivant $\ln f(x)$. Montrer que $f'(x)$ est du signe de $x^2 - x - 1$.
+13. **(1,5 pt)** On admet que, pour $x < -1$, on trouve la même expression de $\dfrac{f'(x)}{f(x)}$. Quel est le signe de $f'(x)$ sur ${]-\infty, -1[}$ ?
+14. **(2 pts)** $f$ est-elle dérivable en $-1$ ? Que peut-on dire de la courbe en ce point ?
+15. **(2 pts)** Dresser le tableau de variation de $f$. Montrer que $f(\varphi) = \varphi^2\sqrt{\varphi}$, en utilisant $\varphi^2 = \varphi + 1$.
+16. **(2,5 pts)** Tracer la courbe avec ses asymptotes. On donne $f(\varphi) \approx 3{,}3$.
+17. **(1,5 pt)** Déterminer, selon la valeur du réel $m$, le nombre de solutions de l'équation $f(x) = m$.
 
-<DsSolution title="Corrigé de la partie II" points="11 pts">
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-1. $e^x - 1 \sim x$ en $0$, donc $g(x) \to 1 = g(0)$.
-2. $g(-x) = \frac{-x}{e^{-x} - 1} = \frac{-x\,e^x}{1 - e^x} = \frac{x\,e^x}{e^x - 1}$, donc $g(-x) - g(x) = \frac{x(e^x - 1)}{e^x - 1} = x$. Alors $h(-x) = g(x) + x - \frac{x}{2} = h(x)$ : $h$ est paire.
-3. En $+\infty$ : $g(x) \sim x\,e^{-x} \to 0$. En $-\infty$ : $e^x \to 0$, donc $g(x) \sim -x \to +\infty$. De plus, $g(x) + x = \frac{x\,e^x}{e^x - 1} \to 0$ en $-\infty$ : la droite $y = -x$ est asymptote.
-4. Pour $x \neq 0$ : $g'(x) = \frac{\varphi(x)}{(e^x-1)^2}$. $\varphi'(x) = -x\,e^x$ : $\varphi$ croît sur $]-\infty, 0]$ et décroît ensuite, donc son maximum est $\varphi(0) = 0$. Pour $x \neq 0$, $\varphi(x) < 0$, donc $g'(x) < 0$. Comme $g$ est continue en $0$, elle est strictement décroissante sur $\mathbb{R}$.
-5. $g$ est continue et strictement décroissante, de limites $+\infty$ et $0$ : elle est bijective de $\mathbb{R}$ sur $]0, +\infty[$.
+9. Il faut $x \ne 1$ et $\dfrac{x + 1}{x - 1} \ge 0$ : $x \le -1$ ou $x > 1$. $D = {]-\infty, -1]} \cup {]1, +\infty[}$.
+
+10. $\dfrac{x + 1}{x - 1}$ tend vers $1$ en $\pm\infty$ : $f$ tend vers $-\infty$ en $-\infty$ et vers $+\infty$ en $+\infty$. En $1^+$, $\dfrac{x + 1}{x - 1}$ tend vers $+\infty$, donc $f$ aussi : la droite $x = 1$ est asymptote.
+
+11. On pose $h = \dfrac{1}{x}$, qui tend vers $0$ : $\dfrac{x + 1}{x - 1} = \dfrac{1 + h}{1 - h}$. $\sqrt{1 + h} = 1 + \dfrac{h}{2} - \dfrac{h^2}{8} + o(h^2)$ et $\dfrac{1}{\sqrt{1 - h}} = 1 + \dfrac{h}{2} + \dfrac{3h^2}{8} + o(h^2)$. Produit : $1 + h + \left(\dfrac{3}{8} + \dfrac{1}{4} - \dfrac{1}{8}\right)h^2 + o(h^2) = 1 + h + \dfrac{h^2}{2} + o(h^2)$. On multiplie par $x$ : $f(x) = x + 1 + \dfrac{1}{2x} + o\left(\dfrac{1}{x}\right)$.
+
+    Asymptote : $y = x + 1$, en $+\infty$ et en $-\infty$. $f(x) - (x + 1) \sim \dfrac{1}{2x}$ : la courbe est au-dessus de l'asymptote en $+\infty$ et au-dessous en $-\infty$.
+
+12. Pour $x > 1$, $f(x) > 0$ et $\ln f(x) = \ln x + \dfrac{1}{2}\ln(x + 1) - \dfrac{1}{2}\ln(x - 1)$. $\dfrac{f'(x)}{f(x)} = \dfrac{1}{x} + \dfrac{1}{2(x + 1)} - \dfrac{1}{2(x - 1)} = \dfrac{1}{x} - \dfrac{1}{x^2 - 1} = \dfrac{x^2 - x - 1}{x(x^2 - 1)}$. Pour $x > 1$, $f(x)$ et $x(x^2 - 1)$ sont positifs : $f'(x)$ est du signe de $x^2 - x - 1$, qui s'annule en $\varphi$ (l'autre racine est négative). $f' < 0$ sur ${]1, \varphi[}$ et $f' > 0$ sur ${]\varphi, +\infty[}$.
+
+13. Pour $x < -1$ : $f(x) < 0$, $x(x^2 - 1) < 0$ et $x^2 - x - 1 > 0$ (car $x^2 > 1$ et $-x > 0$). Donc $f'(x) = f(x) \times \dfrac{x^2 - x - 1}{x(x^2 - 1)} > 0$.
+
+14. Pour $x = -1 - h$ avec $h > 0$ : $\dfrac{f(x) - f(-1)}{x + 1} = \dfrac{(-1 - h)\sqrt{\frac{h}{2 + h}}}{-h} = \dfrac{1 + h}{\sqrt{h(2 + h)}}$, qui tend vers $+\infty$ quand $h$ tend vers $0$. $f$ n'est pas dérivable en $-1$ : la courbe y a une demi-tangente verticale.
+
+15. | $x$ | $-\infty$ à $-1$ | $1$ à $\varphi$ | $\varphi$ à $+\infty$ |
+    | :--- | :---: | :---: | :---: |
+    | $f'(x)$ | $+$ | $-$ | $+$ |
+    | $f$ | croît de $-\infty$ à $0$ | décroît de $+\infty$ à $f(\varphi)$ | croît de $f(\varphi)$ à $+\infty$ |
+
+    $\varphi^2 = \varphi + 1$ donne $\varphi - 1 = \dfrac{1}{\varphi}$ (on divise par $\varphi$). $f(\varphi) = \varphi\sqrt{\dfrac{\varphi^2}{1/\varphi}} = \varphi\sqrt{\varphi^3} = \varphi \times \varphi\sqrt{\varphi} = \varphi^2\sqrt{\varphi}$.
+
+16. La branche de gauche arrive verticalement au point $(-1, 0)$ :
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/12-fonction-corrige.svg" alt="Deux branches : à gauche, la courbe monte le long de la droite y égale x plus 1, juste en dessous, jusqu'au point (-1, 0) ; à droite de x égale 1, elle descend depuis plus l'infini jusqu'au minimum 3,3 en phi, puis remonte en restant au-dessus de la droite" caption="Courbe de f et ses asymptotes." />
+
+17. D'après le tableau : $m \le 0$, une solution (dans ${]-\infty, -1]}$) ; $0 < m < f(\varphi)$, aucune ; $m = f(\varphi)$, une seule, $\varphi$ ; $m > f(\varphi)$, deux solutions.
+
+</DsSolution>
+
+## Exercice 3 — Le câble suspendu (20 points)
+
+18. **(1,5 pt)** Montrer que $\text{ch}^2x - \text{sh}^2x = 1$ pour tout réel $x$.
+19. **(2,5 pts)** Calculer les dérivées de $\text{ch}$ et de $\text{sh}$. Dresser leurs tableaux de variation. Quel est le minimum de $\text{ch}$ ?
+20. **(3 pts)** Montrer que $\text{sh}$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$. En résolvant l'équation $\text{sh}\,x = y$, montrer que sa réciproque est $g(y) = \ln\left(y + \sqrt{y^2 + 1}\right)$.
+21. **(2,5 pts)** Calculer $g'(y)$ de deux façons : avec cette formule, puis avec la dérivée d'une fonction réciproque.
+22. **(2 pts)** Résoudre l'équation $\text{ch}\,x = 2$.
+
+Un câble électrique est suspendu entre deux poteaux de même hauteur, distants de $100\ \text{m}$. Dans un repère bien choisi, il a pour équation $y = a\,\text{ch}\left(\dfrac{x}{a}\right)$ pour $x \in [-50, 50]$, où $a > 0$ est une constante, en mètres.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/12-cable.svg" alt="Câble suspendu entre deux poteaux distants de 100 m ; son point le plus bas est 10 m sous les points d'attache" caption="Figure 1 — Le câble (échelle verticale agrandie)." />
+
+23. **(2 pts)** Montrer que cette fonction vérifie $y'' = \dfrac{1}{a}\sqrt{1 + y'^2}$.
+24. **(2,5 pts)** La longueur du câble est $\ell = \displaystyle\int_{-50}^{50}\sqrt{1 + y'(x)^2}\,\mathrm{d}x$. Montrer que $\ell = 2a\,\text{sh}\left(\dfrac{50}{a}\right)$.
+25. **(4 pts)** Le point le plus bas doit se trouver $10\ \text{m}$ sous les points d'attache. Montrer que $a$ vérifie $a\left(\text{ch}\left(\dfrac{50}{a}\right) - 1\right) = 10$. On admet que le premier membre est une fonction décroissante de $a$. Écrire un programme Python qui calcule $a$ à $0{,}001$ près par dichotomie, à partir de l'intervalle $[1, 1000]$, puis qui affiche la longueur du câble. Les fonctions `cosh` et `sinh` du module `math` sont disponibles.
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+18. $\text{ch}^2x - \text{sh}^2x = (\text{ch}\,x - \text{sh}\,x)(\text{ch}\,x + \text{sh}\,x) = e^{-x} \times e^x = 1$.
+
+19. $\text{ch}' = \text{sh}$ et $\text{sh}' = \text{ch}$. $\text{ch}\,x > 0$, donc $\text{sh}$ est strictement croissante, de $-\infty$ à $+\infty$, et s'annule en $0$. $\text{sh}\,x < 0$ pour $x < 0$ et $\text{sh}\,x > 0$ pour $x > 0$ : $\text{ch}$ décroît de $+\infty$ à $1$ sur ${]-\infty, 0]}$, puis croît de $1$ à $+\infty$. Son minimum est $\text{ch}\,0 = 1$.
+
+20. $\text{sh}$ est continue et strictement croissante, de limites $-\infty$ et $+\infty$ : c'est une bijection de $\mathbb{R}$ sur $\mathbb{R}$. $\text{sh}\,x = y$ s'écrit, avec $X = e^x$ : $X - \dfrac{1}{X} = 2y$, soit $X^2 - 2yX - 1 = 0$. Racines : $y \pm\sqrt{y^2 + 1}$. Leur produit vaut $-1$, donc une seule est positive : $X = y + \sqrt{y^2 + 1}$ et $x = \ln\left(y + \sqrt{y^2 + 1}\right)$.
+
+21. Avec la formule : $g'(y) = \dfrac{1 + \frac{y}{\sqrt{y^2 + 1}}}{y + \sqrt{y^2 + 1}} = \dfrac{1}{\sqrt{y^2 + 1}}$. Avec la réciproque : $g'(y) = \dfrac{1}{\text{sh}'(g(y))} = \dfrac{1}{\text{ch}(g(y))}$ ; or $\text{ch} = \sqrt{1 + \text{sh}^2}$ (car $\text{ch} > 0$), donc $g'(y) = \dfrac{1}{\sqrt{1 + y^2}}$.
+
+22. Avec $X = e^x$ : $X + \dfrac{1}{X} = 4$, soit $X^2 - 4X + 1 = 0$ : $X = 2 \pm\sqrt{3}$, deux nombres positifs, inverses l'un de l'autre. $x = \ln(2 + \sqrt{3})$ ou $x = -\ln(2 + \sqrt{3})$.
+
+23. $y' = \text{sh}\left(\dfrac{x}{a}\right)$ et $y'' = \dfrac{1}{a}\,\text{ch}\left(\dfrac{x}{a}\right)$. D'après la question 18, $1 + y'^2 = \text{ch}^2\left(\dfrac{x}{a}\right)$ et $\sqrt{1 + y'^2} = \text{ch}\left(\dfrac{x}{a}\right)$, car ce nombre est positif : $y'' = \dfrac{1}{a}\sqrt{1 + y'^2}$.
+
+24. $\ell = \displaystyle\int_{-50}^{50}\text{ch}\left(\frac{x}{a}\right)\mathrm{d}x = \left[a\,\text{sh}\left(\frac{x}{a}\right)\right]_{-50}^{50} = 2a\,\text{sh}\left(\frac{50}{a}\right)$, car $\text{sh}$ est impaire.
+
+25. Le point le plus bas est en $x = 0$, à la hauteur $a$. Les points d'attache sont à la hauteur $a\,\text{ch}\left(\dfrac{50}{a}\right)$. L'écart est $a\,\text{ch}\left(\dfrac{50}{a}\right) - a = 10$.
+
+    La fonction est décroissante : si l'écart calculé en `m` est trop grand, la solution est à droite de `m`.
+
+    ```python
+    import math
+
+    def ecart(a):
+        return a * (math.cosh(50 / a) - 1)
+
+    a = 1
+    b = 1000
+    while b - a > 0.001:
+        m = (a + b) / 2
+        if ecart(m) > 10:
+            a = m
+        else:
+            b = m
+    print(a)
+    print(2 * a * math.sinh(50 / a))
+    ```
+
+    Il affiche environ `126.63` et `102.62` : le câble ne mesure que $2{,}6\ \text{m}$ de plus que la distance entre les poteaux.
+
+</DsSolution>
+
+## Exercice 4 — Gouttière, puissances et partie entière (20 points)
+
+Une gouttière est formée de trois bandes de métal de $10\ \text{cm}$ de large. Les deux bandes latérales sont relevées d'un angle $\theta \in \left[0, \frac{\pi}{2}\right]$.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/12-gouttiere.svg" alt="Section de la gouttière : un trapèze isocèle ouvert vers le haut, de fond 10 cm, dont les deux côtés de 10 cm font l'angle thêta avec l'horizontale" caption="Figure 2 — Section de la gouttière." />
+
+26. **(2 pts)** Montrer que l'aire de la section vaut $S(\theta) = 100\sin\theta\,(1 + \cos\theta)$, en $\text{cm}^2$.
+27. **(3 pts)** Montrer que $S'(\theta) = 100(2\cos\theta - 1)(\cos\theta + 1)$. Pour quel angle la section est-elle la plus grande ? Calculer cette aire maximale.
+28. **(3 pts)** On pose $k(x) = \dfrac{\ln x}{x}$ pour $x > 0$. Étudier les variations et les limites de $k$.
+29. **(2 pts)** En déduire, sans calculer ces nombres, lequel est le plus grand : $e^\pi$ ou $\pi^e$.
+30. **(4 pts)** Déterminer tous les couples d'entiers $(a, b)$ avec $1 \le a < b$ tels que $a^b = b^a$. On montrera d'abord que cette égalité équivaut à $k(a) = k(b)$.
+31. **(2,5 pts)** On note $\lfloor x\rfloor$ la partie entière de $x$. Montrer que $\lfloor x + n\rfloor = \lfloor x\rfloor + n$ pour tout réel $x$ et tout entier $n$. En déduire que la fonction $p(x) = x - \lfloor x\rfloor$ est périodique. Tracer sa courbe sur $[-1, 3[$.
+32. **(3,5 pts)** Montrer que, pour tout réel $x$, $\lfloor 2x\rfloor = 2\lfloor x\rfloor$ ou $\lfloor 2x\rfloor = 2\lfloor x\rfloor + 1$, en précisant dans quels cas. Déterminer la limite de $x\left\lfloor\dfrac{1}{x}\right\rfloor$ quand $x$ tend vers $0$ par valeurs positives.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+26. La section est un trapèze de hauteur $10\sin\theta$. Petite base : $10$ ; grande base : $10 + 2 \times 10\cos\theta$. Aire : $\dfrac{10 + 10 + 20\cos\theta}{2} \times 10\sin\theta = 100\sin\theta\,(1 + \cos\theta)$.
+
+27. $S'(\theta) = 100\big(\cos\theta(1 + \cos\theta) - \sin^2\theta\big) = 100\left(2\cos^2\theta + \cos\theta - 1\right) = 100(2\cos\theta - 1)(\cos\theta + 1)$. Sur $\left[0, \frac{\pi}{2}\right]$, $\cos\theta + 1 > 0$ : $S'$ est positive tant que $\cos\theta \ge \frac{1}{2}$, c'est-à-dire pour $\theta \le \frac{\pi}{3}$, puis négative. Maximum pour $\theta = \frac{\pi}{3}$ : $S = 100 \times \frac{\sqrt{3}}{2} \times \frac{3}{2} = 75\sqrt{3} \approx 130\ \text{cm}^2$, contre $100\ \text{cm}^2$ avec des bords verticaux.
+
+28. $k'(x) = \dfrac{1 - \ln x}{x^2}$ : $k$ est strictement croissante sur ${]0, e]}$ et strictement décroissante sur $[e, +\infty[$. Elle tend vers $-\infty$ en $0$ et vers $0$ en $+\infty$ (croissances comparées). Maximum : $k(e) = \dfrac{1}{e}$.
+
+29. $\pi \ne e$, donc $k(\pi) < k(e)$ : $\dfrac{\ln\pi}{\pi} < \dfrac{1}{e}$, soit $e\ln\pi < \pi$, c'est-à-dire $\ln(\pi^e) < \ln(e^\pi)$. $e^\pi$ est le plus grand.
+
+30. $a$ et $b$ sont strictement positifs : $a^b = b^a \iff b\ln a = a\ln b \iff \dfrac{\ln a}{a} = \dfrac{\ln b}{b}$, soit $k(a) = k(b)$.
+
+    $k$ est strictement monotone sur ${]0, e]}$ et sur $[e, +\infty[$ : si $k(a) = k(b)$ avec $a < b$, alors $a < e < b$, donc $a = 1$ ou $a = 2$. $a = 1$ : $k(1) = 0$, mais $k(b) > 0$ pour $b > 1$ : impossible. $a = 2$ : $k(4) = \dfrac{2\ln 2}{4} = k(2)$, donc $b = 4$ convient, et c'est le seul $b > e$, car $k$ est strictement décroissante sur $[e, +\infty[$. Un seul couple : $(2, 4)$, et en effet $2^4 = 4^2 = 16$.
+
+31. $\lfloor x\rfloor \le x < \lfloor x\rfloor + 1$ donne $\lfloor x\rfloor + n \le x + n < \lfloor x\rfloor + n + 1$, et $\lfloor x\rfloor + n$ est un entier : c'est la partie entière de $x + n$. Donc $p(x + 1) = x + 1 - \lfloor x\rfloor - 1 = p(x)$ : $p$ est périodique de période $1$. Sur $[0, 1[$, $p(x) = x$ ; la courbe est formée de segments de pente $1$ qui partent de $0$ à chaque entier (point plein) et montent jusqu'à $1$ (point exclu).
+
+32. On pose $n = \lfloor x\rfloor$ et $r = x - n \in [0, 1[$ : $2x = 2n + 2r$ avec $2r \in [0, 2[$. Si $r < \frac{1}{2}$, $2r \in [0, 1[$ et $\lfloor 2x\rfloor = 2n$. Si $r \ge \frac{1}{2}$, $2r \in [1, 2[$ et $\lfloor 2x\rfloor = 2n + 1$.
+
+    Pour $x > 0$ : $\dfrac{1}{x} - 1 < \left\lfloor\dfrac{1}{x}\right\rfloor \le \dfrac{1}{x}$. On multiplie par $x > 0$ : $1 - x < x\left\lfloor\dfrac{1}{x}\right\rfloor \le 1$. Par encadrement, la limite est $1$.
 
 </DsSolution>
