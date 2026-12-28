@@ -32,7 +32,11 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
   useEffect(() => setSaved(getDsRecords()[key] ?? null), [key]);
 
   const done = shares.filter((share) => share !== null).length;
-  const score = scale.reduce((sum, item, index) => sum + item.max * (shares[index] ?? 0), 0);
+  const total = scale.reduce((sum, item) => sum + item.max, 0);
+  const earned = scale.reduce((sum, item, index) => sum + item.max * (shares[index] ?? 0), 0);
+  // Le barème d'un vrai devoir dépasse 20 points : la note est ramenée à 20.
+  const score = Math.round((200 * earned) / total) / 10;
+  const parts = [...new Set(scale.map((item) => item.part))];
   const save = () => {
     const record: DsRecord = {
       score,
@@ -66,49 +70,79 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Ouvre le corrigé et donne-toi les points. « Moitié » : bonne méthode, mais une erreur ou une justification manque.
+          Une question pas traitée vaut 0.
         </p>
-        <ul className="divide-y divide-slate-200 dark:divide-slate-700">
-          {scale.map((item, index) => (
-            <li key={item.label} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-2">
-              <span className="text-sm text-slate-800 dark:text-slate-200">
-                {item.label}{" "}
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  ({formatScore(item.max)} pt{item.max > 1 ? "s" : ""})
-                </span>
-              </span>
-              <span className="flex gap-1.5" role="group" aria-label={`Points pour : ${item.label}`}>
-                {SHARES.map((share) => (
-                  <button
-                    key={share.value}
-                    type="button"
-                    aria-pressed={shares[index] === share.value}
-                    onClick={() => {
-                      setShares((all) => all.map((value, i) => (i === index ? share.value : value)));
-                      setJustSaved(false);
-                    }}
-                    className={`min-w-14 px-2.5 py-2 rounded-lg text-xs font-bold border cursor-pointer ${
-                      shares[index] === share.value
-                        ? "bg-blue-600 border-blue-600 text-white"
-                        : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200"
-                    }`}
-                  >
-                    {share.label}
-                  </button>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {parts.map((part) => (
+          <div key={part}>
+            {part !== scale[0].label && <h3 className="text-sm font-bold text-slate-900 dark:text-white">{part}</h3>}
+            <ul className="grid gap-x-8 lg:grid-cols-2">
+              {scale.map(
+                (item, index) =>
+                  item.part === part && (
+                    <li
+                      key={item.label}
+                      className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-slate-200 dark:border-slate-700 py-1.5"
+                    >
+                      <span className="text-sm text-slate-800 dark:text-slate-200">
+                        {item.label}{" "}
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                          ({formatScore(item.max)} pt{item.max > 1 ? "s" : ""})
+                        </span>
+                      </span>
+                      <span className="flex gap-1" role="group" aria-label={`Points pour : ${item.label}`}>
+                        {SHARES.map((share) => (
+                          <button
+                            key={share.value}
+                            type="button"
+                            aria-pressed={shares[index] === share.value}
+                            onClick={() => {
+                              setShares((all) => all.map((value, i) => (i === index ? share.value : value)));
+                              setJustSaved(false);
+                            }}
+                            className={`min-w-12 px-2 py-1.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                              shares[index] === share.value
+                                ? "bg-blue-600 border-blue-600 text-white"
+                                : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200"
+                            }`}
+                          >
+                            {share.label}
+                          </button>
+                        ))}
+                      </span>
+                    </li>
+                  )
+              )}
+            </ul>
+          </div>
+        ))}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-lg font-extrabold text-slate-900 dark:text-white">{formatScore(score)} / 20</p>
-          <button
-            type="button"
-            onClick={save}
-            disabled={done < scale.length}
-            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer disabled:cursor-default"
-          >
-            {done < scale.length ? `Encore ${scale.length - done} à noter` : "Enregistrer ma note"}
-          </button>
+          <p className="text-lg font-extrabold text-slate-900 dark:text-white">
+            {formatScore(score)} / 20
+            {total !== 20 && (
+              <span className="ml-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
+                {formatScore(earned)} points sur {formatScore(total)}
+              </span>
+            )}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {done > 0 && done < scale.length && (
+              <button
+                type="button"
+                onClick={() => setShares((all) => all.map((value) => value ?? 0))}
+                className="py-2 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer"
+              >
+                {done === scale.length - 1 ? "Mettre 0 à la dernière" : `Mettre 0 aux ${scale.length - done} autres`}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={save}
+              disabled={done < scale.length}
+              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer disabled:cursor-default"
+            >
+              {done < scale.length ? `Encore ${scale.length - done} à noter` : "Enregistrer ma note"}
+            </button>
+          </div>
         </div>
         {justSaved && saved && (
           <p role="status" className="text-sm text-slate-700 dark:text-slate-300">
@@ -132,7 +166,7 @@ export default function DsGrader({ subjectId, chapterId, subjectTitle, title, sc
             Prends ta copie en photo. Le message contient le sujet, le corrigé et le barème : colle-le, ajoute tes
             photos, envoie.
           </p>
-          <AiLinks prompt={homeworkPrompt(subjectTitle, title, text ?? "")} disabled={!text} />
+          <AiLinks prompt={homeworkPrompt(subjectTitle, title, total, text ?? "")} disabled={!text} />
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Une IA peut mal lire une écriture ou se tromper de points : compare avec le corrigé.
           </p>

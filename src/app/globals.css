@@ -314,6 +314,12 @@ html.dark .schema-canvas {
   mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
 }
 
+/* Schémas d'un devoir : assez grands pour être lus, sans prendre tout l'écran */
+.print-exam figure img {
+  width: auto;
+  max-height: 24rem;
+}
+
 /* Rien ne doit élargir la page sur téléphone */
 .print-article {
   overflow-wrap: break-word;
@@ -1142,8 +1148,24 @@ html.dark .ds-data-box {
     padding: 0 0 4pt !important;
     break-after: avoid;
   }
-  .print-exam > p:has(+ :is(ol, ul)) {
+  .print-exam > p:has(+ :is(ol, ul)),
+  .print-exam > h3 {
     break-after: avoid;
+  }
+  /* Les questions vont jusqu'à deux chiffres : place pour le numéro */
+  .print-exam ol {
+    padding-left: 21pt !important;
+  }
+  .print-exam figure {
+    margin: 6pt 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .print-exam figure img {
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 62mm !important;
+    margin: 0 auto !important;
   }
 
   /* ---- Le cours : texte un peu plus grand, formules bien lisibles ---- */

@@ -1,6 +1,6 @@
 import React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import type { DsItem } from "@/lib/ds";
+import { formatDuration, type DsItem } from "@/lib/ds";
 import DsGrader from "./DsGrader";
 import DsToolbar from "./DsToolbar";
 import ScrollHints from "./ScrollHints";
@@ -17,6 +17,30 @@ interface DsExamViewerProps {
   /** Français et anglais : pas de calcul ni d'unités dans la consigne. */
   literary?: boolean;
 }
+
+/** Consignes d'un vrai sujet. */
+const RULES = [
+  "Calculatrice et documents interdits, comme au concours.",
+  "Les parties sont indépendantes, sauf indication contraire : commence par celle que tu veux.",
+  "Tu peux admettre un résultat donné par l'énoncé pour continuer, en le disant sur ta copie.",
+  "Encadre tes résultats. Une valeur sans unité est comptée fausse.",
+];
+const LITERARY_RULES = ["Aucun document, comme au concours.", "Garde dix minutes pour te relire : la langue compte dans la note."];
+/** Consignes propres à une matière. */
+const SUBJECT_RULES: Record<string, string[]> = {
+  mathematiques: [
+    RULES[0],
+    "Les exercices sont indépendants : commence par celui que tu veux.",
+    RULES[2],
+    "Encadre tes résultats. Cite les théorèmes utilisés et vérifie leurs hypothèses.",
+  ],
+  informatique: [
+    "Ordinateur, calculatrice et documents interdits, comme au concours.",
+    RULES[1],
+    "Tu peux utiliser une fonction demandée plus haut, même si tu ne l'as pas écrite.",
+    "Soigne les décalages au début des lignes : en Python, ils font partie du code.",
+  ],
+};
 
 /**
  * Extrait le barème entre parenthèses à la fin d'un titre de partie
@@ -49,6 +73,8 @@ function extractQuestionPoints(children: React.ReactNode): {
   points: string | null;
 } {
   const arr = React.Children.toArray(children);
+  // Une question suivie d'un tableau ou d'une formule commence par un retour à la ligne.
+  while (typeof arr[0] === "string" && !arr[0].trim()) arr.shift();
   if (arr.length === 0) return { cleanedChildren: children, points: null };
 
   let foundPoints: string | null = null;
@@ -165,7 +191,7 @@ const dsComponents = {
   // Listes numérotées de questions d'épreuve
   ol: (props: React.OlHTMLAttributes<HTMLOListElement>) => (
     <ol
-      className="list-decimal list-outside pl-6 space-y-3.5 my-4 text-base text-slate-800 dark:text-slate-200 marker:font-bold marker:text-slate-900 dark:marker:text-slate-100"
+      className="list-decimal list-outside pl-8 space-y-3.5 my-4 text-base text-slate-800 dark:text-slate-200 marker:font-bold marker:text-slate-900 dark:marker:text-slate-100"
       {...props}
     />
   ),
@@ -204,22 +230,25 @@ export default function DsExamViewer({ chapter, scale, minutes, source, frontmat
     <article className="print-article print-exam min-w-0 bg-white dark:bg-slate-900 rounded-lg border-2 border-slate-300 dark:border-slate-700 shadow-sm p-4 sm:p-8 md:p-12">
       <div className="mb-8 border-2 border-slate-800 dark:border-slate-300">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2.5 border-b border-slate-800 dark:border-slate-300 bg-slate-50 dark:bg-slate-800/70 text-xs font-bold text-slate-800 dark:text-slate-200">
-          <span>Devoir d&apos;entraînement – {subjectTitle}</span>
+          <span>Devoir surveillé – {subjectTitle}</span>
           <span className="flex gap-4">
-            <span>Durée : {text("duration", "1h30")}</span>
-            <span>Sur {text("points", "20")} points</span>
+            <span>Durée : {formatDuration(minutes)}</span>
+            <span>Noté sur 20</span>
           </span>
         </div>
         <div className="px-4 py-5 text-center space-y-2">
           <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-950 dark:text-white tracking-tight">
             {text("title", "Devoir surveillé")}
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-            {literary
-              ? "Sans document, comme au concours. Garde dix minutes pour te relire."
-              : "Sans calculatrice ni document, comme au concours. Rédige chaque étape et donne les unités."}
-          </p>
+          {typeof frontmatter.program === "string" && (
+            <p className="text-sm text-slate-700 dark:text-slate-300">Au programme : {frontmatter.program}</p>
+          )}
         </div>
+        <ul className="border-t border-slate-300 dark:border-slate-600 pl-8 pr-4 py-3 list-disc space-y-0.5 text-xs text-slate-700 dark:text-slate-300">
+          {(literary ? LITERARY_RULES : (SUBJECT_RULES[chapter.subjectId] ?? RULES)).map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
       </div>
 
       <DsToolbar minutes={minutes} />

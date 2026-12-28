@@ -25,7 +25,7 @@ Dossier `content/<matière>/<NN-titre-court>/`, en minuscules, sans accent, avec
 | `flashcards.json` | 15 cartes |
 | `qcm.json` | 12 questions, 4 choix chacune, de « Application directe » à « Type Concours » |
 | `exercices.mdx` | Exercices corrigés, du plus simple au niveau concours, corrigés dans `<DsSolution>` |
-| `ds.mdx` | Devoir sur 20, avec `title`, `duration` et `points: 20` en tête |
+| `ds.mdx` | Un vrai DS, comme en prépa : voir « Écrire un devoir » |
 
 - Graphique dans une question : `"image": { "src", "alt", "width", "height" }`, fichier SVG à fond blanc dans
   `public/images/<matière>/qcm/`. `alt` décrit la figure sans donner la réponse.
@@ -34,6 +34,20 @@ Dossier `content/<matière>/<NN-titre-court>/`, en minuscules, sans accent, avec
 - Identifiants : `fc-<matière>-<NN>-01` et `qcm-<matière>-<NN>-01`, uniques dans tout le site.
 - QCM : les mauvais choix correspondent à de vraies erreurs d'élève. Dans `steps`, écrire `[[A]]` pour le premier choix.
 - Pas de calculatrice au concours : choisir des valeurs qui se calculent à la main.
+
+## Écrire un devoir
+
+Le devoir doit occuper toute la durée annoncée et avoir le niveau du concours : 3 h en maths et en physique, 4 h en SII et
+en français, 2 h en anglais et en informatique. Repères : 40 à 50 questions en maths et en physique, 55 à 65 en SII.
+
+- En tête : `title`, `duration`, `points` (la somme des points des questions, en général plus de 20) et `program` (ce que le
+  devoir révise : le chapitre, plus les chapitres déjà vus).
+- SII et physique : un seul système ou un seul thème réel, des parties indépendantes, des données et des schémas. Maths :
+  quatre exercices indépendants. Donner les résultats intermédiaires (« Montrer que… ») pour que l'élève puisse continuer.
+- Questions numérotées à la suite d'une partie à l'autre, `12. **(2 pts)** ...`. Un corrigé `<DsSolution>` par partie, avec
+  les mêmes numéros. Aucune autre ligne du corrigé ne commence par un nombre suivi d'un point.
+- Schémas : SVG dans `public/images/<matière>/ds/`, appelés avec `<SchemaPlaceholder>`.
+- Sujet original : ne pas recopier un sujet de concours ou de professeur.
 
 ## Ensuite
 

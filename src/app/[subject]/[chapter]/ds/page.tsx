@@ -17,7 +17,7 @@ export default async function DsPage({ params }: ChapterPageProps) {
     <div className="space-y-4">
       <DsExamViewer
         chapter={{ subjectId: subject, chapterId: chapter }}
-        scale={readDsScale(data.content, `content/${subject}/${chapter}/ds.mdx`)}
+        scale={readDsScale(data.content, `content/${subject}/${chapter}/ds.mdx`, Number(data.frontmatter.points ?? 20))}
         minutes={durationMinutes(String(data.frontmatter.duration ?? "1h30"))}
         source={data.content}
         frontmatter={data.frontmatter}

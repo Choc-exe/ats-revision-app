@@ -1,13 +1,18 @@
 /** Une ligne du barème : une question, ou une partie entière si les questions n'ont pas de points. */
 export interface DsItem {
   label: string;
+  /** Partie du sujet où se trouve la question. */
+  part: string;
   max: number;
 }
 
 const points = (text: string) => Number(text.replace(",", "."));
 
-/** Barème d'un devoir, lu dans ds.mdx. Le total doit faire 20, sinon la construction du site s'arrête. */
-export function readDsScale(mdx: string, name: string): DsItem[] {
+/**
+ * Barème d'un devoir, lu dans ds.mdx. Comme sur une vraie copie, il compte plus de 20 points ; la note est ramenée à 20.
+ * Le total doit être celui annoncé en tête du fichier (« points: 80 »), sinon la construction du site s'arrête.
+ */
+export function readDsScale(mdx: string, name: string, total = 20): DsItem[] {
   const subject = mdx.replace(/<DsSolution[\s\S]*?<\/DsSolution>/g, "");
   const questions: DsItem[] = [];
   const parts: DsItem[] = [];
@@ -15,18 +20,16 @@ export function readDsScale(mdx: string, name: string): DsItem[] {
   for (const line of subject.split("\n")) {
     const heading = line.match(/^##\s+(.+?)\s*$/);
     if (heading) {
-      part = heading[1].split(/\s+[—–:]\s+|\s*\(/)[0].trim();
+      part = heading[1].replace(/\s*\([^()]*\)$/, "").trim();
       const value = heading[1].match(/\((\d+(?:[.,]\d+)?)\s*(?:pts?|points?)\)\s*$/i);
-      if (value) parts.push({ label: part, max: points(value[1]) });
+      if (value) parts.push({ label: part, part, max: points(value[1]) });
     }
     const question = line.match(/^\s*(\d+)\.\s+(?:\*\*)?\((\d+(?:[.,]\d+)?)\s*(?:pts?|points?)\)/i);
-    if (question) {
-      questions.push({ label: `${part ? `${part}, q` : "Q"}uestion ${question[1]}`, max: points(question[2]) });
-    }
+    if (question) questions.push({ label: `Question ${question[1]}`, part, max: points(question[2]) });
   }
-  const total = (items: DsItem[]) => items.reduce((sum, item) => sum + item.max, 0);
-  const scale = [questions, parts].find((items) => Math.abs(total(items) - 20) < 0.01);
-  if (!scale) throw new Error(`${name} : le barème ne fait pas 20 (questions ${total(questions)}, parties ${total(parts)})`);
+  const sum = (items: DsItem[]) => items.reduce((value, item) => value + item.max, 0);
+  const scale = [questions, parts].find((items) => Math.abs(sum(items) - total) < 0.01);
+  if (!scale) throw new Error(`${name} : le barème ne fait pas ${total} (questions ${sum(questions)}, parties ${sum(parts)})`);
   return scale;
 }
 

@@ -98,16 +98,42 @@ function checkCard(file, card) {
   }
 }
 
-/** Le total des questions, ou à défaut celui des parties, doit faire 20 (même règle que src/lib/ds.ts). */
+/** Même règle que src/lib/ds.ts : le total des questions, ou à défaut celui des parties, est celui annoncé en tête. */
 function checkScale(file, mdx) {
+  const total = Number(mdx.match(/^points:\s*(\d+)/m)?.[1] ?? 20);
   const subject = mdx.replace(/<DsSolution[\s\S]*?<\/DsSolution>/g, "");
-  const sum = (pattern) =>
-    [...subject.matchAll(pattern)].reduce((total, match) => total + Number(match[1].replace(",", ".")), 0);
-  const questions = sum(/^\s*\d+\.\s+(?:\*\*)?\((\d+(?:[.,]\d+)?)\s*(?:pts?|points?)\)/gim);
-  const parts = sum(/^##\s+.+?\((\d+(?:[.,]\d+)?)\s*(?:pts?|points?)\)\s*$/gim);
-  if (![questions, parts].some((total) => Math.abs(total - 20) < 0.01)) {
-    report(file, `le barème ne fait pas 20 (questions ${questions}, parties ${parts})`);
+  const number = (text) => Number(text.replace(",", "."));
+  const sum = (values) => values.reduce((a, b) => a + b, 0);
+  const QUESTION = /^\s*(\d+)\.\s+(?:\*\*)?\((\d+(?:[.,]\d+)?)\s*(?:pts?|points?)\)/i;
+  const PART = /^##\s+(.+?)\s*\((\d+(?:[.,]\d+)?)\s*(?:pts?|points?)\)\s*$/i;
+  const questions = [];
+  const parts = [];
+  for (const line of subject.split("\n")) {
+    const part = line.match(PART);
+    if (part) parts.push({ name: part[1], max: number(part[2]), found: 0 });
+    const question = line.match(QUESTION);
+    if (!question) continue;
+    questions.push({ rank: Number(question[1]), max: number(question[2]) });
+    if (parts.length > 0) parts[parts.length - 1].found += number(question[2]);
   }
+  const scales = [sum(questions.map((q) => q.max)), sum(parts.map((p) => p.max))];
+  if (!scales.some((value) => Math.abs(value - total) < 0.01)) {
+    report(file, `le barème ne fait pas ${total} (questions ${scales[0]}, parties ${scales[1]})`);
+  }
+  if (total === 20) return;
+  // Vrai devoir : questions numérotées à la suite, parties justes, et une réponse pour chaque question.
+  questions.forEach(({ rank }, index) => {
+    if (rank !== index + 1) report(file, `question ${rank} à la place ${index + 1}`);
+  });
+  for (const { name, max, found } of parts) {
+    if (Math.abs(max - found) > 0.01) report(file, `« ${name} » annonce ${max} points et en compte ${found}`);
+  }
+  const answers = [...mdx.matchAll(/<DsSolution[\s\S]*?<\/DsSolution>/g)].flatMap(([text]) =>
+    [...text.replace(/```[\s\S]*?```/g, "").matchAll(/^(\d+)\.\s/gm)].map((match) => Number(match[1]))
+  );
+  questions.forEach(({ rank }) => {
+    if (answers.filter((value) => value === rank).length !== 1) report(file, `la question ${rank} n'a pas une réponse et une seule`);
+  });
 }
 
 function checkMdx(file) {

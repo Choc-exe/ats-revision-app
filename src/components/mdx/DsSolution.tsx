@@ -57,6 +57,7 @@ export default function DsSolution({
 
       {open && (
         <div className="min-w-0 px-4 sm:px-6 py-4 border-t border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/90 text-sm text-slate-800 dark:text-slate-200 space-y-2 [&>*:last-child]:mb-0">
+          <p className="hidden print:block font-bold">{title}</p>
           {children}
         </div>
       )}

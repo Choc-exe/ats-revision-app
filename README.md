@@ -49,7 +49,8 @@ Chaque dossier de chapitre contient :
 - `flashcards.json` : les cartes ;
 - `qcm.json` : les questions ;
 - `exercices.mdx` : les exercices corrigés ;
-- `ds.mdx` : le devoir corrigé. Chaque question porte ses points, `1. **(2 pts)** ...`, et le total doit faire 20.
+- `ds.mdx` : un vrai devoir surveillé, avec la durée et la longueur d'un DS de prépa. Chaque question porte ses points,
+  `1. **(2 pts)** ...`. `points`, en tête du fichier, donne leur total : le site ramène la note sur 20.
 
 ## Comptes (facultatif)
 

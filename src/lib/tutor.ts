@@ -110,7 +110,7 @@ export function tutorPrompt(mode: TutorMode, note: string, context: TutorContext
 }
 
 /** Correction d'un devoir rédigé sur papier, avec le barème et le corrigé du site. */
-export function homeworkPrompt(subjectTitle: string, title: string, text: string): string {
+export function homeworkPrompt(subjectTitle: string, title: string, total: number, text: string): string {
   return [
     `Tu es correcteur du concours ATS en ${subjectTitle}. Je t'envoie les photos de ma copie pour le devoir « ${title} ».`,
     [
@@ -118,7 +118,7 @@ export function homeworkPrompt(subjectTitle: string, title: string, text: string
       "1. Recopie d'abord ce que tu lis sur ma copie, pour que je corrige tes erreurs de lecture. Attends mon accord.",
       "2. Note ensuite chaque question avec le barème du sujet. Une méthode juste avec une erreur de calcul garde une partie des points. Accepte une méthode différente du corrigé si elle est juste.",
       "3. Pour chaque point perdu, cite ma ligne et dis pourquoi en une phrase.",
-      "4. Termine par un tableau : question, points obtenus, points possibles, puis le total sur 20 et mes 3 priorités.",
+      `4. Termine par un tableau : question, points obtenus, points possibles, puis le total${total === 20 ? "" : ` sur ${total}, la note ramenée`} sur 20 et mes 3 priorités.`,
       "Sois exact et sévère sur les justifications et les unités. N'invente pas ce que tu n'arrives pas à lire.",
     ].join("\n"),
     `Sujet et corrigé :\n"""\n${text}\n"""`,

@@ -31,8 +31,8 @@ export default function HomeworkPage() {
       <header>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Devoirs surveillés</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Un devoir sur 20 par chapitre, avec chrono, corrigé et barème. Note-toi à la fin : l&apos;agent de révision en
-          tient compte.
+          Un vrai DS par chapitre : la durée, la longueur et le niveau du concours, avec chrono, corrigé et barème. Note-toi à
+          la fin : l&apos;agent de révision en tient compte.
         </p>
       </header>
       <HomeworkList subjects={subjects} />
