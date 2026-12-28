@@ -137,10 +137,42 @@ $$\sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q} \quad (q \neq 1) \quad ; \quad 
 $$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k}\,b^k$$
 </CriticalFormula>
 
+**Linéarité.** On sépare les termes et on sort les constantes : $\sum_{k=p}^{n} (\lambda a_k + b_k) = \lambda \sum_{k=p}^{n} a_k + \sum_{k=p}^{n} b_k$.
+
 **Changement d'indice.** Avec $j = k + 1$ : $\sum_{k=0}^{n} a_{k+1} = \sum_{j=1}^{n+1} a_j$.
 
 **Somme télescopique.** $\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$ : tous les termes intermédiaires s'annulent.
 
 **Coefficients binomiaux.** $\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$, avec $\binom{n}{k} = \binom{n}{n-k}$ et la relation de Pascal $\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}$.
 
-**Puissances et logarithmes.** Pour $a, b > 0$ : $\ln(ab) = \ln a + \ln b$, $\ln(a^p) = p\ln a$ et $a^x = e^{x\ln a}$.
+### Produits
+
+Le symbole $\prod_{k=p}^{n} a_k$ désigne le produit $a_p \times a_{p+1} \times \dots \times a_n$. Exemple : $n! = \prod_{k=1}^{n} k$.
+
+<CriticalFormula title="À connaître absolument — Produits">
+$$\prod_{k=1}^{n} (a_k\,b_k) = \left(\prod_{k=1}^{n} a_k\right)\left(\prod_{k=1}^{n} b_k\right) \quad ; \quad \prod_{k=1}^{n} (\lambda\,a_k) = \lambda^n \prod_{k=1}^{n} a_k$$
+
+$$\prod_{k=p}^{n} \frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p} \quad (a_k \neq 0) \quad ; \quad \ln\left(\prod_{k=p}^{n} a_k\right) = \sum_{k=p}^{n} \ln a_k \quad (a_k > 0)$$
+</CriticalFormula>
+
+La constante $\lambda$ sort avec une **puissance** : il y en a une dans chaque facteur. La troisième formule est un **produit télescopique**, où chaque facteur simplifie le suivant. Exemple : $\prod_{k=1}^{n} \left(1 + \frac{1}{k}\right) = \prod_{k=1}^{n} \frac{k+1}{k} = n + 1$.
+
+### Sommes doubles
+
+Une somme double additionne des nombres $a_{ij}$ rangés dans un tableau. On peut commencer par les lignes ou par les colonnes.
+
+<CriticalFormula title="À connaître absolument — Sommes doubles">
+Sur un rectangle :
+$$\sum_{i=1}^{n} \sum_{j=1}^{p} a_{ij} = \sum_{j=1}^{p} \sum_{i=1}^{n} a_{ij} \quad ; \quad \sum_{i=1}^{n} \sum_{j=1}^{p} a_i\,b_j = \left(\sum_{i=1}^{n} a_i\right)\left(\sum_{j=1}^{p} b_j\right)$$
+
+Sur un triangle :
+$$\sum_{1 \le i \le j \le n} a_{ij} = \sum_{j=1}^{n} \sum_{i=1}^{j} a_{ij} = \sum_{i=1}^{n} \sum_{j=i}^{n} a_{ij}$$
+</CriticalFormula>
+
+<SchemaPlaceholder src="/images/mathematiques/somme-double.svg" alt="Points de coordonnées i et j entières de 1 à 4. Les points où i est inférieur ou égal à j forment un triangle. Pour j égal à 3, i va de 1 à 3. Pour i égal à 2, j va de 2 à 4." caption="Figure 0.2 — Une somme sur un triangle, pour n = 4 : on fixe un indice, puis on fait varier l'autre." />
+
+**Méthode.** Calcule d'abord la somme intérieure : l'autre indice est alors une constante, que l'on peut sortir. Exemple : $\sum_{1 \le i \le j \le n} i = \sum_{j=1}^{n} \left(\sum_{i=1}^{j} i\right) = \sum_{j=1}^{n} \frac{j(j+1)}{2} = \frac{n(n+1)(n+2)}{6}$.
+
+### Puissances et logarithmes
+
+Pour $a, b > 0$ : $\ln(ab) = \ln a + \ln b$, $\ln(a^p) = p\ln a$ et $a^x = e^{x\ln a}$.

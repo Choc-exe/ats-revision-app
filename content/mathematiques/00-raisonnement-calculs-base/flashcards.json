@@ -188,5 +188,26 @@
     "category": "Piège Classique",
     "front": "Élever une équation au carré : quel risque ?",
     "back": "On obtient seulement une implication. De fausses solutions peuvent apparaître : on vérifie le signe des deux membres ou on teste chaque solution."
+  },
+  {
+    "id": "fc-math-00-28",
+    "category": "Formule Critique",
+    "front": "Produit télescopique : que vaut $\\prod_{k=p}^{n} \\frac{a_{k+1}}{a_k}$ ?",
+    "back": "Chaque facteur simplifie le suivant : il ne reste que le premier dénominateur et le dernier numérateur. Les $a_k$ doivent être non nuls.",
+    "formula": "$\\prod_{k=p}^{n} \\frac{a_{k+1}}{a_k} = \\frac{a_{n+1}}{a_p}$"
+  },
+  {
+    "id": "fc-math-00-29",
+    "category": "Piège Classique",
+    "front": "Comment sortir une constante $\\lambda$ d'un produit de $n$ facteurs ?",
+    "back": "Avec une puissance : il y a un $\\lambda$ dans chacun des $n$ facteurs. Dans une somme, $\\lambda$ sort une seule fois.",
+    "formula": "$\\prod_{k=1}^{n} (\\lambda a_k) = \\lambda^n \\prod_{k=1}^{n} a_k$"
+  },
+  {
+    "id": "fc-math-00-30",
+    "category": "Méthode",
+    "front": "Calculer une somme double sur le triangle $1 \\le i \\le j \\le n$",
+    "back": "On fixe un indice. À $j$ fixé, $i$ va de $1$ à $j$. À $i$ fixé, $j$ va de $i$ à $n$. On choisit l'ordre où la somme intérieure est la plus simple.",
+    "formula": "$\\sum_{j=1}^{n} \\sum_{i=1}^{j} a_{ij} = \\sum_{i=1}^{n} \\sum_{j=i}^{n} a_{ij}$"
   }
 ]
