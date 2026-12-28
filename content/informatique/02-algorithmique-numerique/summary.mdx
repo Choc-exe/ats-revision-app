@@ -16,7 +16,7 @@ $$I \approx h\left(\frac{f(a) + f(b)}{2} + \sum_{i=1}^{n-1} f(a + i\,h)\right)$$
 
 <CriticalFormula title="2. Zéros">
 * **Dichotomie** : $f$ continue, $f(a)\,f(b) \le 0$. On garde la moitié où $f$ change de signe. Largeur après $k$ étapes : $\frac{b-a}{2^k}$.
-* **Newton** : $x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}$.
+* **Newton** : $x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}$. Très rapide, mais peut ne pas converger : on limite le nombre d'étapes.
 </CriticalFormula>
 
 <CriticalFormula title="3. Euler">
@@ -28,6 +28,8 @@ Ordre $2$ : on avance ensemble la position et la vitesse.
 | Piège | Réflexe |
 | :--- | :--- |
 | `a == b` avec des flottants | `abs(a - b) < eps` |
+| Un `float` garde environ 16 chiffres | Éviter de soustraire deux nombres presque égaux. Pour une dérivée : $h$ ni trop grand, ni trop petit |
+| `x = x + h` dans une longue boucle | Compter avec un entier : `x = a + i * h` |
 | Dérivée d'un tableau de $n$ points | $n - 1$ valeurs |
 | Rectangles | $n$ termes, pas $n + 1$ |
 | Division par le pas moitié | erreur divisée par $2$ (Euler, rectangles), par $4$ (trapèzes) |

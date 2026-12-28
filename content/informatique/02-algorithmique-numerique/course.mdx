@@ -31,6 +31,22 @@ def sont_proches(a, b, eps):
     return diff <= eps
 ```
 
+### Environ 16 chiffres significatifs
+Un `float` garde environ **16 chiffres significatifs**, quelle que soit la taille du nombre. Trois conséquences :
+* **Un petit nombre disparaît devant un très grand.** `1e20 + 5 == 1e20` vaut `True` : il faudrait 21 chiffres pour voir la différence.
+* **Soustraire deux nombres presque égaux fait perdre des chiffres.** `(1 + 1e-12) - 1` donne `1.000088900582341e-12` au lieu de `1e-12` : les premiers chiffres s'annulent, il ne reste que les derniers, les moins sûrs.
+* **Les erreurs s'ajoutent dans une boucle.** Après dix additions de `0.1`, on obtient `0.9999999999999999` et non `1`. Une boucle `while x != 1` ne s'arrêterait donc jamais. On compte plutôt avec un entier, et on calcule chaque valeur directement :
+
+```python
+# Les n + 1 valeurs de a à b, sans accumuler d'erreur
+def valeurs(a, b, n):
+    h = (b - a) / n
+    X = []
+    for i in range(0, n + 1):
+        X.append(a + i * h)
+    return X
+```
+
 ---
 
 ## 2. Représentation d'une fonction et Dérivée discrète
@@ -79,6 +95,14 @@ def derivee_tabulee(X, Y):
         dY.append(pente)
     return dY
 ```
+
+**Choisir $h$.** L'erreur de la formule est à peu près proportionnelle à $h$ : on a envie de prendre $h$ minuscule. Mais $f(x + h)$ et $f(x)$ deviennent alors presque égaux, et leur différence perd ses chiffres exacts. Pour $f = \sin$ et $x = 1$ :
+
+| $h$ | $10^{-2}$ | $10^{-6}$ | $10^{-8}$ | $10^{-12}$ | $10^{-14}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Erreur | $4 \times 10^{-3}$ | $4 \times 10^{-7}$ | $3 \times 10^{-9}$ | $4 \times 10^{-5}$ | $4 \times 10^{-3}$ |
+
+Il faut un $h$ ni trop grand, ni trop petit : ici, autour de $10^{-8}$.
 
 ---
 
@@ -174,16 +198,20 @@ Pour une fonction dérivable $f$, la méthode de Newton approche localement la c
 À partir d'un point initial $x_0$, la suite de Newton est définie par la relation de récurrence :
 $$x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}$$
 ```python
-def newton(f, df, x0, eps):
-    assert eps > 0
+def newton(f, df, x0, eps, nmax):
+    assert eps > 0 and nmax > 0
     x = x0
     x_suiv = x - f(x) / df(x)
-    while abs(x_suiv - x) > eps:
+    n = 1
+    while abs(x_suiv - x) > eps and n < nmax:
         x = x_suiv
         x_suiv = x - f(x) / df(x)
+        n = n + 1
     return x_suiv
 ```
 </CriticalFormula>
+
+**Dichotomie ou Newton ?** Près de la solution, Newton est très rapide : le nombre de chiffres exacts double à peu près à chaque étape. Mais il faut connaître $f'$, qui ne doit pas s'annuler en $x_k$, et bien choisir $x_0$. Sinon, la suite peut ne pas converger : `nmax` limite le nombre d'étapes, et la valeur renvoyée peut alors être fausse. On la contrôle en calculant $f$ en ce point. La dichotomie est plus lente, mais elle réussit toujours si $f$ est continue et change de signe.
 
 ---
 
@@ -202,8 +230,36 @@ def methode_euler(F, t0, y0, tf, n):
     for i in range(0, n):
         ti = T[i]
         yi = Y[i]
-        T.append(ti + h)
+        T.append(t0 + (i + 1) * h)
         Y.append(yi + h * F(ti, yi))
     return T, Y
 ```
 </CriticalFormula>
+
+### Équation d'ordre 2
+Pour $x'' = a(x, x')$, on pose $v = x'$. On a alors deux inconnues, $x$ et $v$, que l'on fait avancer **ensemble** :
+
+$$x_{i+1} = x_i + h\,v_i \quad ; \quad v_{i+1} = v_i + h\,a(x_i, v_i)$$
+
+```python
+def euler_ordre2(a, x0, v0, h, n):
+    X = [x0]
+    V = [v0]
+    for i in range(0, n):
+        X.append(X[i] + h * V[i])
+        V.append(V[i] + h * a(X[i], V[i]))
+    return X, V
+```
+
+Les deux calculs utilisent les valeurs de l'instant $i$. Avec deux simples variables à la place des listes, calcule donc l'accélération **avant** de modifier `x` et `v` :
+
+```python
+def dernier_point(a, x, v, h, n):
+    for i in range(0, n):
+        acc = a(x, v)
+        x = x + h * v
+        v = v + h * acc
+    return x, v
+```
+
+Si l'amplitude grandit sans raison physique, le pas est trop grand : recommence avec un $h$ plus petit.
