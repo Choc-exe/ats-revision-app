@@ -15,15 +15,15 @@ import {
   type OralFormat,
   type OralSummary,
 } from "@/lib/kholles";
-import { addPhrase, splitAtNext } from "@/lib/spoken-text";
+import { addPhrase, fixWords, splitAtNext } from "@/lib/spoken-text";
 import { saveDsRecord } from "@/lib/srs-storage";
 import { subjectStyle } from "@/lib/subject-style";
+import { Listening, VoiceChoice } from "./Answer";
 import ExerciseCard, { questionKey, type ExerciseCardProps } from "./ExerciseCard";
 import KholleResult from "./KholleResult";
 import OralTimeline from "./OralTimeline";
 import Reel from "./Reel";
-import { Listening } from "./Spoken";
-import { useSpeech, type Speech } from "./useSpeech";
+import { BEFORE, useSpeech, type Speech } from "./useSpeech";
 
 interface KholleRunProps {
   oral: OralFormat;
@@ -49,6 +49,30 @@ function reelTitles(exercise: OralExercise, pool: OralSummary[]): string[] {
   return [...mixed, ...mixed, exercise.title];
 }
 
+/** Réglage du micro, avant l'oral ou pendant le passage. */
+function MicroSetup({ speech, children }: { speech: Speech; children: React.ReactNode }) {
+  const ready = speech.place === "online" || (speech.place === "local" && speech.downloaded);
+  return (
+    <div className="no-print space-y-3 text-sm leading-snug text-slate-700 dark:text-slate-300">
+      <p>
+        {children}{" "}
+        {ready && (speech.place === "local" ? "Micro : le son reste sur ton appareil. " : "Micro : le son passe par internet. ")}
+        {speech.places.length > 0 && speech.asking !== BEFORE && !speech.target && (
+          <button type="button" onClick={() => speech.ask(BEFORE)} className="font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
+            {ready ? "Changer" : "Préparer le micro"}
+          </button>
+        )}
+      </p>
+      {speech.asking === BEFORE && <VoiceChoice speech={speech} />}
+      {speech.error?.key === BEFORE && (
+        <p role="alert" className="font-semibold text-red-700 dark:text-red-300">
+          {speech.error.text}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Un oral blanc : préparation, passage au tableau, puis correction et note. */
 export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit, onDraw, onReplace }: KholleRunProps) {
   const [state, setState] = useState<RunState>(saved ?? NEW_RUN);
@@ -58,7 +82,7 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
   const result = useRef<HTMLDivElement>(null);
   const english = oral.id === "anglais";
 
-  const { step, hints, asked, shares, said, replaced } = state;
+  const { step, hints, asked, shares, answers, replaced } = state;
   const phase = oral.phases[step];
   const correcting = step >= oral.phases.length;
   const paused = Boolean(phase) && !running && remaining > 0;
@@ -111,7 +135,7 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
     asks: exercise.asks.map((_, index) => questionKey(exercise.id, "a", index)),
   }));
 
-  // ---------------------------------------------------------------- Micro
+  // ---------------------------------------------------------------- Réponses et micro
   /** Questions auxquelles l'élève répond, dans l'ordre. En anglais, celles du jury attendent l'entretien. */
   const speakable = keys.flatMap(({ questions, asks }) => {
     if (phase?.id === "interview") return asks;
@@ -134,18 +158,18 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
     speech.speak(following);
     return following;
   };
-  const speech: Speech = useSpeech(english ? "en-US" : "fr-FR", (start, text) => {
+  const speech: Speech = useSpeech(english ? "en" : "fr", state.oral && !correcting, (start, text) => {
     let key: string | undefined = start;
-    splitAtNext(text).forEach((part, index) => {
+    splitAtNext(english ? text : fixWords(text)).forEach((part, index) => {
       if (index > 0 && key) key = listenAfter(key);
       const place = key;
-      if (place && part) setState((now) => ({ ...now, said: { ...now.said, [place]: addPhrase(now.said[place], part) } }));
+      if (place && part) setState((now) => ({ ...now, answers: { ...now.answers, [place]: addPhrase(now.answers[place], part) } }));
     });
   });
   // La question écoutée reste visible : au tableau, l'élève est loin de la souris.
   const spot = speech.asking ?? speech.target;
   useEffect(() => {
-    if (spot) document.querySelector(`[data-said="${spot}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (spot) document.querySelector(`[data-answer="${spot}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [spot]);
   /** Question à reprendre quand le chrono repart. */
   const interrupted = useRef<string | null>(null);
@@ -268,7 +292,7 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
           <p className="text-sm text-slate-700 dark:text-slate-300">
             {english
               ? "Compare avec les exemples, puis note-toi en bas de la page. Ils sont courts exprès : à l'oral, développe chaque idée avec un exemple."
-              : `Lis chaque corrigé et donne-toi les points de ce que tu as dit à voix haute : ${graded} sur ${toGrade.length}.`}
+              : `Lis chaque corrigé et donne-toi les points de ta réponse : ${graded} sur ${toGrade.length}.`}
           </p>
         )}
       </div>
@@ -276,24 +300,9 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
       {/* Sur téléphone, la consigne défile avec la page : la barre du haut reste petite. */}
       {phase && <p className="no-print sm:hidden text-sm leading-snug text-slate-700 dark:text-slate-300">{phase.advice}</p>}
       {speakable.length > 0 && (
-        <p className="no-print text-sm leading-snug text-slate-700 dark:text-slate-300">
-          {!speech.supported ? (
-            "Ton navigateur ne sait pas écrire ce que tu dis. Avec Chrome, Edge ou Safari, ta réponse s'écrit sous chaque question."
-          ) : (
-            <>
-              Appuie sur « Parler » : ce que tu dis s&apos;écrit sous la question, et tu le retrouves à la correction.
-              {speech.place && (
-                <>
-                  {" "}
-                  {speech.place === "local" ? "Le son reste sur ton appareil." : "Le son peut passer par Google, Microsoft ou Apple."}{" "}
-                  <button type="button" onClick={speech.forget} className="font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
-                    Changer
-                  </button>
-                </>
-              )}
-            </>
-          )}
-        </p>
+        <MicroSetup speech={speech}>
+          Réponds sous chaque question{speech.places.length > 0 && " : écris, ou appuie sur « Parler »"}. Tu retrouves tes réponses à la correction.
+        </MicroSetup>
       )}
 
       {step < 0 && (
@@ -328,6 +337,11 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
               <Eye className="w-4 h-4" /> {exercises.length > 1 ? "Voir les corrigés" : "Voir le corrigé"}
             </button>
           </div>
+          {speech.places.length > 0 && (
+            <div className="border-t border-slate-200 dark:border-slate-800 p-4 sm:px-6">
+              <MicroSetup speech={speech}>Pendant le passage, tu pourras écrire tes réponses, ou les dire et les voir s&apos;écrire.</MicroSetup>
+            </div>
+          )}
         </section>
       )}
 
@@ -350,18 +364,9 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
                 change({ asked: { ...asked, [exercise.id]: count } });
                 if (speech.target) speech.speak(questionKey(exercise.id, "a", count - 1));
               }}
-              said={said}
-              speaking={
-                speech.supported && speakable.length > 0
-                  ? {
-                      speech,
-                      command: english ? "next question" : "question suivante",
-                      keys: speakable,
-                      onNext: listenAfter,
-                      onClear: (key) => setState((now) => ({ ...now, said: { ...now.said, [key]: "" } })),
-                    }
-                  : undefined
-              }
+              answers={answers}
+              onAnswer={(key, value) => setState((now) => ({ ...now, answers: { ...now.answers, [key]: value } }))}
+              answering={{ speech, command: english ? "next question" : "question suivante", keys: speakable, onNext: listenAfter }}
               shares={shares}
               onShare={english ? undefined : (key, value) => change({ shares: { ...shares, [key]: value } })}
               action={
@@ -391,8 +396,8 @@ export default function KholleRun({ oral, exercises, drawn, pool, saved, onExit,
           <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Note-toi</h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Quatre points de vue, 5 points chacun.{" "}
-            {Object.values(said).some(Boolean)
-              ? "Relis d'abord ce que tu as dit : un mot mal écrit est peut-être un mot mal prononcé."
+            {Object.values(answers).some(Boolean)
+              ? "Relis d'abord tes réponses. Si tu les as dites, un mot mal écrit est peut-être mal prononcé."
               : "Si tu t'es enregistré, réécoute-toi avant."}
           </p>
           <ul className="mt-3 divide-y divide-slate-200 dark:divide-slate-800">

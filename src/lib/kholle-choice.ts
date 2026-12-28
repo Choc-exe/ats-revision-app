@@ -1,11 +1,9 @@
 import { getChapterById } from "@/lib/curriculum";
 import { ORALS } from "@/lib/kholles";
+import type { VoicePlace } from "@/lib/voice";
 import type { SubjectId } from "@/types/pedagogy";
 
 const KEY = "ats-kholle-v1";
-
-/** Où la voix devient du texte : sur l'appareil, ou chez l'éditeur du navigateur (Google, Microsoft, Apple). */
-export type VoicePlace = "local" | "online";
 
 /** Où en est l'oral ouvert. */
 export interface RunState {
@@ -22,13 +20,13 @@ export interface RunState {
   asked: Record<string, number>;
   /** Points donnés à chaque question, de 0 à 1 ; en anglais, à chaque critère, de 0 à 5. */
   shares: Record<string, number>;
-  /** Ce que l'élève a dit pendant son passage, question par question. */
-  said: Record<string, string>;
+  /** Réponse à chaque question pendant le passage, dite ou écrite. */
+  answers: Record<string, string>;
   /** Un exercice a été changé pendant la préparation. */
   replaced: boolean;
 }
 
-export const NEW_RUN: RunState = { oral: false, step: -1, end: null, left: 0, hints: [], asked: {}, shares: {}, said: {}, replaced: false };
+export const NEW_RUN: RunState = { oral: false, step: -1, end: null, left: 0, hints: [], asked: {}, shares: {}, answers: {}, replaced: false };
 
 export interface KholleChoice {
   subject: SubjectId;

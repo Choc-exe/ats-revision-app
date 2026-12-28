@@ -5,6 +5,13 @@ const dev = process.env.NODE_ENV !== "production";
 /** Python s'exécute dans la page : même adresse et même version que dans public/python-worker.js. */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
 
+/**
+ * La voix devient du texte dans la page : moteur de calcul, puis modèle de la langue. Mêmes adresses que dans public/voix-worker.js.
+ * Hugging Face renvoie vers ses serveurs de fichiers, en « hf.co ».
+ */
+const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+const VOICE_MODELS = "https://huggingface.co/csukuangfj/ https://*.hf.co";
+
 const csp = (rules: Record<string, string>) => ({
   key: "Content-Security-Policy",
   value: Object.entries(rules).map(([name, value]) => `${name} ${value}`).join("; "),
@@ -41,7 +48,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       // Une seule règle par fichier : si deux s'appliquaient, le navigateur garderait la plus stricte et bloquerait Python.
-      { source: "/:path((?!python-worker\\.js$|sw\\.js$).*)", headers: [PAGE_RULES] },
+      { source: "/:path((?!python-worker\\.js$|voix-worker\\.js$|sw\\.js$).*)", headers: [PAGE_RULES] },
       {
         source: "/:path*",
         headers: [
@@ -66,8 +73,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Le son du micro reste sur l'appareil : ce fichier ne peut contacter que les adresses du moteur et des modèles.
+        source: "/voix-worker.js",
+        headers: [
+          csp({
+            "default-src": "'none'",
+            "script-src": `${ORT} 'wasm-unsafe-eval'`,
+            "connect-src": `${ORT} ${VOICE_MODELS}`,
+          }),
+        ],
+      },
+      {
         source: "/sw.js",
-        headers: [csp({ "default-src": "'none'", "connect-src": "'self' https://cdn.jsdelivr.net/pyodide/" })],
+        headers: [csp({ "default-src": "'none'", "connect-src": `'self' https://cdn.jsdelivr.net/pyodide/ ${ORT}` })],
       },
       {
         source: "/api/compte/:path*",

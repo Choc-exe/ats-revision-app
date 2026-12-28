@@ -180,7 +180,7 @@ export default function LegalPage() {
             ],
             [
               "Ta voix, dans les khôlles",
-              "le micro ne s'ouvre que si tu appuies sur « Parler ». Ton navigateur écrit alors ce que tu dis : soit sur ton appareil, soit en envoyant le son à son éditeur (Google pour Chrome, Microsoft pour Edge, Apple pour Safari), selon ses propres règles. Ce site ne reçoit ni le son ni le texte. Le texte reste dans ton navigateur jusqu'à ta note, ou jusqu'à l'oral suivant.",
+              "le micro ne s'ouvre que si tu le demandes, et ce site ne reçoit ni le son ni le texte. Tu choisis où ta voix devient du texte. Sur ton appareil : ton navigateur télécharge une fois le nécessaire depuis cdn.jsdelivr.net et huggingface.co, qui reçoivent ton adresse IP, mais jamais ta voix. Par internet, si ton navigateur le propose : il envoie le son à son éditeur (Google pour Chrome, Microsoft pour Edge, Apple pour Safari), selon ses propres règles. Tes réponses restent dans ton navigateur jusqu'à ta note, ou jusqu'à l'oral suivant.",
             ],
             [
               "ChatGPT, Claude, Gemini et Mistral",
@@ -198,7 +198,8 @@ export default function LegalPage() {
         </p>
         <p>
           Le site utilise des logiciels libres : Next.js, React, KaTeX et Tailwind CSS (licence MIT), Lucide (licence ISC),
-          Pyodide (licence MPL 2.0) et la police Inter (licence OFL).
+          Pyodide (licence MPL 2.0), ONNX Runtime (licence MIT) et la police Inter (licence OFL). Les modèles qui écrivent la
+          voix sont ceux de <Site href="https://huggingface.co/Banafo/Kroko-ASR">Kroko ASR</Site>, par Banafo (licence CC BY-SA).
         </p>
       </Section>
     </div>
