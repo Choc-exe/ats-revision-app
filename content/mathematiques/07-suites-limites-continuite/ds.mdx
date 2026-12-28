@@ -1,53 +1,190 @@
 ---
-title: "Devoir — Suites, limites et continuité"
-duration: "1h15"
-points: 20
+title: "DS n°7 — Suites, limites et continuité"
+duration: "3h"
+points: 80
+program: "suites monotones, adjacentes, récurrentes, équivalents, limites, continuité, théorème des valeurs intermédiaires. Révisions : récurrence, sommes, étude de fonctions, dichotomie en Python."
 ---
 
-## Partie I — Suites adjacentes (7 points)
+Le devoir comporte quatre exercices indépendants. Un théorème doit être cité avec ses hypothèses.
 
-Pour $n \ge 1$, on pose $S_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k^2}$ et $T_n = S_n + \dfrac{1}{n}$.
+## Exercice 1 — Une suite récurrente (20 points)
 
-1. **(3 pts)** Montrer que $(S_n)$ est croissante et que $(T_n)$ est décroissante.
-2. **(2 pts)** En déduire que les deux suites convergent vers la même limite $\ell$.
-3. **(2 pts)** Donner un encadrement de $\ell$ d'amplitude $0{,}25$.
+On pose $f(x) = \sqrt{2x + 3}$ pour $x \ge 0$. On définit une suite par $u_0 = 0$ et $u_{n+1} = f(u_n)$.
 
-<DsSolution title="Corrigé de la partie I" points="7 pts">
+<SchemaPlaceholder src="/images/mathematiques/ds/07-escalier.svg" alt="Courbe de la fonction f et droite d'équation y égale x, tracées sur l'intervalle de 0 à 4" caption="Figure 1 — Courbe de f et droite d'équation y = x." />
 
-1. $S_{n+1} - S_n = \frac{1}{(n+1)^2} > 0$. $T_{n+1} - T_n = \frac{1}{(n+1)^2} + \frac{1}{n+1} - \frac{1}{n} = \frac{n - (n+1)}{n(n+1)^2}$. En effet, $\frac{1}{(n+1)^2} - \frac{1}{n(n+1)} = \frac{n - (n+1)}{n(n+1)^2} = \frac{-1}{n(n+1)^2} < 0$.
-2. $T_n - S_n = \frac{1}{n} \to 0$ : les suites sont adjacentes, donc elles ont la même limite.
-3. $S_4 \le \ell \le T_4$ avec $S_4 = 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} = \frac{205}{144} \approx 1{,}42$. Donc $1{,}42 \le \ell \le 1{,}68$ (en arrondissant vers l'extérieur). La valeur exacte est $\frac{\pi^2}{6} \approx 1{,}645$.
+1. **(2 pts)** Montrer que $f$ est croissante sur $[0, +\infty[$ et que, si $x \in [0, 3]$, alors $f(x) \in [0, 3]$.
+2. **(2 pts)** Reproduire la figure 1 et construire les points de l'axe des abscisses d'abscisses $u_0$, $u_1$, $u_2$ et $u_3$, sans calcul. Que peut-on conjecturer ?
+3. **(2,5 pts)** Montrer par récurrence que $0 \le u_n \le u_{n+1} \le 3$ pour tout $n \in \mathbb{N}$.
+4. **(2,5 pts)** En déduire que la suite converge et déterminer sa limite. Quelle propriété de $f$ utilise-t-on ?
+5. **(3 pts)** Montrer que $3 - u_{n+1} = \dfrac{2\,(3 - u_n)}{3 + \sqrt{2u_n + 3}}$, puis que $0 \le 3 - u_n \le 3\left(\dfrac{2}{3}\right)^n$.
+6. **(2 pts)** À partir de quel rang cette inégalité garantit-elle que $u_n$ est une valeur approchée de $3$ à $10^{-3}$ près ? On donne $\ln 3000 \approx 8{,}0$ et $\ln 1{,}5 \approx 0{,}405$.
+7. **(3 pts)** Écrire une fonction Python `rang(eps)` qui renvoie le plus petit entier $n$ tel que $3 - u_n \le$ `eps`. Le module `math` est importé. L'appel `rang(0.001)` renvoie `8` : pourquoi est-ce plus petit que la réponse précédente ?
+8. **(3 pts)** On prend maintenant $u_0 = 11$, avec la même relation de récurrence. Étudier la monotonie et la convergence de la suite.
+
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. $x \mapsto 2x + 3$ est croissante et à valeurs positives, la racine carrée est croissante : $f$ est croissante sur $[0, +\infty[$. Si $0 \le x \le 3$, alors $f(0) \le f(x) \le f(3)$, soit $\sqrt{3} \le f(x) \le 3$ : $f(x) \in [0, 3]$.
+
+2. On lit $u_{n+1} = f(u_n)$ sur la courbe, puis on reporte cette valeur sur l'axe des abscisses avec la droite $y = x$.
+
+   <SchemaPlaceholder src="/images/mathematiques/ds/07-escalier-corrige.svg" alt="Construction en escalier entre la courbe et la droite y égale x : u1 vaut environ 1,7, u2 environ 2,5, u3 environ 2,8 ; les points se rapprochent de 3" caption="Construction des premiers termes." />
+
+   La suite semble croissante et convergente vers $3$, l'abscisse du point d'intersection.
+
+3. Pour $n = 0$ : $u_1 = \sqrt{3}$ et $0 \le 0 \le \sqrt{3} \le 3$. Si $0 \le u_n \le u_{n+1} \le 3$, on applique $f$, croissante sur $[0, 3]$ : $f(0) \le u_{n+1} \le u_{n+2} \le f(3) = 3$, et $f(0) = \sqrt{3} \ge 0$. La propriété est vraie pour tout $n$.
+
+4. La suite est croissante et majorée par $3$ : elle converge vers un réel $\ell \in [0, 3]$. Comme $f$ est **continue** en $\ell$, $f(u_n)$ tend vers $f(\ell)$ ; or $u_{n+1}$ tend vers $\ell$, donc $\ell = \sqrt{2\ell + 3}$. Alors $\ell^2 - 2\ell - 3 = (\ell - 3)(\ell + 1) = 0$ et $\ell \ge 0$ : $\ell = 3$.
+
+5. Quantité conjuguée : $3 - \sqrt{2u_n + 3} = \dfrac{9 - (2u_n + 3)}{3 + \sqrt{2u_n + 3}} = \dfrac{2(3 - u_n)}{3 + \sqrt{2u_n + 3}}$. Le dénominateur est supérieur à $3$ et $3 - u_n \ge 0$ : $0 \le 3 - u_{n+1} \le \dfrac{2}{3}(3 - u_n)$.
+
+   Par récurrence : $3 - u_0 = 3$, et si $3 - u_n \le 3\left(\frac{2}{3}\right)^n$, alors $3 - u_{n+1} \le \frac{2}{3} \times 3\left(\frac{2}{3}\right)^n = 3\left(\frac{2}{3}\right)^{n+1}$.
+
+6. Il suffit que $3\left(\frac{2}{3}\right)^n \le 10^{-3}$, soit $1{,}5^n \ge 3000$, donc $n \ge \dfrac{\ln 3000}{\ln 1{,}5} \approx \dfrac{8{,}0}{0{,}405} \approx 19{,}8$ : à partir du rang $20$.
+
+7. On calcule les termes jusqu'à ce que l'écart soit assez petit :
+
+   ```python
+   def rang(eps):
+       u = 0
+       n = 0
+       while 3 - u > eps:
+           u = math.sqrt(2 * u + 3)
+           n = n + 1
+       return n
+   ```
+
+   L'inégalité de la question 5 est large : on a remplacé $3 + \sqrt{2u_n + 3}$ par $3$, alors que ce nombre se rapproche de $6$. L'écart est donc divisé à peu près par $3$ à chaque étape, et non par $1{,}5$.
+
+8. $f([3, +\infty[) \subset [3, +\infty[$, car $f$ est croissante et $f(3) = 3$. $u_0 = 11$ et $u_1 = \sqrt{25} = 5$ : $3 \le u_1 \le u_0$. Si $3 \le u_{n+1} \le u_n$, on applique $f$ : $3 \le u_{n+2} \le u_{n+1}$. La suite est décroissante et minorée par $3$ : elle converge vers un réel $\ell \ge 3$, qui vérifie $f(\ell) = \ell$ par continuité. Donc $\ell = 3$.
 
 </DsSolution>
 
-## Partie II — Suite récurrente (8 points)
+## Exercice 2 — Deux suites pour le nombre e (20 points)
 
-Soit $u_0 = 3$ et $u_{n+1} = \dfrac{1}{2}\left(u_n + \dfrac{4}{u_n}\right)$.
+Pour $n \ge 1$, on pose $u_n = \displaystyle\sum_{k=0}^{n}\frac{1}{k!}$ et $v_n = u_n + \dfrac{1}{n \times n!}$. On rappelle que $0! = 1$.
 
-1. **(2 pts)** Montrer que, pour tout $x > 0$, $\frac{1}{2}\left(x + \frac{4}{x}\right) \ge 2$.
-2. **(2 pts)** En déduire que $u_n \ge 2$ pour tout $n$, puis que $(u_n)$ est décroissante.
-3. **(2 pts)** Montrer que $(u_n)$ converge et trouver sa limite.
-4. **(2 pts)** Montrer que $u_{n+1} - 2 = \dfrac{(u_n - 2)^2}{2u_n}$. Que dire de la vitesse de convergence ?
+9. **(3 pts)** Montrer que $(u_n)$ est strictement croissante et que $(v_n)$ est strictement décroissante.
+10. **(1,5 pt)** En déduire que les deux suites convergent vers la même limite. On admet que cette limite est le nombre $\mathrm{e}$.
+11. **(2 pts)** Calculer $u_4$ et $v_4$ sous forme de fractions. Quel encadrement de $\mathrm{e}$ obtient-on ? Donner sa largeur.
+12. **(4 pts)** On suppose que $\mathrm{e} = \dfrac{p}{q}$, avec $p$ et $q$ entiers, $q \ge 1$. Justifier que $u_q < \mathrm{e} < v_q$. En multipliant par $q!$, montrer que l'on obtient une contradiction. Conclure.
+13. **(3 pts)** On pose $w_n = \left(1 + \dfrac{1}{n}\right)^n$. Montrer que $(w_n)$ converge vers $\mathrm{e}$.
+14. **(3 pts)** Montrer que, pour $0 \le k \le n$, $\dbinom{n}{k}\dfrac{1}{n^k} \le \dfrac{1}{k!}$. En déduire que $w_n \le u_n$. Laquelle des deux suites donne la meilleure valeur approchée de $\mathrm{e}$ ?
+15. **(3,5 pts)** Écrire une fonction Python `approche(eps)` qui calcule les termes $u_n$ et s'arrête dès que $\dfrac{1}{n \times n!} \le$ `eps`. Elle renvoie $n$ et $u_n$. On ne recalculera pas la factorielle depuis le début à chaque tour.
 
-<DsSolution title="Corrigé de la partie II" points="8 pts">
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-1. $\frac{1}{2}\left(x + \frac{4}{x}\right) - 2 = \frac{x^2 - 4x + 4}{2x} = \frac{(x-2)^2}{2x} \ge 0$.
-2. $u_0 = 3 \ge 2$ et la question 1 donne $u_{n+1} \ge 2$ dès que $u_n > 0$. Ensuite $u_{n+1} - u_n = \frac{4 - u_n^2}{2u_n} \le 0$ : la suite est décroissante.
-3. La suite est décroissante et minorée par $2$ : elle converge vers $\ell \ge 2$. La fonction est continue sur $]0, +\infty[$ : $\ell = \frac{1}{2}\left(\ell + \frac{4}{\ell}\right)$, donc $\ell^2 = 4$ et $\ell = 2$.
-4. C'est l'égalité de la question 1 avec $x = u_n$. Comme $u_n \ge 2$, $u_{n+1} - 2 \le \frac{(u_n-2)^2}{4}$ : l'erreur est élevée au carré à chaque étape, la convergence est très rapide. C'est la méthode de Newton pour $x^2 - 4 = 0$.
+9. $u_{n+1} - u_n = \dfrac{1}{(n+1)!} > 0$. $v_{n+1} - v_n = \dfrac{1}{(n+1)!} + \dfrac{1}{(n+1)(n+1)!} - \dfrac{1}{n \times n!}$. On met au même dénominateur $n(n+1)(n+1)!$ : le numérateur vaut $n(n+1) + n - (n+1)^2 = -1$. Donc $v_{n+1} - v_n = \dfrac{-1}{n(n+1)(n+1)!} < 0$.
+
+10. $(u_n)$ est croissante, $(v_n)$ est décroissante et $v_n - u_n = \dfrac{1}{n \times n!}$ tend vers $0$ : les suites sont adjacentes, donc elles convergent vers la même limite.
+
+11. $u_4 = 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} = \frac{65}{24}$ et $v_4 = \frac{65}{24} + \frac{1}{4 \times 24} = \frac{260 + 1}{96} = \frac{261}{96}$. $\frac{65}{24} < \mathrm{e} < \frac{261}{96}$, soit $2{,}708 < \mathrm{e} < 2{,}719$ : un encadrement de largeur $\frac{1}{96} \approx 0{,}01$.
+
+12. La suite $(u_n)$ est strictement croissante de limite $\mathrm{e}$, donc $u_q < u_{q+1} \le \mathrm{e}$ ; de même, $\mathrm{e} \le v_{q+1} < v_q$.
+
+    On multiplie $u_q < \dfrac{p}{q} < u_q + \dfrac{1}{q \times q!}$ par $q!$ : $q!\,u_q < p\,(q - 1)! < q!\,u_q + \dfrac{1}{q}$. Or $q!\,u_q = \displaystyle\sum_{k=0}^{q}\frac{q!}{k!}$ est un entier, car $k!$ divise $q!$ quand $k \le q$. Le nombre $p\,(q - 1)!$ serait donc un entier strictement compris entre l'entier $q!\,u_q$ et $q!\,u_q + \frac{1}{q} \le q!\,u_q + 1$ : c'est impossible. Donc $\mathrm{e}$ est irrationnel.
+
+13. $w_n = \exp\left(n\ln\left(1 + \frac{1}{n}\right)\right)$. Comme $\frac{1}{n}$ tend vers $0$, $\ln\left(1 + \frac{1}{n}\right) \sim \frac{1}{n}$, donc $n\ln\left(1 + \frac{1}{n}\right)$ tend vers $1$. L'exponentielle est continue en $1$ : $w_n$ tend vers $\mathrm{e}$.
+
+14. $\dbinom{n}{k}\dfrac{1}{n^k} = \dfrac{1}{k!} \times \dfrac{n(n-1)\cdots(n-k+1)}{n^k}$. La seconde fraction est un produit de $k$ facteurs $\frac{n - i}{n}$, tous compris entre $0$ et $1$ : elle est inférieure ou égale à $1$. Avec la formule du binôme, $w_n = \displaystyle\sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^k} \le \sum_{k=0}^{n}\frac{1}{k!} = u_n$. Donc $w_n \le u_n < \mathrm{e}$ : $u_n$ est plus proche de $\mathrm{e}$.
+
+15. On garde la factorielle dans une variable `f` :
+
+    ```python
+    def approche(eps):
+        n = 1
+        f = 1
+        u = 2
+        while 1 / (n * f) > eps:
+            n = n + 1
+            f = f * n
+            u = u + 1 / f
+        return n, u
+    ```
+
+    Au départ, $n = 1$, $1! = 1$ et $u_1 = 1 + 1 = 2$. Par exemple, `approche(0.000001)` renvoie `9` et environ `2.7182815`.
 
 </DsSolution>
 
-## Partie III — Continuité (5 points)
+## Exercice 3 — Une équation que l'on ne sait pas résoudre (20 points)
 
-Soit $f(x) = \dfrac{\ln(1+x)}{x}$ pour $x > 0$.
+Pour tout entier $n \ge 1$, on considère l'équation $(E_n)$ : $\mathrm{e}^x + x = n$, d'inconnue $x \in \mathbb{R}$. On pose $g(x) = \mathrm{e}^x + x$.
 
-1. **(2 pts)** Montrer que $f$ se prolonge par continuité en $0$.
-2. **(3 pts)** Montrer que $f$ est décroissante sur $]0, +\infty[$, puis que l'équation $f(x) = \frac{1}{2}$ a une seule solution.
+16. **(2,5 pts)** Montrer que $(E_n)$ a une unique solution réelle. On la note $x_n$.
+17. **(1 pt)** Déterminer $x_1$.
+18. **(2 pts)** Montrer que la suite $(x_n)$ est strictement croissante.
+19. **(3 pts)** Montrer que $0 \le x_n \le \ln n$ pour tout $n \ge 1$. En déduire que $\dfrac{x_n}{n}$ tend vers $0$.
+20. **(3 pts)** Montrer que $x_n = \ln n + \ln\left(1 - \dfrac{x_n}{n}\right)$. En déduire la limite de $(x_n)$, puis montrer que $x_n \sim \ln n$.
+21. **(3 pts)** Montrer que $x_n - \ln n \sim -\dfrac{\ln n}{n}$.
+22. **(1,5 pt)** En déduire une valeur approchée de $x_{10}$. On donne $\ln 10 \approx 2{,}30$.
+23. **(4 pts)** Écrire une fonction Python `solution(n, eps)` qui calcule $x_n$ à `eps` près par dichotomie, pour $n \ge 2$, à partir d'un intervalle que l'on justifiera. La fonction `math.exp` est disponible.
 
-<DsSolution title="Corrigé de la partie III" points="5 pts">
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
 
-1. $\ln(1+x) \sim x$ en $0$, donc $f(x) \to 1$. On pose $f(0) = 1$.
-2. $f'(x) = \frac{\frac{x}{1+x} - \ln(1+x)}{x^2}$. Soit $g(x) = \frac{x}{1+x} - \ln(1+x)$ : $g'(x) = \frac{1}{(1+x)^2} - \frac{1}{1+x} = \frac{-x}{(1+x)^2} < 0$ et $g(0) = 0$, donc $g < 0$ et $f' < 0$. $f$ est continue et strictement décroissante de $1$ vers $0$ : par le théorème de la bijection, $f(x) = \frac{1}{2}$ a une seule solution.
+16. $g$ est continue et strictement croissante sur $\mathbb{R}$ (somme de deux fonctions strictement croissantes), de limites $-\infty$ en $-\infty$ et $+\infty$ en $+\infty$. D'après le théorème de la bijection, $g$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$ : l'équation $g(x) = n$ a une unique solution.
+
+17. $g(0) = 1 + 0 = 1$ : $x_1 = 0$.
+
+18. $g(x_n) = n < n + 1 = g(x_{n+1})$. Comme $g$ est strictement croissante, $x_n < x_{n+1}$ (si l'on avait $x_n \ge x_{n+1}$, on aurait $g(x_n) \ge g(x_{n+1})$).
+
+19. La suite est croissante et $x_1 = 0$ : $x_n \ge 0$. Alors $\mathrm{e}^{x_n} = n - x_n \le n$, donc $x_n \le \ln n$. On divise par $n$ : $0 \le \dfrac{x_n}{n} \le \dfrac{\ln n}{n}$, qui tend vers $0$ par croissances comparées. Par encadrement, $\dfrac{x_n}{n}$ tend vers $0$.
+
+20. $\mathrm{e}^{x_n} = n - x_n = n\left(1 - \dfrac{x_n}{n}\right)$, qui est strictement positif : on prend le logarithme. Comme $\dfrac{x_n}{n}$ tend vers $0$, $\ln\left(1 - \dfrac{x_n}{n}\right)$ tend vers $0$ : $x_n$ tend vers $+\infty$. Pour $n \ge 2$, $\dfrac{x_n}{\ln n} = 1 + \dfrac{\ln\left(1 - x_n/n\right)}{\ln n}$ tend vers $1$ : $x_n \sim \ln n$.
+
+21. $x_n - \ln n = \ln\left(1 - \dfrac{x_n}{n}\right) \sim -\dfrac{x_n}{n}$, car $\dfrac{x_n}{n}$ tend vers $0$. Comme $x_n \sim \ln n$, on obtient $x_n - \ln n \sim -\dfrac{\ln n}{n}$.
+
+22. $x_{10} \approx \ln 10 - \dfrac{\ln 10}{10} \approx 2{,}30 - 0{,}23 = 2{,}07$. (La valeur exacte arrondie est $2{,}071$.)
+
+23. $g(0) = 1 < n$ et $g(n) = \mathrm{e}^n + n > n$ : la solution est dans $[0, n]$. (L'intervalle $[0, \ln n]$ de la question 19 convient aussi, avec `math.log`.)
+
+    ```python
+    def solution(n, eps):
+        a = 0
+        b = n
+        while b - a > eps:
+            m = (a + b) / 2
+            if math.exp(m) + m < n:
+                a = m
+            else:
+                b = m
+        return (a + b) / 2
+    ```
+
+    Si $g(m) < n$, la solution est à droite de $m$, car $g$ est croissante. `solution(10, 0.001)` renvoie environ `2.071`.
+
+</DsSolution>
+
+## Exercice 4 — Limites et continuité (20 points)
+
+24. **(5 pts)** Calculer les limites suivantes : a) $\sqrt{x^2 + x} - x$ quand $x \to +\infty$ ; b) $\dfrac{\ln(1 + x^2)}{x\sin x}$ quand $x \to 0$ ; c) $\dfrac{1 - \cos x}{x\,(\mathrm{e}^x - 1)}$ quand $x \to 0$ ; d) $x^x$ quand $x \to 0^+$ ; e) $x\big(\ln(x + 1) - \ln x\big)$ quand $x \to +\infty$.
+25. **(3 pts)** On pose $h(x) = \dfrac{x\ln x}{x - 1}$ pour $x > 0$ et $x \ne 1$. Montrer que $h$ peut être prolongée en une fonction continue sur $[0, +\infty[$. Préciser les valeurs à donner en $0$ et en $1$.
+26. **(3 pts)** Soit $\lfloor x \rfloor$ la partie entière de $x$ : l'entier tel que $\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$. On pose $\varphi(x) = \lfloor x \rfloor + \big(x - \lfloor x \rfloor\big)^2$. Montrer que $\varphi$ est continue sur $\mathbb{R}$.
+27. **(3 pts)** Une randonneuse parcourt $10\ \text{km}$ en exactement $2$ heures, en s'arrêtant parfois. Montrer qu'il existe un intervalle de temps d'une heure pendant lequel elle a parcouru exactement $5\ \text{km}$. On notera $d(t)$ la distance parcourue après $t$ heures et on étudiera $d(t + 1) - d(t)$.
+28. **(2,5 pts)** On pose $s_n = \dfrac{n!}{n^n}$ pour $n \ge 1$. Montrer que $0 \le s_n \le \dfrac{1}{n}$ et conclure.
+29. **(3,5 pts)** On définit une suite par $a_0 = 1$, $a_1 = 4$ et $a_{n+2} = 5a_{n+1} - 6a_n$. Montrer par récurrence que $a_n = 2 \times 3^n - 2^n$. Donner un équivalent simple de $a_n$, puis la limite de $\dfrac{a_{n+1}}{a_n}$.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+24. a) Quantité conjuguée : $\dfrac{x}{\sqrt{x^2 + x} + x} = \dfrac{1}{\sqrt{1 + \frac{1}{x}} + 1}$, qui tend vers $\dfrac{1}{2}$.
+
+    b) $\ln(1 + x^2) \sim x^2$ et $x\sin x \sim x^2$ : la limite est $1$.
+
+    c) $1 - \cos x \sim \dfrac{x^2}{2}$ et $x(\mathrm{e}^x - 1) \sim x^2$ : la limite est $\dfrac{1}{2}$.
+
+    d) $x^x = \mathrm{e}^{x\ln x}$ et $x\ln x$ tend vers $0$ : la limite est $1$.
+
+    e) $x\ln\left(1 + \dfrac{1}{x}\right) \sim x \times \dfrac{1}{x} = 1$ : la limite est $1$.
+
+25. $h$ est continue sur ${]0, 1[}$ et sur ${]1, +\infty[}$, comme quotient de fonctions continues dont le dénominateur ne s'annule pas. En $0$ : $x\ln x$ tend vers $0$ et $x - 1$ vers $-1$, donc $h$ tend vers $0$. En $1$ : on pose $x = 1 + u$ ; $\dfrac{\ln(1 + u)}{u}$ tend vers $1$ et $x$ vers $1$, donc $h$ tend vers $1$. On prolonge avec $h(0) = 0$ et $h(1) = 1$.
+
+26. Sur chaque intervalle ${[n, n + 1[}$, avec $n \in \mathbb{Z}$, $\varphi(x) = n + (x - n)^2$ : $\varphi$ est continue sur ${]n, n + 1[}$ et continue à droite en $n$, où elle vaut $n$. À gauche de $n$, $\varphi(x) = n - 1 + (x - n + 1)^2$, qui tend vers $n - 1 + 1 = n = \varphi(n)$. Elle est donc continue en chaque entier, et sur $\mathbb{R}$.
+
+27. $d$ est continue sur $[0, 2]$ (on ne se déplace pas par sauts), avec $d(0) = 0$ et $d(2) = 10$. Pour $t \in [0, 1]$, on pose $D(t) = d(t + 1) - d(t) - 5$, fonction continue. $D(0) = d(1) - 5$ et $D(1) = 10 - d(1) - 5 = 5 - d(1) = -D(0)$. $D(0)$ et $D(1)$ sont opposés, donc $0$ est compris entre les deux : d'après le théorème des valeurs intermédiaires, il existe $t \in [0, 1]$ tel que $D(t) = 0$. Entre $t$ et $t + 1$, elle a parcouru exactement $5\ \text{km}$.
+
+28. $s_n = \dfrac{1}{n} \times \dfrac{2}{n} \times \dots \times \dfrac{n}{n}$. Tous les facteurs sont positifs et au plus égaux à $1$, et le premier vaut $\frac{1}{n}$ : $0 \le s_n \le \frac{1}{n}$. Par encadrement, $s_n$ tend vers $0$.
+
+29. $n = 0$ : $2 - 1 = 1$. $n = 1$ : $6 - 2 = 4$. Si la formule est vraie aux rangs $n$ et $n + 1$ : $a_{n+2} = 5(2 \times 3^{n+1} - 2^{n+1}) - 6(2 \times 3^n - 2^n) = 3^n(30 - 12) - 2^n(10 - 6) = 18 \times 3^n - 4 \times 2^n = 2 \times 3^{n+2} - 2^{n+2}$. Elle est vraie pour tout $n$.
+
+    $\dfrac{a_n}{2 \times 3^n} = 1 - \dfrac{1}{2}\left(\dfrac{2}{3}\right)^n$ tend vers $1$ : $a_n \sim 2 \times 3^n$. Donc $\dfrac{a_{n+1}}{a_n} \sim \dfrac{2 \times 3^{n+1}}{2 \times 3^n} = 3$ : la limite est $3$.
 
 </DsSolution>
