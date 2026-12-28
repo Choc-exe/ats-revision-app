@@ -1,43 +1,195 @@
 ---
-title: "Devoir — Séries et séries de Fourier"
-duration: "1h15"
-points: 20
+title: "DS n°10 — Séries numériques et séries de Fourier"
+duration: "3h"
+points: 80
+program: "nature d'une série, séries géométriques, télescopiques, de Riemann, exponentielle, coefficients de Fourier, théorème de Dirichlet, formule de Parseval. Révisions : intégrales, équivalents, suites, filtre RC, Python."
 ---
 
-## Partie I — Séries numériques (7 points)
+Le devoir comporte quatre exercices indépendants. On rappelle que $\cos(n\pi) = (-1)^n$ pour tout entier $n$.
 
-1. **(3 pts)** Donner la nature des séries $\sum\dfrac{\ln n}{n^2}$, $\sum\dfrac{n!}{n^n}$ et $\sum\left(1 - \cos\dfrac{1}{n}\right)$.
-2. **(2 pts)** Montrer que $\displaystyle\sum_{n=1}^{+\infty}\ln\left(1 + \frac{1}{n(n+2)}\right)$ converge.
-3. **(2 pts)** Calculer sa somme, en remarquant que $1 + \dfrac{1}{n(n+2)} = \dfrac{(n+1)^2}{n(n+2)}$.
+## Exercice 1 — Nature et somme de séries (20 points)
 
-<DsSolution title="Corrigé de la partie I" points="7 pts">
+1. **(6 pts)** Déterminer la nature des séries suivantes : a) $\displaystyle\sum\frac{n + 1}{n^3 + 2}$ ; b) $\displaystyle\sum\sin\left(\frac{1}{n}\right)$ ; c) $\displaystyle\sum\frac{n^2}{2^n}$ ; d) $\displaystyle\sum\left(1 - \cos\frac{1}{n}\right)$ ; e) $\displaystyle\sum\frac{(-1)^n}{\sqrt{n}}$ ; f) $\displaystyle\sum\left(1 + \frac{1}{n}\right)^n$.
+2. **(1 pt)** La série de la question e) converge-t-elle absolument ?
+3. **(4 pts)** Montrer que les séries $\displaystyle\sum_{n \ge 1}\frac{1}{n(n + 2)}$ et $\displaystyle\sum_{n \ge 2}\ln\left(1 - \frac{1}{n^2}\right)$ convergent et calculer leurs sommes.
+4. **(3 pts)** On admet que $\displaystyle\sum_{n=0}^{+\infty}\frac{1}{n!} = e$. Calculer $\displaystyle\sum_{n=0}^{+\infty}\frac{n}{n!}$, puis $\displaystyle\sum_{n=0}^{+\infty}\frac{n^2}{n!}$ en écrivant $n^2 = n(n - 1) + n$.
+5. **(1,5 pt)** Écrire le nombre $0{,}363636\ldots$ sous forme de fraction, à l'aide d'une série géométrique.
+6. **(4,5 pts)** Une balle est lâchée d'une hauteur $h = 1{,}0\ \text{m}$. À chaque rebond, sa vitesse est multipliée par $0{,}8$, donc la hauteur atteinte par $0{,}64$ et la durée d'une montée ou d'une descente par $0{,}8$. La première chute dure $t_0 = 0{,}45\ \text{s}$. Calculer la distance totale parcourue par la balle et la durée totale du mouvement. Pourquoi ce modèle prévoit-il une infinité de rebonds en un temps fini ? On donne $\frac{1{,}28}{0{,}36} \approx 3{,}56$.
 
-1. * $n^{3/2} \times \frac{\ln n}{n^2} = \frac{\ln n}{\sqrt{n}} \to 0$, donc $\frac{\ln n}{n^2} \le \frac{1}{n^{3/2}}$ à partir d'un certain rang : la série converge.
-   * $\frac{u_{n+1}}{u_n} = \left(\frac{n}{n+1}\right)^n \to \frac{1}{e} < 1$ : elle converge.
-   * $1 - \cos\frac{1}{n} \sim \frac{1}{2n^2}$ : elle converge.
-2. Le terme général est positif et équivalent à $\frac{1}{n^2}$ : la série converge.
-3. $\ln\frac{(n+1)^2}{n(n+2)} = \ln\frac{n+1}{n} - \ln\frac{n+2}{n+1}$. La somme est télescopique : $\ln 2 - \ln\frac{N+2}{N+1} \to \ln 2$.
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. a) $\dfrac{n + 1}{n^3 + 2} \sim \dfrac{1}{n^2}$, termes positifs, série de Riemann avec $2 > 1$ : elle **converge**.
+
+   b) $\sin\dfrac{1}{n} \sim \dfrac{1}{n}$, termes positifs : elle **diverge**, comme la série harmonique.
+
+   c) Règle de d'Alembert : $\dfrac{(n + 1)^2}{2^{n+1}} \times \dfrac{2^n}{n^2} = \dfrac{1}{2}\left(\dfrac{n + 1}{n}\right)^2$ tend vers $\dfrac{1}{2} < 1$ : elle **converge**.
+
+   d) $1 - \cos\dfrac{1}{n} \sim \dfrac{1}{2n^2}$, termes positifs : elle **converge**.
+
+   e) Série alternée : $\dfrac{1}{\sqrt{n}}$ est positif, décroissant et tend vers $0$ : elle **converge**.
+
+   f) Le terme général tend vers $e \ne 0$ : elle **diverge** grossièrement.
+
+2. $\left|\dfrac{(-1)^n}{\sqrt{n}}\right| = \dfrac{1}{n^{1/2}}$, série de Riemann avec $\frac{1}{2} \le 1$, qui diverge : non, elle ne converge pas absolument.
+
+3. $\dfrac{1}{n(n + 2)} = \dfrac{1}{2}\left(\dfrac{1}{n} - \dfrac{1}{n + 2}\right)$. Somme partielle jusqu'au rang $N$ : $\dfrac{1}{2}\left(1 + \dfrac{1}{2} - \dfrac{1}{N + 1} - \dfrac{1}{N + 2}\right)$, qui tend vers $\dfrac{3}{4}$.
+
+   $\ln\left(1 - \dfrac{1}{n^2}\right) = \ln\dfrac{(n - 1)(n + 1)}{n^2} = \ln\dfrac{n - 1}{n} - \ln\dfrac{n}{n + 1}$ : somme télescopique, $\displaystyle\sum_{n=2}^{N} = \ln\frac{1}{2} - \ln\frac{N}{N + 1}$, qui tend vers $-\ln 2$.
+
+4. $\displaystyle\sum_{n=0}^{+\infty}\frac{n}{n!} = \sum_{n=1}^{+\infty}\frac{1}{(n - 1)!} = e$. $\displaystyle\sum_{n=0}^{+\infty}\frac{n(n - 1)}{n!} = \sum_{n=2}^{+\infty}\frac{1}{(n - 2)!} = e$. Ces deux séries convergent, donc $\displaystyle\sum_{n=0}^{+\infty}\frac{n^2}{n!} = e + e = 2e$.
+
+5. $0{,}363636\ldots = \displaystyle\sum_{n=1}^{+\infty}\frac{36}{100^n} = \frac{36}{100} \times \frac{1}{1 - \frac{1}{100}} = \frac{36}{99} = \frac{4}{11}$.
+
+6. Distance : la chute de $1\ \text{m}$, puis, à chaque rebond, une montée et une descente de $0{,}64^n$ mètres. $D = 1 + 2\displaystyle\sum_{n=1}^{+\infty}0{,}64^n = 1 + 2 \times \frac{0{,}64}{1 - 0{,}64} = 1 + \frac{1{,}28}{0{,}36} \approx 4{,}6\ \text{m}$.
+
+   Durée : $t_0\left(1 + 2\displaystyle\sum_{n=1}^{+\infty}0{,}8^n\right) = t_0\left(1 + 2 \times \frac{0{,}8}{0{,}2}\right) = 9\,t_0 \approx 4{,}1\ \text{s}$.
+
+   Les rebonds sont de plus en plus courts : leurs durées forment une série géométrique de raison $0{,}8 < 1$, donc de somme finie. En réalité, la balle s'arrête après un nombre fini de rebonds : pour des vitesses très faibles, le modèle n'est plus valable.
 
 </DsSolution>
 
-## Partie II — Signal triangulaire (13 points)
+## Exercice 2 — Comparer une somme et une intégrale (20 points)
 
-Soit $f$ de période $2\pi$, paire, avec $f(t) = \pi - t$ sur $[0, \pi]$.
+Pour $n \ge 1$, on pose $H_n = \displaystyle\sum_{k=1}^{n}\frac{1}{k}$ et $\gamma_n = H_n - \ln n$.
 
-1. **(2 pts)** Tracer $f$ sur $[-2\pi, 2\pi]$. Est-elle continue ?
-2. **(4 pts)** Calculer $a_0$ et $a_n$. Montrer que $a_n = \dfrac{4}{\pi n^2}$ si $n$ est impair et $0$ si $n$ est pair, $n \ge 1$.
-3. **(2 pts)** Écrire la série de Fourier de $f$ et dire en quels points elle converge vers $f$.
-4. **(2 pts)** En déduire $\displaystyle\sum_{k=0}^{+\infty}\frac{1}{(2k+1)^2}$.
-5. **(3 pts)** Avec la formule de Parseval, calculer $\displaystyle\sum_{k=0}^{+\infty}\frac{1}{(2k+1)^4}$.
+7. **(2,5 pts)** Montrer que, pour tout $k \ge 1$, $\dfrac{1}{k + 1} \le \displaystyle\int_k^{k+1}\frac{\mathrm{d}t}{t} \le \frac{1}{k}$.
+8. **(3 pts)** En déduire que la suite $(\gamma_n)$ est décroissante et positive. Conclure : elle converge vers un réel $\gamma$.
+9. **(1,5 pt)** On donne $\gamma \approx 0{,}577$. En remplaçant $H_n$ par $\ln n + \gamma$, estimer l'entier $n$ à partir duquel $H_n$ dépasse $10$. On donne $e^{9{,}423} \approx 1{,}24 \times 10^4$.
+10. **(3 pts)** On empile des dominos identiques, de longueur $L$, au bord d'une table. On admet qu'à l'équilibre le $k$-ième domino, compté à partir du haut, peut dépasser de $\dfrac{L}{2k}$ au plus celui (ou la table) qui est juste en dessous. Exprimer le débordement total avec $n$ dominos. Combien en faut-il pour que le domino du haut soit entièrement au-delà du bord de la table ? Peut-on obtenir un débordement aussi grand qu'on veut ?
 
-<DsSolution title="Corrigé de la partie II" points="13 pts">
+<SchemaPlaceholder src="/images/mathematiques/ds/10-dominos.svg" alt="Trois dominos empilés en escalier au bord d'une table ; chacun dépasse celui du dessous, de plus en plus vers le haut ; le débordement est la distance entre le bord de la table et l'extrémité du domino du haut" caption="Figure 1 — Trois dominos empilés au bord d'une table." />
 
-1. Triangles de sommet $\pi$ en $0$ et $2\pi$, nuls en $\pi$ et $-\pi$. $f$ est continue sur $\mathbb{R}$.
-2. $a_0 = \frac{1}{\pi}\int_0^\pi(\pi - t)\,\mathrm{d}t = \frac{\pi}{2}$. $f$ est paire, donc $b_n = 0$ et :
-   $$a_n = \frac{2}{\pi}\int_0^\pi(\pi - t)\cos(nt)\,\mathrm{d}t = \frac{2}{\pi}\left(\left[\frac{(\pi-t)\sin(nt)}{n}\right]_0^\pi + \frac{1}{n}\int_0^\pi\sin(nt)\,\mathrm{d}t\right) = \frac{2}{\pi n^2}\big(1 - (-1)^n\big)$$
-   Ce terme vaut $\frac{4}{\pi n^2}$ si $n$ est impair et $0$ si $n$ est pair.
-3. $S(t) = \frac{\pi}{2} + \frac{4}{\pi}\sum_{k=0}^{+\infty}\frac{\cos((2k+1)t)}{(2k+1)^2}$. $f$ est continue et $\mathcal{C}^1$ par morceaux : la série converge vers $f(t)$ pour tout $t$.
-4. En $t = 0$ : $\pi = \frac{\pi}{2} + \frac{4}{\pi}\sum\frac{1}{(2k+1)^2}$, donc la somme vaut $\frac{\pi^2}{8}$.
-5. $\langle f^2\rangle = \frac{1}{\pi}\int_0^\pi(\pi - t)^2\,\mathrm{d}t = \frac{\pi^2}{3}$. Parseval : $\frac{\pi^2}{3} = \frac{\pi^2}{4} + \frac{1}{2}\times\frac{16}{\pi^2}\sum\frac{1}{(2k+1)^4}$. Donc $\sum\frac{1}{(2k+1)^4} = \frac{\pi^2}{12}\times\frac{\pi^2}{8} = \frac{\pi^4}{96}$.
+On sait que $\displaystyle\sum_{k=1}^{+\infty}\frac{1}{k^2} = \frac{\pi^2}{6}$. On pose $S_n = \displaystyle\sum_{k=1}^{n}\frac{1}{k^2}$ et $R_n = \displaystyle\sum_{k=n+1}^{+\infty}\frac{1}{k^2}$.
+
+11. **(3,5 pts)** Avec une intégrale, montrer que $\dfrac{1}{n + 1} \le R_n \le \dfrac{1}{n}$ pour tout $n \ge 1$. En donner un équivalent.
+12. **(1,5 pt)** Combien de termes suffit-il d'additionner pour que $S_n$ soit une valeur approchée de $\frac{\pi^2}{6}$ à $10^{-6}$ près ?
+13. **(2 pts)** Montrer que $S_n + \dfrac{1}{n + 1}$ est une valeur approchée de $\dfrac{\pi^2}{6}$ à $\dfrac{1}{n^2}$ près. Combien de termes suffisent maintenant pour $10^{-6}$ ?
+14. **(3 pts)** Écrire une fonction Python `pi_approche(n)` qui calcule $S_n$, ajoute la correction de la question 13 et en déduit une valeur approchée de $\pi$. Le module `math` est importé. En quoi la question 13 est-elle utile pour l'ordinateur ?
+
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
+
+7. Pour $t \in [k, k + 1]$, $\dfrac{1}{k + 1} \le \dfrac{1}{t} \le \dfrac{1}{k}$. On intègre sur cet intervalle, de longueur $1$.
+
+8. $\gamma_{n+1} - \gamma_n = \dfrac{1}{n + 1} - \big(\ln(n + 1) - \ln n\big) = \dfrac{1}{n + 1} - \displaystyle\int_n^{n+1}\frac{\mathrm{d}t}{t} \le 0$ : la suite est décroissante. En additionnant l'inégalité de droite pour $k$ de $1$ à $n$ : $H_n \ge \displaystyle\int_1^{n+1}\frac{\mathrm{d}t}{t} = \ln(n + 1) \ge \ln n$, donc $\gamma_n \ge 0$. Une suite décroissante et minorée converge.
+
+9. $\ln n + 0{,}577 \ge 10 \iff n \ge e^{9{,}423} \approx 12\,400$ : il faut plus de douze mille termes. La série diverge, mais très lentement.
+
+10. Débordement : $\displaystyle\sum_{k=1}^{n}\frac{L}{2k} = \frac{L}{2}H_n$. Le domino du haut est entièrement au-delà du bord si le débordement dépasse $L$, soit $H_n > 2$. $H_3 = 1 + \frac{1}{2} + \frac{1}{3} = \frac{11}{6} < 2$ et $H_4 = \frac{11}{6} + \frac{1}{4} = \frac{25}{12} > 2$ : **4 dominos** suffisent. Comme $H_n$ tend vers $+\infty$, le débordement peut être aussi grand qu'on veut, en théorie.
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/10-dominos-corrige.svg" alt="Quatre dominos empilés en escalier : celui du haut est entièrement au-delà du bord de la table" caption="Avec quatre dominos, celui du haut est entièrement dans le vide." />
+
+11. Pour $k \ge 1$ et $t \in [k, k + 1]$ : $\dfrac{1}{(k + 1)^2} \le \dfrac{1}{t^2} \le \dfrac{1}{k^2}$, donc $\dfrac{1}{(k + 1)^2} \le \displaystyle\int_k^{k+1}\frac{\mathrm{d}t}{t^2} \le \frac{1}{k^2}$. On additionne l'inégalité de gauche pour $k \ge n$ : $R_n \le \displaystyle\int_n^{+\infty}\frac{\mathrm{d}t}{t^2} = \frac{1}{n}$. On additionne celle de droite pour $k \ge n + 1$ : $R_n \ge \displaystyle\int_{n+1}^{+\infty}\frac{\mathrm{d}t}{t^2} = \frac{1}{n + 1}$.
+
+    $\dfrac{n}{n + 1} \le n R_n \le 1$ : $n R_n$ tend vers $1$, donc $R_n \sim \dfrac{1}{n}$.
+
+12. L'erreur est $R_n \le \dfrac{1}{n}$ : il suffit que $n = 10^6$, un million de termes.
+
+13. $\dfrac{\pi^2}{6} - \left(S_n + \dfrac{1}{n + 1}\right) = R_n - \dfrac{1}{n + 1}$, compris entre $0$ et $\dfrac{1}{n} - \dfrac{1}{n + 1} = \dfrac{1}{n(n + 1)} \le \dfrac{1}{n^2}$. Pour $10^{-6}$, $n = 1000$ termes suffisent.
+
+14. $\pi = \sqrt{6\left(S_n + R_n\right)}$ :
+
+    ```python
+    def pi_approche(n):
+        s = 0
+        for k in range(1, n + 1):
+            s = s + 1 / k**2
+        s = s + 1 / (n + 1)
+        return math.sqrt(6 * s)
+    ```
+
+    `pi_approche(1000)` renvoie environ `3.1415922`, à moins de $10^{-6}$ de $\pi$. Pour la même précision, l'ordinateur fait mille fois moins d'additions.
+
+</DsSolution>
+
+## Exercice 3 — Redresser une tension sinusoïdale (20 points)
+
+Un redresseur transforme une tension sinusoïdale en un signal $f(t) = |\sin t|$, dans un système d'unités adapté.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/10-redresse.svg" alt="Courbe de la valeur absolue de sinus t entre moins pi et 3 pi : une suite d'arches positives de hauteur 1, qui s'annule à chaque multiple de pi" caption="Figure 2 — Le signal redressé." />
+
+15. **(2 pts)** Montrer que $f$ est $\pi$-périodique et paire. Quelles sont sa pulsation $\omega$ et les conséquences sur ses coefficients de Fourier ?
+16. **(1,5 pt)** Calculer la valeur moyenne $a_0$ de $f$.
+17. **(4 pts)** Montrer que, pour tout $p \ge 1$, $a_p = -\dfrac{4}{\pi(4p^2 - 1)}$. On rappelle que $\sin a\cos b = \dfrac{\sin(a + b) + \sin(a - b)}{2}$.
+18. **(2,5 pts)** Avec le théorème de Dirichlet, justifier que, pour tout réel $t$, $|\sin t| = \dfrac{2}{\pi} - \dfrac{4}{\pi}\displaystyle\sum_{p=1}^{+\infty}\frac{\cos(2pt)}{4p^2 - 1}$.
+19. **(3 pts)** En choisissant bien $t$, calculer $\displaystyle\sum_{p=1}^{+\infty}\frac{1}{4p^2 - 1}$, puis $\displaystyle\sum_{p=1}^{+\infty}\frac{(-1)^p}{4p^2 - 1}$. Retrouver la première somme directement, avec une décomposition en éléments simples.
+20. **(3 pts)** Avec la formule de Parseval, calculer $\displaystyle\sum_{p=1}^{+\infty}\frac{1}{(4p^2 - 1)^2}$.
+21. **(4 pts)** Le signal est envoyé dans un filtre RC dont la fonction de transfert est $\underline{H}(\mathrm{j}\omega) = \dfrac{1}{1 + \mathrm{j}\frac{\omega}{\omega_c}}$. On a réglé $\omega_c = 0{,}10$, dans les unités de l'exercice. Que devient la valeur moyenne à la sortie ? Calculer, à $10\,\%$ près, l'amplitude à la sortie des harmoniques $p = 1$ et $p = 2$. Décrire le signal obtenu. On donne $\dfrac{4}{\pi} \approx 1{,}27$.
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+15. $|\sin(t + \pi)| = |-\sin t| = |\sin t|$ : période $T = \pi$, donc $\omega = \dfrac{2\pi}{T} = 2$. $|\sin(-t)| = |\sin t|$ : $f$ est paire, donc $b_n = 0$ pour tout $n$.
+
+16. $a_0 = \dfrac{1}{\pi}\displaystyle\int_0^{\pi}\sin t\,\mathrm{d}t = \frac{1}{\pi}\big[-\cos t\big]_0^{\pi} = \frac{2}{\pi}$.
+
+17. $a_p = \dfrac{2}{\pi}\displaystyle\int_0^{\pi}\sin t\cos(2pt)\,\mathrm{d}t = \frac{1}{\pi}\int_0^{\pi}\big(\sin((2p + 1)t) - \sin((2p - 1)t)\big)\,\mathrm{d}t$. Or $\displaystyle\int_0^{\pi}\sin(mt)\,\mathrm{d}t = \frac{1 - \cos(m\pi)}{m} = \frac{2}{m}$ si $m$ est impair. $a_p = \dfrac{1}{\pi}\left(\dfrac{2}{2p + 1} - \dfrac{2}{2p - 1}\right) = \dfrac{2}{\pi} \times \dfrac{-2}{4p^2 - 1} = -\dfrac{4}{\pi(4p^2 - 1)}$.
+
+18. $f$ est continue sur $\mathbb{R}$, $\pi$-périodique et de classe $\mathcal{C}^1$ par morceaux. D'après le théorème de Dirichlet, sa série de Fourier converge en tout point vers $\dfrac{f(t^+) + f(t^-)}{2} = f(t)$. D'où l'égalité.
+
+19. $t = 0$ : $0 = \dfrac{2}{\pi} - \dfrac{4}{\pi}\displaystyle\sum\frac{1}{4p^2 - 1}$, donc $\displaystyle\sum_{p=1}^{+\infty}\frac{1}{4p^2 - 1} = \frac{1}{2}$.
+
+    $t = \dfrac{\pi}{2}$ : $1 = \dfrac{2}{\pi} - \dfrac{4}{\pi}\displaystyle\sum\frac{(-1)^p}{4p^2 - 1}$, donc $\displaystyle\sum_{p=1}^{+\infty}\frac{(-1)^p}{4p^2 - 1} = \frac{\pi}{4}\left(\frac{2}{\pi} - 1\right) = \frac{2 - \pi}{4}$.
+
+    Directement : $\dfrac{1}{4p^2 - 1} = \dfrac{1}{2}\left(\dfrac{1}{2p - 1} - \dfrac{1}{2p + 1}\right)$. Somme télescopique jusqu'au rang $N$ : $\dfrac{1}{2}\left(1 - \dfrac{1}{2N + 1}\right)$, qui tend vers $\dfrac{1}{2}$.
+
+20. $\dfrac{1}{\pi}\displaystyle\int_0^{\pi}\sin^2 t\,\mathrm{d}t = \frac{1}{2}$. Parseval : $\dfrac{1}{2} = a_0^2 + \dfrac{1}{2}\displaystyle\sum_{p=1}^{+\infty}a_p^2 = \frac{4}{\pi^2} + \frac{8}{\pi^2}\sum_{p=1}^{+\infty}\frac{1}{(4p^2 - 1)^2}$. Donc $\displaystyle\sum_{p=1}^{+\infty}\frac{1}{(4p^2 - 1)^2} = \frac{\pi^2}{8}\left(\frac{1}{2} - \frac{4}{\pi^2}\right) = \frac{\pi^2 - 8}{16}$.
+
+21. La valeur moyenne correspond à $\omega = 0$, où $\underline{H} = 1$ : elle ne change pas, $\dfrac{2}{\pi} \approx 0{,}64$.
+
+    L'harmonique $p$ a la pulsation $2p$, bien plus grande que $\omega_c$ : $|\underline{H}| \approx \dfrac{\omega_c}{2p}$. $p = 1$ : amplitude d'entrée $\dfrac{4}{3\pi} \approx 0{,}42$, gain $\dfrac{0{,}10}{2} = 0{,}05$, sortie $\approx 0{,}021$. $p = 2$ : amplitude d'entrée $\dfrac{4}{15\pi} \approx 0{,}085$, gain $0{,}025$, sortie $\approx 0{,}002$.
+
+    À la sortie, le signal est presque constant, égal à $0{,}64$, avec une petite ondulation d'environ $3\,\%$, presque sinusoïdale, de pulsation $2$. On a transformé une tension alternative en tension continue.
+
+</DsSolution>
+
+## Exercice 4 — Le signal d'un hacheur (20 points)
+
+Un hacheur produit un signal $g$, de période $2\pi$, qui vaut $1$ sur ${]-\alpha\pi, \alpha\pi[}$ et $0$ sur le reste de ${]-\pi, \pi]}$, où $\alpha \in {]0, 1[}$ est le rapport cyclique.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/10-creneau.svg" alt="Signal créneau de période 2 pi : il vaut 1 entre moins alpha pi et alpha pi, 0 ailleurs, puis se répète autour de 2 pi" caption="Figure 3 — Le signal du hacheur." />
+
+22. **(1,5 pt)** Calculer la valeur moyenne de $g$. Comment règle-t-on la tension moyenne avec un hacheur ?
+23. **(3 pts)** Montrer que $b_n = 0$ et que $a_n = \dfrac{2\sin(n\alpha\pi)}{n\pi}$ pour tout $n \ge 1$.
+24. **(2 pts)** Pour quelles valeurs de $\alpha$ l'harmonique de rang $3$ est-il nul ? Que vaut alors l'amplitude du fondamental ?
+25. **(2,5 pts)** Vers quelle valeur la série de Fourier de $g$ converge-t-elle en $t = \alpha\pi$ ? En déduire que $\displaystyle\sum_{n=1}^{+\infty}\frac{\sin(2n\alpha\pi)}{n} = \pi\left(\frac{1}{2} - \alpha\right)$.
+26. **(3 pts)** Avec la formule de Parseval, montrer que $\displaystyle\sum_{n=1}^{+\infty}\frac{\sin^2(n\alpha\pi)}{n^2} = \frac{\pi^2\alpha(1 - \alpha)}{2}$.
+27. **(3 pts)** On prend $\alpha = \dfrac{1}{2}$. En déduire $\displaystyle\sum_{p=0}^{+\infty}\frac{1}{(2p + 1)^2}$, puis retrouver $\displaystyle\sum_{n=1}^{+\infty}\frac{1}{n^2} = \frac{\pi^2}{6}$ en séparant les termes pairs et impairs.
+28. **(5 pts)** Écrire une fonction Python `fourier(t, alpha, N)` qui calcule la somme des $N$ premiers harmoniques de $g$, valeur moyenne comprise. Écrire une seconde fonction `depassement(alpha, N)` qui calcule cette somme en $1001$ points régulièrement espacés de $[0, \pi]$ et qui renvoie la plus grande valeur trouvée, sans utiliser `max`. Pour `alpha = 0.5`, elle renvoie environ `1.09` avec `N = 50` comme avec `N = 500` : pourquoi est-ce étonnant, et est-ce contraire au théorème de Dirichlet ?
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+22. $a_0 = \dfrac{1}{2\pi}\displaystyle\int_{-\alpha\pi}^{\alpha\pi}1\,\mathrm{d}t = \alpha$. La tension moyenne est proportionnelle au rapport cyclique : on règle la durée des impulsions, pas leur hauteur.
+
+23. $g$ est paire, donc $b_n = 0$. $a_n = \dfrac{2}{2\pi}\displaystyle\int_{-\alpha\pi}^{\alpha\pi}\cos(nt)\,\mathrm{d}t = \frac{1}{\pi}\left[\frac{\sin(nt)}{n}\right]_{-\alpha\pi}^{\alpha\pi} = \frac{2\sin(n\alpha\pi)}{n\pi}$.
+
+24. $\sin(3\alpha\pi) = 0$ avec $0 < 3\alpha < 3$ : $3\alpha = 1$ ou $3\alpha = 2$, donc $\alpha = \dfrac{1}{3}$ ou $\alpha = \dfrac{2}{3}$. Dans les deux cas, $\sin(\alpha\pi) = \dfrac{\sqrt{3}}{2}$ et le fondamental a pour amplitude $\dfrac{2}{\pi} \times \dfrac{\sqrt{3}}{2} = \dfrac{\sqrt{3}}{\pi} \approx 0{,}55$.
+
+25. $g$ est de classe $\mathcal{C}^1$ par morceaux. En $\alpha\pi$, elle passe de $1$ à $0$ : la série converge vers la demi-somme, $\dfrac{1}{2}$. Donc $\dfrac{1}{2} = \alpha + \displaystyle\sum_{n=1}^{+\infty}\frac{2\sin(n\alpha\pi)\cos(n\alpha\pi)}{n\pi} = \alpha + \frac{1}{\pi}\sum_{n=1}^{+\infty}\frac{\sin(2n\alpha\pi)}{n}$, d'où le résultat.
+
+26. $g^2 = g$ : $\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi}g(t)^2\,\mathrm{d}t = \alpha$. Parseval : $\alpha = \alpha^2 + \dfrac{1}{2}\displaystyle\sum_{n=1}^{+\infty}\frac{4\sin^2(n\alpha\pi)}{n^2\pi^2}$, donc $\displaystyle\sum_{n=1}^{+\infty}\frac{\sin^2(n\alpha\pi)}{n^2} = \frac{\pi^2(\alpha - \alpha^2)}{2}$.
+
+27. Pour $\alpha = \dfrac{1}{2}$, $\sin^2\left(\dfrac{n\pi}{2}\right)$ vaut $1$ si $n$ est impair et $0$ si $n$ est pair : $\displaystyle\sum_{p=0}^{+\infty}\frac{1}{(2p + 1)^2} = \frac{\pi^2}{2} \times \frac{1}{4} = \frac{\pi^2}{8}$.
+
+    On note $S = \displaystyle\sum_{n=1}^{+\infty}\frac{1}{n^2}$. Les termes pairs donnent $\displaystyle\sum_{p=1}^{+\infty}\frac{1}{4p^2} = \frac{S}{4}$. Donc $S = \dfrac{S}{4} + \dfrac{\pi^2}{8}$, soit $S = \dfrac{4}{3} \times \dfrac{\pi^2}{8} = \dfrac{\pi^2}{6}$.
+
+28. On cumule les harmoniques, puis on cherche un maximum :
+
+    ```python
+    def fourier(t, alpha, N):
+        s = alpha
+        for n in range(1, N + 1):
+            a = 2 * math.sin(n * alpha * math.pi) / (n * math.pi)
+            s = s + a * math.cos(n * t)
+        return s
+
+    def depassement(alpha, N):
+        m = fourier(0, alpha, N)
+        for k in range(1, 1001):
+            v = fourier(k * math.pi / 1000, alpha, N)
+            if v > m:
+                m = v
+        return m
+    ```
+
+    Le signal ne dépasse jamais $1$, alors que les sommes partielles gardent un dépassement d'environ $9\,\%$ : c'est étonnant, car la série converge vers le signal. Ce n'est pas contraire au théorème de Dirichlet : pour un instant $t$ fixé, la somme tend bien vers $g(t)$ (ou vers la demi-somme). Le dépassement ne disparaît pas, il se déplace : il se rapproche de plus en plus de la discontinuité quand $N$ augmente. C'est le phénomène de Gibbs. (Avec `N` beaucoup plus grand, le pic devient si étroit qu'il passe entre les $1001$ points calculés : le programme ne le voit plus.)
 
 </DsSolution>
