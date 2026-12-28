@@ -42,6 +42,16 @@ Cela permet d'écrire `i < len(tab) and tab[i] == x` sans jamais provoquer de d�
 * Sur les listes : les **listes par compréhension**, la **multiplication d'une liste singleton** (`[0] * n`), l'**extraction de tranche** (*slicing* `tab[a:b]`) et la méthode **`.pop()`**.
 </WarningBox>
 
+**Renvoyer plusieurs valeurs.** Une fonction peut renvoyer plusieurs valeurs, séparées par des virgules. On les récupère dans le même ordre :
+
+```python
+def convertir(secondes):
+    assert secondes >= 0
+    return secondes // 60, secondes % 60
+
+minutes, reste = convertir(200)   # 3 et 20
+```
+
 ---
 
 ## 2. Tableaux de taille fixe (1D) et algorithmes élémentaires
@@ -61,6 +71,18 @@ def creer_tableau(n):
         tab.append(0)
     return tab
 ```
+
+**Copier un tableau.** Écrire `d = c` ne crée pas de copie : les deux noms désignent le **même** tableau, et modifier `d[0]` modifie aussi `c[0]`. Pour obtenir une vraie copie d'un tableau de nombres, on construit un nouveau tableau :
+
+```python
+def copier(c):
+    d = []
+    for val in c:
+        d.append(val)
+    return d
+```
+
+Pour un tableau à deux dimensions, il faut aussi copier chaque ligne. De même, une fonction qui modifie un tableau reçu en paramètre modifie le tableau d'origine.
 
 ### Quatre algorithmes à savoir écrire sans aide
 Pour chacun, demande-toi si l'énoncé veut un **indice** ou une **valeur** :
@@ -192,6 +214,12 @@ for n in [200, 400, 800]:
     tri_selection(tab)
     print(n, time.time() - debut)
 ```
+
+**Expliquer ce facteur 4.** Le tri par sélection fait $n - 1$ comparaisons au premier tour, $n - 2$ au deuxième, et ainsi de suite jusqu'à $1$. Au total :
+
+$$(n - 1) + (n - 2) + \dots + 1 = \frac{n(n - 1)}{2}$$
+
+soit $45$ comparaisons pour $n = 10$. Pour $n$ grand, c'est à peu près $\frac{n^2}{2}$ : avec $2$ fois plus de valeurs, la durée est multipliée par $4$ environ, et avec $3$ fois plus, par $9$. On parle de complexité **quadratique**. Une recherche dans un tableau fait au plus $n$ comparaisons : sa complexité est **linéaire**.
 
 ---
 

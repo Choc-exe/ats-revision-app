@@ -71,6 +71,15 @@ def tabuler_fonction(f, a, b, n):
     return X, Y
 ```
 
+**Fonctions mathématiques.** Elles sont dans le module `math`. Après `import math`, on écrit `math.sqrt(x)`, `math.exp(x)`, `math.log(x)` (logarithme népérien), `math.sin(x)` avec $x$ en radians, ou `math.pi`. Exemple :
+
+```python
+import math
+
+def g(x):
+    return math.exp(-x) - x
+```
+
 ### Calcul de la dérivée discrète (Convention par différence avant)
 <CriticalFormula title="À connaître absolument — Dérivée discrète">
 Le programme utilise la **différence avant** (taux d'accroissement vers la droite) :
@@ -191,6 +200,8 @@ def dichotomie_tabulee(X, Y):
 ```
 </CriticalFormula>
 
+**Nombre d'étapes.** Chaque étape divise la largeur par $2$. Après $n$ étapes, elle vaut $\frac{b - a}{2^n}$. On cherche donc le plus petit $n$ tel que $2^n \ge \frac{b - a}{\varepsilon}$. Exemple : sur $[1, 3]$ avec $\varepsilon = 0{,}01$, il faut $2^n \ge 200$, donc $n = 8$. Repère : $10$ étapes divisent la largeur par $1024$.
+
 ### B. Méthode de Newton
 Pour une fonction dérivable $f$, la méthode de Newton approche localement la courbe par sa **tangente** au point d'abscisse $x_k$ (d'équation $y = f(x_k) + f'(x_k)(x - x_k)$) et choisit comme nouvelle abscisse $x_{k+1}$ l'intersection de cette tangente avec l'axe des abscisses ($y = 0$).
 
@@ -263,3 +274,22 @@ def dernier_point(a, x, v, h, n):
 ```
 
 Si l'amplitude grandit sans raison physique, le pas est trop grand : recommence avec un $h$ plus petit.
+
+### S'arrêter sur une condition
+Si on ne connaît pas le nombre de pas, on remplace `for` par `while`, avec une condition sur la **dernière** valeur calculée. Exemple : un réservoir se vide, et la hauteur d'eau vérifie $h' = -k\sqrt{h}$. On cherche l'instant où elle passe sous un seuil.
+
+```python
+import math
+
+def vider(h0, k, pas, seuil):
+    assert h0 > seuil and seuil > 0
+    T = [0]
+    H = [h0]
+    while H[len(H) - 1] > seuil:
+        h = H[len(H) - 1]
+        H.append(h - pas * k * math.sqrt(h))
+        T.append(T[len(T) - 1] + pas)
+    return T, H
+```
+
+Avec `vider(1.0, 0.02, 0.1, 0.04)`, on trouve environ $80\ \text{s}$, comme par le calcul exact. Si un coefficient dépend de l'état (une vanne qui s'ouvre, une pompe qui démarre), on le choisit avec un `if` **dans** la boucle.
