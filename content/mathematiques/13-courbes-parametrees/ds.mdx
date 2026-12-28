@@ -1,54 +1,192 @@
 ---
-title: "Devoir — Courbes paramétrées"
-duration: "1h15"
-points: 20
+title: "DS n°13 — Courbes paramétrées"
+duration: "3h"
+points: 80
+program: "fonctions vectorielles, tangentes, points stationnaires, symétries, asymptotes, tracé. Révisions : trigonométrie, nombres complexes, développements limités, intégrales, produit vectoriel, Python."
 ---
 
-## Partie I — L'astroïde (12 points)
+Le devoir comporte quatre exercices indépendants. Le plan est rapporté à un repère orthonormal direct $(O, \vec{\imath}, \vec{\jmath})$. Les tracés demandés doivent faire apparaître les tangentes remarquables.
 
-On étudie $\Gamma : x(t) = \cos^3 t$, $y(t) = \sin^3 t$.
+## Exercice 1 — Une courbe à trois pointes (20 points)
 
-1. **(3 pts)** Comparer $M(t + 2\pi)$, $M(-t)$, $M(\pi - t)$ et $M\left(\frac{\pi}{2} - t\right)$ à $M(t)$. En déduire qu'une étude sur $\left[0, \frac{\pi}{4}\right]$ suffit.
-2. **(3 pts)** Calculer $x'$ et $y'$, puis dresser le tableau de variations sur $\left[0, \frac{\pi}{2}\right]$.
-3. **(2 pts)** Trouver la tangente au point $M(0)$.
-4. **(4 pts)** Pour $t \in \left]0, \frac{\pi}{2}\right[$, donner une équation de la tangente en $M(t)$. Elle coupe $(Ox)$ en $A$ et $(Oy)$ en $B$ : montrer que $AB = 1$.
+On étudie la courbe $\Gamma$ de paramétrage $\begin{cases} x(t) = 2\cos t + \cos 2t \\ y(t) = 2\sin t - \sin 2t \end{cases}$
 
-<DsSolution title="Corrigé de la partie I" points="12 pts">
+1. **(2 pts)** Montrer qu'il suffit d'étudier la courbe pour $t \in [0, \pi]$. Quelle symétrie permet de la compléter ?
+2. **(2,5 pts)** On pose $z(t) = x(t) + i\,y(t)$. Montrer que $z(t) = 2e^{it} + e^{-2it}$, puis que $z\left(t + \frac{2\pi}{3}\right) = e^{\frac{2i\pi}{3}}z(t)$. Interpréter géométriquement.
+3. **(3 pts)** Montrer que $x'(t) = -4\sin\left(\frac{3t}{2}\right)\cos\left(\frac{t}{2}\right)$ et $y'(t) = 4\sin\left(\frac{3t}{2}\right)\sin\left(\frac{t}{2}\right)$. On rappelle que $\sin p + \sin q = 2\sin\frac{p + q}{2}\cos\frac{p - q}{2}$ et $\cos p - \cos q = -2\sin\frac{p + q}{2}\sin\frac{p - q}{2}$.
+4. **(2,5 pts)** Dresser le tableau des variations de $x$ et de $y$ sur $[0, \pi]$.
+5. **(3 pts)** Déterminer les points stationnaires pour $t \in [0, \pi]$. Montrer qu'en tout point la courbe a une tangente dirigée par le vecteur $\vec{u}(t)$ de coordonnées $\left(\cos\frac{t}{2}, -\sin\frac{t}{2}\right)$, et préciser ces tangentes aux points stationnaires.
+6. **(1,5 pt)** Déterminer le point de paramètre $\pi$ et la tangente en ce point.
+7. **(2,5 pts)** Tracer $\Gamma$.
+8. **(3 pts)** La longueur de la courbe entre les paramètres $a$ et $b$ est $\displaystyle\int_a^b \sqrt{x'(t)^2 + y'(t)^2}\,\mathrm{d}t$. Calculer la longueur de l'arc compris entre $t = 0$ et $t = \frac{2\pi}{3}$, puis la longueur totale de $\Gamma$.
 
-1. * $M(t+2\pi) = M(t)$ : un intervalle de longueur $2\pi$ suffit.
-   * $M(-t) = (x, -y)$ : symétrie par rapport à $(Ox)$, on garde $[0, \pi]$.
-   * $M(\pi - t) = (-x, y)$ : symétrie par rapport à $(Oy)$, on garde $\left[0, \frac{\pi}{2}\right]$.
-   * $M\left(\frac{\pi}{2} - t\right) = (y, x)$ : symétrie par rapport à $y = x$, on garde $\left[0, \frac{\pi}{4}\right]$.
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-2. $x' = -3\cos^2 t\sin t \le 0$ et $y' = 3\sin^2 t\cos t \ge 0$ : $x$ décroît de $1$ à $0$ et $y$ croît de $0$ à $1$.
+1. $x$ et $y$ sont $2\pi$-périodiques : on étudie un intervalle de longueur $2\pi$, par exemple $[-\pi, \pi]$. $x(-t) = x(t)$ et $y(-t) = -y(t)$ : $M(-t)$ est le symétrique de $M(t)$ par rapport à l'axe $(Ox)$. On étudie donc $[0, \pi]$ et on complète par cette symétrie.
 
-3. $\vec{f}\,'(0) = \vec{0}$ : point stationnaire $(1, 0)$. La pente $\frac{y'}{x'} = -\tan t$ tend vers $0$ : la tangente est l'axe $(Ox)$.
+2. $z(t) = 2(\cos t + i\sin t) + \cos 2t - i\sin 2t = 2e^{it} + e^{-2it}$. $z\left(t + \frac{2\pi}{3}\right) = 2e^{it}e^{\frac{2i\pi}{3}} + e^{-2it}e^{-\frac{4i\pi}{3}}$, et $e^{-\frac{4i\pi}{3}} = e^{\frac{2i\pi}{3}}$ : on factorise. La courbe est inchangée par la rotation de centre $O$ et d'angle $\frac{2\pi}{3}$.
 
-4. La tangente a pour pente $-\tan t$ : $y - \sin^3 t = -\tan t\,(x - \cos^3 t)$, soit $x\sin t + y\cos t = \sin t\cos t\,(\cos^2 t + \sin^2 t) = \sin t\cos t$.
-   Avec $y = 0$ : $A(\cos t, 0)$. Avec $x = 0$ : $B(0, \sin t)$. Donc $AB = \sqrt{\cos^2 t + \sin^2 t} = 1$. C'est la courbe tangente à toutes les positions d'une échelle de longueur $1$ qui glisse contre un mur.
+3. $x'(t) = -2\sin t - 2\sin 2t = -2 \times 2\sin\frac{3t}{2}\cos\frac{t}{2}$. $y'(t) = 2\cos t - 2\cos 2t = 2 \times 2\sin\frac{3t}{2}\sin\frac{t}{2}$, car $\cos t - \cos 2t = -2\sin\frac{3t}{2}\sin\left(-\frac{t}{2}\right)$.
+
+4. Sur $[0, \pi]$, $\cos\frac{t}{2} \ge 0$ et $\sin\frac{t}{2} \ge 0$. $\sin\frac{3t}{2}$ est positif sur $\left[0, \frac{2\pi}{3}\right]$ et négatif sur $\left[\frac{2\pi}{3}, \pi\right]$.
+
+   | $t$ | $0$ | de $0$ à $\frac{2\pi}{3}$ | $\frac{2\pi}{3}$ | de $\frac{2\pi}{3}$ à $\pi$ | $\pi$ |
+   | :--- | :---: | :---: | :---: | :---: | :---: |
+   | $x'(t)$ | $0$ | $-$ | $0$ | $+$ | $0$ |
+   | $x(t)$ | $3$ | décroît | $-\frac{3}{2}$ | croît | $-1$ |
+   | $y'(t)$ | $0$ | $+$ | $0$ | $-$ | $-4$ |
+   | $y(t)$ | $0$ | croît | $\frac{3\sqrt{3}}{2}$ | décroît | $0$ |
+
+5. $x'$ et $y'$ s'annulent ensemble quand $\sin\frac{3t}{2} = 0$ : $t = 0$ et $t = \frac{2\pi}{3}$.
+
+   $\big(x'(t), y'(t)\big) = -4\sin\frac{3t}{2}\left(\cos\frac{t}{2}, -\sin\frac{t}{2}\right)$ : en un point régulier, la tangente est dirigée par $\vec{u}(t)$. En un point stationnaire, la tangente est dirigée par le premier vecteur dérivé non nul. Ici, $x''(t) = -2\cos t - 4\cos 2t$ et $y''(t) = -2\sin t + 4\sin 2t$.
+
+   En $t = 0$ : $M(3, 0)$ et $(x'', y'') = (-6, 0) = -6\,\vec{u}(0)$, la tangente est horizontale. En $t = \frac{2\pi}{3}$ : $M\left(-\frac{3}{2}, \frac{3\sqrt{3}}{2}\right)$ et $(x'', y'') = (3, -3\sqrt{3}) = 6\,\vec{u}\left(\frac{2\pi}{3}\right)$. La tangente a pour pente $-\sqrt{3}$ : elle passe par $O$.
+
+6. $M(\pi) = (-1, 0)$, et $\vec{u}(\pi) = (0, -1)$ : la tangente est verticale.
+
+7. On trace l'arc pour $t \in [0, \pi]$, puis son symétrique par rapport à $(Ox)$. En chaque pointe, les deux arcs arrivent avec la même tangente. Les tangentes aux points remarquables sont en pointillés.
+
+   <SchemaPlaceholder src="/images/mathematiques/ds/13-deltoide-corrige.svg" alt="Courbe fermée à trois pointes : en (3, 0), en haut à gauche pour t égale 2 pi sur 3 et en bas à gauche pour 4 pi sur 3 ; les trois arcs sont incurvés vers l'intérieur ; elle passe par (-1, 0) pour t égale pi" caption="La courbe complète (deltoïde)." />
+
+8. $\sqrt{x'^2 + y'^2} = 4\left|\sin\frac{3t}{2}\right|$, car $\cos^2\frac{t}{2} + \sin^2\frac{t}{2} = 1$. Sur $\left[0, \frac{2\pi}{3}\right]$, le sinus est positif : $\displaystyle\int_0^{\frac{2\pi}{3}}4\sin\frac{3t}{2}\,\mathrm{d}t = \left[-\frac{8}{3}\cos\frac{3t}{2}\right]_0^{\frac{2\pi}{3}} = \frac{8}{3} + \frac{8}{3} = \frac{16}{3}$. Les trois arcs sont superposables par rotation : longueur totale $16$.
 
 </DsSolution>
 
-## Partie II — Asymptotes et tangentes (8 points)
+## Exercice 2 — Asymptotes et point stationnaire (20 points)
 
-Soit $\mathcal{C} : x(t) = \dfrac{t^2}{t - 1}$, $y(t) = \dfrac{t}{t^2 - 1}$.
+On étudie la courbe $\mathcal{C}$ de paramétrage $\begin{cases} x(t) = \dfrac{1}{1 - t^2} \\ y(t) = t^3 \end{cases}$
 
-1. **(1 pt)** Donner le domaine de définition.
-2. **(2 pts)** Donner l'asymptote quand $t \to +\infty$, puis quand $t \to -1$.
-3. **(3 pts)** Calculer $x'(t)$ et $y'(t)$, puis dresser le tableau de variations sur $]1, +\infty[$.
-4. **(2 pts)** Trouver les points à tangente verticale.
+9. **(2 pts)** Déterminer l'ensemble de définition de ce paramétrage. Montrer qu'il suffit d'étudier la courbe pour $t \ge 0$, $t \ne 1$, et préciser la symétrie.
+10. **(3 pts)** Calculer $x'(t)$ et $y'(t)$. Dresser le tableau des variations de $x$ et de $y$ sur $[0, 1[$ et sur ${]1, +\infty[}$, avec les limites.
+11. **(3 pts)** Déterminer les asymptotes de la courbe. Préciser, pour chacune, la position de la courbe pour $t \ge 0$.
+12. **(3,5 pts)** Montrer que le point de paramètre $0$ est stationnaire. Avec des développements limités à l'ordre $3$, déterminer la tangente en ce point et l'allure de la courbe au voisinage de ce point.
+13. **(2 pts)** Déterminer une équation de la tangente au point de paramètre $2$.
+14. **(3 pts)** Tracer la courbe complète.
+15. **(3,5 pts)** Montrer que tout point de la courbe vérifie $x^3y^2 = (x - 1)^3$. Réciproquement, montrer que tout point $(x, y)$ qui vérifie cette équation est sur la courbe. On montrera d'abord que $x \ne 0$ et $x \notin {]0, 1[}$.
 
-<DsSolution title="Corrigé de la partie II" points="8 pts">
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-1. $t \neq 1$ et $t \neq -1$.
-2. $t \to +\infty$ : $x \to +\infty$ et $y \to 0$, asymptote horizontale $y = 0$. $t \to -1$ : $x \to -\frac{1}{2}$ et $y \to \pm\infty$, asymptote verticale $x = -\frac{1}{2}$.
-3. $x'(t) = \dfrac{2t(t-1) - t^2}{(t-1)^2} = \dfrac{t(t-2)}{(t-1)^2}$ et $y'(t) = \dfrac{(t^2-1) - 2t^2}{(t^2-1)^2} = -\dfrac{t^2+1}{(t^2-1)^2} < 0$.
+9. Il faut $t^2 \ne 1$ : $D = \mathbb{R} \setminus \{-1, 1\}$. $x(-t) = x(t)$ et $y(-t) = -y(t)$ : symétrie par rapport à l'axe $(Ox)$. On étudie $t \ge 0$, $t \ne 1$.
 
-   | $t$ | $1^+$ | | $2$ | | $+\infty$ |
-   | :---: | :---: | :---: | :---: | :---: | :---: |
-   | $x$ | $+\infty$ | décroît | $4$ | croît | $+\infty$ |
-   | $y$ | $+\infty$ | décroît | $\frac{2}{3}$ | décroît | $0$ |
+10. $x'(t) = \dfrac{2t}{(1 - t^2)^2} \ge 0$ et $y'(t) = 3t^2 \ge 0$ pour $t \ge 0$ : $x$ et $y$ sont croissantes sur chaque intervalle.
 
-4. $x'(t)$ s'annule en $0$ et $2$, et $y'(t)$ ne s'annule jamais. Les points sont $M(0) = (0, 0)$ et $M(2) = \left(4, \dfrac{2}{3}\right)$.
+    | $t$ | $0$ | vers $1^-$ | vers $1^+$ | vers $+\infty$ |
+    | :--- | :---: | :---: | :---: | :---: |
+    | $x(t)$ | $1$ | $+\infty$ | $-\infty$ | $0$ |
+    | $y(t)$ | $0$ | $1$ | $1$ | $+\infty$ |
+
+11. Quand $t$ tend vers $1$, $x$ tend vers $\pm\infty$ et $y$ vers $1$ : la droite $y = 1$ est asymptote horizontale. Pour $t < 1$, $y < 1$ : la courbe est au-dessous, du côté $x \to +\infty$ ; pour $t > 1$, $y > 1$ : elle est au-dessus, du côté $x \to -\infty$.
+
+    Quand $t$ tend vers $+\infty$, $x$ tend vers $0$ et $y$ vers $+\infty$ : la droite $x = 0$ est asymptote verticale. $x(t) < 0$ pour $t > 1$ : la courbe est à gauche de cette droite.
+
+12. $x'(0) = 0$ et $y'(0) = 0$ : le point $M(0) = (1, 0)$ est stationnaire. $x(t) = 1 + t^2 + o(t^3)$ et $y(t) = t^3$. $\vec{M(0)M(t)} = t^2\,\vec{\imath} + t^3\,\vec{\jmath} + o(t^3)$ : la tangente est dirigée par $\vec{\imath}$, c'est l'axe $(Ox)$. $x(t) - 1 \ge 0$ de part et d'autre de $t = 0$, alors que $y$ change de signe : la courbe arrive et repart du même côté, en traversant sa tangente. C'est un point de rebroussement (une pointe).
+
+13. $x(2) = -\dfrac{1}{3}$ et $y(2) = 8$. $x'(2) = \dfrac{4}{9}$ et $y'(2) = 12$ : pente $\dfrac{12}{4/9} = 27$. Tangente : $y = 27\left(x + \dfrac{1}{3}\right) + 8 = 27x + 17$.
+
+14. On trace la courbe pour $t \ge 0$, puis son symétrique par rapport à $(Ox)$ :
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/13-asymptotes-corrige.svg" alt="Courbe en trois morceaux : une branche partant du point de rebroussement (1, 0) vers la droite, entre les droites y égale moins 1 et y égale 1 ; à gauche de l'axe des ordonnées, deux branches, l'une au-dessus de y égale 1, l'autre au-dessous de y égale moins 1" caption="La courbe et ses asymptotes." />
+
+15. $\dfrac{x - 1}{x} = 1 - \dfrac{1}{x} = 1 - (1 - t^2) = t^2$, donc $\left(\dfrac{x - 1}{x}\right)^3 = t^6 = y^2$, soit $x^3y^2 = (x - 1)^3$.
+
+    Réciproquement, soit $(x, y)$ qui vérifie cette équation. Si $x = 0$, on aurait $0 = -1$ : impossible. Donc $y^2 = \left(\dfrac{x - 1}{x}\right)^3$, ce qui impose $\dfrac{x - 1}{x} \ge 0$ : $x < 0$ ou $x \ge 1$. On pose $t = \sqrt[3]{y}$ (le réel dont le cube est $y$) : $t^6 = \left(\dfrac{x - 1}{x}\right)^3$, donc $t^2 = \dfrac{x - 1}{x} = 1 - \dfrac{1}{x}$. Ainsi $t^2 \ne 1$, $x = \dfrac{1}{1 - t^2}$ et $y = t^3$ : le point est sur la courbe.
+
+</DsSolution>
+
+## Exercice 3 — Une trajectoire en spirale (20 points)
+
+Un point $M$ se déplace dans le plan. On le repère par ses coordonnées polaires $r(t) > 0$ et $\theta(t)$. On note $\vec{u}_r$ le vecteur de coordonnées $(\cos\theta, \sin\theta)$ et $\vec{u}_\theta$ le vecteur de coordonnées $(-\sin\theta, \cos\theta)$.
+
+16. **(1,5 pt)** Montrer que $\dfrac{\mathrm{d}\vec{u}_r}{\mathrm{d}t} = \theta'\,\vec{u}_\theta$ et $\dfrac{\mathrm{d}\vec{u}_\theta}{\mathrm{d}t} = -\theta'\,\vec{u}_r$.
+17. **(2,5 pts)** En dérivant $\vec{OM} = r\,\vec{u}_r$, exprimer la vitesse $\vec{v}$ et l'accélération $\vec{a}$ dans la base $(\vec{u}_r, \vec{u}_\theta)$.
+
+On suppose maintenant que $r(t) = e^{-t}$ et $\theta(t) = t$, pour $t \ge 0$.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/13-spirale.svg" alt="Spirale qui part du point M(0) = (1, 0) et s'enroule vers l'origine dans le sens direct ; en un point M(t), les vecteurs u r et u thêta, et l'angle thêta avec l'axe des abscisses" caption="Figure 1 — La trajectoire." />
+
+18. **(2,5 pts)** Calculer $\vec{v}$ et sa norme. Montrer que l'angle entre $\vec{OM}$ et $\vec{v}$ est constant et le déterminer.
+19. **(2 pts)** Calculer $\vec{a}$. Que remarque-t-on sur sa direction ?
+20. **(2,5 pts)** Déterminer les instants où la tangente à la trajectoire est verticale.
+21. **(2,5 pts)** Calculer la distance parcourue entre les instants $0$ et $T$, puis sa limite quand $T$ tend vers $+\infty$. Combien de tours le point fait-il autour de $O$ ?
+22. **(2 pts)** Soit $\vec{w}(t)$ une fonction vectorielle dérivable dont la norme est constante. Montrer que $\vec{w}\,'(t)$ est orthogonal à $\vec{w}(t)$.
+23. **(4,5 pts)** On revient à un mouvement quelconque et on suppose que l'accélération est toujours dirigée vers $O$ (c'est le cas d'un satellite, avec $O$ au centre de la Terre). Montrer que le vecteur $\vec{OM}\wedge\vec{v}$ est constant. En déduire que $r^2\theta'$ est constant. Un satellite passe de $r_1 = 7000\ \text{km}$, au point le plus proche, à $r_2 = 42\,000\ \text{km}$, au point le plus éloigné. En ces deux points, la vitesse est perpendiculaire au rayon. Par combien la vitesse est-elle divisée de l'un à l'autre ?
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+16. On dérive les coordonnées : $\dfrac{\mathrm{d}\vec{u}_r}{\mathrm{d}t} = \theta'(-\sin\theta, \cos\theta) = \theta'\,\vec{u}_\theta$ et $\dfrac{\mathrm{d}\vec{u}_\theta}{\mathrm{d}t} = \theta'(-\cos\theta, -\sin\theta) = -\theta'\,\vec{u}_r$.
+
+17. $\vec{v} = r'\,\vec{u}_r + r\theta'\,\vec{u}_\theta$. On dérive encore : $\vec{a} = r''\vec{u}_r + r'\theta'\vec{u}_\theta + (r'\theta' + r\theta'')\vec{u}_\theta - r\theta'^2\vec{u}_r = (r'' - r\theta'^2)\,\vec{u}_r + (2r'\theta' + r\theta'')\,\vec{u}_\theta$.
+
+18. $r' = -e^{-t}$ et $\theta' = 1$ : $\vec{v} = e^{-t}(-\vec{u}_r + \vec{u}_\theta)$ et $\|\vec{v}\| = \sqrt{2}\,e^{-t}$. $\cos(\vec{OM}, \vec{v}) = \dfrac{\vec{OM}\cdot\vec{v}}{\|\vec{OM}\|\|\vec{v}\|} = \dfrac{-e^{-2t}}{\sqrt{2}\,e^{-2t}} = -\dfrac{1}{\sqrt{2}}$ : l'angle vaut toujours $\dfrac{3\pi}{4}$.
+
+19. $r'' = e^{-t}$, $\theta'' = 0$ : $\vec{a} = (e^{-t} - e^{-t})\,\vec{u}_r - 2e^{-t}\,\vec{u}_\theta = -2e^{-t}\,\vec{u}_\theta$. L'accélération est toujours perpendiculaire à $\vec{OM}$.
+
+20. $x = e^{-t}\cos t$ et $x'(t) = -e^{-t}(\cos t + \sin t)$ ; $y'(t) = e^{-t}(\cos t - \sin t)$. $x' = 0 \iff \tan t = -1 \iff t = \dfrac{3\pi}{4} + k\pi$, avec $k \in \mathbb{N}$. En ces instants, $\cos t = -\sin t \ne 0$, donc $y' \ne 0$ : la tangente est verticale.
+
+21. $\displaystyle\int_0^T \sqrt{2}\,e^{-t}\,\mathrm{d}t = \sqrt{2}\left(1 - e^{-T}\right)$, qui tend vers $\sqrt{2}$. $\theta = t$ tend vers $+\infty$ : le point fait une infinité de tours, mais il ne parcourt qu'une distance finie, $\sqrt{2}$.
+
+22. $\vec{w}\cdot\vec{w} = \|\vec{w}\|^2$ est constant. On dérive : $2\,\vec{w}\cdot\vec{w}\,' = 0$. Les deux vecteurs sont orthogonaux.
+
+23. $\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\vec{OM}\wedge\vec{v}\right) = \vec{v}\wedge\vec{v} + \vec{OM}\wedge\vec{a} = \vec{0}$, car $\vec{a}$ est colinéaire à $\vec{OM}$. Ce vecteur est donc constant. Avec les expressions de la question 17 : $\vec{OM}\wedge\vec{v} = r\,\vec{u}_r\wedge(r'\,\vec{u}_r + r\theta'\,\vec{u}_\theta) = r^2\theta'\,\vec{k}$, où $\vec{k}$ est le vecteur unitaire perpendiculaire au plan. Donc $r^2\theta'$ est constant.
+
+    Quand la vitesse est perpendiculaire au rayon, $v = r|\theta'|$ et $r^2|\theta'| = r v$. Donc $r_1v_1 = r_2v_2$ : la vitesse est divisée par $\dfrac{v_1}{v_2} = \dfrac{r_2}{r_1} = 6$.
+
+</DsSolution>
+
+## Exercice 4 — Dessiner avec une courbe de Bézier (20 points)
+
+Les logiciels de dessin tracent des courbes lisses à partir de quatre points de contrôle. Pour $P_0(0, 0)$, $P_1(1, 2)$, $P_2(3, 2)$ et $P_3(4, 0)$, la courbe est décrite par le point $M(t)$, avec $t \in [0, 1]$, tel que $\vec{OM}(t) = (1 - t)^3\,\vec{OP_0} + 3t(1 - t)^2\,\vec{OP_1} + 3t^2(1 - t)\,\vec{OP_2} + t^3\,\vec{OP_3}$.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/13-bezier.svg" alt="Quatre points de contrôle P0 (0, 0), P1 (1, 2), P2 (3, 2) et P3 (4, 0), reliés dans l'ordre par une ligne brisée en pointillés" caption="Figure 2 — Les points de contrôle." />
+
+24. **(2,5 pts)** Montrer que $x(t) = 3t + 3t^2 - 2t^3$ et $y(t) = 6t(1 - t)$.
+25. **(2 pts)** Quels sont les points de la courbe pour $t = 0$ et $t = 1$ ? Montrer que les tangentes en ces points sont les droites $(P_0P_1)$ et $(P_2P_3)$.
+26. **(2,5 pts)** Montrer que $x(1 - t) = 4 - x(t)$ et $y(1 - t) = y(t)$. Quelle est la symétrie de la courbe ?
+27. **(2,5 pts)** Étudier les variations de $x$ et de $y$ sur $[0, 1]$. Quel est le point le plus haut de la courbe ?
+28. **(3 pts)** On construit les milieux $I$ de $[P_0P_1]$, $J$ de $[P_1P_2]$ et $K$ de $[P_2P_3]$, puis le milieu $U$ de $[IJ]$ et le milieu $V$ de $[JK]$. Montrer que $M\left(\frac{1}{2}\right)$ est le milieu de $[UV]$ et que $(UV)$ est la tangente en ce point. Tracer la courbe avec tous ces éléments.
+29. **(3 pts)** Calculer l'aire comprise entre la courbe et l'axe des abscisses, $\displaystyle\int_0^1 y(t)\,x'(t)\,\mathrm{d}t$.
+30. **(4,5 pts)** Écrire une fonction Python `bezier(P, n)` qui reçoit une liste `P` de quatre points, chacun étant une liste `[x, y]`, et qui renvoie deux listes : les abscisses et les ordonnées des points $M\left(\frac{k}{n}\right)$ pour $k$ allant de $0$ à $n$. Écrire les instructions qui calculent la longueur de la ligne brisée obtenue avec $n = 100$ pour les points de l'exercice. Le module `math` est importé.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+24. $x(t) = 3t(1 - t)^2 + 9t^2(1 - t) + 4t^3 = 3t - 6t^2 + 3t^3 + 9t^2 - 9t^3 + 4t^3 = 3t + 3t^2 - 2t^3$. $y(t) = 6t(1 - t)^2 + 6t^2(1 - t) = 6t(1 - t)\big((1 - t) + t\big) = 6t(1 - t)$.
+
+25. $M(0) = (0, 0) = P_0$ et $M(1) = (4, 0) = P_3$. $x'(t) = 3 + 6t - 6t^2$ et $y'(t) = 6 - 12t$. En $0$ : $(3, 6) = 3\,\vec{P_0P_1}$ : la tangente est la droite $(P_0P_1)$. En $1$ : $(3, -6) = 3\,\vec{P_2P_3}$ : c'est la droite $(P_2P_3)$.
+
+26. $x(1 - t) = 3(1 - t) + 3(1 - t)^2 - 2(1 - t)^3 = 3 - 3t + 3 - 6t + 3t^2 - 2 + 6t - 6t^2 + 2t^3 = 4 - 3t - 3t^2 + 2t^3 = 4 - x(t)$. $y(1 - t) = 6(1 - t)t = y(t)$. La courbe est symétrique par rapport à la droite verticale $x = 2$.
+
+27. Sur $[0, 1]$, $x'(t) = 3 + 6t(1 - t) > 0$ : $x$ croît de $0$ à $4$. $y'(t) = 6(1 - 2t)$ : $y$ croît sur $\left[0, \frac{1}{2}\right]$, puis décroît. Le point le plus haut est $M\left(\frac{1}{2}\right)$ : $x = \frac{3}{2} + \frac{3}{4} - \frac{1}{4} = 2$ et $y = \frac{3}{2}$.
+
+28. $I\left(\frac{1}{2}, 1\right)$, $J(2, 2)$, $K\left(\frac{7}{2}, 1\right)$ ; $U\left(\frac{5}{4}, \frac{3}{2}\right)$ et $V\left(\frac{11}{4}, \frac{3}{2}\right)$. Milieu de $[UV]$ : $\left(2, \frac{3}{2}\right) = M\left(\frac{1}{2}\right)$. La droite $(UV)$ est horizontale, comme la tangente en ce point, puisque $y'\left(\frac{1}{2}\right) = 0$ et $x'\left(\frac{1}{2}\right) \ne 0$.
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/13-bezier-corrige.svg" alt="La courbe part de P0 tangente à P0P1, monte jusqu'au point (2 ; 1,5), tangente à la droite UV, puis redescend symétriquement jusqu'à P3, tangente à P2P3 ; les milieux successifs sont marqués" caption="La courbe et la construction par milieux." />
+
+29. $y(t)x'(t) = 6t(1 - t)\big(3 + 6t(1 - t)\big) = 18(t - t^2) + 36(t^2 - 2t^3 + t^4)$. $\displaystyle\int_0^1 y\,x'\,\mathrm{d}t = 18\left(\frac{1}{2} - \frac{1}{3}\right) + 36\left(\frac{1}{3} - \frac{1}{2} + \frac{1}{5}\right) = 3 + \frac{36}{30} = \frac{21}{5} = 4{,}2$.
+
+30. On applique la formule aux deux coordonnées :
+
+    ```python
+    def bezier(P, n):
+        X = []
+        Y = []
+        for k in range(n + 1):
+            t = k / n
+            a = (1 - t)**3
+            b = 3 * t * (1 - t)**2
+            c = 3 * t**2 * (1 - t)
+            d = t**3
+            X.append(a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0])
+            Y.append(a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1])
+        return X, Y
+
+    X, Y = bezier([[0, 0], [1, 2], [3, 2], [4, 0]], 100)
+    L = 0
+    for k in range(100):
+        L = L + math.sqrt((X[k + 1] - X[k])**2 + (Y[k + 1] - Y[k])**2)
+    print(L)
+    ```
+
+    Le programme affiche environ `5.27`. C'est la longueur approchée de la courbe.
 
 </DsSolution>
