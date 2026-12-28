@@ -160,5 +160,24 @@
     "category": "Piège Classique",
     "front": "Branche parabolique ou asymptote ?",
     "back": "Si $\\frac{f(x)}{x} \\to a$ mais $f(x) - ax \\to \\pm\\infty$, il n'y a pas d'asymptote : c'est une branche parabolique de direction $y = ax$. Exemple : $x + \\ln x$."
+  },
+  {
+    "id": "fc-math-12-28",
+    "category": "Méthode",
+    "front": "Comment dériver $f(x) = x^x$ pour $x > 0$ ?",
+    "back": "On écrit $x^x = \\mathrm{e}^{x\\ln x}$, ou on dérive $\\ln f(x) = x\\ln x$. On trouve $f'(x) = x^x(\\ln x + 1)$.",
+    "tip": "$(\\ln f)' = \\frac{f'}{f}$ sert aussi pour les produits de racines et de quotients."
+  },
+  {
+    "id": "fc-math-12-29",
+    "category": "Piège Classique",
+    "front": "$\\sin a = \\sin b$ : peut-on conclure que $a = b$ ?",
+    "back": "Non, sauf si $a$ et $b$ sont tous les deux dans un intervalle où $\\sin$ est strictement monotone, comme $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$. Sinon, il faut vérifier la solution."
+  },
+  {
+    "id": "fc-math-12-30",
+    "category": "Méthode",
+    "front": "Comment calculer une limite avec $\\lfloor x\\rfloor$ ?",
+    "back": "On utilise l'encadrement $x - 1 < \\lfloor x\\rfloor \\le x$, puis le théorème des gendarmes."
   }
 ]

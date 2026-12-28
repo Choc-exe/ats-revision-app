@@ -16,6 +16,7 @@
 </CriticalFormula>
 
 ### Parité et période
+Pour la parité, le domaine doit d'abord être symétrique par rapport à $0$.
 * $f$ est **paire** si $f(-x) = f(x)$ : la courbe est symétrique par rapport à $(Oy)$.
 * $f$ est **impaire** si $f(-x) = -f(x)$ : la courbe est symétrique par rapport à $O$. Si $0$ est dans le domaine, $f(0) = 0$.
 * $f$ est **périodique de période $T$** si $f(x + T) = f(x)$ : on étudie sur un intervalle de longueur $T$.
@@ -26,6 +27,19 @@
 * **Verticale** $x = a$ si $f(x) \to \pm\infty$ en $a$.
 * **Horizontale** $y = \ell$ si $f(x) \to \ell$ en $\pm\infty$.
 * **Oblique** $y = ax + b$ si $f(x) - (ax + b) \to 0$. Au concours, le sujet donne la droite ou guide la recherche.
+
+**Trouver une asymptote oblique.** On met en facteur la plus grande puissance de $x$, puis on fait un développement limité en $\frac{1}{x}$, qui tend vers $0$ (chapitre 8). Exemple : pour $f(x) = \sqrt{x^2 + 2x}$ et $x > 0$,
+
+$$f(x) = x\sqrt{1 + \frac{2}{x}} = x\left(1 + \frac{1}{x} - \frac{1}{2x^2} + o\left(\frac{1}{x^2}\right)\right) = x + 1 - \frac{1}{2x} + o\left(\frac{1}{x}\right)$$
+
+La droite $y = x + 1$ est asymptote en $+\infty$. L'écart est équivalent à $-\frac{1}{2x} < 0$ : la courbe est **en dessous**. En $-\infty$, il faut refaire le calcul, car $\sqrt{x^2} = -x$.
+
+### Lire le tableau de variations
+* **Nombre de solutions de $f(x) = m$.** On compte combien de fois $f$ prend la valeur $m$. Sur chaque intervalle où $f$ est continue et strictement monotone, il y a une solution si $m$ est dans l'intervalle image, et aucune sinon.
+* **Démontrer une inégalité.** Pour montrer que $g(x) \le h(x)$, on étudie la différence $h - g$ et on montre que son minimum est positif ou nul. Exemple : $u(x) = \mathrm{e}^x - 1 - x$ a pour dérivée $\mathrm{e}^x - 1$, du signe de $x$. Son minimum est $u(0) = 0$, donc $\mathrm{e}^x \ge 1 + x$ pour tout réel $x$.
+
+### Dériver un produit de puissances
+Pour une fonction $f > 0$ faite de produits, de quotients, de puissances ou de racines, on dérive $\ln f$ : $(\ln f)' = \dfrac{f'}{f}$. Exemple : $f(x) = x^x = \mathrm{e}^{x\ln x}$ pour $x > 0$. Alors $\ln f(x) = x\ln x$, donc $\dfrac{f'(x)}{f(x)} = \ln x + 1$ et $f'(x) = x^x(\ln x + 1)$.
 
 ---
 
@@ -40,6 +54,15 @@ Si $f$ est **continue** et **strictement monotone** sur un intervalle $I$, alors
 
 En repère orthonormal, la courbe de $f^{-1}$ est la symétrique de celle de $f$ par rapport à la droite $y = x$.
 
+**Trouver l'expression de $f^{-1}$.** On résout $y = f(x)$, d'inconnue $x$.
+
+**Exemple.** $f(x) = \dfrac{x}{\sqrt{1 + x^2}}$ sur $\mathbb{R}$.
+1. $f'(x) = \dfrac{1}{(1 + x^2)^{\frac{3}{2}}} > 0$ : $f$ est continue et strictement croissante. Ses limites sont $-1$ et $1$, donc elle est bijective de $\mathbb{R}$ sur $]-1, 1[$.
+2. Si $y = f(x)$, alors $y^2(1 + x^2) = x^2$, donc $x^2 = \dfrac{y^2}{1 - y^2}$.
+3. $x$ et $y$ ont le même signe, donc $f^{-1}(y) = \dfrac{y}{\sqrt{1 - y^2}}$.
+
+<SchemaPlaceholder src="/images/mathematiques/courbe-reciproque.svg" alt="Courbe de f, croissante, comprise entre les droites y = -1 et y = 1. Courbe de sa réciproque, symétrique par rapport à la droite y = x, comprise entre les droites x = -1 et x = 1." caption="Figure 12.1 — La courbe de f et celle de sa réciproque sont symétriques par rapport à la droite y = x." />
+
 ---
 
 ## 3. Exponentielle, logarithme, puissances
@@ -49,6 +72,7 @@ En repère orthonormal, la courbe de $f^{-1}$ est la symétrique de celle de $f$
 | $e^x$ | $\mathbb{R}$ | $e^x$ | $e^{a+b} = e^a e^b$ |
 | $\ln x$ | $]0, +\infty[$ | $\frac{1}{x}$ | $\ln(ab) = \ln a + \ln b$ |
 | $x^\alpha = e^{\alpha\ln x}$ | $]0, +\infty[$ | $\alpha x^{\alpha-1}$ | $x^{\alpha+\beta} = x^\alpha x^\beta$ |
+| $a^x = e^{x\ln a}$, avec $a > 0$ | $\mathbb{R}$ | $a^x\ln a$ | $a^{x+y} = a^x a^y$ |
 | $\log_{10} x = \frac{\ln x}{\ln 10}$ | $]0, +\infty[$ | $\frac{1}{x\ln 10}$ | $\log_{10}(10^n) = n$ |
 
 **Croissances comparées** : pour $\alpha > 0$, $\frac{\ln x}{x^\alpha} \to 0$ et $\frac{x^\alpha}{e^x} \to 0$ en $+\infty$, et $x^\alpha\ln x \to 0$ en $0^+$.
@@ -62,9 +86,13 @@ Avec l'exponentielle, on retrouve tout de suite : $\mathrm{ch}' = \mathrm{sh}$, 
 
 ---
 
-## 4. Fonctions trigonométriques réciproques
+## 4. Fonctions trigonométriques et leurs réciproques
 
-<SchemaPlaceholder src="/images/mathematiques/fonctions-usuelles.svg" alt="Courbes de arcsin, arccos, arctan, tangente, cosinus et sinus hyperboliques" caption="Figure 12.1 — Fonctions usuelles : arcsin et arccos, arctan et th, ch et sh." />
+$\sin$ et $\cos$ sont de période $2\pi$, $\tan = \frac{\sin}{\cos}$ est de période $\pi$. La tangente n'est pas définie en $\frac{\pi}{2} + k\pi$, où sa courbe a des asymptotes verticales. Sa dérivée est $1 + \tan^2 x = \frac{1}{\cos^2 x}$ : elle est strictement croissante sur $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$.
+
+Ces trois fonctions ne sont pas bijectives sur tout leur domaine. On les limite à un intervalle où elles sont strictement monotones pour définir leurs réciproques.
+
+<SchemaPlaceholder src="/images/mathematiques/fonctions-usuelles.svg" alt="Trois graphiques : arcsin et arccos, arctan et th, ch et sh" caption="Figure 12.2 — Fonctions usuelles : arcsin et arccos, arctan et th, ch et sh." />
 
 <CriticalFormula title="À connaître absolument — Arcsin, arccos, arctan">
 | Fonction | Départ → arrivée | Dérivée |
@@ -82,15 +110,29 @@ Avec l'exponentielle, on retrouve tout de suite : $\mathrm{ch}' = \mathrm{sh}$, 
 $\sin(\arcsin x) = x$ est toujours vrai pour $x \in [-1, 1]$. En revanche, $\arcsin(\sin x) = x$ est vrai seulement si $x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. Exemple : $\arcsin\left(\sin\frac{5\pi}{6}\right) = \frac{\pi}{6}$.
 </WarningBox>
 
+### Méthode : équation ou formule avec arcsin, arccos, arctan
+1. **Situer les angles** : dans quel intervalle est chaque membre ?
+2. **Appliquer** $\sin$, $\cos$ ou $\tan$ aux deux membres et simplifier.
+3. **Conclure ou vérifier.** $\sin a = \sin b$ n'entraîne pas $a = b$. On conclut seulement si $a$ et $b$ sont dans un même intervalle où la fonction est strictement monotone. Sinon, on vérifie chaque solution trouvée.
+
+**Exemple 1.** Résoudre $\arcsin x = \arccos\frac{4}{5}$. Le membre de droite est dans $\left[0, \frac{\pi}{2}\right]$, car $\frac{4}{5} \ge 0$. On applique $\sin$ : $x = \sin\left(\arccos\frac{4}{5}\right) = \sqrt{1 - \frac{16}{25}} = \frac{3}{5}$. Les deux membres sont dans $\left[0, \frac{\pi}{2}\right]$ et ont le même sinus : ils sont égaux.
+
+**Exemple 2.** Simplifier $\theta = 2\arctan\frac{1}{3}$. Avec $a = \arctan\frac{1}{3}$ : $\tan(2a) = \dfrac{2\tan a}{1 - \tan^2 a} = \dfrac{\frac{2}{3}}{\frac{8}{9}} = \frac{3}{4}$. Comme $0 < \tan a < 1$, on a $0 < a < \frac{\pi}{4}$, donc $\theta \in \left]0, \frac{\pi}{2}\right[$ et $\theta = \arctan\frac{3}{4}$.
+
 ---
 
-## 5. Partie entière
+## 5. Valeur absolue et partie entière
+
+$\lvert x\rvert = x$ si $x \ge 0$ et $-x$ si $x \le 0$. C'est aussi $\sqrt{x^2}$. La fonction est continue sur $\mathbb{R}$, mais elle n'est pas dérivable en $0$.
 
 $\lfloor x\rfloor$ est le plus grand entier inférieur ou égal à $x$ :
 
 $$\lfloor x\rfloor \le x < \lfloor x\rfloor + 1$$
 
 Exemples : $\lfloor 3{,}7\rfloor = 3$ et $\lfloor -3{,}7\rfloor = -4$. La fonction est constante entre deux entiers et fait un saut de $1$ à chaque entier. En Python : `math.floor(x)`. Attention, `int(x)` coupe la partie décimale, donc `int(-3.7)` donne `-3`.
+
+* **Prouver que $\lfloor y\rfloor = n$ :** il suffit de montrer que $n$ est un entier et que $n \le y < n + 1$.
+* **Calculer une limite :** on utilise l'encadrement $x - 1 < \lfloor x\rfloor \le x$. Pour $x > 0$, on divise par $x$ : $1 - \frac{1}{x} < \frac{\lfloor x\rfloor}{x} \le 1$, donc $\frac{\lfloor x\rfloor}{x} \to 1$ en $+\infty$.
 
 ---
 
@@ -101,3 +143,5 @@ Soit $f(x) = \arctan\left(\dfrac{x}{1 - x}\right)$ pour $x \neq 1$.
 * **Dérivée.** Avec $u = \frac{x}{1-x}$, $u' = \frac{1}{(1-x)^2}$, donc $f'(x) = \frac{1}{(1-x)^2 + x^2} = \frac{1}{2x^2 - 2x + 1} > 0$. $f$ est strictement croissante sur $]-\infty, 1[$ et sur $]1, +\infty[$.
 * **Limites en 1.** $u \to +\infty$ à gauche, donc $f \to \frac{\pi}{2}$ ; $u \to -\infty$ à droite, donc $f \to -\frac{\pi}{2}$.
 * **Limites à l'infini.** $u \to -1$, donc $f \to -\frac{\pi}{4}$ : la droite $y = -\frac{\pi}{4}$ est asymptote des deux côtés.
+* **Tableau.** $f$ croît de $-\frac{\pi}{4}$ à $\frac{\pi}{2}$ sur $]-\infty, 1[$, puis de $-\frac{\pi}{2}$ à $-\frac{\pi}{4}$ sur $]1, +\infty[$. Elle fait un saut en $1$.
+* **Tracé.** On place l'asymptote $y = -\frac{\pi}{4}$, puis le point $(0, 0)$, où la tangente a pour pente $f'(0) = 1$. La pente est la plus forte en $x = \frac{1}{2}$, où $2x^2 - 2x + 1$ est minimal : $f'\left(\frac{1}{2}\right) = 2$.
