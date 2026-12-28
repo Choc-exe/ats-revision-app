@@ -16,7 +16,7 @@ npm run build      # vérifie et construit le site
 | --- | --- |
 | Liste et ordre des chapitres | `src/lib/curriculum.ts` |
 | Contenu d'un chapitre | `content/<matière>/<chapitre>/` |
-| Khôlles : exercices d'une matière | `content/kholles/<matière>.json` |
+| Khôlles : exercices d'une matière, et leurs schémas | `content/kholles/<matière>.json`, `public/images/kholles/` |
 | Khôlles : durées, règles du tirage, barème | `src/lib/kholles.ts`, `src/components/kholle/` |
 | Formulaires A4 | `content/formulaires/<matière>.mdx` |
 | Test d'anglais au format du concours | `content/anglais/concours.json` |

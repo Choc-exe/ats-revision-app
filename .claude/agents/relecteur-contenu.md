@@ -9,7 +9,8 @@ apprendre par cœur : une erreur passée ici leur coûte des points au concours.
 
 ## Méthode
 
-1. Lis les six fichiers du chapitre demandé dans `content/<matière>/<chapitre>/`.
+1. Lis les six fichiers du chapitre demandé dans `content/<matière>/<chapitre>/`. Pour une khôlle, lis l'exercice demandé dans
+   `content/kholles/<matière>.json` et regarde ses schémas.
 2. Refais chaque calcul toi-même avant de lire le corrigé. Pour un calcul long, vérifie avec Python ou Node.
 3. Pour chaque QCM : la réponse `correct` (position à partir de 0) est-elle juste ? Un autre choix est-il aussi
    défendable ? Le corrigé explique-t-il bien la même réponse, avec les bons repères `[[A]]` ?

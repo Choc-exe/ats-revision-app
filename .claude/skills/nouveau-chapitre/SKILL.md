@@ -55,6 +55,19 @@ en français, 2 h en anglais et en informatique. Repères : 25 à 40 questions e
 - Schémas : SVG dans `public/images/<matière>/ds/`, appelés avec `<SchemaPlaceholder>`.
 - Sujet original : ne pas recopier un sujet de concours ou de professeur.
 
+## Écrire des exercices de khôlle
+
+Ajouter au moins deux exercices d'oral du chapitre dans `content/kholles/<matière>.json`, rangés dans l'ordre des chapitres.
+Un exercice se présente au tableau en 12 minutes environ : 4 ou 5 questions, de plus en plus difficiles, sans calculatrice.
+
+- `id` : `<matière>-<deux-ou-trois-mots>`, à ne jamais changer ensuite (la note de l'élève y est attachée). `part`, obligatoire
+  sauf en physique et en informatique : `analyse` ou `algebre`, `mecanique` ou `electrique`, `article` ou `image`.
+- `questions` : `prompt`, `solution`, et `hint` si l'élève peut rester bloqué. L'indice met sur la voie, sans la réponse.
+- `asks` : deux questions que l'examinateur ajoute (cinq en anglais) : une définition, un théorème, un cas limite, un ordre de
+  grandeur. Elles s'affichent sans le corrigé : redéfinir ce qui n'apparaît que dans un corrigé.
+- Schéma de l'énoncé : `image` ; schéma d'un corrigé : `figure`, sur la question. SVG dans `public/images/kholles/`.
+- Anglais : article original d'environ 450 mots, ou dessin, affiche, graphique. Personnages et chiffres inventés : le dire.
+
 ## Ensuite
 
 1. Ajouter le chapitre dans `src/lib/curriculum.ts`, avec son semestre. Pour un thème de français, ajouter
