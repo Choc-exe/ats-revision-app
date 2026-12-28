@@ -1,122 +1,192 @@
 ---
-title: "DS n°4 — Mécanique des fluides : Hydrostatique, Venturi et Pompage réel"
-subject: "physique-chimie"
-chapter: "04-fluides-repos-ecoulement"
-duration: "1h30"
-points: 20
+title: "DS n°4 — L'eau d'un village de montagne"
+duration: "3h"
+points: 80
+program: "mécanique des fluides (hydrostatique, débits, Bernoulli, pertes de charge, pompes et turbines). Révisions : oscillateur, gaz parfait, équations différentielles, incertitudes, méthode d'Euler en Python."
 ---
 
-# DS n°4 — Fluides au Repos ou en Écoulement (Type Concours ATS)
+Un village de montagne tire son eau et une partie de son électricité d'un lac fermé par un barrage. La surface du lac est à $1200\ \text{m}$ d'altitude, la turbine à $1080\ \text{m}$. Une pompe, non représentée, remplit le réservoir du village. Les parties sont indépendantes : quand un résultat sert plus loin, l'énoncé le donne.
 
-<div className="ds-data-box">
+<SchemaPlaceholder src="/images/physique-chimie/ds/04-village.svg" alt="Un lac fermé par un barrage alimente une conduite qui descend de 120 m jusqu'à une turbine, puis rejoint la rivière ; un tube de Venturi est placé sur la partie horizontale de la conduite, à la sortie du barrage. Le réservoir du village est perché au-dessus des maisons" caption="Figure 1 — Vue d'ensemble (échelle non respectée)." />
 
-**Données :**
-- Masse volumique de l'eau : $\rho = 1{,}00 \times 10^3\,\text{kg}\cdot\text{m}^{-3}$
-- Masse volumique du mercure : $\rho_{\text{Hg}} = 13{,}6 \times 10^3\,\text{kg}\cdot\text{m}^{-3}$
-- Pesanteur : $g = 10\,\text{m}\cdot\text{s}^{-2}$
-- Pression atmosphérique : $P_0 = 1{,}013 \times 10^5\,\text{Pa}$
+**Données** : $g = 10\ \text{m}\cdot\text{s}^{-2}$ ; masse volumique de l'eau $\rho = 1{,}0 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$ ; pression atmosphérique $P_0 = 1{,}0 \times 10^5\ \text{Pa} = 1{,}0\ \text{bar}$, supposée la même partout sauf dans la partie V.
 
-</div>
+## Partie I — Le barrage (16,5 points)
 
----
+Le barrage est un bloc de béton de section rectangulaire, de largeur $b$ et de longueur $\ell = 50\ \text{m}$ (perpendiculaire à la figure). L'eau monte à la hauteur $H = 20\ \text{m}$ d'un côté ; l'autre côté est à l'air libre. L'eau ne s'infiltre pas sous le barrage.
 
-## Partie I — Hydrostatique et manométrie (6 points)
+<SchemaPlaceholder src="/images/physique-chimie/ds/04-barrage.svg" alt="Coupe du barrage : eau de hauteur H à gauche, bloc de béton de largeur b ; les flèches de pression grandissent avec la profondeur ; A est l'arête du bas, côté air ; axe z vertical vers le haut depuis le sol" caption="Figure 2 — Coupe du barrage. L'axe (Oz) est vertical vers le haut, l'origine est au fond." />
 
-Une cuve ouverte à l'air libre contient de l'eau sur une hauteur totale $H = 4{,}00\,\text{m}$. Au fond de la cuve, une vanne plane rectangulaire verticale de largeur $b = 0{,}800\,\text{m}$ et de hauteur $h = 0{,}500\,\text{m}$ s'étend entre les profondeurs $z_1 = 3{,}50\,\text{m}$ et $z_2 = 4{,}00\,\text{m}$ sous la surface libre (l'air extérieur à la pression $P_0$ s'applique sur la face externe de la vanne).
+1. **(1,5 pt)** À partir de la relation fondamentale de l'hydrostatique, établir l'expression de la pression $P(z)$ dans l'eau.
+2. **(2,5 pts)** Calculer la résultante horizontale des forces de pression sur le barrage, en tenant compte de l'air sur l'autre face.
+3. **(2,5 pts)** Calculer le moment de ces forces par rapport à l'arête $A$. À quelle hauteur faudrait-il appliquer la résultante pour obtenir le même moment ?
+4. **(2,5 pts)** Le béton a une masse volumique $\rho_b = 2{,}4 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$ ; on prend $H$ comme hauteur du bloc. Quelle largeur minimale $b$ faut-il pour que le barrage ne bascule pas autour de $A$ ? On donne $\sqrt{\frac{1}{7{,}2}} \approx 0{,}373$.
+5. **(1,5 pt)** Le sol peut exercer sur le barrage une force horizontale égale, au plus, à $0{,}70$ fois son poids. Quelle largeur minimale faut-il pour que le barrage ne glisse pas ? Quelle condition est la plus sévère ?
+6. **(1,5 pt)** La vanne de vidange est un carré de $1{,}0\ \text{m}$ de côté, au pied du barrage. Calculer la force de pression qu'elle subit, en tenant compte de l'air sur l'autre face.
+7. **(2 pts)** Un flotteur cylindrique, d'axe vertical, commande une vanne de sécurité. Sa section vaut $0{,}10\ \text{m}^2$, sa hauteur $0{,}50\ \text{m}$ et sa masse $20\ \text{kg}$. De quelle hauteur s'enfonce-t-il quand il flotte librement ? Quelle force verticale peut-il exercer sur la vanne quand il est complètement immergé ?
+8. **(2,5 pts)** On enfonce un peu le flotteur libre, puis on le lâche. On néglige les frottements. Établir l'équation différentielle vérifiée par son déplacement vertical $x(t)$ à partir de l'équilibre et calculer la période des oscillations. On donne $\sqrt{0{,}020} \approx 0{,}14$.
 
-1. **(1,5 pt)** Écrire la relation fondamentale de l'hydrostatique pour l'eau et exprimer la pression relative $P(z) - P_0$ à une profondeur $z$.
-2. **(2,5 pts)** Par intégration sur la hauteur de la vanne, calculer la norme de la résultante nette $\vec{F}$ des forces de pression exercées sur la vanne (en tenant compte de la pression atmosphérique extérieure). Comparer avec le produit $P_{\text{centre}} \cdot S_{\text{vanne}}$.
-3. **(2 pts)** On mesure ailleurs la surpression relative $P_A - P_0$ dans une conduite d'eau à l'aide d'un manomètre en U contenant du mercure. La surface libre du mercure côté air est située $\Delta h = 0{,}150\,\text{m}$ au-dessus de l'interface eau-mercure. Cette interface est à $d = 0{,}200\,\text{m}$ sous le point $A$. Calculer $P_A - P_0$.
+<DsSolution title="Corrigé de la partie I" points="16,5 pts">
 
-<DsSolution title="Corrigé — Partie I : Hydrostatique et manométrie" points="6 pts">
+1. $\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g$, avec $\rho$ constante : $P(z) = -\rho g z + \text{cte}$. À la surface, $P(H) = P_0$, donc $P(z) = P_0 + \rho g\,(H - z)$.
 
-1. **Relation de l'hydrostatique** (1,5 pt) :
-   - Pour un fluide incompressible de masse volumique $\rho$ au repos dans le champ de pesanteur uniforme (axe $z$ orienté vers le bas, $z=0$ en surface) :
-     $$\frac{\mathrm{d}P}{\mathrm{d}z} = +\rho g \implies P(z) - P_0 = \rho g z$$
+2. L'air pousse sur l'autre face avec $P_0$ : il reste la surpression $\rho g(H - z)$. Sur une bande de hauteur $\mathrm{d}z$, de surface $\ell\,\mathrm{d}z$ : $F = \displaystyle\int_0^H \rho g\,(H - z)\,\ell\,\mathrm{d}z = \frac{1}{2}\rho g\,\ell H^2 = \frac{1}{2} \times 10^4 \times 50 \times 400 = 1{,}0 \times 10^8\ \text{N}$, dirigée vers l'air libre.
 
-2. **Résultante des forces de pression sur la vanne** (2,5 pts) :
-   - Sur une bande horizontale élémentaire de surface $\mathrm{d}S = b\,\mathrm{d}z$ à la profondeur $z$, la face interne subit $P(z)\,\mathrm{d}S$ et la face externe subit $-P_0\,\mathrm{d}S$.
-   - La force nette élémentaire dirigée vers l'extérieur vaut $\mathrm{d}F = (P(z) - P_0)b\,\mathrm{d}z = \rho g b z\,\mathrm{d}z$.
-   - Intégration entre $z_1$ et $z_2$ :
-     $$F = \int_{z_1}^{z_2} \rho g b z\,\mathrm{d}z = \rho g b \frac{z_2^2 - z_1^2}{2} = \rho g (b \cdot h)\frac{z_1 + z_2}{2} = P_{\text{rel, centre}} \cdot S_{\text{vanne}}$$
-   - Numériquement : $S_{\text{vanne}} = 0{,}800 \times 0{,}500 = 0{,}400\,\text{m}^2$ et $z_{\text{centre}} = 3{,}75\,\text{m}$.
-     $$F = 10^3 \times 10 \times 3{,}75 \times 0{,}400 = 15{,}0\,\text{kN}$$
+3. La force sur la bande d'altitude $z$ a un bras de levier $z$ : $\mathcal{M} = \displaystyle\int_0^H \rho g\,(H - z)\,z\,\ell\,\mathrm{d}z = \rho g\,\ell\left(\frac{H^3}{2} - \frac{H^3}{3}\right) = \frac{\rho g\,\ell H^3}{6} \approx 6{,}7 \times 10^8\ \text{N}\cdot\text{m}$. Hauteur équivalente : $\frac{\mathcal{M}}{F} = \frac{H}{3} \approx 6{,}7\ \text{m}$.
 
-3. **Manomètre différentiel en U** (2 pts) :
-   - Soit $z_i$ l'altitude de l'interface eau-mercure (à $0{,}200\,\text{m}$ en dessous de $A$).
-   - Côté eau : $P_{\text{interface}} = P_A + \rho g d$.
-   - Côté mercure (même altitude $z_i$ dans le même fluide continu au repos) : $P_{\text{interface}} = P_0 + \rho_{\text{Hg}} g \Delta h$.
-   - Égalité : $P_A - P_0 = \rho_{\text{Hg}} g \Delta h - \rho g d$.
-   - Numériquement : $P_A - P_0 = 13600 \times 10 \times 0{,}150 - 1000 \times 10 \times 0{,}200 = 20{,}4 - 2{,}0 = 18{,}4\,\text{kPa}$.
+4. Le poids du barrage, $\rho_b\,b\,H\,\ell\,g$, a un bras de levier $\frac{b}{2}$ par rapport à $A$ et s'oppose au basculement. Il faut $\rho_b\,g\,\ell H\,\frac{b^2}{2} \ge \frac{\rho g\,\ell H^3}{6}$, donc $b \ge H\sqrt{\dfrac{\rho}{3\rho_b}} = 20 \times 0{,}373 \approx 7{,}5\ \text{m}$.
+
+5. Il faut $F \le 0{,}70\,\rho_b\,b\,H\,\ell\,g$, soit $\frac{1}{2}\rho g\,\ell H^2 \le 0{,}70\,\rho_b\,b\,H\,\ell\,g$. Donc $b \ge \dfrac{\rho H}{2 \times 0{,}70\,\rho_b} = \dfrac{1000 \times 20}{1{,}4 \times 2400} \approx 6{,}0\ \text{m}$. Le basculement est plus sévère : il impose $7{,}5\ \text{m}$.
+
+6. Même calcul que pour le barrage, avec une largeur de $1{,}0\ \text{m}$ et $z$ entre $0$ et $1{,}0\ \text{m}$ : $F = \displaystyle\int_0^1 \rho g\,(H - z)\,\mathrm{d}z = 10^4 \times \left(20 - \frac{1}{2}\right) \approx 1{,}95 \times 10^5\ \text{N}$, le poids d'environ 20 tonnes.
+
+7. À l'équilibre, le poids est égal à la poussée d'Archimède : $m g = \rho\,S\,h\,g$, donc $h = \frac{20}{1000 \times 0{,}10} = 0{,}20\ \text{m}$. Complètement immergé : poussée $1000 \times 0{,}10 \times 0{,}50 \times 10 = 500\ \text{N}$, poids $200\ \text{N}$. Il peut tirer vers le haut avec $300\ \text{N}$.
+
+8. À l'équilibre, la poussée compense le poids. Si le flotteur descend de $x$, la poussée augmente de $\rho S x g$ : $m\ddot{x} = -\rho S g\,x$, soit $\ddot{x} + \omega_0^2\,x = 0$ avec $\omega_0 = \sqrt{\dfrac{\rho S g}{m}}$. $T = 2\pi\sqrt{\dfrac{m}{\rho S g}} = 2\pi\sqrt{\dfrac{20}{1000}} = 2\pi\sqrt{0{,}020} \approx 0{,}89\ \text{s}$.
 
 </DsSolution>
 
----
+## Partie II — Mesurer le débit (16,5 points)
 
-## Partie II — Débitmètre à effet Venturi (7 points)
+On place un tube de Venturi horizontal sur la conduite, à la sortie du barrage, $10\ \text{m}$ sous la surface du lac. Les diamètres sont $D_1 = 20\ \text{cm}$ et $D_2 = 10\ \text{cm}$. Un manomètre à mercure ($\rho_m = 13{,}6 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$) relie les deux sections ; l'eau remplit les tubes au-dessus du mercure.
 
-De l'eau circule en régime stationnaire dans une conduite horizontale équipée d'un tube de Venturi dont le diamètre passe de $D_1 = 20{,}0\,\text{cm}$ à l'entrée (section $S_1$) à $D_2 = 10{,}0\,\text{cm}$ au col (section $S_2$). L'écoulement est supposé parfait et incompressible.
+<SchemaPlaceholder src="/images/physique-chimie/ds/04-venturi.svg" alt="Tube de Venturi : section large de diamètre D1, étranglement de diamètre D2 ; un manomètre en U contenant du mercure relie les deux sections ; le mercure est plus haut de delta h du côté de l'étranglement" caption="Figure 3 — Le tube de Venturi et son manomètre." />
 
-Un capteur différentiel mesure une chute de pression statique entre l'entrée et le col égale à $\Delta P = P_1 - P_2 = 7{,}50\,\text{kPa}$.
+9. **(2,5 pts)** *Question de cours.* Pour un écoulement à une dimension suivant $(Ox)$, dans un tube de section $S$ constante, établir l'équation locale de conservation de la masse à partir du bilan d'une tranche comprise entre $x$ et $x + \mathrm{d}x$.
+10. **(1,5 pt)** L'eau est incompressible. Quelle relation en déduit-on entre $v_1$ et $v_2$ ? Calculer $\frac{v_2}{v_1}$.
+11. **(2,5 pts)** Énoncer la relation de Bernoulli et ses conditions d'application. En déduire que $v_1 = \sqrt{\dfrac{2\,(P_1 - P_2)}{15\,\rho}}$.
+12. **(2,5 pts)** Avec l'hydrostatique dans le manomètre, montrer que $P_1 - P_2 = (\rho_m - \rho)\,g\,\Delta h$, où $P_1$ et $P_2$ sont les pressions sur l'axe de la conduite.
+13. **(2 pts)** On lit $\Delta h = 23{,}8\ \text{cm}$. Calculer $v_1$, puis le débit volumique en litres par seconde. On donne $12{,}6 \times 2{,}38 \approx 30{,}0$.
+14. **(1,5 pt)** L'incertitude-type sur $\Delta h$ vaut $2\ \text{mm}$ ; les autres sont négligeables. Calculer l'incertitude-type sur le débit.
+15. **(1,5 pt)** Un débitmètre électromagnétique, plus loin sur la conduite, indique $62{,}0\ \text{L}\cdot\text{s}^{-1}$ avec une incertitude-type de $0{,}5\ \text{L}\cdot\text{s}^{-1}$. Les deux mesures sont-elles compatibles ? On donne $\sqrt{0{,}34} \approx 0{,}58$.
+16. **(2,5 pts)** La pression dans la section large vaut $P_1 = 2{,}0\ \text{bar}$. L'eau se met à bouillir si sa pression descend à $2{,}3\ \text{kPa}$ : c'est la cavitation. À partir de quel débit apparaît-elle dans l'étranglement, si $P_1$ ne change pas ? On donne $\sqrt{6{,}6} \approx 2{,}57$.
 
-1. **(1,5 pt)** Écrire la conservation du débit volumique $D_v$ et relier $v_1$ à $v_2$ en fonction des diamètres $D_1$ et $D_2$.
-2. **(2,5 pts)** Appliquer le théorème de Bernoulli entre l'entrée et le col. En déduire l'expression littérale de la vitesse $v_2$ au col en fonction de $\Delta P$, $\rho$, $D_1$ et $D_2$.
-3. **(2 pts)** Calculer numériquement $v_2$, $v_1$ et le débit volumique $D_v$ (en $\text{m}^3\cdot\text{s}^{-1}$ puis en $\text{L}\cdot\text{s}^{-1}$).
-4. **(1 pt)** Expliquer pourquoi le rétrécissement de section crée une dépression au col et quel risque physique apparaît si $P_2$ descend sous la pression de vapeur saturante de l'eau.
+<DsSolution title="Corrigé de la partie II" points="16,5 pts">
 
-<DsSolution title="Corrigé — Partie II : Débitmètre de Venturi" points="7 pts">
+9. La tranche contient $\rho(x,t)\,S\,\mathrm{d}x$. Pendant $\mathrm{d}t$, il entre $(\rho v)(x,t)\,S\,\mathrm{d}t$ et il sort $(\rho v)(x + \mathrm{d}x,t)\,S\,\mathrm{d}t$. Bilan : $\frac{\partial\rho}{\partial t}\,S\,\mathrm{d}x\,\mathrm{d}t = \big((\rho v)(x,t) - (\rho v)(x + \mathrm{d}x,t)\big)\,S\,\mathrm{d}t = -\frac{\partial(\rho v)}{\partial x}\,\mathrm{d}x\,S\,\mathrm{d}t$. Donc $\dfrac{\partial\rho}{\partial t} + \dfrac{\partial(\rho v)}{\partial x} = 0$.
 
-1. **Conservation du débit** (1,5 pt) :
-   - Fluide incompressible en régime stationnaire : $D_v = S_1 v_1 = S_2 v_2$.
-   - Comme $S = \frac{\pi D^2}{4}$, $v_1 = \left(\frac{D_2}{D_1}\right)^2 v_2 = \frac{1}{4} v_2$.
+10. $\rho$ est constante : le débit volumique est le même dans toutes les sections, $S_1v_1 = S_2v_2$. $\frac{v_2}{v_1} = \left(\frac{D_1}{D_2}\right)^2 = 4$.
 
-2. **Théorème de Bernoulli et vitesse $v_2$** (2,5 pts) :
-   - Sur une ligne de courant horizontale ($z_1 = z_2$), écoulement parfait incompressible stationnaire :
-     $$P_1 + \frac{1}{2}\rho v_1^2 = P_2 + \frac{1}{2}\rho v_2^2 \implies \Delta P = P_1 - P_2 = \frac{1}{2}\rho \left(v_2^2 - v_1^2\right) = \frac{1}{2}\rho v_2^2 \left[1 - \left(\frac{D_2}{D_1}\right)^4\right]$$
-   - D'où :
-     $$v_2 = \sqrt{\frac{2\Delta P}{\rho\left(1 - \left(\frac{D_2}{D_1}\right)^4\right)}}$$
+11. $\frac{1}{2}\rho v^2 + \rho g z + P$ est constante le long d'une ligne de courant si l'écoulement est parfait (sans frottement), stationnaire, incompressible et sans machine. Sur l'axe horizontal : $\frac{1}{2}\rho v_1^2 + P_1 = \frac{1}{2}\rho v_2^2 + P_2$, donc $P_1 - P_2 = \frac{1}{2}\rho\,(16 - 1)\,v_1^2$ et $v_1 = \sqrt{\dfrac{2(P_1 - P_2)}{15\rho}}$.
 
-3. **Applications numériques** (2 pts) :
-   - $(D_2/D_1)^4 = (1/2)^4 = 1/16 = 0{,}0625$.
-   - $v_2 = \sqrt{\frac{2 \times 7{,}50 \times 10^3}{1000 \times \frac{15}{16}}} = \sqrt{15 \times \frac{16}{15}} = \sqrt{16} = 4{,}00\,\text{m}\cdot\text{s}^{-1}$.
-   - $v_1 = \frac{4{,}00}{4} = 1{,}00\,\text{m}\cdot\text{s}^{-1}$.
-   - $D_v = S_2 v_2 = \pi (0{,}0500)^2 \times 4{,}00 = 0{,}0314\,\text{m}^3\cdot\text{s}^{-1} = 31{,}4\,\text{L}\cdot\text{s}^{-1}$.
+12. On note $z_1$ et $z_2$ les niveaux du mercure à gauche et à droite, $z_2 = z_1 + \Delta h$, et $z_0$ l'axe de la conduite. Dans les tubes, l'eau est au repos : à gauche, la pression sur le mercure vaut $P_1 + \rho g(z_0 - z_1)$ ; à droite, $P_2 + \rho g(z_0 - z_2)$. Dans le mercure, la pression au niveau $z_1$ est la même des deux côtés : $P_1 + \rho g(z_0 - z_1) = P_2 + \rho g(z_0 - z_2) + \rho_m g\,\Delta h$. Donc $P_1 - P_2 = \rho g(z_1 - z_2) + \rho_m g\,\Delta h = (\rho_m - \rho)\,g\,\Delta h$.
 
-4. **Interprétation physique et cavitation** (1 pt) :
-   - Par conservation du débit, la vitesse augmente au col, donc l'énergie cinétique volumique $\frac{1}{2}\rho v^2$ augmente au détriment de la pression statique $P$ (dépression au col).
-   - Si $P_2 \le P_{\text{sat}}(T)$, l'eau entre localement en ébullition froide : c'est le phénomène de **cavitation** (formation puis implosion de bulles de vapeur pouvant endommager les parois).
+13. $P_1 - P_2 = 12{,}6 \times 10^3 \times 10 \times 0{,}238 = 3{,}0 \times 10^4\ \text{Pa}$. $v_1 = \sqrt{\frac{6{,}0 \times 10^4}{1{,}5 \times 10^4}} = 2{,}0\ \text{m}\cdot\text{s}^{-1}$. $D_v = v_1\,\pi\frac{D_1^2}{4} = 2{,}0 \times \pi \times 0{,}010 \approx 0{,}063\ \text{m}^3\cdot\text{s}^{-1} = 63\ \text{L}\cdot\text{s}^{-1}$.
+
+14. $D_v$ est proportionnel à $\sqrt{\Delta h}$ : $\frac{u(D_v)}{D_v} = \frac{1}{2}\,\frac{u(\Delta h)}{\Delta h} = \frac{1}{2} \times \frac{0{,}2}{23{,}8} \approx 0{,}42\,\%$. $u(D_v) \approx 0{,}3\ \text{L}\cdot\text{s}^{-1}$.
+
+15. $z = \dfrac{|62{,}8 - 62{,}0|}{\sqrt{0{,}3^2 + 0{,}5^2}} = \dfrac{0{,}8}{\sqrt{0{,}34}} \approx 1{,}4 \le 2$ : elles sont compatibles.
+
+16. La différence $P_1 - P_2$ est proportionnelle au carré du débit. Elle vaut $0{,}30\ \text{bar}$ pour $63\ \text{L}\cdot\text{s}^{-1}$. À la limite : $P_1 - P_2 = 2{,}0 - 0{,}023 \approx 1{,}98\ \text{bar}$, soit $6{,}6$ fois plus. Le débit est multiplié par $\sqrt{6{,}6} \approx 2{,}57$ : environ $160\ \text{L}\cdot\text{s}^{-1}$.
 
 </DsSolution>
 
----
+## Partie III — Le réservoir du village (12,5 points)
 
-## Partie III — Écoulement réel et dimensionnement d'une pompe (7 points)
+Le réservoir est un cylindre vertical de section $S = 60\ \text{m}^2$. La surface libre de l'eau y est à $40\ \text{m}$ au-dessus du sol du village.
 
-Une pompe élève de l'eau d'un bassin inférieur ouvert à l'atmosphère (niveau $z_A = 0$) vers un château d'eau ouvert à l'atmosphère (niveau $z_B = 18{,}0\,\text{m}$) avec un débit volumique nominal $D_v = 40{,}0\,\text{L}\cdot\text{s}^{-1}$. La conduite a un diamètre uniforme entre l'aspiration et le refoulement ($v_A \approx 0$ et $v_B \approx 0$ à la surface des deux bassins).
+17. **(1 pt)** Quelle est la pression dans un robinet fermé, au niveau du sol ?
+18. **(1,5 pt)** Une machine à laver a besoin d'une surpression d'au moins $1{,}0\ \text{bar}$ par rapport à l'air. Jusqu'à quelle hauteur peut-on l'installer sans pompe ? On néglige les pertes de charge.
+19. **(2,5 pts)** On ouvre un robinet au niveau du sol ; sa section de sortie vaut $1{,}0\ \text{cm}^2$. Quelle vitesse l'eau aurait-elle en sortie s'il n'y avait aucune perte de charge ? On mesure en réalité un débit de $0{,}20\ \text{L}\cdot\text{s}^{-1}$ : calculer la perte de charge entre le réservoir et le robinet. On donne $\sqrt{8} \approx 2{,}8$.
+20. **(1,5 pt)** Pour le nettoyer, on vide le réservoir par un trou de section $s = 20\ \text{cm}^2$ percé dans le fond, qui débouche à l'air libre. On note $h$ la hauteur d'eau. L'écoulement est supposé parfait et presque stationnaire. Montrer que la vitesse de sortie vaut $\sqrt{2gh}$. On néglige la vitesse de la surface libre : pourquoi ?
+21. **(3,5 pts)** Établir l'équation différentielle vérifiée par $h(t)$ et la résoudre par séparation des variables, avec $h(0) = h_0$. Calculer la durée de la vidange si $h_0 = 5{,}0\ \text{m}$.
+22. **(2,5 pts)** Une lance à incendie doit projeter $10\ \text{L}\cdot\text{s}^{-1}$ à $30\ \text{m}\cdot\text{s}^{-1}$, depuis le niveau du sol. La perte de charge dans le réseau est alors de $1{,}5\ \text{bar}$. Montrer que le réservoir ne suffit pas et calculer la puissance utile de la pompe à ajouter.
 
-Les pertes de charge totales (régulières et singulières) sur le circuit équivalent à une chute de pression $\Delta P_{\text{pertes}} = 30{,}0\,\text{kPa}$.
+<DsSolution title="Corrigé de la partie III" points="12,5 pts">
 
-1. **(2 pts)** Rappeler le théorème de Bernoulli généralisé avec machine hydraulique et pertes de charge, en précisant les unités de chaque terme.
-2. **(2,5 pts)** Calculer la hauteur manométrique totale $H_{\text{mt}}$ que doit fournir la pompe (ou l'écart de pression utile $\Delta P_{\text{pompe}}$) et la puissance hydraulique utile $\mathcal{P}_{\text{hyd}}$ communiquée au fluide.
-3. **(1,5 pt)** Sachant que le groupe motopompe a un rendement global $\eta_p = 75{,}0\,\%$, calculer la puissance électrique $\mathcal{P}_{\text{élec}}$ absorbée sur le réseau.
-4. **(1 pt)** Expliquer brièvement pourquoi l'aspiration de la pompe ne doit pas être placée trop haut au-dessus du bassin inférieur $z_A$.
+17. L'eau est au repos : $P = P_0 + \rho g \times 40 = 1{,}0 \times 10^5 + 4{,}0 \times 10^5 = 5{,}0\ \text{bar}$.
 
-<DsSolution title="Corrigé — Partie III : Pompage réel et pertes de charge" points="7 pts">
+18. Il faut $\rho g\,(40 - z) \ge 1{,}0 \times 10^5$, donc $40 - z \ge 10$ : jusqu'à $z = 30\ \text{m}$ au-dessus du sol.
 
-1. **Bernoulli généralisé** (2 pts) :
-   - En termes de pressions ($\text{Pa}$ ou $\text{J}\cdot\text{m}^{-3}$) entre les surfaces libres $A$ et $B$ ($P_A = P_B = P_0$, $v_A \approx v_B \approx 0$) :
-     $$\left(P_B + \frac{1}{2}\rho v_B^2 + \rho g z_B\right) - \left(P_A + \frac{1}{2}\rho v_A^2 + \rho g z_A\right) = \Delta P_{\text{pompe}} - \Delta P_{\text{pertes}}$$
-   - Ou en hauteur de fluide ($\text{m}$ de colonne d'eau) : $H_B - H_A = H_{\text{mt}} - \Delta H_{\text{pertes}}$.
+19. Sans perte, Bernoulli entre la surface et la sortie, toutes deux à $P_0$ : $v = \sqrt{2g \times 40} = \sqrt{800} \approx 28\ \text{m}\cdot\text{s}^{-1}$. En réalité, $v = \frac{0{,}20 \times 10^{-3}}{1{,}0 \times 10^{-4}} = 2{,}0\ \text{m}\cdot\text{s}^{-1}$. Bernoulli avec pertes : $\frac{1}{2}\rho v^2 - \rho g \times 40 = -\Delta P$, donc $\Delta P = 4{,}0 \times 10^5 - 2{,}0 \times 10^3 \approx 3{,}98 \times 10^5\ \text{Pa}$ : presque toute l'énergie est dissipée dans les tuyaux et le robinet.
 
-2. **Hauteur manométrique et puissance hydraulique** (2,5 pts) :
-   - $\Delta P_{\text{pompe}} = \rho g (z_B - z_A) + \Delta P_{\text{pertes}} = 1000 \times 10 \times 18{,}0 + 30{,}0 \times 10^3 = 180\,\text{kPa} + 30\,\text{kPa} = 210\,\text{kPa}$.
-   - Hauteur manométrique totale : $H_{\text{mt}} = \frac{\Delta P_{\text{pompe}}}{\rho g} = \frac{210 \times 10^3}{10^4} = 21{,}0\,\text{m}$.
-   - Puissance hydraulique utile : $\mathcal{P}_{\text{hyd}} = D_v \, \Delta P_{\text{pompe}} = 0{,}0400 \times 210 \times 10^3 = 8{,}40\,\text{kW}$.
+20. Bernoulli entre la surface (pression $P_0$, vitesse négligée) et la sortie (pression $P_0$) : $\rho g h = \frac{1}{2}\rho v^2$, donc $v = \sqrt{2gh}$. La conservation du débit donne la vitesse de la surface : $\frac{s}{S}\,v = \frac{20 \times 10^{-4}}{60}\,v \approx 3 \times 10^{-5}\,v$, bien négligeable.
 
-3. **Puissance électrique absorbée** (1,5 pt) :
-   - $\mathcal{P}_{\text{élec}} = \frac{\mathcal{P}_{\text{hyd}}}{\eta_p} = \frac{8{,}40}{0{,}750} = 11{,}2\,\text{kW}$.
+21. Pendant $\mathrm{d}t$, le volume du réservoir varie de $S\,\mathrm{d}h = -s\sqrt{2gh}\,\mathrm{d}t$. On sépare : $\dfrac{\mathrm{d}h}{\sqrt{h}} = -\dfrac{s}{S}\sqrt{2g}\,\mathrm{d}t$. On intègre de $0$ à $t$ : $2\sqrt{h} - 2\sqrt{h_0} = -\dfrac{s}{S}\sqrt{2g}\;t$, donc $h(t) = \left(\sqrt{h_0} - \dfrac{s}{S}\sqrt{\dfrac{g}{2}}\;t\right)^2$. Le réservoir est vide quand la parenthèse s'annule : $T = \dfrac{S}{s}\sqrt{\dfrac{2h_0}{g}} = 3{,}0 \times 10^4 \times \sqrt{1{,}0} = 3{,}0 \times 10^4\ \text{s} \approx 8{,}3\ \text{h}$.
 
-4. **Hauteur maximale d'aspiration** (1 pt) :
-   - À l'entrée de la pompe (à la hauteur $h_{\text{asp}}$ au-dessus de $z_A$), $P_{\text{entrée}} = P_0 - \rho g h_{\text{asp}} - \frac{1}{2}\rho v^2 - \Delta P_{\text{asp}}$. Si la pompe est placée trop haut (au-delà d'environ $8$ à $10\,\text{m}$), $P_{\text{entrée}}$ chute sous $P_{\text{sat}}$ et provoque une **cavitation destructrice** dans la roue de la pompe.
+22. À la sortie, il faut $\frac{1}{2}\rho v^2 = \frac{1}{2} \times 10^3 \times 900 = 4{,}5\ \text{bar}$. Le réservoir apporte $\rho g \times 40 = 4{,}0\ \text{bar}$, et les pertes en prennent $1{,}5$ : il ne reste que $2{,}5\ \text{bar}$. La pompe doit fournir $4{,}5 - 2{,}5 = 2{,}0\ \text{bar}$. $\mathcal{P}_u = D_v\,\Delta P_{\text{pompe}} = 10 \times 10^{-3} \times 2{,}0 \times 10^5 = 2{,}0\ \text{kW}$.
+
+</DsSolution>
+
+## Partie IV — Turbiner le jour, pomper la nuit (19,5 points)
+
+L'eau descend du lac à la turbine, $120\ \text{m}$ plus bas, puis part dans la rivière à la pression $P_0$, avec une vitesse négligeable. À $60\ \text{L}\cdot\text{s}^{-1}$, la perte de charge dans la conduite vaut $1{,}5\ \text{bar}$.
+
+23. **(2,5 pts)** Avec la relation de Bernoulli généralisée, entre la surface du lac et la sortie de la turbine, montrer que la puissance cédée par l'eau à la turbine vaut $\mathcal{P} = D_v\,(\rho g\,\Delta z - \Delta P)$, où $\Delta z = 120\ \text{m}$.
+24. **(1,5 pt)** La calculer pour $60\ \text{L}\cdot\text{s}^{-1}$. L'ensemble turbine et alternateur a un rendement de $0{,}85$ : quelle puissance électrique obtient-on ?
+25. **(2 pts)** La perte de charge est proportionnelle au carré du débit : $\Delta P = k\,D_v^2$. Calculer $k$. Expliquer pourquoi augmenter le débit n'augmente pas toujours la puissance.
+26. **(3 pts)** Pour une conduite de longueur $\ell_c$ et de diamètre $D$, la perte de charge vaut $\Delta P = 0{,}020 \times \dfrac{\ell_c}{D} \times \dfrac{1}{2}\rho v^2$. Ici, $D = 20\ \text{cm}$. Calculer la longueur de la conduite. À débit égal, par combien la perte de charge serait-elle divisée si on doublait le diamètre ? Quelle puissance gagnerait-on à $60\ \text{L}\cdot\text{s}^{-1}$ ?
+27. **(3,5 pts)** Pour quel débit la puissance cédée à la turbine est-elle maximale ? Montrer que la conduite dissipe alors un tiers de l'énergie disponible. Calculer ce débit et cette puissance. On donne $\sqrt{96} \approx 9{,}8$.
+28. **(2,5 pts)** La nuit, on fait remonter l'eau dans le lac par la même conduite, à $40\ \text{L}\cdot\text{s}^{-1}$, avec une pompe de rendement $0{,}75$. Calculer la puissance électrique absorbée.
+29. **(3 pts)** Pour un mètre cube d'eau remonté la nuit à $40\ \text{L}\cdot\text{s}^{-1}$, puis turbiné le jour à $60\ \text{L}\cdot\text{s}^{-1}$, calculer l'énergie électrique consommée puis restituée. En déduire le rendement du stockage. À partir de quel rapport entre le prix du kWh le jour et la nuit le stockage devient-il rentable ?
+30. **(1,5 pt)** Le niveau du lac peut varier de $1{,}0\ \text{m}$ ; sa surface vaut $2{,}0 \times 10^4\ \text{m}^2$. Quelle énergie électrique peut-il restituer, en MWh, si on turbine à $60\ \text{L}\cdot\text{s}^{-1}$ ?
+
+<DsSolution title="Corrigé de la partie IV" points="19,5 pts">
+
+23. Entre la surface du lac (A) et la sortie (B), les pressions valent $P_0$ et les vitesses sont négligeables : $\rho g(z_B - z_A) = \dfrac{\mathcal{P}_u}{D_v} - \Delta P$, où $\mathcal{P}_u < 0$ est la puissance reçue par l'eau. Donc $\mathcal{P}_u = -D_v(\rho g\,\Delta z - \Delta P)$ et l'eau cède $\mathcal{P} = -\mathcal{P}_u = D_v(\rho g\,\Delta z - \Delta P)$.
+
+24. $\mathcal{P} = 0{,}060 \times (12 \times 10^5 - 1{,}5 \times 10^5) = 0{,}060 \times 10{,}5 \times 10^5 = 63\ \text{kW}$. Puissance électrique : $0{,}85 \times 63 \approx 54\ \text{kW}$.
+
+25. $k = \dfrac{1{,}5 \times 10^5}{0{,}060^2} \approx 4{,}2 \times 10^7\ \text{Pa}\cdot\text{s}^2\cdot\text{m}^{-6}$. $\mathcal{P} = \rho g\,\Delta z\,D_v - k\,D_v^3$ : quand le débit augmente, les pertes, en $D_v^3$, finissent par l'emporter.
+
+26. $v = \dfrac{0{,}060}{\pi \times 0{,}10^2} \approx 1{,}9\ \text{m}\cdot\text{s}^{-1}$ et $\frac{1}{2}\rho v^2 \approx 1{,}8 \times 10^3\ \text{Pa}$. $\ell_c = \dfrac{\Delta P \times D}{0{,}020 \times \frac{1}{2}\rho v^2} = \dfrac{1{,}5 \times 10^5 \times 0{,}20}{0{,}020 \times 1{,}8 \times 10^3} \approx 8{,}3 \times 10^2\ \text{m}$. Si $D$ double, $v$ est divisée par 4, donc $v^2$ par 16, et $\frac{1}{D}$ par 2 : la perte est divisée par **32**. La conduite dissipait $D_v\,\Delta P = 0{,}060 \times 1{,}5 \times 10^5 = 9{,}0\ \text{kW}$ ; il n'en reste que $0{,}3$ : on gagne $8{,}7\ \text{kW}$.
+
+27. $\dfrac{\mathrm{d}\mathcal{P}}{\mathrm{d}D_v} = \rho g\,\Delta z - 3k\,D_v^2 = 0$ : $k\,D_v^2 = \dfrac{\rho g\,\Delta z}{3}$, la perte de charge vaut un tiers de $\rho g\,\Delta z$. La dérivée est positive avant cette valeur et négative après : c'est bien un maximum. $D_v = \sqrt{\dfrac{12 \times 10^5}{3 \times 4{,}17 \times 10^7}} = \sqrt{96 \times 10^{-4}} \approx 0{,}098\ \text{m}^3\cdot\text{s}^{-1} = 98\ \text{L}\cdot\text{s}^{-1}$. $\mathcal{P}_{\max} = 0{,}098 \times \frac{2}{3} \times 12 \times 10^5 \approx 78\ \text{kW}$.
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/04-puissance-corrige.svg" alt="Puissance cédée à la turbine en fonction du débit : elle augmente jusqu'à 78 kW à 98 L/s, puis diminue et s'annule vers 170 L/s" caption="Puissance cédée à la turbine en fonction du débit." />
+
+28. Il faut vaincre la hauteur et les pertes : $\Delta P = 4{,}17 \times 10^7 \times 0{,}040^2 \approx 0{,}67 \times 10^5\ \text{Pa}$. $\mathcal{P}_u = 0{,}040 \times (12 + 0{,}67) \times 10^5 \approx 51\ \text{kW}$. Puissance électrique : $\frac{51}{0{,}75} \approx 68\ \text{kW}$.
+
+29. Pour $1\ \text{m}^3$, l'énergie est numériquement égale à la pression. Consommée : $\frac{12{,}67 \times 10^5}{0{,}75} \approx 1{,}69\ \text{MJ}$. Restituée : $0{,}85 \times 10{,}5 \times 10^5 \approx 0{,}89\ \text{MJ}$. Rendement : $\frac{0{,}89}{1{,}69} \approx 53\,\%$. On achète $1\ \text{kWh}$ la nuit et on en revend $0{,}53$ le jour : c'est rentable si le prix du jour dépasse $\frac{1}{0{,}53} \approx 1{,}9$ fois celui de la nuit.
+
+30. Volume : $2{,}0 \times 10^4\ \text{m}^3$. Énergie : $2{,}0 \times 10^4 \times 0{,}89 \times 10^6 \approx 1{,}8 \times 10^{10}\ \text{J} = \frac{1{,}8 \times 10^{10}}{3{,}6 \times 10^9} \approx 5{,}0\ \text{MWh}$.
+
+</DsSolution>
+
+## Partie V — L'air, puis le feu (15 points)
+
+31. **(2,5 pts)** L'atmosphère est un gaz parfait à la température uniforme $T_0 = 290\ \text{K}$. Établir l'expression de la pression $P(z)$ en fonction de l'altitude. Montrer qu'elle vaut environ $0{,}87\ \text{bar}$ au bord du lac, à $1200\ \text{m}$, si $P(0) = 1{,}0\ \text{bar}$. On donne $R = 8{,}3\ \text{J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$, $M = 29\ \text{g}\cdot\text{mol}^{-1}$ et $\mathrm{e}^{-0{,}145} \approx 0{,}865$.
+32. **(2,5 pts)** Au bord du lac, l'air est à $282\ \text{K}$ et à $0{,}87\ \text{bar}$. Calculer sa masse volumique. Un tube de Pitot placé face au vent y mesure un écart de $1{,}2 \times 10^2\ \text{Pa}$ entre la pression au point d'arrêt et la pression de l'air libre. Calculer la vitesse du vent. On donne $\sqrt{222} \approx 14{,}9$.
+33. **(1,5 pt)** Un randonneur ferme une bouteille souple vide de $1{,}5\ \text{L}$ au bord du lac. Quel volume a-t-elle quand il arrive à la mer, où l'air est à $1{,}0\ \text{bar}$ et $293\ \text{K}$ ?
+34. **(3,5 pts)** En réalité, la température baisse de $6{,}5\ \text{K}$ par kilomètre à partir de $290\ \text{K}$ à l'altitude $0$. Compléter les trois lignes marquées `...` pour calculer la pression au bord du lac par la méthode d'Euler. Le programme affiche environ $8{,}64 \times 10^4\ \text{Pa}$ : le modèle isotherme était-il acceptable ici ?
+
+```python
+R, M, g = 8.3, 0.029, 10
+dz = 10
+z, P = 0, 1e5
+while z < 1200:
+    T = ...
+    P = ...
+    z = ...
+print(P)
+```
+
+35. **(5 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Un hélicoptère de lutte contre les incendies remplit sa cuve de $3{,}0\ \text{m}^3$ en $45\ \text{s}$, en vol stationnaire au-dessus du lac, à $1200\ \text{m}$ d'altitude. L'eau monte dans un tuyau de $25\ \text{cm}$ de diamètre jusqu'à la cuve, $4{,}0\ \text{m}$ plus haut. La pompe peut être placée en haut, à l'entrée de la cuve (elle aspire), ou en bas, dans l'eau (elle refoule). Les deux solutions sont-elles possibles ? À partir de quelle hauteur la première ne l'est-elle plus ? Quelle puissance la pompe doit-elle avoir ?
+
+<DsSolution title="Corrigé de la partie V" points="15 pts">
+
+31. $\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g$ et $\rho = \dfrac{MP}{RT_0}$ : $\dfrac{\mathrm{d}P}{P} = -\dfrac{Mg}{RT_0}\,\mathrm{d}z$, donc $P(z) = P(0)\,\mathrm{e}^{-\frac{Mgz}{RT_0}}$. $\frac{RT_0}{Mg} = \frac{8{,}3 \times 290}{0{,}29} = 8{,}3 \times 10^3\ \text{m}$ et $\frac{1200}{8300} \approx 0{,}145$ : $P \approx 0{,}865 \approx 0{,}87\ \text{bar}$.
+
+32. $\rho_a = \dfrac{MP}{RT} = \dfrac{0{,}029 \times 0{,}87 \times 10^5}{8{,}3 \times 282} \approx 1{,}08\ \text{kg}\cdot\text{m}^{-3}$. Au point d'arrêt, la vitesse est nulle. Bernoulli le long de la ligne de courant qui y arrive : $P_{\text{arrêt}} - P = \frac{1}{2}\rho_a v^2$, donc $v = \sqrt{\dfrac{2 \times 1{,}2 \times 10^2}{1{,}08}} = \sqrt{222} \approx 15\ \text{m}\cdot\text{s}^{-1}$, soit $54\ \text{km}\cdot\text{h}^{-1}$.
+
+33. La quantité d'air ne change pas et la bouteille souple se met à la pression extérieure : $\dfrac{P_1V_1}{T_1} = \dfrac{P_2V_2}{T_2}$. $V_2 = 1{,}5 \times \dfrac{0{,}87}{1{,}0} \times \dfrac{293}{282} \approx 1{,}36\ \text{L}$ : elle s'écrase un peu.
+
+34. $\mathrm{d}P = -\dfrac{Mg}{RT}\,P\,\mathrm{d}z$, avec la température au début de chaque pas :
+
+    ```python
+        T = 290 - 0.0065 * z
+        P = P - M * g / (R * T) * P * dz
+        z = z + dz
+    ```
+
+    $0{,}864$ contre $0{,}865\ \text{bar}$ : l'écart est de moins de $0{,}3\,\%$. Le modèle isotherme est excellent sur $1200\ \text{m}$, car la température n'y varie que de 3 %.
+
+35. **Débit** : $\frac{3{,}0}{45} \approx 0{,}067\ \text{m}^3\cdot\text{s}^{-1}$. **Vitesse dans le tuyau** : $S = \pi \times 0{,}125^2 \approx 0{,}049\ \text{m}^2$, donc $v \approx 1{,}4\ \text{m}\cdot\text{s}^{-1}$.
+
+    **Pompe en haut** : elle n'aspire que grâce à la pression de l'air sur le lac. Bernoulli entre la surface et l'entrée de la pompe, sans pertes : $P = 0{,}87 - 0{,}40 - 0{,}01 \approx 0{,}46\ \text{bar}$ (hauteur : $\rho g \times 4{,}0 = 0{,}40\ \text{bar}$ ; vitesse : $\frac{1}{2}\rho v^2 \approx 0{,}01\ \text{bar}$). C'est bien plus que la pression où l'eau se met à bouillir ($0{,}023\ \text{bar}$) : c'est possible.
+
+    **Limite** : la pression ne peut pas descendre sous $0{,}023\ \text{bar}$, donc $\rho g h \le 0{,}87 - 0{,}01 - 0{,}02 = 0{,}84\ \text{bar}$ : $h \approx 8\ \text{m}$ (environ $10\ \text{m}$ au niveau de la mer), et un peu moins avec les pertes. Au-delà, il faut mettre la pompe en bas : elle pousse l'eau aussi haut que sa puissance le permet.
+
+    **Puissance** : $\mathcal{P}_u = D_v\left(\rho g h + \frac{1}{2}\rho v^2\right) \approx 0{,}067 \times 0{,}41 \times 10^5 \approx 2{,}7\ \text{kW}$. Avec les pertes et un rendement de 60 à 70 %, on choisit une pompe d'environ $5\ \text{kW}$.
 
 </DsSolution>
