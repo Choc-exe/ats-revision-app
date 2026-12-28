@@ -35,6 +35,8 @@ Pour chaque liaison normalisée de centre $A$ et d'axe ou de normale privilégi�
 
 * **Graphe des liaisons et Schéma cinématique** : Le **graphe des liaisons** représente les classes d'équivalence par des sommets (cercles) et les liaisons mécaniques par des arcs étiquetés (nom, centre, axe/normale). Le **schéma cinématique** traduit géométriquement ce graphe à l'aide des symboles normalisés en perspective ou en représentation plane.
 
+**Dans un problème plan** $(O, \vec{x}, \vec{y})$, il ne reste au plus que trois mouvements : deux translations $T_x$, $T_y$ et une rotation $R_z$. Un pivot d'axe $\vec{z}$ garde $1$ degré de liberté ($R_z$), une glissière en garde $1$ (une translation). Un axe qui tourne et coulisse dans une rainure en garde $2$.
+
 ---
 
 ## 2. Vecteurs Position, Vitesse, Accélération et Dérivation vectorielle
@@ -74,6 +76,8 @@ $$\vec{V}(B \in S_2/S_1) = \vec{V}(A \in S_2/S_1) + \vec{BA} \wedge \vec{\Omega}
 * **Loi de composition des mouvements (Chasles sur les torseurs cinématiques)** : Pour trois solides $S_0, S_1, S_2$, au même point de réduction $A$ :
 $$\mathcal{V}(S_2/S_0) = \mathcal{V}(S_2/S_1) + \mathcal{V}(S_1/S_0) \iff \begin{cases} \vec{\Omega}(S_2/S_0) = \vec{\Omega}(S_2/S_1) + \vec{\Omega}(S_1/S_0) \\ \vec{V}(A \in S_2/S_0) = \vec{V}(A \in S_2/S_1) + \vec{V}(A \in S_1/S_0) \end{cases}$$
 * **Contact ponctuel et Vitesse de glissement** : Soient deux solides $S_1$ et $S_2$ en contact ponctuel en $I$ de normale au plan tangent commun $\vec{n}$. Par non-pénétration, $\vec{V}(I \in S_2/S_1) \cdot \vec{n} = 0$, de sorte que le vecteur **vitesse de glissement de $S_2$ par rapport à $S_1$ en $I$**, défini par $\vec{V}_g(I \in S_2/S_1) = \vec{V}(I \in S_2/S_1) = \vec{V}(I \in S_2/S_0) - \vec{V}(I \in S_1/S_0)$, appartient au plan tangent. Il y a **roulement sans glissement (RSG)** en $I$ si et seulement si **$\vec{V}(I \in S_2/S_1) = \vec{0}$**.
+
+**Orientation d'une roue.** Une roue qui roule sans glisser ne dérape pas de côté : la vitesse de son centre est dans le plan de la roue, et $\omega = \frac{\|\vec{V}\|}{R}$. Une roue folle, montée sur un pivot vertical, s'oriente donc toute seule suivant cette vitesse. Si on bloque son orientation, la composante de la vitesse perpendiculaire à la roue est une vitesse de **glissement**.
 
 ### Liaison équivalente
 Deux liaisons associées peuvent être remplacées par une seule, la **liaison équivalente** : elle permet exactement les mêmes mouvements entre les deux solides étudiés. On la trouve en comparant les torseurs cinématiques, écrits **au même point**.
@@ -119,9 +123,15 @@ Le programme officiel exige la maîtrise des 5 transmetteurs homocinétiques sui
 $$r = \frac{\omega_{\text{sortie}}}{\omega_{\text{entrée}}} = (-1)^k\,\frac{\prod Z_{\text{menantes}}}{\prod Z_{\text{menées}}}$$
 </CriticalFormula>
 
+**Tours par minute.** $\omega = \frac{2\pi N}{60}$, avec $N$ en $\text{tr}\cdot\text{min}^{-1}$ et $\omega$ en $\text{rad}\cdot\text{s}^{-1}$. Exemple : $600\ \text{tr}\cdot\text{min}^{-1} \approx 62{,}8\ \text{rad}\cdot\text{s}^{-1}$.
+
 ### Loi de vitesse en trapèze
 Un axe motorisé accélère pendant $t_a$, avance à vitesse constante $V$, puis freine pendant $t_a$. La distance parcourue est l'**aire sous la courbe de vitesse**. Pour une durée totale $T$ :
 
 $$d = V\,(T - t_a) \quad ; \quad a = \frac{V}{t_a}$$
 
 L'accélération et le freinage prennent ensemble la distance $V\,t_a$. Si $d < V\,t_a$, la vitesse $V$ n'est jamais atteinte : la loi devient un **triangle**, avec $d = \frac{V_{\max}\,T}{2}$.
+
+**Loi en triangle.** Avec une accélération $a$ donnée, la vitesse $V$ est atteinte si $d \ge \frac{V^2}{a}$. Sinon, on accélère sur la moitié du trajet et on freine sur l'autre : $V_{\max} = \sqrt{a\,d}$ et $T = \frac{2V_{\max}}{a}$. Exemple : $d = 2{,}0\ \text{m}$ et $a = 0{,}50\ \text{m}\cdot\text{s}^{-2}$ donnent $V_{\max} = 1{,}0\ \text{m}\cdot\text{s}^{-1}$ et $T = 4{,}0\ \text{s}$.
+
+**Distance d'arrêt.** Un freinage depuis la vitesse $v$ prend la distance $\frac{v^2}{2a}$. On ajoute $v\,t_r$ si le système met un temps $t_r$ à réagir.

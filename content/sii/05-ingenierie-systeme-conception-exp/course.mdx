@@ -24,6 +24,10 @@ Le langage **SysML** (*Systems Modeling Language*) répartit la description du s
   * **Diagramme de définition de blocs (`bdd`)** : dresse l'arborescence matérielle du système (relations de composition représentées par un losange noir plein).
   * **Diagramme de blocs internes (`ibd`)** : détaille à l'intérieur d'un bloc les **ports de flux** (matière, énergie, information) et les **connecteurs** reliant la chaîne de puissance et la chaîne d'information.
 
+**Lire un diagramme `uc`.** Le cadre est la **frontière** du système. Chaque ellipse est un **service rendu**, écrit avec un verbe. Les bonshommes sont les **acteurs** : ils sont toujours à l'extérieur. Un acteur peut être une personne, un autre système ou le milieu extérieur.
+
+**Lire un diagramme `stm`.** Dans une même région, un seul état est actif à la fois. Une transition est franchie si son état de départ est actif, si l'événement arrive **et** si la garde est vraie à cet instant. Sinon, rien ne change : l'événement est perdu. Un **état composite** regroupe plusieurs états, et une transition qui part de son bord agit quel que soit l'état intérieur. Le chapitre 6 détaille ces règles.
+
 ---
 
 ## 2. Chaîne de puissance et chaîne d'information
@@ -37,7 +41,10 @@ Elle transforme l'énergie d'entrée pour exercer l'action mécanique ou thermiq
 1. **Alimenter** : réseau électrique triphasé/monophasé, batterie d'accumulateurs, centrale hydraulique ou pneumatique.
 2. **Moduler (préactionneur)** : module l'énergie sur ordre de la commande (hacheur 4 quadrants, onduleur MLI, contacteur, distributeur pneumatique $5/2$).
 3. **Convertir (Actionneur)** : convertit la nature de l'énergie (machine à courant continu MCC, machine asynchrone MAS, machine synchrone autopilotée MSAP, vérin hydraulique).
-4. **Transmettre / Adapter** : adapte les composantes du flux de puissance mécanique $(\Omega, C) \to (V, F)$ (réducteur à engrenages, système poulie-courroie, vis-écrou à billes) jusqu'à l'**effecteur**.
+4. **Transmettre / Adapter** : adapte les composantes du flux de puissance mécanique $(\Omega, C) \to (V, F)$ (réducteur à engrenages, système poulie-courroie, vis-écrou à billes).
+5. **Agir (effecteur)** : agit sur la matière d'œuvre (pince, ventouse, roue, tapis, lame).
+
+**Énergie pneumatique ou hydraulique.** Un écart de pression $\Delta p$ sur une surface $S$ crée une force $F = \Delta p\,S$, perpendiculaire à la surface, avec $\Delta p$ en pascals et $S$ en $\text{m}^2$. C'est le principe du vérin et de la ventouse. Exemple : $0{,}50\ \text{bar}$ sur $10\ \text{cm}^2$ donnent $F = 0{,}50 \times 10^5 \times 10^{-3} = 50\ \text{N}$.
 
 <CriticalFormula title="À connaître absolument — Puissance, Rendement global et Adaptation par réducteur">
 Pour $n$ constituants en cascade de rendements respectifs $\eta_1, \eta_2, \dots, \eta_n$ en régime permanent :

@@ -29,6 +29,15 @@ Un système est **combinatoire** si ses sorties dépendent seulement de l'état 
 $$\overline{a \cdot b} = \overline{a} + \overline{b} \quad ; \quad \overline{a + b} = \overline{a} \cdot \overline{b}$$
 </CriticalFormula>
 
+**Tout faire avec des NON-ET.** Cette porte suffit pour réaliser n'importe quelle fonction :
+* NON : on relie ses deux entrées, $\overline{a \cdot a} = \overline{a}$ ;
+* ET : un NON-ET suivi d'un NON ;
+* OU : $a + b = \overline{\overline{a} \cdot \overline{b}}$.
+
+**Méthode.** On écrit la fonction comme une somme de produits, on met une **double barre** sur l'ensemble, puis on applique De Morgan à la barre du dessous. Exemple : $ab + c = \overline{\overline{ab} \cdot \overline{c}}$, soit trois portes NON-ET.
+
+**OU exclusif.** $a \oplus 0 = a$, $a \oplus 1 = \overline{a}$ et $a \oplus a = 0$. L'ordre des calculs ne compte pas. Avec plusieurs bits, le résultat vaut $1$ si le nombre de $1$ est **impair** : $1 \oplus 1 \oplus 0 \oplus 1 = 1$. Si un seul bit change, le résultat change aussi. C'est utile pour détecter une erreur de transmission.
+
 ### De la table de vérité à l'équation
 **Méthode.** Pour chaque ligne où la sortie vaut $1$, on écrit le produit des entrées (avec une barre si l'entrée vaut $0$). On additionne ces produits, puis on simplifie.
 
@@ -49,6 +58,8 @@ Un système est **séquentiel** si ses sorties dépendent aussi du **passé** : 
 $$X = \overline{a}\,(m + X)$$
 
 $X$ apparaît des deux côtés : à droite, c'est sa valeur précédente. C'est le principe de l'auto-maintien d'un contacteur.
+
+La mémoire à **marche prioritaire** vérifie $X = m + \overline{a}\,X$. Les deux mémoires ne diffèrent que si $m$ et $a$ valent $1$ ensemble : l'arrêt prioritaire donne $X = 0$, la marche prioritaire donne $X = 1$. On choisit l'arrêt prioritaire dès qu'une mise en marche peut être dangereuse.
 
 ---
 
@@ -92,6 +103,12 @@ Un **chronogramme** montre l'évolution des signaux dans le temps. On place les 
 
 * **Front montant** $\uparrow a$ : passage de $0$ à $1$. **Front descendant** $\downarrow a$ : passage de $1$ à $0$.
 * Une **temporisation** démarre à l'entrée dans l'état. Si l'état est quitté avant la fin, elle est annulée.
+
+**Détecter un front par programme.** Un automate lit ses entrées à intervalles réguliers. Il garde la valeur de la lecture précédente, notée $a'$ :
+* front montant : $a \cdot \overline{a'} = 1$ ;
+* front descendant : $\overline{a} \cdot a' = 1$.
+
+Chaque équation ne vaut $1$ que pendant **une** lecture : un bouton maintenu appuyé ne compte qu'une fois.
 
 ---
 

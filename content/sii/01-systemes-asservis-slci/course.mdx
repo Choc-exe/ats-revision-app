@@ -84,6 +84,28 @@ $$\text{FTBF}(p) = H_{\text{BF}}(p) = \frac{S(p)}{E(p)} = \frac{A(p)}{1 + A(p)\,
 Dans le cas particulier d'un **retour unitaire** ($B(p) = 1$), on obtient **$H_{\text{BF}}(p) = \frac{\text{FTBO}(p)}{1 + \text{FTBO}(p)}$**.
 </CriticalFormula>
 
+### Construire et transformer un schéma-bloc
+1. On passe chaque équation du système en Laplace (conditions initiales nulles).
+2. Chaque loi devient un **bloc** : sortie $=$ fonction de transfert $\times$ entrée. Chaque somme devient un **comparateur**.
+3. On relie les blocs en partant de l'entrée. La sortie d'un bloc est l'entrée du suivant.
+
+Des blocs en série se multiplient. Pour se ramener à un **retour unitaire**, on sort $B(p)$ de la boucle :
+
+$$\frac{A}{1 + AB} = \frac{1}{B} \cdot \frac{AB}{1 + AB}$$
+
+**Adaptateur.** Le comparateur compare la consigne convertie et la mesure du capteur. Pour que l'écart soit nul quand la sortie est égale à la consigne, l'adaptateur doit avoir le **même gain** que le capteur.
+
+**Exemple d'une chaîne mécanique.** Un réducteur de rapport $r$ donne $\omega_s = r\,\omega_m$, un tambour de rayon $R$ donne $v = R\,\omega_s$. Avec $r = \frac{1}{20}$, $\omega_m = 150\ \text{rad}\cdot\text{s}^{-1}$ et $R = 0{,}050\ \text{m}$ : $v \approx 0{,}38\ \text{m}\cdot\text{s}^{-1}$.
+
+### Une consigne et une perturbation
+Le système est linéaire : on étudie une entrée à la fois en **annulant l'autre**, puis on additionne les deux sorties. Avec une seule boucle, le dénominateur est toujours $1 + \text{FTBO}$. Le numérateur est le produit des blocs situés entre l'entrée étudiée et la sortie, avec le signe de cette entrée.
+
+**Exemple.** Une perturbation $D$ est soustraite entre le correcteur $C$ et le processus $H$, avec un retour unitaire :
+
+$$S = \frac{C\,H}{1 + C\,H}\,E - \frac{H}{1 + C\,H}\,D$$
+
+Avec $C = 10$, $H = \frac{2}{1 + p}$ et un échelon de perturbation de $0{,}5$ : la sortie baisse en régime permanent de $\frac{2 \times 0{,}5}{1 + 20} \approx 0{,}048$. Plus $C$ est grand, plus l'effet de la perturbation est faible.
+
 ---
 
 ## 4. Modèles de comportement d'ordre 1 et d'ordre 2
@@ -121,6 +143,10 @@ Pour une entrée échelon, la tangente à l'origine est toujours horizontale ($\
   caption="Figure 1.2 — Allures des réponses indicielles d'un système d'ordre 1 et d'ordre 2 selon le facteur d'amortissement."
 />
 
+**Pôle dominant.** Si $H(p) = \frac{K}{(1 + \tau_1 p)(1 + \tau_2 p)}$, les pôles sont $-\frac{1}{\tau_1}$ et $-\frac{1}{\tau_2}$. Quand $\tau_1 \ge 10\,\tau_2$, on néglige $\tau_2$ : $H(p) \approx \frac{K}{1 + \tau_1 p}$. Exemple : des pôles $-2$ et $-100$ donnent $\tau_1 = 0{,}50\ \text{s}$ et $\tau_2 = 0{,}010\ \text{s}$. On garde un premier ordre de constante de temps $0{,}50\ \text{s}$.
+
+**Abaque du temps de réponse.** Il donne le temps de réponse **réduit** $t_{r5\%}\,\omega_0$ en fonction de $\xi$. On lit la valeur, puis on la divise par $\omega_0$. Le minimum, environ $3$, est atteint vers $\xi = 0{,}7$. Exemple : pour $\xi = 1$, on lit environ $4{,}7$. Avec $\omega_0 = 10\ \text{rad}\cdot\text{s}^{-1}$, $t_{r5\%} \approx 0{,}47\ \text{s}$.
+
 ---
 
 ## 5. Évaluation des performances des systèmes asservis
@@ -140,7 +166,11 @@ $$\varepsilon_\infty = \lim_{t \to +\infty} \varepsilon(t) = \lim_{p \to 0} \big
 Pour un système à retour unitaire dont la $\text{FTBO}(p)$ a pour gain $K_{\text{BO}}$ et pour **classe $\alpha$** ($\alpha$ intégrateurs en boucle ouverte) soumis à un **échelon d'amplitude $E_0$** :
 * Si **$\alpha = 0$** (aucun intégrateur dans la FTBO) : **$\varepsilon_\infty = \frac{E_0}{1 + K_{\text{BO}}}$** (erreur statique non nulle, d'autant plus faible que $K_{\text{BO}}$ est grand).
 * Si **$\alpha \ge 1$** (au moins un intégrateur $\frac{1}{p}$ dans la chaîne directe) : **$\varepsilon_\infty = 0$** (le système est parfaitement précis pour une entrée en échelon).
+
+Pour une **rampe** de pente $a$, l'écart permanent est **infini** en classe $0$, vaut **$\frac{a}{K_{\text{BO}}}$** en classe $1$ et est **nul** en classe $2$ ou plus.
 </CriticalFormula>
+
+**Exemple.** $\text{FTBO}(p) = \frac{20}{p\,(1 + 0{,}1p)}$ : la classe est $1$ et $K_{\text{BO}} = 20$. L'écart est nul pour un échelon et vaut $\frac{4}{20} = 0{,}20$ pour une rampe de pente $4$.
 
 > **Sensibilité aux perturbations :** Pour annuler l'effet en régime permanent d'une perturbation constante (en échelon), l'intégrateur $\frac{1}{p}$ (apporté par exemple par un **correcteur Proportionnel-Intégral PI** de fonction $C(p) = K_p\left(1 + \frac{1}{T_i p}\right)$) doit être placé **en amont** du point d'injection de la perturbation dans la chaîne directe.
 
@@ -172,6 +202,8 @@ Le **diagramme de Bode** est formé de deux courbes, le gain (dB) et la phase (d
 * Ordre 2, en $\omega_0$ : la phase vaut $-90^\circ$. Il y a une résonance si $\xi < \frac{\sqrt{2}}{2} \approx 0{,}7$.
 * Pour un **produit** de fonctions, les gains en dB **s'ajoutent** et les phases aussi.
 
+**Calculer sans diagramme.** Le module d'un quotient est le quotient des modules, et sa phase est la différence des phases. Pour $\frac{K}{1 + j\tau\omega}$ avec $K > 0$ : module $\frac{K}{\sqrt{1 + (\tau\omega)^2}}$ et phase $-\arctan(\tau\omega)$. Un facteur $1 + j\tau\omega$ au numérateur ajoute $+\arctan(\tau\omega)$, un intégrateur $\frac{1}{j\omega}$ ajoute $-90^\circ$. Exemple : $\frac{4}{1 + 0{,}5p}$ à $\omega = 2\ \text{rad}\cdot\text{s}^{-1}$ a pour module $\frac{4}{\sqrt{2}} \approx 2{,}8$ et pour phase $-45^\circ$.
+
 Repères : $\times 10$ donne $+20$ dB, $\times 2$ donne environ $+6$ dB, $\div\sqrt{2}$ donne $-3$ dB.
 
 **À essayer :** le [simulateur de Bode](/simulateur-bode) trace les courbes réelles et les asymptotes pour les ordres 1 et 2.
@@ -199,6 +231,8 @@ $C(p) = K_p$ : la courbe de gain monte de $20\log K_p$, la phase ne change pas.
 1. sur la courbe de phase, on lit la pulsation $\omega_1$ où $\varphi = -180^\circ + M_\varphi$ ;
 2. on lit le gain non corrigé $G_1 = G_{\text{dB}}(\omega_1)$ ;
 3. on choisit $20\log K_p = -G_1$, soit $K_p = 10^{-G_1/20}$.
+
+Si le diagramme a été tracé avec un premier réglage $K_{p0}$, on multiplie : $K_p = K_{p0} \times 10^{-G_1/20}$.
 
 Augmenter $K_p$ améliore la rapidité et la précision, mais réduit les marges.
 

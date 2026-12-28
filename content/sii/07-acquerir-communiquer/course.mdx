@@ -25,13 +25,21 @@ Un **capteur** transforme une grandeur physique (le **mesurande**) en un signal 
 
 **Exemple.** Un capteur de pression délivre $0{,}5$ V à $0$ bar et $4{,}5$ V à $10$ bar. Sensibilité : $\frac{4{,}0}{10} = 0{,}40\ \text{V}\cdot\text{bar}^{-1}$. Loi : $u = 0{,}5 + 0{,}40\,P$.
 
+**Sortie en courant, de 4 à 20 mA.** Beaucoup de capteurs industriels délivrent un courant : la résistance d'un long câble ne le modifie pas. La plus petite mesure donne $4\ \text{mA}$, pas $0$. Un courant nul signale donc une panne ou un fil coupé.
+
+**Hystérésis.** Avec un seul seuil, une mesure bruitée fait basculer la sortie sans arrêt. On utilise deux seuils. Exemple : un chauffage démarre sous $19\ \text{°C}$ et s'arrête au-dessus de $21\ \text{°C}$. Entre les deux, il garde son état.
+
 ### Codeurs de position
 * **Codeur incrémental** de $N$ fentes : une voie donne $N$ impulsions par tour. Avec deux voies décalées d'un quart de période et tous les fronts comptés, on obtient $4N$ points par tour. La résolution est $\frac{360^\circ}{4N}$. Le décalage entre les voies donne le **sens** de rotation. Il faut une **prise d'origine** à la mise sous tension.
 * **Codeur absolu** de $n$ pistes : un mot binaire différent pour chacune des $2^n$ positions. La position est connue dès la mise sous tension.
 
+**Code de Gray.** En binaire naturel, plusieurs bits peuvent changer d'une position à la suivante. Ils ne basculent jamais exactement en même temps, et on peut lire un nombre faux. Le code de Gray, ou binaire réfléchi, ne change qu'**un seul bit** entre deux positions voisines. Sur $2$ bits : $00$, $01$, $11$, $10$. Les codeurs absolus l'utilisent souvent.
+
 ---
 
 ## 2. Filtrer le signal
+
+**Spectre d'un signal.** Un signal périodique est la somme de sa valeur moyenne et de sinusoïdes. Le **fondamental** a la fréquence $f$ du signal, les **harmoniques** ont les fréquences $2f$, $3f$, etc. Le **spectre** montre l'amplitude de chaque sinusoïde en fonction de sa fréquence : chacune y forme une raie. Exemple : une vibration qui se répète $50$ fois par seconde peut donner des raies à $50$, $100$ et $150\ \text{Hz}$.
 
 Un signal de capteur contient du bruit. Un **filtre** garde les fréquences utiles et atténue les autres.
 
@@ -45,6 +53,14 @@ Un filtre passe-bas d'**ordre $n$** a une pente de $-20n$ dB par décade. L'ordr
 
 **Exemple.** On veut $-40$ dB à $10f_c$. Un filtre d'ordre 1 donne $-20$ dB : c'est insuffisant. Un filtre d'ordre 2 donne $-40$ dB : il convient.
 
+**Gain à une fréquence donnée.** Pour un passe-bas d'ordre 1, de gain statique $1$ :
+
+$$|H| = \frac{1}{\sqrt{1 + \left(\frac{f}{f_c}\right)^2}} \quad ; \quad \tau = \frac{1}{2\pi f_c}$$
+
+Une sinusoïde d'amplitude $E$ sort avec l'amplitude $|H|\,E$. Exemple : $f_c = 100\ \text{Hz}$ et $f = 1000\ \text{Hz}$ donnent $|H| \approx 0{,}10$. Le filtre ne réagit pas tout de suite : sa constante de temps vaut $\tau \approx 1{,}6\ \text{ms}$. À l'ordre 2, toujours de gain statique $1$, avec $x = \frac{f}{f_0}$ : $|H| = \frac{1}{\sqrt{(1 - x^2)^2 + (2\xi x)^2}}$.
+
+**Filtrer par programme.** Une **moyenne glissante** remplace chaque mesure par la moyenne des $n$ dernières. Exemple avec $n = 3$ : les mesures $2$, $5$, $8$, $5$ donnent $5$, puis $6$. Plus $n$ est grand, plus le signal est lisse, mais plus il est en retard.
+
 ---
 
 ## 3. Numériser : du signal au nombre
@@ -57,8 +73,10 @@ On mesure le signal toutes les $T_e$ secondes. La **fréquence d'échantillonnag
 <CriticalFormula title="À connaître absolument — Critère de Shannon">
 Pour ne pas perdre d'information, il faut $f_e > 2\,f_{\max}$, où $f_{\max}$ est la plus grande fréquence contenue dans le signal.
 
-Sinon, une fréquence $f$ apparaît à une fausse fréquence $|f - f_e|$ : c'est le **repliement**. On place un filtre passe-bas **anti-repliement** avant l'échantillonneur.
+Sinon, une fréquence $f$ apparaît à une fausse fréquence $|f - k f_e|$, où $k$ est l'entier le plus proche de $\frac{f}{f_e}$ : c'est le **repliement**. On place un filtre passe-bas **anti-repliement** avant l'échantillonneur.
 </CriticalFormula>
+
+**Exemple.** À $f_e = 1000\ \text{Hz}$, un signal de $800\ \text{Hz}$ apparaît à $|800 - 1000| = 200\ \text{Hz}$, et un signal de $2300\ \text{Hz}$ à $|2300 - 2000| = 300\ \text{Hz}$.
 
 ### Quantification : le convertisseur analogique-numérique (CAN)
 
@@ -120,3 +138,5 @@ On fait un **ET logique** bit à bit entre l'adresse et le masque. Si les deux r
 
 Avec le masque `255.255.255.0`, les trois premiers octets doivent être identiques. Il reste $8$ bits pour les machines, soit $2^8 - 2 = 254$ adresses (on retire l'adresse du réseau et celle de diffusion).
 </CriticalFormula>
+
+**Avec un autre masque**, s'il reste $h$ bits à $0$ dans le masque, le réseau contient $2^h - 2$ machines. Exemple : `255.255.255.240`. $240$ s'écrit $11110000$ en binaire, donc $h = 4$ et il y a $14$ machines. Il faut alors faire le ET bit à bit sur le dernier octet aussi.

@@ -26,6 +26,8 @@ $$\mathcal{T}(1 \to 2) = \left\{ \begin{array}{c} \vec{R}(1 \to 2) \\ \vec{M}_A(
 
 * **Frottement visqueux** : dans un palier lubrifié ou un amortisseur, l'effort s'oppose au mouvement et est **proportionnel à la vitesse**. En translation, $\vec{F} = -\lambda\,\vec{v}$ avec $\lambda$ en $\text{N}\cdot\text{s}\cdot\text{m}^{-1}$. En rotation, $C_f = -f_v\,\omega$ avec $f_v$ en $\text{N}\cdot\text{m}\cdot\text{s}\cdot\text{rad}^{-1}$. La puissance dissipée est $f_v\,\omega^2$. Sur un arbre, l'équation du mouvement devient $J\frac{\mathrm{d}\omega}{\mathrm{d}t} + f_v\,\omega = C_m - C_r$ : un premier ordre de constante de temps $\tau = \frac{J}{f_v}$.
 
+* **Bras de levier** : dans un problème plan, le moment d'une force en un point vaut $\pm F\,d$, où $d$ est la distance entre ce point et la droite qui porte la force. Il est nul si cette droite passe par le point. Exemple : $100\ \text{N}$ à $0{,}20\ \text{m}$ donnent $20\ \text{N}\cdot\text{m}$. Sur un tambour de rayon $R$, un patin qui frotte avec un effort tangentiel $T$ crée un couple $T\,R$.
+
 ### Principe Fondamental de la Statique (PFS) et Stratégie d'isolement
 <CriticalFormula title="Principe Fondamental de la Statique (PFS) et Actions réciproques">
 * **Principe des actions réciproques** : $\mathcal{T}(1 \to 2) = -\mathcal{T}(2 \to 1)$.
@@ -33,6 +35,8 @@ $$\mathcal{T}(1 \to 2) = \left\{ \begin{array}{c} \vec{R}(1 \to 2) \\ \vec{M}_A(
 $$\mathcal{T}(\bar{\Sigma} \to \Sigma) = \{0\} \iff \begin{cases} \sum \vec{R}(\text{ext} \to \Sigma) = \vec{0} \quad (\text{Théorème de la résultante statique}) \\ \sum \vec{M}_A(\text{ext} \to \Sigma) = \vec{0} \quad (\text{Théorème du moment statique en } A) \end{cases}$$
 * **Choix judicieux de l'isolement et de l'équation** : À partir du **graphe de structure**, pour trouver une action d'actionneur sans faire apparaître les inconnues d'une liaison pivot d'axe $(A, \vec{z})$, on isole l'ensemble mobile et on écrit **uniquement l'équation de moment projetée sur l'axe $(A, \vec{z})$ de la liaison pivot** ($\sum \vec{M}_A \cdot \vec{z} = 0$).
 </CriticalFormula>
+
+**Solide soumis à deux forces.** Si un solide en équilibre ne subit que deux forces, en $A$ et en $B$, elles sont opposées, de même norme, et portées par la droite $(AB)$. C'est le cas d'une bielle ou d'un vérin articulé à ses deux bouts, si on néglige son poids et les frottements. Repère ces solides en premier : tu connais alors la **direction** de l'effort avant tout calcul.
 
 ---
 
@@ -74,6 +78,18 @@ $$E_c(\Sigma/\mathcal{R}_0) = \sum_i \frac{1}{2}J_i\omega_i^2 + \sum_k \frac{1}{
 $$\frac{\mathrm{d}E_c(\Sigma/\mathcal{R}_0)}{\mathrm{d}t} = \mathcal{P}_{\text{ext}}(\bar{\Sigma} \to \Sigma/\mathcal{R}_0) + \mathcal{P}_{\text{int}}(\Sigma) \iff J_{\text{eq}}\,\omega_m\,\frac{\mathrm{d}\omega_m}{\mathrm{d}t} = \mathcal{P}_{\text{ext}} + \mathcal{P}_{\text{int}}$$
 </CriticalFormula>
 
+**Travail entre deux instants.** Le théorème s'écrit aussi $\Delta E_c = \sum W$. Pour un effort constant, $W = F\,d$ ; pour un couple constant, $W = C\,\theta$, avec $\theta$ en radians. Le travail est négatif si l'action freine. Exemple : une charge a une énergie cinétique de $100\ \text{J}$ et un frein exerce $5{,}0\ \text{N}\cdot\text{m}$. L'arrêt demande $\theta = \frac{100}{5{,}0} = 20\ \text{rad}$, soit environ $3{,}2$ tours.
+
+**Rendement et couple ramené.** Le rendement vaut $\eta = \frac{P_{\text{sortie}}}{P_{\text{entrée}}}$, **dans le sens où passe l'énergie**. Avec un réducteur de rapport $r = \frac{\omega_s}{\omega_m}$ et un couple $C_s$ côté charge :
+
+| Situation | Couple côté moteur |
+| :--- | :--- |
+| Sans pertes | $C_m = r\,C_s$ |
+| Le moteur entraîne la charge | $C_m = \frac{r\,C_s}{\eta}$ : il doit fournir plus |
+| La charge entraîne le moteur (descente, freinage) | $C_m = \eta\,r\,C_s$ : il reçoit moins |
+
+Exemple : $r = \frac{1}{10}$, $C_s = 50\ \text{N}\cdot\text{m}$ et $\eta = 0{,}80$. Le moteur fournit $6{,}25\ \text{N}\cdot\text{m}$ quand il entraîne, et retient $4{,}0\ \text{N}\cdot\text{m}$ quand la charge l'entraîne.
+
 ---
 
 ## 4. Résistance des Matériaux (RDM) : Modèle poutre
@@ -95,7 +111,7 @@ En ATS, le programme se limite aux deux sollicitations simples non combinées su
 2. **Flexion plane simple** dans le plan $(Oxy)$ (seuls l'effort tranchant $T_y(x)$ et le moment fléchissant $M_{fz}(x)$ sont non nuls, avec $\frac{\mathrm{d}M_{fz}}{\mathrm{d}x} = -T_y(x)$ et $I_{Gz}$ le moment quadratique de la section droite autour de $(Gz)$ en $\text{m}^4$ ou $\text{mm}^4$) :
    * **Contrainte normale de flexion** à la distance $y$ de la fibre neutre : **$\sigma(x, y) = -\frac{M_{fz}(x)}{I_{Gz}}\,y$** (maximale sur les fibres extrêmes en $|y| = y_{\max} = v$).
    * **Équation de la déformée (flèche $y(x)$)** : **$E\,I_{Gz}\,y''(x) = M_{fz}(x)$** (que l'on intègre deux fois en utilisant les conditions aux limites : $y = 0$ sur un appui simple ; $y = 0$ et $y' = 0$ sur un encastrement).
-* **Condition de résistance mécanique** (avec $R_e$ la limite d'élasticité du matériau et $s \ge 1$ le coefficient de sécurité) : **$\sigma_{\max} \le R_{pe} = \frac{R_e}{s}$**.
+* **Condition de résistance mécanique** (avec $R_e$ la limite d'élasticité du matériau et $s \ge 1$ le coefficient de sécurité) : **$\sigma_{\max} \le R_{pe} = \frac{R_e}{s}$**. Pour un câble, on compare souvent à la résistance à la **rupture** $R_r$ : le coefficient de sécurité est alors $s = \frac{R_r}{\sigma}$. Lis bien la définition du sujet.
 </CriticalFormula>
 
 <SchemaPlaceholder src="/images/sii/poutre-flexion.svg" alt="Poutre sur deux appuis chargée au milieu, effort tranchant et moment fléchissant" caption="Figure 3.2 — Poutre sur deux appuis, charge F au milieu : effort tranchant et moment fléchissant." />

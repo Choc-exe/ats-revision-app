@@ -27,6 +27,7 @@ L'acquisition, la numérisation et les réseaux sont dans le chapitre [Capteurs,
 
 * **Batterie** : beaucoup d'énergie par kilogramme, puissance limitée. Capacité $Q$ en Ah : une batterie de $50$ Ah fournit $10$ A pendant $5$ h.
 * **Supercondensateur** : peu d'énergie, mais une grande puissance. Il convient aux démarrages et à la récupération au freinage.
+* **Assembler des éléments** : en **série**, les tensions s'ajoutent ; en **parallèle**, les capacités (Ah) s'ajoutent. Exemple : $2$ branches de $5$ éléments de $3{,}2\ \text{V}$ et $3{,}0\ \text{Ah}$ donnent $16\ \text{V}$ et $6{,}0\ \text{Ah}$, soit $96\ \text{Wh}$. On a $1\ \text{Wh} = 3600\ \text{J}$.
 * L'**énergie massique** (Wh/kg) dit combien de temps ça dure, la **puissance massique** (W/kg) dit à quelle vitesse on peut l'utiliser.
 
 ---
@@ -45,8 +46,10 @@ Un modulateur d'énergie (préactionneur) adapte l'énergie électrique entre un
 </CriticalFormula>
 
 ### Les 4 convertisseurs statiques au programme ATS
-1. **Hacheur série (Continu $\to$ Continu, 1 ou 2 quadrants)** : Sur une période de découpage $T$, l'interrupteur commandé $K$ est fermé sur $[0, \alpha T]$ ($u_s = U_e$) et la diode de roue libre conduit sur $[\alpha T, T]$ ($u_s = 0$), où $\alpha \in [0, 1]$ est le **rapport cyclique**. La valeur moyenne de la tension de sortie vaut :
+1. **Hacheur série (Continu $\to$ Continu, 1 quadrant)** : Sur une période de découpage $T$, l'interrupteur commandé $K$ est fermé sur $[0, \alpha T]$ ($u_s = U_e$) et la diode de roue libre conduit sur $[\alpha T, T]$ ($u_s = 0$), où $\alpha \in [0, 1]$ est le **rapport cyclique**. La valeur moyenne de la tension de sortie vaut :
 $$\langle u_s \rangle = \frac{1}{T}\int_0^{\alpha T} U_e\,\mathrm{d}t = \alpha\,U_e$$
+
+Ni $u_s$ ni $i_s$ ne peuvent changer de signe : la charge ne peut pas renvoyer d'énergie. Pour récupérer l'énergie du freinage, il faut un **hacheur réversible en courant** (2 quadrants), où chaque interrupteur est formé d'un transistor et d'une diode.
 
 <SchemaPlaceholder src="/images/sii/hacheur-serie-chronogrammes.svg" alt="Chronogrammes de la tension, du courant et des courants dans le transistor et la diode d'un hacheur série" caption="Figure 4.1 — Hacheur série en conduction continue." />
 
@@ -63,6 +66,8 @@ $$\langle u_s \rangle = (2\alpha - 1)\,U_e \quad (\text{s'annule pour } \alpha =
 3. **Pont redresseur monophasé non commandé PD2 (Alternatif $\to$ Continu)** : Constitué de 4 diodes alimentées par $v_e(t) = V_{\max}\sin(\omega t)$ et débitant dans une source de courant constant $I_c$. La tension redressée vaut $u_s(t) = |v_e(t)|$, de période $\frac{T}{2}$ et de **valeur moyenne** **$\langle u_s \rangle = \frac{2}{\pi}\,V_{\max} = \frac{2\sqrt{2}}{\pi}\,V_{\text{eff}}$**.
 
 <SchemaPlaceholder src="/images/sii/redressement.svg" alt="Tensions redressées par un pont monophasé et par un pont triphasé" caption="Figure 4.2 — Le pont triphasé donne une tension bien plus lisse que le pont monophasé." />
+
+**Quelles diodes conduisent ?** Une diode ne laisse passer le courant que dans un sens. Quand un pont alimente une charge à courant continu, la diode du haut qui conduit est celle qui est reliée au potentiel **le plus haut**. En bas, c'est celle qui est reliée au potentiel **le plus bas**. On en déduit $u_s(t)$ intervalle par intervalle, puis sa valeur moyenne $\frac{1}{T}\int_0^T u_s(t)\,\mathrm{d}t$.
 
 4. **Onduleur de tension (Continu $\to$ Alternatif) et commande MLI** : La commande par **Modulation de Largeur d'Impulsion (MLI)** découpe la tension de sortie à une fréquence porteuse élevée afin de repousser les harmoniques de tension vers les hautes fréquences, qui sont ensuite naturellement filtrés par l'inductance de la machine électrique (le courant absorbé devient quasi sinusoïdal).
 
@@ -83,6 +88,7 @@ $$J\frac{\mathrm{d}\omega(t)}{\mathrm{d}t} = C_{\text{em}}(t) - C_r(t) \quad \te
 * **Bilan de puissance et Rendement en moteur** : Puissance absorbée $P_{\text{abs}} = U\,I$, pertes par effet Joule $P_J = R\,I^2$, puissance électromécanique $P_{\text{em}} = E\,I = C_{\text{em}}\,\Omega$, puissance mécanique utile $P_u = C_u\,\Omega = P_{\text{em}} - P_{\text{méca}}$, et rendement **$\eta = \frac{P_u}{P_{\text{abs}}} = \frac{C_u\,\Omega}{U\,I}$**.
 </CriticalFormula>
 
+* **Rendement au freinage** : l'énergie va de la charge vers la source. La puissance reçue par l'arbre du moteur vaut $\eta\,P_{\text{charge}}$ : on **multiplie** par le rendement de la transmission, on ne divise pas.
 * **Caractéristique mécanique et Point de fonctionnement** : En éliminant $I = \frac{U - K_\Phi \Omega}{R}$, la caractéristique mécanique en régime permanent est une droite affine **$C_{\text{em}}(\Omega) = \frac{K_\Phi}{R}U - \frac{K_\Phi^2}{R}\Omega$**. Le **point de fonctionnement** $(\Omega_0, C_0)$ de l'association actionneur-charge s'obtient à l'intersection $C_u(\Omega_0) = C_{\text{charge}}(\Omega_0)$.
 * **Stabilité du point de fonctionnement** : si la vitesse augmente un peu, il faut que le couple résistant devienne plus grand que le couple moteur, pour ramener la vitesse. Le point est **stable** si, en ce point :
 $$\frac{\mathrm{d}C_{\text{charge}}}{\mathrm{d}\Omega} > \frac{\mathrm{d}C_{\text{moteur}}}{\mathrm{d}\Omega}$$
@@ -105,6 +111,10 @@ Pour un système triphasé équilibré de tension simple efficace $V$ (entre pha
 $$P = 3\,V\,I\cos\varphi = \sqrt{3}\,U\,I\cos\varphi \quad ; \quad Q = \sqrt{3}\,U\,I\sin\varphi \quad ; \quad S = \sqrt{3}\,U\,I = \sqrt{P^2 + Q^2}$$
 et le facteur de puissance vaut toujours **$k = \frac{P}{S} = \cos\varphi$** (en régime sinusoïdal).
 </CriticalFormula>
+
+**Installation avec plusieurs récepteurs.** Les puissances actives $P$ s'additionnent, les puissances réactives $Q$ aussi, avec leur signe. Les puissances apparentes $S$ ne s'additionnent **pas** : on calcule $S = \sqrt{P^2 + Q^2}$ à la fin.
+
+**Compenser la puissance réactive.** Des condensateurs en parallèle diminuent $Q$ sans changer $P$ : le courant en ligne baisse, donc les pertes $3\,r\,I^2$ aussi. Exemple : une installation demande $3{,}0\ \text{kW}$ et $4{,}0\ \text{kvar}$, soit $S = 5{,}0\ \text{kVA}$. Après compensation totale, $S = 3{,}0\ \text{kVA}$ : le courant est multiplié par $0{,}60$ et les pertes par $0{,}36$.
 
 ### Machines Synchrone (MS) et Asynchrone (MAS) et Commande
 *(Les modèles électriques des machines alternatives sont fournis aux concours)* :
