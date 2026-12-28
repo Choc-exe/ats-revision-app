@@ -1,60 +1,180 @@
 ---
-title: "Devoir — Nombres complexes"
-duration: "1h"
-points: 20
+title: "DS n°1 — Nombres complexes"
+duration: "3h"
+points: 80
+program: "nombres complexes, racines n-ièmes, trigonométrie, lecture géométrique. Révisions : sommes, raisonnements, suites géométriques, Python."
 ---
 
-## Partie I — Équation et géométrie (8 points)
+Le devoir comporte quatre exercices indépendants. Le plan est rapporté à un repère orthonormal direct $(O, \vec{u}, \vec{v})$. On note $j = e^{\frac{2i\pi}{3}}$.
 
-On considère l'équation $(E) : z^2 - (3 + 4i)z - 1 + 5i = 0$.
+## Exercice 1 — Des équations et des points (20 points)
 
-1. **(2 pts)** Calculer le discriminant $\Delta$ et trouver une racine carrée de $\Delta$.
-2. **(2 pts)** Résoudre $(E)$ dans $\mathbb{C}$.
-3. **(2 pts)** On note $A$ et $B$ les images des solutions, $A$ étant celle de plus petite partie réelle, et $O$ l'origine. Calculer $\dfrac{z_B}{z_A}$.
-4. **(2 pts)** Le triangle $OAB$ est-il rectangle ? Calculer son aire.
+1. **(2 pts)** Écrire $\dfrac{2 + i}{3 - i}$ sous forme algébrique, puis sous forme exponentielle.
+2. **(1,5 pt)** Calculer $\left(\dfrac{1 + i\sqrt{3}}{2}\right)^{2026}$ sous forme algébrique.
+3. **(2 pts)** Déterminer les racines carrées de $3 - 4i$ sous forme algébrique.
+4. **(2,5 pts)** Résoudre dans $\mathbb{C}$ l'équation $z^2 - (4 + i)z + 3 + 3i = 0$.
+5. **(2,5 pts)** On place les points $A$, $B$ et $C$ d'affixes $a = 3$, $b = 1 + i$ et $c = 2 + 3i$. Calculer $\dfrac{c - b}{a - b}$ et en déduire la nature du triangle $ABC$.
+6. **(1 pt)** Déterminer l'affixe du point $D$ tel que $ABCD$ soit un carré.
+7. **(2,5 pts)** Résoudre dans $\mathbb{C}$ l'équation $z^4 = -4$. Donner les solutions sous forme algébrique.
+8. **(2 pts)** En déduire une factorisation de $x^4 + 4$ en un produit de deux trinômes à coefficients réels.
+9. **(2,5 pts)** Résoudre dans $\mathbb{C}$ l'équation $z^2 = \bar{z}$. On pourra commencer par chercher le module de $z$.
+10. **(1,5 pt)** Déterminer l'ensemble des points $M$ d'affixe $z$ tels que $|z - 3| = |z - 1 - i|$, en donnant une équation cartésienne.
 
-<DsSolution title="Corrigé de la partie I" points="8 pts">
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-1. $\Delta = (3+4i)^2 - 4(-1+5i) = 9 + 24i - 16 + 4 - 20i = -3 + 4i$. On cherche $\delta = x + iy$ avec $x^2 - y^2 = -3$, $x^2 + y^2 = 5$ et $2xy = 4$. Donc $x^2 = 1$, $y^2 = 4$, $xy > 0$ : $\delta = 1 + 2i$.
+1. $\dfrac{2 + i}{3 - i} = \dfrac{(2 + i)(3 + i)}{10} = \dfrac{5 + 5i}{10} = \dfrac{1 + i}{2}$. Module : $\dfrac{\sqrt{2}}{2}$, argument $\dfrac{\pi}{4}$ : $\dfrac{\sqrt{2}}{2}\,e^{i\frac{\pi}{4}}$.
 
-2. $z = \frac{3 + 4i \pm (1+2i)}{2}$ : $z_A = 1 + i$ et $z_B = 2 + 3i$. Contrôle : la somme vaut $3 + 4i$ et le produit $(1+i)(2+3i) = -1 + 5i$.
+2. $\dfrac{1 + i\sqrt{3}}{2} = e^{i\frac{\pi}{3}}$, dont la puissance $6$ vaut $1$. $2026 = 6 \times 337 + 4$ : le résultat est $e^{i\frac{4\pi}{3}} = -\dfrac{1}{2} - i\,\dfrac{\sqrt{3}}{2}$.
 
-3. $\frac{z_B}{z_A} = \frac{(2+3i)(1-i)}{2} = \frac{5 + i}{2}$.
+3. On cherche $\delta = x + iy$ avec $\delta^2 = 3 - 4i$ : $x^2 - y^2 = 3$, $x^2 + y^2 = |3 - 4i| = 5$ et $2xy = -4$. $x^2 = 4$ et $y^2 = 1$, avec $x$ et $y$ de signes contraires : $\delta = \pm(2 - i)$.
 
-4. En $O$, il faudrait que $\frac{z_B}{z_A}$ soit imaginaire pur : ce n'est pas le cas. En $A$ : $\vec{AO}(-1, -1)$ et $\vec{AB}(1, 2)$, produit scalaire $-3 \neq 0$. En $B$ : $\vec{BO}(-2, -3)$ et $\vec{BA}(-1, -2)$, produit scalaire $8 \neq 0$. Le triangle n'est pas rectangle.
-   Aire : $\frac{1}{2}|1 \times 3 - 1 \times 2| = \frac{1}{2}$.
+4. $\Delta = (4 + i)^2 - 4(3 + 3i) = 15 + 8i - 12 - 12i = 3 - 4i = (2 - i)^2$. Solutions : $\dfrac{4 + i + 2 - i}{2} = 3$ et $\dfrac{4 + i - 2 + i}{2} = 1 + i$. Vérification : la somme vaut $4 + i$ et le produit $3 + 3i$.
+
+5. $\dfrac{c - b}{a - b} = \dfrac{1 + 2i}{2 - i} = \dfrac{(1 + 2i)(2 + i)}{5} = \dfrac{5i}{5} = i$. Son module vaut $1$ : $BC = BA$. Son argument vaut $\frac{\pi}{2}$ : l'angle $(\vec{BA}, \vec{BC})$ est droit. Le triangle $ABC$ est rectangle isocèle en $B$.
+
+6. $ABCD$ est un parallélogramme si $\vec{AD} = \vec{BC}$ : $d = a + c - b = 3 + 2 + 3i - 1 - i = 4 + 2i$. Avec un angle droit en $B$ et $BA = BC$, c'est un carré.
+
+7. $-4 = 4e^{i\pi}$. Les solutions sont $z_k = \sqrt{2}\,e^{i\left(\frac{\pi}{4} + \frac{k\pi}{2}\right)}$ pour $k \in \{0, 1, 2, 3\}$, soit $1 + i$, $-1 + i$, $-1 - i$ et $1 - i$.
+
+8. On regroupe les racines conjuguées : $\big(x - 1 - i\big)\big(x - 1 + i\big) = (x - 1)^2 + 1 = x^2 - 2x + 2$ et, de même, $x^2 + 2x + 2$. Donc $x^4 + 4 = (x^2 - 2x + 2)(x^2 + 2x + 2)$.
+
+9. On prend les modules : $|z|^2 = |z|$, donc $|z| = 0$ ou $|z| = 1$. $z = 0$ est solution. Si $|z| = 1$, alors $\bar{z} = \dfrac{1}{z}$ et l'équation devient $z^3 = 1$ : $z \in \{1, j, j^2\}$. Réciproquement, ces trois nombres conviennent. Solutions : $0$, $1$, $j$ et $j^2$.
+
+10. C'est l'ensemble des points à égale distance de $A$ et de $B$ : la médiatrice de $[AB]$. Avec $z = x + iy$ : $(x - 3)^2 + y^2 = (x - 1)^2 + (y - 1)^2$, soit $4x - 2y - 7 = 0$.
 
 </DsSolution>
 
-## Partie II — Racines de l'unité (7 points)
+## Exercice 2 — Le pentagone régulier (20 points)
 
-Soit $\omega = e^{2i\pi/5}$, $\alpha = \omega + \omega^4$ et $\beta = \omega^2 + \omega^3$.
+On pose $\omega = e^{\frac{2i\pi}{5}}$ et on note $A_k$ le point d'affixe $\omega^k$, pour $k$ allant de $0$ à $4$. Le but est de trouver la valeur exacte de $\cos\frac{2\pi}{5}$ et la longueur du côté du pentagone $A_0A_1A_2A_3A_4$.
 
-1. **(2 pts)** Montrer que $\alpha + \beta = -1$ et que $\alpha\beta = -1$.
-2. **(2 pts)** En déduire une équation du second degré de solutions $\alpha$ et $\beta$, puis la résoudre.
-3. **(3 pts)** Exprimer $\alpha$ avec un cosinus et en déduire la valeur exacte de $\cos\left(\frac{2\pi}{5}\right)$.
+<SchemaPlaceholder src="/images/mathematiques/ds/01-pentagone.svg" alt="Cercle de centre O et de rayon 1 ; pentagone régulier inscrit, de sommets A0 à A4 dans le sens direct, avec A0 sur l'axe des réels" caption="Figure 1 — Le pentagone régulier inscrit dans le cercle de rayon 1." />
 
-<DsSolution title="Corrigé de la partie II" points="7 pts">
+11. **(2 pts)** Résoudre l'équation $z^5 = 1$. Vérifier que ses solutions sont les affixes des points $A_k$.
+12. **(1,5 pt)** Montrer que $1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0$.
+13. **(2 pts)** On pose $\alpha = \omega + \omega^4$ et $\beta = \omega^2 + \omega^3$. Montrer que $\alpha = 2\cos\frac{2\pi}{5}$ et $\beta = 2\cos\frac{4\pi}{5}$.
+14. **(2,5 pts)** Calculer $\alpha + \beta$ et $\alpha\beta$.
+15. **(2,5 pts)** En déduire que $\cos\dfrac{2\pi}{5} = \dfrac{\sqrt{5} - 1}{4}$.
+16. **(1,5 pt)** Donner la valeur exacte de $\cos\frac{4\pi}{5}$. La retrouver avec une formule de trigonométrie.
+17. **(2 pts)** Montrer que le côté du pentagone mesure $|1 - \omega| = 2\sin\frac{\pi}{5}$.
+18. **(2 pts)** Montrer que le carré de ce côté vaut $\dfrac{5 - \sqrt{5}}{2}$.
+19. **(2,5 pts)** Montrer que, pour tout complexe $z$, $1 + z + z^2 + z^3 + z^4 = (z - \omega)(z - \omega^2)(z - \omega^3)(z - \omega^4)$. En déduire le produit des distances de $A_0$ aux quatre autres sommets.
+20. **(1,5 pt)** Calculer la somme des carrés des distances de $A_0$ aux quatre autres sommets.
 
-1. $1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0$, donc $\alpha + \beta = -1$. $\alpha\beta = \omega^3 + \omega^4 + \omega^6 + \omega^7 = \omega^3 + \omega^4 + \omega + \omega^2 = -1$, car $\omega^5 = 1$.
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-2. $X^2 - (\alpha+\beta)X + \alpha\beta = X^2 + X - 1 = 0$. $\Delta = 5$, solutions $\frac{-1 \pm \sqrt{5}}{2}$.
+11. Les solutions sont les cinq racines cinquièmes de l'unité, $e^{\frac{2ik\pi}{5}} = \omega^k$ avec $k \in \{0, 1, 2, 3, 4\}$ : ce sont les affixes des points $A_k$.
 
-3. $\omega^4 = \bar{\omega}$, donc $\alpha = 2\cos\frac{2\pi}{5}$. Comme $\frac{2\pi}{5} < \frac{\pi}{2}$, $\alpha > 0$ : $\alpha = \frac{-1+\sqrt{5}}{2}$ et $\cos\frac{2\pi}{5} = \frac{\sqrt{5}-1}{4}$.
+12. Somme de termes d'une suite géométrique de raison $\omega \ne 1$ : $\dfrac{1 - \omega^5}{1 - \omega} = 0$, car $\omega^5 = 1$.
+
+13. $\omega^4 = \omega^{-1} = \bar{\omega}$, donc $\alpha = \omega + \bar{\omega} = 2\,\text{Re}(\omega) = 2\cos\frac{2\pi}{5}$. De même, $\omega^3 = \overline{\omega^2}$ et $\beta = 2\,\text{Re}(\omega^2) = 2\cos\frac{4\pi}{5}$.
+
+14. $\alpha + \beta = \omega + \omega^2 + \omega^3 + \omega^4 = -1$ (question 12). $\alpha\beta = \omega^3 + \omega^4 + \omega^6 + \omega^7 = \omega^3 + \omega^4 + \omega + \omega^2 = -1$, car $\omega^5 = 1$.
+
+15. $\alpha$ et $\beta$ ont pour somme $-1$ et pour produit $-1$ : ce sont les solutions de $x^2 + x - 1 = 0$, c'est-à-dire $\dfrac{-1 \pm \sqrt{5}}{2}$. Comme $\frac{2\pi}{5} < \frac{\pi}{2}$, $\alpha > 0$ : $\alpha = \dfrac{\sqrt{5} - 1}{2}$ et $\cos\frac{2\pi}{5} = \dfrac{\alpha}{2} = \dfrac{\sqrt{5} - 1}{4}$.
+
+16. $\cos\frac{4\pi}{5} = \dfrac{\beta}{2} = -\dfrac{1 + \sqrt{5}}{4}$. Vérification : $2\cos^2\frac{2\pi}{5} - 1 = 2 \times \dfrac{6 - 2\sqrt{5}}{16} - 1 = \dfrac{3 - \sqrt{5}}{4} - 1 = -\dfrac{1 + \sqrt{5}}{4}$.
+
+17. Le côté vaut $A_0A_1 = |\omega - 1| = |1 - \omega|$. Factorisation par l'angle moitié : $1 - e^{i\theta} = -2i\sin\frac{\theta}{2}\,e^{i\frac{\theta}{2}}$ avec $\theta = \frac{2\pi}{5}$. Module : $2\left|\sin\frac{\pi}{5}\right| = 2\sin\frac{\pi}{5}$, car $\frac{\pi}{5} \in [0, \pi]$.
+
+18. $|1 - \omega|^2 = (1 - \omega)(1 - \bar{\omega}) = 2 - (\omega + \bar{\omega}) = 2 - \alpha = 2 - \dfrac{\sqrt{5} - 1}{2} = \dfrac{5 - \sqrt{5}}{2}$.
+
+19. Le polynôme $z^5 - 1$ a pour racines $1, \omega, \omega^2, \omega^3, \omega^4$ : $z^5 - 1 = (z - 1)(z - \omega)(z - \omega^2)(z - \omega^3)(z - \omega^4)$. De plus, $z^5 - 1 = (z - 1)(1 + z + z^2 + z^3 + z^4)$. Pour $z \ne 1$, on simplifie par $z - 1$ ; deux polynômes égaux pour une infinité de valeurs sont égaux partout.
+
+    Pour $z = 1$ : $(1 - \omega)(1 - \omega^2)(1 - \omega^3)(1 - \omega^4) = 5$. En prenant les modules, le produit des quatre distances vaut $5$.
+
+20. $|1 - \omega^k|^2 = 2 - 2\cos\frac{2k\pi}{5}$. La somme pour $k$ de $1$ à $4$ vaut $8 - 2 \times (\alpha + \beta) = 8 + 2 = 10$, car les quatre cosinus ont pour somme $\text{Re}(\omega + \omega^2 + \omega^3 + \omega^4) = -1$.
 
 </DsSolution>
 
-## Partie III — Signaux (5 points)
+## Exercice 3 — Trigonométrie et superposition de signaux (20 points)
 
-Deux tensions de même pulsation s'ajoutent : $u_1(t) = 3\cos(\omega t)$ et $u_2(t) = 3\sqrt{3}\cos\left(\omega t + \frac{\pi}{2}\right)$.
+21. **(1,5 pt)** Pour $\theta$ réel, factoriser $1 + e^{i\theta}$ par $e^{i\frac{\theta}{2}}$. Pour $\theta \in {]-\pi, \pi[}$, en déduire son module et un argument.
+22. **(3 pts)** Linéariser $\cos^4 x$ avec les formules d'Euler.
+23. **(2 pts)** En déduire $\displaystyle\int_0^{\pi}\cos^4 x\,\mathrm{d}x$.
+24. **(2,5 pts)** Avec la formule de Moivre, exprimer $\cos(4x)$ en fonction de $\cos x$ seulement.
+25. **(2 pts)** Soit $x$ un réel qui n'est pas un multiple de $2\pi$, et $n \in \mathbb{N}$. Calculer $\displaystyle\sum_{k=0}^{n} e^{ikx}$.
+26. **(2,5 pts)** En déduire que $\displaystyle\sum_{k=0}^{n}\cos(kx) = \cos\left(\frac{nx}{2}\right)\frac{\sin\left(\frac{(n+1)x}{2}\right)}{\sin\left(\frac{x}{2}\right)}$.
+27. **(1,5 pt)** Dans une installation triphasée, les trois tensions sont proportionnelles à $\cos t$, $\cos\left(t - \frac{2\pi}{3}\right)$ et $\cos\left(t + \frac{2\pi}{3}\right)$. Montrer, avec des complexes, que leur somme est toujours nulle.
+28. **(2 pts)** Écrire le signal $s(t) = 3\cos t + \sqrt{3}\sin t$ sous la forme $A\cos(t - \varphi)$, avec $A > 0$.
+29. **(3 pts)** $N$ haut-parleurs identiques, avec $N \ge 2$, émettent le même son. En un point, l'amplitude reçue est $A_N(\varphi) = \left|\displaystyle\sum_{k=0}^{N-1} e^{ik\varphi}\right|$, où $\varphi$ est le déphasage entre deux haut-parleurs voisins. Exprimer $A_N(\varphi)$ avec des sinus lorsque $\varphi$ n'est pas un multiple de $2\pi$. Quelle est l'amplitude maximale, et pour quels déphasages ? Pour quels déphasages n'entend-on plus rien ?
 
-1. **(2 pts)** Donner les amplitudes complexes de $u_1$ et $u_2$, puis leur somme.
-2. **(3 pts)** En déduire $u(t) = u_1(t) + u_2(t)$ sous la forme $U\cos(\omega t + \varphi)$.
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
 
-<DsSolution title="Corrigé de la partie III" points="5 pts">
+21. $1 + e^{i\theta} = e^{i\frac{\theta}{2}}\left(e^{-i\frac{\theta}{2}} + e^{i\frac{\theta}{2}}\right) = 2\cos\frac{\theta}{2}\,e^{i\frac{\theta}{2}}$. Pour $\theta \in {]-\pi, \pi[}$, $\cos\frac{\theta}{2} > 0$ : le module vaut $2\cos\frac{\theta}{2}$ et un argument est $\frac{\theta}{2}$.
 
-1. $\underline{U_1} = 3$ et $\underline{U_2} = 3\sqrt{3}\,e^{i\pi/2} = 3i\sqrt{3}$. Somme : $\underline{U} = 3(1 + i\sqrt{3})$.
+22. $\cos^4 x = \left(\dfrac{e^{ix} + e^{-ix}}{2}\right)^4 = \dfrac{1}{16}\left(e^{4ix} + 4e^{2ix} + 6 + 4e^{-2ix} + e^{-4ix}\right) = \dfrac{1}{16}\big(2\cos(4x) + 8\cos(2x) + 6\big) = \dfrac{\cos(4x) + 4\cos(2x) + 3}{8}$.
 
-2. $|\underline{U}| = 3 \times 2 = 6$ et $\arg\underline{U} = \frac{\pi}{3}$. Donc $u(t) = 6\cos\left(\omega t + \frac{\pi}{3}\right)$.
+23. $\displaystyle\int_0^{\pi}\cos^4 x\,\mathrm{d}x = \frac{1}{8}\left[\frac{\sin(4x)}{4} + 2\sin(2x) + 3x\right]_0^{\pi} = \frac{3\pi}{8}$.
+
+24. $\cos(4x) = \text{Re}\big((\cos x + i\sin x)^4\big) = \cos^4 x - 6\cos^2 x\sin^2 x + \sin^4 x$. Avec $\sin^2 x = 1 - \cos^2 x$ : $\cos(4x) = \cos^4 x - 6\cos^2 x + 6\cos^4 x + 1 - 2\cos^2 x + \cos^4 x = 8\cos^4 x - 8\cos^2 x + 1$.
+
+25. $e^{ix} \ne 1$ : somme géométrique, $\displaystyle\sum_{k=0}^{n} e^{ikx} = \frac{1 - e^{i(n+1)x}}{1 - e^{ix}}$.
+
+26. Angle moitié en haut et en bas : $\dfrac{-2i\sin\frac{(n+1)x}{2}\,e^{i\frac{(n+1)x}{2}}}{-2i\sin\frac{x}{2}\,e^{i\frac{x}{2}}} = \dfrac{\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\,e^{i\frac{nx}{2}}$. La somme des cosinus est la partie réelle : on trouve la formule annoncée.
+
+27. La somme est la partie réelle de $e^{it}\left(1 + e^{-\frac{2i\pi}{3}} + e^{\frac{2i\pi}{3}}\right) = e^{it}\left(1 + j^2 + j\right) = 0$.
+
+28. $A = \sqrt{9 + 3} = 2\sqrt{3}$, avec $\cos\varphi = \dfrac{3}{2\sqrt{3}} = \dfrac{\sqrt{3}}{2}$ et $\sin\varphi = \dfrac{\sqrt{3}}{2\sqrt{3}} = \dfrac{1}{2}$ : $\varphi = \frac{\pi}{6}$. $s(t) = 2\sqrt{3}\cos\left(t - \frac{\pi}{6}\right)$.
+
+29. Avec le calcul de la question 26, pour $n = N - 1$ : $A_N(\varphi) = \left|\dfrac{\sin\frac{N\varphi}{2}}{\sin\frac{\varphi}{2}}\right|$.
+
+    **Maximum** : par l'inégalité triangulaire, $A_N(\varphi) \le N$. Cette valeur est atteinte quand tous les termes valent $1$, c'est-à-dire quand $\varphi$ est un multiple de $2\pi$. L'égalité dans l'inégalité triangulaire demande des termes de même argument : ce sont les seuls déphasages possibles.
+
+    **Silence** : $\sin\frac{N\varphi}{2} = 0$ avec $\sin\frac{\varphi}{2} \ne 0$, soit $\varphi = \dfrac{2m\pi}{N}$, avec $m$ entier non multiple de $N$.
+
+</DsSolution>
+
+## Exercice 4 — Une spirale (20 points)
+
+On pose $a = \dfrac{1 + i}{2}$. On définit une suite de nombres complexes par $z_0 = 8$ et $z_{n+1} = a\,z_n$. On note $M_n$ le point d'affixe $z_n$.
+
+30. **(1,5 pt)** Déterminer le module et un argument de $a$.
+31. **(1,5 pt)** Comment passe-t-on géométriquement de $M_n$ à $M_{n+1}$ ?
+32. **(2 pts)** Exprimer $z_n$ en fonction de $n$, puis donner son module et un argument.
+33. **(2,5 pts)** Calculer $z_1$, $z_2$, $z_3$ et $z_4$ sous forme algébrique. Placer les points $M_0$ à $M_4$ sur une figure.
+34. **(2,5 pts)** Montrer que $\dfrac{z_{n+1} - z_n}{z_{n+1}} = i$. En déduire que le triangle $OM_nM_{n+1}$ est rectangle isocèle.
+35. **(1,5 pt)** Pour quels entiers $n$ le point $M_n$ est-il sur l'axe des réels ?
+36. **(3 pts)** On note $L_n = M_0M_1 + M_1M_2 + \dots + M_{n-1}M_n$ la longueur de la ligne brisée. Montrer que $L_n = 8\left(\sqrt{2} + 1\right)\left(1 - \left(\dfrac{1}{\sqrt{2}}\right)^n\right)$, puis donner sa limite.
+37. **(2 pts)** À partir de quel rang $n$ a-t-on $OM_n < 0{,}01$ ? On donne $2^{9{,}5} \approx 724$ et $2^{10} = 1024$.
+38. **(3,5 pts)** On veut calculer ces points en Python sans utiliser les complexes. Exprimer la partie réelle $x_{n+1}$ et la partie imaginaire $y_{n+1}$ de $z_{n+1}$ en fonction de $x_n$ et de $y_n$. Écrire une fonction `spirale(n)` qui renvoie $x_n$, $y_n$ et $L_n$. Le module `math` est importé.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+30. $|a| = \dfrac{\sqrt{2}}{2} = \dfrac{1}{\sqrt{2}}$ et un argument de $a$ est $\frac{\pi}{4}$.
+
+31. On multiplie par $a$ : la distance à $O$ est divisée par $\sqrt{2}$ et on tourne de $\frac{\pi}{4}$ autour de $O$ dans le sens direct.
+
+32. Suite géométrique de raison $a$ : $z_n = 8a^n$. Module : $\dfrac{8}{(\sqrt{2})^n}$ ; un argument : $\dfrac{n\pi}{4}$.
+
+33. $z_1 = 4 + 4i$ ; $z_2 = \dfrac{(1 + i)(4 + 4i)}{2} = 4i$ ; $z_3 = \dfrac{(1 + i)\,4i}{2} = -2 + 2i$ ; $z_4 = \dfrac{(1 + i)(-2 + 2i)}{2} = -2$.
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/01-spirale-corrige.svg" alt="Ligne brisée en spirale : M0 en 8, M1 en 4+4i, M2 en 4i, M3 en -2+2i, M4 en -2, M5 en -1-i, puis elle s'enroule autour de l'origine" caption="Les premiers points de la spirale." />
+
+34. $z_n = 8a^n$ n'est jamais nul. $\dfrac{z_{n+1} - z_n}{z_{n+1}} = \dfrac{(a - 1)z_n}{a z_n} = \dfrac{a - 1}{a} = \dfrac{-1 + i}{1 + i} = \dfrac{(-1 + i)(1 - i)}{2} = \dfrac{2i}{2} = i$. Le module vaut $1$ : $M_nM_{n+1} = OM_{n+1}$. L'argument vaut $\frac{\pi}{2}$ : les vecteurs $\vec{OM_{n+1}}$ et $\vec{M_nM_{n+1}}$ sont orthogonaux. Le triangle est rectangle isocèle en $M_{n+1}$.
+
+35. Il faut $\sin\frac{n\pi}{4} = 0$ : $n$ multiple de $4$.
+
+36. $M_kM_{k+1} = OM_{k+1} = \dfrac{8}{(\sqrt{2})^{k+1}}$. Somme géométrique de raison $q = \dfrac{1}{\sqrt{2}}$ : $L_n = 8q\,\dfrac{1 - q^n}{1 - q}$. Or $\dfrac{q}{1 - q} = \dfrac{1}{\sqrt{2} - 1} = \sqrt{2} + 1$, d'où la formule. Comme $0 < q < 1$, $L_n$ tend vers $8(\sqrt{2} + 1) \approx 19{,}3$ : la spirale fait une infinité de tours, mais sa longueur est finie.
+
+37. $\dfrac{8}{2^{n/2}} < 0{,}01 \iff 2^{n/2} > 800$. $2^{9{,}5} \approx 724$ ne suffit pas ($n = 19$) ; $2^{10} = 1024$ convient : $n = 20$. La distance diminue avec $n$, donc c'est vrai à partir du rang $20$.
+
+38. $z_{n+1} = \dfrac{(1 + i)(x_n + iy_n)}{2}$ : $x_{n+1} = \dfrac{x_n - y_n}{2}$ et $y_{n+1} = \dfrac{x_n + y_n}{2}$.
+
+    ```python
+    def spirale(n):
+        x = 8
+        y = 0
+        L = 0
+        for k in range(n):
+            x2 = (x - y) / 2
+            y2 = (x + y) / 2
+            L = L + math.sqrt((x2 - x)**2 + (y2 - y)**2)
+            x = x2
+            y = y2
+        return x, y, L
+    ```
+
+    Il faut garder les anciennes valeurs de `x` et de `y` jusqu'à la fin du tour. `spirale(4)` renvoie `-2.0`, `0.0` et environ `14.49`.
 
 </DsSolution>
