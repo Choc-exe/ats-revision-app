@@ -15,7 +15,7 @@
     "id": "math-10-fc-03",
     "category": "Formule Critique",
     "front": "Dans un sujet de concours, à quel moment utilise-t-on le théorème de Dirichlet et à quel moment utilise-t-on la formule de Parseval pour calculer la somme d'une série numérique ?",
-    "back": "- Si les coefficients de Fourier sont en $1/n$ (ou $1/n^2$) et qu'on cherche la somme $\\sum \\frac{1}{n^2}$, on évalue la série en un point particulier $t_0$ via **Dirichlet** (si $a_n \\propto 1/n^2$) ou on élève au carré via **Parseval** (si $b_n \\propto 1/n$, alors $b_n^2 \\propto 1/n^2$)."
+    "back": "**Dirichlet** quand la somme contient les coefficients eux-mêmes : on choisit une valeur de $t$. **Parseval** quand elle contient leurs carrés. Exemple pour $\\sum \\frac{1}{n^2}$ : Dirichlet si $a_n$ est en $\\frac{1}{n^2}$, Parseval si $b_n$ est en $\\frac{1}{n}$."
   },
   {
     "id": "math-10-fc-04",
@@ -127,20 +127,20 @@
     "category": "Formule Critique",
     "front": "Amplitude et phase d'un harmonique",
     "back": "On regroupe le cosinus et le sinus de même rang.",
-    "formula": "$c_n = \\sqrt{a_n^2 + b_n^2}$ : $a_n\\cos(n\\omega t) + b_n\\sin(n\\omega t) = c_n\\cos(n\\omega t - \\varphi_n)$"
+    "formula": "$A_n = \\sqrt{a_n^2 + b_n^2}$ : $a_n\\cos(n\\omega t) + b_n\\sin(n\\omega t) = A_n\\cos(n\\omega t - \\varphi_n)$"
   },
   {
     "id": "fc-math-10-21",
     "category": "Définition",
     "front": "Spectre d'un signal périodique",
-    "back": "Graphe des amplitudes $c_n$ en fonction de la fréquence. Raies seulement aux multiples de $f = \\frac{1}{T}$. La raie à zéro est la valeur moyenne."
+    "back": "Graphe des amplitudes $A_n$ en fonction de la fréquence. Raies seulement aux multiples de $f = \\frac{1}{T}$. La raie à zéro est la valeur moyenne."
   },
   {
     "id": "fc-math-10-22",
     "category": "Formule Critique",
     "front": "Valeur efficace avec les harmoniques",
-    "back": "Chaque harmonique compte pour $\\frac{c_n^2}{2}$, la composante continue pour $a_0^2$.",
-    "formula": "$U_{\\text{eff}}^2 = a_0^2 + \\sum_{n \\ge 1}\\frac{c_n^2}{2}$"
+    "back": "Chaque harmonique, d'amplitude $A_n$, compte pour $\\frac{A_n^2}{2}$, la composante continue pour $a_0^2$.",
+    "formula": "$U_{\\text{eff}}^2 = a_0^2 + \\sum_{n \\ge 1}\\frac{A_n^2}{2}$"
   },
   {
     "id": "fc-math-10-23",
@@ -173,5 +173,25 @@
     "category": "Piège Classique",
     "front": "Peut-on additionner deux séries ?",
     "back": "Convergente plus convergente : convergente. Convergente plus divergente : divergente. Divergente plus divergente : on ne sait pas."
+  },
+  {
+    "id": "fc-math-10-28",
+    "category": "Méthode",
+    "front": "Comment encadrer le reste $R_N$ de $\\sum f(n)$ avec une intégrale ?",
+    "back": "Si $f$ est continue, positive et décroissante, et si la série converge : $\\int_{N+1}^{+\\infty} f \\le R_N \\le \\int_N^{+\\infty} f$.",
+    "tip": "On part de $f(k + 1) \\le \\int_k^{k+1} f \\le f(k)$ et on additionne."
+  },
+  {
+    "id": "fc-math-10-29",
+    "category": "Méthode",
+    "front": "Comment calculer la somme d'une série télescopique ?",
+    "back": "On écrit $u_n = v_{n+1} - v_n$. Alors $\\sum_{n=0}^{N} u_n = v_{N+1} - v_0$, puis on fait tendre $N$ vers $+\\infty$.",
+    "tip": "Pour une fraction, la décomposition en éléments simples donne la différence."
+  },
+  {
+    "id": "fc-math-10-30",
+    "category": "Théorème",
+    "front": "Pourquoi une série à termes positifs majorée converge-t-elle ?",
+    "back": "Ses sommes partielles forment une suite croissante. Si elles sont majorées, elles convergent d'après le théorème de la limite monotone."
   }
 ]

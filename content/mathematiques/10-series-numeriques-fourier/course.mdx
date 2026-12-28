@@ -2,7 +2,7 @@
 
 ## 1. Séries numériques $\sum u_n$ : Convergence et séries de référence
 
-Soit $(u_n)_{n\in\mathbb{N}}$ une suite réelle ou complexe. On appelle **série de terme général $u_n$** la suite des **sommes partielles** $(S_N)_{N\in\mathbb{N}}$ définie par $S_N = \sum_{n=0}^N u_n$. La série $\sum u_n$ **converge** si la suite $(S_N)$ converge vers une limite finie $S = \sum_{n=0}^{+\infty} u_n$.
+Soit $(u_n)_{n\in\mathbb{N}}$ une suite réelle ou complexe. On appelle **série de terme général $u_n$** la suite des **sommes partielles** $(S_N)_{N\in\mathbb{N}}$ définie par $S_N = \sum_{n=0}^N u_n$. La série $\sum u_n$ **converge** si la suite $(S_N)$ converge vers une limite finie $S = \sum_{n=0}^{+\infty} u_n$. Le **reste** d'ordre $N$ est alors $R_N = S - S_N = \sum_{n=N+1}^{+\infty} u_n$ : il tend vers $0$. C'est l'erreur commise quand on s'arrête à $S_N$.
 
 <WarningBox title="Condition nécessaire de convergence (Divergence grossière)">
 Si la série $\sum u_n$ converge, alors son terme général tend nécessairement vers zéro : $\lim_{n\to+\infty} u_n = 0$. Par contraposée, **si $(u_n)$ ne tend pas vers $0$, la série $\sum u_n$ diverge grossièrement**. Attention : la réciproque est fausse ($\lim \frac{1}{n} = 0$, mais la série harmonique $\sum_{n\ge 1}\frac{1}{n}$ diverge).
@@ -16,13 +16,63 @@ Si la série $\sum u_n$ converge, alors son terme général tend nécessairement
 * **Critère spécial des séries alternées (Leibniz) :** Si $(a_n)$ est positive, **décroissante** et $\lim_{n\to+\infty} a_n = 0$, alors la série alternée $\sum (-1)^n a_n$ converge.
 </CriticalFormula>
 
+Dans le cas d'une série alternée, l'erreur se majore facilement : $\lvert R_N\rvert \le a_{N+1}$, le premier terme négligé. Ce résultat est utile, mais il n'est pas exigible.
+
+### Séries à termes positifs
+Quand $u_n \ge 0$, la suite $(S_N)$ est croissante. La série converge donc si et seulement si ses sommes partielles sont **majorées**. C'est ce qui permet de comparer.
+
+<CriticalFormula title="À connaître absolument — Règles de comparaison">
+Pour des séries à termes **positifs** :
+* **Majoration :** si $0 \le u_n \le v_n$ à partir d'un certain rang et si $\sum v_n$ converge, alors $\sum u_n$ converge. Si $\sum u_n$ diverge, alors $\sum v_n$ diverge.
+* **Équivalence :** si $u_n \sim v_n$, alors $\sum u_n$ et $\sum v_n$ sont de **même nature**.
+
+Pour des séries de signe quelconque :
+* **Convergence absolue :** si $\sum \lvert u_n\rvert$ converge, alors $\sum u_n$ converge et $\left\lvert\sum_{n=0}^{+\infty} u_n\right\rvert \le \sum_{n=0}^{+\infty} \lvert u_n\rvert$.
+</CriticalFormula>
+
+### Méthode : trouver la nature d'une série
+1. **Le terme général tend-il vers $0$ ?** Sinon, la série diverge grossièrement.
+2. **Le signe est-il constant ?** Si oui, on cherche un équivalent simple et on compare à une série de Riemann ou géométrique.
+3. **Y a-t-il des puissances $q^n$ ou des factorielles ?** On utilise la règle de d'Alembert.
+4. **Le signe change-t-il ?** On étudie d'abord la convergence absolue. Si elle est fausse et si la série est alternée, on vérifie les hypothèses du critère spécial.
+
+| Terme général | Argument | Nature |
+| :--- | :--- | :--- |
+| $\frac{2n + 1}{n^3 + n}$ | équivalent à $\frac{2}{n^2}$, et $2 > 1$ | converge |
+| $\ln\left(1 + \frac{1}{n}\right)$ | équivalent à $\frac{1}{n}$ | diverge |
+| $\frac{n}{3^n}$ | $\frac{u_{n+1}}{u_n} = \frac{n + 1}{3n} \to \frac{1}{3} < 1$ | converge |
+| $\frac{\cos n}{n^2}$ | $\lvert u_n\rvert \le \frac{1}{n^2}$ | converge absolument |
+| $\frac{(-1)^n}{n}$ | $\frac{1}{n}$ décroît et tend vers $0$ | converge, mais pas absolument |
+| $\cos\frac{1}{n}$ | $u_n \to 1$ | diverge grossièrement |
+
+### Méthode : calculer une somme
+* **Géométrique.** Si $\lvert q\rvert < 1$ et si la somme commence au rang $p$ : $\displaystyle\sum_{n=p}^{+\infty} q^n = \frac{q^p}{1 - q}$. Exemple : $0{,}272727\ldots = \displaystyle\sum_{n=1}^{+\infty}\frac{27}{100^n} = \frac{27}{100} \times \frac{1}{1 - \frac{1}{100}} = \frac{27}{99} = \frac{3}{11}$.
+* **Télescopique.** On écrit $u_n$ comme une différence, on simplifie $S_N$, puis on passe à la limite. Exemple : $\frac{1}{n(n + 1)} = \frac{1}{n} - \frac{1}{n + 1}$, donc $S_N = \displaystyle\sum_{n=1}^{N}\frac{1}{n(n+1)} = 1 - \frac{1}{N + 1} \to 1$. En général, $(v_n)$ converge si et seulement si $\sum (v_{n+1} - v_n)$ converge.
+* **Exponentielle.** On fait apparaître $\frac{x^n}{n!}$, souvent avec $\frac{n}{n!} = \frac{1}{(n - 1)!}$ et un changement d'indice.
+* **Rangs pairs et impairs.** Pour une série absolument convergente, on peut séparer les deux sommes. Exemple : si $S = \displaystyle\sum_{n=1}^{+\infty}\frac{1}{n^2}$, les termes de rang pair donnent $\displaystyle\sum_{p=1}^{+\infty}\frac{1}{(2p)^2} = \frac{S}{4}$, donc les termes de rang impair donnent $\frac{3S}{4}$.
+
+### Comparer une série et une intégrale
+Soit $f$ continue, **positive** et **décroissante** sur $[1, +\infty[$. Sur $[k, k + 1]$, on a $f(k + 1) \le f(t) \le f(k)$. On intègre sur cet intervalle de longueur $1$ :
+
+$$f(k + 1) \le \int_k^{k+1} f(t)\,\mathrm{d}t \le f(k)$$
+
+En additionnant ces inégalités, on montre que $\sum f(n)$ et $\int_1^{+\infty} f(t)\,\mathrm{d}t$ ont la **même nature**. En cas de convergence, on encadre aussi le reste :
+
+$$\int_{N+1}^{+\infty} f(t)\,\mathrm{d}t \le R_N \le \int_N^{+\infty} f(t)\,\mathrm{d}t$$
+
+**Exemple.** Pour $\sum\frac{1}{n^3}$ : $\int_N^{+\infty}\frac{\mathrm{d}t}{t^3} = \frac{1}{2N^2}$, donc $\frac{1}{2(N + 1)^2} \le R_N \le \frac{1}{2N^2}$. Avec $N = 100$ termes, l'erreur est d'au plus $5 \times 10^{-5}$.
+
 ---
 
 ## 2. Séries de Fourier d'un signal périodique
 
 Soit $f : \mathbb{R} \to \mathbb{R}$ une fonction **$T$-périodique** (de pulsation fondamentale $\omega = \frac{2\pi}{T}$) et continue par morceaux. On décompose le signal en une valeur moyenne $a_0$ et une somme d'harmoniques de pulsations $n\omega$ :
 
-$$S_f(t) = a_0 + \sum_{n=1}^{+\infty} \Big(a_n \cos(n\omega t) + b_n \sin(n\omega t)\Big) = \sum_{n=-\infty}^{+\infty} c_n\,\mathrm{e}^{\mathrm{i} n \omega t}$$
+$$S_f(t) = a_0 + \sum_{n=1}^{+\infty} \Big(a_n \cos(n\omega t) + b_n \sin(n\omega t)\Big)$$
+
+L'**amplitude** de l'harmonique de rang $n$ est $\sqrt{a_n^2 + b_n^2}$.
+
+Une fonction est **continue par morceaux** si, sur une période, elle est continue sauf en un nombre fini de points, où elle a des limites finies à gauche et à droite. Elle est **de classe $\mathcal{C}^1$ par morceaux** si elle est continue par morceaux et si sa dérivée l'est aussi.
 
 <CriticalFormula title="À connaître absolument — Coefficients de Fourier trigonométriques et Parité">
 Sur toute période de longueur $T$ (par exemple $[0, T]$ ou $[-T/2, T/2]$) :
@@ -48,8 +98,39 @@ Ces deux théorèmes constituent le pont systématique des sujets de concours AT
 
 $$a_0 + \sum_{n=1}^{+\infty} \Big(a_n \cos(n\omega t) + b_n \sin(n\omega t)\Big) = \frac{f(t^+) + f(t^-)}{2}$$
 
-*(En particulier, en tout point $t$ où $f$ est **continue**, la série de Fourier est égale à $f(t)$).*
-* **Formule de Parseval (Conservation de la puissance moyenne / Valeur efficace $f_{\text{eff}}^2$) :**
+*(En particulier, en tout point $t$ où $f$ est **continue**, la série de Fourier est égale à $f(t)$).* La convergence se lit à $t$ **fixé** : près d'un saut, il faut de plus en plus de termes.
+* **Formule de Parseval (Conservation de la puissance moyenne / Valeur efficace $f_{\text{eff}}^2$) :** Si $f$ est $T$-périodique et continue par morceaux :
 
-$$\frac{1}{T}\int_{-T/2}^{T/2} |f(t)|^2\,\mathrm{d}t = a_0^2 + \frac{1}{2}\sum_{n=1}^{+\infty}\left(a_n^2 + b_n^2\right) = \sum_{n=-\infty}^{+\infty} |c_n|^2$$
+$$\frac{1}{T}\int_{-T/2}^{T/2} |f(t)|^2\,\mathrm{d}t = a_0^2 + \frac{1}{2}\sum_{n=1}^{+\infty}\left(a_n^2 + b_n^2\right)$$
 </CriticalFormula>
+
+### Méthode : traiter un exercice sur les séries de Fourier
+1. **Tracer** $f$ sur deux périodes. Donner $T$ et $\omega$.
+2. **Regarder la parité** : la moitié des coefficients est nulle, et on intègre sur une demi-période.
+3. **Calculer $a_0$ à part** : c'est la valeur moyenne. La formule de $a_n$ ne s'applique pas pour $n = 0$.
+4. **Calculer $a_n$ ou $b_n$**, souvent par parties. Simplifier avec $\cos(n\pi) = (-1)^n$ et $\sin(n\pi) = 0$.
+5. **Appliquer Dirichlet** : citer les hypothèses, puis choisir une valeur de $t$ pour obtenir une somme.
+6. **Appliquer Parseval** quand la somme cherchée contient les carrés des coefficients.
+
+### Exemple complet : le signal triangulaire
+$f$ est de période $2\pi$, et $f(t) = \lvert t\rvert$ sur $[-\pi, \pi]$. Donc $\omega = 1$.
+
+<SchemaPlaceholder src="/images/mathematiques/fourier-triangle.svg" alt="Signal triangulaire de période 2 pi, entre 0 et pi, et somme de sa valeur moyenne et du premier harmonique, déjà très proche du signal" caption="Figure 10.2 — Signal triangulaire et somme partielle avec un seul harmonique." />
+
+* **Parité.** $f$ est paire, donc $b_n = 0$.
+* **Valeur moyenne.** $a_0 = \dfrac{1}{\pi}\displaystyle\int_0^\pi t\,\mathrm{d}t = \frac{\pi}{2}$.
+* **Coefficients.** Pour $n \ge 1$, avec une intégration par parties :
+
+$$a_n = \frac{2}{\pi}\int_0^\pi t\cos(nt)\,\mathrm{d}t = \frac{2}{\pi}\left(\left[\frac{t\sin(nt)}{n}\right]_0^\pi - \int_0^\pi \frac{\sin(nt)}{n}\,\mathrm{d}t\right) = \frac{2\left((-1)^n - 1\right)}{\pi n^2}$$
+
+Si $n$ est pair, $a_n = 0$. Si $n = 2p + 1$, $a_n = -\dfrac{4}{\pi(2p + 1)^2}$.
+
+* **Dirichlet.** $f$ est continue et de classe $\mathcal{C}^1$ par morceaux, donc pour tout $t \in [-\pi, \pi]$ :
+
+$$\lvert t\rvert = \frac{\pi}{2} - \frac{4}{\pi}\sum_{p=0}^{+\infty}\frac{\cos\big((2p + 1)t\big)}{(2p + 1)^2}$$
+
+En $t = 0$, on obtient $\displaystyle\sum_{p=0}^{+\infty}\frac{1}{(2p + 1)^2} = \frac{\pi^2}{8}$.
+
+* **Parseval.** $\dfrac{1}{\pi}\displaystyle\int_0^\pi t^2\,\mathrm{d}t = \frac{\pi^2}{3}$, donc $\dfrac{\pi^2}{3} = \dfrac{\pi^2}{4} + \dfrac{1}{2}\displaystyle\sum_{p=0}^{+\infty}\frac{16}{\pi^2(2p + 1)^4}$. On en tire $\displaystyle\sum_{p=0}^{+\infty}\frac{1}{(2p + 1)^4} = \frac{\pi^4}{96}$.
+
+**Vitesse de décroissance.** Le créneau de la figure 10.1 a des sauts : ses harmoniques décroissent comme $\frac{1}{n}$. Le triangle est continu : ses harmoniques décroissent comme $\frac{1}{n^2}$, et quelques termes suffisent pour s'en approcher.
