@@ -1,132 +1,205 @@
 ---
-title: "DS n°1 — Mécanique du point : Dynamique, Énergie potentielle et Oscillations"
-subject: "physique-chimie"
-chapter: "01-mouvement-et-interactions"
-duration: "1h30"
-points: 20
+title: "DS n°1 — Un parc d'attractions"
+duration: "3h"
+points: 80
+program: "mécanique du point (dynamique, travail et énergie, énergie potentielle, équilibres, oscillateurs amortis) et méthode d'Euler en Python."
 ---
 
-# DS n°1 — Mouvement et Interactions (Type Concours ATS)
+On étudie trois attractions d'un parc, une tour de chute, un train à sensations et un bateau pirate, puis l'amortisseur de la tour. Le sujet se termine par une simulation et un problème ouvert. Les parties sont indépendantes, sauf la question 34 qui utilise la question 2.
 
-<div className="ds-data-box">
+**Dans tout le sujet** : $g = 10\ \text{m}\cdot\text{s}^{-2}$ ; le référentiel terrestre est supposé galiléen ; l'air est négligé, sauf aux questions 32 à 34.
 
-**Données numériques :**
-- Accélération de la pesanteur : $g = 10\,\text{m}\cdot\text{s}^{-2}$
-- Chariot de masse $m = 0{,}500\,\text{kg}$
-- Angle d'inclinaison du rail : $\alpha = 30{,}0^\circ$ ($\sin 30^\circ = 0{,}500$ ; $\cos 30^\circ = 0{,}866$)
-- Coefficient de frottement fluide (Partie I) : $\lambda = 1{,}25\,\text{kg}\cdot\text{s}^{-1}$ ; $\ln 20 \approx 3{,}0$
-- Raideur du ressort de butée (Parties II et III) : $k = 50\,\text{N}\cdot\text{m}^{-1}$, longueur à vide $\ell_0 = 1{,}20\,\text{m}$
+## Partie I — La tour de chute (20 points)
 
-</div>
+Une gondole, de masse totale $m = 800\ \text{kg}$, est lâchée sans vitesse du haut d'une tour. Elle tombe librement sur $31{,}25\ \text{m}$. Elle entre alors dans une zone de $25\ \text{m}$ où des freins magnétiques exercent la force $\vec{f} = -h\,\vec{v}$. Un amortisseur l'arrête au sol.
 
----
+<SchemaPlaceholder src="/images/physique-chimie/ds/01-tour.svg" alt="Tour de chute : la gondole est lâchée en O ; elle tombe librement sur 31,25 m, puis traverse 25 m de freins avant l'amortisseur ; l'axe z est dirigé vers le bas" caption="Figure 1 — La tour de chute. L'axe (Oz) est dirigé vers le bas, O est le point de lâcher." />
 
-## Partie I — Descente freinée sur rail incliné (7 points)
+1. **(2 pts)** Appliquer le principe fondamental de la dynamique pendant la chute libre. En déduire $v(t)$ et $z(t)$.
+2. **(2 pts)** Calculer la durée de la chute libre et la vitesse atteinte, en $\text{km}\cdot\text{h}^{-1}$.
+3. **(2 pts)** Montrer que, pendant cette phase, le siège n'exerce aucune force sur un passager.
+4. **(2 pts)** Dans la zone de freinage, établir l'équation différentielle vérifiée par la vitesse. Exprimer la vitesse limite $v_{\text{lim}}$ et la constante de temps $\tau$.
+5. **(2 pts)** Pour le confort, la décélération ne doit pas dépasser $30\ \text{m}\cdot\text{s}^{-2}$. À quel instant est-elle la plus grande ? En déduire la plus grande valeur possible de $h$.
+6. **(1 pt)** On prend cette valeur de $h$. Calculer $v_{\text{lim}}$ et $\tau$.
+7. **(3 pts)** On choisit une nouvelle origine des temps au début du freinage, où la vitesse vaut $v_0$. Résoudre l'équation différentielle.
+8. **(3 pts)** En déduire la distance $d(t)$ parcourue depuis le début du freinage. Vérifier que la gondole a parcouru environ $25\ \text{m}$ au bout de $2{,}2\ \text{s}$. On donne $\mathrm{e}^{-3{,}52} \approx 0{,}030$.
+9. **(1 pt)** Calculer sa vitesse à la sortie des freins.
+10. **(2 pts)** Avec un théorème énergétique, calculer l'énergie dissipée par les freins.
 
-Un chariot assimilé à un point matériel $M$ de masse $m$ descend sans frottement solide le long d'un rail rectiligne incliné d'un angle $\alpha$ par rapport à l'horizontale. L'axe $(Ox)$ est dirigé vers le bas suivant la ligne de plus grande pente, de vecteur unitaire $\vec{u}_x$. L'axe $(Oy)$ est normal au rail, dirigé vers le haut ($\vec{u}_y$).
+<DsSolution title="Corrigé de la partie I" points="20 pts">
 
-Un frein électromagnétique exerce sur le chariot une force de frottement fluide modélisée par $\vec{f} = -\lambda \vec{v}(M)$ où $\vec{v}(M) = v(t)\vec{u}_x$. À $t = 0$, le chariot est lâché depuis $x = 0$ avec une vitesse initiale nulle.
+1. La gondole n'est soumise qu'à son poids : $m\vec{a} = m\vec{g}$, donc $\ddot{z} = g$. Lâchée sans vitesse en $O$ : $v(t) = g\,t$ et $z(t) = \frac{1}{2}g\,t^2$.
 
-1. **(2 pts)** Faire le bilan des forces appliquées au chariot et appliquer le principe fondamental de la dynamique (PFD) dans le référentiel terrestre supposé galiléen. Exprimer la réaction normale $\vec{R}_N$ du rail et établir l'équation différentielle vérifiée par la vitesse $v(t)$.
-2. **(2 pts)** Définir la constante de temps $\tau$ du système et la vitesse limite $v_{\text{lim}}$. Calculer leurs valeurs numériques.
-3. **(2 pts)** Résoudre l'équation différentielle pour obtenir l'expression littérale de $v(t)$ pour $t \ge 0$, puis en déduire la position $x(t)$.
-4. **(1 pt)** Au bout de quelle durée, exprimée en multiple de $\tau$, le chariot atteint-il $95\,\%$ de sa vitesse limite ?
+2. $t = \sqrt{\frac{2 \times 31{,}25}{10}} = \sqrt{6{,}25} = 2{,}5\ \text{s}$. $v = 25\ \text{m}\cdot\text{s}^{-1} = 90\ \text{km}\cdot\text{h}^{-1}$.
 
-<DsSolution title="Corrigé — Partie I : Descente freinée sur rail" points="7 pts">
+3. Le passager, de masse $m_p$, a la même accélération que la gondole : $\vec{a} = \vec{g}$. Le PFD donne $m_p\,\vec{g} + \vec{R} = m_p\,\vec{g}$, donc $\vec{R} = \vec{0}$ : il est en impesanteur.
 
-1. **Bilan et PFD** (2 pts) :
-   - **Système** : point matériel $M$ de masse $m$. **Référentiel** : terrestre supposé galiléen.
-   - **Forces** : poids $\vec{P} = m g \sin\alpha\,\vec{u}_x - m g \cos\alpha\,\vec{u}_y$, réaction normale $\vec{R}_N = R_N\,\vec{u}_y$, frottement fluide $\vec{f} = -\lambda v\,\vec{u}_x$.
-   - Le mouvement ayant lieu selon $(Ox)$, $y(t) = 0 \implies a_y = 0$. La projection du PFD $m\vec{a} = \vec{P} + \vec{R}_N + \vec{f}$ donne :
-     - Sur $\vec{u}_y$ : $0 = R_N - mg\cos\alpha \implies R_N = mg\cos\alpha \approx 4{,}33\,\text{N}$.
-     - Sur $\vec{u}_x$ : $m\frac{\mathrm{d}v}{\mathrm{d}t} = mg\sin\alpha - \lambda v$, soit :
-     $$\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{\lambda}{m}v = g\sin\alpha$$
+4. En projection sur $(Oz)$ : $m\,\frac{\mathrm{d}v}{\mathrm{d}t} = mg - h\,v$, soit $\dfrac{\mathrm{d}v}{\mathrm{d}t} + \dfrac{v}{\tau} = g$ avec $\tau = \dfrac{m}{h}$. En régime permanent : $v_{\text{lim}} = \dfrac{mg}{h} = g\,\tau$.
 
-2. **Constante de temps et vitesse limite** (2 pts) :
-   - $\tau = \frac{m}{\lambda} = \frac{0{,}500}{1{,}25} = 0{,}400\,\text{s}$.
-   - En régime permanent ($\frac{\mathrm{d}v}{\mathrm{d}t} = 0$), $v_{\text{lim}} = \frac{mg\sin\alpha}{\lambda} = g\tau\sin\alpha = 10 \times 0{,}400 \times 0{,}500 = 2{,}00\,\text{m}\cdot\text{s}^{-1}$.
+5. L'accélération vaut $g - \frac{h}{m}v$. La vitesse diminue pendant le freinage : la décélération est la plus grande **au début**, où $v = 25\ \text{m}\cdot\text{s}^{-1}$. Il faut $\frac{h}{m} \times 25 - 10 \le 30$, donc $h \le \frac{40 \times 800}{25} = 1{,}28 \times 10^3\ \text{kg}\cdot\text{s}^{-1}$.
 
-3. **Résolution $v(t)$ et $x(t)$** (2 pts) :
-   - Solution générale de $\frac{\mathrm{d}v}{\mathrm{d}t} + \frac{v}{\tau} = \frac{v_{\text{lim}}}{\tau}$ : $v(t) = A e^{-t/\tau} + v_{\text{lim}}$.
-   - Avec $v(0) = 0 \implies A = -v_{\text{lim}}$, donc :
-     $$v(t) = v_{\text{lim}}\left(1 - e^{-t/\tau}\right)$$
-   - Par intégration avec $x(0) = 0$ :
-     $$x(t) = \int_0^t v(t')\,\mathrm{d}t' = v_{\text{lim}}\left(t - \tau\left(1 - e^{-t/\tau}\right)\right)$$
+6. $v_{\text{lim}} = \frac{8000}{1280} = 6{,}25\ \text{m}\cdot\text{s}^{-1}$. $\tau = \frac{800}{1280} = 0{,}625\ \text{s}$.
 
-4. **Temps de réponse à 95 %** (1 pt) :
-   - $1 - e^{-t_{95}/\tau} = 0{,}95 \implies e^{-t_{95}/\tau} = 0{,}05 \implies t_{95} = \tau \ln(20) \approx 3{,}0\,\tau \approx 1{,}2\,\text{s}$.
+7. Solution générale : $v(t) = v_{\text{lim}} + A\,\mathrm{e}^{-t/\tau}$. $v(0) = v_0$ donne $A = v_0 - v_{\text{lim}}$ : $v(t) = v_{\text{lim}} + (v_0 - v_{\text{lim}})\,\mathrm{e}^{-t/\tau}$.
+
+8. On intègre avec $d(0) = 0$ : $d(t) = v_{\text{lim}}\,t + (v_0 - v_{\text{lim}})\,\tau\left(1 - \mathrm{e}^{-t/\tau}\right)$. À $t = 2{,}2\ \text{s}$, $\frac{t}{\tau} = 3{,}52$ : $d = 6{,}25 \times 2{,}2 + 18{,}75 \times 0{,}625 \times 0{,}97 \approx 13{,}75 + 11{,}37 \approx 25{,}1\ \text{m}$.
+
+9. $v = 6{,}25 + 18{,}75 \times 0{,}030 \approx 6{,}8\ \text{m}\cdot\text{s}^{-1}$.
+
+10. Théorème de l'énergie cinétique entre le lâcher et la sortie des freins : $\frac{1}{2}mv^2 - 0 = mg \times 56{,}25 + W_f$. $mg \times 56{,}25 = 4{,}5 \times 10^5\ \text{J}$ et $\frac{1}{2} \times 800 \times 6{,}8^2 \approx 1{,}8 \times 10^4\ \text{J}$. Les freins dissipent $-W_f \approx 4{,}3 \times 10^5\ \text{J}$.
 
 </DsSolution>
 
----
+## Partie II — Le train à sensations (22 points)
 
-## Partie II — Approche énergétique, équilibre et stabilité (7 points)
+Un wagon de masse $m = 500\ \text{kg}$ part du repos. Un moteur linéaire exerce une force horizontale constante $F = 5{,}0\ \text{kN}$ sur $20\ \text{m}$, puis le wagon continue sur sa lancée. Sauf à la question 14, on néglige les frottements.
 
-On supprime désormais le frein électromagnétique ($\lambda = 0$). En bas du rail incliné (toujours d'angle $\alpha = 30{,}0^\circ$), un ressort de raideur $k$ et de longueur à vide $\ell_0$ est fixé en un point $B$ d'abscisse $x_B = L = 1{,}50\,\text{m}$ sur l'axe $(Ox)$ orienté vers le bas. Le chariot reste accroché à l'extrémité libre du ressort (qui travaille donc en compression et en traction le long du rail). On prendra l'origine de l'énergie potentielle de pesanteur en $x = 0$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/01-parcours.svg" alt="Parcours du wagon : lancement horizontal sur 20 m, bosse de 15 m de haut, retour au niveau de départ, puis boucle verticale de rayon R où l'angle thêta est compté depuis le bas" caption="Figure 2 — Le parcours (échelle non respectée)." />
 
-1. **(2 pts)** Exprimer l'énergie potentielle totale $E_p(x)$ du chariot en fonction de $m, g, \alpha, k, L, \ell_0$ et de son abscisse $x$.
-2. **(2 pts)** Déterminer la position d'équilibre $x_{\text{éq}}$ du chariot et vérifier qu'elle correspond bien à un équilibre **stable**. Calculer numériquement $x_{\text{éq}}$ et la compression (ou l'allongement) du ressort à l'équilibre.
-3. **(2 pts)** Le chariot est lancé depuis $x = 0$ vers le bas avec une vitesse initiale $v_0 = 1{,}20\,\text{m}\cdot\text{s}^{-1}$ (on donne $0{,}37^2 = 0{,}1369$). En utilisant la conservation de l'énergie mécanique $E_m$, déterminer l'abscisse maximale $x_{\max}$ atteinte par le chariot au cours de son mouvement.
-4. **(1 pt)** Décrire qualitativement la nature du mouvement (état lié ou état de diffusion) et en justifier l'allure à l'aide du graphe d'énergie potentielle $E_p(x)$.
+11. **(2 pts)** Calculer la vitesse du wagon à la fin du lancement.
+12. **(2 pts)** Calculer la durée du lancement, puis la puissance maximale fournie par le moteur.
+13. **(2 pts)** Calculer la vitesse du wagon au sommet de la bosse. Quelle hauteur de bosse ne pourrait-il pas franchir ?
+14. **(3 pts)** On mesure en réalité $6{,}0\ \text{m}\cdot\text{s}^{-1}$ au sommet de la bosse. Le wagon a quitté le lancement à la vitesse de la question 11, puis a parcouru $60\ \text{m}$ de rail. Calculer la force de frottement qu'il a subie sur ces $60\ \text{m}$, supposée constante et opposée au mouvement.
+15. **(2 pts)** Le wagon entre au bas de la boucle, de rayon $R = 5{,}0\ \text{m}$, avec la vitesse $v_b$. Exprimer le carré de sa vitesse au point repéré par l'angle $\theta$.
+16. **(2 pts)** On admet que le wagon ne quitte pas le rail si sa vitesse au sommet vérifie $v_s^2 \ge gR$. Quelle vitesse $v_b$ minimale faut-il ? On donne $\sqrt{2{,}5} \approx 1{,}58$.
 
-<DsSolution title="Corrigé — Partie II : Énergie potentielle et stabilité" points="7 pts">
+La figure 3 donne l'énergie potentielle du wagon sur une autre portion du parcours, sans frottement ni moteur.
 
-1. **Énergie potentielle totale** (2 pts) :
-   - L'altitude décroît quand $x$ augmente (axe vers le bas) : $z(x) = -x\sin\alpha$, donc $E_{pp}(x) = -mg x\sin\alpha$.
-   - La longueur du ressort vaut $\ell(x) = L - x$, donc son énergie potentielle élastique vaut $E_{pe}(x) = \frac{1}{2}k(\ell(x) - \ell_0)^2 = \frac{1}{2}k(L - \ell_0 - x)^2$.
-   - Au total :
-     $$E_p(x) = -mgx\sin\alpha + \frac{1}{2}k(L - \ell_0 - x)^2$$
+<SchemaPlaceholder src="/images/physique-chimie/ds/01-energie.svg" alt="Énergie potentielle en fonction de x, de 0 à 180 m : elle descend jusqu'à un creux profond, remonte jusqu'à une bosse, redescend jusqu'à un creux moins profond, puis remonte" caption="Figure 3 — Énergie potentielle du wagon ; x est l'abscisse mesurée le long du rail." />
 
-2. **Position d'équilibre et stabilité** (2 pts) :
-   - Condition d'équilibre : $\frac{\mathrm{d}E_p}{\mathrm{d}x}(x_{\text{éq}}) = 0 \implies -mg\sin\alpha - k(L - \ell_0 - x_{\text{éq}}) = 0$.
-   - On en déduit :
-     $$x_{\text{éq}} = L - \ell_0 + \frac{mg\sin\alpha}{k}$$
-   - Application numérique : $L - \ell_0 = 1{,}50 - 1{,}20 = 0{,}300\,\text{m}$, et $\frac{mg\sin\alpha}{k} = \frac{0{,}500 \times 10 \times 0{,}500}{50} = 0{,}050\,\text{m}$.
-     Donc $x_{\text{éq}} = 0{,}350\,\text{m}$ (le ressort est comprimé de $0{,}050\,\text{m}$ par rapport à $\ell_0$).
-   - Stabilité : $\frac{\mathrm{d}^2 E_p}{\mathrm{d}x^2}(x_{\text{éq}}) = k > 0$, il s'agit bien d'un minimum d'énergie potentielle, donc d'un **équilibre stable**.
+17. **(3 pts)** Quelles sont les positions d'équilibre ? Donner leur stabilité en justifiant.
+18. **(2 pts)** Le wagon passe en $x = 30\ \text{m}$ avec une énergie mécanique de $50\ \text{kJ}$. Décrire son mouvement et donner les positions extrêmes.
+19. **(2 pts)** Calculer sa vitesse maximale pendant ce mouvement. On donne $\sqrt{1{,}6} \approx 1{,}26$.
+20. **(2 pts)** Dans quel sens la force dérivant de cette énergie potentielle s'exerce-t-elle entre $x = 75\ \text{m}$ et $x = 120\ \text{m}$ ? Quelle énergie mécanique minimale faut-il au wagon pour passer de $x = 30\ \text{m}$ à $x = 120\ \text{m}$ ?
 
-3. **Abscisse maximale $x_{\max}$** (2 pts) :
-   - Toutes les forces travaillant étant conservatives ($\vec{R}_N \perp \vec{v}$ ne travaille pas), $E_m = E_c + E_p$ se conserve.
-   - En $x = 0$ : $E_m = \frac{1}{2}m v_0^2 + \frac{1}{2}k(L - \ell_0)^2 = \frac{1}{2}(0{,}500)(1{,}20)^2 + \frac{1}{2}(50)(0{,}300)^2 = 0{,}360 + 2{,}250 = 2{,}610\,\text{J}$.
-   - En posant $u = x - x_{\text{éq}}$, on peut réécrire $E_p(x) = E_p(x_{\text{éq}}) + \frac{1}{2}k(x - x_{\text{éq}})^2$ (par développement exact d'un polynôme de degré 2 autour de son minimum).
-   - Calculons $E_p(x_{\text{éq}}) = -0{,}500 \times 10 \times 0{,}500 \times 0{,}350 + \frac{1}{2}(50)(0{,}050)^2 = -0{,}8750 + 0{,}0625 = -0{,}8125\,\text{J}$.
-   - Au point de rebroussement $x_{\max}$, $v = 0 \implies E_p(x_{\max}) = E_m \implies \frac{1}{2}k(x_{\max} - x_{\text{éq}})^2 = E_m - E_p(x_{\text{éq}}) = 2{,}610 - (-0{,}8125) = 3{,}4225\,\text{J}$.
-   - Ainsi $|x_{\max} - x_{\text{éq}}| = \sqrt{\frac{2 \times 3{,}4225}{50}} = \sqrt{0{,}1369} = 0{,}370\,\text{m}$. Comme on cherche l'abscisse maximale vers le bas ($x_{\max} > x_{\text{éq}}$), $x_{\max} = 0{,}350 + 0{,}370 = 0{,}720\,\text{m}$. Le chariot reste loin du point $B$, situé à $1{,}50\,\text{m}$ : le ressort mesure encore $0{,}780\,\text{m}$.
+<DsSolution title="Corrigé de la partie II" points="22 pts">
 
-4. **Nature du mouvement** (1 pt) :
-   - $E_p(x)$ est une parabole tournée vers le haut qui tend vers $+\infty$ lorsque $x \to \pm\infty$. La droite horizontale $E_m = \text{cte}$ coupe la courbe en deux points de rebroussement : il s'agit d'un **état lié**, donnant lieu à des oscillations périodiques entre $x_{\min} = 0{,}350 - 0{,}370 = -0{,}020\,\text{m}$ et $x_{\max}$.
+11. Théorème de l'énergie cinétique : $\frac{1}{2}mv^2 = F d = 5{,}0 \times 10^3 \times 20 = 1{,}0 \times 10^5\ \text{J}$ (le poids et la réaction du rail ne travaillent pas). $v = \sqrt{\frac{2 \times 10^5}{500}} = \sqrt{400} = 20\ \text{m}\cdot\text{s}^{-1}$.
+
+12. $a = \frac{F}{m} = 10\ \text{m}\cdot\text{s}^{-2}$, donc $t = \frac{20}{10} = 2{,}0\ \text{s}$. La puissance $F v$ est maximale à la fin : $5{,}0 \times 10^3 \times 20 = 100\ \text{kW}$.
+
+13. L'énergie mécanique se conserve. En notant $H$ la hauteur de la bosse et $v_1$ la vitesse au sommet : $v_1^2 = v^2 - 2gH = 400 - 300 = 100$, donc $v_1 = 10\ \text{m}\cdot\text{s}^{-1}$. Il s'arrête avant le sommet si $2gH > 400$, soit $H > 20\ \text{m}$.
+
+14. $\Delta E_c = W(\text{poids}) + W(\text{frottement})$ : $\frac{1}{2} \times 500 \times 36 - 1{,}0 \times 10^5 = -500 \times 10 \times 15 - 60\,f$. Donc $60\,f = 100\,000 - 75\,000 - 9000 = 16\,000\ \text{J}$ et $f \approx 2{,}7 \times 10^2\ \text{N}$.
+
+15. L'altitude au-dessus du bas vaut $R(1 - \cos\theta)$. Conservation de l'énergie mécanique : $v^2 = v_b^2 - 2gR(1 - \cos\theta)$.
+
+16. Au sommet, $\theta = \pi$ : $v_s^2 = v_b^2 - 4gR \ge gR$, donc $v_b^2 \ge 5gR = 250$. $v_b \ge \sqrt{250} = 10\sqrt{2{,}5} \approx 15{,}8\ \text{m}\cdot\text{s}^{-1}$.
+
+17. Équilibre là où $\frac{\mathrm{d}E_p}{\mathrm{d}x} = 0$, c'est-à-dire où la tangente est horizontale : $x = 30$, $75$ et $120\ \text{m}$. $x = 30$ et $x = 120\ \text{m}$ sont des minimums de $E_p$ : équilibres **stables**. $x = 75\ \text{m}$ est un maximum : équilibre **instable**.
+
+18. Le wagon ne peut aller que là où $E_p \le 50\ \text{kJ}$. Autour de $x = 30\ \text{m}$, cela donne $12 \le x \le 54\ \text{m}$. Il fait des allers-retours entre $x = 12\ \text{m}$ et $x = 54\ \text{m}$, où sa vitesse s'annule.
+
+19. L'énergie cinétique est maximale au fond du puits : $50 - 10 = 40\ \text{kJ}$. $v = \sqrt{\frac{2 \times 40\,000}{500}} = \sqrt{160} \approx 12{,}6\ \text{m}\cdot\text{s}^{-1}$.
+
+20. $F_x = -\frac{\mathrm{d}E_p}{\mathrm{d}x}$. Entre 75 et 120 m, $E_p$ diminue : $F_x > 0$, la force pousse vers les $x$ croissants. Pour passer, il faut franchir la bosse de $x = 75\ \text{m}$ : $E_m > 70\ \text{kJ}$.
 
 </DsSolution>
 
----
+## Partie III — Le bateau pirate (15 points)
 
-## Partie III — Oscillateur harmonique amorti (6 points)
+On assimile le bateau à un point matériel $M$ de masse $m = 4{,}0 \times 10^3\ \text{kg}$, au bout d'un bras rigide de masse négligeable et de longueur $L = 10\ \text{m}$. Le bras tourne sans frottement autour de $O$, sauf à la question 26.
 
-On réintroduit un faible amortisseur visqueux de coefficient $c = 0{,}250\,\text{kg}\cdot\text{s}^{-1}$ pendant que le chariot oscille autour de sa position d'équilibre $x_{\text{éq}}$. On note $u(t) = x(t) - x_{\text{éq}}$ l'écart à la position d'équilibre.
+<SchemaPlaceholder src="/images/physique-chimie/ds/01-bateau.svg" alt="Pendule : le point M est au bout d'un bras de longueur L fixé en O, qui fait l'angle thêta avec la verticale descendante ; base polaire u r et u thêta en M" caption="Figure 4 — Modèle du bateau pirate." />
 
-1. **(2 pts)** Établir l'équation différentielle canonique vérifiée par $u(t)$ en faisant apparaître la pulsation propre $\omega_0$ et le facteur de qualité $Q$.
-2. **(2 pts)** Calculer numériquement $\omega_0$, la période propre $T_0$ et le facteur de qualité $Q$. Dans quel régime d'amortissement se trouve le chariot ?
-3. **(2 pts)** Exprimer la pseudo-période $T_d$ des oscillations en fonction de $T_0$ et $Q$, puis la comparer numériquement à $T_0$. Combien de pseudo-périodes environ faut-il pour que l'amplitude des oscillations soit divisée par $e$ ?
+21. **(2 pts)** Donner le vecteur vitesse de $M$ dans la base polaire. Exprimer $\vec{u}_\theta$ sur la base cartésienne formée par la verticale descendante $\vec{u}_x$ et l'horizontale $\vec{u}_y$, dirigée vers la droite.
+22. **(2 pts)** Exprimer l'énergie potentielle de pesanteur $E_p(\theta)$, en la prenant nulle en bas.
+23. **(3 pts)** Déterminer les positions d'équilibre et leur stabilité, à l'aide de la dérivée seconde de $E_p$.
+24. **(3 pts)** Avec la conservation de l'énergie mécanique, établir l'équation du mouvement. La simplifier pour les petits angles et calculer la période des petites oscillations.
+25. **(2 pts)** Le bateau est lâché sans vitesse à $\theta = 60^\circ$. Calculer sa vitesse en bas.
+26. **(3 pts)** Avec les frottements, le bateau lâché à $60^\circ$ ne remonte qu'à $50^\circ$ après une oscillation complète. Calculer l'énergie perdue, puis la puissance moyenne que doit fournir un moteur pour entretenir le mouvement. On prendra $\cos 50^\circ \approx 0{,}64$ et la période de la question 24.
 
-<DsSolution title="Corrigé — Partie III : Oscillateur harmonique amorti" points="6 pts">
+<DsSolution title="Corrigé de la partie III" points="15 pts">
 
-1. **Équation différentielle canonique** (2 pts) :
-   - Le PFD projeté sur $\vec{u}_x$ donne $m\ddot{x} = mg\sin\alpha - c\dot{x} + k(L - \ell_0 - x)$.
-   - En utilisant $mg\sin\alpha + k(L - \ell_0 - x_{\text{éq}}) = 0$ et $u = x - x_{\text{éq}}$ ($\dot{u}=\dot{x}$, $\ddot{u}=\ddot{x}$), on obtient :
-     $$\ddot{u} + \frac{c}{m}\dot{u} + \frac{k}{m}u = 0 \quad \Longleftrightarrow \quad \ddot{u} + \frac{\omega_0}{Q}\dot{u} + \omega_0^2 u = 0$$
-   - Avec $\omega_0 = \sqrt{\frac{k}{m}}$ et $Q = \frac{m\omega_0}{c} = \frac{\sqrt{km}}{c}$.
+21. $\overrightarrow{OM} = L\,\vec{u}_r$, donc $\vec{v} = L\,\dot{\theta}\,\vec{u}_\theta$. $\vec{u}_\theta = -\sin\theta\,\vec{u}_x + \cos\theta\,\vec{u}_y$.
 
-2. **Grandeurs numériques et régime** (2 pts) :
-   - $\omega_0 = \sqrt{\frac{50}{0{,}500}} = \sqrt{100} = 10\,\text{rad}\cdot\text{s}^{-1}$.
-   - $T_0 = \frac{2\pi}{\omega_0} \approx 0{,}63\,\text{s}$.
-   - $Q = \frac{0{,}500 \times 10}{0{,}250} = 20$.
-   - Comme $Q > \frac{1}{2}$, le régime est **pseudo-périodique** (faiblement amorti).
+22. $M$ est à la hauteur $L - L\cos\theta$ au-dessus du point le plus bas : $E_p = mgL\,(1 - \cos\theta)$.
 
-3. **Pseudo-période et décroissance exponentielle** (2 pts) :
-   - La pulsation pseudo-périodique vaut $\omega_d = \omega_0\sqrt{1 - \frac{1}{4Q^2}}$, donc :
-     $$T_d = \frac{T_0}{\sqrt{1 - \frac{1}{4Q^2}}} \approx T_0\left(1 + \frac{1}{8Q^2}\right)$$
-     Avec $Q = 20$, $\frac{1}{8Q^2} \approx 0{,}0003$ : l'écart relatif est d'environ $0{,}03\,\%$, donc $T_d \approx T_0$.
-   - L'enveloppe des oscillations décroît en $e^{-t/\tau_{\text{env}}}$ avec $\tau_{\text{env}} = \frac{2m}{c} = \frac{2Q}{\omega_0} = \frac{Q}{\pi}T_0$.
-   - L'amplitude est divisée par $e$ au bout de $t = \tau_{\text{env}}$, soit environ $N = \frac{\tau_{\text{env}}}{T_d} \approx \frac{Q}{\pi} = \frac{20}{\pi} \approx 6{,}4$ pseudo-périodes.
+23. $\frac{\mathrm{d}E_p}{\mathrm{d}\theta} = mgL\sin\theta = 0$ pour $\theta = 0$ et $\theta = \pi$. $\frac{\mathrm{d}^2E_p}{\mathrm{d}\theta^2} = mgL\cos\theta$ : positive en $\theta = 0$, minimum, équilibre **stable** ; négative en $\theta = \pi$, maximum, équilibre **instable**.
+
+24. $E_m = \frac{1}{2}mL^2\dot{\theta}^2 + mgL(1 - \cos\theta)$ est constante. On dérive : $mL^2\dot{\theta}\ddot{\theta} + mgL\sin\theta\,\dot{\theta} = 0$. On simplifie par $\dot{\theta}$, qui n'est pas nulle en permanence : $\ddot{\theta} + \frac{g}{L}\sin\theta = 0$. Pour les petits angles, $\sin\theta \approx \theta$ : $\ddot{\theta} + \omega_0^2\,\theta = 0$ avec $\omega_0 = \sqrt{\frac{g}{L}} = 1{,}0\ \text{rad}\cdot\text{s}^{-1}$. $T_0 = \frac{2\pi}{\omega_0} \approx 6{,}3\ \text{s}$.
+
+25. $\frac{1}{2}mv^2 = mgL(1 - \cos 60^\circ)$, donc $v = \sqrt{2gL \times 0{,}5} = \sqrt{100} = 10\ \text{m}\cdot\text{s}^{-1}$.
+
+26. $mgL = 4{,}0 \times 10^5\ \text{J}$. L'énergie passe de $4{,}0 \times 10^5 \times 0{,}50 = 200\ \text{kJ}$ à $4{,}0 \times 10^5 \times 0{,}36 = 144\ \text{kJ}$ : le bateau perd $56\ \text{kJ}$ par oscillation. Puissance : $\frac{56 \times 10^3}{6{,}3} \approx 8{,}9\ \text{kW}$.
+
+</DsSolution>
+
+## Partie IV — L'amortisseur de la tour (13 points)
+
+On teste l'amortisseur sans passager, avec une gondole lestée ($m = 800\ \text{kg}$). En bas de la tour, elle s'accroche à un plateau de masse négligeable, relié au sol par un ressort de raideur $k = 8{,}0 \times 10^4\ \text{N}\cdot\text{m}^{-1}$ et par un amortisseur qui exerce la force $-h\,\vec{v}$. L'axe $(Ox)$ est dirigé vers le bas ; $x$ est la compression du ressort.
+
+27. **(2 pts)** Calculer la compression $x_{\text{eq}}$ du ressort à l'équilibre.
+28. **(3 pts)** On note $X = x - x_{\text{eq}}$. Établir l'équation différentielle vérifiée par $X(t)$ et la mettre sous la forme $\ddot{X} + \dfrac{\omega_0}{Q}\,\dot{X} + \omega_0^2\,X = 0$. Exprimer $\omega_0$ et $Q$.
+29. **(2 pts)** Calculer $\omega_0$ et la valeur de $h$ qui correspond au régime critique.
+
+La figure 5 donne $X(t)$ pour trois amortisseurs différents. À $t = 0$, la gondole passe par la position d'équilibre, $X(0) = 0$, avec la même vitesse $v_0$ dans les trois cas.
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/01-regimes.svg" alt="Trois courbes qui partent de zéro : A oscille autour de zéro en s'amortissant ; B monte puis revient vite à zéro ; C monte peu et revient très lentement" caption="Figure 5 — Écart à l'équilibre pour trois amortisseurs." />
+
+30. **(3 pts)** Les trois facteurs de qualité sont $0{,}2$, $0{,}5$ et $4$. Les attribuer aux courbes en justifiant. Relever la pseudo-période de la courbe qui oscille et la comparer à $\frac{2\pi}{\omega_0}$.
+31. **(3 pts)** En régime critique, $X(t) = v_0\,t\,\mathrm{e}^{-\omega_0 t}$. Vérifier les conditions initiales. Déterminer par le calcul l'instant où l'écart est maximal et sa valeur pour $v_0 = 6{,}8\ \text{m}\cdot\text{s}^{-1}$, puis vérifier sur la figure 5. On donne $\frac{1}{\mathrm{e}} \approx 0{,}37$.
+
+<DsSolution title="Corrigé de la partie IV" points="13 pts">
+
+27. À l'équilibre, $mg = k\,x_{\text{eq}}$ : $x_{\text{eq}} = \frac{8000}{8{,}0 \times 10^4} = 0{,}10\ \text{m}$.
+
+28. $m\ddot{x} = mg - kx - h\dot{x}$. Avec $mg = kx_{\text{eq}}$ : $m\ddot{X} + h\dot{X} + kX = 0$. On divise par $m$ : $\omega_0 = \sqrt{\dfrac{k}{m}}$ et $\dfrac{\omega_0}{Q} = \dfrac{h}{m}$, donc $Q = \dfrac{\sqrt{km}}{h}$.
+
+29. $\omega_0 = \sqrt{\frac{8{,}0 \times 10^4}{800}} = 10\ \text{rad}\cdot\text{s}^{-1}$. Régime critique : $Q = \frac{1}{2}$, donc $h = 2\sqrt{km} = 2\sqrt{6{,}4 \times 10^7} = 1{,}6 \times 10^4\ \text{kg}\cdot\text{s}^{-1}$.
+
+30. A oscille : pseudopériodique, $Q > \frac{1}{2}$, donc $Q = 4$. B et C n'oscillent pas. B revient le plus vite à l'équilibre : régime critique, $Q = 0{,}5$. C est la plus lente : apériodique, $Q = 0{,}2$.
+
+    La courbe A recoupe l'axe dans le même sens à $t = 0$ et $t \approx 0{,}63\ \text{s}$ : c'est la pseudo-période. $\frac{2\pi}{\omega_0} = 0{,}63\ \text{s}$ : presque la même valeur, car l'amortissement est faible.
+
+31. $X(0) = 0$. $\dot{X}(t) = v_0\,(1 - \omega_0 t)\,\mathrm{e}^{-\omega_0 t}$, donc $\dot{X}(0) = v_0$. L'écart est maximal quand $\dot{X} = 0$ : $t = \frac{1}{\omega_0} = 0{,}10\ \text{s}$. $X_{\max} = \frac{v_0}{\omega_0\,\mathrm{e}} = 0{,}68 \times 0{,}37 \approx 0{,}25\ \text{m}$. C'est bien le sommet de la courbe B.
+
+</DsSolution>
+
+## Partie V — L'air, puis l'élastique (10 points)
+
+Pour contrôler la partie I, on simule la première phase de la chute de la gondole avec une force de frottement de l'air de norme $k_a\,v^2$, où $k_a = 1{,}6\ \text{kg}\cdot\text{m}^{-1}$.
+
+32. **(2 pts)** Exprimer la vitesse limite que la gondole atteindrait dans une chute très longue. La calculer. On donne $\sqrt{0{,}50} \approx 0{,}71$.
+33. **(3 pts)** Compléter les trois lignes marquées `...` du programme, avec la méthode d'Euler. L'axe est dirigé vers le bas.
+
+```python
+g, m, ka = 10, 800, 1.6
+dt = 0.01
+t, v, z = 0, 0, 0
+while z < 31.25:
+    a = ...
+    z = ...
+    v = ...
+    t = t + dt
+print(t, v)
+```
+
+34. **(1 pt)** Le programme affiche une durée de $2{,}54\ \text{s}$ et une vitesse de $24{,}4\ \text{m}\cdot\text{s}^{-1}$. Calculer l'écart relatif avec la vitesse de la question 2 et conclure.
+35. **(4 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Le parc veut ouvrir un saut à l'élastique du haut d'une grue de $40\ \text{m}$. Un sauteur de $80\ \text{kg}$ et de $2\ \text{m}$ est attaché par les pieds à un élastique de longueur à vide $12\ \text{m}$. Sa tête doit rester à au moins $4\ \text{m}$ du sol. Quelle raideur l'élastique doit-il avoir ? Le sauteur supporte-t-il la force maximale, sachant qu'on limite celle-ci à quatre fois son poids ?
+
+<DsSolution title="Corrigé de la partie V" points="10 pts">
+
+32. À la vitesse limite, l'accélération est nulle : $mg = k_a\,v_{\text{lim}}^2$. $v_{\text{lim}} = \sqrt{\frac{mg}{k_a}} = \sqrt{\frac{8000}{1{,}6}} = \sqrt{5000} \approx 71\ \text{m}\cdot\text{s}^{-1}$.
+
+33. Le PFD donne $a = g - \frac{k_a v^2}{m}$ ; pendant `dt`, la position augmente de `v * dt` et la vitesse de `a * dt`. On calcule la nouvelle position **avant** de changer la vitesse, car Euler utilise les valeurs du début de l'intervalle :
+
+    ```python
+        a = g - ka * v ** 2 / m
+        z = z + v * dt
+        v = v + a * dt
+    ```
+
+34. Sans l'air : $25\ \text{m}\cdot\text{s}^{-1}$. L'écart relatif vaut $\frac{0{,}6}{25} \approx 2{,}4\,\%$ : négliger l'air dans la partie I était raisonnable.
+
+35. **Modèle** : l'élastique se comporte comme un ressort de raideur $k$ quand il est tendu ; on néglige l'air et la masse de l'élastique ; le sauteur part sans vitesse.
+
+    **Distance disponible** : au point le plus bas, le sauteur a la tête en bas, à $4\ \text{m}$ du sol au moins. Ses pieds, attachés à l'élastique, sont alors à $6\ \text{m}$ du sol : l'élastique mesure au plus $40 - 6 = 34\ \text{m}$, soit un allongement d'au plus $34 - 12 = 22\ \text{m}$.
+
+    **Descente du centre de gravité** : il est à $1\ \text{m}$ au-dessus de la plateforme au départ ($41\ \text{m}$) et à $5\ \text{m}$ du sol à l'arrivée : il descend de $36\ \text{m}$.
+
+    **Énergie** : la vitesse est nulle en haut et en bas, donc $mg \times 36 = \frac{1}{2}k \times 22^2$ et $k = \frac{2 \times 800 \times 36}{484} \approx 119\ \text{N}\cdot\text{m}^{-1}$. Il faut une raideur d'**au moins** $1{,}2 \times 10^2\ \text{N}\cdot\text{m}^{-1}$ : un élastique plus souple laisserait descendre le sauteur trop bas. (En prenant $34\ \text{m}$, la descente des pieds, on trouve $112\ \text{N}\cdot\text{m}^{-1}$ : la démarche est acceptée.)
+
+    **Force maximale**, en bas : $22\,k \approx 2{,}6 \times 10^3\ \text{N}$, soit environ $3{,}3$ fois le poids ($800\ \text{N}$). C'est moins que 4 : la solution convient.
 
 </DsSolution>
