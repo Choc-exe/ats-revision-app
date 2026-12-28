@@ -1,4 +1,18 @@
-## Exercice 1 — Résistance mesurée au multimètre
+## Exercice 1 — Écrire un résultat
+
+1. Écrire correctement chaque résultat, avec un ou deux chiffres significatifs pour l'incertitude-type : a) $L = 12{,}3476\ \text{m}$ avec $u(L) = 0{,}0312\ \text{m}$ ; b) $m = 1532\ \text{g}$ avec $u(m) = 47\ \text{g}$ ; c) $c = 342{,}81\ \text{m}\cdot\text{s}^{-1}$ avec $u(c) = 2{,}9\ \text{m}\cdot\text{s}^{-1}$.
+2. Une règle est graduée en millimètres. Quelle est l'incertitude-type d'une lecture ? On donne $\sqrt{12} \approx 3{,}5$.
+3. Un groupe mesure $g = 9{,}74 \pm 0{,}04\ \text{m}\cdot\text{s}^{-2}$ et un autre $g = 9{,}6 \pm 0{,}2\ \text{m}\cdot\text{s}^{-2}$ (incertitudes-types). La valeur locale est $9{,}81\ \text{m}\cdot\text{s}^{-2}$. Quelles mesures sont compatibles ? Laquelle est la plus précise ?
+
+<DsSolution title="Corrigé">
+
+1. a) $L = (12{,}35 \pm 0{,}03)\ \text{m}$. b) $m = (1{,}53 \pm 0{,}05)\ \text{kg}$. c) $c = (343 \pm 3)\ \text{m}\cdot\text{s}^{-1}$. Le dernier chiffre du résultat est à la même place que celui de l'incertitude.
+2. $u = \dfrac{1}{\sqrt{12}} \approx 0{,}29\ \text{mm}$.
+3. Premier groupe : $z = \dfrac{0{,}07}{0{,}04} \approx 1{,}8 \le 2$, compatible. Second groupe : $z = \dfrac{0{,}21}{0{,}2} \approx 1{,}1$, compatible aussi. La première mesure est la plus précise, car son incertitude est cinq fois plus petite. Être compatible ne veut pas dire être précis.
+
+</DsSolution>
+
+## Exercice 2 — Résistance mesurée au multimètre
 
 La notice d'un voltmètre indique une précision de $\pm(0{,}5\,\% + 2\ \text{digits})$, le digit valant $0{,}01\ \text{V}$. On lit $U = 6{,}00\ \text{V}$. L'ampèremètre donne $I = 0{,}200\ \text{A}$ avec $u(I) = 0{,}002\ \text{A}$.
 1. Calculer la demi-largeur de l'intervalle, puis l'incertitude-type $u(U)$ (loi uniforme, $\sqrt{3} \approx 1{,}73$).
@@ -13,7 +27,7 @@ La notice d'un voltmètre indique une précision de $\pm(0{,}5\,\% + 2\ \text{di
 
 </DsSolution>
 
-## Exercice 2 — Mesures répétées
+## Exercice 3 — Mesures répétées
 
 Cinq mesures d'une période donnent, en secondes : $1{,}40$ ; $1{,}44$ ; $1{,}42$ ; $1{,}38$ ; $1{,}46$.
 1. Calculer la moyenne et l'écart-type expérimental ($\sqrt{10} \approx 3{,}16$).
@@ -28,7 +42,26 @@ Cinq mesures d'une période donnent, en secondes : $1{,}40$ ; $1{,}44$ ; $1{,}42
 
 </DsSolution>
 
-## Exercice 3 — Linéarisation
+## Exercice 4 — Quelle mesure faut-il améliorer ?
+
+Un cylindre métallique a une masse $m = 54{,}0\ \text{g}$ avec $u(m) = 0{,}1\ \text{g}$, un diamètre $d = 2{,}00\ \text{cm}$ avec $u(d) = 0{,}01\ \text{cm}$ et une hauteur $h = 6{,}35\ \text{cm}$ avec $u(h) = 0{,}02\ \text{cm}$.
+1. Exprimer sa masse volumique $\rho$ et la calculer. On donne $\dfrac{54{,}0}{6{,}35\,\pi} \approx 2{,}71$.
+2. Exprimer l'incertitude-type relative de $\rho$ en fonction de celles de $m$, $d$ et $h$. La calculer.
+3. Écrire le résultat. L'aluminium a une masse volumique de $2{,}70\ \text{g}\cdot\text{cm}^{-3}$ : est-ce compatible ?
+4. Quelle grandeur faut-il mesurer plus précisément en priorité ? Quel instrument utiliser ?
+5. On mesure le diamètre avec $u(d) = 0{,}001\ \text{cm}$. Que devient l'incertitude relative ?
+
+<DsSolution title="Corrigé">
+
+1. $\rho = \dfrac{4m}{\pi d^2h} = \dfrac{4 \times 54{,}0}{\pi \times 4{,}00 \times 6{,}35} \approx 2{,}71\ \text{g}\cdot\text{cm}^{-3}$.
+2. $\dfrac{u(\rho)}{\rho} = \sqrt{\left(\dfrac{u(m)}{m}\right)^2 + \left(2\,\dfrac{u(d)}{d}\right)^2 + \left(\dfrac{u(h)}{h}\right)^2}$. Les trois termes valent $0{,}19\,\%$, $2 \times 0{,}50 = 1{,}0\,\%$ et $0{,}31\,\%$. Le total est d'environ $1{,}1\,\%$.
+3. $u(\rho) \approx 0{,}03$, donc $\rho = (2{,}71 \pm 0{,}03)\ \text{g}\cdot\text{cm}^{-3}$. $z = \dfrac{0{,}01}{0{,}03} \approx 0{,}3$ : c'est compatible avec l'aluminium.
+4. Le diamètre : il est au carré, et son terme domine largement les autres. On prend un micromètre au lieu d'une règle ou d'un pied à coulisse.
+5. Son terme devient $0{,}10\,\%$ : $\sqrt{0{,}19^2 + 0{,}10^2 + 0{,}31^2} \approx 0{,}38\,\%$. C'est maintenant la hauteur qui limite la précision.
+
+</DsSolution>
+
+## Exercice 5 — Linéarisation
 
 La vitesse limite d'une bille dans un liquide suit la loi $v = k\,r^n$. On a mesuré $v = 2{,}0\ \text{cm}\cdot\text{s}^{-1}$ pour $r = 1{,}0\ \text{mm}$ et $v = 8{,}0\ \text{cm}\cdot\text{s}^{-1}$ pour $r = 2{,}0\ \text{mm}$.
 1. Quelles grandeurs tracer pour obtenir une droite de pente $n$ ?
@@ -43,7 +76,7 @@ La vitesse limite d'une bille dans un liquide suit la loi $v = k\,r^n$. On a mes
 
 </DsSolution>
 
-## Exercice 4 — Monte-Carlo en Python
+## Exercice 6 — Monte-Carlo en Python
 
 On mesure les côtés d'un rectangle : $a = 20{,}0\ \text{cm}$ et $b = 10{,}0\ \text{cm}$, avec $u(a) = u(b) = 0{,}1\ \text{cm}$ (loi normale).
 1. Calculer l'aire et son incertitude-type par la formule de propagation ($\sqrt{5} \approx 2{,}24$).
@@ -76,6 +109,67 @@ for val in S:
 
 print("S    =", round(moyenne, 1), "cm2")
 print("u(S) =", round(math.sqrt(carres / (N - 1)), 1), "cm2")
+```
+
+</DsSolution>
+
+## Exercice 7 — Mesurer g avec un pendule (niveau DS)
+
+Pour un pendule simple de longueur $\ell$, la période des petites oscillations est $T = 2\pi\sqrt{\dfrac{\ell}{g}}$. On mesure la longueur $L$ du fil seul, jusqu'au haut de la bille, et la durée de $20$ oscillations avec une cellule photoélectrique. On obtient :
+
+| $L$ (m) | $0{,}200$ | $0{,}400$ | $0{,}600$ | $0{,}800$ | $1{,}000$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $T^2$ ($\text{s}^2$) | $0{,}85$ | $1{,}65$ | $2{,}46$ | $3{,}26$ | $4{,}07$ |
+
+1. Pourquoi mesurer $20$ oscillations plutôt qu'une seule ? L'incertitude-type sur la durée totale vaut $0{,}02\ \text{s}$. Que vaut $u(T)$ ?
+2. Pourquoi trace-t-on $T^2$ en fonction de $L$ ? Quelle pente attend-on ?
+3. Un logiciel donne $T^2 = aL + b$, avec $a = 4{,}025\ \text{s}^2\cdot\text{m}^{-1}$, $u(a) = 0{,}006\ \text{s}^2\cdot\text{m}^{-1}$, $b = 0{,}043\ \text{s}^2$ et $u(b) = 0{,}004\ \text{s}^2$. Calculer $g$ et son incertitude-type. On donne $4\pi^2 \approx 39{,}48$.
+4. L'ordonnée à l'origine est-elle compatible avec $0$ ? Que peut-on en conclure ?
+5. La vraie longueur du pendule va jusqu'au centre de la bille : $\ell = L + r$. Montrer que $b = a\,r$ et en déduire le rayon $r$ de la bille.
+6. Cette erreur sur la longueur a-t-elle faussé la valeur de $g$ ? Qu'aurait-on trouvé avec une seule mesure, pour $L = 0{,}200\ \text{m}$ et $T^2 = 0{,}85\ \text{s}^2$, en oubliant le rayon de la bille ?
+
+<DsSolution title="Corrigé">
+
+1. L'erreur de déclenchement est la même pour une ou vingt oscillations. En divisant par $20$, on la divise aussi : $u(T) = \dfrac{0{,}02}{20} = 0{,}001\ \text{s}$.
+2. $T^2 = \dfrac{4\pi^2}{g}\,\ell$ : c'est une fonction affine de $L$, alors que $T$ ne l'est pas. La pente attendue est $\dfrac{4\pi^2}{g} \approx 4{,}02\ \text{s}^2\cdot\text{m}^{-1}$.
+3. $g = \dfrac{4\pi^2}{a} = \dfrac{39{,}48}{4{,}025} \approx 9{,}81\ \text{m}\cdot\text{s}^{-2}$. $\dfrac{u(g)}{g} = \dfrac{u(a)}{a} \approx 0{,}15\,\%$, donc $u(g) \approx 0{,}015$ : $g = (9{,}81 \pm 0{,}02)\ \text{m}\cdot\text{s}^{-2}$.
+4. $\dfrac{|b|}{u(b)} = \dfrac{0{,}043}{0{,}004} \approx 11 > 2$ : non. Il y a une erreur systématique sur $L$, la même pour tous les points.
+5. $T^2 = a(L + r) = aL + ar$. Donc $r = \dfrac{b}{a} = \dfrac{0{,}043}{4{,}025} \approx 1{,}1\ \text{cm}$.
+6. Non : l'erreur décale la droite, mais ne change pas sa pente. Avec une seule mesure, $g = \dfrac{4\pi^2L}{T^2} = \dfrac{39{,}48 \times 0{,}200}{0{,}85} \approx 9{,}3\ \text{m}\cdot\text{s}^{-2}$ : une erreur de $5\,\%$. C'est l'intérêt de tracer une droite.
+
+</DsSolution>
+
+## Exercice 8 — Étalonner un capteur de température (niveau DS)
+
+La résistance d'une thermistance varie avec la température absolue $T$ suivant la loi $R = R_0\,\exp\left(B\left(\dfrac{1}{T} - \dfrac{1}{T_0}\right)\right)$, avec $T_0 = 300\ \text{K}$. On mesure $R = 10{,}0\ \text{k}\Omega$ à $300\ \text{K}$, $6{,}82\ \text{k}\Omega$ à $310\ \text{K}$ et $4{,}77\ \text{k}\Omega$ à $320\ \text{K}$.
+1. Quelles grandeurs faut-il porter en abscisse et en ordonnée pour obtenir une droite ? Que valent sa pente et son ordonnée à l'origine ?
+2. Avec les mesures à $300\ \text{K}$ et à $320\ \text{K}$, calculer $B$. On donne $\ln\dfrac{10{,}0}{4{,}77} \approx 0{,}740$ et $\dfrac{1}{300} - \dfrac{1}{320} \approx 2{,}08 \times 10^{-4}\ \text{K}^{-1}$.
+3. Vérifier que la mesure à $310\ \text{K}$ est en accord avec ce modèle. On donne $\dfrac{1}{300} - \dfrac{1}{310} \approx 1{,}075 \times 10^{-4}\ \text{K}^{-1}$ et $\mathrm{e}^{-0{,}383} \approx 0{,}682$.
+4. Exprimer $T$ en fonction de $R$. Montrer que $u(T) = \dfrac{T^2}{B}\,\dfrac{u(R)}{R}$.
+5. L'ohmmètre a une incertitude-type relative de $1{,}0\,\%$. Calculer $u(T)$ autour de $310\ \text{K}$.
+6. Écrire une fonction Python `temperature(R)` qui renvoie la température en degrés Celsius, puis une fonction `ecarts(mesures, T_ref)` qui reçoit une liste de résistances et la liste des vraies températures, et renvoie la liste des écarts (température calculée moins température vraie, en degrés Celsius). Le module `math` est importé, et `R0`, `B` et `T0` sont déjà définis.
+
+<DsSolution title="Corrigé">
+
+1. $\ln R = \dfrac{B}{T} + \left(\ln R_0 - \dfrac{B}{T_0}\right)$ : on porte $\ln R$ en fonction de $\dfrac{1}{T}$. La pente est $B$ et l'ordonnée à l'origine est $\ln R_0 - \dfrac{B}{T_0}$.
+2. $\ln\dfrac{R(300)}{R(320)} = B\left(\dfrac{1}{300} - \dfrac{1}{320}\right)$, donc $B = \dfrac{0{,}740}{2{,}08 \times 10^{-4}} \approx 3{,}56 \times 10^3\ \text{K}$.
+3. $R(310) = 10{,}0 \times \exp\left(-3560 \times 1{,}075 \times 10^{-4}\right) = 10{,}0 \times \mathrm{e}^{-0{,}383} \approx 6{,}82\ \text{k}\Omega$ : c'est bien la valeur mesurée.
+4. $\dfrac{1}{T} = \dfrac{1}{T_0} + \dfrac{1}{B}\ln\dfrac{R}{R_0}$. On dérive par rapport à $R$ : $-\dfrac{1}{T^2}\,\dfrac{\mathrm{d}T}{\mathrm{d}R} = \dfrac{1}{BR}$. Donc $u(T) = \left|\dfrac{\mathrm{d}T}{\mathrm{d}R}\right|u(R) = \dfrac{T^2}{B}\,\dfrac{u(R)}{R}$.
+5. $u(T) = \dfrac{310^2}{3560} \times 0{,}010 \approx 0{,}27\ \text{K}$.
+6. La conversion en degrés Celsius se fait à la fin.
+
+```python
+def temperature(R):
+    assert R > 0
+    inverse = 1 / T0 + math.log(R / R0) / B
+    return 1 / inverse - 273.15
+
+def ecarts(mesures, T_ref):
+    assert len(mesures) == len(T_ref)
+    resultat = []
+    for i in range(0, len(mesures)):
+        resultat.append(temperature(mesures[i]) - T_ref[i])
+    return resultat
 ```
 
 </DsSolution>

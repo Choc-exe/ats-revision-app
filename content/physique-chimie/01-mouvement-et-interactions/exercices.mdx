@@ -1,4 +1,21 @@
-## Exercice 1 — Tir d'une balle
+## Exercice 1 — Un skieur dans la pente
+
+Un skieur de masse $m = 80\ \text{kg}$ part sans vitesse sur une piste rectiligne inclinée de $30^\circ$. On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
+1. On néglige les frottements. Faire le bilan des forces et calculer son accélération.
+2. Quelle est sa vitesse après $40\ \text{m}$ de descente ?
+3. Les frottements ont en réalité une norme constante de $120\ \text{N}$. Reprendre les deux calculs. On donne $\sqrt{280} \approx 16{,}7$.
+4. Retrouver cette dernière vitesse avec le théorème de l'énergie cinétique.
+
+<DsSolution title="Corrigé">
+
+1. Le skieur subit son poids et la réaction du sol, perpendiculaire à la piste. On projette le principe fondamental sur la direction de la pente : $ma = mg\sin 30^\circ$, donc $a = 5{,}0\ \text{m}\cdot\text{s}^{-2}$. La masse n'intervient pas.
+2. $v = at$ et $d = \frac{1}{2}at^2$, donc $v = \sqrt{2ad} = \sqrt{400} = 20\ \text{m}\cdot\text{s}^{-1}$.
+3. $ma = mg\sin 30^\circ - f$, donc $a = \dfrac{400 - 120}{80} = 3{,}5\ \text{m}\cdot\text{s}^{-2}$ et $v = \sqrt{2 \times 3{,}5 \times 40} = \sqrt{280} \approx 16{,}7\ \text{m}\cdot\text{s}^{-1}$.
+4. Le poids travaille sur la hauteur $h = 40\sin 30^\circ = 20\ \text{m}$. La réaction du sol ne travaille pas. $\frac{1}{2}mv^2 = mgh - f\,d = 16\,000 - 4800 = 11\,200\ \text{J}$, donc $v^2 = 280$.
+
+</DsSolution>
+
+## Exercice 2 — Tir d'une balle
 
 Une balle est lancée depuis le sol avec une vitesse $v_0 = 20\ \text{m}\cdot\text{s}^{-1}$, à $30^\circ$ au-dessus de l'horizontale. On néglige l'air et on prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
 1. Établir les équations horaires $x(t)$ et $z(t)$.
@@ -13,7 +30,7 @@ Une balle est lancée depuis le sol avec une vitesse $v_0 = 20\ \text{m}\cdot\te
 
 </DsSolution>
 
-## Exercice 2 — Parachutiste
+## Exercice 3 — Parachutiste
 
 Un parachutiste de masse totale $m = 80\ \text{kg}$ descend verticalement. L'air exerce une force $\vec{f} = -\lambda\vec{v}$ avec $\lambda = 160\ \text{kg}\cdot\text{s}^{-1}$. On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$. À $t = 0$, il ouvre son parachute avec une vitesse $v_0 = 25\ \text{m}\cdot\text{s}^{-1}$.
 1. Établir l'équation différentielle vérifiée par $v(t)$.
@@ -28,7 +45,24 @@ Un parachutiste de masse totale $m = 80\ \text{kg}$ descend verticalement. L'air
 
 </DsSolution>
 
-## Exercice 3 — Loop
+## Exercice 4 — Freiner sur l'autoroute
+
+Une voiture de $1200\ \text{kg}$ roule à $25\ \text{m}\cdot\text{s}^{-1}$ sur une route horizontale. Elle s'arrête en $50\ \text{m}$ sous l'effet d'une force de freinage constante.
+1. Calculer cette force avec le théorème de l'énergie cinétique.
+2. En déduire la décélération et la durée du freinage.
+3. Quelle puissance moyenne les freins dissipent-ils ? La comparer à celle d'un radiateur de $1{,}5\ \text{kW}$.
+4. Sur route mouillée, la force est deux fois plus petite. Que devient la distance de freinage ? Et si la vitesse double sur route sèche ?
+
+<DsSolution title="Corrigé">
+
+1. $0 - \frac{1}{2}mv^2 = -F\,d$, donc $F = \dfrac{1200 \times 625}{2 \times 50} = 7{,}5 \times 10^3\ \text{N}$.
+2. $a = \dfrac{F}{m} = 6{,}25\ \text{m}\cdot\text{s}^{-2}$. $\Delta t = \dfrac{v}{a} = 4{,}0\ \text{s}$.
+3. L'énergie cinétique vaut $375\ \text{kJ}$, dissipée en $4{,}0\ \text{s}$ : environ $94\ \text{kW}$, soit plus de $60$ radiateurs. C'est pourquoi les disques chauffent autant.
+4. $d = \dfrac{mv^2}{2F}$. Si $F$ est divisée par $2$, la distance double : $100\ \text{m}$. Si $v$ double, la distance est multipliée par $4$ : $200\ \text{m}$.
+
+</DsSolution>
+
+## Exercice 5 — Loop
 
 Un chariot de masse $m$ part sans vitesse d'une hauteur $h$, puis entre dans une boucle verticale de rayon $R$. On néglige les frottements. On donne : au sommet, l'accélération du chariot est dirigée vers le centre et vaut $\dfrac{v^2}{R}$.
 1. Exprimer sa vitesse $v$ au sommet de la boucle.
@@ -41,7 +75,7 @@ Un chariot de masse $m$ part sans vitesse d'une hauteur $h$, puis entre dans une
 
 </DsSolution>
 
-## Exercice 4 — Suspension de moto
+## Exercice 6 — Suspension de moto
 
 Une suspension est modélisée par une masse $m = 100\ \text{kg}$, un ressort $k = 1{,}0 \times 10^4\ \text{N}\cdot\text{m}^{-1}$ et un amortisseur de coefficient $\lambda$. L'écart $x$ à l'équilibre vérifie $m\ddot{x} + \lambda\dot{x} + kx = 0$.
 1. Calculer $\omega_0$ et exprimer $Q$.
@@ -53,5 +87,65 @@ Une suspension est modélisée par une masse $m = 100\ \text{kg}$, un ressort $k
 1. $\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{100} = 10\ \text{rad}\cdot\text{s}^{-1}$. $\frac{\omega_0}{Q} = \frac{\lambda}{m}$, donc $Q = \frac{m\omega_0}{\lambda}$.
 2. $Q = \frac{1}{2}$ : $\lambda_c = 2m\omega_0 = 2000\ \text{kg}\cdot\text{s}^{-1}$.
 3. $Q = \frac{1000}{400} = 2{,}5 > \frac{1}{2}$ : régime pseudo-périodique. La moto oscille plusieurs fois après une bosse : l'amortisseur est trop faible.
+
+</DsSolution>
+
+## Exercice 7 — Un interrupteur à deux positions (niveau DS)
+
+La lame d'un interrupteur, de masse équivalente $m = 10\ \text{g}$, se déplace sur un axe $(Ox)$. Son énergie potentielle est $E_p(x) = E_0\left[\left(\dfrac{x}{a}\right)^4 - 2\left(\dfrac{x}{a}\right)^2\right]$, avec $E_0 = 4{,}0\ \text{mJ}$ et $a = 2{,}0\ \text{mm}$. On néglige les frottements dans un premier temps.
+1. Déterminer les trois positions d'équilibre et leur stabilité.
+2. Tracer l'allure de $E_p(x)$. Quelle énergie faut-il au moins fournir à la lame, au repos en $x = a$, pour qu'elle bascule de l'autre côté ?
+3. Quelle vitesse minimale faut-il lui donner en $x = a$ pour cela ? On donne $\sqrt{0{,}80} \approx 0{,}89$.
+4. La lame est lâchée sans vitesse très près de $x = a$. On pose $x = a + X$. Montrer que $E_p \approx -E_0 + \dfrac{4E_0}{a^2}\,X^2$. À quel ressort cela correspond-il ?
+5. En déduire la fréquence des petites oscillations. On donne $\sqrt{8{,}0 \times 10^5} \approx 890$ et $\dfrac{890}{2\pi} \approx 140$.
+6. Pourquoi a-t-on besoin de frottements dans un vrai interrupteur ?
+
+<DsSolution title="Corrigé">
+
+1. $E_p'(x) = \dfrac{4E_0}{a}\left[\left(\dfrac{x}{a}\right)^3 - \dfrac{x}{a}\right]$ s'annule en $x = 0$, $x = a$ et $x = -a$. $E_p''(x) = \dfrac{4E_0}{a^2}\left[3\left(\dfrac{x}{a}\right)^2 - 1\right]$ : négative en $0$ (équilibre **instable**), positive en $\pm a$ (équilibres **stables**).
+2. La courbe a deux puits, en $x = \pm a$, de profondeur $-E_0$, séparés par une bosse de hauteur $0$ en $x = 0$. Il faut fournir au moins $E_0 = 4{,}0\ \text{mJ}$.
+3. $\frac{1}{2}mv^2 = E_0$, donc $v = \sqrt{\dfrac{2 \times 4{,}0 \times 10^{-3}}{1{,}0 \times 10^{-2}}} = \sqrt{0{,}80} \approx 0{,}89\ \text{m}\cdot\text{s}^{-1}$.
+4. Au voisinage d'un minimum, $E_p(a + X) \approx E_p(a) + \frac{1}{2}E_p''(a)\,X^2$, avec $E_p(a) = -E_0$ et $E_p''(a) = \dfrac{8E_0}{a^2}$. C'est l'énergie d'un ressort de raideur $k = \dfrac{8E_0}{a^2} = \dfrac{3{,}2 \times 10^{-2}}{4{,}0 \times 10^{-6}} = 8{,}0 \times 10^3\ \text{N}\cdot\text{m}^{-1}$.
+5. $\omega_0 = \sqrt{\dfrac{k}{m}} = \sqrt{8{,}0 \times 10^5} \approx 890\ \text{rad}\cdot\text{s}^{-1}$ et $f_0 = \dfrac{\omega_0}{2\pi} \approx 140\ \text{Hz}$.
+6. Sans frottement, l'énergie mécanique se conserve : une lame qui a basculé garderait assez d'énergie pour revenir, et elle ne s'arrêterait jamais. Les frottements dissipent son énergie et elle reste au fond d'un des deux puits.
+
+</DsSolution>
+
+## Exercice 8 — Pourquoi les nuages ne tombent-ils pas ? (niveau DS)
+
+On étudie la chute verticale de gouttes d'eau dans l'air immobile. On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$, $\rho_e = 1{,}0 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$ et on néglige la poussée d'Archimède.
+**Gouttelette de nuage.** Son rayon vaut $r = 10\ \mu\text{m}$. L'air exerce la force $\vec{f} = -6\pi\eta r\,\vec{v}$, avec $\eta = 1{,}8 \times 10^{-5}\ \text{Pa}\cdot\text{s}$.
+1. Établir l'équation différentielle vérifiée par la vitesse. Montrer que la vitesse limite vaut $v_{\ell} = \dfrac{2\rho_e g r^2}{9\eta}$ et la calculer.
+2. Exprimer le temps caractéristique $\tau$ en fonction de $v_\ell$ et de $g$. Le calculer et commenter.
+3. Combien de temps mettrait la gouttelette pour descendre de $1{,}0\ \text{km}$ ? Pourquoi un nuage semble-t-il flotter ?
+**Goutte de pluie.** Son rayon vaut $R = 1{,}0\ \text{mm}$. La force de l'air est maintenant $f = 0{,}25\,\rho_a\,\pi R^2\,v^2$, avec $\rho_a = 1{,}2\ \text{kg}\cdot\text{m}^{-3}$.
+4. Exprimer sa vitesse limite et la calculer. On donne $\sqrt{44{,}4} \approx 6{,}7$.
+5. Quelle vitesse aurait-elle au sol, après une chute de $2{,}0\ \text{km}$, s'il n'y avait pas d'air ?
+6. Écrire un programme Python qui calcule, avec la méthode d'Euler, la distance de chute au bout de laquelle la goutte de pluie atteint $95\,\%$ de sa vitesse limite. On posera $v' = g - \beta v^2$, avec $\beta = 0{,}225\ \text{m}^{-1}$.
+
+<DsSolution title="Corrigé">
+
+1. Sur un axe vertical vers le bas : $m\dot{v} = mg - 6\pi\eta r\,v$, avec $m = \frac{4}{3}\pi r^3\rho_e$. À la vitesse limite, $\dot{v} = 0$ : $v_\ell = \dfrac{mg}{6\pi\eta r} = \dfrac{2\rho_e g r^2}{9\eta} = \dfrac{2 \times 10^3 \times 10 \times 10^{-10}}{9 \times 1{,}8 \times 10^{-5}} \approx 1{,}2 \times 10^{-2}\ \text{m}\cdot\text{s}^{-1}$.
+2. $\dot{v} + \dfrac{v}{\tau} = g$, avec $\tau = \dfrac{m}{6\pi\eta r} = \dfrac{v_\ell}{g} \approx 1{,}2\ \text{ms}$. La vitesse limite est atteinte presque tout de suite.
+3. $\dfrac{1000}{1{,}2 \times 10^{-2}} \approx 8 \times 10^4\ \text{s}$, soit presque une journée. Le moindre courant d'air ascendant, de quelques centimètres par seconde, suffit à maintenir les gouttelettes en l'air.
+4. $\frac{4}{3}\pi R^3\rho_e g = 0{,}25\,\rho_a\pi R^2v^2$, donc $v_\ell = \sqrt{\dfrac{16\rho_e gR}{3\rho_a}} = \sqrt{\dfrac{16 \times 10^3 \times 10 \times 10^{-3}}{3{,}6}} = \sqrt{44{,}4} \approx 6{,}7\ \text{m}\cdot\text{s}^{-1}$.
+5. $v = \sqrt{2gh} = \sqrt{40\,000} = 200\ \text{m}\cdot\text{s}^{-1}$ : la pluie serait dangereuse.
+6. La condition d'arrêt porte sur la vitesse. On met à jour la position avant la vitesse.
+
+```python
+g = 10
+beta = 0.225
+dt = 0.001
+z = 0
+v = 0
+v_lim = (g / beta) ** 0.5
+while v < 0.95 * v_lim:
+    a = g - beta * v * v
+    z = z + v * dt
+    v = v + a * dt
+print(z)
+```
+
+Le programme affiche environ $5{,}2\ \text{m}$ : la goutte atteint vite sa vitesse limite.
 
 </DsSolution>

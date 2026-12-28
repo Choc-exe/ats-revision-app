@@ -1,6 +1,21 @@
 On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$ et $\rho_{\text{eau}} = 1000\ \text{kg}\cdot\text{m}^{-3}$.
 
-## Exercice 1 — Presse hydraulique
+## Exercice 1 — Plonger à trente mètres
+
+On prend $P_0 = 1{,}0 \times 10^5\ \text{Pa}$ à la surface de la mer et $\rho = 1000\ \text{kg}\cdot\text{m}^{-3}$ pour simplifier.
+1. Quelle est la pression à $30\ \text{m}$ de profondeur ?
+2. Un petit sous-marin a un hublot de $20\ \text{cm}$ de diamètre. L'intérieur est à la pression $P_0$. Quelle force le hublot supporte-t-il ? À quelle masse posée dessus cela correspond-il ?
+3. Un plongeur gonfle un ballon souple de $1{,}0\ \text{L}$ à $30\ \text{m}$, puis le laisse remonter. Quel volume a-t-il à la surface, à température constante ? Pourquoi un plongeur doit-il expirer en remontant ?
+
+<DsSolution title="Corrigé">
+
+1. $P = P_0 + \rho gh = 1{,}0 \times 10^5 + 3{,}0 \times 10^5 = 4{,}0 \times 10^5\ \text{Pa}$, soit $4{,}0\ \text{bar}$.
+2. $F = (P - P_0)\,S = 3{,}0 \times 10^5 \times \pi \times 0{,}10^2 \approx 9{,}4 \times 10^3\ \text{N}$ : comme une masse de $940\ \text{kg}$.
+3. $PV$ est constant : $V = 1{,}0 \times \dfrac{4{,}0}{1{,}0} = 4{,}0\ \text{L}$. L'air des poumons se dilaterait de la même façon : s'il ne peut pas sortir, il les abîme gravement.
+
+</DsSolution>
+
+## Exercice 2 — Presse hydraulique
 
 Une presse a deux pistons de sections $S_1 = 5{,}0\ \text{cm}^2$ et $S_2 = 200\ \text{cm}^2$, au même niveau. On appuie sur le petit piston avec $F_1 = 100\ \text{N}$.
 1. Quelle force le grand piston exerce-t-il ?
@@ -13,7 +28,7 @@ Une presse a deux pistons de sections $S_1 = 5{,}0\ \text{cm}^2$ et $S_2 = 200\ 
 
 </DsSolution>
 
-## Exercice 2 — Force sur un barrage
+## Exercice 3 — Force sur un barrage
 
 Un barrage vertical de largeur $L = 50\ \text{m}$ retient de l'eau sur une hauteur $h = 10\ \text{m}$. L'air est à la pression $P_0$ des deux côtés.
 1. Exprimer la pression à la profondeur $z$.
@@ -28,7 +43,24 @@ Un barrage vertical de largeur $L = 50\ \text{m}$ retient de l'eau sur une haute
 
 </DsSolution>
 
-## Exercice 3 — Tube de Pitot
+## Exercice 4 — Charger une barge
+
+Une barge rectangulaire de $20\ \text{m}$ sur $5{,}0\ \text{m}$ a une masse de $50\ \text{t}$ à vide. Ses bords ont une hauteur de $1{,}5\ \text{m}$. Elle flotte sur une rivière.
+1. De quelle hauteur s'enfonce-t-elle à vide ?
+2. Quelle masse peut-on charger si on veut garder $50\ \text{cm}$ de bord au-dessus de l'eau ?
+3. La barge chargée passe de la rivière à la mer, où $\rho_m = 1025\ \text{kg}\cdot\text{m}^{-3}$. Remonte-t-elle ou descend-elle ? De combien ?
+4. Un iceberg flotte dans la même mer. La glace a une masse volumique de $917\ \text{kg}\cdot\text{m}^{-3}$. Quelle fraction de son volume est cachée sous l'eau ?
+
+<DsSolution title="Corrigé">
+
+1. À l'équilibre, le poids est égal à la poussée d'Archimède : $mg = \rho\,(L\,\ell\,e)\,g$, donc $e = \dfrac{50 \times 10^3}{1000 \times 100} = 0{,}50\ \text{m}$.
+2. L'enfoncement maximal est de $1{,}0\ \text{m}$ : la masse totale est de $1000 \times 100 \times 1{,}0 = 100\ \text{t}$. On peut charger $50\ \text{t}$.
+3. La masse ne change pas, mais l'eau de mer est plus dense : il faut en déplacer un volume plus petit. $e' = \dfrac{1000}{1025} \times 1{,}0 \approx 0{,}976\ \text{m}$ : elle remonte de $2{,}4\ \text{cm}$.
+4. $\rho_g V = \rho_m V_{\text{imm}}$, donc $\dfrac{V_{\text{imm}}}{V} = \dfrac{917}{1025} \approx 0{,}89$ : près de $90\,\%$ de l'iceberg est invisible.
+
+</DsSolution>
+
+## Exercice 5 — Tube de Pitot
 
 Un tube de Pitot est placé sur l'aile d'un avion, dans l'air de masse volumique $\rho = 1{,}0\ \text{kg}\cdot\text{m}^{-3}$. Il mesure la différence entre la pression au point d'arrêt $A$ et la pression statique $P_s$.
 1. Relier $\Delta P = P_A - P_s$ à la vitesse $v$ de l'avion.
@@ -41,7 +73,7 @@ Un tube de Pitot est placé sur l'aile d'un avion, dans l'air de masse volumique
 
 </DsSolution>
 
-## Exercice 4 — Vidange d'un réservoir
+## Exercice 6 — Vidange d'un réservoir
 
 Un réservoir cylindrique de section $S = 1{,}0\ \text{m}^2$ contient de l'eau sur une hauteur $h_0 = 1{,}8\ \text{m}$. On ouvre un orifice de section $s = 10\ \text{cm}^2$ au fond.
 1. Donner la vitesse de sortie en fonction de la hauteur $h(t)$. Justifier l'approximation.
@@ -53,5 +85,45 @@ Un réservoir cylindrique de section $S = 1{,}0\ \text{m}^2$ contient de l'eau s
 1. Comme $s \ll S$, la surface libre descend très lentement : l'écoulement est quasi stationnaire et $v = \sqrt{2gh}$.
 2. Conservation du volume : $-S\frac{\mathrm{d}h}{\mathrm{d}t} = s\sqrt{2gh}$.
 3. On sépare les variables : $\int_{h_0}^{0}\frac{\mathrm{d}h}{\sqrt{h}} = -\frac{s}{S}\sqrt{2g}\,T$, soit $2\sqrt{h_0} = \frac{s}{S}\sqrt{2g}\,T$. Donc $T = \frac{S}{s}\sqrt{\frac{2h_0}{g}} = 1000 \times \sqrt{0{,}36} = 600\ \text{s} = 10\ \text{min}$.
+
+</DsSolution>
+
+## Exercice 7 — Vider un bassin avec un siphon (niveau DS)
+
+Un tuyau rempli d'eau plonge dans un bassin, passe par-dessus le bord, puis redescend dehors. La surface du bassin est à l'altitude $0$, le point le plus haut du tuyau, $H$, à $1{,}5\ \text{m}$, et la sortie $S$, à l'air libre, à $-1{,}8\ \text{m}$. Le tuyau a une section constante de $3{,}0\ \text{cm}^2$. L'eau est un fluide parfait, et $P_0 = 1{,}0 \times 10^5\ \text{Pa}$.
+1. Énoncer la relation de Bernoulli et ses conditions d'application.
+2. Calculer la vitesse de l'eau à la sortie. Pourquoi est-elle la même partout dans le tuyau ?
+3. Calculer la pression en $H$. La comparer à la pression atmosphérique.
+4. L'eau se met à bouillir si sa pression descend à $2{,}3\ \text{kPa}$. Jusqu'à quelle hauteur peut-on placer le point $H$, sans changer la position de la sortie ?
+5. Calculer le débit volumique. Combien de temps faut-il pour retirer $900\ \text{L}$ d'un grand bassin, dont le niveau change très peu ?
+6. En réalité, le tuyau cause une perte de charge $\Delta P = 10\ \text{kPa}$. Que devient la vitesse de sortie ?
+
+<DsSolution title="Corrigé">
+
+1. Le long d'une ligne de courant, $P + \rho gz + \frac{1}{2}\rho v^2$ est constante, pour un écoulement parfait, stationnaire, incompressible et homogène, sans machine.
+2. Entre la surface du bassin, où $v \approx 0$ car sa section est très grande, et la sortie : $P_0 = P_0 - 1{,}8\rho g + \frac{1}{2}\rho v^2$, donc $v = \sqrt{2 \times 10 \times 1{,}8} = 6{,}0\ \text{m}\cdot\text{s}^{-1}$. Le débit $D_v = Sv$ se conserve et la section est constante : la vitesse est la même partout.
+3. $P_H = P_0 - \rho g \times 1{,}5 - \frac{1}{2}\rho v^2 = 10^5 - 15 \times 10^3 - 18 \times 10^3 = 67\ \text{kPa}$. Elle est inférieure à $P_0$ : c'est ce qui aspire l'eau du bassin.
+4. $z_{\max} = \dfrac{P_0 - \frac{1}{2}\rho v^2 - 2300}{\rho g} = \dfrac{79\,700}{10^4} \approx 8{,}0\ \text{m}$.
+5. $D_v = 3{,}0 \times 10^{-4} \times 6{,}0 = 1{,}8 \times 10^{-3}\ \text{m}^3\cdot\text{s}^{-1}$, soit $1{,}8\ \text{L}\cdot\text{s}^{-1}$. Il faut $\dfrac{900}{1{,}8} = 500\ \text{s}$, un peu plus de $8$ minutes.
+6. $\frac{1}{2}\rho v^2 = \rho g \times 1{,}8 - \Delta P = 18\,000 - 10\,000 = 8000\ \text{Pa}$, donc $v = 4{,}0\ \text{m}\cdot\text{s}^{-1}$.
+
+</DsSolution>
+
+## Exercice 8 — Une montgolfière (niveau DS)
+
+Une montgolfière a un volume $V = 2500\ \text{m}^3$. L'enveloppe, la nacelle et les passagers ont une masse totale de $600\ \text{kg}$. L'air extérieur est à $T_0 = 290\ \text{K}$ et sa masse volumique au sol vaut $\rho_0 = 1{,}2\ \text{kg}\cdot\text{m}^{-3}$. L'air du ballon est à la température $T$ et à la même pression que l'air extérieur, car le ballon est ouvert en bas. L'air est un gaz parfait.
+1. Montrer que la masse volumique de l'air chaud est $\rho = \rho_0\,\dfrac{T_0}{T}$.
+2. Quelle masse volumique $\rho$ faut-il pour décoller ? En déduire la température minimale de l'air chaud, en degrés Celsius.
+3. Calculer l'énergie nécessaire pour chauffer cet air, en prenant une masse constante de $2{,}7 \times 10^3\ \text{kg}$ et $c_p = 1{,}0\ \text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$. Quelle masse de propane cela demande-t-il, si le propane libère $46\ \text{MJ}$ par kilogramme ?
+4. L'enveloppe ne supporte pas plus de $390\ \text{K}$. Montrer que la montgolfière peut porter au plus $770\ \text{kg}$ au sol, masse de l'enveloppe et de la nacelle comprise.
+5. L'atmosphère est isotherme : $\rho_0(z) = \rho_0(0)\,\mathrm{e}^{-\frac{z}{H}}$, avec $H = 8{,}3\ \text{km}$. En chauffant l'air à $390\ \text{K}$, jusqu'à quelle altitude peut monter la montgolfière de $600\ \text{kg}$ ? On suppose que l'air extérieur reste à $290\ \text{K}$. On donne $\ln 1{,}28 \approx 0{,}25$.
+
+<DsSolution title="Corrigé">
+
+1. $\rho = \dfrac{PM}{RT}$ : à la même pression, $\rho T$ est constant, donc $\rho = \rho_0\dfrac{T_0}{T}$.
+2. La poussée d'Archimède doit compenser le poids de l'air chaud et de la charge : $\rho_0V = \rho V + 600$, donc $\rho = 1{,}2 - \dfrac{600}{2500} = 0{,}96\ \text{kg}\cdot\text{m}^{-3}$. $T = 290 \times \dfrac{1{,}2}{0{,}96} \approx 363\ \text{K}$, soit environ $90\ \text{°C}$.
+3. $\Delta H = 2{,}7 \times 10^3 \times 1{,}0 \times (363 - 290) \approx 2{,}0 \times 10^5\ \text{kJ} = 200\ \text{MJ}$. Il faut environ $4{,}3\ \text{kg}$ de propane, sans compter les pertes.
+4. $m_{\max} = \rho_0V\left(1 - \dfrac{T_0}{T}\right) = 3000 \times \left(1 - \dfrac{290}{390}\right) \approx 770\ \text{kg}$.
+5. En altitude, la masse que le ballon peut porter est proportionnelle à $\rho_0(z)$ : $770\,\mathrm{e}^{-\frac{z}{H}} = 600$, donc $z = H\ln\dfrac{770}{600} \approx 8{,}3 \times 0{,}25 \approx 2{,}1\ \text{km}$.
 
 </DsSolution>

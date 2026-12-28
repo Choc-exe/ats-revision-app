@@ -1,4 +1,21 @@
-## Exercice 1 — Double vitrage
+## Exercice 1 — Isoler un mur
+
+Un mur de $50\ \text{m}^2$ est en briques de $20\ \text{cm}$ d'épaisseur ($\lambda_b = 0{,}50\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$). On ajoute à l'intérieur $10\ \text{cm}$ d'isolant ($\lambda_i = 0{,}040\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$). Les deux faces du mur complet sont à $19\ \text{°C}$ et à $-1\ \text{°C}$.
+1. Calculer la résistance thermique du mur avant et après les travaux.
+2. Calculer la puissance perdue dans les deux cas.
+3. Quelle est la température entre la brique et l'isolant ?
+4. On double l'épaisseur d'isolant. La puissance perdue est-elle divisée par deux ?
+
+<DsSolution title="Corrigé">
+
+1. Avant : $R_b = \dfrac{0{,}20}{0{,}50 \times 50} = 8{,}0 \times 10^{-3}\ \text{K}\cdot\text{W}^{-1}$. L'isolant ajoute $R_i = \dfrac{0{,}10}{0{,}040 \times 50} = 5{,}0 \times 10^{-2}\ \text{K}\cdot\text{W}^{-1}$, en série. Après : $5{,}8 \times 10^{-2}\ \text{K}\cdot\text{W}^{-1}$.
+2. Avant : $\dfrac{20}{8{,}0 \times 10^{-3}} = 2{,}5\ \text{kW}$. Après : $\dfrac{20}{5{,}8 \times 10^{-2}} \approx 345\ \text{W}$, soit sept fois moins.
+3. Le flux traverse d'abord l'isolant : $T = 19 - 5{,}0 \times 10^{-2} \times 345 \approx 1{,}8\ \text{°C}$. La brique est froide : presque tout l'écart est dans l'isolant.
+4. $R = 8{,}0 \times 10^{-3} + 0{,}10 = 0{,}108\ \text{K}\cdot\text{W}^{-1}$ et $\Phi \approx 185\ \text{W}$. C'est un peu plus que la moitié, car la résistance de la brique ne double pas.
+
+</DsSolution>
+
+## Exercice 2 — Double vitrage
 
 Une vitre de $1{,}0\ \text{m}^2$ a une épaisseur de $4{,}0\ \text{mm}$ ($\lambda_v = 1{,}0\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$). Un double vitrage comporte deux vitres identiques séparées par $10\ \text{mm}$ d'air immobile ($\lambda_a = 0{,}025\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$). L'écart de température entre les faces extérieures du vitrage est de $20\ \text{K}$.
 1. Calculer le flux à travers une vitre simple.
@@ -13,20 +30,26 @@ Une vitre de $1{,}0\ \text{m}^2$ a une épaisseur de $4{,}0\ \text{mm}$ ($\lambd
 
 </DsSolution>
 
-## Exercice 2 — Isolation d'un tuyau
+## Exercice 3 — Une tasse de café
 
-Un fluide à $T_1$ circule dans un tuyau de longueur $L$, de rayon intérieur $a$ et de rayon extérieur $b$. La surface extérieure est à $T_2$. Le régime est stationnaire et le transfert radial.
-1. Montrer que $r\,j(r)$ est constant, puis établir $T(r)$.
-2. En déduire la résistance thermique du tuyau.
+Une tasse contient $200\ \text{g}$ de café à $80\ \text{°C}$, dans une pièce à $20\ \text{°C}$. On assimile le café à de l'eau ($c = 4{,}2\ \text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$) et on néglige la capacité thermique de la tasse. Au bout de $20\ \text{min}$, le café est à $50\ \text{°C}$.
+1. Établir l'équation différentielle vérifiée par la température $T(t)$, avec $R_{\text{th}}$ la résistance thermique entre le café et la pièce. La résoudre.
+2. Calculer la constante de temps, puis $R_{\text{th}}$. On donne $\frac{1}{\ln 2} \approx 1{,}44$.
+3. À quel instant le café est-il à $35\ \text{°C}$ ?
+4. Quelle puissance le café perd-il au début ?
+5. On veut boire le café dans $10$ minutes, le plus chaud possible, avec un peu de lait froid. Vaut-il mieux ajouter le lait tout de suite ou à la fin ?
 
 <DsSolution title="Corrigé">
 
-1. Le même flux traverse tous les cylindres : $\Phi = 2\pi rL\,j(r)$, donc $r\,j(r)$ est constant. Avec $j = -\lambda\frac{\mathrm{d}T}{\mathrm{d}r}$ : $\frac{\mathrm{d}T}{\mathrm{d}r} = -\frac{\Phi}{2\pi\lambda L}\,\frac{1}{r}$, d'où $T(r) = T_1 - \frac{\Phi}{2\pi\lambda L}\ln\frac{r}{a}$.
-2. En $r = b$ : $T_1 - T_2 = \frac{\Phi}{2\pi\lambda L}\ln\frac{b}{a}$, donc $R_{th} = \frac{\ln(b/a)}{2\pi\lambda L}$.
+1. Pendant $\mathrm{d}t$ : $mc\,\mathrm{d}T = -\dfrac{T - T_e}{R_{\text{th}}}\,\mathrm{d}t$, donc $\tau\dfrac{\mathrm{d}T}{\mathrm{d}t} + T = T_e$ avec $\tau = R_{\text{th}}\,mc$. $T(t) = 20 + 60\,\mathrm{e}^{-\frac{t}{\tau}}$.
+2. L'écart est passé de $60$ à $30\ \text{K}$ : $\mathrm{e}^{-\frac{20}{\tau}} = \frac{1}{2}$ et $\tau = \dfrac{20}{\ln 2} \approx 28{,}8\ \text{min} \approx 1{,}73 \times 10^3\ \text{s}$. $R_{\text{th}} = \dfrac{\tau}{mc} = \dfrac{1{,}73 \times 10^3}{840} \approx 2{,}1\ \text{K}\cdot\text{W}^{-1}$.
+3. L'écart est alors de $15\ \text{K}$, soit deux divisions par $2$ : au bout de $40\ \text{min}$.
+4. $\dfrac{60}{2{,}1} \approx 29\ \text{W}$.
+5. Tout de suite. Le café refroidi perd moins de puissance ensuite, car l'écart avec la pièce est plus faible, et la masse à refroidir est plus grande.
 
 </DsSolution>
 
-## Exercice 3 — Radiateur d'un transistor
+## Exercice 4 — Radiateur d'un transistor
 
 Un transistor dissipe $\mathcal{P} = 20\ \text{W}$. Sa jonction ne doit pas dépasser $150\ ^\circ\text{C}$ dans un air à $30\ ^\circ\text{C}$. La résistance thermique entre la jonction et le boîtier est $R_{jb} = 1{,}5\ \text{K}\cdot\text{W}^{-1}$, celle entre le boîtier et le radiateur est $R_{br} = 0{,}5\ \text{K}\cdot\text{W}^{-1}$.
 1. Quelle résistance thermique maximale $R_{ra}$ le radiateur doit-il avoir ?
@@ -39,7 +62,20 @@ Un transistor dissipe $\mathcal{P} = 20\ \text{W}$. Sa jonction ne doit pas dép
 
 </DsSolution>
 
-## Exercice 4 — Température d'un panneau
+## Exercice 5 — Isolation d'un tuyau
+
+Un fluide à $T_1$ circule dans un tuyau de longueur $L$, de rayon intérieur $a$ et de rayon extérieur $b$. La surface extérieure est à $T_2$. Le régime est stationnaire et le transfert radial.
+1. Montrer que $r\,j(r)$ est constant, puis établir $T(r)$.
+2. En déduire la résistance thermique du tuyau.
+
+<DsSolution title="Corrigé">
+
+1. Le même flux traverse tous les cylindres : $\Phi = 2\pi rL\,j(r)$, donc $r\,j(r)$ est constant. Avec $j = -\lambda\frac{\mathrm{d}T}{\mathrm{d}r}$ : $\frac{\mathrm{d}T}{\mathrm{d}r} = -\frac{\Phi}{2\pi\lambda L}\,\frac{1}{r}$, d'où $T(r) = T_1 - \frac{\Phi}{2\pi\lambda L}\ln\frac{r}{a}$.
+2. En $r = b$ : $T_1 - T_2 = \frac{\Phi}{2\pi\lambda L}\ln\frac{b}{a}$, donc $R_{th} = \frac{\ln(b/a)}{2\pi\lambda L}$.
+
+</DsSolution>
+
+## Exercice 6 — Température d'un panneau
 
 Un panneau noir de $1{,}0\ \text{m}^2$, isolé sur sa face arrière, reçoit $900\ \text{W}$ du Soleil. L'air est à $27\ ^\circ\text{C}$ et $h = 15\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$.
 1. En négligeant le rayonnement du panneau, trouver sa température d'équilibre.
@@ -49,5 +85,47 @@ Un panneau noir de $1{,}0\ \text{m}^2$, isolé sur sa face arrière, reçoit $90
 
 1. Équilibre : $900 = hS(T - T_a)$, donc $T - T_a = 60\ \text{K}$ et $T = 87\ ^\circ\text{C}$.
 2. Le panneau rayonne $\sigma T^4S$ et ne reçoit de l'environnement que $\sigma T_a^4S$ : il perd donc encore de l'énergie. Le bilan complet est $900 = h(T - T_a) + \sigma(T^4 - T_a^4)$, ce qui donne une température plus basse, d'environ $67\ ^\circ\text{C}$.
+
+</DsSolution>
+
+## Exercice 7 — Passer la nuit dans un igloo (niveau DS)
+
+Un igloo est une demi-sphère de rayon intérieur $1{,}5\ \text{m}$ et de rayon extérieur $1{,}8\ \text{m}$. La neige tassée a une conductivité $\lambda = 0{,}25\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$. Quatre personnes dégagent chacune $100\ \text{W}$. L'air extérieur est à $-30\ \text{°C}$. On néglige les échanges avec le sol, et le régime est stationnaire.
+1. Montrer que $r^2j(r)$ est constant dans la neige, où $j$ est le flux surfacique radial.
+2. En déduire que la résistance de la demi-sphère vaut $R = \dfrac{1}{2\pi\lambda}\left(\dfrac{1}{r_1} - \dfrac{1}{r_2}\right)$. La calculer.
+3. Les échanges avec l'air se font avec $h_i = 10\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ à l'intérieur et $h_e = 20\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ à l'extérieur. Calculer les deux résistances correspondantes. On donne $2\pi \times 1{,}5^2 \approx 14\ \text{m}^2$ et $2\pi \times 1{,}8^2 \approx 20\ \text{m}^2$.
+4. Quelle est la température de l'air dans l'igloo ?
+5. Quelle est la température de la paroi intérieure ? La neige fond-elle ?
+6. Deux amis les rejoignent. Que se passe-t-il ?
+
+<DsSolution title="Corrigé">
+
+1. En régime stationnaire, le flux $\Phi$ à travers toutes les demi-sphères de rayon $r$ est le même : $\Phi = 2\pi r^2 j(r)$, donc $r^2j(r) = \dfrac{\Phi}{2\pi}$.
+2. Loi de Fourier : $j = -\lambda\dfrac{\mathrm{d}T}{\mathrm{d}r}$, donc $-\mathrm{d}T = \dfrac{\Phi}{2\pi\lambda}\,\dfrac{\mathrm{d}r}{r^2}$. On intègre de $r_1$ à $r_2$ : $T_1 - T_2 = \dfrac{\Phi}{2\pi\lambda}\left(\dfrac{1}{r_1} - \dfrac{1}{r_2}\right)$. $R = \dfrac{0{,}111}{1{,}57} \approx 7{,}1 \times 10^{-2}\ \text{K}\cdot\text{W}^{-1}$.
+3. $R_i = \dfrac{1}{h_iS_i} = \dfrac{1}{140} \approx 7{,}1 \times 10^{-3}\ \text{K}\cdot\text{W}^{-1}$ et $R_e = \dfrac{1}{20 \times 20} = 2{,}5 \times 10^{-3}\ \text{K}\cdot\text{W}^{-1}$.
+4. Les trois résistances sont en série : $R_{\text{tot}} \approx 0{,}081\ \text{K}\cdot\text{W}^{-1}$. $T_i = -30 + 0{,}081 \times 400 \approx 2\ \text{°C}$ : il fait $32\ \text{K}$ de plus qu'à l'extérieur.
+5. $T_{\text{paroi}} = T_i - R_i\,\Phi \approx 2{,}4 - 2{,}8 \approx -0{,}4\ \text{°C}$ : juste en dessous de $0\ \text{°C}$, la neige ne fond pas.
+6. Avec $600\ \text{W}$, le calcul donnerait une paroi à $-30 + (0{,}071 + 0{,}0025) \times 600 \approx 14\ \text{°C}$, ce qui est impossible. La paroi se met à fondre et reste à $0\ \text{°C}$ : la neige s'amincit, puis l'eau regèle plus loin. On creuse une cheminée pour évacuer la chaleur en trop.
+
+</DsSolution>
+
+## Exercice 8 — Température d'un satellite (niveau DS)
+
+Un petit satellite sphérique, de rayon $a = 0{,}50\ \text{m}$, est à la même distance du Soleil que la Terre. Il reçoit un flux solaire $\varphi_S = 1{,}36\ \text{kW}\cdot\text{m}^{-2}$. On le considère comme un corps noir de température uniforme, et on néglige l'influence de la Terre. On donne $\sigma = 5{,}7 \times 10^{-8}\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$.
+1. Pourquoi le satellite n'échange-t-il de l'énergie que par rayonnement ?
+2. Quelle puissance reçoit-il ? Quelle puissance émet-il à la température $T$ ? En déduire sa température d'équilibre. On donne $(6{,}0 \times 10^9)^{\frac{1}{4}} \approx 278$.
+3. On le recouvre d'une peinture blanche qui absorbe $20\,\%$ du rayonnement solaire, mais émet dans l'infrarouge comme un corps noir. Par quel facteur la température est-elle multipliée ? On donne $0{,}20^{\frac{1}{4}} \approx 0{,}67$.
+4. Le satellite noir, à la température $T_0$ trouvée à la question 2, passe dans l'ombre de la Terre. Sa capacité thermique vaut $C = 5{,}0 \times 10^4\ \text{J}\cdot\text{K}^{-1}$. Établir l'équation différentielle vérifiée par $T(t)$. Est-elle linéaire ?
+5. En séparant les variables, montrer que $\dfrac{1}{T^3} - \dfrac{1}{T_0^3} = \dfrac{12\pi a^2\sigma}{C}\,t$.
+6. Calculer sa température après $35\ \text{min}$ passées dans l'ombre. On donne $\dfrac{1}{278^3} \approx 4{,}7 \times 10^{-8}$, $\dfrac{12\pi a^2\sigma}{C} \approx 1{,}07 \times 10^{-11}\ \text{K}^{-3}\cdot\text{s}^{-1}$ et $(6{,}9 \times 10^{-8})^{-\frac{1}{3}} \approx 244$.
+
+<DsSolution title="Corrigé">
+
+1. Il est dans le vide : il n'y a ni matière pour la conduction, ni fluide pour la convection.
+2. Le Soleil éclaire un disque : $\mathcal{P}_r = \pi a^2\varphi_S$. Le satellite rayonne par toute sa surface : $\mathcal{P}_e = 4\pi a^2\sigma T^4$. À l'équilibre, $T = \left(\dfrac{\varphi_S}{4\sigma}\right)^{\frac{1}{4}} = (6{,}0 \times 10^9)^{\frac{1}{4}} \approx 278\ \text{K}$, soit environ $5\ \text{°C}$. Le rayon n'intervient pas.
+3. La puissance absorbée est multipliée par $0{,}20$ et $T^4$ aussi : $T$ est multipliée par $0{,}67$, soit environ $186\ \text{K}$. Le choix des revêtements suffit à régler la température d'un satellite.
+4. $C\,\dfrac{\mathrm{d}T}{\mathrm{d}t} = -4\pi a^2\sigma T^4$. Elle n'est pas linéaire, à cause de $T^4$.
+5. $-\dfrac{\mathrm{d}T}{T^4} = \dfrac{4\pi a^2\sigma}{C}\,\mathrm{d}t$. On intègre : $\left[\dfrac{1}{3T^3}\right]_{T_0}^{T} = \dfrac{4\pi a^2\sigma}{C}\,t$, et on multiplie par $3$.
+6. $t = 2100\ \text{s}$ : $\dfrac{1}{T^3} \approx 4{,}7 \times 10^{-8} + 2{,}2 \times 10^{-8} = 6{,}9 \times 10^{-8}\ \text{K}^{-3}$, donc $T \approx 244\ \text{K}$, soit $-29\ \text{°C}$. À chaque tour, il subit ces variations : c'est une contrainte forte pour l'électronique.
 
 </DsSolution>

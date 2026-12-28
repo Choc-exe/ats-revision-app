@@ -1,4 +1,21 @@
-## Exercice 1 — Corde de guitare
+## Exercice 1 — Lire l'équation d'une onde
+
+Sur une corde, une onde a pour équation $y(x, t) = a\cos(\omega t - kx)$, avec $a = 2{,}0\ \text{mm}$, $\omega = 200\pi\ \text{rad}\cdot\text{s}^{-1}$ et $k = \pi\ \text{rad}\cdot\text{m}^{-1}$.
+1. Dans quel sens l'onde se propage-t-elle ?
+2. Calculer sa période, sa fréquence, sa longueur d'onde et sa célérité.
+3. Calculer la vitesse maximale d'un point de la corde. Est-ce la célérité de l'onde ?
+4. Un point $B$ est à $0{,}50\ \text{m}$ après un point $A$. Avec quel retard répète-t-il le mouvement de $A$ ? À quelle fraction de période cela correspond-il ?
+
+<DsSolution title="Corrigé">
+
+1. $\omega t - kx$ est constant quand $x$ augmente avec $t$ : l'onde va vers les $x$ croissants.
+2. $T = \dfrac{2\pi}{\omega} = 10\ \text{ms}$, $f = 100\ \text{Hz}$, $\lambda = \dfrac{2\pi}{k} = 2{,}0\ \text{m}$ et $c = \lambda f = 200\ \text{m}\cdot\text{s}^{-1}$.
+3. $\dfrac{\partial y}{\partial t} = -a\omega\sin(\omega t - kx)$, de valeur maximale $a\omega = 2{,}0 \times 10^{-3} \times 628 \approx 1{,}3\ \text{m}\cdot\text{s}^{-1}$. Ce n'est pas la célérité : chaque point oscille sur place, de haut en bas. C'est la déformation qui avance à $200\ \text{m}\cdot\text{s}^{-1}$.
+4. $\Delta t = \dfrac{0{,}50}{200} = 2{,}5\ \text{ms}$, soit un quart de période : quand $A$ est au plus haut, $B$ passe par sa position d'équilibre.
+
+</DsSolution>
+
+## Exercice 2 — Corde de guitare
 
 Une corde de longueur $L = 65\ \text{cm}$, de masse linéique $\mu = 5{,}0 \times 10^{-3}\ \text{kg}\cdot\text{m}^{-1}$, est tendue. La célérité des ondes est $c = \sqrt{\frac{T}{\mu}}$, avec $T$ la tension. La corde doit donner un fondamental de $100\ \text{Hz}$.
 1. Établir l'expression des fréquences propres.
@@ -13,7 +30,7 @@ Une corde de longueur $L = 65\ \text{cm}$, de masse linéique $\mu = 5{,}0 \time
 
 </DsSolution>
 
-## Exercice 2 — Superposition de deux ondes
+## Exercice 3 — Superposition de deux ondes
 
 Deux ondes $s_1 = A\cos(\omega t - kx)$ et $s_2 = -A\cos(\omega t + kx)$ se superposent.
 1. Mettre la somme sous la forme d'un produit.
@@ -26,7 +43,7 @@ Deux ondes $s_1 = A\cos(\omega t - kx)$ et $s_2 = -A\cos(\omega t + kx)$ se supe
 
 </DsSolution>
 
-## Exercice 3 — Mesure de la longueur d'un câble
+## Exercice 4 — Mesure de la longueur d'un câble
 
 On envoie une impulsion dans un câble coaxial de célérité $2{,}0 \times 10^8\ \text{m}\cdot\text{s}^{-1}$. L'impulsion réfléchie à l'autre bout revient après $600\ \text{ns}$.
 1. Quelle est la longueur du câble ?
@@ -39,7 +56,24 @@ On envoie une impulsion dans un câble coaxial de célérité $2{,}0 \times 10^8
 
 </DsSolution>
 
-## Exercice 4 — Pointeur laser
+## Exercice 5 — Le son d'un tuyau
+
+Dans un tuyau de longueur $L = 85\ \text{cm}$, fermé à un bout et ouvert à l'autre, l'air peut vibrer sous forme d'ondes stationnaires. L'extrémité fermée est un nœud de vibration, l'extrémité ouverte un ventre. Le son se propage à $c = 340\ \text{m}\cdot\text{s}^{-1}$.
+1. Quelle est la distance entre un nœud et le ventre voisin ? En déduire la plus grande longueur d'onde possible, puis la fréquence du fondamental.
+2. Dessiner le mode suivant. Quelle est sa fréquence ?
+3. Montrer que les fréquences possibles sont $f_n = (2n - 1)\,\dfrac{c}{4L}$, avec $n \ge 1$.
+4. On ouvre le bout fermé : il devient un ventre. Quelle est la nouvelle fréquence du fondamental ?
+
+<DsSolution title="Corrigé">
+
+1. Cette distance vaut $\frac{\lambda}{4}$. Le mode le plus simple n'a qu'un nœud, au fond, et un ventre, à l'ouverture : $L = \frac{\lambda_1}{4}$, donc $\lambda_1 = 3{,}4\ \text{m}$ et $f_1 = \dfrac{340}{3{,}4} = 100\ \text{Hz}$.
+2. On ajoute un nœud et un ventre : $L = \frac{3\lambda_2}{4}$, donc $f_2 = 3f_1 = 300\ \text{Hz}$.
+3. Entre le nœud du fond et le ventre de l'ouverture, il y a un nombre impair de quarts de longueur d'onde : $L = (2n - 1)\dfrac{\lambda_n}{4}$. Avec $f_n = \dfrac{c}{\lambda_n}$, on obtient la formule. Les harmoniques pairs manquent : c'est ce qui donne son timbre à la clarinette.
+4. Deux ventres aux extrémités : $L = \frac{\lambda}{2}$, donc $f = \dfrac{c}{2L} = 200\ \text{Hz}$. Le son monte d'une octave.
+
+</DsSolution>
+
+## Exercice 6 — Pointeur laser
 
 Un laser de puissance $\mathcal{P} = 1{,}0\ \text{mW}$ émet un faisceau cylindrique de section $s = 1{,}0\ \text{mm}^2$, de longueur d'onde $630\ \text{nm}$. On donne $\mu_0c \approx 377\ \Omega$.
 1. Calculer la fréquence de l'onde.
@@ -51,5 +85,47 @@ Un laser de puissance $\mathcal{P} = 1{,}0\ \text{mW}$ émet un faisceau cylindr
 1. $f = \frac{c}{\lambda} = \frac{3{,}0 \times 10^8}{630 \times 10^{-9}} \approx 4{,}8 \times 10^{14}\ \text{Hz}$.
 2. $\langle\Pi\rangle = \frac{10^{-3}}{10^{-6}} = 1{,}0\ \text{kW}\cdot\text{m}^{-2}$ : autant que le Soleil. Il ne faut jamais regarder un faisceau laser.
 3. $E_0 = \sqrt{2\mu_0c\langle\Pi\rangle} = \sqrt{2 \times 377 \times 1000} = \sqrt{7{,}5 \times 10^5} \approx 8{,}7 \times 10^2\ \text{V}\cdot\text{m}^{-1}$.
+
+</DsSolution>
+
+## Exercice 7 — Dans un four à micro-ondes (niveau DS)
+
+Un four à micro-ondes fonctionne à $f = 2{,}45\ \text{GHz}$. L'onde entre dans la cavité par une ouverture carrée de $10\ \text{cm}$ de côté, avec une puissance moyenne de $800\ \text{W}$. On donne $c = 3{,}00 \times 10^8\ \text{m}\cdot\text{s}^{-1}$ et $\mu_0c \approx 377\ \Omega$.
+1. Calculer la longueur d'onde dans l'air.
+2. L'onde se réfléchit sur les parois métalliques. Pourquoi se forme-t-il des ondes stationnaires ? Quelle distance sépare deux points chauds voisins ? À quoi sert le plateau tournant ?
+3. Sans plateau, une tablette de chocolat fond d'abord en des points distants de $6{,}1\ \text{cm}$. Quelle valeur de $c$ en déduit-on ?
+4. Calculer la puissance surfacique moyenne à l'ouverture. En déduire l'amplitude du champ électrique, en assimilant l'onde à une onde plane progressive. On donne $\sqrt{60} \approx 7{,}7$.
+5. Combien de temps faut-il pour porter $250\ \text{g}$ d'eau de $20$ à $80\ \text{°C}$, si l'eau absorbe toute la puissance ? On donne $c_e = 4{,}2\ \text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$.
+6. La porte est couverte d'une grille percée de trous de $1\ \text{mm}$. Pourquoi voit-on à travers alors que l'onde ne sort pas ?
+
+<DsSolution title="Corrigé">
+
+1. $\lambda = \dfrac{c}{f} = \dfrac{3{,}00 \times 10^8}{2{,}45 \times 10^9} \approx 12{,}2\ \text{cm}$.
+2. L'onde qui arrive et l'onde réfléchie ont la même fréquence et vont en sens opposés : leur superposition est stationnaire. Les points chauds sont les ventres, distants de $\frac{\lambda}{2} \approx 6{,}1\ \text{cm}$. Le plateau fait passer chaque morceau de l'aliment par des ventres et des nœuds : la cuisson est plus régulière.
+3. $\lambda = 12{,}2\ \text{cm}$, donc $c = \lambda f = 0{,}122 \times 2{,}45 \times 10^9 \approx 2{,}99 \times 10^8\ \text{m}\cdot\text{s}^{-1}$.
+4. $\langle\Pi\rangle = \dfrac{800}{0{,}010} = 8{,}0 \times 10^4\ \text{W}\cdot\text{m}^{-2}$. Pour une onde plane, $\langle\Pi\rangle = \dfrac{E_0^2}{2\mu_0c}$, donc $E_0 = \sqrt{2 \times 377 \times 8{,}0 \times 10^4} \approx \sqrt{60 \times 10^6} \approx 7{,}7\ \text{kV}\cdot\text{m}^{-1}$.
+5. $Q = 0{,}250 \times 4{,}2 \times 60 = 63\ \text{kJ}$, donc $\Delta t = \dfrac{63\,000}{800} \approx 79\ \text{s}$.
+6. Les trous sont beaucoup plus petits que la longueur d'onde du four ($12\ \text{cm}$) : pour elle, la grille se comporte comme une plaque de métal. Ils sont beaucoup plus grands que celle de la lumière visible (moins de $1\ \mu\text{m}$), qui passe.
+
+</DsSolution>
+
+## Exercice 8 — Recevoir un satellite (niveau DS)
+
+Un satellite géostationnaire, à $36\,000\ \text{km}$ d'altitude, diffuse des chaînes de télévision à $12\ \text{GHz}$. Son antenne émet $100\ \text{W}$ vers un disque de $500\ \text{km}$ de rayon au sol, où l'on suppose la puissance répartie uniformément. On donne $c = 3{,}0 \times 10^8\ \text{m}\cdot\text{s}^{-1}$ et $\mu_0c \approx 377\ \Omega$.
+1. Calculer la longueur d'onde. À quel domaine du spectre appartient-elle ?
+2. Quelle est la durée du trajet entre le satellite et le sol ? Quel retard entend-on dans une conversation téléphonique qui passe par le satellite, entre une question et la réponse ?
+3. Calculer la puissance surfacique moyenne au sol.
+4. En déduire l'amplitude du champ électrique, puis celle du champ magnétique. On donne $\sqrt{9{,}6} \approx 3{,}1$.
+5. Une parabole de $60\ \text{cm}$ de diamètre concentre l'onde sur un détecteur. Quelle puissance reçoit-il ? La comparer au bruit du récepteur, $5 \times 10^{-13}\ \text{W}$.
+6. On utilise une parabole deux fois plus large. Par combien la puissance reçue est-elle multipliée ? Pourquoi faut-il alors la pointer plus précisément ?
+
+<DsSolution title="Corrigé">
+
+1. $\lambda = \dfrac{3{,}0 \times 10^8}{12 \times 10^9} = 2{,}5\ \text{cm}$ : ce sont des micro-ondes.
+2. $\Delta t = \dfrac{3{,}6 \times 10^7}{3{,}0 \times 10^8} = 0{,}12\ \text{s}$. La question monte et redescend ($0{,}24\ \text{s}$), la réponse aussi : le retard est d'environ $0{,}5\ \text{s}$.
+3. $\langle\Pi\rangle = \dfrac{100}{\pi \times (5{,}0 \times 10^5)^2} \approx 1{,}3 \times 10^{-10}\ \text{W}\cdot\text{m}^{-2}$.
+4. $E_0 = \sqrt{2\mu_0c\,\langle\Pi\rangle} = \sqrt{754 \times 1{,}27 \times 10^{-10}} = \sqrt{9{,}6 \times 10^{-8}} \approx 3{,}1 \times 10^{-4}\ \text{V}\cdot\text{m}^{-1}$. $B_0 = \dfrac{E_0}{c} \approx 1{,}0 \times 10^{-12}\ \text{T}$ : cinquante millions de fois moins que le champ terrestre.
+5. La surface vaut $\pi \times 0{,}30^2 \approx 0{,}28\ \text{m}^2$ : $\mathcal{P} \approx 3{,}6 \times 10^{-11}\ \text{W}$, environ $70$ fois plus que le bruit. Le signal est lisible.
+6. La surface est multipliée par $4$, donc la puissance aussi. Une antenne plus grande, comparée à la longueur d'onde, a un faisceau plus étroit : une petite erreur d'angle suffit à perdre le satellite.
 
 </DsSolution>

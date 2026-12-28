@@ -1,4 +1,21 @@
-## Exercice 1 — Condensateur plan
+## Exercice 1 — Dévier un électron
+
+Un électron pénètre entre deux plaques parallèles avec une vitesse $v_0 = 1{,}0 \times 10^7\ \text{m}\cdot\text{s}^{-1}$, parallèle aux plaques. Elles sont distantes de $1{,}0\ \text{cm}$, longues de $2{,}0\ \text{cm}$ et sous une tension de $100\ \text{V}$. On donne $e = 1{,}6 \times 10^{-19}\ \text{C}$ et $m = 9{,}1 \times 10^{-31}\ \text{kg}$.
+1. Calculer la norme du champ électrique entre les plaques.
+2. Calculer la force électrique qui s'exerce sur l'électron. La comparer à son poids.
+3. Calculer l'accélération de l'électron. Vers quelle plaque va-t-il ?
+4. De combien est-il dévié à la sortie des plaques ?
+
+<DsSolution title="Corrigé">
+
+1. $E = \dfrac{U}{d} = \dfrac{100}{1{,}0 \times 10^{-2}} = 1{,}0 \times 10^4\ \text{V}\cdot\text{m}^{-1}$.
+2. $F = eE = 1{,}6 \times 10^{-15}\ \text{N}$. Le poids vaut $mg \approx 9 \times 10^{-30}\ \text{N}$ : il est totalement négligeable.
+3. $a = \dfrac{F}{m} \approx 1{,}76 \times 10^{15}\ \text{m}\cdot\text{s}^{-2}$. Sa charge est négative : la force est opposée au champ, il va vers la plaque positive.
+4. La vitesse suivant l'axe des plaques ne change pas : il les traverse en $t = \dfrac{\ell}{v_0} = 2{,}0 \times 10^{-9}\ \text{s}$. La déviation vaut $\frac{1}{2}at^2 \approx 0{,}5 \times 1{,}76 \times 10^{15} \times 4{,}0 \times 10^{-18} \approx 3{,}5\ \text{mm}$.
+
+</DsSolution>
+
+## Exercice 2 — Condensateur plan
 
 Un condensateur plan a des armatures de surface $S = 0{,}020\ \text{m}^2$ séparées par un film plastique d'épaisseur $e = 20\ \mu\text{m}$, avec $\varepsilon = \varepsilon_0\varepsilon_r = 2{,}0 \times 10^{-11}\ \text{F}\cdot\text{m}^{-1}$.
 1. Calculer sa capacité.
@@ -13,7 +30,7 @@ Un condensateur plan a des armatures de surface $S = 0{,}020\ \text{m}^2$ sépar
 
 </DsSolution>
 
-## Exercice 2 — Solénoïde
+## Exercice 3 — Solénoïde
 
 Un solénoïde long a $N = 1000$ spires sur $\ell = 50\ \text{cm}$, de section $s = 10\ \text{cm}^2$, parcourues par $I = 2{,}0\ \text{A}$.
 1. Montrer que le champ intérieur est $B = \mu_0nI$, en admettant qu'il est nul à l'extérieur. Le calculer.
@@ -28,7 +45,24 @@ Un solénoïde long a $N = 1000$ spires sur $\ell = 50\ \text{cm}$, de section $
 
 </DsSolution>
 
-## Exercice 3 — Alternateur
+## Exercice 4 — Le champ d'un câble coaxial
+
+Un câble coaxial est formé d'une âme cylindrique de rayon $a = 0{,}50\ \text{mm}$, parcourue par un courant $I$ uniformément réparti, et d'une gaine mince de rayon $b = 3{,}0\ \text{mm}$, où circule le courant opposé $-I$. Le câble est très long.
+1. Avec les symétries et les invariances, montrer que $\vec{B} = B(r)\,\vec{u}_\theta$.
+2. Avec le théorème d'Ampère, calculer $B(r)$ pour $r < a$, puis pour $a < r < b$, puis pour $r > b$.
+3. Tracer l'allure de $B(r)$. Calculer sa valeur maximale pour $I = 1{,}0\ \text{A}$. On donne $\mu_0 = 4\pi \times 10^{-7}\ \text{H}\cdot\text{m}^{-1}$.
+4. Quel est l'intérêt de ce câble pour transporter un signal ?
+
+<DsSolution title="Corrigé">
+
+1. Le plan qui contient l'axe et le point $M$ est un plan de symétrie des courants : $\vec{B}$ lui est orthogonal, donc porté par $\vec{u}_\theta$. Le câble est invariant par translation le long de l'axe et par rotation autour de lui : $B$ ne dépend que de $r$.
+2. On prend un cercle de rayon $r$ : $2\pi r\,B(r) = \mu_0I_{\text{enlacé}}$. Pour $r < a$, $I_{\text{enlacé}} = I\,\dfrac{r^2}{a^2}$ et $B = \dfrac{\mu_0Ir}{2\pi a^2}$. Pour $a < r < b$, $B = \dfrac{\mu_0I}{2\pi r}$. Pour $r > b$, $I_{\text{enlacé}} = I - I = 0$ et $B = 0$.
+3. $B$ croît de $0$ à sa valeur maximale en $r = a$, puis décroît en $\frac{1}{r}$, et tombe à $0$ au-delà de la gaine. $B_{\max} = \dfrac{\mu_0I}{2\pi a} = \dfrac{2 \times 10^{-7}}{5{,}0 \times 10^{-4}} = 4{,}0 \times 10^{-4}\ \text{T}$.
+4. Le champ est nul à l'extérieur : le câble ne perturbe pas ses voisins. Sa gaine métallique protège aussi le signal des champs électriques parasites.
+
+</DsSolution>
+
+## Exercice 5 — Alternateur
 
 Une bobine plate de $N = 100$ spires de surface $S = 100\ \text{cm}^2$ tourne à la vitesse angulaire $\omega$ autour d'un axe perpendiculaire à un champ uniforme $B = 0{,}20\ \text{T}$.
 1. Exprimer le flux à travers la bobine, puis la f.é.m. induite.
@@ -43,7 +77,7 @@ Une bobine plate de $N = 100$ spires de surface $S = 100\ \text{cm}^2$ tourne à
 
 </DsSolution>
 
-## Exercice 4 — Freinage par induction
+## Exercice 6 — Freinage par induction
 
 Un cadre carré de côté $a = 10\ \text{cm}$, de masse $m = 20\ \text{g}$ et de résistance $R = 2{,}0\ \text{m}\Omega$ se déplace à la vitesse $v_0$ dans une zone sans champ. Il entre dans une zone où règne un champ uniforme $B = 0{,}20\ \text{T}$ perpendiculaire à son plan.
 1. Exprimer le courant induit pendant l'entrée, puis la force qui s'exerce sur le cadre.
@@ -55,5 +89,47 @@ Un cadre carré de côté $a = 10\ \text{cm}$, de masse $m = 20\ \text{g}$ et de
 1. $|\Phi| = Bax$, donc $|e| = Bav$ et $|i| = \frac{Bav}{R}$. La force de Laplace freine le cadre : $F = -\frac{B^2a^2}{R}v$.
 2. $m\frac{\mathrm{d}v}{\mathrm{d}t} = -\frac{B^2a^2}{R}\frac{\mathrm{d}x}{\mathrm{d}t}$, donc $v = v_0 - \frac{B^2a^2}{mR}x$. Le cadre s'arrêterait après $d = \frac{mRv_0}{B^2a^2} = \frac{4{,}0 \times 10^{-5}}{4{,}0 \times 10^{-4}}v_0 = 0{,}10\,v_0$ (avec $d$ en mètres et $v_0$ en $\text{m}\cdot\text{s}^{-1}$).
 3. Si $v_0 > 1\ \text{m}\cdot\text{s}^{-1}$, il entre complètement. Le flux devient constant : plus de courant ni de freinage, sa vitesse reste $v_0 - 1$.
+
+</DsSolution>
+
+## Exercice 7 — Une plaque à induction (niveau DS)
+
+Le fond d'une casserole est un disque de rayon $R = 10\ \text{cm}$, d'épaisseur $h = 0{,}50\ \text{mm}$ et de conductivité $\gamma = 5{,}0 \times 10^6\ \text{S}\cdot\text{m}^{-1}$. La plaque crée un champ uniforme et perpendiculaire au disque, $B(t) = B_0\cos(\omega t)$, avec $B_0 = 1{,}0\ \text{mT}$ et une fréquence de $25\ \text{kHz}$. On admet que ce champ est le champ total dans le fond de la casserole, courants induits compris. On découpe le disque en anneaux de rayon $r$, de largeur $\mathrm{d}r$ et d'épaisseur $h$.
+1. Expliquer pourquoi des courants apparaissent dans la casserole. Quelle est la forme de leurs lignes ?
+2. Exprimer la force électromotrice induite dans l'anneau de rayon $r$.
+3. Montrer que la résistance de l'anneau vaut $\dfrac{2\pi r}{\gamma h\,\mathrm{d}r}$.
+4. Calculer la puissance moyenne dissipée dans l'anneau, puis montrer que la puissance totale vaut $\mathcal{P} = \dfrac{\pi\gamma h\,\omega^2B_0^2R^4}{16}$.
+5. Faire l'application numérique, avec $\omega^2 \approx 2{,}5 \times 10^{10}\ \text{rad}^2\cdot\text{s}^{-2}$.
+6. Pourquoi ne pas utiliser la fréquence du secteur, $50\ \text{Hz}$ ? Pourquoi la surface en verre de la plaque reste-t-elle presque froide ?
+
+<DsSolution title="Corrigé">
+
+1. Le flux du champ à travers le fond de la casserole varie : d'après la loi de Faraday, il apparaît une force électromotrice, donc des courants dans le métal. Par symétrie autour de l'axe, ils forment des cercles.
+2. $\Phi = \pi r^2B(t)$, donc $e = -\dfrac{\mathrm{d}\Phi}{\mathrm{d}t} = \pi r^2\,\omega B_0\sin(\omega t)$.
+3. L'anneau est un conducteur de longueur $2\pi r$ et de section $h\,\mathrm{d}r$ : $\dfrac{\ell}{\gamma S} = \dfrac{2\pi r}{\gamma h\,\mathrm{d}r}$.
+4. $\langle e^2\rangle = \dfrac{(\pi r^2\omega B_0)^2}{2}$, donc $\mathrm{d}\mathcal{P} = \dfrac{\langle e^2\rangle}{\mathrm{d}R_{\text{anneau}}} = \dfrac{\pi^2r^4\omega^2B_0^2}{2} \times \dfrac{\gamma h\,\mathrm{d}r}{2\pi r} = \dfrac{\pi\gamma h\,\omega^2B_0^2}{4}\,r^3\,\mathrm{d}r$, où $\mathrm{d}R_{\text{anneau}}$ est la résistance de la question 3. On intègre de $0$ à $R$ : $\displaystyle\int_0^R r^3\,\mathrm{d}r = \frac{R^4}{4}$.
+5. $\pi\gamma h \approx 7{,}9 \times 10^3$, $B_0^2 = 1{,}0 \times 10^{-6}$ et $R^4 = 1{,}0 \times 10^{-4}$ : $\mathcal{P} \approx \dfrac{7{,}9 \times 10^3 \times 2{,}5 \times 10^{10} \times 10^{-10}}{16} \approx 1{,}2\ \text{kW}$.
+6. $\mathcal{P}$ est proportionnelle à $\omega^2$ : à $50\ \text{Hz}$, elle serait divisée par $500^2$, soit $250\,000$. La plaque est en verre, un isolant : aucun courant ne s'y crée. Elle n'est chauffée que par la casserole.
+
+</DsSolution>
+
+## Exercice 8 — Un haut-parleur (niveau DS)
+
+La membrane d'un haut-parleur, de masse $m = 10\ \text{g}$, porte une bobine de longueur de fil $\ell$, placée dans le champ radial d'un aimant, avec $B\ell = 5{,}0\ \text{T}\cdot\text{m}$. Quand la bobine est parcourue par le courant $i(t)$ et se déplace à la vitesse $v(t)$, elle subit la force de Laplace $F = B\ell\,i$, et une force électromotrice $e = -B\ell\,v$ y apparaît. La membrane est rappelée par une suspension de raideur $k = 1{,}0 \times 10^3\ \text{N}\cdot\text{m}^{-1}$ et freinée par une force $-\lambda v$, avec $\lambda = 1{,}0\ \text{kg}\cdot\text{s}^{-1}$. La bobine a une résistance $r = 6{,}0\ \Omega$ et une inductance $L$.
+1. Montrer que la puissance de la force de Laplace et celle de la force électromotrice induite se compensent à chaque instant. Interpréter.
+2. Écrire l'équation électrique, pour une tension $u(t)$ aux bornes du haut-parleur, et l'équation mécanique vérifiée par le déplacement $x(t)$.
+3. On se place en régime sinusoïdal de pulsation $\omega$. Exprimer l'amplitude complexe de la vitesse en fonction de celle du courant.
+4. En déduire que l'impédance du haut-parleur s'écrit $\underline{Z} = r + jL\omega + \dfrac{(B\ell)^2}{\lambda + j\left(m\omega - \frac{k}{\omega}\right)}$.
+5. Calculer la fréquence de résonance mécanique. On donne $\sqrt{10} \approx 3{,}16$. Que vaut alors l'impédance, si on néglige $L\omega$ ?
+6. À la résonance, quelle fraction de la puissance électrique est transmise à la membrane ? Pourquoi un haut-parleur grave a-t-il une grande membrane lourde ?
+
+<DsSolution title="Corrigé">
+
+1. $\mathcal{P}_{\text{Laplace}} = F\,v = B\ell\,i\,v$ et $\mathcal{P}_e = e\,i = -B\ell\,v\,i$ : leur somme est nulle. L'énergie électrique reçue par la force électromotrice est entièrement convertie en énergie mécanique.
+2. Loi des mailles : $u = r\,i + L\dfrac{\mathrm{d}i}{\mathrm{d}t} - e = r\,i + L\dfrac{\mathrm{d}i}{\mathrm{d}t} + B\ell\,v$. Principe fondamental : $m\ddot{x} = B\ell\,i - kx - \lambda\dot{x}$.
+3. $\underline{x} = \dfrac{\underline{v}}{j\omega}$, donc $j\omega m\,\underline{v} + \lambda\,\underline{v} + \dfrac{k}{j\omega}\,\underline{v} = B\ell\,\underline{i}$, d'où $\underline{v} = \dfrac{B\ell\,\underline{i}}{\lambda + j\left(m\omega - \frac{k}{\omega}\right)}$.
+4. $\underline{u} = (r + jL\omega)\,\underline{i} + B\ell\,\underline{v}$. On remplace $\underline{v}$ et on divise par $\underline{i}$.
+5. $m\omega_0 = \dfrac{k}{\omega_0}$ donne $\omega_0 = \sqrt{\dfrac{k}{m}} = \sqrt{10^5} \approx 316\ \text{rad}\cdot\text{s}^{-1}$, soit $f_0 \approx 50\ \text{Hz}$. $\underline{Z} = r + \dfrac{(B\ell)^2}{\lambda} = 6{,}0 + 25 = 31\ \Omega$.
+6. L'impédance est réelle et le même courant traverse les deux termes : $\dfrac{25}{31} \approx 81\,\%$. Pour jouer des sons graves, il faut une fréquence de résonance basse, donc une grande masse et une suspension souple. Une grande membrane déplace aussi plus d'air.
 
 </DsSolution>
