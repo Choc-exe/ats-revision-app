@@ -42,7 +42,7 @@ Le barrage est un bloc de béton de section rectangulaire, de largeur $b$ et de 
 
 7. À l'équilibre, le poids est égal à la poussée d'Archimède : $m g = \rho\,S\,h\,g$, donc $h = \frac{20}{1000 \times 0{,}10} = 0{,}20\ \text{m}$. Complètement immergé : poussée $1000 \times 0{,}10 \times 0{,}50 \times 10 = 500\ \text{N}$, poids $200\ \text{N}$. Il peut tirer vers le haut avec $300\ \text{N}$.
 
-8. À l'équilibre, la poussée compense le poids. Si le flotteur descend de $x$, la poussée augmente de $\rho S x g$ : $m\ddot{x} = -\rho S g\,x$, soit $\ddot{x} + \omega_0^2\,x = 0$ avec $\omega_0 = \sqrt{\dfrac{\rho S g}{m}}$. $T = 2\pi\sqrt{\dfrac{m}{\rho S g}} = 2\pi\sqrt{\dfrac{20}{1000}} = 2\pi\sqrt{0{,}020} \approx 0{,}89\ \text{s}$.
+8. À l'équilibre, la poussée compense le poids. Si le flotteur descend de $x$, la poussée augmente de $\rho S x g$ : $m\ddot{x} = -\rho S g\,x$, soit $\ddot{x} + \omega_0^2\,x = 0$ avec $\omega_0 = \sqrt{\dfrac{\rho S g}{m}}$. $T = 2\pi\sqrt{\dfrac{m}{\rho S g}} = 2\pi\sqrt{\dfrac{20}{1000}} = 2\pi\sqrt{0{,}020} \approx 0{,}88\ \text{s}$.
 
 </DsSolution>
 
@@ -71,7 +71,7 @@ On place un tube de Venturi horizontal sur la conduite, à la sortie du barrage,
 
 12. On note $z_1$ et $z_2$ les niveaux du mercure à gauche et à droite, $z_2 = z_1 + \Delta h$, et $z_0$ l'axe de la conduite. Dans les tubes, l'eau est au repos : à gauche, la pression sur le mercure vaut $P_1 + \rho g(z_0 - z_1)$ ; à droite, $P_2 + \rho g(z_0 - z_2)$. Dans le mercure, la pression au niveau $z_1$ est la même des deux côtés : $P_1 + \rho g(z_0 - z_1) = P_2 + \rho g(z_0 - z_2) + \rho_m g\,\Delta h$. Donc $P_1 - P_2 = \rho g(z_1 - z_2) + \rho_m g\,\Delta h = (\rho_m - \rho)\,g\,\Delta h$.
 
-13. $P_1 - P_2 = 12{,}6 \times 10^3 \times 10 \times 0{,}238 = 3{,}0 \times 10^4\ \text{Pa}$. $v_1 = \sqrt{\frac{6{,}0 \times 10^4}{1{,}5 \times 10^4}} = 2{,}0\ \text{m}\cdot\text{s}^{-1}$. $D_v = v_1\,\pi\frac{D_1^2}{4} = 2{,}0 \times \pi \times 0{,}010 \approx 0{,}063\ \text{m}^3\cdot\text{s}^{-1} = 63\ \text{L}\cdot\text{s}^{-1}$.
+13. $P_1 - P_2 = 12{,}6 \times 10^3 \times 10 \times 0{,}238 = 3{,}0 \times 10^4\ \text{Pa}$. $v_1 = \sqrt{\frac{6{,}0 \times 10^4}{1{,}5 \times 10^4}} = 2{,}0\ \text{m}\cdot\text{s}^{-1}$. $D_v = v_1\,\pi\frac{D_1^2}{4} = 2{,}0 \times \pi \times 0{,}010 \approx 0{,}0628\ \text{m}^3\cdot\text{s}^{-1}$, soit $62{,}8\ \text{L}\cdot\text{s}^{-1}$.
 
 14. $D_v$ est proportionnel à $\sqrt{\Delta h}$ : $\frac{u(D_v)}{D_v} = \frac{1}{2}\,\frac{u(\Delta h)}{\Delta h} = \frac{1}{2} \times \frac{0{,}2}{23{,}8} \approx 0{,}42\,\%$. $u(D_v) \approx 0{,}3\ \text{L}\cdot\text{s}^{-1}$.
 
@@ -88,7 +88,7 @@ Le réservoir est un cylindre vertical de section $S = 60\ \text{m}^2$. La surfa
 17. **(1 pt)** Quelle est la pression dans un robinet fermé, au niveau du sol ?
 18. **(1,5 pt)** Une machine à laver a besoin d'une surpression d'au moins $1{,}0\ \text{bar}$ par rapport à l'air. Jusqu'à quelle hauteur peut-on l'installer sans pompe ? On néglige les pertes de charge.
 19. **(2,5 pts)** On ouvre un robinet au niveau du sol ; sa section de sortie vaut $1{,}0\ \text{cm}^2$. Quelle vitesse l'eau aurait-elle en sortie s'il n'y avait aucune perte de charge ? On mesure en réalité un débit de $0{,}20\ \text{L}\cdot\text{s}^{-1}$ : calculer la perte de charge entre le réservoir et le robinet. On donne $\sqrt{8} \approx 2{,}8$.
-20. **(1,5 pt)** Pour le nettoyer, on vide le réservoir par un trou de section $s = 20\ \text{cm}^2$ percé dans le fond, qui débouche à l'air libre. On note $h$ la hauteur d'eau. L'écoulement est supposé parfait et presque stationnaire. Montrer que la vitesse de sortie vaut $\sqrt{2gh}$. On néglige la vitesse de la surface libre : pourquoi ?
+20. **(1,5 pt)** Pour le nettoyer, on vide le réservoir par un trou de section $s = 20\ \text{cm}^2$ percé dans le fond, qui débouche à l'air libre. On note $h$ la hauteur d'eau. L'écoulement est supposé parfait et presque stationnaire. Établir l'expression de la vitesse de sortie en fonction de $g$ et $h$. On néglige la vitesse de la surface libre : pourquoi ?
 21. **(3,5 pts)** Établir l'équation différentielle vérifiée par $h(t)$ et la résoudre par séparation des variables, avec $h(0) = h_0$. Calculer la durée de la vidange si $h_0 = 5{,}0\ \text{m}$.
 22. **(2,5 pts)** Une lance à incendie doit projeter $10\ \text{L}\cdot\text{s}^{-1}$ à $30\ \text{m}\cdot\text{s}^{-1}$, depuis le niveau du sol. La perte de charge dans le réseau est alors de $1{,}5\ \text{bar}$. Montrer que le réservoir ne suffit pas et calculer la puissance utile de la pompe à ajouter.
 
