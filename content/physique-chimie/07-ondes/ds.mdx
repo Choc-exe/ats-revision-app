@@ -1,118 +1,187 @@
 ---
-title: "DS n°7 — Ondes : Câble coaxial, Ondes stationnaires et OPPM / Poynting"
-subject: "physique-chimie"
-chapter: "07-ondes"
-duration: "1h30"
-points: 20
+title: "DS n°7 — Un concert en plein air"
+duration: "3h"
+points: 80
+program: "équation de d'Alembert, ondes progressives et stationnaires, câble coaxial, ondes électromagnétiques, vecteur de Poynting, photovoltaïque. Révisions : induction, filtre RC, régime sinusoïdal, Python."
 ---
 
-# DS n°7 — Propagation d'Ondes et Aspects Énergétiques (Type Concours ATS)
+Un groupe joue en plein air. On étudie les cordes de la guitare, le câble qui la relie à l'amplificateur, un micro sans fil, un laser et les panneaux solaires qui alimentent la scène. Les parties sont indépendantes.
 
-<div className="ds-data-box">
+<SchemaPlaceholder src="/images/physique-chimie/ds/07-concert.svg" alt="La scène : une guitare et son micro reliés par un câble à un amplificateur alimenté par des panneaux solaires ; un micro sans fil qui émet vers un récepteur ; un laser" caption="Figure 1 — Le matériel étudié." />
 
-**Données :**
-- Câble coaxial sans pertes : capacité linéique $C_{\text{lin}} = 100\,\text{pF}\cdot\text{m}^{-1}$, inductance linéique $L_{\text{lin}} = 250\,\text{nH}\cdot\text{m}^{-1}$, longueur $D = 1{,}50\,\text{m}$.
-- OPPM dans le vide : $c = 3{,}00 \times 10^8\,\text{m}\cdot\text{s}^{-1}$, $\mu_0 = 4\pi \times 10^{-7}\,\text{H}\cdot\text{m}^{-1}$, soit $\mu_0c \approx 377\,\Omega$, amplitude du champ électrique $E_0 = 600\,\text{V}\cdot\text{m}^{-1}$, fréquence $f = 5{,}00 \times 10^{14}\,\text{Hz}$.
-- Panneau photovoltaïque : surface utile $S = 0{,}200\,\text{m}^2$, rendement de conversion $\eta = 18{,}0\,\%$.
+**Données** : $\varepsilon_0 = 8{,}85 \times 10^{-12}\ \text{F}\cdot\text{m}^{-1}$ ; $\mu_0 = 4\pi \times 10^{-7}\ \text{H}\cdot\text{m}^{-1}$ ; célérité de la lumière dans le vide et dans l'air $c_0 = 3{,}0 \times 10^8\ \text{m}\cdot\text{s}^{-1}$ ; $\mu_0c_0 \approx 377\ \Omega$ ; $\frac{1}{\pi} \approx 0{,}32$.
 
-</div>
+## Partie I — Les cordes de la guitare (18 points)
 
----
+Une corde de longueur $L = 65\ \text{cm}$ est fixée à ses deux extrémités, en $x = 0$ et $x = L$. Elle est tendue avec une force $T_0$ et sa masse linéique est $\mu$. On admet que ses petits déplacements $y(x,t)$ vérifient $\dfrac{\partial^2 y}{\partial x^2} - \dfrac{1}{c^2}\dfrac{\partial^2 y}{\partial t^2} = 0$ avec $c = \sqrt{\dfrac{T_0}{\mu}}$.
 
-## Partie I — Équation de d'Alembert dans un câble coaxial (démonstration à savoir refaire) (7 points)
+1. **(1 pt)** Vérifier par une analyse des unités que $c$ est une vitesse.
+2. **(2 pts)** Montrer que $y(x,t) = f(x - ct)$ est solution de cette équation, quelle que soit la fonction $f$ deux fois dérivable. Interpréter physiquement cette solution.
+3. **(4 pts)** On cherche une onde stationnaire $y(x,t) = A\sin(kx)\cos(\omega t)$. Quelle relation lie $\omega$ et $k$ ? Avec les conditions aux extrémités, montrer que seules les fréquences $f_n = n\,\dfrac{c}{2L}$ sont possibles, avec $n$ entier non nul.
+4. **(2 pts)** La corde de *la* a une masse linéique $\mu = 3{,}4\ \text{g}\cdot\text{m}^{-1}$ et son premier mode ($n = 1$) doit vibrer à $110\ \text{Hz}$. Calculer la célérité, puis la force $T_0$ à régler. On donne $143^2 \approx 2{,}04 \times 10^4$.
+5. **(2,5 pts)** Dessiner la corde pour les modes $n = 1$, $2$ et $3$. Indiquer les nœuds. Exprimer la distance entre deux nœuds voisins en fonction de la longueur d'onde.
+6. **(2,5 pts)** Un vibreur excite cette corde. La figure 2 superpose plusieurs positions de la corde. Déterminer le mode, la longueur d'onde et la fréquence du vibreur.
 
-On modélise une tranche infinitésimale $[x, x + \mathrm{d}x]$ d'un câble coaxial sans pertes par une inductance série $L_{\text{lin}}\,\mathrm{d}x$ et une capacité parallèle $C_{\text{lin}}\,\mathrm{d}x$. On note $u(x, t)$ la tension et $i(x, t)$ l'intensité à l'abscisse $x$ et à l'instant $t$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/07-corde.svg" alt="Plusieurs positions successives d'une corde de 65 cm : quatre fuseaux de même longueur, amplitude maximale 2 mm" caption="Figure 2 — Positions successives de la corde. L'échelle verticale est très agrandie." />
 
-1. **(2 pts)** Appliquer la loi des mailles et la loi des nœuds sur le tronçon $[x, x + \mathrm{d}x]$ pour établir les deux équations couplées des télégraphistes :
-   $$\frac{\partial u}{\partial x} = -L_{\text{lin}}\frac{\partial i}{\partial t} \qquad \text{et} \qquad \frac{\partial i}{\partial x} = -C_{\text{lin}}\frac{\partial u}{\partial t}$$
-2. **(2 pts)** En supposant les dérivées secondes croisées égales (théorème de Schwarz), éliminer $i(x, t)$ pour obtenir l'équation de propagation de d'Alembert vérifiée par $u(x, t)$. Donner l'expression de la célérité $v$ de l'onde.
-3. **(1,5 pt)** Calculer numériquement $v$ et l'impédance caractéristique $Z_c = \sqrt{\frac{L_{\text{lin}}}{C_{\text{lin}}}}$ du câble. Expliquer pourquoi $v < c$.
-4. **(1,5 pt)** Vérifier que toute fonction de la forme $u(x, t) = f(x - vt)$ est solution de l'équation de d'Alembert et interpréter son sens de propagation.
+7. **(2 pts)** Le guitariste pince la corde près d'une extrémité, puis effleure aussitôt son milieu : ce point devient immobile. Quels modes subsistent ? Quelle fréquence entend-on ?
+8. **(2 pts)** Pour monter d'un demi-ton, il faut multiplier la fréquence par $1{,}06$. Le guitariste appuie sur la corde pour raccourcir la partie qui vibre. À quelle distance de l'extrémité doit-on placer la première barrette du manche ? On donne $\frac{65}{1{,}06} \approx 61{,}3$. Quelle longueur vibre quand on monte de douze demi-tons, c'est-à-dire quand la fréquence double ?
 
-<DsSolution title="Corrigé — Partie I : Câble coaxial et équation de d'Alembert" points="7 pts">
+<DsSolution title="Corrigé de la partie I" points="18 pts">
 
-1. **Équations des télégraphistes** (2 pts) :
-   - Loi des mailles sur $[x, x + \mathrm{d}x]$ : $u(x, t) - L_{\text{lin}}\,\mathrm{d}x\,\frac{\partial i}{\partial t}(x, t) - u(x + \mathrm{d}x, t) = 0$.
-     Au premier ordre : $u(x + \mathrm{d}x, t) - u(x, t) = \frac{\partial u}{\partial x}\,\mathrm{d}x$, d'où $\frac{\partial u}{\partial x} = -L_{\text{lin}}\frac{\partial i}{\partial t}$.
-   - Loi des nœuds : le courant entrant en $x$ vaut $i(x, t)$, celui sortant en $x + \mathrm{d}x$ vaut $i(x + \mathrm{d}x, t)$, et le courant dérivé dans la capacité vaut $C_{\text{lin}}\,\mathrm{d}x\,\frac{\partial u}{\partial t}$.
-     D'où $i(x, t) - i(x + \mathrm{d}x, t) = C_{\text{lin}}\,\mathrm{d}x\,\frac{\partial u}{\partial t} \implies \frac{\partial i}{\partial x} = -C_{\text{lin}}\frac{\partial u}{\partial t}$.
+1. $T_0$ est une force : $\text{kg}\cdot\text{m}\cdot\text{s}^{-2}$. $\mu$ est en $\text{kg}\cdot\text{m}^{-1}$. Le quotient est en $\text{m}^2\cdot\text{s}^{-2}$ : sa racine est une vitesse.
 
-2. **Équation de d'Alembert** (2 pts) :
-   - Dérivons la première équation par rapport à $x$ et la seconde par rapport à $t$ :
-     $$\frac{\partial^2 u}{\partial x^2} = -L_{\text{lin}}\frac{\partial^2 i}{\partial x\partial t} = -L_{\text{lin}}\frac{\partial^2 i}{\partial t\partial x} = L_{\text{lin}} C_{\text{lin}}\frac{\partial^2 u}{\partial t^2}$$
-   - On obtient l'équation de d'Alembert : $\frac{\partial^2 u}{\partial x^2} - \frac{1}{v^2}\frac{\partial^2 u}{\partial t^2} = 0$, avec $v = \frac{1}{\sqrt{L_{\text{lin}} C_{\text{lin}}}}$.
+2. On pose $u = x - ct$. $\dfrac{\partial^2 y}{\partial x^2} = f''(u)$ et $\dfrac{\partial^2 y}{\partial t^2} = c^2 f''(u)$ : la différence $f'' - \dfrac{1}{c^2}\,c^2 f''$ est nulle. C'est une onde progressive : la forme $f$ se déplace sans se déformer, à la vitesse $c$, vers les $x$ croissants.
 
-3. **Applications numériques** (1,5 pt) :
-   - $v = \frac{1}{\sqrt{250 \times 10^{-9} \times 100 \times 10^{-12}}} = \frac{1}{\sqrt{2{,}5 \times 10^{-17}}} = 2{,}00 \times 10^8\,\text{m}\cdot\text{s}^{-1} = \frac{2}{3}c$.
-   - $Z_c = \sqrt{\frac{250 \times 10^{-9}}{100 \times 10^{-12}}} = \sqrt{2500} = 50{,}0\,\Omega$.
-   - $v < c$ car un isolant diélectrique ($\varepsilon_r > 1$) remplit l'espace entre les deux conducteurs ($v = c/\sqrt{\varepsilon_r}$).
+3. On remplace : $-k^2 y + \dfrac{\omega^2}{c^2}\,y = 0$, donc $\omega = kc$. En $x = 0$, $\sin 0 = 0$ : la condition est vérifiée. En $x = L$, il faut $\sin(kL) = 0$ : $kL = n\pi$, avec $n$ entier non nul (sinon la corde ne bouge pas). $f_n = \dfrac{\omega}{2\pi} = \dfrac{kc}{2\pi} = \dfrac{n\pi}{L} \times \dfrac{c}{2\pi} = n\,\dfrac{c}{2L}$.
 
-4. **Solution progressive** (1,5 pt) :
-   - Posons $X = x - vt$. Par dérivation composée : $\frac{\partial^2 u}{\partial x^2} = f''(X)$ et $\frac{\partial^2 u}{\partial t^2} = v^2 f''(X)$, donc $\frac{\partial^2 u}{\partial x^2} - \frac{1}{v^2}\frac{\partial^2 u}{\partial t^2} = 0$.
-   - Entre $t$ et $t + \Delta t$, la perturbation se retrouve inchangée à la position $x + v\Delta t$ : il s'agit d'une onde se propageant sans déformation dans le sens des $x$ croissants à la vitesse $v$.
+4. $c = 2Lf_1 = 2 \times 0{,}65 \times 110 = 143\ \text{m}\cdot\text{s}^{-1}$. $T_0 = \mu c^2 = 3{,}4 \times 10^{-3} \times 2{,}04 \times 10^4 \approx 69\ \text{N}$, le poids d'environ $7\ \text{kg}$.
+
+5. Les nœuds sont les points rouges : il y en a $n + 1$, extrémités comprises.
+
+   <SchemaPlaceholder src="/images/physique-chimie/ds/07-modes-corrige.svg" alt="Modes 1, 2 et 3 d'une corde fixée aux deux bouts : un, deux puis trois fuseaux, de fréquences 110, 220 et 330 Hz" caption="Les trois premiers modes et leurs nœuds." />
+
+   Deux nœuds voisins sont distants de $\dfrac{\lambda}{2}$.
+
+6. Il y a quatre fuseaux : mode $n = 4$. Chaque fuseau mesure $\frac{65}{4} = 16{,}25\ \text{cm} = \frac{\lambda}{2}$, donc $\lambda = 32{,}5\ \text{cm}$. $f = \dfrac{c}{\lambda} = \dfrac{143}{0{,}325} = 440\ \text{Hz}$, soit $4f_1$.
+
+7. Il ne reste que les modes qui ont un nœud au milieu : $n$ pair. Le plus grave est $n = 2$ : on entend $220\ \text{Hz}$, le double de la fréquence de départ.
+
+8. $f_1 = \dfrac{c}{2L}$ avec $c$ inchangée : la longueur doit être divisée par $1{,}06$, soit $61{,}3\ \text{cm}$. La barrette est à $65 - 61{,}3 = 3{,}7\ \text{cm}$ de l'extrémité. Pour doubler la fréquence, il faut diviser la longueur par 2 : $32{,}5\ \text{cm}$, le milieu de la corde.
 
 </DsSolution>
 
----
+## Partie II — Le micro et le câble (21 points)
 
-## Partie II — Ondes stationnaires (6 points)
+9. **(3 pts)** Le micro de la guitare est un aimant entouré d'une bobine. La corde en acier modifie le flux magnétique à travers toutes les spires : $\Phi(t) = \Phi_0 + \Phi_1\cos(2\pi f t)$ avec $\Phi_1 = 1{,}0 \times 10^{-4}\ \text{Wb}$. Exprimer la force électromotrice et calculer son amplitude pour $f = 110\ \text{Hz}$. Un micro est placé au quart de la corde : quel est le premier mode qu'il ne capte pas ?
 
-Le câble coaxial de longueur $D = 1{,}50\,\text{m}$ est maintenant court-circuité à ses deux extrémités ($u(0, t) = 0$ et $u(D, t) = 0$ pour tout $t$). On cherche une solution stationnaire sinusoïdale de pulsation $\omega = 2\pi f$ sous la forme :
-$$u(x, t) = A \cos(\omega t + \varphi) \sin(k x + \psi)$$
+Le câble coaxial est modélisé par des tronçons de longueur $\mathrm{d}x$, d'inductance $\Lambda\,\mathrm{d}x$ et de capacité $\Gamma\,\mathrm{d}x$, avec $\Lambda = 0{,}25\ \mu\text{H}\cdot\text{m}^{-1}$ et $\Gamma = 100\ \text{pF}\cdot\text{m}^{-1}$.
 
-1. **(1,5 pt)** En injectant cette expression dans l'équation de d'Alembert, établir la relation de dispersion reliant $k$, $\omega$ et $v$.
-2. **(2,5 pts)** Exploiter les deux conditions aux limites en $x = 0$ et $x = D$ pour montrer que la pulsation ne peut prendre que des valeurs discrètes (modes propres). Calculer la fréquence fondamentale $f_1$ et les fréquences des deux premiers harmoniques $f_2$ et $f_3$.
-3. **(2 pts)** Pour le mode $n = 3$, déterminer le nombre et la position des **nœuds** et des **ventres** de tension sur $[0, D]$.
+<SchemaPlaceholder src="/images/physique-chimie/ds/07-troncon.svg" alt="Tronçon de câble entre x et x + dx : une inductance lambda dx en série, un condensateur gamma dx en dérivation ; tensions u(x,t) et u(x+dx,t), courants i(x,t) et i(x+dx,t)" caption="Figure 3 — Un tronçon du câble." />
 
-<DsSolution title="Corrigé — Partie II : Ondes stationnaires" points="6 pts">
+10. **(4 pts)** *Question de cours.* Établir les deux équations qui lient les dérivées partielles de $u$ et de $i$. En déduire l'équation de d'Alembert vérifiée par $u(x,t)$ et l'expression de la célérité.
+11. **(1,5 pt)** Calculer la célérité. Combien de temps le signal met-il pour parcourir $100\ \text{m}$ de câble ?
+12. **(3,5 pts)** On considère une onde progressive $u(x,t) = f(x - ct)$ et son courant $i(x,t) = g(x - ct)$. Montrer que $u = Z_c\,i$ avec $Z_c = \sqrt{\dfrac{\Lambda}{\Gamma}}$, si $u$ et $i$ sont nuls avant l'arrivée de l'onde. Calculer $Z_c$.
+13. **(3,5 pts)** Pour une onde qui se propage dans l'autre sens, on admet que $u = -Z_c\,i$. Le câble se termine par une résistance $R$. Une onde incidente de tension $u_i$ y donne une onde réfléchie de tension $u_r$. Montrer qu'au bout du câble $\dfrac{u_r}{u_i} = \dfrac{R - Z_c}{R + Z_c}$. Calculer ce rapport pour $R = 50\ \Omega$, pour $R = 150\ \Omega$ et pour un câble laissé ouvert.
+14. **(2,5 pts)** Un technicien envoie une brève impulsion dans un câble en panne, qui l'atténue légèrement, et observe la figure 4. Le câble est-il coupé ou en court-circuit ? À quelle distance se trouve le défaut ?
 
-1. **Relation de dispersion** (1,5 pt) :
-   - $\frac{\partial^2 u}{\partial x^2} = -k^2 u$ et $\frac{\partial^2 u}{\partial t^2} = -\omega^2 u$.
-   - L'équation de d'Alembert impose $\left(-k^2 + \frac{\omega^2}{v^2}\right)u = 0$, soit $k = \frac{\omega}{v}$ (pour une solution non identiquement nulle).
+<SchemaPlaceholder src="/images/physique-chimie/ds/07-echo.svg" alt="Tension à l'entrée du câble en fonction du temps : une impulsion de 2 volts à t égale 0, puis un écho positif de 1,8 volt à 1,2 microseconde" caption="Figure 4 — Tension mesurée à l'entrée du câble." />
 
-2. **Conditions aux limites et fréquences propres** (2,5 pts) :
-   - $u(0, t) = 0 \; \forall t \implies \sin(\psi) = 0 \implies \psi = 0$ (quitte à absorber $\pm 1$ dans $A$).
-   - $u(D, t) = 0 \; \forall t \implies \sin(k D) = 0 \implies k_n D = n\pi$ avec $n \in \mathbb{N}^*$.
-   - D'où $\frac{2\pi f_n}{v} D = n\pi \implies f_n = n \frac{v}{2D}$.
-   - Numériquement : $f_1 = \frac{2{,}00 \times 10^8}{2 \times 1{,}50} = 66{,}7\,\text{MHz}$, $f_2 = 133\,\text{MHz}$, $f_3 = 200\,\text{MHz}$.
+15. **(3 pts)** Les sons vont jusqu'à $20\ \text{kHz}$. Comparer la longueur d'onde à cette fréquence à la longueur du câble et conclure : on peut négliger la propagation. Le câble se comporte alors comme un simple condensateur. Le micro équivaut à un générateur de résistance interne $10\ \text{k}\Omega$ ; l'amplificateur ne prélève pas de courant. Calculer la fréquence de coupure pour un câble de $6{,}0\ \text{m}$, puis de $100\ \text{m}$. Qu'entend-on avec le câble long ? On donne $\frac{1}{2\pi} \approx 0{,}16$.
 
-3. **Nœuds et ventres pour $n = 3$** (2 pts) :
-   - Pour $n = 3$, l'enveloppe spatiale est $|\sin(3\pi x / D)|$.
-   - **Nœuds** ($\sin(3\pi x / D) = 0$) : $x = 0$, $x = D/3 = 0{,}50\,\text{m}$, $x = 2D/3 = 1{,}00\,\text{m}$ et $x = D = 1{,}50\,\text{m}$ (4 nœuds).
-   - **Ventres** ($|\sin(3\pi x / D)| = 1$) : $x = D/6 = 0{,}25\,\text{m}$, $x = D/2 = 0{,}75\,\text{m}$ et $x = 5D/6 = 1{,}25\,\text{m}$ (3 ventres).
+<DsSolution title="Corrigé de la partie II" points="21 pts">
+
+9. Loi de Faraday : $e(t) = -\dfrac{\mathrm{d}\Phi}{\mathrm{d}t} = 2\pi f\,\Phi_1\sin(2\pi f t)$. Amplitude : $2\pi \times 110 \times 1{,}0 \times 10^{-4} \approx 0{,}069\ \text{V} = 69\ \text{mV}$. Au quart de la corde, le mode $n$ a pour amplitude $\left|\sin\frac{n\pi}{4}\right|$, nulle pour la première fois quand $n = 4$ : la corde n'y bouge pas, le micro ne capte pas ce mode.
+
+10. Loi des mailles : $u(x,t) - u(x + \mathrm{d}x,t) = \Lambda\,\mathrm{d}x\,\dfrac{\partial i}{\partial t}$, donc $\dfrac{\partial u}{\partial x} = -\Lambda\,\dfrac{\partial i}{\partial t}$. Loi des nœuds : $i(x,t) - i(x + \mathrm{d}x,t) = \Gamma\,\mathrm{d}x\,\dfrac{\partial u}{\partial t}$, donc $\dfrac{\partial i}{\partial x} = -\Gamma\,\dfrac{\partial u}{\partial t}$.
+
+    On dérive la première par rapport à $x$ et la seconde par rapport à $t$ : $\dfrac{\partial^2 u}{\partial x^2} = -\Lambda\,\dfrac{\partial^2 i}{\partial x\,\partial t} = \Lambda\Gamma\,\dfrac{\partial^2 u}{\partial t^2}$. C'est l'équation de d'Alembert avec $c = \dfrac{1}{\sqrt{\Lambda\Gamma}}$.
+
+11. $\Lambda\Gamma = 0{,}25 \times 10^{-6} \times 10^{-10} = 25 \times 10^{-18}$, de racine $5{,}0 \times 10^{-9}$ : $c = 2{,}0 \times 10^8\ \text{m}\cdot\text{s}^{-1}$, les deux tiers de $c_0$. Durée : $\frac{100}{2{,}0 \times 10^8} = 0{,}50\ \mu\text{s}$.
+
+12. $\dfrac{\partial u}{\partial x} = f'(x - ct)$ et $\dfrac{\partial i}{\partial t} = -c\,g'(x - ct)$. La première équation donne $f' = \Lambda c\,g'$, donc $f = \Lambda c\,g + \text{cte}$. La constante est nulle, puisque $u = 0$ et $i = 0$ avant l'arrivée de l'onde. $Z_c = \Lambda c = \dfrac{\Lambda}{\sqrt{\Lambda\Gamma}} = \sqrt{\dfrac{\Lambda}{\Gamma}} = \sqrt{\dfrac{0{,}25 \times 10^{-6}}{10^{-10}}} = \sqrt{2500} = 50\ \Omega$.
+
+13. Au bout du câble : $u = u_i + u_r$ et $i = \dfrac{u_i}{Z_c} - \dfrac{u_r}{Z_c}$. La résistance impose $u = R\,i$ : $u_i + u_r = \dfrac{R}{Z_c}\,(u_i - u_r)$. Donc $u_r\,(Z_c + R) = u_i\,(R - Z_c)$, d'où le rapport. $R = 50\ \Omega$ : $0$, pas d'écho, le câble est adapté. $R = 150\ \Omega$ : $\frac{100}{200} = 0{,}5$. Câble ouvert, $R \to +\infty$ : $1$, l'onde revient entière.
+
+14. L'écho est positif : le rapport est positif, proche de 1. Le câble est **coupé** (un court-circuit, $R = 0$, donnerait un écho négatif). L'impulsion fait un aller-retour en $1{,}2\ \mu\text{s}$ : $d = \dfrac{2{,}0 \times 10^8 \times 1{,}2 \times 10^{-6}}{2} = 120\ \text{m}$.
+
+15. $\lambda = \dfrac{2{,}0 \times 10^8}{20 \times 10^3} = 10\ \text{km}$, bien plus que la longueur du câble : à chaque instant, la tension est presque la même partout. Le câble a pour capacité $\Gamma\ell$, soit $600\ \text{pF}$ pour $6{,}0\ \text{m}$ et $10\ \text{nF}$ pour $100\ \text{m}$. Avec la résistance interne, il forme un filtre passe-bas RC : $f_c = \dfrac{1}{2\pi r\,\Gamma\ell}$. $6{,}0\ \text{m}$ : $\frac{0{,}16}{10^4 \times 6{,}0 \times 10^{-10}} \approx 27\ \text{kHz}$, au-delà de ce qu'on entend. $100\ \text{m}$ : $1{,}6\ \text{kHz}$ : les aigus disparaissent, le son est sourd. Il faut un préamplificateur près de la guitare.
 
 </DsSolution>
 
----
+## Partie III — Le micro sans fil (18 points)
 
-## Partie III — Structure d'une OPPM et énergie rayonnée (7 points)
+Le chanteur utilise un micro radio. L'onde se propage dans l'air, assimilé au vide, sans charge ni courant.
 
-Dans le vide, une onde électromagnétique plane progressive monochromatique (OPPM) se propage dans le sens des $x$ croissants ($\vec{u}_x$). Son champ électrique est polarisé rectilignement selon $\vec{u}_y$ :
-$$\vec{E}(x, t) = E_0 \cos(\omega t - k x)\,\vec{u}_y$$
+16. **(4 pts)** *Question de cours.* On cherche des champs $\vec{E} = E(x,t)\,\vec{u}_y$ et $\vec{B} = B(x,t)\,\vec{u}_z$. Écrire les quatre équations de Maxwell dans le vide. En déduire l'équation de propagation de $E$ et l'expression de la célérité. On donne, pour ces champs : $\overrightarrow{\text{rot}}\,\vec{E} = \dfrac{\partial E}{\partial x}\,\vec{u}_z$ et $\overrightarrow{\text{rot}}\,\vec{B} = -\dfrac{\partial B}{\partial x}\,\vec{u}_y$.
+17. **(3,5 pts)** On étudie l'onde $\vec{E} = E_0\cos(\omega t - kx)\,\vec{u}_y$. Dans quelle direction se propage-t-elle ? Déterminer le champ $\vec{B}$ et montrer que son amplitude vaut $\dfrac{E_0}{c_0}$. Dessiner $\vec{k}$, $\vec{E}$ et $\vec{B}$ en un point, à un instant donné.
+18. **(1,5 pt)** Le micro émet à $600\ \text{MHz}$. Son antenne mesure une demi-longueur d'onde. Calculer sa longueur.
+19. **(2,5 pts)** Exprimer le vecteur de Poynting de cette onde et montrer que sa valeur moyenne vaut $\dfrac{E_0^2}{2\mu_0c_0}$. Que représente-t-elle ?
+20. **(2,5 pts)** Le micro émet $50\ \text{mW}$, de façon égale dans toutes les directions. Calculer la puissance surfacique moyenne à $50\ \text{m}$, puis l'amplitude $E_0$ du champ électrique. On donne $\sqrt{12} \approx 3{,}5$.
+21. **(4 pts)** L'onde arrive sur un grand mur métallique placé en $x = 0$ ; elle occupe la région $x < 0$. Le mur impose un champ électrique nul en $x = 0$ et renvoie une onde de même amplitude. Montrer que le champ total s'écrit $2E_0\sin(kx)\sin(\omega t)$. Que se passe-t-il si l'antenne du récepteur se trouve à $25\ \text{cm}$ du mur ? Pourquoi les récepteurs ont-ils souvent deux antennes ? On donne $\cos p - \cos q = -2\sin\dfrac{p + q}{2}\sin\dfrac{p - q}{2}$.
 
-1. **(2 pts)** À l'aide des propriétés de structure d'une OPPM dans le vide, donner les expressions de la norme $B_0$, du vecteur champ magnétique $\vec{B}(x, t)$ et vérifier que le trièdre $(\vec{k}, \vec{E}, \vec{B})$ est direct. Calculer numériquement $B_0$ et la longueur d'onde $\lambda$.
-2. **(2 pts)** Définir le vecteur de Poynting $\vec{\Pi}(x, t)$ et préciser son unité SI. Établir son expression instantanée puis sa valeur moyenne temporelle $\langle \vec{\Pi} \rangle$.
-3. **(1,5 pt)** Calculer l'éclairement (puissance surfacique moyenne) $\mathcal{E} = \|\langle \vec{\Pi} \rangle\|$ transporté par l'onde.
-4. **(1,5 pt)** Cette onde éclaire sous incidence normale le panneau photovoltaïque de surface $S$ et de rendement $\eta$. Calculer la puissance électrique $\mathcal{P}_{\text{élec}}$ délivrée par le panneau.
+<DsSolution title="Corrigé de la partie III" points="18 pts">
 
-<DsSolution title="Corrigé — Partie III : OPPM, Poynting et photovoltaïque" points="7 pts">
+16. $\text{div}\,\vec{E} = 0$ ; $\text{div}\,\vec{B} = 0$ ; $\overrightarrow{\text{rot}}\,\vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$ ; $\overrightarrow{\text{rot}}\,\vec{B} = \mu_0\varepsilon_0\dfrac{\partial\vec{E}}{\partial t}$.
 
-1. **Structure de l'OPPM** (2 pts) :
-   - Pour une OPPM dans le vide de direction de propagation $\vec{u}_x$ : $\vec{B} = \frac{\vec{u}_x \wedge \vec{E}}{c}$.
-   - Comme $\vec{u}_x \wedge \vec{u}_y = \vec{u}_z$, on a $\vec{B}(x, t) = \frac{E_0}{c}\cos(\omega t - kx)\,\vec{u}_z$.
-   - $(\vec{u}_x, \vec{u}_y, \vec{u}_z)$ forme bien un trièdre orthogonal direct.
-   - Numériquement : $B_0 = \frac{E_0}{c} = \frac{600}{3{,}00 \times 10^8} = 2{,}00\,\mu\text{T}$, et $\lambda = \frac{c}{f} = \frac{3{,}00 \times 10^8}{5{,}00 \times 10^{14}} = 600\,\text{nm}$ (lumière visible rouge-orangé).
+    Les deux dernières donnent $\dfrac{\partial E}{\partial x} = -\dfrac{\partial B}{\partial t}$ et $-\dfrac{\partial B}{\partial x} = \mu_0\varepsilon_0\dfrac{\partial E}{\partial t}$. On dérive la première par rapport à $x$ et la seconde par rapport à $t$ : $\dfrac{\partial^2 E}{\partial x^2} = -\dfrac{\partial^2 B}{\partial x\,\partial t} = \mu_0\varepsilon_0\dfrac{\partial^2 E}{\partial t^2}$. Célérité : $c_0 = \dfrac{1}{\sqrt{\mu_0\varepsilon_0}}$.
 
-2. **Vecteur de Poynting** (2 pts) :
-   - $\vec{\Pi} = \frac{\vec{E} \wedge \vec{B}}{\mu_0}$, exprimé en $\text{W}\cdot\text{m}^{-2}$.
-   - $\vec{\Pi}(x, t) = \frac{E_0^2}{\mu_0 c}\cos^2(\omega t - kx)\,\vec{u}_x$.
-   - Comme $\langle \cos^2(\omega t - kx) \rangle = \frac{1}{2}$, on obtient :
-     $$\langle \vec{\Pi} \rangle = \frac{E_0^2}{2\mu_0 c}\,\vec{u}_x$$
+17. Elle se propage suivant $+\vec{u}_x$. $\dfrac{\partial B}{\partial t} = -\dfrac{\partial E}{\partial x} = -kE_0\sin(\omega t - kx)$, donc $B = \dfrac{k}{\omega}\,E_0\cos(\omega t - kx)$ (on ne garde pas de champ constant). Comme $\omega = kc_0$ : $\vec{B} = \dfrac{E_0}{c_0}\cos(\omega t - kx)\,\vec{u}_z$. $(\vec{k}, \vec{E}, \vec{B})$ est un trièdre direct.
 
-3. **Éclairement moyen** (1,5 pt) :
-   - $\mathcal{E} = \frac{600^2}{2 \times 377} = \frac{3{,}60 \times 10^5}{754} \approx 4{,}8 \times 10^2\,\text{W}\cdot\text{m}^{-2}$.
+    <SchemaPlaceholder src="/images/physique-chimie/ds/07-triedre-corrige.svg" alt="Trièdre direct : k suivant x, E suivant y, B suivant z" caption="Structure de l'onde en un point." />
 
-4. **Puissance photovoltaïque** (1,5 pt) :
-   - $\mathcal{P}_{\text{élec}} = \eta \cdot \mathcal{E} \cdot S = 0{,}180 \times 480 \times 0{,}200 \approx 17\,\text{W}$.
+18. $\lambda = \dfrac{3{,}0 \times 10^8}{6{,}0 \times 10^8} = 0{,}50\ \text{m}$. L'antenne mesure $25\ \text{cm}$.
+
+19. $\vec{\Pi} = \dfrac{\vec{E}\wedge\vec{B}}{\mu_0} = \dfrac{E_0^2}{\mu_0c_0}\cos^2(\omega t - kx)\,\vec{u}_x$. La moyenne de $\cos^2$ vaut $\frac{1}{2}$ : $\langle\Pi\rangle = \dfrac{E_0^2}{2\mu_0c_0}$. C'est la puissance moyenne transportée par l'onde à travers un mètre carré perpendiculaire à la propagation.
+
+20. La puissance se répartit sur une sphère : $\langle\Pi\rangle = \dfrac{0{,}050}{4\pi \times 50^2} = \dfrac{0{,}050 \times 0{,}32}{10^4} = 1{,}6 \times 10^{-6}\ \text{W}\cdot\text{m}^{-2}$. $E_0 = \sqrt{2\mu_0c_0\langle\Pi\rangle} = \sqrt{2 \times 377 \times 1{,}6 \times 10^{-6}} \approx \sqrt{12 \times 10^{-4}} \approx 3{,}5 \times 10^{-2}\ \text{V}\cdot\text{m}^{-1}$.
+
+21. L'onde renvoyée se propage vers les $x$ décroissants : $E_r = -E_0\cos(\omega t + kx)$, pour que la somme soit nulle en $x = 0$ à tout instant. Total : $E_0\big[\cos(\omega t - kx) - \cos(\omega t + kx)\big] = -2E_0\sin(\omega t)\sin(-kx) = 2E_0\sin(kx)\sin(\omega t)$. C'est une onde stationnaire. Nœuds : $\sin(kx) = 0$, tous les $\frac{\lambda}{2} = 25\ \text{cm}$ à partir du mur. À $25\ \text{cm}$ du mur, l'antenne est sur un nœud : le champ électrique y est nul, on ne reçoit plus rien. Avec deux antennes écartées de $\frac{\lambda}{4}$, par exemple, l'une des deux reçoit toujours du signal : elles ne peuvent pas être toutes les deux sur un nœud.
+
+</DsSolution>
+
+## Partie IV — De la lumière (13 points)
+
+22. **(2,5 pts)** Un laser de spectacle émet $1{,}0\ \text{W}$ dans un faisceau de $2{,}0\ \text{mm}$ de diamètre. Calculer la puissance surfacique à la sortie du laser et l'amplitude du champ électrique. On donne $\sqrt{2{,}4} \approx 1{,}55$.
+23. **(2,5 pts)** Le diamètre du faisceau augmente de $1{,}0\ \text{mm}$ par mètre parcouru. L'œil supporte $25\ \text{W}\cdot\text{m}^{-2}$ pendant le temps d'un clignement. À partir de quelle distance le faisceau est-il sans danger pour un spectateur ? On donne $\sqrt{0{,}051} \approx 0{,}226$.
+
+La scène est alimentée par des panneaux solaires de $1{,}7\ \text{m}^2$. La figure 5 donne la caractéristique d'un panneau qui reçoit $1000\ \text{W}\cdot\text{m}^{-2}$.
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/07-panneau.svg" alt="Intensité en fonction de la tension : 10 ampères de 0 à environ 25 volts, puis baisse de plus en plus rapide jusqu'à 0 ampère à 40 volts" caption="Figure 5 — Caractéristique d'un panneau éclairé." />
+
+24. **(3,5 pts)** Lire la tension à vide et le courant de court-circuit. Déterminer, à $10\ \text{W}$ près, la puissance maximale que le panneau peut fournir : calculer $U \times I$ en quelques points bien choisis. En déduire son rendement.
+25. **(2,5 pts)** On branche directement sur le panneau une résistance de $2{,}0\ \Omega$. Trouver le point de fonctionnement avec la figure 5. Quelle puissance reçoit-elle ? Quelle résistance faudrait-il pour recevoir la puissance maximale ?
+26. **(2 pts)** Le concert consomme $3{,}0\ \text{kW}$ pendant $5{,}0\ \text{h}$, après le coucher du soleil. Dans la journée, chaque mètre carré reçoit $5{,}0\ \text{kWh}$. En plein soleil, les panneaux chauffent : on prend un rendement de $0{,}16$ pour eux et de $0{,}90$ pour la batterie. Combien de panneaux faut-il ?
+
+<DsSolution title="Corrigé de la partie IV" points="13 pts">
+
+22. $\langle\Pi\rangle = \dfrac{1{,}0}{\pi \times (1{,}0 \times 10^{-3})^2} \approx 3{,}2 \times 10^5\ \text{W}\cdot\text{m}^{-2}$, plus de 300 fois le Soleil. $E_0 = \sqrt{2 \times 377 \times 3{,}2 \times 10^5} \approx \sqrt{2{,}4 \times 10^8} \approx 1{,}6 \times 10^4\ \text{V}\cdot\text{m}^{-1}$.
+
+23. Il faut $\dfrac{1{,}0}{\pi D^2/4} \le 25$, soit $D^2 \ge \dfrac{4}{25\pi} \approx 0{,}051$ et $D \ge 0{,}226\ \text{m} = 226\ \text{mm}$. Le diamètre vaut $2{,}0 + d$ en millimètres, avec $d$ en mètres : $d \approx 224\ \text{m}$. Dans la foule, le faisceau est dangereux : on ne le dirige jamais vers le public.
+
+24. Tension à vide : $40\ \text{V}$ ($I = 0$). Courant de court-circuit : $10\ \text{A}$ ($U = 0$). Quelques points : $30\ \text{V}$ et $9{,}8\ \text{A}$ donnent $295\ \text{W}$ ; $33\ \text{V}$ et $9{,}5\ \text{A}$ donnent $313\ \text{W}$ ; $34\ \text{V}$ et $9{,}2\ \text{A}$ donnent $313\ \text{W}$ ; $36\ \text{V}$ et $8{,}1\ \text{A}$ donnent $292\ \text{W}$. $P_{\max} \approx 310\ \text{W}$, vers $33{,}5\ \text{V}$. Rendement : $\dfrac{310}{1000 \times 1{,}7} \approx 18\,\%$.
+
+    <SchemaPlaceholder src="/images/physique-chimie/ds/07-panneau-corrige.svg" alt="Même caractéristique : le rectangle de plus grande aire a pour coin le point 33,5 volts et 9,3 ampères ; la droite I égale U sur 2 coupe la courbe à 20 volts et 10 ampères" caption="Point de puissance maximale et droite de charge." />
+
+25. La résistance impose $I = \dfrac{U}{2{,}0}$. Cette droite coupe la caractéristique en $U = 20\ \text{V}$, $I = 10\ \text{A}$ : $200\ \text{W}$ seulement. Pour la puissance maximale : $R = \dfrac{33{,}5}{9{,}3} \approx 3{,}6\ \Omega$. En pratique, un convertisseur s'en charge.
+
+26. Énergie à fournir : $3{,}0 \times 5{,}0 = 15\ \text{kWh}$, donc $\frac{15}{0{,}90} \approx 16{,}7\ \text{kWh}$ à produire. Un panneau donne $5{,}0 \times 1{,}7 \times 0{,}16 = 1{,}36\ \text{kWh}$ par jour. $\frac{16{,}7}{1{,}36} \approx 12{,}3$ : **13 panneaux**.
+
+</DsSolution>
+
+## Partie V — Programmer et accorder (10 points)
+
+27. **(4,5 pts)** La corde de *la*, pincée, vibre suivant plusieurs modes à la fois : $y(x,t) = \displaystyle\sum_{n=1}^{N} A_n\sin\left(\frac{n\pi x}{L}\right)\cos(2\pi n f_1 t)$. Écrire une fonction Python `corde(x, t, A)` qui calcule cette somme. `A` est la liste des amplitudes, `A[0]` étant celle du mode 1. Le module `math` est importé, avec $L = 0{,}65\ \text{m}$ et $f_1 = 110\ \text{Hz}$. Que vaut, en théorie, `corde(0.325, 0, [2, 3, 0, 5])` ? Écrire ensuite les instructions qui remplissent deux listes `X` et `Y` pour tracer la corde à $t = 0$ avec 131 points régulièrement espacés, extrémités comprises.
+28. **(5,5 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* La corde de *mi aigu* est un fil d'acier de $0{,}25\ \text{mm}$ de diamètre et de $65\ \text{cm}$ de longueur, accordé à $330\ \text{Hz}$. Au cours du concert, les projecteurs l'échauffent de $10\ \text{K}$ ; le manche, en bois, ne se déforme pas. L'oreille perçoit un écart de fréquence de $0{,}5\,\%$. Faut-il réaccorder la guitare ? Données pour l'acier : masse volumique $7{,}8 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$ ; un fil libre s'allonge de $1{,}2 \times 10^{-5}$ fois sa longueur par kelvin ; pour allonger un fil de section $S$ d'une fraction $\varepsilon$ de sa longueur, il faut augmenter la force de $E S\varepsilon$, avec $E = 2{,}0 \times 10^{11}\ \text{Pa}$.
+
+<DsSolution title="Corrigé de la partie V" points="10 pts">
+
+27. Le mode `n` a pour amplitude `A[n - 1]` :
+
+    ```python
+    def corde(x, t, A):
+        y = 0
+        for i in range(len(A)):
+            n = i + 1
+            y = y + A[i] * math.sin(n * math.pi * x / 0.65) * math.cos(2 * math.pi * n * 110 * t)
+        return y
+
+    X = []
+    Y = []
+    for k in range(131):
+        x = k * 0.65 / 130
+        X.append(x)
+        Y.append(corde(x, 0, A))
+    ```
+
+    Au milieu, les modes pairs ont un nœud ; le mode 1 donne $2\sin\frac{\pi}{2} = 2$ : la valeur théorique est $2$. (Python affiche un nombre très proche, à cause des arrondis.)
+
+28. **Force de départ.** Section : $S = \pi \times (0{,}125 \times 10^{-3})^2 \approx 4{,}9 \times 10^{-8}\ \text{m}^2$. Masse linéique : $\mu = 7{,}8 \times 10^3 \times 4{,}9 \times 10^{-8} \approx 3{,}8 \times 10^{-4}\ \text{kg}\cdot\text{m}^{-1}$. $c = 2Lf = 2 \times 0{,}65 \times 330 = 429\ \text{m}\cdot\text{s}^{-1}$. $T_0 = \mu c^2 \approx 3{,}8 \times 10^{-4} \times 1{,}84 \times 10^5 \approx 70\ \text{N}$.
+
+    **Échauffement.** Libre, la corde s'allongerait de $\varepsilon = 1{,}2 \times 10^{-5} \times 10 = 1{,}2 \times 10^{-4}$. Ses extrémités sont fixes : elle se détend. La force diminue de $E S\varepsilon = 2{,}0 \times 10^{11} \times 4{,}9 \times 10^{-8} \times 1{,}2 \times 10^{-4} \approx 1{,}2\ \text{N}$, soit $\frac{1{,}2}{70} \approx 1{,}7\,\%$.
+
+    **Fréquence.** $f = \dfrac{1}{2L}\sqrt{\dfrac{T_0}{\mu}}$ est proportionnelle à $\sqrt{T_0}$ : elle diminue de $\frac{1{,}7}{2} \approx 0{,}8\,\%$, environ $3\ \text{Hz}$.
+
+    **Réponse** : c'est plus que $0{,}5\,\%$. La corde sonne trop grave et l'oreille l'entend : il faut réaccorder, en tendant un peu la corde.
 
 </DsSolution>
