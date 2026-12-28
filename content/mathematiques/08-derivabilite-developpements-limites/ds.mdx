@@ -1,51 +1,187 @@
 ---
-title: "Devoir — Dérivabilité et développements limités"
-duration: "1h15"
-points: 20
+title: "DS n°8 — Dérivabilité et développements limités"
+duration: "3h"
+points: 80
+program: "dérivabilité, tangentes, accroissements finis, formule de Taylor-Young, développements limités, optimisation. Révisions : suites, limites, continuité, sommes, Python."
 ---
 
-## Partie I — Étude locale (8 points)
+Le devoir comporte quatre exercices indépendants. Un théorème doit être cité avec ses hypothèses.
 
-Soit $f(x) = \dfrac{\ln(1+x)}{x}$ pour $x \in ]-1, +\infty[$, $x \neq 0$, et $f(0) = 1$.
+## Exercice 1 — Calculer avec des développements limités (20 points)
 
-1. **(2 pts)** Donner le développement limité de $f$ à l'ordre 2 en $0$.
-2. **(2 pts)** En déduire que $f$ est continue et dérivable en $0$. Donner $f'(0)$.
-3. **(2 pts)** Donner l'équation de la tangente au point d'abscisse $0$ et la position de la courbe.
-4. **(2 pts)** Donner une valeur approchée de $\ln(1{,}1)$ à l'aide de la question 1.
+1. **(5 pts)** Déterminer les développements limités en $0$ des fonctions suivantes : a) $e^{\sin x}$ à l'ordre $3$ ; b) $\ln(\cos x)$ à l'ordre $4$ ; c) $\sqrt{1 + x}\,\cos x$ à l'ordre $2$ ; d) $\dfrac{1}{1 + x + x^2}$ à l'ordre $3$.
+2. **(5 pts)** Calculer les limites suivantes : a) $\dfrac{\sin x - x}{x^3}$ en $0$ ; b) $\dfrac{e^x - 1 - x}{x\sin x}$ en $0$ ; c) $\dfrac{1}{\sin x} - \dfrac{1}{x}$ en $0$ ; d) $(\cos x)^{\frac{1}{x^2}}$ en $0$ ; e) $x\left(x\ln\left(1 + \dfrac{1}{x}\right) - 1\right)$ en $+\infty$.
+3. **(3 pts)** On pose $f(x) = x^2\ln\left(1 + \dfrac{1}{x}\right)$ pour $x > 0$. Montrer que la courbe de $f$ admet une asymptote oblique en $+\infty$ et préciser la position de la courbe par rapport à cette droite.
+4. **(3 pts)** Déterminer la tangente en $0$ à la courbe de $g(x) = \sqrt{1 + 4x}$ et leur position relative près de $0$. La fonction $h(x) = e^x - \sin x$ a-t-elle un extremum local en $0$ ?
+5. **(4 pts)** Pour calculer une dérivée avec un ordinateur, on remplace $f'(a)$ par $D_1 = \dfrac{f(a + h) - f(a)}{h}$ ou par $D_2 = \dfrac{f(a + h) - f(a - h)}{2h}$, avec $h > 0$ petit. La fonction $f$ est de classe $\mathcal{C}^3$. Avec la formule de Taylor-Young, donner un développement de $D_1 - f'(a)$ et de $D_2 - f'(a)$ quand $h$ tend vers $0$. Estimer les deux erreurs pour $f(x) = e^x$, $a = 0$ et $h = 0{,}1$. Quelle formule choisir ?
 
-<DsSolution title="Corrigé de la partie I" points="8 pts">
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
 
-1. $\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3)$, donc $f(x) = 1 - \frac{x}{2} + \frac{x^2}{3} + o(x^2)$.
-2. $f(x) \to 1 = f(0)$ : $f$ est continue. Un développement limité à l'ordre 1 équivaut à la dérivabilité : $f'(0) = -\frac{1}{2}$.
-3. Tangente : $y = 1 - \frac{x}{2}$. L'écart est équivalent à $\frac{x^2}{3} > 0$ : la courbe est au-dessus de sa tangente près de $0$.
-4. $\ln(1{,}1) = 0{,}1 \times f(0{,}1) \approx 0{,}1\left(1 - 0{,}05 + 0{,}00333\right) \approx 0{,}0953$.
+1. a) $\sin x = x - \dfrac{x^3}{6} + o(x^3)$ et $e^u = 1 + u + \dfrac{u^2}{2} + \dfrac{u^3}{6} + o(u^3)$ : $e^{\sin x} = 1 + x - \dfrac{x^3}{6} + \dfrac{x^2}{2} + \dfrac{x^3}{6} + o(x^3) = 1 + x + \dfrac{x^2}{2} + o(x^3)$.
+
+   b) $\cos x = 1 + u$ avec $u = -\dfrac{x^2}{2} + \dfrac{x^4}{24} + o(x^4)$, et $\ln(1 + u) = u - \dfrac{u^2}{2} + o(u^2)$ : $\ln(\cos x) = -\dfrac{x^2}{2} + \dfrac{x^4}{24} - \dfrac{x^4}{8} + o(x^4) = -\dfrac{x^2}{2} - \dfrac{x^4}{12} + o(x^4)$.
+
+   c) $\left(1 + \dfrac{x}{2} - \dfrac{x^2}{8}\right)\left(1 - \dfrac{x^2}{2}\right) + o(x^2) = 1 + \dfrac{x}{2} - \dfrac{5x^2}{8} + o(x^2)$.
+
+   d) $\dfrac{1}{1 + x + x^2} = \dfrac{1 - x}{1 - x^3} = (1 - x)\left(1 + x^3 + o(x^3)\right) = 1 - x + x^3 + o(x^3)$.
+
+2. a) $\sin x - x \sim -\dfrac{x^3}{6}$ : limite $-\dfrac{1}{6}$.
+
+   b) $e^x - 1 - x \sim \dfrac{x^2}{2}$ et $x\sin x \sim x^2$ : limite $\dfrac{1}{2}$.
+
+   c) $\dfrac{x - \sin x}{x\sin x} \sim \dfrac{x^3/6}{x^2} = \dfrac{x}{6}$ : limite $0$.
+
+   d) $\exp\left(\dfrac{\ln(\cos x)}{x^2}\right)$ et $\dfrac{\ln(\cos x)}{x^2}$ tend vers $-\dfrac{1}{2}$ : limite $e^{-\frac{1}{2}} = \dfrac{1}{\sqrt{e}}$.
+
+   e) $x\ln\left(1 + \dfrac{1}{x}\right) = 1 - \dfrac{1}{2x} + o\left(\dfrac{1}{x}\right)$ : limite $-\dfrac{1}{2}$.
+
+3. $\ln\left(1 + \dfrac{1}{x}\right) = \dfrac{1}{x} - \dfrac{1}{2x^2} + \dfrac{1}{3x^3} + o\left(\dfrac{1}{x^3}\right)$, donc $f(x) = x - \dfrac{1}{2} + \dfrac{1}{3x} + o\left(\dfrac{1}{x}\right)$. La droite $y = x - \dfrac{1}{2}$ est asymptote. $f(x) - \left(x - \dfrac{1}{2}\right) \sim \dfrac{1}{3x} > 0$ : la courbe est au-dessus de l'asymptote au voisinage de $+\infty$.
+
+4. $g(x) = 1 + \dfrac{4x}{2} - \dfrac{(4x)^2}{8} + o(x^2) = 1 + 2x - 2x^2 + o(x^2)$. Tangente : $y = 1 + 2x$. $g(x) - (1 + 2x) \sim -2x^2 < 0$ : la courbe est sous sa tangente près de $0$.
+
+   $h(x) = 1 + x + \dfrac{x^2}{2} - x + o(x^2) = 1 + \dfrac{x^2}{2} + o(x^2)$. $h(x) - h(0) \sim \dfrac{x^2}{2} > 0$ : $h$ a un **minimum local** en $0$.
+
+5. $f(a + h) = f(a) + hf'(a) + \dfrac{h^2}{2}f''(a) + \dfrac{h^3}{6}f'''(a) + o(h^3)$, et la même formule avec $-h$ pour $f(a - h)$. Donc $D_1 - f'(a) = \dfrac{h}{2}f''(a) + o(h)$. En soustrayant, les termes en $h^2$ s'éliminent : $D_2 - f'(a) = \dfrac{h^2}{6}f'''(a) + o(h^2)$.
+
+   Pour l'exponentielle en $0$, toutes les dérivées valent $1$ : l'erreur vaut environ $\dfrac{0{,}1}{2} = 0{,}05$ pour $D_1$ et $\dfrac{0{,}01}{6} \approx 0{,}0017$ pour $D_2$. La formule centrée $D_2$ est trente fois plus précise, pour le même nombre de calculs.
 
 </DsSolution>
 
-## Partie II — Étude complète (8 points)
+## Exercice 2 — Étude d'une fonction prolongée (20 points)
 
-Soit $g(x) = (x + 1)\,e^{1/x}$ sur $]0, +\infty[$.
+Pour $x \ne 0$, on pose $f(x) = \dfrac{x}{e^x - 1}$.
 
-1. **(2 pts)** Calculer les limites de $g$ en $0^+$ et en $+\infty$.
-2. **(3 pts)** Montrer que $g'(x) = \dfrac{x^2 - x - 1}{x^2}\,e^{1/x}$ et dresser le tableau de variations.
-3. **(3 pts)** Avec un développement limité en $\frac{1}{x}$, montrer que la droite $y = x + 2$ est asymptote en $+\infty$. Préciser la position de la courbe.
+6. **(1,5 pt)** Montrer que $f$ se prolonge par continuité en $0$. On note encore $f$ la fonction prolongée.
+7. **(3,5 pts)** Montrer que $f(x) = 1 - \dfrac{x}{2} + \dfrac{x^2}{12} + o(x^2)$ au voisinage de $0$. En déduire que $f$ est dérivable en $0$. Donner l'équation de la tangente en $0$ et la position de la courbe.
+8. **(2,5 pts)** Calculer $f'(x)$ pour $x \ne 0$. Montrer que $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+9. **(2,5 pts)** En étudiant $\varphi(x) = e^x(1 - x) - 1$, montrer que $f$ est strictement décroissante sur $\mathbb{R}$.
+10. **(2,5 pts)** Déterminer les limites de $f$ en $+\infty$ et en $-\infty$. Montrer que la droite d'équation $y = -x$ est asymptote en $-\infty$ et préciser la position de la courbe.
+11. **(2 pts)** Montrer que la fonction $x \mapsto f(x) + \dfrac{x}{2}$ est paire.
+12. **(1,5 pt)** Tracer l'allure de la courbe, avec sa tangente en $0$ et son asymptote.
+13. **(2,5 pts)** Soit $a > 1$. Montrer que l'équation $e^x = 1 + ax$ a une unique solution strictement positive.
+14. **(1,5 pt)** Pour $a = 1{,}1$, cette solution est proche de $0$. En remplaçant $f(x)$ par $1 - \frac{x}{2}$, en donner une valeur approchée.
 
-<DsSolution title="Corrigé de la partie II" points="8 pts">
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
 
-1. En $0^+$ : $e^{1/x} \to +\infty$ et $x + 1 \to 1$, donc $g \to +\infty$. En $+\infty$ : $e^{1/x} \to 1$, donc $g \to +\infty$.
-2. $g'(x) = e^{1/x} + (x+1)\left(-\frac{1}{x^2}\right)e^{1/x} = \frac{x^2 - x - 1}{x^2}\,e^{1/x}$. Le numérateur s'annule en $\varphi = \frac{1+\sqrt{5}}{2}$ : $g$ décroît sur $]0, \varphi]$ et croît sur $[\varphi, +\infty[$.
-3. $e^{1/x} = 1 + \frac{1}{x} + \frac{1}{2x^2} + o\left(\frac{1}{x^2}\right)$. $g(x) = x + 1 + \frac{1}{2x} + 1 + \frac{1}{x} + o\left(\frac{1}{x}\right) = x + 2 + \frac{3}{2x} + o\left(\frac{1}{x}\right)$. La droite $y = x + 2$ est asymptote et la courbe est au-dessus, car $\frac{3}{2x} > 0$.
+6. $e^x - 1 \sim x$ en $0$ : $f(x)$ tend vers $1$. On pose $f(0) = 1$.
+
+7. $e^x - 1 = x\left(1 + \dfrac{x}{2} + \dfrac{x^2}{6} + o(x^2)\right)$, donc $f(x) = \dfrac{1}{1 + u}$ avec $u = \dfrac{x}{2} + \dfrac{x^2}{6} + o(x^2)$. $\dfrac{1}{1 + u} = 1 - u + u^2 + o(u^2) = 1 - \dfrac{x}{2} - \dfrac{x^2}{6} + \dfrac{x^2}{4} + o(x^2) = 1 - \dfrac{x}{2} + \dfrac{x^2}{12} + o(x^2)$.
+
+   $f$ a un développement limité d'ordre $1$ en $0$ : elle y est dérivable et $f'(0) = -\dfrac{1}{2}$. Tangente : $y = 1 - \dfrac{x}{2}$. $f(x) - \left(1 - \dfrac{x}{2}\right) \sim \dfrac{x^2}{12} > 0$ : la courbe est au-dessus de sa tangente près de $0$.
+
+8. $f'(x) = \dfrac{e^x - 1 - x e^x}{(e^x - 1)^2}$, continue sur $\mathbb{R}^*$. En $0$ : $e^x - 1 - xe^x = x + \dfrac{x^2}{2} - x - x^2 + o(x^2) = -\dfrac{x^2}{2} + o(x^2)$ et $(e^x - 1)^2 \sim x^2$ : $f'(x)$ tend vers $-\dfrac{1}{2} = f'(0)$. $f'$ est continue en $0$ : $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+
+9. $f'(x) = \dfrac{\varphi(x)}{(e^x - 1)^2}$ pour $x \ne 0$. $\varphi'(x) = e^x(1 - x) - e^x = -xe^x$ : positive pour $x < 0$, négative pour $x > 0$. $\varphi$ a son maximum en $0$ et $\varphi(0) = 0$ : $\varphi(x) < 0$ pour $x \ne 0$. Donc $f'(x) < 0$ pour $x \ne 0$, et $f'(0) = -\frac{1}{2} < 0$ : $f$ est strictement décroissante.
+
+10. En $+\infty$ : $f(x) \sim xe^{-x}$, qui tend vers $0$. En $-\infty$ : $e^x$ tend vers $0$, donc $f(x) \sim -x$, qui tend vers $+\infty$.
+
+    $f(x) + x = \dfrac{x + x(e^x - 1)}{e^x - 1} = \dfrac{xe^x}{e^x - 1}$, qui tend vers $0$ en $-\infty$ : la droite $y = -x$ est asymptote. Pour $x < 0$, le numérateur et le dénominateur sont négatifs : la différence est positive, la courbe est au-dessus de l'asymptote.
+
+11. $f(x) + \dfrac{x}{2} = \dfrac{x}{2} \times \dfrac{2 + e^x - 1}{e^x - 1} = \dfrac{x}{2} \times \dfrac{e^x + 1}{e^x - 1}$. En changeant $x$ en $-x$ : $-\dfrac{x}{2} \times \dfrac{e^{-x} + 1}{e^{-x} - 1} = -\dfrac{x}{2} \times \dfrac{1 + e^x}{1 - e^x} = \dfrac{x}{2} \times \dfrac{e^x + 1}{e^x - 1}$ : c'est la même valeur (et l'égalité est évidente en $0$). La fonction est paire.
+
+12. La courbe est décroissante, au-dessus de sa tangente et de son asymptote :
+
+    <SchemaPlaceholder src="/images/mathematiques/ds/08-fonction-corrige.svg" alt="Courbe décroissante de f : proche de la droite y égale moins x en moins l'infini, elle passe par 1 en 0 avec une tangente de pente moins un demi, puis tend vers 0" caption="Courbe de f, tangente en 0 et asymptote." />
+
+13. Pour $x > 0$ : $e^x = 1 + ax \iff e^x - 1 = ax \iff f(x) = \dfrac{1}{a}$. $f$ est continue et strictement décroissante sur ${]0, +\infty[}$, de limites $1$ en $0$ et $0$ en $+\infty$ : c'est une bijection de ${]0, +\infty[}$ sur ${]0, 1[}$. Comme $\dfrac{1}{a} \in {]0, 1[}$, il y a une unique solution.
+
+14. $1 - \dfrac{x}{2} \approx \dfrac{1}{1{,}1}$ donne $x \approx 2\left(1 - \dfrac{1}{1{,}1}\right) = \dfrac{0{,}2}{1{,}1} \approx 0{,}18$. (La valeur exacte arrondie est $0{,}19$.)
 
 </DsSolution>
 
-## Partie III — Accroissements finis (4 points)
+## Exercice 3 — Accroissements finis et méthode de Newton (20 points)
 
-1. **(2 pts)** Montrer que, pour tous réels $a$ et $b$ : $|\sin a - \sin b| \le |a - b|$.
-2. **(2 pts)** Soit $u_{n+1} = \frac{1}{2}\sin(u_n)$ avec $u_0 = 1$. Montrer que $|u_n| \le \frac{1}{2^n}$ et conclure.
+15. **(1,5 pt)** Énoncer le théorème des accroissements finis.
+16. **(2,5 pts)** Montrer que, pour tout $x > 0$, $\dfrac{1}{x + 1} < \ln(x + 1) - \ln x < \dfrac{1}{x}$.
+17. **(3 pts)** On pose $H_n = \displaystyle\sum_{k=1}^{n}\frac{1}{k}$. Déduire de la question précédente que $\ln(n + 1) \le H_n \le 1 + \ln n$ pour tout $n \ge 1$. Quelle est la limite de $H_n$ ? En donner un équivalent simple.
+18. **(1,5 pt)** Montrer que $|\sin a - \sin b| \le |a - b|$ pour tous réels $a$ et $b$.
 
-<DsSolution title="Corrigé de la partie III" points="4 pts">
+La méthode de Newton cherche une solution de $f(x) = 0$. À partir d'une valeur $u_n$, on trace la tangente à la courbe de $f$ au point d'abscisse $u_n$ : $u_{n+1}$ est l'abscisse du point où cette tangente coupe l'axe des abscisses. On l'applique à $f(x) = x^2 - 2$, avec $u_0 = 2$.
 
-1. Si $a \neq b$, il existe $c$ entre $a$ et $b$ tel que $\sin a - \sin b = \cos(c)(a - b)$, et $|\cos c| \le 1$. Si $a = b$, c'est évident.
-2. Avec $b = 0$ : $|\sin u_n| \le |u_n|$, donc $|u_{n+1}| \le \frac{1}{2}|u_n|$. Par récurrence, $|u_n| \le \frac{1}{2^n}|u_0| = \frac{1}{2^n}$. La suite tend vers $0$.
+19. **(2 pts)** Montrer que $u_{n+1} = \dfrac{1}{2}\left(u_n + \dfrac{2}{u_n}\right)$.
+20. **(2,5 pts)** Montrer que $u_{n+1} - \sqrt{2} = \dfrac{(u_n - \sqrt{2})^2}{2u_n}$. En déduire que $u_n \ge \sqrt{2}$ pour tout $n$.
+21. **(2 pts)** Montrer que la suite est décroissante, puis qu'elle converge vers $\sqrt{2}$.
+22. **(2 pts)** On pose $e_n = u_n - \sqrt{2}$. Montrer que $e_{n+1} \le \dfrac{e_n^2}{2\sqrt{2}}$. Sachant que $e_1 \le 0{,}09$, majorer $e_2$ et $e_3$. On donne $\dfrac{1}{2\sqrt{2}} \le 0{,}36$. Que constate-t-on ?
+23. **(3 pts)** Écrire une fonction Python `newton(f, df, u, eps)` qui applique la méthode de Newton à partir de la valeur `u`. `f` et `df` sont deux fonctions Python : $f$ et sa dérivée. On s'arrête quand deux valeurs successives sont distantes de moins de `eps`. Écrire l'instruction qui calcule $\sqrt{2}$, puis citer un cas où la méthode peut échouer.
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+15. Si $f$ est continue sur $[a, b]$, avec $a < b$, et dérivable sur ${]a, b[}$, alors il existe $c \in {]a, b[}$ tel que $f(b) - f(a) = f'(c)(b - a)$.
+
+16. $\ln$ est continue sur $[x, x + 1]$ et dérivable sur ${]x, x + 1[}$ : il existe $c \in {]x, x + 1[}$ tel que $\ln(x + 1) - \ln x = \dfrac{1}{c}$. Comme $0 < x < c < x + 1$ : $\dfrac{1}{x + 1} < \dfrac{1}{c} < \dfrac{1}{x}$.
+
+17. On additionne $\ln(k + 1) - \ln k < \dfrac{1}{k}$ pour $k$ de $1$ à $n$ ; la somme est télescopique : $\ln(n + 1) \le H_n$. On additionne $\dfrac{1}{k + 1} < \ln(k + 1) - \ln k$ pour $k$ de $1$ à $n - 1$ : $H_n - 1 \le \ln n$ (égalité pour $n = 1$).
+
+    $\ln(n + 1)$ tend vers $+\infty$, donc $H_n$ aussi. Pour $n \ge 2$, $\dfrac{\ln(n + 1)}{\ln n} \le \dfrac{H_n}{\ln n} \le 1 + \dfrac{1}{\ln n}$ et $\ln(n + 1) = \ln n + \ln\left(1 + \dfrac{1}{n}\right) \sim \ln n$ : par encadrement, $H_n \sim \ln n$.
+
+18. Si $a = b$, c'est évident. Sinon, d'après le théorème des accroissements finis appliqué à $\sin$ entre $a$ et $b$, il existe $c$ tel que $\sin a - \sin b = (a - b)\cos c$. Comme $|\cos c| \le 1$, on obtient l'inégalité.
+
+19. Tangente en $u_n$ : $y = f'(u_n)(x - u_n) + f(u_n)$. Si $u_n \ne 0$ (la question suivante montre que $u_n > 0$), elle coupe l'axe pour $x = u_n - \dfrac{f(u_n)}{f'(u_n)} = u_n - \dfrac{u_n^2 - 2}{2u_n} = \dfrac{u_n^2 + 2}{2u_n} = \dfrac{1}{2}\left(u_n + \dfrac{2}{u_n}\right)$.
+
+20. $u_{n+1} - \sqrt{2} = \dfrac{u_n^2 + 2 - 2\sqrt{2}\,u_n}{2u_n} = \dfrac{(u_n - \sqrt{2})^2}{2u_n}$. Par récurrence, $u_n > 0$ : $u_0 = 2$, et si $u_n > 0$, alors $u_{n+1} > 0$. Donc $u_{n+1} - \sqrt{2} \ge 0$ ; de plus $u_0 = 2 \ge \sqrt{2}$.
+
+21. $u_{n+1} - u_n = \dfrac{2 - u_n^2}{2u_n} \le 0$, car $u_n \ge \sqrt{2}$ : la suite est décroissante. Elle est minorée par $\sqrt{2}$, donc elle converge vers $\ell \ge \sqrt{2}$. À la limite, $\ell = \dfrac{1}{2}\left(\ell + \dfrac{2}{\ell}\right)$, soit $\ell^2 = 2$ : $\ell = \sqrt{2}$.
+
+22. $u_n \ge \sqrt{2}$, donc $\dfrac{1}{2u_n} \le \dfrac{1}{2\sqrt{2}}$ et $e_{n+1} \le \dfrac{e_n^2}{2\sqrt{2}}$. $e_2 \le 0{,}36 \times 0{,}09^2 \le 3 \times 10^{-3}$, puis $e_3 \le 0{,}36 \times (3 \times 10^{-3})^2 \le 3{,}3 \times 10^{-6}$. Le nombre de décimales exactes double à peu près à chaque étape : la convergence est très rapide.
+
+23. On garde l'ancienne valeur pour la comparer à la nouvelle :
+
+    ```python
+    def newton(f, df, u, eps):
+        v = u - f(u) / df(u)
+        while abs(v - u) > eps:
+            u = v
+            v = u - f(u) / df(u)
+        return v
+
+    def f(x):
+        return x**2 - 2
+
+    def df(x):
+        return 2 * x
+
+    print(newton(f, df, 2, 1e-10))
+    ```
+
+    La méthode échoue si la dérivée s'annule en une valeur calculée (la tangente est horizontale). Une valeur de départ mal choisie peut aussi donner une suite qui ne converge pas.
+
+</DsSolution>
+
+## Exercice 4 — Dériver pour optimiser (20 points)
+
+24. **(2,5 pts)** On découpe un petit carré de côté $x$ à chaque coin d'une feuille de carton carrée de $12\ \text{cm}$ de côté, puis on plie pour former une boîte sans couvercle. Pour quelle valeur de $x$ le volume est-il maximal ? Calculer ce volume.
+25. **(3,5 pts)** Une boîte de conserve cylindrique, de rayon $r$ et de hauteur $h$, doit avoir un volume $V$ fixé. Exprimer l'aire totale de métal en fonction de $r$ et de $V$. Pour quel rapport $\dfrac{h}{r}$ cette aire est-elle minimale ?
+
+Un sauveteur, au point $A$ sur le sable, doit rejoindre un nageur au point $B$ dans l'eau. Il court à la vitesse $v_1$ sur le sable et nage à la vitesse $v_2$. On note $a$ et $b$ les distances de $A$ et de $B$ au rivage, et $d$ la distance entre leurs projections sur le rivage. Le sauveteur entre dans l'eau au point $M$, à la distance $x \in [0, d]$ de la projection de $A$.
+
+<SchemaPlaceholder src="/images/mathematiques/ds/08-sauveteur.svg" alt="Le sauveteur en A sur le sable, à la distance a du rivage ; le nageur en B dans l'eau, à la distance b du rivage ; leurs projections sur le rivage sont distantes de d. Le trajet A, M, B est brisé en M, à la distance x ; i1 et i2 sont les angles avec la perpendiculaire au rivage" caption="Figure 1 — Le trajet du sauveteur." />
+
+26. **(4 pts)** Exprimer la durée $T(x)$ du trajet. Montrer que $T'$ est strictement croissante sur $[0, d]$, puis que $T'$ s'annule exactement une fois. Montrer que le trajet le plus rapide vérifie $\dfrac{\sin i_1}{v_1} = \dfrac{\sin i_2}{v_2}$. Quelle loi de la physique reconnaît-on ?
+27. **(2,5 pts)** On pose $k(x) = x^2e^x$. Avec la formule de Leibniz, calculer la dérivée $k^{(n)}(x)$ pour $n \ge 2$.
+28. **(2,5 pts)** On pose $p(x) = x|x|$. Montrer que $p$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$. Est-elle deux fois dérivable en $0$ ?
+29. **(3 pts)** On pose $q(x) = x^2\sin\left(\dfrac{1}{x}\right)$ si $x \ne 0$ et $q(0) = 0$. Montrer que $q$ est dérivable sur $\mathbb{R}$, mais que $q'$ n'est pas continue en $0$.
+30. **(2 pts)** Soit $P$ un polynôme qui a trois racines réelles distinctes. Montrer que $P'$ a au moins deux racines réelles distinctes.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+24. $V(x) = x(12 - 2x)^2$ pour $x \in [0, 6]$. $V'(x) = (12 - 2x)^2 - 4x(12 - 2x) = (12 - 2x)(12 - 6x)$ : positive sur $[0, 2]$, négative sur $[2, 6]$. Le maximum est atteint pour $x = 2\ \text{cm}$ : $V(2) = 2 \times 64 = 128\ \text{cm}^3$.
+
+25. $V = \pi r^2h$, donc $h = \dfrac{V}{\pi r^2}$. Aire : $S(r) = 2\pi r^2 + 2\pi rh = 2\pi r^2 + \dfrac{2V}{r}$. $S'(r) = 4\pi r - \dfrac{2V}{r^2} = \dfrac{2(2\pi r^3 - V)}{r^2}$, négative puis positive : $S$ est minimale quand $V = 2\pi r^3$. Alors $h = \dfrac{2\pi r^3}{\pi r^2} = 2r$ : $\dfrac{h}{r} = 2$, la hauteur est égale au diamètre.
+
+26. $T(x) = \dfrac{\sqrt{a^2 + x^2}}{v_1} + \dfrac{\sqrt{b^2 + (d - x)^2}}{v_2}$ et $T'(x) = \dfrac{x}{v_1\sqrt{a^2 + x^2}} - \dfrac{d - x}{v_2\sqrt{b^2 + (d - x)^2}}$.
+
+    La fonction $t \mapsto \dfrac{t}{\sqrt{a^2 + t^2}}$ a pour dérivée $\dfrac{a^2}{(a^2 + t^2)^{3/2}} > 0$ : le premier terme de $T'$ est strictement croissant. De même, $\dfrac{d - x}{\sqrt{b^2 + (d - x)^2}}$ est strictement décroissant en $x$. Donc $T'$ est strictement croissante.
+
+    $T'$ est continue, $T'(0) = -\dfrac{d}{v_2\sqrt{b^2 + d^2}} < 0$ et $T'(d) = \dfrac{d}{v_1\sqrt{a^2 + d^2}} > 0$ : elle s'annule exactement une fois. $T$ est décroissante, puis croissante : c'est son minimum. Sur la figure, $\sin i_1 = \dfrac{x}{\sqrt{a^2 + x^2}}$ et $\sin i_2 = \dfrac{d - x}{\sqrt{b^2 + (d - x)^2}}$ : $T'(x) = 0$ s'écrit $\dfrac{\sin i_1}{v_1} = \dfrac{\sin i_2}{v_2}$. C'est la loi de la réfraction de Snell-Descartes.
+
+27. Les dérivées de $x^2$ sont $2x$, $2$, puis $0$ : $k^{(n)}(x) = x^2e^x + n \times 2x\,e^x + \dfrac{n(n-1)}{2} \times 2\,e^x = \big(x^2 + 2nx + n(n - 1)\big)e^x$.
+
+28. $p(x) = x^2$ pour $x \ge 0$ et $-x^2$ pour $x \le 0$. $p'(x) = 2x$ pour $x > 0$ et $-2x$ pour $x < 0$. En $0$ : $\dfrac{p(x) - p(0)}{x} = |x|$ tend vers $0$, donc $p'(0) = 0$. Ainsi $p'(x) = 2|x|$ pour tout $x$, continue : $p$ est de classe $\mathcal{C}^1$. La valeur absolue n'est pas dérivable en $0$ : $p$ n'est pas deux fois dérivable en $0$.
+
+29. Pour $x \ne 0$, $q$ est dérivable par opérations et $q'(x) = 2x\sin\left(\dfrac{1}{x}\right) - \cos\left(\dfrac{1}{x}\right)$. En $0$ : $\dfrac{q(x) - q(0)}{x} = x\sin\left(\dfrac{1}{x}\right)$ tend vers $0$, car $\sin$ est bornée. Donc $q'(0) = 0$.
+
+    Si $q'$ était continue en $0$, $q'(x)$ tendrait vers $0$, donc $\cos\left(\dfrac{1}{x}\right) = 2x\sin\left(\dfrac{1}{x}\right) - q'(x)$ aussi. Or, pour $x_n = \dfrac{1}{2n\pi}$, qui tend vers $0$, ce cosinus vaut toujours $1$ : contradiction.
+
+30. Soient $a < b < c$ trois racines de $P$. $P$ est continue sur $[a, b]$, dérivable sur ${]a, b[}$ et $P(a) = P(b)$ : d'après le théorème de Rolle, $P'$ s'annule dans ${]a, b[}$. De même, $P'$ s'annule dans ${]b, c[}$. Ces deux intervalles sont disjoints : les deux racines de $P'$ sont distinctes.
 
 </DsSolution>
