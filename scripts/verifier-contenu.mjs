@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import matter from "gray-matter";
 import katex from "katex";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -141,6 +142,27 @@ function checkScale(file, mdx) {
   });
 }
 
+/** Concours blanc : « revoir: », en tête du fichier, relie chaque question à un chapitre qui existe. */
+function checkReview(file, mdx) {
+  const { data, content } = matter(mdx);
+  const subject = content.replace(/<DsSolution[\s\S]*?<\/DsSolution>/g, "");
+  const ranks = [...subject.matchAll(/^(\d+)\.\s+\*\*\([\d,]+ pts?\)/gm)].map((match) => Number(match[1]));
+  const parts = [...subject.matchAll(/^##\s+(Partie [IVX]+) /gm)].map((match) => match[1]);
+  const waiting = new Set(ranks.length > 0 ? ranks : parts);
+  for (const [chapter, value] of Object.entries(data.revoir ?? {})) {
+    if (!/^[a-z-]+\/\d\d-[a-z0-9-]+$/.test(chapter) || !fs.existsSync(path.join(CONTENT, chapter))) {
+      report(file, `« revoir » : chapitre inconnu ${chapter}`);
+    }
+    for (const text of String(value).split(",").map((item) => item.trim())) {
+      const range = text.match(/^(\d+)(?:-(\d+))?$/);
+      const found = range ? ranks.filter((rank) => rank >= Number(range[1]) && rank <= Number(range[2] ?? range[1])) : parts.filter((part) => part === text);
+      if (found.length === 0) report(file, `« revoir » : ${text} ne désigne aucune question`);
+      found.forEach((item) => waiting.delete(item));
+    }
+  }
+  if (waiting.size > 0) report(file, `« revoir » : pas de chapitre pour ${[...waiting].join(", ")}`);
+}
+
 function checkMdx(file) {
   const mdx = fs.readFileSync(file, "utf-8").replaceAll("\r\n", "\n");
   checkText(file, mdx);
@@ -152,7 +174,9 @@ function checkMdx(file) {
   for (const [image] of mdx.matchAll(/\/images\/[\w\-/.]+\.(?:svg|png|jpe?g|webp)/g)) {
     if (!DRAWN.includes(`"${image}"`) && !fs.existsSync(path.join(ROOT, "public", image))) report(file, `image absente : public${image}`);
   }
-  if (path.basename(file) === "ds.mdx") checkScale(file, mdx);
+  const mock = path.basename(path.dirname(file)) === "concours-blanc";
+  if (mock || path.basename(file) === "ds.mdx") checkScale(file, mdx);
+  if (mock) checkReview(file, mdx);
 }
 
 if (!fs.existsSync(target)) {

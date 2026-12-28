@@ -1,0 +1,194 @@
+---
+title: "Épreuve de sciences physiques — Autour du monde à la voile"
+duration: "3h"
+points: 80
+program: "les neuf chapitres de physique-chimie, avec une question de Python."
+revoir:
+  physique-chimie/01-mouvement-et-interactions: 3, 4, 6, 11
+  physique-chimie/02-energie-conversion-transferts: 17, 19, 20
+  physique-chimie/03-electrocinetique-regimes-sinusoidaux: 8, 9, 12, 13, 31
+  physique-chimie/04-fluides-repos-ecoulement: 1, 2, 18, 21, 22
+  physique-chimie/05-transferts-thermiques: 23-25
+  physique-chimie/06-electromagnetisme: 7, 10
+  physique-chimie/07-ondes: 5, 26-29
+  physique-chimie/08-structure-matiere-transformations: 14-16
+  physique-chimie/09-mesures-incertitudes-regression: 30
+  informatique/01-bases-tableaux: 32
+---
+
+Une navigatrice prépare un tour du monde en solitaire sur un voilier de $8{,}0$ tonnes. L'épreuve étudie quelques situations de ce voyage. Les six parties sont indépendantes, et beaucoup de questions peuvent être traitées séparément.
+
+**Données pour toute l'épreuve.** Champ de pesanteur $g = 10\ \text{m}\cdot\text{s}^{-2}$. Masse volumique de l'eau de mer, arrondie : $\rho = 1{,}0 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$. Capacité thermique massique de l'eau : $c_e = 4{,}2\ \text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$. Constante des gaz parfaits : $R_g = 8{,}3\ \text{J}\cdot\text{K}^{-1}\cdot\text{mol}^{-1}$. Vitesse de la lumière : $c_0 = 3{,}0 \times 10^8\ \text{m}\cdot\text{s}^{-1}$. $0\ \text{°C} = 273\ \text{K}$.
+
+## Partie I — Sur les vagues (14 points)
+
+On étudie les mouvements verticaux du bateau, de masse $m = 8{,}0 \times 10^3\ \text{kg}$. Près de la ligne de flottaison, la coque a une section horizontale constante $S = 20\ \text{m}^2$. On note $z$ l'enfoncement supplémentaire du bateau, compté vers le bas à partir de sa position d'équilibre en eau calme.
+
+<SchemaPlaceholder src="/images/concours-blanc/physique-bateau.svg" alt="Voilier vu de profil, flottant sur une eau calme ; l'axe z est vertical vers le bas, avec son origine à la surface ; la section S est au niveau de la flottaison" caption="Figure 1 — Le bateau à l'équilibre, en eau calme." />
+
+1. **(1,5 pt)** Calculer le volume de coque sous l'eau à l'équilibre.
+2. **(2,5 pts)** Le bateau s'enfonce de $z$. Montrer que la somme de son poids et de la poussée d'Archimède est $-\rho\,g\,S\,z$ sur l'axe $(Oz)$.
+3. **(2,5 pts)** On néglige les frottements et l'eau entraînée par la coque. Établir l'équation différentielle vérifiée par $z(t)$. Calculer la pulsation propre $\omega_0$ et la période propre $T_0$. On donne $\frac{2\pi}{5} \approx 1{,}26$.
+4. **(2,5 pts)** En réalité, l'eau exerce aussi une force $-\alpha\,\dot{z}$, avec $\alpha = 2{,}0 \times 10^4\ \text{N}\cdot\text{s}\cdot\text{m}^{-1}$. Calculer le facteur de qualité. Quel est le régime du mouvement libre ? Combien d'oscillations voit-on à peu près ?
+5. **(2,5 pts)** Des vagues de longueur d'onde $10\ \text{m}$ avancent à $4{,}0\ \text{m}\cdot\text{s}^{-1}$. Le bateau va à leur rencontre à $4{,}0\ \text{m}\cdot\text{s}^{-1}$. Avec quelle période reçoit-il les vagues ? Que risque-t-il de se passer ? Que peut faire la navigatrice ?
+6. **(2,5 pts)** L'avant du bateau sort d'une grosse vague, et le bateau tombe de $0{,}80\ \text{m}$ avant de toucher l'eau. L'eau l'arrête sur $0{,}20\ \text{m}$. Avec le théorème de l'énergie cinétique, estimer la force moyenne exercée par l'eau. La comparer au poids du bateau.
+
+<DsSolution title="Corrigé de la partie I" points="14 pts">
+
+1. À l'équilibre, la poussée d'Archimède compense le poids : $\rho\,V_0\,g = m\,g$, donc $V_0 = \dfrac{m}{\rho} = 8{,}0\ \text{m}^3$.
+
+2. Le volume sous l'eau devient $V_0 + S\,z$. Sur l'axe dirigé vers le bas : $mg - \rho\,g\,(V_0 + S\,z) = -\rho\,g\,S\,z$, car $mg = \rho\,g\,V_0$. Cette force ramène le bateau vers l'équilibre.
+
+3. Principe fondamental sur $(Oz)$ : $m\,\ddot{z} = -\rho\,g\,S\,z$, donc $\ddot{z} + \omega_0^2\,z = 0$ avec $\omega_0 = \sqrt{\dfrac{\rho\,g\,S}{m}} = \sqrt{\dfrac{10^3 \times 10 \times 20}{8{,}0 \times 10^3}} = 5{,}0\ \text{rad}\cdot\text{s}^{-1}$. $T_0 = \dfrac{2\pi}{\omega_0} \approx 1{,}3\ \text{s}$.
+
+4. $\ddot{z} + \dfrac{\alpha}{m}\,\dot{z} + \omega_0^2\,z = 0$ et $\dfrac{\omega_0}{Q} = \dfrac{\alpha}{m}$, donc $Q = \dfrac{m\,\omega_0}{\alpha} = \dfrac{8{,}0 \times 10^3 \times 5{,}0}{2{,}0 \times 10^4} = 2{,}0$. $Q > \frac{1}{2}$ : régime pseudopériodique. Le nombre d'oscillations visibles est de l'ordre de $Q$ : deux environ.
+
+5. Par rapport au bateau, les crêtes avancent à $8{,}0\ \text{m}\cdot\text{s}^{-1}$ : $T = \dfrac{10}{8{,}0} = 1{,}25\ \text{s}$. C'est la période propre du bateau : il entre en **résonance**, et ses mouvements verticaux sont amplifiés, environ deux fois ici puisque $Q = 2$. Elle peut ralentir, accélérer ou changer de cap, ce qui change la période des vagues reçues.
+
+6. Entre le haut de la chute et l'arrêt, la variation d'énergie cinétique est nulle : $mg\,(h + d) - F\,d = 0$. $F = mg\,\dfrac{h + d}{d} = 8{,}0 \times 10^4 \times \dfrac{1{,}00}{0{,}20} = 4{,}0 \times 10^5\ \text{N}$ : cinq fois le poids du bateau.
+
+</DsSolution>
+
+## Partie II — Produire l'électricité (17 points)
+
+Une hélice traînée dans l'eau fait tourner le rotor d'un alternateur à la vitesse $\Omega$. Dans toute la partie, sauf à la question 12, le bateau avance à $6{,}0\ \text{m}\cdot\text{s}^{-1}$ et $\Omega = 200\ \text{rad}\cdot\text{s}^{-1}$. Le rotor crée un champ magnétique uniforme de norme $B = 0{,}30\ \text{T}$, qui tourne avec lui. La bobine fixe a $N = 200$ spires de section $S_b = 20\ \text{cm}^2$. L'angle entre le champ et la normale aux spires vaut $\Omega\,t$. La bobine a une résistance $r = 0{,}50\ \Omega$ et une inductance $L = 15\ \text{mH}$. Elle alimente un appareil de résistance $R = 3{,}5\ \Omega$.
+
+<SchemaPlaceholder src="/images/concours-blanc/physique-alternateur.svg" alt="Circuit en série : force électromotrice e, résistance r et inductance L de l'alternateur, puis résistance R de l'appareil" caption="Figure 2 — Schéma électrique équivalent." />
+
+7. **(2,5 pts)** Exprimer le flux du champ à travers la bobine, puis la force électromotrice induite $e(t)$. Quelle loi utilise-t-on ? Montrer que son amplitude vaut $24\ \text{V}$.
+8. **(3 pts)** Donner l'impédance complexe du circuit. Calculer l'amplitude $I_m$ du courant. Le courant est-il en avance ou en retard sur $e(t)$ ? Donner la tangente du déphasage.
+9. **(2,5 pts)** Montrer que la puissance moyenne reçue par l'appareil vaut environ $40\ \text{W}$, puis calculer celle dissipée dans la bobine. On donne $4{,}8^2 \approx 23$.
+10. **(2 pts)** Toute la puissance mécanique reçue par le rotor est convertie en puissance électrique. Calculer le couple moyen que l'hélice doit fournir.
+11. **(3 pts)** L'hélice transmet au rotor $40\,\%$ de la puissance qu'elle prend au bateau. Calculer la force de freinage qu'elle exerce sur le bateau à cette vitesse. Les voiles exercent alors une poussée de $1{,}5\ \text{kN}$ : le freinage est-il gênant ?
+12. **(2 pts)** Par grand vent, la vitesse du rotor double. La force électromotrice double-t-elle ? Et le courant ? On donne $\sqrt{52} \approx 7{,}2$.
+13. **(2 pts)** L'appareil est un chargeur, supposé parfait. Il recharge une batterie de $12\ \text{V}$ et $200\ \text{Ah}$ de $60\,\%$ à $100\,\%$. Combien de temps faut-il à $6{,}0\ \text{m}\cdot\text{s}^{-1}$ ?
+
+<DsSolution title="Corrigé de la partie II" points="17 pts">
+
+7. $\Phi(t) = N\,B\,S_b\cos(\Omega\,t)$. D'après la loi de Faraday, $e(t) = -\dfrac{\mathrm{d}\Phi}{\mathrm{d}t} = N\,B\,S_b\,\Omega\sin(\Omega\,t)$. L'amplitude vaut $200 \times 0{,}30 \times 20 \times 10^{-4} \times 200 = 24\ \text{V}$.
+
+8. $\underline{Z} = (R + r) + jL\Omega$, avec $R + r = 4{,}0\ \Omega$ et $L\Omega = 3{,}0\ \Omega$. $|\underline{Z}| = \sqrt{16 + 9} = 5{,}0\ \Omega$ et $I_m = \dfrac{24}{5{,}0} = 4{,}8\ \text{A}$. $\arg\underline{Z} > 0$ : le courant est **en retard** sur $e(t)$, d'un angle $\varphi$ tel que $\tan\varphi = \dfrac{L\Omega}{R + r} = 0{,}75$.
+
+9. $\langle\mathcal{P}\rangle = \frac{1}{2}R\,I_m^2 = \frac{1}{2} \times 3{,}5 \times 23 \approx 40\ \text{W}$ pour l'appareil, et $\frac{1}{2}r\,I_m^2 \approx 5{,}8\ \text{W}$ dans la bobine. L'inductance ne consomme rien en moyenne.
+
+10. Le rotor reçoit en moyenne $40 + 5{,}8 \approx 46\ \text{W}$ : $\Gamma = \dfrac{\mathcal{P}}{\Omega} = \dfrac{46}{200} \approx 0{,}23\ \text{N}\cdot\text{m}$.
+
+11. L'hélice prend au bateau $\dfrac{46}{0{,}40} = 115\ \text{W} = F\,v$, donc $F = \dfrac{115}{6{,}0} \approx 19\ \text{N}$. C'est à peine plus de $1\,\%$ de la poussée des voiles : le freinage n'est pas gênant.
+
+12. La force électromotrice est proportionnelle à $\Omega$ : son amplitude passe à $48\ \text{V}$. Mais $L\Omega$ double aussi : $|\underline{Z}| = \sqrt{4{,}0^2 + 6{,}0^2} = \sqrt{52} \approx 7{,}2\ \Omega$ et $I_m = \dfrac{48}{7{,}2} \approx 6{,}7\ \text{A}$. Le courant n'augmente que de $40\,\%$ : l'inductance limite le courant.
+
+13. Énergie à fournir : $12 \times 200 \times 0{,}40 = 960\ \text{Wh}$. À $40\ \text{W}$ : $\dfrac{960}{40} = 24\ \text{h}$.
+
+</DsSolution>
+
+## Partie III — Cuisiner, boire, conserver (18 points)
+
+**Le réchaud** brûle du butane $\text{C}_4\text{H}_{10}$, de masse molaire $58\ \text{g}\cdot\text{mol}^{-1}$. Sa combustion complète libère $2{,}66\ \text{MJ}$ par mole. La moitié de cette énergie arrive à l'eau de la casserole.
+
+14. **(1,5 pt)** Écrire l'équation de la combustion complète du butane.
+15. **(3 pts)** Calculer la masse de butane nécessaire pour porter $1{,}5\ \text{L}$ d'eau de $15$ à $100\ \text{°C}$. La navigatrice le fait quatre fois par jour pendant $80$ jours. Combien de bouteilles de $2{,}75\ \text{kg}$ de butane doit-elle emporter ? On donne $\dfrac{535}{1330} \approx 0{,}40$.
+16. **(2,5 pts)** Calculer la quantité de dioxyde de carbone produite à chaque fois, puis son volume à $288\ \text{K}$ et $1{,}0\ \text{bar}$. La cabine a un volume de $20\ \text{m}^3$ et on ne veut pas dépasser $0{,}5\,\%$ de $\text{CO}_2$ dans l'air. Au bout de combien d'utilisations faut-il aérer ?
+
+**L'eau douce** peut être obtenue de deux façons à partir de l'eau de mer à $15\ \text{°C}$.
+
+17. **(2 pts)** Première façon : faire bouillir l'eau et condenser la vapeur. L'enthalpie massique de vaporisation de l'eau vaut $2{,}26\ \text{MJ}\cdot\text{kg}^{-1}$. Quelle énergie faut-il pour produire $1{,}0\ \text{L}$ d'eau douce ?
+18. **(3 pts)** Deuxième façon : une pompe pousse $10\ \text{L}$ d'eau de mer à travers une membrane, sous une surpression de $55\ \text{bar}$, pour obtenir $1{,}0\ \text{L}$ d'eau douce. Le rendement de la pompe est de $50\,\%$. Calculer l'énergie électrique nécessaire et la comparer à celle de la question 17. Combien de temps faut-il pour produire $3{,}0\ \text{L}$ avec une puissance de $40\ \text{W}$ ?
+
+**Le réfrigérateur** fait décrire un cycle à un fluide. À la sortie de chaque organe, son enthalpie massique vaut $h_1 = 400$, $h_2 = 430$ et $h_3 = 250\ \text{kJ}\cdot\text{kg}^{-1}$. Le compresseur et le détendeur n'échangent pas de chaleur avec l'extérieur, et on néglige les variations d'énergie cinétique et d'énergie potentielle.
+
+<SchemaPlaceholder src="/images/concours-blanc/physique-frigo.svg" alt="Boucle fermée : le fluide passe par le compresseur entre 1 et 2, par le condenseur entre 2 et 3, par le détendeur entre 3 et 4 et par l'évaporateur entre 4 et 1" caption="Figure 3 — Le cycle du réfrigérateur." />
+
+19. **(3 pts)** Que vaut $h_4$ ? Justifier. Calculer le travail massique reçu dans le compresseur, le transfert thermique massique reçu dans l'évaporateur, puis l'efficacité du réfrigérateur.
+20. **(3 pts)** L'évaporateur est en contact avec l'intérieur du réfrigérateur, à $268\ \text{K}$, et le condenseur avec l'eau de mer, à $298\ \text{K}$ sous les tropiques. Calculer l'entropie créée par kilogramme de fluide et par cycle. Citer deux causes d'irréversibilité. On donne $\dfrac{180}{298} \approx 0{,}604$ et $\dfrac{150}{268} \approx 0{,}560$.
+
+<DsSolution title="Corrigé de la partie III" points="18 pts">
+
+14. $\text{C}_4\text{H}_{10} + \dfrac{13}{2}\,\text{O}_2 \rightarrow 4\,\text{CO}_2 + 5\,\text{H}_2\text{O}$.
+
+15. L'eau reçoit $1{,}5 \times 4{,}2 \times 85 \approx 535\ \text{kJ}$. Une mole de butane en apporte $\dfrac{2660}{2} = 1330\ \text{kJ}$ : il faut $n \approx 0{,}40\ \text{mol}$, soit $0{,}40 \times 58 \approx 23\ \text{g}$. En tout : $23 \times 4 \times 80 \approx 7{,}4\ \text{kg}$, donc $3$ bouteilles.
+
+16. Quatre moles de $\text{CO}_2$ par mole de butane : $1{,}6\ \text{mol}$. $V = \dfrac{nR_gT}{P} = \dfrac{1{,}6 \times 8{,}3 \times 288}{1{,}0 \times 10^5} \approx 3{,}8 \times 10^{-2}\ \text{m}^3 = 38\ \text{L}$, soit $0{,}19\,\%$ du volume de la cabine. La limite est dépassée à la troisième utilisation ($0{,}57\,\%$) : il faut aérer au moins après la deuxième. Une combustion incomplète donnerait en plus du monoxyde de carbone, un gaz mortel : en pratique, on aère à chaque fois.
+
+17. Chauffer puis vaporiser $1{,}0\ \text{kg}$ : $4{,}2 \times 85 + 2260 \approx 2{,}6 \times 10^3\ \text{kJ}$, soit $2{,}6\ \text{MJ}$.
+
+18. Le travail de la surpression sur $10\ \text{L}$ vaut $\Delta P\,V = 55 \times 10^5 \times 10 \times 10^{-3} = 55\ \text{kJ}$. La pompe consomme $110\ \text{kJ}$ : $24$ fois moins que la distillation. Pour $3{,}0\ \text{L}$ : $\dfrac{330 \times 10^3}{40} \approx 8{,}3 \times 10^3\ \text{s}$, soit $2\ \text{h}\ 20$ environ.
+
+19. Le détendeur n'a pas de pièce mobile et n'échange pas de chaleur : la détente est isenthalpique, $h_4 = h_3 = 250\ \text{kJ}\cdot\text{kg}^{-1}$. $w = h_2 - h_1 = 30\ \text{kJ}\cdot\text{kg}^{-1}$ (compresseur adiabatique) et $q_f = h_1 - h_4 = 150\ \text{kJ}\cdot\text{kg}^{-1}$. $e = \dfrac{q_f}{w} = 5{,}0$.
+
+20. Le fluide reçoit $q_c = h_3 - h_2 = -180\ \text{kJ}\cdot\text{kg}^{-1}$ dans le condenseur. Sur un cycle, son entropie ne change pas : $0 = \dfrac{q_f}{T_f} + \dfrac{q_c}{T_c} + s_{\text{cre}}$, donc $s_{\text{cre}} = \dfrac{180}{298} - \dfrac{150}{268} \approx 0{,}044\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$, soit $44\ \text{J}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$. Elle est positive : le cycle est possible, mais irréversible. Causes : la détente brusque, les frottements dans le compresseur, l'écart de température entre le fluide et les deux milieux.
+
+</DsSolution>
+
+## Partie IV — Un équipier à la mer (12 points)
+
+Pendant un entraînement, un équipier tombe dans une eau à $5\ \text{°C}$. Il porte un gilet et une combinaison.
+
+21. **(2,5 pts)** Le gilet se gonfle avec une cartouche de $33\ \text{g}$ de dioxyde de carbone, un gaz parfait de masse molaire $44\ \text{g}\cdot\text{mol}^{-1}$. On l'essaie en bassin, à $288\ \text{K}$ et $1{,}0\ \text{bar}$ : calculer le volume du gilet, puis la poussée d'Archimède qu'il reçoit s'il est entièrement sous l'eau. La norme demande au moins $150\ \text{N}$.
+22. **(2 pts)** L'équipier est d'abord entraîné à $3{,}0\ \text{m}$ de profondeur. Que devient cette poussée, à la même température ? La pression à la surface est de $1{,}0\ \text{bar}$.
+23. **(2 pts)** La combinaison a une épaisseur $e = 5{,}0\ \text{mm}$, une surface de $1{,}8\ \text{m}^2$ et une conductivité thermique $\lambda = 0{,}045\ \text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$. Sa face intérieure est à $33\ \text{°C}$ et sa face extérieure à $5\ \text{°C}$. Calculer sa résistance thermique, puis montrer que la puissance perdue vaut environ $450\ \text{W}$. On donne $\dfrac{28}{0{,}062} \approx 450$.
+24. **(3 pts)** Le corps, de masse $75\ \text{kg}$, a une capacité thermique massique de $3{,}5\ \text{kJ}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$ et produit $250\ \text{W}$ en frissonnant. En supposant la perte constante, estimer le temps au bout duquel sa température a baissé de $2{,}0\ \text{K}$, début de l'hypothermie.
+25. **(2,5 pts)** Quelle épaisseur faudrait-il pour que sa température ne baisse plus ? Pourquoi conseille-t-on de rester immobile, les genoux contre la poitrine ?
+
+<DsSolution title="Corrigé de la partie IV" points="12 pts">
+
+21. $n = \dfrac{33}{44} = 0{,}75\ \text{mol}$. $V = \dfrac{nR_gT}{P} = \dfrac{0{,}75 \times 8{,}3 \times 288}{1{,}0 \times 10^5} \approx 1{,}8 \times 10^{-2}\ \text{m}^3 = 18\ \text{L}$. La poussée vaut $\rho\,V\,g \approx 180\ \text{N}$ : la norme est respectée.
+
+22. À $3{,}0\ \text{m}$, $P = P_0 + \rho g h = 1{,}3\ \text{bar}$. À température constante, $PV$ est constant : $V = \dfrac{18}{1{,}3} \approx 14\ \text{L}$, et la poussée tombe à $140\ \text{N}$ environ. Elle augmente ensuite pendant la remontée.
+
+23. $R_{\text{th}} = \dfrac{e}{\lambda S} = \dfrac{5{,}0 \times 10^{-3}}{0{,}045 \times 1{,}8} \approx 0{,}062\ \text{K}\cdot\text{W}^{-1}$. $\Phi = \dfrac{33 - 5}{0{,}062} \approx 450\ \text{W}$.
+
+24. Le corps perd $450 - 250 = 200\ \text{W}$. $m\,c\,\Delta T = 75 \times 3{,}5 \times 10^3 \times 2{,}0 \approx 5{,}3 \times 10^5\ \text{J}$. $\Delta t = \dfrac{5{,}3 \times 10^5}{200} \approx 2{,}6 \times 10^3\ \text{s}$, soit environ $45$ minutes.
+
+25. Il faut $\Phi = 250\ \text{W}$ : $R_{\text{th}} = \dfrac{28}{250} = 0{,}112\ \text{K}\cdot\text{W}^{-1}$, donc $e = R_{\text{th}}\,\lambda\,S = 0{,}112 \times 0{,}045 \times 1{,}8 \approx 9\ \text{mm}$. Se recroqueviller réduit la surface en contact avec l'eau, donc la puissance perdue. Bouger renouvelle l'eau froide qui entre dans la combinaison et contre elle.
+
+</DsSolution>
+
+## Partie V — Écouter et voir (10 points)
+
+26. **(3 pts)** Le mât est tenu par un câble de longueur $\ell = 20\ \text{m}$, fixé à ses deux bouts, de masse linéique $\mu = 0{,}40\ \text{kg}\cdot\text{m}^{-1}$. On le frappe, on le filme au ralenti et on mesure une fréquence fondamentale de $4{,}0\ \text{Hz}$. Dessiner le mode fondamental et calculer la célérité des ondes sur le câble. En déduire sa tension $T$, sachant que cette célérité vaut $\sqrt{\dfrac{T}{\mu}}$.
+27. **(2 pts)** La radio du bord émet à $157\ \text{MHz}$. Calculer la longueur d'onde. L'antenne est à $h = 25\ \text{m}$ au-dessus de l'eau et les ondes vont en ligne droite. Montrer que la portée au niveau de l'eau vaut à peu près $\sqrt{2R_T h}$, où $R_T = 6{,}4 \times 10^6\ \text{m}$ est le rayon de la Terre, et la calculer. On donne $\sqrt{3{,}2} \approx 1{,}8$.
+28. **(2,5 pts)** Le radar envoie des impulsions de durée $0{,}10\ \mu\text{s}$. L'écho d'un cargo revient au bout de $40\ \mu\text{s}$. À quelle distance est-il ? Quelle est la plus petite distance entre deux obstacles que le radar peut séparer dans une même direction ?
+29. **(2,5 pts)** Pendant une impulsion, le radar émet $4{,}0\ \text{kW}$. À la distance du cargo, cette puissance est répartie sur $2{,}7 \times 10^5\ \text{m}^2$. Calculer la puissance surfacique moyenne $\langle\Pi\rangle$, puis l'amplitude du champ électrique, avec $\langle\Pi\rangle = \dfrac{E_0^2}{2\mu_0c_0}$ et $\mu_0c_0 \approx 377\ \Omega$. On donne $\sqrt{11} \approx 3{,}3$.
+
+<DsSolution title="Corrigé de la partie V" points="10 pts">
+
+26. Le mode fondamental a un nœud à chaque bout et un seul ventre, au milieu : $\ell = \dfrac{\lambda}{2}$, donc $\lambda = 40\ \text{m}$ et $c = \lambda f = 160\ \text{m}\cdot\text{s}^{-1}$. $T = \mu c^2 = 0{,}40 \times 160^2 \approx 1{,}0 \times 10^4\ \text{N}$. On connaît ainsi la tension d'un câble sans le démonter, en mesurant sa fréquence.
+
+27. $\lambda = \dfrac{c_0}{f} = \dfrac{3{,}0 \times 10^8}{157 \times 10^6} \approx 1{,}9\ \text{m}$. La ligne droite la plus longue est tangente à la mer : dans le triangle rectangle, $d^2 = (R_T + h)^2 - R_T^2 = 2R_Th + h^2 \approx 2R_Th$, car $h \ll R_T$. $d \approx \sqrt{2 \times 6{,}4 \times 10^6 \times 25} = \sqrt{3{,}2 \times 10^8} \approx 18\ \text{km}$.
+
+28. L'onde fait l'aller et le retour : $d = \dfrac{c_0\,\Delta t}{2} = \dfrac{3{,}0 \times 10^8 \times 40 \times 10^{-6}}{2} = 6{,}0\ \text{km}$. Deux échos se séparent s'ils arrivent avec un écart supérieur à la durée de l'impulsion : $\dfrac{c_0 \times 0{,}10 \times 10^{-6}}{2} = 15\ \text{m}$.
+
+29. $\langle\Pi\rangle = \dfrac{4{,}0 \times 10^3}{2{,}7 \times 10^5} \approx 1{,}5 \times 10^{-2}\ \text{W}\cdot\text{m}^{-2}$. $E_0 = \sqrt{2 \times 377 \times 1{,}5 \times 10^{-2}} \approx \sqrt{11} \approx 3{,}3\ \text{V}\cdot\text{m}^{-1}$.
+
+</DsSolution>
+
+## Partie VI — Faire le point (9 points)
+
+30. **(2,5 pts)** Un instrument sous la coque mesure la vitesse du bateau par rapport à l'eau. Dix mesures donnent une moyenne de $6{,}12\ \text{m}\cdot\text{s}^{-1}$ et un écart-type de $0{,}16\ \text{m}\cdot\text{s}^{-1}$. Calculer l'incertitude-type sur la moyenne. Le GPS mesure la vitesse par rapport au fond : $6{,}42\ \text{m}\cdot\text{s}^{-1}$, avec une incertitude-type de $0{,}04\ \text{m}\cdot\text{s}^{-1}$. Les deux résultats sont-ils compatibles ? Proposer une explication. On donne $\sqrt{10} \approx 3{,}2$ et $\sqrt{41} \approx 6{,}4$.
+31. **(3 pts)** L'anémomètre, en haut du mât, donne une tension proportionnelle à la vitesse du vent. Le mât vibre à $5{,}0\ \text{Hz}$ et ajoute un signal parasite de même fréquence. On place un filtre $RC$ passe-bas de fréquence de coupure $0{,}50\ \text{Hz}$, avec $C = 10\ \mu\text{F}$. Calculer $R$. Par combien le parasite est-il divisé ? Quel est l'inconvénient d'une coupure aussi basse ? On donne $\dfrac{1}{\pi} \approx 0{,}32$.
+32. **(3,5 pts)** Sans GPS, on estime la position à partir de la vitesse et du cap. Le cap est l'angle, en degrés, entre le nord et la direction du bateau, compté dans le sens des aiguilles d'une montre. Écrire une fonction Python `estime(V, cap, dt)` qui reçoit la liste des vitesses, en mètres par seconde, la liste des caps, de même longueur, et la durée `dt` en secondes pendant laquelle chaque mesure reste valable, et renvoie le déplacement total vers l'est, le déplacement total vers le nord et la distance au point de départ. Le module `math` est importé.
+
+<DsSolution title="Corrigé de la partie VI" points="9 pts">
+
+30. $u = \dfrac{0{,}16}{\sqrt{10}} \approx 0{,}05\ \text{m}\cdot\text{s}^{-1}$. Écart normalisé : $z = \dfrac{6{,}42 - 6{,}12}{\sqrt{0{,}05^2 + 0{,}04^2}} = \dfrac{0{,}30}{0{,}064} \approx 4{,}7 > 2$ : les deux résultats ne sont **pas compatibles**. Les deux instruments ne mesurent pas la même chose : un courant marin de $0{,}30\ \text{m}\cdot\text{s}^{-1}$ environ porte le bateau.
+
+31. $f_c = \dfrac{1}{2\pi RC}$, donc $R = \dfrac{1}{2\pi f_cC} = \dfrac{0{,}32}{2 \times 0{,}50 \times 10 \times 10^{-6}} = 3{,}2 \times 10^4\ \Omega = 32\ \text{k}\Omega$. À $5{,}0\ \text{Hz}$, $\dfrac{f}{f_c} = 10$ : le gain vaut $\dfrac{1}{\sqrt{1 + 100}} \approx \dfrac{1}{10}$, le parasite est divisé par $10$. Le filtre réagit lentement : $\tau = RC = 0{,}32\ \text{s}$, donc il faut environ $1\ \text{s}$ pour suivre une rafale.
+
+32. Vers l'est, on projette avec le sinus du cap ; vers le nord, avec le cosinus.
+
+    ```python
+    def estime(V, cap, dt):
+        assert len(V) == len(cap)
+        est = 0
+        nord = 0
+        for i in range(0, len(V)):
+            angle = cap[i] * math.pi / 180
+            est = est + V[i] * dt * math.sin(angle)
+            nord = nord + V[i] * dt * math.cos(angle)
+        distance = math.sqrt(est ** 2 + nord ** 2)
+        return est, nord, distance
+    ```
+
+    Le module `math` compte les angles en radians. Les erreurs s'ajoutent à chaque pas, et le courant n'est pas pris en compte : on corrige dès que l'on voit un repère.
+
+</DsSolution>

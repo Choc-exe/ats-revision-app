@@ -1,0 +1,230 @@
+---
+title: "Épreuve de mathématiques"
+duration: "3h"
+points: 80
+program: "les quatorze chapitres de mathématiques et l'informatique."
+revoir:
+  mathematiques/00-raisonnement-calculs-base: 14
+  mathematiques/01-nombres-complexes: 17, 21
+  mathematiques/02-geometrie-plan-espace: 22, 23
+  mathematiques/03-equations-differentielles: 8, 31
+  mathematiques/04-systemes-lineaires-matrices: 3, 4
+  mathematiques/05-espaces-vectoriels: 6
+  mathematiques/06-reduction-endomorphismes: 1, 2, 5, 7
+  mathematiques/07-suites-limites-continuite: 10, 12
+  mathematiques/08-derivabilite-developpements-limites: 26
+  mathematiques/09-integration-segments-impropres: 9, 11, 13
+  mathematiques/10-series-numeriques-fourier: 15, 27-30
+  mathematiques/11-fonctions-plusieurs-variables: 18-20
+  mathematiques/12-etude-fonctions-usuelles: 26
+  mathematiques/13-courbes-parametrees: 24, 25
+  informatique/01-bases-tableaux: 16
+  informatique/02-algorithmique-numerique: 32
+---
+
+L'épreuve comporte quatre exercices indépendants. Le plan et l'espace sont rapportés à des repères orthonormaux directs.
+
+## Exercice 1 — Une matrice, des suites, des fonctions (20 points)
+
+On considère la matrice $A = \begin{pmatrix} 3 & -1 & 1 \\ 0 & 2 & 0 \\ 1 & -1 & 3 \end{pmatrix}$. On note $I$ la matrice identité d'ordre $3$.
+
+1. **(2 pts)** Montrer que le polynôme caractéristique de $A$ s'annule seulement en $2$ et en $4$. Préciser la multiplicité de chaque valeur propre.
+2. **(3 pts)** Déterminer une base et la dimension de chaque sous-espace propre. Justifier que $A$ est diagonalisable et donner une matrice $P$ inversible et une matrice $D$ diagonale telles que $A = PDP^{-1}$.
+3. **(2 pts)** Calculer $P^{-1}$.
+4. **(2,5 pts)** Calculer $(A - 2I)(A - 4I)$. En déduire que $A$ est inversible et exprimer $A^{-1}$ en fonction de $A$ et de $I$.
+5. **(3 pts)** Montrer par récurrence que, pour tout $n \in \mathbb{N}$, il existe deux réels $a_n$ et $b_n$ tels que $A^n = a_nA + b_nI$. Avec les valeurs propres de $A$, montrer que $a_n = \dfrac{4^n - 2^n}{2}$ et $b_n = 2 \times 2^n - 4^n$.
+6. **(2,5 pts)** Soit $F$ l'ensemble des matrices $xA + yI$, avec $x$ et $y$ réels. Montrer que $F$ est un espace vectoriel, donner sa dimension, et montrer que le produit de deux matrices de $F$ est encore dans $F$.
+7. **(2,5 pts)** Trois suites vérifient $u_0 = 1$, $v_0 = 0$, $w_0 = 0$ et, pour tout $n$ :
+
+   $$\begin{cases} u_{n+1} = 3u_n - v_n + w_n \\ v_{n+1} = 2v_n \\ w_{n+1} = u_n - v_n + 3w_n \end{cases}$$
+
+   Exprimer $u_n$ et $w_n$ en fonction de $n$. Quelle est la limite de $\dfrac{w_n}{u_n}$ ?
+8. **(2,5 pts)** Déterminer les fonctions $x$, $y$ et $z$ telles que $x(0) = 1$, $y(0) = z(0) = 0$ et $x' = 3x - y + z$, $y' = 2y$, $z' = x - y + 3z$.
+
+<DsSolution title="Corrigé de l'exercice 1" points="20 pts">
+
+1. On développe suivant la deuxième ligne : $\det(A - \lambda I) = (2 - \lambda)\big[(3 - \lambda)^2 - 1\big] = (2 - \lambda)(2 - \lambda)(4 - \lambda)$. $2$ est valeur propre double, $4$ est valeur propre simple.
+
+2. $A - 2I = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 0 & 0 \\ 1 & -1 & 1 \end{pmatrix}$ : le sous-espace propre $E_2$ est le plan $x - y + z = 0$, de dimension $2$ et de base $(1, 1, 0)$, $(0, 1, 1)$.
+
+   $A - 4I = \begin{pmatrix} -1 & -1 & 1 \\ 0 & -2 & 0 \\ 1 & -1 & -1 \end{pmatrix}$ : $y = 0$ et $x = z$. $E_4$ est la droite dirigée par $(1, 0, 1)$, de dimension $1$.
+
+   La somme des dimensions vaut $2 + 1 = 3$ : $A$ est diagonalisable. $P = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ et $D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix}$.
+
+3. Par la méthode du pivot, ou en résolvant $PX = Y$ : $P^{-1} = \dfrac{1}{2}\begin{pmatrix} 1 & 1 & -1 \\ -1 & 1 & 1 \\ 1 & -1 & 1 \end{pmatrix}$. On vérifie que $PP^{-1} = I$.
+
+4. Le calcul donne $(A - 2I)(A - 4I) = 0$, donc $A^2 - 6A + 8I = 0$. On écrit $A \times \dfrac{1}{8}(6I - A) = I$ : $A$ est inversible et $A^{-1} = \dfrac{1}{8}(6I - A)$.
+
+5. Pour $n = 0$, $A^0 = I$ : $a_0 = 0$ et $b_0 = 1$. Si $A^n = a_nA + b_nI$, alors $A^{n+1} = a_nA^2 + b_nA = a_n(6A - 8I) + b_nA = (6a_n + b_n)A - 8a_nI$ : la propriété est vraie au rang $n + 1$.
+
+   On applique $A^n = a_nA + b_nI$ à un vecteur propre pour $2$, puis pour $4$ : $2^n = 2a_n + b_n$ et $4^n = 4a_n + b_n$. Par différence, $a_n = \dfrac{4^n - 2^n}{2}$, puis $b_n = 2^n - 2a_n = 2 \times 2^n - 4^n$.
+
+6. $F$ est l'ensemble des combinaisons linéaires de $A$ et de $I$ : c'est un sous-espace vectoriel de $\mathcal{M}_3(\mathbb{R})$. $A$ n'est pas proportionnelle à $I$, donc $(A, I)$ est une base et $\dim F = 2$. Enfin $(xA + yI)(x'A + y'I) = xx'A^2 + (xy' + yx')A + yy'I$, et $A^2 = 6A - 8I$ est dans $F$ : le produit aussi.
+
+7. Avec $X_n$ la colonne $(u_n, v_n, w_n)$, $X_{n+1} = AX_n$ donc $X_n = A^nX_0$ : c'est la première colonne de $A^n$. $u_n = 3a_n + b_n = \dfrac{4^n + 2^n}{2}$, $v_n = 0$ et $w_n = a_n = \dfrac{4^n - 2^n}{2}$. $\dfrac{w_n}{u_n} = \dfrac{1 - \left(\frac{1}{2}\right)^n}{1 + \left(\frac{1}{2}\right)^n}$ tend vers $1$.
+
+8. $X' = AX = PDP^{-1}X$. On pose $Y = P^{-1}X$ : $Y' = DY$, donc $Y(t) = \left(\alpha e^{2t}, \beta e^{2t}, \gamma e^{4t}\right)$. $Y(0) = P^{-1}X(0) = \left(\frac{1}{2}, -\frac{1}{2}, \frac{1}{2}\right)$. On revient à $X = PY$ :
+
+   $x(t) = \dfrac{e^{4t} + e^{2t}}{2}$, $y(t) = 0$ et $z(t) = \dfrac{e^{4t} - e^{2t}}{2}$.
+
+</DsSolution>
+
+## Exercice 2 — Des tangentes et le nombre π (20 points)
+
+Pour tout $n \in \mathbb{N}$, on pose $I_n = \displaystyle\int_0^{\frac{\pi}{4}} \tan^n t\,\mathrm{d}t$.
+
+9. **(1,5 pt)** Calculer $I_0$ et $I_1$.
+10. **(2 pts)** Montrer que la suite $(I_n)$ est décroissante et positive. En déduire qu'elle converge.
+11. **(2,5 pts)** Montrer que, pour tout $n \in \mathbb{N}$, $I_n + I_{n+2} = \dfrac{1}{n + 1}$.
+12. **(2,5 pts)** En déduire que, pour tout $n \ge 2$, $\dfrac{1}{2(n + 1)} \le I_n \le \dfrac{1}{2(n - 1)}$. Donner la limite de $I_n$ et un équivalent simple de $I_n$ en $+\infty$.
+13. **(1,5 pt)** Avec le changement de variable $u = \tan t$, montrer que $I_n = \displaystyle\int_0^1 \frac{u^n}{1 + u^2}\,\mathrm{d}u$.
+14. **(3 pts)** On pose $S_n = \displaystyle\sum_{k=0}^{n-1} \frac{(-1)^k}{2k + 1}$ pour $n \ge 1$. Montrer par récurrence que $I_{2n} = (-1)^n\left(\dfrac{\pi}{4} - S_n\right)$.
+15. **(1,5 pt)** En déduire que la série $\displaystyle\sum \frac{(-1)^k}{2k + 1}$ converge, et donner sa somme.
+16. **(3 pts)** Écrire une fonction Python `approche(eps)` qui calcule les sommes $S_n$ et renvoie $4S_n$ pour le premier $n \ge 2$ tel que $\dfrac{2}{2n - 1} \le$ `eps`. Justifier que l'erreur commise sur $\pi$ est alors inférieure à `eps`. Combien de termes la fonction additionne-t-elle pour `approche(0.001)` ?
+17. **(2,5 pts)** En calculant $(2 + i)(3 + i)$, montrer que $\arctan\dfrac{1}{2} + \arctan\dfrac{1}{3} = \dfrac{\pi}{4}$. On admet que, pour $0 \le x \le 1$, l'erreur commise en remplaçant $\arctan x$ par $\displaystyle\sum_{k=0}^{n-1} (-1)^k\frac{x^{2k+1}}{2k + 1}$ est inférieure à $\dfrac{x^{2n+1}}{2n + 1}$. Montrer qu'avec $n = 5$ termes dans chacune des deux sommes, on obtient $\pi$ avec une erreur inférieure à $10^{-3}$. Comparer avec la question 16. On donne $2^{11} = 2048$.
+
+<DsSolution title="Corrigé de l'exercice 2" points="20 pts">
+
+9. $I_0 = \dfrac{\pi}{4}$. $I_1 = \displaystyle\int_0^{\frac{\pi}{4}} \frac{\sin t}{\cos t}\,\mathrm{d}t = \Big[-\ln(\cos t)\Big]_0^{\frac{\pi}{4}} = -\ln\frac{1}{\sqrt{2}} = \dfrac{\ln 2}{2}$.
+
+10. Pour $t \in \left[0, \frac{\pi}{4}\right]$, $0 \le \tan t \le 1$, donc $0 \le \tan^{n+1}t \le \tan^nt$. On intègre : $0 \le I_{n+1} \le I_n$. La suite est décroissante et minorée par $0$ : elle converge.
+
+11. $I_n + I_{n+2} = \displaystyle\int_0^{\frac{\pi}{4}} \tan^nt\,(1 + \tan^2t)\,\mathrm{d}t = \left[\frac{\tan^{n+1}t}{n + 1}\right]_0^{\frac{\pi}{4}} = \frac{1}{n + 1}$, car $1 + \tan^2$ est la dérivée de $\tan$.
+
+12. La suite est décroissante : $2I_n \ge I_n + I_{n+2} = \dfrac{1}{n + 1}$. Pour $n \ge 2$, $2I_n \le I_{n-2} + I_n = \dfrac{1}{n - 1}$. On divise par $2$. Les deux bornes tendent vers $0$, donc $I_n$ aussi. On multiplie par $2n$ : $\dfrac{n}{n + 1} \le 2n\,I_n \le \dfrac{n}{n - 1}$, donc $2n\,I_n \to 1$ et $I_n \sim \dfrac{1}{2n}$.
+
+13. $t = \arctan u$ est de classe $C^1$ et strictement croissante de $[0, 1]$ sur $\left[0, \frac{\pi}{4}\right]$, avec $\mathrm{d}t = \dfrac{\mathrm{d}u}{1 + u^2}$. On remplace.
+
+14. Pour $n = 1$ : $S_1 = 1$ et, d'après la question 11, $I_2 = 1 - I_0 = 1 - \dfrac{\pi}{4} = -\left(\dfrac{\pi}{4} - S_1\right)$. Si la formule est vraie au rang $n$ : $I_{2n+2} = \dfrac{1}{2n + 1} - I_{2n} = \dfrac{1}{2n + 1} - (-1)^n\left(\dfrac{\pi}{4} - S_n\right) = (-1)^{n+1}\left(\dfrac{\pi}{4} - S_n - \dfrac{(-1)^n}{2n + 1}\right) = (-1)^{n+1}\left(\dfrac{\pi}{4} - S_{n+1}\right)$.
+
+15. $\left|\dfrac{\pi}{4} - S_n\right| = I_{2n}$, qui tend vers $0$. Les sommes partielles convergent donc vers $\dfrac{\pi}{4}$ : $\displaystyle\sum_{k=0}^{+\infty} \frac{(-1)^k}{2k + 1} = \frac{\pi}{4}$.
+
+16. On garde le signe dans une variable qui change à chaque tour.
+
+    ```python
+    def approche(eps):
+        assert eps > 0
+        n = 1
+        S = 1
+        signe = -1
+        while n < 2 or 2 / (2 * n - 1) > eps:
+            S = S + signe / (2 * n + 1)
+            signe = -signe
+            n = n + 1
+        return 4 * S
+    ```
+
+    À chaque passage dans la boucle, `S` contient $S_n$. L'erreur vaut $|\pi - 4S_n| = 4I_{2n} \le \dfrac{4}{2(2n - 1)} = \dfrac{2}{2n - 1}$, d'après la question 12 : elle est donc inférieure à `eps`. Pour `eps` $= 10^{-3}$, la boucle s'arrête dès que $2n - 1 \ge 2000$ : la fonction additionne $n = 1001$ termes.
+
+17. $(2 + i)(3 + i) = 6 - 1 + 5i = 5 + 5i$. Les arguments s'ajoutent. $2 + i$ a pour argument $\arctan\frac{1}{2}$, $3 + i$ a pour argument $\arctan\frac{1}{3}$ et $5 + 5i$ a pour argument $\frac{\pi}{4}$. Les deux premiers sont dans $\left]0, \frac{\pi}{4}\right[$ : leur somme est dans $\left]0, \frac{\pi}{2}\right[$, il n'y a pas de tour à ajouter.
+
+    On a donc $\pi = 4\left(\arctan\frac{1}{2} + \arctan\frac{1}{3}\right)$. Avec $n = 5$, l'erreur sur $\arctan\frac{1}{2}$ est inférieure à $\dfrac{1}{11 \times 2^{11}} = \dfrac{1}{22528}$, et celle sur $\arctan\frac{1}{3}$ est plus petite encore. L'erreur sur $\pi$ est donc inférieure à $4 \times \dfrac{2}{22528} = \dfrac{1}{2816}$, donc à $10^{-3}$. Dix termes en tout suffisent, au lieu de $1001$ : $x^{2n+1}$ décroît comme une suite géométrique, alors que $\frac{1}{2n + 1}$ décroît lentement.
+
+</DsSolution>
+
+## Exercice 3 — Un toit courbe (20 points)
+
+Le toit d'une halle a pour équation $z = f(x, y)$ avec $f(x, y) = x^2 - y^2$, pour $(x, y) \in [-1, 1]^2$. L'unité vaut dix mètres.
+
+<SchemaPlaceholder src="/images/concours-blanc/maths-toit.svg" alt="Surface courbe au-dessus d'un carré, avec les axes x et y horizontaux et l'axe z vertical ; elle monte dans la direction de x et descend dans la direction de y" caption="Figure 1 — Le toit." />
+
+18. **(2,5 pts)** Montrer que $f$ a un seul point critique. Est-ce un maximum local, un minimum local ou un col ?
+19. **(2 pts)** Déterminer une équation du plan tangent au toit au point $B$ d'abscisse $1$ et d'ordonnée $\frac{1}{2}$.
+20. **(2,5 pts)** Déterminer la plus grande et la plus petite hauteur du toit. En quels points sont-elles atteintes ?
+21. **(3 pts)** On fait tourner les axes $(Ox)$ et $(Oy)$ de $\frac{\pi}{4}$ autour de $(Oz)$. Un point d'affixe $m = x + iy$ a alors pour nouvelles coordonnées $(u, v)$, avec $m = e^{i\frac{\pi}{4}}(u + iv)$. Exprimer $x^2 - y^2$ avec la partie réelle de $m^2$, puis montrer que la surface a pour équation $z = -2uv$.
+22. **(2,5 pts)** Soit $M_0$ le point de la surface de nouvelles coordonnées $(u_0, v_0, -2u_0v_0)$. Montrer que la surface $z = -2uv$ contient deux droites passant par $M_0$, l'une avec $u = u_0$, l'autre avec $v = v_0$. En donner un vecteur directeur. Quel est l'intérêt pour construire ce toit ?
+23. **(2,5 pts)** Avec un produit vectoriel, trouver un vecteur normal au plan qui contient ces deux droites. Montrer que ce plan est le plan tangent à la surface en $M_0$.
+24. **(2,5 pts)** Un câble décoratif suit sur le toit la courbe $\big(x(t), y(t), z(t)\big) = (\cos t, \sin t, \cos 2t)$, avec $t \in [0, 2\pi]$. Vérifier que cette courbe est sur la surface. La pente du câble est le quotient de $|z'(t)|$ par $\sqrt{x'(t)^2 + y'(t)^2}$. Où est-elle nulle ? Quelle est sa plus grande valeur ?
+25. **(2,5 pts)** Vu depuis l'axe $(Ox)$, le câble se projette sur la courbe plane $\big(y(t), z(t)\big) = (\sin t, \cos 2t)$. Montrer que cette projection est un arc de parabole. Déterminer ses points stationnaires, puis la tracer avec les tangentes en ces points.
+
+<DsSolution title="Corrigé de l'exercice 3" points="20 pts">
+
+18. $\dfrac{\partial f}{\partial x} = 2x$ et $\dfrac{\partial f}{\partial y} = -2y$ s'annulent ensemble seulement en $(0, 0)$. Les dérivées secondes y valent $r = 2$, $s = 0$ et $t = -2$ : $rt - s^2 = -4 < 0$. C'est un **col**. On le voit aussi directement : $f(x, 0) = x^2 \ge 0$ et $f(0, y) = -y^2 \le 0$.
+
+19. $f\left(1, \frac{1}{2}\right) = \frac{3}{4}$, $\dfrac{\partial f}{\partial x} = 2$ et $\dfrac{\partial f}{\partial y} = -1$. Le plan tangent a pour équation $z = \frac{3}{4} + 2(x - 1) - \left(y - \frac{1}{2}\right)$, soit $z = 2x - y - \frac{3}{4}$.
+
+20. $f$ est continue sur un carré fermé : elle a un maximum et un minimum. Comme $0 \le x^2 \le 1$ et $0 \le y^2 \le 1$, $-1 \le x^2 - y^2 \le 1$. La valeur $1$ est atteinte en $(1, 0)$ et $(-1, 0)$, la valeur $-1$ en $(0, 1)$ et $(0, -1)$. Le toit va de $10\ \text{m}$ au-dessous à $10\ \text{m}$ au-dessus du niveau du col.
+
+21. $m^2 = x^2 - y^2 + 2ixy$, donc $x^2 - y^2 = \text{Re}(m^2)$. Avec les nouvelles coordonnées, $m^2 = e^{i\frac{\pi}{2}}(u + iv)^2 = i\,(u^2 - v^2 + 2iuv) = -2uv + i\,(u^2 - v^2)$. La partie réelle vaut $-2uv$ : $z = -2uv$.
+
+22. Si $u = u_0$, $z = -2u_0v$ est une fonction affine de $v$ : le point $(u_0, v, -2u_0v)$ décrit une droite de vecteur directeur $\vec{d}_1 = (0, 1, -2u_0)$. De même, si $v = v_0$, on obtient la droite dirigée par $\vec{d}_2 = (1, 0, -2v_0)$. Les deux passent par $M_0$. On peut donc construire ce toit courbe avec des **poutres droites**.
+
+23. $\vec{d}_2 \wedge \vec{d}_1 = (1, 0, -2v_0) \wedge (0, 1, -2u_0) = (2v_0, 2u_0, 1)$.
+
+    Pour $g(u, v) = -2uv$, le plan tangent en $M_0$ a pour équation $z - z_0 = -2v_0(u - u_0) - 2u_0(v - v_0)$, soit $2v_0(u - u_0) + 2u_0(v - v_0) + (z - z_0) = 0$. Il passe par $M_0$ et a pour vecteur normal $(2v_0, 2u_0, 1)$ : c'est le même plan.
+
+24. $x^2 - y^2 = \cos^2t - \sin^2t = \cos 2t = z$ : la courbe est sur la surface. $\sqrt{x'^2 + y'^2} = \sqrt{\sin^2t + \cos^2t} = 1$ et $z'(t) = -2\sin 2t$ : la pente vaut $2|\sin 2t|$. Elle est nulle pour $t = 0$, $\frac{\pi}{2}$, $\pi$ et $\frac{3\pi}{2}$, aux points les plus hauts et les plus bas. Elle vaut au plus $2$, pour $t = \frac{\pi}{4}$ par exemple.
+
+25. $z = \cos 2t = 1 - 2\sin^2t = 1 - 2y^2$, et $y = \sin t$ décrit $[-1, 1]$ : la projection est l'arc de la parabole $z = 1 - 2y^2$ pour $-1 \le y \le 1$.
+
+    $y'(t) = \cos t$ et $z'(t) = -2\sin 2t = -4\sin t\cos t$ s'annulent ensemble quand $\cos t = 0$ : $t = \frac{\pi}{2}$ et $t = \frac{3\pi}{2}$, aux points $(1, -1)$ et $(-1, -1)$. Le point fait demi-tour en ces extrémités. La tangente a pour pente $-4y$, soit $-4$ en $(1, -1)$ et $4$ en $(-1, -1)$.
+
+    <SchemaPlaceholder src="/images/concours-blanc/maths-toit-corrige.svg" alt="Arc de parabole de sommet (0, 1), entre les points (-1, -1) et (1, -1), avec les tangentes en ces trois points" caption="La projection du câble." />
+
+</DsSolution>
+
+## Exercice 4 — Un signal et un oscillateur (20 points)
+
+Soit $f$ la fonction impaire et $2\pi$-périodique telle que $f(t) = t(\pi - t)$ pour $t \in [0, \pi]$.
+
+26. **(2,5 pts)** Tracer $f$ sur $[-2\pi, 2\pi]$. Montrer que $f$ est de classe $C^1$ sur $\mathbb{R}$.
+27. **(3,5 pts)** Donner les coefficients $a_n$ de la série de Fourier de $f$. Avec deux intégrations par parties, montrer que, pour $n \ge 1$, $b_n = \dfrac{4\left(1 - (-1)^n\right)}{\pi n^3}$. Quels sont les coefficients non nuls ?
+28. **(2 pts)** Montrer que, pour tout réel $t$, $f(t) = \dfrac{8}{\pi}\displaystyle\sum_{k=0}^{+\infty} \frac{\sin\big((2k + 1)t\big)}{(2k + 1)^3}$. En déduire la valeur de $\displaystyle\sum_{k=0}^{+\infty} \frac{(-1)^k}{(2k + 1)^3}$.
+29. **(2,5 pts)** On donne $\displaystyle\int_0^{\pi} t^2(\pi - t)^2\,\mathrm{d}t = \frac{\pi^5}{30}$. Calculer $\displaystyle\sum_{k=0}^{+\infty} \frac{1}{(2k + 1)^6}$.
+30. **(3 pts)** On remplace $f(t)$ par son premier harmonique, $\dfrac{8}{\pi}\sin t$. Avec une comparaison entre une somme et une intégrale, montrer que $\displaystyle\sum_{k=1}^{+\infty} \frac{1}{(2k + 1)^3} \le \frac{1}{27} + \frac{1}{36}$. En déduire que l'erreur est toujours inférieure à $0{,}17$. La comparer au maximum de $f$. On donne $\dfrac{8}{\pi} \times \dfrac{7}{108} \approx 0{,}165$ et $\dfrac{\pi^2}{4} \approx 2{,}47$.
+31. **(3,5 pts)** Un oscillateur soumis à ce signal vérifie $y'' + \omega^2y = f(t)$, avec $\omega > 0$. On étudie d'abord $y'' + \omega^2y = \sin(nt)$, où $n$ est un entier, $n \ge 1$. Déterminer toutes les solutions quand $\omega \ne n$, puis quand $\omega = n$. Que se passe-t-il dans le second cas ? Pour quelles valeurs de $\omega$ ce phénomène se produit-il avec le signal $f$ ?
+32. **(3 pts)** Écrire une fonction Python `somme(t, N)` qui renvoie la somme des `N` premiers termes du développement de $f(t)$ donné à la question 28, facteur $\dfrac{8}{\pi}$ compris. Écrire ensuite une fonction `ecart(N)` qui renvoie le plus grand écart, en valeur absolue, entre `somme(t, N)` et $f(t)$ pour $1000$ valeurs de $t$ régulièrement réparties sur $[0, \pi]$. Le module `math` est importé.
+
+<DsSolution title="Corrigé de l'exercice 4" points="20 pts">
+
+26. Sur $[0, \pi]$, la courbe est un arc de parabole qui s'annule en $0$ et en $\pi$, avec un maximum $\frac{\pi^2}{4}$ en $\frac{\pi}{2}$. On complète par symétrie par rapport à $O$, puis par périodicité.
+
+    <SchemaPlaceholder src="/images/concours-blanc/maths-signal-corrige.svg" alt="Courbe périodique ressemblant à une sinusoïde, formée d'arcs de parabole, entre moins pi au carré sur 4 et pi au carré sur 4" caption="Le signal f." />
+
+    $f$ est un polynôme sur chaque intervalle $[k\pi, (k + 1)\pi]$, et elle est continue car elle vaut $0$ en chaque $k\pi$. Sur $[0, \pi]$, $f'(t) = \pi - 2t$. $f$ étant impaire, $f'$ est paire : $f'$ tend vers $\pi$ des deux côtés de $0$. À gauche de $\pi$, $f'$ tend vers $-\pi$. À droite de $\pi$, $f(t) = f(t - 2\pi) = -f(2\pi - t)$, donc $f'(t) = f'(2\pi - t)$, qui tend aussi vers $-\pi$. $f'$ est donc continue en $0$, en $\pi$, et partout par périodicité.
+
+27. $f$ est impaire : $a_n = 0$ pour tout $n$. $b_n = \dfrac{2}{\pi}\displaystyle\int_0^{\pi} t(\pi - t)\sin(nt)\,\mathrm{d}t$.
+
+    $\displaystyle\int_0^{\pi} t(\pi - t)\sin(nt)\,\mathrm{d}t = \left[-t(\pi - t)\frac{\cos(nt)}{n}\right]_0^{\pi} + \frac{1}{n}\int_0^{\pi} (\pi - 2t)\cos(nt)\,\mathrm{d}t$, et le crochet est nul. Puis $\displaystyle\int_0^{\pi} (\pi - 2t)\cos(nt)\,\mathrm{d}t = \left[(\pi - 2t)\frac{\sin(nt)}{n}\right]_0^{\pi} + \frac{2}{n}\int_0^{\pi} \sin(nt)\,\mathrm{d}t = 0 + \frac{2}{n} \times \frac{1 - (-1)^n}{n}$, car $\cos(n\pi) = (-1)^n$.
+
+    Donc $b_n = \dfrac{2}{\pi} \times \dfrac{1}{n} \times \dfrac{2\left(1 - (-1)^n\right)}{n^2} = \dfrac{4\left(1 - (-1)^n\right)}{\pi n^3}$. Il est nul pour $n$ pair, et vaut $\dfrac{8}{\pi n^3}$ pour $n$ impair.
+
+28. $f$ est continue et de classe $C^1$ : d'après le théorème de Dirichlet, sa série de Fourier converge vers $f(t)$ pour tout $t$. On garde les termes impairs, $n = 2k + 1$. En $t = \frac{\pi}{2}$ : $f\left(\frac{\pi}{2}\right) = \frac{\pi^2}{4}$ et $\sin\left((2k + 1)\frac{\pi}{2}\right) = (-1)^k$. Donc $\displaystyle\sum_{k=0}^{+\infty} \frac{(-1)^k}{(2k + 1)^3} = \frac{\pi}{8} \times \frac{\pi^2}{4} = \frac{\pi^3}{32}$.
+
+29. Formule de Parseval : $\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi} f(t)^2\,\mathrm{d}t = \frac{1}{2}\sum_{n=1}^{+\infty} b_n^2$. À gauche, $f^2$ est paire : $\dfrac{1}{\pi} \times \dfrac{\pi^5}{30} = \dfrac{\pi^4}{30}$. À droite : $\dfrac{1}{2} \times \dfrac{64}{\pi^2}\displaystyle\sum_{k=0}^{+\infty} \frac{1}{(2k + 1)^6}$. Donc $\displaystyle\sum_{k=0}^{+\infty} \frac{1}{(2k + 1)^6} = \frac{\pi^4}{30} \times \frac{\pi^2}{32} = \frac{\pi^6}{960}$.
+
+30. $x \mapsto \dfrac{1}{(2x + 1)^3}$ est décroissante sur $[0, +\infty[$ : pour $k \ge 2$, $\dfrac{1}{(2k + 1)^3} \le \displaystyle\int_{k-1}^{k} \frac{\mathrm{d}x}{(2x + 1)^3}$. On additionne à partir de $k = 2$ : $\displaystyle\sum_{k=2}^{+\infty} \frac{1}{(2k + 1)^3} \le \int_1^{+\infty} \frac{\mathrm{d}x}{(2x + 1)^3} = \left[-\frac{1}{4(2x + 1)^2}\right]_1^{+\infty} = \frac{1}{36}$. On ajoute le terme $k = 1$, égal à $\dfrac{1}{27}$.
+
+    $\left|f(t) - \dfrac{8}{\pi}\sin t\right| = \left|\dfrac{8}{\pi}\displaystyle\sum_{k=1}^{+\infty} \frac{\sin\big((2k + 1)t\big)}{(2k + 1)^3}\right| \le \frac{8}{\pi}\left(\frac{1}{27} + \frac{1}{36}\right) = \frac{8}{\pi} \times \frac{7}{108} \approx 0{,}165$. Le maximum de $f$ vaut $2{,}47$ : l'erreur ne dépasse pas $7\,\%$ de ce maximum. Le signal est presque sinusoïdal.
+
+31. L'équation homogène a pour solutions $y = \alpha\cos\omega t + \beta\sin\omega t$.
+
+    Si $\omega \ne n$, on cherche une solution particulière $C\sin(nt)$ : $C(\omega^2 - n^2) = 1$. $y(t) = \alpha\cos\omega t + \beta\sin\omega t + \dfrac{\sin(nt)}{\omega^2 - n^2}$.
+
+    Si $\omega = n$, $in$ est racine de l'équation caractéristique : on cherche une solution particulière $t\,(C\cos nt + D\sin nt)$. On trouve $D = 0$ et $C = -\dfrac{1}{2n}$ : $y(t) = \alpha\cos nt + \beta\sin nt - \dfrac{t\cos(nt)}{2n}$.
+
+    Dans ce cas, l'amplitude augmente sans limite : c'est la **résonance**. Le signal $f$ ne contient que des harmoniques impairs : elle se produit quand $\omega$ est un entier impair, et pour aucune autre valeur.
+
+32. Le premier terme correspond à $k = 0$ et le dernier à $k = N - 1$.
+
+    ```python
+    def somme(t, N):
+        s = 0
+        for k in range(0, N):
+            n = 2 * k + 1
+            s = s + math.sin(n * t) / n ** 3
+        return 8 / math.pi * s
+
+    def ecart(N):
+        plus_grand = 0
+        for i in range(0, 1000):
+            t = i * math.pi / 999
+            e = abs(somme(t, N) - t * (math.pi - t))
+            if e > plus_grand:
+                plus_grand = e
+        return plus_grand
+    ```
+
+    `ecart(1)` donne environ $0{,}105$ : c'est bien inférieur à la majoration $0{,}165$ de la question 30.
+
+</DsSolution>

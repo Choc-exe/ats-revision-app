@@ -1,0 +1,342 @@
+---
+title: "Épreuve de sciences industrielles — Un téléphérique en ville"
+duration: "5h"
+points: 150
+program: "les sept chapitres de SII, avec une question de Python."
+revoir:
+  sii/01-systemes-asservis-slci: 42-48
+  sii/02-cinematique-solide: 9-14, 18, 23, 24
+  sii/03-statique-dynamique-pfd: 15-17, 19-22, 25-32, 38, 39
+  sii/04-convertisseurs-machines: 33-37, 40, 41
+  sii/05-ingenierie-systeme-conception-exp: 1-8, 57
+  sii/06-logique-etats-chronogrammes: 49-52
+  sii/07-acquerir-communiquer: 54-56
+  informatique/01-bases-tableaux: 53
+---
+
+Une ville construit un téléphérique pour relier un quartier en hauteur au centre. Un câble en boucle tourne sans arrêt entre deux stations. Les cabines s'accrochent au câble avec une pince. En station, elles s'en détachent et avancent lentement pour que les passagers montent et descendent. On vérifie dans ce sujet que la solution retenue respecte le cahier des charges.
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-ligne.svg" alt="Le câble forme une boucle entre la station A, en bas, et la station B, en haut ; il passe sur deux pylônes et porte des cabines ; le dénivelé est de 120 mètres et la longueur de 1800 mètres par sens" caption="Figure 1 — La ligne (tous les pylônes et toutes les cabines ne sont pas représentés)." />
+
+| Repère | Exigence | Niveau attendu |
+| :---: | :--- | :--- |
+| 1.1 | Débit | au moins $2400$ passagers par heure dans chaque sens |
+| 1.2 | Trajet entre deux stations | $6$ minutes au plus |
+| 1.3 | Accélération d'une cabine en station | $1{,}5\ \text{m}\cdot\text{s}^{-2}$ au plus |
+| 1.4 | Tenue de la pince sur le câble | coefficient de sécurité d'au moins $3$ dans la plus forte pente |
+| 1.5 | Pylônes | coefficient de sécurité d'au moins $5$ ; déplacement du sommet d'au plus $\frac{H}{500}$ |
+| 1.6 | Vent jusqu'à $80\ \text{km}\cdot\text{h}^{-1}$ | une cabine vide s'incline de $12^\circ$ au plus |
+| 1.7 | Vitesse du câble | erreur statique nulle ; marge de phase d'au moins $60^\circ$ ; écart d'au plus $1\,\%$ quand le couple résistant augmente de $750\ \text{N}\cdot\text{m}$ |
+
+**Données.** On prend $g = 10\ \text{m}\cdot\text{s}^{-2}$.
+
+* Longueur de la ligne : $1800\ \text{m}$ par sens. Dénivelé : $120\ \text{m}$. Vitesse du câble : $V = 6{,}0\ \text{m}\cdot\text{s}^{-1}$.
+* Cabine vide : $800\ \text{kg}$. Une cabine pleine porte $10$ passagers de $80\ \text{kg}$ en moyenne, soit $1600\ \text{kg}$ en tout.
+
+Les huit parties sont indépendantes, et les résultats utiles à la suite sont donnés par l'énoncé.
+
+## Partie I — Le besoin (18 points)
+
+1. **(1,5 pt)** Pour respecter l'exigence 1.1, combien de cabines pleines doivent quitter une station en une heure ? En déduire la durée entre deux départs.
+2. **(1,5 pt)** Quelle distance sépare deux cabines qui se suivent sur la ligne ?
+3. **(2 pts)** Calculer la durée du trajet, sachant que le départ et l'arrivée ajoutent $10\ \text{s}$. Conclure sur l'exigence 1.2.
+4. **(2,5 pts)** Une cabine passe $75\ \text{s}$ dans chaque station. Combien de cabines faut-il en tout ?
+5. **(3,5 pts)** Placer dans la chaîne de puissance ou dans la chaîne d'information, avec leur fonction : réseau électrique, variateur, moteur, réducteur, poulie motrice et câble ; codeur de vitesse, anémomètre, automate, écran du conducteur, liaison radio avec les cabines.
+6. **(1,5 pt)** Quel diagramme SysML faut-il consulter pour savoir : a) de quelles pièces la pince est faite ; b) ce que fait la porte si elle rencontre un obstacle ; c) qui utilise le téléphérique, et pour quels services ?
+7. **(3 pts)** La construction émet $9000$ tonnes de $\text{CO}_2$ équivalent. Le téléphérique consomme ensuite $3{,}0\ \text{GWh}$ d'électricité par an, à $0{,}060\ \text{kg}$ par kilowattheure. Une ligne de bus Diesel qui rend le même service émettrait $1500$ tonnes au départ, puis $900$ tonnes par an. Au bout de combien d'années le téléphérique devient-il préférable ?
+8. **(2,5 pts)** Avec des bus électriques, les émissions seraient de $2500$ tonnes au départ, puis $150$ tonnes par an. Reprendre la comparaison. Que peut-on en conclure sur ce type d'étude ? Citer un autre critère que la ville peut utiliser.
+
+<DsSolution title="Corrigé de la partie I" points="18 pts">
+
+1. $\dfrac{2400}{10} = 240$ cabines par heure, soit une toutes les $\dfrac{3600}{240} = 15\ \text{s}$.
+
+2. $6{,}0 \times 15 = 90\ \text{m}$.
+
+3. $\dfrac{1800}{6{,}0} + 10 = 310\ \text{s}$, soit $5\ \text{min}\ 10\ \text{s}$ : l'exigence 1.2 est respectée.
+
+4. Sur la ligne : $\dfrac{1800}{90} = 20$ cabines par sens, donc $40$. En station : $\dfrac{75}{15} = 5$ cabines dans chacune, donc $10$. En tout : **$50$ cabines**.
+
+5. Chaîne de puissance : réseau (alimenter), variateur (moduler), moteur (convertir), réducteur (adapter), poulie motrice et câble (transmettre). Chaîne d'information : codeur et anémomètre (acquérir), automate (traiter), écran et liaison radio (communiquer).
+
+6. a) Le diagramme de définition de blocs. b) Le diagramme d'états. c) Le diagramme des cas d'utilisation.
+
+7. L'électricité émet $3{,}0 \times 10^6 \times 0{,}060 = 1{,}8 \times 10^5\ \text{kg}$, soit $180$ tonnes par an. Après $N$ années : $9000 + 180N$ pour le téléphérique et $1500 + 900N$ pour les bus. Le téléphérique est préférable si $720N > 7500$, donc après $10{,}4$ ans environ.
+
+8. $9000 + 180N$ est toujours plus grand que $2500 + 150N$ : le téléphérique ne rattrape jamais des bus électriques. Le résultat dépend de la solution à laquelle on se compare, et de l'électricité utilisée : il faut toujours préciser ces hypothèses et le service rendu. Autres critères : le temps de trajet, le relief à franchir, l'encombrement des rues, le bruit, le coût.
+
+</DsSolution>
+
+## Partie II — En station (24 points)
+
+À l'entrée d'une station, la pince s'ouvre et la cabine quitte le câble. Elle est alors suspendue à un chariot qui roule sur un rail. Une rangée de pneus fixes, de rayon $R = 0{,}20\ \text{m}$, frotte sous une plaque horizontale fixée au chariot. Les pneus tournent de moins en moins vite : la cabine passe de $6{,}0$ à $0{,}30\ \text{m}\cdot\text{s}^{-1}$ avec une décélération constante $a = 1{,}2\ \text{m}\cdot\text{s}^{-2}$. On note $x$ la distance parcourue depuis le début du ralentissement.
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-station.svg" alt="Une cabine suspendue à un chariot qui roule sur un rail ; la plaque horizontale du chariot repose sur trois pneus d'une rangée de pneus alignés, de plus en plus lents" caption="Figure 2 — Le ralentissement en station. L'axe z est perpendiculaire à la figure et complète le repère direct (x vers la droite, y vers le haut)." />
+
+9. **(2,5 pts)** Calculer la durée et la longueur du ralentissement. L'exigence 1.3 est-elle respectée ?
+10. **(2,5 pts)** La cabine parcourt ensuite $19{,}5\ \text{m}$ à $0{,}30\ \text{m}\cdot\text{s}^{-1}$, puis elle est relancée avec une accélération de même valeur. Calculer la durée totale de son passage en station.
+11. **(2 pts)** Les cabines se suivent toutes les $15\ \text{s}$. Une cabine mesure $2{,}2\ \text{m}$ de long. Quelle place libre reste-t-il entre deux cabines dans la zone lente ?
+12. **(3 pts)** Montrer que la vitesse de la cabine vérifie $v(x) = \sqrt{V^2 - 2ax}$. Calculer la vitesse de rotation du pneu placé en $x = 7{,}5\ \text{m}$, en radians par seconde, puis en tours par minute. On donne $\sqrt{18} \approx 4{,}24$ et $\dfrac{60}{2\pi} \approx 9{,}55$.
+13. **(3 pts)** Une courroie crantée relie chaque pneu au suivant, placé $0{,}50\ \text{m}$ plus loin. La poulie du pneu placé en $x = 7{,}5\ \text{m}$ a $58$ dents. Combien de dents doit avoir celle du pneu suivant ? On donne $\sqrt{\dfrac{16{,}8}{18}} \approx 0{,}966$.
+14. **(3 pts)** On note $0$ le bâti, $2$ le chariot et sa plaque, $3$ un pneu de centre $C$, et $I$ le point de contact entre $3$ et $2$, situé au-dessus de $C$. On note $\vec{\Omega}(3/0) = -\omega\,\vec{z}$ et $\vec{V}(I \in 2/0) = v\,\vec{x}$. Calculer $\vec{V}(I \in 3/0)$, puis la vitesse de glissement $\vec{V}(I \in 2/3)$. Si $v > R\,\omega$, dans quel sens la force de frottement du pneu sur la plaque agit-elle ?
+15. **(3 pts)** Calculer la force horizontale nécessaire pour ralentir une cabine pleine. Chaque pneu appuie sur la plaque avec une force de $2{,}5\ \text{kN}$, et la plaque touche toujours trois pneus. Sur une plaque sèche, le coefficient de frottement vaut $0{,}60$. Le ralentissement prévu est-il possible ?
+16. **(2,5 pts)** Sous la pluie, ce coefficient tombe à $0{,}25$. Calculer la décélération maximale. Que se passe-t-il ? Proposer une solution.
+17. **(2,5 pts)** La cabine est suspendue au chariot par une liaison pivot, en $A$. Pendant le ralentissement, elle finit par garder une inclinaison constante $\alpha$ par rapport à la verticale. Calculer $\alpha$ en isolant la cabine. On donne $\arctan 0{,}12 \approx 6{,}8^\circ$.
+
+<DsSolution title="Corrigé de la partie II" points="24 pts">
+
+9. $\Delta t = \dfrac{6{,}0 - 0{,}30}{1{,}2} = 4{,}75\ \text{s}$ et $\Delta x = \dfrac{6{,}0^2 - 0{,}30^2}{2 \times 1{,}2} \approx 15\ \text{m}$. $1{,}2 \le 1{,}5\ \text{m}\cdot\text{s}^{-2}$ : l'exigence 1.3 est respectée.
+
+10. $\dfrac{19{,}5}{0{,}30} = 65\ \text{s}$. En tout : $65 + 2 \times 4{,}75 = 74{,}5\ \text{s}$, soit environ $75\ \text{s}$.
+
+11. Dans la zone lente, deux cabines sont séparées de $0{,}30 \times 15 = 4{,}5\ \text{m}$. Il reste $4{,}5 - 2{,}2 = 2{,}3\ \text{m}$ de libre.
+
+12. Accélération constante : $v^2 - V^2 = -2ax$, donc $v = \sqrt{V^2 - 2ax}$. En $x = 7{,}5\ \text{m}$ : $v = \sqrt{36 - 18} \approx 4{,}24\ \text{m}\cdot\text{s}^{-1}$. $\omega = \dfrac{v}{R} \approx 21{,}2\ \text{rad}\cdot\text{s}^{-1}$, soit $21{,}2 \times 9{,}55 \approx 202\ \text{tr}\cdot\text{min}^{-1}$.
+
+13. En $x = 8{,}0\ \text{m}$ : $v = \sqrt{36 - 19{,}2} = \sqrt{16{,}8}$. Le rapport des vitesses vaut $\sqrt{\dfrac{16{,}8}{18}} \approx 0{,}966$. Les deux poulies ont la même vitesse de courroie : $58\,\omega = Z'\,\omega'$, donc $Z' = \dfrac{58}{0{,}966} \approx 60$ dents.
+
+14. $\vec{V}(I \in 3/0) = \vec{V}(C \in 3/0) + \overrightarrow{IC} \wedge \vec{\Omega}(3/0) = \vec{0} + (-R\,\vec{y}) \wedge (-\omega\,\vec{z}) = R\,\omega\,\vec{x}$. $\vec{V}(I \in 2/3) = \vec{V}(I \in 2/0) - \vec{V}(I \in 3/0) = (v - R\,\omega)\,\vec{x}$. Si $v > R\,\omega$, la plaque glisse vers l'avant par rapport au pneu : la force de frottement sur la plaque est dirigée suivant $-\vec{x}$. Le pneu **freine** la cabine.
+
+15. $F = m\,a = 1600 \times 1{,}2 = 1920\ \text{N}$. À la limite du glissement, les trois pneus peuvent exercer $3 \times 0{,}60 \times 2500 = 4500\ \text{N}$ : c'est possible, avec une bonne marge.
+
+16. Force maximale : $3 \times 0{,}25 \times 2500 = 1875\ \text{N}$, donc $a_{\max} = \dfrac{1875}{1600} \approx 1{,}17\ \text{m}\cdot\text{s}^{-2}$. C'est un peu moins que $1{,}2$ : la cabine pleine glisse et arrive trop vite dans la zone lente. On peut allonger la plaque pour toucher quatre pneus, appuyer davantage, abriter ou essuyer la plaque, ou ralentir plus doucement sur une zone plus longue.
+
+17. On isole la cabine, de centre d'inertie $G$. Elle est soumise à son poids et à l'action du chariot en $A$. Une fois l'inclinaison constante, elle est en translation avec une accélération $-a\,\vec{x}$. Théorème de la résultante dynamique : l'action en $A$ a pour composantes $-m\,a$ suivant $\vec{x}$ et $m\,g$ suivant $\vec{y}$. La cabine est en translation : la somme des moments en $G$ est nulle, donc l'action en $A$ passe par $G$. $(AG)$ a la direction de cette action : $\tan\alpha = \dfrac{a}{g} = 0{,}12$ et $\alpha \approx 6{,}8^\circ$. La masse n'intervient pas.
+
+</DsSolution>
+
+## Partie III — La pince (22 points)
+
+La pince serre le câble entre un mors fixe $1$, lié à la cabine, et un mors mobile $2$, qui tourne autour du point $A$. Un ressort pousse le mors mobile vers le haut en $D$. En station, un galet monté en $C$ roule sous une rampe qui descend dans le sens de la marche : elle abaisse le galet et ouvre la pince.
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-pince.svg" alt="Le mors mobile est un levier qui tourne autour de A ; à gauche, à 40 millimètres, il appuie sur le câble en B ; à droite, un ressort le pousse vers le haut en D, à 160 millimètres, et un galet est monté en C, à 240 millimètres, sous la rampe vue en coupe" caption="Figure 3 — La pince fermée, vue le long du câble : la cabine avance suivant l'axe x, perpendiculaire à la figure. Les forces en B, en D et en C sont verticales." />
+
+**Données.** $b = 40\ \text{mm}$, $d = 160\ \text{mm}$, $c = 240\ \text{mm}$. Pince fermée, le ressort exerce $F_r = 10\ \text{kN}$. Sa raideur vaut $k = 50\ \text{N}\cdot\text{mm}^{-1}$. Le coefficient de frottement entre un mors et le câble vaut $f = 0{,}20$. Dans la plus forte pente, l'angle $\beta$ entre le câble et l'horizontale vérifie $\sin\beta \approx 0{,}30$. On néglige le poids des pièces de la pince.
+
+18. **(2,5 pts)** Nommer la liaison entre $2$ et $1$, et donner son nombre de degrés de liberté. Le galet est une roue d'axe $(C, \vec{z})$. Dans le plan $(x, y)$, celui du mouvement de la cabine, quels sont ses mouvements possibles par rapport à la rampe, si le contact est maintenu ?
+19. **(2,5 pts)** Isoler le mors mobile, pince fermée. Écrire l'équation des moments en $A$ et montrer que l'effort de serrage sur le câble vaut $N = 40\ \text{kN}$.
+20. **(2 pts)** Déterminer l'action du mors fixe $1$ sur le mors mobile $2$ en $A$.
+21. **(3 pts)** La cabine pleine est dans la plus forte pente. Quelle force la pince doit-elle exercer le long du câble ? Sachant que le câble est serré entre deux mors, calculer la force maximale avant glissement, puis le coefficient de sécurité. Conclure sur l'exigence 1.4.
+22. **(2,5 pts)** Avec le temps, la force du ressort diminue de $10\,\%$. L'exigence est-elle encore respectée ? Pourquoi a-t-on confié la fermeture à un ressort et l'ouverture à une rampe, et non l'inverse ?
+23. **(3,5 pts)** Pour libérer le câble, il faut soulever $B$ de $10\ \text{mm}$. On assimile les arcs de cercle à des segments verticaux. Calculer les déplacements de $D$ et de $C$, la force du ressort en position ouverte, puis la force que la rampe doit exercer sur le galet.
+24. **(3 pts)** La rampe fait descendre le galet de $60\ \text{mm}$ pendant que la cabine avance de $0{,}60\ \text{m}$, à $6{,}0\ \text{m}\cdot\text{s}^{-1}$. Calculer la durée de l'ouverture, la vitesse verticale du galet par rapport à la cabine et la vitesse de rotation du levier.
+25. **(3 pts)** Pince fermée, le ressort est comprimé de $200\ \text{mm}$. Calculer l'énergie nécessaire pour ouvrir la pince. D'où vient cette énergie ? La comparer à l'énergie cinétique de la cabine pleine et conclure.
+
+<DsSolution title="Corrigé de la partie III" points="22 pts">
+
+18. Liaison pivot d'axe $(A, \vec{x})$ : un degré de liberté, une rotation. Le galet peut tourner autour de son axe $(C, \vec{z})$ et avancer le long de la rampe : deux mouvements. La translation perpendiculaire à la rampe est bloquée.
+
+19. Actions sur $2$ : le ressort en $D$, $F_r\,\vec{y}$ ; le câble en $B$, $N\,\vec{y}$ ; le mors fixe en $A$. En $A$, l'action du mors fixe n'a pas de moment : $d\,F_r - b\,N = 0$, donc $N = \dfrac{160}{40} \times 10 = 40\ \text{kN}$. Le levier multiplie la force du ressort par $4$.
+
+20. Équilibre des forces sur $\vec{y}$ : $Y_A + F_r + N = 0$, donc $Y_A = -50\ \text{kN}$, vers le bas. Il n'y a pas de force horizontale dans le plan de la figure.
+
+21. Le long du câble, la pince retient $m\,g\sin\beta = 16\,000 \times 0{,}30 = 4{,}8\ \text{kN}$. Le câble frotte sur deux mors, chacun serré avec $N$ : $2\,f\,N = 2 \times 0{,}20 \times 40 = 16\ \text{kN}$. $s = \dfrac{16}{4{,}8} \approx 3{,}3 \ge 3$ : l'exigence 1.4 est respectée.
+
+22. $N$ est proportionnel à $F_r$ : la force maximale tombe à $14{,}4\ \text{kN}$ et $s = \dfrac{14{,}4}{4{,}8} = 3{,}0$. C'est tout juste suffisant : il faut contrôler les ressorts et les changer avant. Avec un ressort, la pince reste fermée sans aucune énergie. En cas de panne sur la ligne, la cabine ne peut pas se détacher. L'ouverture n'est possible que là où il y a une rampe, donc en station.
+
+23. Le levier tourne d'un angle $\theta \approx \dfrac{10}{40} = 0{,}25\ \text{rad}$. $D$ descend de $0{,}25 \times 160 = 40\ \text{mm}$ et $C$ de $0{,}25 \times 240 = 60\ \text{mm}$. Le ressort est comprimé de $40\ \text{mm}$ de plus : $F_r' = 10 + 50 \times 10^{-3} \times 40 = 12\ \text{kN}$. Équation des moments en $A$, sans contact avec le câble : $c\,F_C = d\,F_r'$, donc $F_C = \dfrac{160}{240} \times 12 = 8{,}0\ \text{kN}$.
+
+24. $\Delta t = \dfrac{0{,}60}{6{,}0} = 0{,}10\ \text{s}$. La vitesse verticale vaut $\dfrac{0{,}060}{0{,}10} = 0{,}60\ \text{m}\cdot\text{s}^{-1}$. Le levier tourne de $0{,}25\ \text{rad}$ en $0{,}10\ \text{s}$ : $2{,}5\ \text{rad}\cdot\text{s}^{-1}$.
+
+25. Le ressort passe de $0{,}200$ à $0{,}240\ \text{m}$ de compression : $\frac{1}{2}k\,(0{,}240^2 - 0{,}200^2) = \frac{1}{2} \times 5{,}0 \times 10^4 \times 0{,}0176 = 440\ \text{J}$. Elle est prise à l'énergie cinétique de la cabine, qui avance contre la rampe. Celle-ci vaut $\frac{1}{2} \times 1600 \times 36 = 28{,}8\ \text{kJ}$ : l'ouverture en prend $1{,}5\,\%$. La vitesse ne change presque pas.
+
+</DsSolution>
+
+## Partie IV — Le câble et les pylônes (20 points)
+
+Le câble en acier a une section de métal de $1000\ \text{mm}^2$. Un vérin placé dans la station B tire sur la poulie de renvoi et maintient dans chaque brin une tension $T = 250\ \text{kN}$.
+
+26. **(2,5 pts)** Calculer la contrainte dans le câble et le coefficient de sécurité à la rupture ($R_m = 1800\ \text{MPa}$). Pourquoi garde-t-on une aussi grande marge pour un câble ?
+27. **(2,5 pts)** La poulie de renvoi est tirée par les deux brins du câble. Quelle force le vérin doit-il exercer ? La pression de l'huile est de $200\ \text{bar}$ : calculer la section du piston, puis son diamètre. On donne $\sqrt{\dfrac{0{,}10}{\pi}} \approx 0{,}18$.
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-pylone.svg" alt="À gauche, un brin du câble passe sur la tête du pylône et descend de 4 degrés de chaque côté, avec une tension T aux deux bouts. À droite, le pylône est une poutre verticale encastrée en bas, qui reçoit en haut une force P vers le bas et une force F horizontale" caption="Figure 4 — Le passage du câble sur un pylône, et le modèle du pylône." />
+
+28. **(3 pts)** On étudie un pylône placé au sommet d'une butte : de chaque côté, un brin descend de $4^\circ$ par rapport à l'horizontale. En isolant le morceau de câble qui passe sur la tête, calculer la force verticale qu'un brin exerce sur le pylône. En déduire que les deux brins exercent $P \approx 70\ \text{kN}$. On donne $\sin 4^\circ \approx 0{,}070$.
+29. **(3 pts)** Le pylône est un tube vertical de hauteur $H = 20\ \text{m}$, encastré en $O$. Il reçoit en haut la force $-P\,\vec{x}$ et, par grand vent, une force horizontale $F\,\vec{y}$ avec $F = 12\ \text{kN}$. On néglige son poids. Déterminer le torseur de cohésion au point $G$ d'abscisse $x$. Tracer les diagrammes de l'effort normal, de l'effort tranchant et du moment fléchissant.
+30. **(3 pts)** Le tube a un diamètre extérieur $D = 1{,}0\ \text{m}$, une section de $3{,}7 \times 10^{-2}\ \text{m}^2$ et un moment quadratique $I_{Gz} = 4{,}5 \times 10^{-3}\ \text{m}^4$. Calculer la contrainte due à la compression, la contrainte maximale due à la flexion, puis leur somme. L'acier a une limite d'élasticité de $235\ \text{MPa}$ : calculer le coefficient de sécurité.
+31. **(3 pts)** Intégrer $E\,I_{Gz}\,y''(x) = M_{fz}(x)$ et montrer que le sommet se déplace de $\dfrac{F\,H^3}{3\,E\,I_{Gz}}$. Le calculer avec $E = 210\ \text{GPa}$ et conclure sur l'exigence 1.5. On donne $3 \times 210 \times 4{,}5 \approx 2840$.
+32. **(3 pts)** Un vent latéral de vitesse $v$ exerce sur une cabine une force horizontale $\frac{1}{2}\rho_a\,S\,C_x\,v^2$, avec $\rho_a = 1{,}2\ \text{kg}\cdot\text{m}^{-3}$, $S = 5{,}0\ \text{m}^2$ et $C_x = 1{,}1$. On suppose que cette force s'applique au centre de gravité. La cabine peut tourner autour de son point d'attache. Calculer l'inclinaison d'une cabine vide pour un vent de $80\ \text{km}\cdot\text{h}^{-1}$. Conclure sur l'exigence 1.6. On donne $22{,}2^2 \approx 493$ et $\arctan 0{,}204 \approx 11{,}5^\circ$.
+
+<DsSolution title="Corrigé de la partie IV" points="20 pts">
+
+26. $\sigma = \dfrac{T}{S} = \dfrac{250 \times 10^3}{1000} = 250\ \text{MPa}$ et $s = \dfrac{1800}{250} = 7{,}2$. La rupture du câble ferait tomber toutes les cabines. De plus, il s'use en passant sur les poulies et les pylônes, et le vent ajoute des efforts que l'on connaît mal.
+
+27. $2T = 500\ \text{kN}$. $S = \dfrac{500 \times 10^3}{200 \times 10^5} = 2{,}5 \times 10^{-2}\ \text{m}^2$. $D = \sqrt{\dfrac{4S}{\pi}} = \sqrt{\dfrac{0{,}10}{\pi}} \approx 0{,}18\ \text{m}$, soit $18\ \text{cm}$.
+
+28. Le morceau de câble subit $T$ de chaque côté, avec une composante verticale $T\sin 4^\circ$ vers le bas, et l'action du pylône. À l'équilibre, un brin appuie avec $2T\sin 4^\circ = 2 \times 250 \times 0{,}070 = 35\ \text{kN}$. Les composantes horizontales se compensent. Pour deux brins : $P = 70\ \text{kN}$.
+
+29. Le torseur de cohésion représente l'action de la partie haute sur la partie basse. C'est donc le torseur, en $G$, des forces appliquées au sommet $S$, avec $\overrightarrow{GS} = (H - x)\,\vec{x}$. Résultante : $-P\,\vec{x} + F\,\vec{y}$, donc $N = -70\ \text{kN}$ et $T_y = 12\ \text{kN}$. Moment : $(H - x)\,\vec{x} \wedge (-P\,\vec{x} + F\,\vec{y}) = F\,(H - x)\,\vec{z}$, donc $M_{fz}(x) = F\,(H - x)$. Il est maximal en bas : $12 \times 20 = 240\ \text{kN}\cdot\text{m}$.
+
+    <SchemaPlaceholder src="/images/concours-blanc/sii-efforts-corrige.svg" alt="Trois diagrammes le long du pylône : effort normal constant de moins 70 kilonewtons, effort tranchant constant de 12 kilonewtons, moment fléchissant de 240 kilonewtons mètres en bas, qui décroît régulièrement jusqu'à 0 en haut" caption="Les efforts dans le pylône." />
+
+30. Compression : $\dfrac{70 \times 10^3}{3{,}7 \times 10^{-2}} \approx 1{,}9\ \text{MPa}$. Flexion : $\dfrac{M_{fz}}{I_{Gz}} \times \dfrac{D}{2} = \dfrac{240 \times 10^3 \times 0{,}50}{4{,}5 \times 10^{-3}} \approx 27\ \text{MPa}$. Du côté comprimé, les deux s'ajoutent : environ $29\ \text{MPa}$. $s = \dfrac{235}{29} \approx 8$ : c'est plus que $5$.
+
+31. $E\,I_{Gz}\,y'' = F\,(H - x)$. $y'(0) = 0$ : $E\,I_{Gz}\,y' = F\left(Hx - \dfrac{x^2}{2}\right)$. $y(0) = 0$ : $E\,I_{Gz}\,y = F\left(\dfrac{Hx^2}{2} - \dfrac{x^3}{6}\right)$. En $x = H$ : $y(H) = \dfrac{F\,H^3}{3\,E\,I_{Gz}}$.
+
+    $y(H) = \dfrac{12 \times 10^3 \times 20^3}{3 \times 210 \times 10^9 \times 4{,}5 \times 10^{-3}} = \dfrac{9{,}6 \times 10^7}{2{,}84 \times 10^9} \approx 34\ \text{mm}$. La limite est $\dfrac{20\,000}{500} = 40\ \text{mm}$. Le coefficient de sécurité est suffisant et le déplacement aussi : l'exigence 1.5 est respectée.
+
+32. $80\ \text{km}\cdot\text{h}^{-1} = 22{,}2\ \text{m}\cdot\text{s}^{-1}$. $F_v = \frac{1}{2} \times 1{,}2 \times 5{,}0 \times 1{,}1 \times 493 \approx 1{,}63\ \text{kN}$. La cabine est en équilibre sous trois forces : son poids et le vent, appliqués en $G$, et l'action du point d'attache, qui passe donc par $G$. $\tan\alpha = \dfrac{F_v}{m\,g} = \dfrac{1{,}63}{8{,}0} \approx 0{,}204$ et $\alpha \approx 11{,}5^\circ$ : l'exigence 1.6 est respectée, de peu. Une cabine pleine, deux fois plus lourde, s'incline deux fois moins.
+
+</DsSolution>
+
+## Partie V — La motorisation (24 points)
+
+La poulie motrice de la station A a un diamètre de $4{,}0\ \text{m}$. Elle est entraînée par un moteur asynchrone à travers un réducteur de rapport $\dfrac{1}{50}$ et de rendement $0{,}95$. On étudie le cas le plus défavorable : toutes les cabines qui montent sont pleines, toutes celles qui descendent sont vides.
+
+**Plaque du moteur** : $250\ \text{kW}$ (puissance utile), $400\ \text{V}$, $50\ \text{Hz}$, $1485\ \text{tr}\cdot\text{min}^{-1}$, soit $155{,}5\ \text{rad}\cdot\text{s}^{-1}$. Couple maximal : $2{,}2$ fois le couple nominal.
+
+33. **(3 pts)** Montrer que la puissance nécessaire pour élever les passagers vaut $64\ \text{kW}$. Les frottements du câble et des poulies équivalent à une force de $25\ \text{kN}$ opposée à la vitesse. Calculer la puissance totale à fournir au câble.
+34. **(3,5 pts)** Calculer la vitesse de rotation et le couple de la poulie motrice, puis la vitesse et le couple du moteur en régime établi. On donne $\dfrac{71{,}3}{47{,}5} \approx 1{,}50$.
+35. **(2,5 pts)** Trouver le nombre de paires de pôles du moteur, son glissement nominal et son couple nominal. Convient-il en régime établi ?
+36. **(2,5 pts)** Au point nominal, on néglige les pertes mécaniques. Calculer la puissance transmise au rotor et les pertes par effet Joule au rotor. On donne $\dfrac{250}{0{,}99} \approx 252{,}5$.
+37. **(2 pts)** Le moteur doit tourner à $1432\ \text{tr}\cdot\text{min}^{-1}$. Avec un couple proche du couple nominal, le rotor tourne $15\ \text{tr}\cdot\text{min}^{-1}$ moins vite que le champ. Quelle fréquence le variateur doit-il fournir ? Pourquoi règle-t-il aussi la tension ?
+38. **(3 pts)** Le câble a une masse de $36$ tonnes en tout. La ligne porte $20$ cabines pleines et $20$ cabines vides. Les pièces en rotation ont un moment d'inertie de $16\ \text{kg}\cdot\text{m}^2$, ramené à l'arbre du moteur. Montrer que l'inertie équivalente de l'ensemble, ramenée à cet arbre, vaut environ $J_{eq} = 150\ \text{kg}\cdot\text{m}^2$.
+39. **(3 pts)** Au démarrage, le câble accélère à $0{,}20\ \text{m}\cdot\text{s}^{-2}$. Calculer la durée du démarrage et le couple du moteur, si les efforts résistants sont ceux du régime établi. Le moteur convient-il ?
+40. **(2,5 pts)** Le soir, les cabines qui descendent sont pleines et celles qui montent sont vides. Quelle puissance faut-il fournir au câble ? La machine devient-elle génératrice ? À quelle condition le deviendrait-elle ?
+41. **(2 pts)** Le variateur est formé d'un redresseur à diodes, d'un condensateur et d'un onduleur. Quel est le rôle de l'onduleur ? Ce variateur pourrait-il renvoyer de l'énergie au réseau ?
+
+<DsSolution title="Corrigé de la partie V" points="24 pts">
+
+33. $2400$ passagers par heure font $\dfrac{2400 \times 80}{3600} \approx 53{,}3\ \text{kg}$ par seconde, élevés de $120\ \text{m}$ : $53{,}3 \times 10 \times 120 = 64\ \text{kW}$. Les cabines vides et le câble se compensent entre les deux brins. Les frottements prennent $25 \times 6{,}0 = 150\ \text{kW}$. En tout : $214\ \text{kW}$.
+
+34. $\omega_p = \dfrac{6{,}0}{2{,}0} = 3{,}0\ \text{rad}\cdot\text{s}^{-1}$ et $C_p = \dfrac{214 \times 10^3}{3{,}0} \approx 71{,}3\ \text{kN}\cdot\text{m}$. $\omega_m = 50 \times 3{,}0 = 150\ \text{rad}\cdot\text{s}^{-1}$. $C_m = \dfrac{C_p}{50 \times 0{,}95} \approx 1{,}50\ \text{kN}\cdot\text{m}$, soit une puissance de $225\ \text{kW}$.
+
+35. La vitesse de synchronisme la plus proche au-dessus de $1485$ est $1500\ \text{tr}\cdot\text{min}^{-1} = \dfrac{60 \times 50}{p}$, donc $p = 2$. $g = \dfrac{1500 - 1485}{1500} = 1{,}0\,\%$. $C_n = \dfrac{250 \times 10^3}{155{,}5} \approx 1{,}61\ \text{kN}\cdot\text{m}$. $1{,}50 < 1{,}61\ \text{kN}\cdot\text{m}$ et $225 < 250\ \text{kW}$ : il convient.
+
+36. $P_m = (1 - g)\,P_{tr}$, donc $P_{tr} = \dfrac{250}{0{,}99} \approx 252{,}5\ \text{kW}$. $P_{Jr} = g\,P_{tr} \approx 2{,}5\ \text{kW}$.
+
+37. Le champ doit tourner à $1432 + 15 = 1447\ \text{tr}\cdot\text{min}^{-1}$ : $f = \dfrac{2 \times 1447}{60} \approx 48{,}2\ \text{Hz}$. Il garde $\dfrac{V}{f}$ constant, pour garder le même flux magnétique. Avec une tension trop forte, le circuit magnétique saturerait ; avec une tension trop faible, le couple disponible diminuerait.
+
+38. Masses en translation : $36 + 20 \times 1{,}6 + 20 \times 0{,}80 = 84$ tonnes. $\frac{1}{2}M\,V^2 = \frac{1}{2}M\left(\dfrac{V}{\omega_m}\right)^2\omega_m^2$ : elles comptent pour $84 \times 10^3 \times \left(\dfrac{6{,}0}{150}\right)^2 = 84 \times 10^3 \times 1{,}6 \times 10^{-3} \approx 134\ \text{kg}\cdot\text{m}^2$. $J_{eq} \approx 134 + 16 = 150\ \text{kg}\cdot\text{m}^2$.
+
+39. $\Delta t = \dfrac{6{,}0}{0{,}20} = 30\ \text{s}$. $\dot{\omega}_m = \dfrac{150}{30} = 5{,}0\ \text{rad}\cdot\text{s}^{-2}$. $C_m = J_{eq}\,\dot{\omega}_m + C_{\text{résistant}} = 750 + 1500 = 2{,}25\ \text{kN}\cdot\text{m}$. C'est $1{,}4$ fois le couple nominal : le moteur le supporte pendant $30\ \text{s}$, car la limite est $2{,}2$. À la fin du démarrage, la puissance atteint $2{,}25 \times 150 \approx 340\ \text{kW}$ : le réseau et le variateur doivent aussi la supporter.
+
+40. Les passagers fournissent maintenant $64\ \text{kW}$ : il faut $150 - 64 = 86\ \text{kW}$. La machine reste motrice, car les frottements sont plus forts. Elle deviendrait génératrice si les passagers qui descendent apportaient plus de $150\ \text{kW}$, avec un dénivelé plus grand par exemple, ou si les frottements étaient plus faibles.
+
+41. L'onduleur fabrique, à partir de la tension continue, des tensions alternatives de fréquence et d'amplitude réglables. Non : les diodes ne laissent passer le courant que du réseau vers le condensateur. Il faudrait un redresseur commandé réversible, ou dissiper l'énergie dans une résistance.
+
+</DsSolution>
+
+## Partie VI — Régler la vitesse (20 points)
+
+Le variateur impose le couple $C_m$ du moteur avec un petit retard, modélisé par un premier ordre de constante de temps $T_c = 0{,}10\ \text{s}$. On note $\Omega$ la vitesse du moteur, $J = 150\ \text{kg}\cdot\text{m}^2$ l'inertie équivalente et $C_r$ le couple résistant. Un frottement visqueux exerce aussi un couple $-\lambda\,\Omega$, avec $\lambda = 5{,}0\ \text{N}\cdot\text{m}\cdot\text{s}$. Un codeur mesure la vitesse, avec un gain égal à $1$.
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-schema-bloc.svg" alt="Schéma-bloc : consigne, comparateur, correcteur C de p, premier ordre de constante de temps Tc, soustraction du couple résistant, bloc 1 sur J p plus lambda, vitesse, retour unitaire" caption="Figure 5 — L'asservissement de vitesse." />
+
+42. **(2,5 pts)** Écrire l'équation du mouvement de l'arbre moteur. La passer dans le domaine de Laplace, avec des conditions initiales nulles, et justifier le dernier bloc. Montrer qu'il s'écrit $\dfrac{K_m}{1 + \tau\,p}$ avec $K_m = 0{,}20$ et $\tau = 30\ \text{s}$, en précisant l'unité de $K_m$.
+43. **(3 pts)** On essaie $C(p) = K_p$ avec $K_p = 500\ \text{N}\cdot\text{m}\cdot\text{s}$. Calculer l'erreur statique relative pour un échelon de consigne, sans couple résistant, puis la baisse de vitesse créée par $C_r = 1500\ \text{N}\cdot\text{m}$. L'exigence 1.7 est-elle respectée ? On donne $\dfrac{300}{101} \approx 3{,}0$.
+44. **(3,5 pts)** On choisit $C(p) = K_p\,\dfrac{1 + T_i\,p}{T_i\,p}$ et on néglige $T_c$. Calculer $\dfrac{\Omega(p)}{C_r(p)}$ pour $\Omega_c = 0$. Montrer qu'un couple résistant constant ne crée plus d'écart en régime permanent. Que vaut l'erreur statique pour un échelon de consigne ?
+45. **(2,5 pts)** On prend $K_p = 500\ \text{N}\cdot\text{m}\cdot\text{s}$ et $T_i = 3{,}0\ \text{s}$. Pendant le démarrage, la consigne augmente de $5{,}0\ \text{rad}\cdot\text{s}^{-1}$ par seconde. Calculer l'erreur de traînage.
+46. **(3 pts)** La figure 6 donne le diagramme de Bode de la boucle ouverte avec ce réglage. Relever la pulsation pour laquelle le gain est nul en décibels et la marge de phase. Que peut-on dire de la marge de gain ?
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-bode.svg" alt="Diagramme de Bode de la boucle ouverte entre 0,1 et 100 radians par seconde : le gain décroît de 40 à moins 50 décibels ; la phase monte de moins 145 à moins 110 degrés vers 2 radians par seconde, puis descend vers moins 175 degrés" caption="Figure 6 — Diagramme de Bode de la boucle ouverte, avec les réglages de la question 45." />
+
+47. **(2,5 pts)** Jusqu'à quelle valeur peut-on augmenter $K_p$ en gardant une marge de phase d'au moins $60^\circ$ ? On donne $10^{0{,}225} \approx 1{,}7$.
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-reponse.svg" alt="Vitesse du moteur, constante à 150 radians par seconde, qui baisse brusquement à partir de 2 secondes, puis remonte lentement vers 150" caption="Figure 7 — Vitesse du moteur quand le couple résistant augmente de 750 N·m à t = 2 s, avec les mêmes réglages." />
+
+48. **(3 pts)** À l'aide de la figure 7, relever l'écart maximal de vitesse. Conclure sur les trois points de l'exigence 1.7. Comment faudrait-il changer $K_p$ pour réduire cet écart ? Quelle limite rencontre-t-on ?
+
+<DsSolution title="Corrigé de la partie VI" points="20 pts">
+
+42. $J\,\dfrac{\mathrm{d}\Omega}{\mathrm{d}t} = C_m - C_r - \lambda\,\Omega$, donc $(J\,p + \lambda)\,\Omega(p) = C_m(p) - C_r(p)$. Le bloc $\dfrac{1}{J\,p + \lambda}$ reçoit $C_m - C_r$ et donne $\Omega$. On divise par $\lambda$ : $K_m = \dfrac{1}{\lambda} = 0{,}20\ \text{rad}\cdot\text{s}^{-1}$ par $\text{N}\cdot\text{m}$ et $\tau = \dfrac{J}{\lambda} = 30\ \text{s}$.
+
+43. Le gain statique de la boucle ouverte vaut $K_p\,K_m = 100$ : l'erreur statique relative vaut $\dfrac{1}{1 + 100} \approx 1\,\%$. Pour $\Omega_c = 0$, en régime permanent : $\Omega = K_m\,(-K_p\,\Omega - C_r)$, donc $\Omega = -\dfrac{K_m\,C_r}{1 + K_p\,K_m} = -\dfrac{300}{101} \approx -3{,}0\ \text{rad}\cdot\text{s}^{-1}$. L'exigence 1.7 demande une erreur statique nulle : elle n'est pas respectée. De plus, tout couple résistant laisse un écart permanent.
+
+44. $(J\,p + \lambda)\,\Omega = -K_p\,\dfrac{1 + T_ip}{T_ip}\,\Omega - C_r$, donc $\dfrac{\Omega(p)}{C_r(p)} = \dfrac{-T_i\,p}{T_i\,J\,p^2 + T_i\,(\lambda + K_p)\,p + K_p}$. Pour $C_r(p) = \dfrac{C_0}{p}$, le théorème de la valeur finale donne $\displaystyle\lim_{p \to 0} p \times \dfrac{-T_i\,C_0}{T_i\,J\,p^2 + T_i\,(\lambda + K_p)\,p + K_p} = 0$. Le correcteur ajoute un intégrateur : la boucle ouverte est de classe $1$, donc l'erreur statique pour un échelon de consigne est nulle aussi.
+
+45. Pour $p$ proche de $0$, la boucle ouverte équivaut à $\dfrac{K_p\,K_m}{T_i\,p} = \dfrac{100}{3{,}0\,p} \approx \dfrac{33}{p}$. L'erreur de traînage vaut $\dfrac{5{,}0}{33} \approx 0{,}15\ \text{rad}\cdot\text{s}^{-1}$, soit $6\ \text{mm}\cdot\text{s}^{-1}$ sur le câble.
+
+46. Le gain est nul pour $\omega \approx 3{,}2\ \text{rad}\cdot\text{s}^{-1}$. La phase y vaut environ $-113^\circ$ : $M_\varphi \approx 67^\circ$. La phase ne descend jamais jusqu'à $-180^\circ$ : la marge de gain est infinie pour ce modèle.
+
+47. On cherche la pulsation où la phase vaut $-120^\circ$, au-delà de $3{,}2\ \text{rad}\cdot\text{s}^{-1}$ : $\omega \approx 5\ \text{rad}\cdot\text{s}^{-1}$. Le gain y vaut environ $-4{,}5\ \text{dB}$. On peut donc augmenter le gain de $4{,}5\ \text{dB}$, soit multiplier $K_p$ par $10^{\frac{4{,}5}{20}} \approx 1{,}7$ : $K_p \approx 850\ \text{N}\cdot\text{m}\cdot\text{s}$.
+
+48. La vitesse descend à $148{,}6\ \text{rad}\cdot\text{s}^{-1}$ environ : l'écart maximal est de $1{,}4\ \text{rad}\cdot\text{s}^{-1}$, soit $0{,}9\,\%$. L'erreur statique est nulle, la marge de phase vaut $67^\circ$ et l'écart reste sous $1\,\%$ : l'exigence 1.7 est respectée. Pour réduire l'écart, on augmente $K_p$. La marge de phase diminue alors : on est limité à $850\ \text{N}\cdot\text{m}\cdot\text{s}$ environ.
+
+</DsSolution>
+
+## Partie VII — Portes, vent et réseau (20 points)
+
+Une cabine peut repartir ($A = 1$) si sa porte est fermée ($p = 1$), si les deux capteurs de la pince indiquent un serrage correct ($s_1 = 1$ et $s_2 = 1$), si l'arrêt d'urgence n'est pas enclenché ($u = 0$) et si le vent n'est pas trop fort ($v = 0$).
+
+49. **(2,5 pts)** Écrire l'équation de $A$. Exprimer $\overline{A}$ sans barre au-dessus d'un produit. Pourquoi a-t-on mis deux capteurs sur la pince ?
+50. **(3 pts)** Un voyant $D$ s'allume quand les deux capteurs ne sont pas d'accord. Écrire l'équation de $D$. On note $a \mid b = \overline{a\,b}$ l'opérateur NON-ET, et $x = s_1 \mid s_2$. Montrer que $D = (s_1 \mid x) \mid (s_2 \mid x)$. Combien de portes NON-ET suffisent ?
+
+La figure 8 décrit la commande de la porte. `MO` ouvre la porte, `MF` la ferme. Signaux : `z` (la cabine entre dans la zone lente), `fo` et `ff` (porte complètement ouverte, complètement fermée), `o` (obstacle détecté), `d` (vaut $1$ dans la fin de la zone lente, quand il faut fermer).
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-portes.svg" alt="Quatre états : Fermée, Ouverture avec MO égal 1, Ouverte, Fermeture avec MF égal 1. Transition 1 de Fermée à Ouverture, 2 d'Ouverture à Ouverte, 3 et 4 d'Ouverte à Fermeture avec d et after 4 secondes si d égale 1, 5 de Fermeture à Ouverture, 6 de Fermeture à Fermée" caption="Figure 8 — La commande de la porte. Les transitions 1, 2, 5 et 6 sont à compléter." />
+
+51. **(3 pts)** Donner les événements des transitions 1, 2, 5 et 6. Dans quel cas la transition 3 est-elle franchie ? Et la transition 4 ? Que se passerait-il sans la transition 4 ?
+52. **(3 pts)** La porte met $3\ \text{s}$ à s'ouvrir ou à se fermer complètement. La cabine entre dans la zone lente à $t = 0$ et la quitte à $t = 65\ \text{s}$. Le signal `d` passe à $1$ à $t = 50\ \text{s}$. Un obstacle est détecté à $t = 52\ \text{s}$ : la porte, fermée aux deux tiers, met $2\ \text{s}$ à se rouvrir. Reproduire et compléter la figure 9. La porte est-elle fermée à temps ?
+
+<SchemaPlaceholder src="/images/concours-blanc/sii-chrono.svg" alt="Chronogramme à compléter sur 68 secondes : d vaut 1 de 50 à 65 secondes, o vaut 1 de 52 à 53 secondes ; les lignes état, MO et MF sont vides" caption="Figure 9 — Chronogramme à compléter." />
+
+53. **(3 pts)** La liste `vent` contient une mesure par seconde, en $\text{km}\cdot\text{h}^{-1}$. On surveille la moyenne des $10$ dernières mesures. La ligne est d'abord dans l'état `"normal"`. Elle passe à `"ralenti"` si cette moyenne atteint $50$, et revient à `"normal"` si elle redescend sous $40$. Elle passe à `"arret"` si elle atteint $80$, et y reste : seul un opérateur peut la relancer. Écrire une fonction Python `surveille(vent)` qui renvoie la liste des états, à partir de la dixième mesure.
+54. **(2 pts)** L'anémomètre envoie une impulsion chaque fois que le vent a parcouru $0{,}50\ \text{m}$. On compte les impulsions pendant $1{,}0\ \text{s}$. Quelle est la résolution de la mesure, en $\text{km}\cdot\text{h}^{-1}$ ? Combien d'impulsions compte-t-on à $80\ \text{km}\cdot\text{h}^{-1}$ ? Comment améliorer la résolution, et avec quel inconvénient ?
+55. **(2 pts)** À la sortie de chaque station, un capteur mesure l'effort de serrage de la pince : de $0$ à $50\ \text{kN}$, il délivre de $0$ à $4{,}0\ \text{V}$. Un CAN de $12$ bits a une plage de $0$ à $5{,}0\ \text{V}$. Calculer son quantum, puis le nombre obtenu au seuil d'alarme, $36\ \text{kN}$.
+56. **(1,5 pt)** Les $50$ cabines, les $2$ stations et les $6$ pylônes ont chacun une adresse sur le même réseau. Combien de bits faut-il garder pour les machines, au minimum ? En déduire le masque.
+
+<DsSolution title="Corrigé de la partie VII" points="20 pts">
+
+49. $A = p\,s_1\,s_2\,\overline{u}\,\overline{v}$. D'après les théorèmes de De Morgan, $\overline{A} = \overline{p} + \overline{s_1} + \overline{s_2} + u + v$ : une seule condition non remplie suffit à bloquer le départ. Avec deux capteurs, une panne de l'un d'eux ne suffit pas à autoriser le départ d'une cabine mal accrochée.
+
+50. $D = s_1 \oplus s_2 = s_1\,\overline{s_2} + \overline{s_1}\,s_2$. Avec $x = \overline{s_1\,s_2} = \overline{s_1} + \overline{s_2}$ : $s_1\,x = s_1\,\overline{s_2}$ et $s_2\,x = \overline{s_1}\,s_2$. Donc $(s_1 \mid x) \mid (s_2 \mid x) = \overline{\overline{s_1\,x} \cdot \overline{s_2\,x}} = s_1\,x + s_2\,x = s_1\,\overline{s_2} + \overline{s_1}\,s_2 = D$. Il faut **quatre** portes : $x$, $s_1 \mid x$, $s_2 \mid x$ et la dernière.
+
+51. 1 : `z`. 2 : `fo`. 5 : `o`. 6 : `ff`. En temps normal, la porte est ouverte depuis longtemps quand `d` passe à $1$ : la transition 3 est franchie à cet instant. La transition 4 n'a pas été franchie avant, car `d` valait $0$ au bout de $4\ \text{s}$. Après un obstacle, la porte se rouvre alors que `d` vaut déjà $1$ : `d` ne change plus, et c'est la transition 4 qui referme la porte, $4\ \text{s}$ plus tard. Sans elle, la porte resterait ouverte et la cabine ne pourrait pas repartir.
+
+52. Ouverture de $0$ à $3\ \text{s}$, Ouverte de $3$ à $50\ \text{s}$, Fermeture de $50$ à $52\ \text{s}$, Ouverture de $52$ à $54\ \text{s}$, Ouverte de $54$ à $58\ \text{s}$, Fermeture de $58$ à $61\ \text{s}$, puis Fermée. La porte est fermée $4\ \text{s}$ avant la fin de la zone lente.
+
+    <SchemaPlaceholder src="/images/concours-blanc/sii-chrono-corrige.svg" alt="Chronogramme complété : MO vaut 1 de 0 à 3 et de 52 à 54 secondes, MF vaut 1 de 50 à 52 et de 58 à 61 secondes" caption="Le chronogramme complété." />
+
+53. On calcule la moyenne avec une boucle sur les dix dernières valeurs. On teste d'abord l'arrêt, qui est définitif.
+
+    ```python
+    def surveille(vent):
+        etat = "normal"
+        etats = []
+        for i in range(9, len(vent)):
+            total = 0
+            for k in range(i - 9, i + 1):
+                total = total + vent[k]
+            moyenne = total / 10
+            if etat != "arret":
+                if moyenne >= 80:
+                    etat = "arret"
+                elif moyenne >= 50:
+                    etat = "ralenti"
+                elif moyenne < 40:
+                    etat = "normal"
+            etats.append(etat)
+        return etats
+    ```
+
+    Entre $40$ et $50$, aucun test n'est vrai : l'état ne change pas. Ces deux seuils évitent que la ligne change sans cesse de vitesse.
+
+54. Une impulsion de plus correspond à $0{,}50\ \text{m}\cdot\text{s}^{-1}$, soit $1{,}8\ \text{km}\cdot\text{h}^{-1}$. À $80\ \text{km}\cdot\text{h}^{-1}$, soit $22{,}2\ \text{m}\cdot\text{s}^{-1}$ : $44$ ou $45$ impulsions, selon l'instant où l'on commence à compter. On peut compter pendant plus longtemps : en $5\ \text{s}$, la résolution est cinq fois meilleure, mais la mesure arrive plus tard et lisse les rafales.
+
+55. $q = \dfrac{5{,}0}{4096} \approx 1{,}22\ \text{mV}$. À $36\ \text{kN}$, le capteur délivre $\dfrac{36}{50} \times 4{,}0 = 2{,}88\ \text{V}$ : $N = \dfrac{2{,}88}{5{,}0} \times 4096 \approx 2359$.
+
+56. Il faut $58$ adresses. $2^5 - 2 = 30$ est trop petit, $2^6 - 2 = 62$ suffit : $6$ bits. Le masque est `255.255.255.192`.
+
+</DsSolution>
+
+## Partie VIII — Conclure (2 points)
+
+57. **(2 pts)** Pour chacune des exigences 1.1 à 1.7, dire si elle est respectée et donner la valeur qui le montre. Laquelle demande le plus de surveillance pendant la vie du téléphérique ?
+
+<DsSolution title="Corrigé de la partie VIII" points="2 pts">
+
+57. Toutes sont respectées.
+
+    | Exigence | Valeur trouvée |
+    | :---: | :--- |
+    | 1.1 | $240$ cabines de $10$ passagers par heure, avec $50$ cabines |
+    | 1.2 | $5\ \text{min}\ 10\ \text{s}$ |
+    | 1.3 | $1{,}2\ \text{m}\cdot\text{s}^{-2}$ sur une plaque sèche ; attention à la pluie |
+    | 1.4 | $s \approx 3{,}3$, puis $3{,}0$ si le ressort perd $10\,\%$ de sa force |
+    | 1.5 | $s \approx 8$ et $34\ \text{mm}$ pour $40\ \text{mm}$ autorisés |
+    | 1.6 | $11{,}5^\circ$ pour $12^\circ$ autorisés |
+    | 1.7 | erreur nulle, $67^\circ$ et $0{,}9\,\%$ |
+
+    L'exigence 1.4 est la plus sensible. Avec un ressort plus faible de $10\,\%$, elle est tout juste respectée ; au-delà, ou si le câble devient plus glissant, elle ne l'est plus. C'est le rôle du capteur de serrage de la question 55. On accepte aussi l'exigence 1.6, respectée de peu, si la réponse est justifiée.
+
+</DsSolution>
