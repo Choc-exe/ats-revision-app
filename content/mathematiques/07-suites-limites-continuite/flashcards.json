@@ -169,5 +169,26 @@
     "category": "Théorème",
     "front": "Image d'un intervalle par une fonction continue",
     "back": "C'est un intervalle. L'image d'un segment est un segment $[m, M]$. Si $f$ est aussi strictement monotone, elle est bijective sur son image."
+  },
+  {
+    "id": "fc-math-07-27",
+    "category": "Méthode",
+    "front": "Suite $u_{n+1} = f(u_n)$ : quelles sont les quatre étapes de l'étude ?",
+    "back": "1. Un intervalle fermé stable qui contient $u_0$. 2. La monotonie. 3. La convergence, par le théorème de la limite monotone. 4. La limite, solution de $f(\\ell) = \\ell$ car $f$ est continue.",
+    "tip": "À la fin, on élimine les points fixes qui ne sont pas dans l'intervalle ou que la monotonie interdit."
+  },
+  {
+    "id": "fc-math-07-28",
+    "category": "Méthode",
+    "front": "Comment majorer l'erreur $|u_n - \\ell|$ d'une suite récurrente ?",
+    "back": "On cherche $k \\in [0, 1[$ tel que $|u_{n+1} - \\ell| \\le k\\,|u_n - \\ell|$. Par récurrence, $|u_n - \\ell| \\le k^n\\,|u_0 - \\ell|$.",
+    "tip": "On trouve $k$ en factorisant, ou avec l'inégalité des accroissements finis."
+  },
+  {
+    "id": "fc-math-07-29",
+    "category": "Méthode",
+    "front": "$x_n$ est la solution de $g(x) = n$, avec $g$ continue et strictement croissante. Comment montrer que $(x_n)$ est croissante ?",
+    "back": "On compare les images : $g(x_n) = n < n + 1 = g(x_{n+1})$. Comme $g$ est strictement croissante, $x_n < x_{n+1}$.",
+    "tip": "Pour un équivalent, on repart de l'équation et on cherche le terme dominant."
   }
 ]

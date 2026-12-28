@@ -4,10 +4,15 @@
 $$\text{Croissante + Majorée} \implies \text{Converge} \quad ; \quad \text{Décroissante + Minorée} \implies \text{Converge}$$
 
 $$\text{Adjacentes : } (u_n)\nearrow,\; (v_n)\searrow,\; \lim(v_n - u_n) = 0 \implies \lim u_n = \lim v_n = \ell$$
+
+* **Suite $u_{n+1} = f(u_n)$ :** intervalle stable, puis monotonie (signe de $f(x) - x$), puis limite monotone, puis $f(\ell) = \ell$ si $f$ est continue.
+* **Vitesse :** si $|u_{n+1} - \ell| \le k\,|u_n - \ell|$ avec $0 \le k < 1$, alors $|u_n - \ell| \le k^n\,|u_0 - \ell|$.
 </CriticalFormula>
 
 <CriticalFormula title="2. Équivalents usuels lorsque $u_n \to 0$ et Croissances comparées">
 $$\text{Pour } u_n \to 0 : \quad \sin(u_n) \sim u_n \quad ; \quad \ln(1+u_n) \sim u_n \quad ; \quad \mathrm{e}^{u_n} - 1 \sim u_n \quad ; \quad 1 - \cos(u_n) \sim \frac{u_n^2}{2}$$
+
+$$\tan(u_n) \sim u_n \quad ; \quad (1 + u_n)^\alpha - 1 \sim \alpha\,u_n \quad (\alpha \neq 0)$$
 
 $$\text{Hiérarchie en } +\infty : \quad (\ln n)^\beta \ll n^\alpha \ll q^n \ll n! \quad (\alpha, \beta > 0,\; q > 1)$$
 </CriticalFormula>
@@ -17,3 +22,5 @@ $$\text{Hiérarchie en } +\infty : \quad (\ln n)^\beta \ll n^\alpha \ll q^n \ll 
 | **Valeurs Intermédiaires (TVI)** | $f$ continue sur $[a, b]$ et $k$ compris entre $f(a)$ et $f(b)$ | Au moins une solution à $f(x) = k$ dans $[a, b]$ |
 | **Bijection monotone** | $f$ continue **et strictement monotone** sur $I$ | Unique solution à $f(x) = k \in f(I)$ |
 | **Bornes atteintes** | $f$ continue sur un **segment fermé borné** $[a, b]$ | $f$ est bornée et atteint son minimum et son maximum |
+
+**Dichotomie :** après $n$ étapes, la largeur est $\dfrac{b - a}{2^n}$. Dix étapes la divisent par environ $1000$.

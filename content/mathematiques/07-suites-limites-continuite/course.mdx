@@ -8,18 +8,68 @@ $$\forall \varepsilon > 0, \quad \exists N \in \mathbb{N}, \quad \forall n \ge N
 
 Toute suite convergente est **bornée** (la réciproque est fausse, par exemple $u_n = (-1)^n$).
 
+$(u_n)$ **tend vers $+\infty$** si, pour tout réel $A$, on a $u_n \ge A$ à partir d'un certain rang. Une suite qui n'a pas de limite finie **diverge** : elle tend vers $+\infty$ ou $-\infty$, ou bien elle n'a aucune limite, comme $(-1)^n$.
+
 <CriticalFormula title="À connaître absolument — Théorèmes fondamentaux de convergence des suites">
 * **Théorème d'encadrement (des gendarmes) :** Si $v_n \le u_n \le w_n$ à partir d'un certain rang et si $\lim_{n\to+\infty} v_n = \lim_{n\to+\infty} w_n = \ell \in \mathbb{R}$, alors $(u_n)$ converge et $\lim_{n\to+\infty} u_n = \ell$.
+* **Comparaison à l'infini :** Si $u_n \ge v_n$ à partir d'un certain rang et si $v_n \to +\infty$, alors $u_n \to +\infty$.
+* **Passage à la limite :** Si $u_n \le v_n$ à partir d'un certain rang et si les deux suites convergent, alors $\lim u_n \le \lim v_n$.
 * **Théorème de la limite monotone :** Toute suite réelle **croissante et majorée** converge vers $\sup_{n\in\mathbb{N}} u_n$. Toute suite réelle **décroissante et minorée** converge vers $\inf_{n\in\mathbb{N}} u_n$.
 * **Suites adjacentes :** Deux suites $(u_n)$ et $(v_n)$ sont adjacentes si $(u_n)$ est croissante, $(v_n)$ est décroissante et $\lim_{n\to+\infty} (v_n - u_n) = 0$. Elles convergent alors vers une **même limite** $\ell \in \mathbb{R}$ et vérifient $\forall n \in \mathbb{N},\; u_n \le \ell \le v_n$.
 </CriticalFormula>
 
-### Suites classiques et récurrentes $u_{n+1} = f(u_n)$
-* **Suites arithmétiques et géométriques :** $u_n = u_0 + n\,r$ et $u_n = u_0\,q^n$. Une suite $u_{n+1} = a\,u_n + b$ se ramène à une suite géométrique : la méthode est guidée dans l'exercice 1.
+<WarningBox title="Piège classique — Ce que ces théorèmes ne disent pas">
+* À la limite, une inégalité stricte devient **large** : $\frac{1}{n} > 0$ pour tout $n \ge 1$, mais la limite vaut $0$.
+* Une suite croissante et majorée par $3$ converge vers un réel **inférieur ou égal** à $3$, pas forcément vers $3$.
+</WarningBox>
 
-* **Suite récurrente $u_{n+1} = f(u_n)$ :** Si $f$ est continue sur un intervalle fermé stable $I$ ($f(I) \subset I$) et si $(u_n)$ converge vers $\ell \in I$, alors $\ell$ est nécessairement un **point fixe** de $f$, solution de l'équation $f(\ell) = \ell$. Si $f$ est croissante sur $I$, la suite $(u_n)$ est monotone (son sens de variation est donné par le signe de $u_1 - u_0$).
+### Suites classiques
+* **Arithmétique :** $u_n = u_0 + n\,r$. **Géométrique :** $u_n = u_0\,q^n$.
+* **Limite de $q^n$ :** $0$ si $|q| < 1$, $1$ si $q = 1$, $+\infty$ si $q > 1$. Il n'y a aucune limite si $q \le -1$.
+* **Récurrence à deux rangs :** si chaque terme dépend des deux précédents, on vérifie la propriété aux rangs $0$ et $1$. On montre ensuite que, si elle est vraie aux rangs $n$ et $n + 1$, elle est vraie au rang $n + 2$.
+* **Rangs pairs et impairs :** si $(u_{2n})$ et $(u_{2n+1})$ ont la même limite $\ell$, alors $u_n \to \ell$. Si leurs limites sont différentes, $(u_n)$ diverge.
+
+**Suite $u_{n+1} = a\,u_n + b$, avec $a \neq 1$.** Au concours, le sujet guide la méthode. Il faut savoir faire les trois étapes :
+1. On cherche le réel $\alpha$ tel que $\alpha = a\,\alpha + b$.
+2. On soustrait les deux égalités : $u_{n+1} - \alpha = a\,(u_n - \alpha)$. La suite $(u_n - \alpha)$ est donc géométrique de raison $a$.
+3. On conclut : $u_n = \alpha + a^n\,(u_0 - \alpha)$. Si $|a| < 1$, la suite converge vers $\alpha$.
+
+**Exemple.** $u_0 = 1$ et $u_{n+1} = 3u_n - 4$. L'équation $\alpha = 3\alpha - 4$ donne $\alpha = 2$, donc $u_n = 2 + 3^n\,(1 - 2) = 2 - 3^n$ : la suite tend vers $-\infty$.
+
+### Suite récurrente $u_{n+1} = f(u_n)$
+
+<CriticalFormula title="Méthode — Les quatre étapes">
+1. **Intervalle stable.** On choisit un intervalle fermé $I$ qui contient $u_0$ et tel que $f(I) \subset I$. Par récurrence, tous les termes sont dans $I$.
+2. **Monotonie.** On étudie le signe de $f(x) - x$ sur $I$ : c'est celui de $u_{n+1} - u_n$. Si $f$ est croissante sur $I$, on peut aussi comparer $u_0$ et $u_1$, puis faire une récurrence : $u_n \le u_{n+1}$ entraîne $f(u_n) \le f(u_{n+1})$, c'est-à-dire $u_{n+1} \le u_{n+2}$. Si $u_0 \ge u_1$, toutes les inégalités sont inversées.
+3. **Convergence.** Croissante et majorée, ou décroissante et minorée : la suite converge (théorème de la limite monotone).
+4. **Limite.** $f$ est **continue** sur $I$, donc la limite vérifie $f(\ell) = \ell$ : c'est un **point fixe** de $f$. On garde la solution qui est dans $I$ et que la monotonie permet.
+</CriticalFormula>
+
+**Exemple.** $u_0 = 0$ et $u_{n+1} = f(u_n)$, avec $f(x) = \dfrac{x^2 + 2}{3}$. On prend $I = [0, 1]$.
+1. $f$ est croissante sur $I$, $f(0) = \frac{2}{3}$ et $f(1) = 1$, donc $f(I) = \left[\frac{2}{3}, 1\right] \subset I$ : tous les termes sont dans $[0, 1]$.
+2. $f(x) - x = \dfrac{(x - 1)(x - 2)}{3} \ge 0$ sur $I$ : la suite est croissante.
+3. Elle est majorée par $1$, donc elle converge.
+4. $f$ est continue. Ses points fixes sont $1$ et $2$. La limite est dans $[0, 1]$, donc c'est $1$.
 
 <SchemaPlaceholder src="/images/mathematiques/suite-recurrente-escalier.svg" alt="Construction en escalier des termes de la suite u(n+1) = racine de 1 + u(n)" caption="Figure 7.1 — Termes d'une suite récurrente : on va de la courbe à la droite y = x, en escalier. La limite est le point fixe." />
+
+**Construire les termes.** Place $u_0$ sur l'axe des abscisses. Monte jusqu'à la courbe : la hauteur est $u_1$. Va horizontalement jusqu'à la droite $y = x$, puis descends sur l'axe : tu lis $u_1$. Recommence avec $u_1$.
+
+**Si $f$ est décroissante sur $I$**, la suite n'est en général pas monotone : ses termes passent d'un côté à l'autre du point fixe, en spirale. On étudie alors à part les rangs pairs et les rangs impairs.
+
+### Mesurer la vitesse de convergence
+On cherche un réel $k \in [0, 1[$ tel que $|u_{n+1} - \ell| \le k\,|u_n - \ell|$ pour tout $n$. Par récurrence, $|u_n - \ell| \le k^n\,|u_0 - \ell|$. Cela prouve la convergence et donne un rang suffisant pour une précision voulue. Pour trouver $k$, on factorise $f(u_n) - \ell$ par $u_n - \ell$, ou on utilise l'inégalité des accroissements finis (chapitre 8).
+
+**Suite de l'exemple.** $1 - u_{n+1} = \dfrac{1 - u_n^2}{3} = \dfrac{1 + u_n}{3}\,(1 - u_n) \le \dfrac{2}{3}\,(1 - u_n)$, car $u_n \le 1$. Donc $0 \le 1 - u_n \le \left(\frac{2}{3}\right)^n$. Pour une erreur d'au plus $10^{-2}$, il suffit que $n \ge \dfrac{\ln 100}{\ln 1{,}5} \approx 11{,}4$, donc que $n \ge 12$. Ce rang est **suffisant**, mais ce n'est pas forcément le plus petit.
+
+### Suite définie par une équation
+Parfois, $x_n$ est la solution d'une équation qui dépend de $n$. On ne sait pas la calculer, mais on peut étudier la suite.
+
+**Exemple.** Pour $n \ge 1$, $x_n$ est la solution réelle de $x^3 + x = n$. On pose $g(x) = x^3 + x$.
+1. **Existence et unicité.** $g$ est continue et strictement croissante sur $\mathbb{R}$, avec $g(\mathbb{R}) = \mathbb{R}$. Le théorème de la bijection (partie 3) donne une seule solution.
+2. **Monotonie.** $g(x_n) = n < n + 1 = g(x_{n+1})$ et $g$ est strictement croissante, donc $x_n < x_{n+1}$.
+3. **Encadrement.** $g(0) = 0 < n$, donc $x_n > 0$. Alors $x_n^3 = n - x_n \le n$, donc $0 < x_n \le n^{\frac{1}{3}}$ et $\frac{x_n}{n} \to 0$.
+4. **Équivalent.** On repart de l'équation : $x_n^3 = n\left(1 - \frac{x_n}{n}\right) \sim n$, donc $x_n \sim n^{\frac{1}{3}}$ et $x_n \to +\infty$.
 
 ---
 
@@ -28,6 +78,16 @@ Toute suite convergente est **bornée** (la réciproque est fausse, par exemple 
 Soient $(u_n)$ et $(v_n)$ deux suites ne s'annulant pas à partir d'un certain rang :
 * **Négligeabilité ($u_n = o(v_n)$) :** $\lim_{n\to+\infty} \frac{u_n}{v_n} = 0$.
 * **Équivalence ($u_n \underset{+\infty}{\sim} v_n$) :** $\lim_{n\to+\infty} \frac{u_n}{v_n} = 1 \iff u_n - v_n = o(v_n)$. Deux suites équivalentes ont le **même signe** à partir d'un certain rang et la **même nature** (même limite).
+
+Ces définitions sont les mêmes pour deux fonctions, en un point ou à l'infini. Un polynôme est équivalent à son terme de plus haut degré en $\pm\infty$, et à son terme non nul de plus bas degré en $0$.
+
+<CriticalFormula title="À connaître absolument — Équivalents usuels">
+Quand $u_n \to 0$ (ou quand $u(x) \to 0$ pour une fonction) :
+
+$$\sin u_n \sim u_n \quad ; \quad \tan u_n \sim u_n \quad ; \quad \ln(1 + u_n) \sim u_n \quad ; \quad \mathrm{e}^{u_n} - 1 \sim u_n$$
+
+$$1 - \cos u_n \sim \frac{u_n^2}{2} \quad ; \quad (1 + u_n)^\alpha - 1 \sim \alpha\,u_n \quad (\alpha \neq 0)$$
+</CriticalFormula>
 
 <WarningBox title="Piège classique — Opérations interdites sur les équivalents">
 On peut multiplier, diviser ou élever à une puissance constante des équivalents, mais **on ne doit jamais additionner ou soustraire des équivalents** sans vérifier qu'il n'y a pas simplification des termes dominants, ni **composer un équivalent par l'exponentielle** ($u_n \sim v_n \not\Rightarrow \mathrm{e}^{u_n} \sim \mathrm{e}^{v_n}$ : il faut que $\lim (u_n - v_n) = 0$).
@@ -39,14 +99,54 @@ Pour tous réels $\alpha > 0$, $\beta > 0$ et $q > 1$ :
 $$\lim_{n\to+\infty} \frac{(\ln n)^\beta}{n^\alpha} = 0 \quad ; \quad \lim_{n\to+\infty} \frac{n^\alpha}{q^n} = 0 \quad ; \quad \lim_{n\to+\infty} \frac{q^n}{n!} = 0$$
 </CriticalFormula>
 
+Les deux premières limites restent vraies pour une fonction, quand $x \to +\infty$. En $0^+$, on a $x^\alpha\,|\ln x|^\beta \to 0$.
+
+### Méthode : lever une forme indéterminée
+Les formes indéterminées sont $\infty - \infty$, $0 \times \infty$, $\frac{0}{0}$, $\frac{\infty}{\infty}$, $1^\infty$, $0^0$ et $\infty^0$.
+
+| Situation | Outil | Exemple |
+| :--- | :--- | :--- |
+| Quotient à l'infini | mettre en facteur le terme dominant, en haut et en bas | $\frac{3n^2 + n}{2n^2 - 5} = \frac{3 + \frac{1}{n}}{2 - \frac{5}{n^2}} \to \frac{3}{2}$ |
+| Différence de racines | quantité conjuguée | $\sqrt{n + 1} - \sqrt{n} = \frac{1}{\sqrt{n + 1} + \sqrt{n}} \to 0$ |
+| Quotient en $0$ | équivalents usuels | $\frac{\sin(3x)}{\mathrm{e}^{2x} - 1} \sim \frac{3x}{2x}$, donc la limite est $\frac{3}{2}$ |
+| Exposant variable | $u^v = \mathrm{e}^{v\ln u}$ | $\left(1 + \frac{2}{n}\right)^n = \mathrm{e}^{n\ln\left(1 + \frac{2}{n}\right)} \to \mathrm{e}^2$ |
+| Limite en $a \neq 0$ | poser $x = a + h$, avec $h \to 0$ | en $1$ : $\frac{\ln x}{x - 1} = \frac{\ln(1 + h)}{h} \to 1$ |
+
+Quand les termes dominants s'annulent dans une somme, les équivalents ne suffisent plus : on utilise un développement limité (chapitre 8).
+
 ---
 
 ## 3. Continuité des fonctions d'une variable réelle sur un intervalle
 
-Une fonction $f : I \to \mathbb{R}$ est continue en $x_0 \in I$ si $\lim_{x\to x_0} f(x) = f(x_0)$. Si $\lim_{x\to x_0, x\neq x_0} f(x) = \ell \in \mathbb{R}$ pour une fonction non définie en $x_0$, on peut **prolonger $f$ par continuité** en posant $\tilde{f}(x_0) = \ell$.
+Une fonction $f : I \to \mathbb{R}$ est continue en $x_0 \in I$ si $\lim_{x\to x_0} f(x) = f(x_0)$. Si $\lim_{x\to x_0, x\neq x_0} f(x) = \ell \in \mathbb{R}$ pour une fonction non définie en $x_0$, on peut **prolonger $f$ par continuité** en posant $\tilde{f}(x_0) = \ell$. Exemple : $\frac{\sin x}{x} \to 1$ quand $x \to 0$, donc on prolonge en posant $\tilde{f}(0) = 1$.
+
+**À gauche et à droite.** Pour une fonction définie par morceaux, on calcule la limite à gauche et la limite à droite de $x_0$. $f$ est continue en $x_0$ si les deux limites sont égales à $f(x_0)$. Exemple : la **partie entière** $\lfloor x \rfloor$ est l'entier tel que $\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$. En un entier $n$, sa limite à gauche est $n - 1$ et sa limite à droite est $n$ : elle n'est pas continue en $n$. Elle est continue partout ailleurs.
+
+**Avec une suite.** Si $u_n \to a$ et si $f(x) \to \ell$ quand $x \to a$, alors $f(u_n) \to \ell$. Donc, si deux suites qui tendent vers $a$ donnent deux limites différentes, $f$ n'a pas de limite en $a$. Exemple : $\sin\frac{1}{x}$ n'a pas de limite en $0$, car $x_n = \frac{1}{n\pi}$ donne $0$, alors que $y_n = \frac{1}{\frac{\pi}{2} + 2n\pi}$ donne $1$.
 
 <CriticalFormula title="À connaître absolument — Théorème des Valeurs Intermédiaires (TVI), Bijection et Bornes">
 * **Théorème des Valeurs Intermédiaires (TVI) :** L'image d'un intervalle $I$ par une fonction continue est un intervalle. En particulier, si $f$ est continue sur $[a, b]$ et $f(a)\cdot f(b) \le 0$, l'équation $f(x) = 0$ admet **au moins une solution** dans $[a, b]$.
 * **Théorème de la bijection monotone :** Si $f$ est **continue et strictement monotone** sur un intervalle $I$, elle réalise une bijection de $I$ sur l'intervalle image $J = f(I)$. Sa bijection réciproque $f^{-1} : J \to I$ est continue et strictement monotone de même sens que $f$.
 * **Théorème des bornes atteintes (Weierstrass) :** Toute fonction continue sur un **segment fermé borné $[a, b]$** est bornée et **atteint ses bornes** : il existe $x_{\min}, x_{\max} \in [a, b]$ tels que $\forall x \in [a, b],\; f(x_{\min}) \le f(x) \le f(x_{\max})$.
 </CriticalFormula>
+
+<SchemaPlaceholder src="/images/mathematiques/tvi-bijection.svg" alt="Deux courbes sur un intervalle de a à b. À gauche, une fonction continue non monotone coupe trois fois la droite y = k. À droite, une fonction continue strictement croissante la coupe une seule fois." caption="Figure 7.2 — À gauche, le TVI : au moins une solution. À droite, le théorème de la bijection : une seule." />
+
+### Méthode : montrer qu'une équation a une seule solution
+Pour l'équation $f(x) = k$ sur un intervalle $I$, on vérifie trois points :
+1. $f$ est **continue** sur $I$ ;
+2. $f$ est **strictement monotone** sur $I$ (signe de $f'$) ;
+3. $k$ est dans l'intervalle $f(I)$ : on calcule les valeurs ou les limites aux bornes.
+
+On conclut avec le théorème de la bijection. Le TVI seul prouve l'existence, pas l'unicité.
+
+**Exemple.** On étudie $x + \ln x = 0$ sur $]0, +\infty[$. La fonction $f(x) = x + \ln x$ est continue, $f'(x) = 1 + \frac{1}{x} > 0$, et $f$ va de $-\infty$ à $+\infty$ : il y a une seule solution. De plus, $f\left(\frac{1}{2}\right) = \frac{1}{2} - \ln 2 < 0$ et $f(1) = 1 > 0$ : elle est dans $\left]\frac{1}{2}, 1\right[$.
+
+**Égalité de deux fonctions.** Pour montrer que $f(x) = g(x)$ a une solution, on applique le TVI à la différence $f - g$. Exemple : une fonction continue $f : [a, b] \to [a, b]$ a toujours un point fixe. En effet, $h(x) = f(x) - x$ est continue, $h(a) \ge 0$ et $h(b) \le 0$.
+
+### Dichotomie
+$f$ est continue sur $[a, b]$ et change de signe entre $a$ et $b$. On calcule le signe de $f$ au milieu $m$ et on garde la moitié où $f$ change de signe. On recommence.
+* Après $n$ étapes, la largeur est $\dfrac{b - a}{2^n}$. Les bornes forment deux suites **adjacentes**, qui tendent vers une solution.
+* Pour une largeur d'au plus $\varepsilon$, il faut $2^n \ge \dfrac{b - a}{\varepsilon}$, donc $n \ge \dfrac{1}{\ln 2}\,\ln\left(\dfrac{b - a}{\varepsilon}\right)$. Repère : $2^{10} = 1024$, donc dix étapes divisent la largeur par environ mille.
+
+Le programme Python est dans le chapitre 2 d'informatique.
