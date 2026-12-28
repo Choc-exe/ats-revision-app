@@ -1,114 +1,241 @@
 ---
-title: "DS n°5 — Transferts thermiques : Conduction, Convection, ARQS et Bilan radiatif"
-subject: "physique-chimie"
-chapter: "05-transferts-thermiques"
-duration: "1h30"
-points: 20
+title: "DS n°5 — Rénover une vieille maison"
+duration: "3h"
+points: 80
+program: "conduction, résistances thermiques, convection, régime quasi stationnaire, rayonnement. Révisions : premier principe en système ouvert, pompe à chaleur, changement d'état, dichotomie en Python."
 ---
 
-# DS n°5 — Transferts Thermiques (Type Concours ATS)
+Une famille achète une maison mal isolée et prépare des travaux. On compare la maison **avant** et **après**. Dans tout le devoir, sauf indication contraire, l'intérieur est à $T_i = 19\ ^\circ\text{C}$ et l'extérieur à $T_e = -1\ ^\circ\text{C}$. On néglige la chaleur apportée par les habitants, les appareils et le Soleil, sauf à la dernière question. Les parties sont indépendantes : quand un résultat sert plus loin, l'énoncé le donne.
 
-<div className="ds-data-box">
+<SchemaPlaceholder src="/images/physique-chimie/ds/05-maison.svg" alt="Maison en coupe : la chaleur s'échappe par le toit de 100 mètres carrés, les murs de 80 mètres carrés et les fenêtres de 20 mètres carrés ; la ventilation fait entrer de l'air froid et sortir de l'air chaud" caption="Figure 1 — La maison. On néglige les échanges avec le sol." />
 
-**Données :**
-- Paroi plane de surface $S = 10{,}0\,\text{m}^2$ séparant un local à $T_{\text{int}} = 20{,}0\,^\circ\text{C}$ de l'extérieur à $T_{\text{ext}} = -6{,}0\,^\circ\text{C}$.
-- Couche 1 (béton) : épaisseur $e_1 = 20{,}0\,\text{cm}$, conductivité $\lambda_1 = 2{,}00\,\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$.
-- Couche 2 (laine minérale) : épaisseur $e_2 = 12{,}0\,\text{cm}$, conductivité $\lambda_2 = 0{,}040\,\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$.
-- Coefficients conducto-convectifs : $h_{\text{int}} = 10{,}0\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ ; $h_{\text{ext}} = 20{,}0\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$.
-- Constante de Stefan-Boltzmann : $\sigma = 5{,}67 \times 10^{-8}\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$.
-- Valeurs numériques : $e^{-1} \approx 0{,}37$ ; $255^4 \approx 4{,}2 \times 10^9$.
+**Données** :
 
-</div>
+* conductivités, en $\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$ : béton $1{,}6$ ; isolant $0{,}040$ ; verre $1{,}0$ ; air immobile $0{,}025$ ;
+* échanges entre une paroi et l'air : $h_i = 8{,}0\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ à l'intérieur, $h_e = 25\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ à l'extérieur ;
+* air : $\rho = 1{,}2\ \text{kg}\cdot\text{m}^{-3}$, $c_p = 1{,}0\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$ ; eau liquide : $c = 4{,}2\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$ ;
+* loi de Wien : $\lambda_{\max}T = 2{,}9 \times 10^{-3}\ \text{m}\cdot\text{K}$ ; loi de Stefan : un corps noir émet $\sigma T^4$ par unité de surface, avec $\sigma = 5{,}67 \times 10^{-8}\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$.
 
----
+## Partie I — Les murs (19 points)
 
-## Partie I — Conduction stationnaire unidimensionnelle (démonstration à savoir refaire) (6 points)
+Les murs sont en béton, d'épaisseur $20\ \text{cm}$. Le transfert thermique est stationnaire et se fait suivant l'axe $(Ox)$, perpendiculaire au mur. On raisonne sur un mètre carré : on note $\varphi$ le flux qui le traverse et $r$ sa résistance thermique, en $\text{K}\cdot\text{W}^{-1}$.
 
-On considère d'abord un mur homogène plan d'épaisseur $e$, de section $S$ et de conductivité $\lambda$ constante, sans source interne de chaleur, en régime stationnaire 1D selon l'axe $(Ox)$. Les faces en $x = 0$ et $x = e$ sont maintenues respectivement aux températures uniformes $T_1$ et $T_2$ ($T_1 > T_2$).
+1. **(1,5 pt)** Énoncer la loi de Fourier. Que signifie le signe moins ? Retrouver l'unité de la conductivité $\lambda$.
+2. **(3 pts)** *Question de cours.* Avec un bilan d'énergie sur une tranche de mur comprise entre $x$ et $x + \mathrm{d}x$, montrer que le flux est le même partout dans le mur. En déduire que la température est une fonction affine de $x$.
+3. **(1 pt)** En déduire la résistance thermique d'une épaisseur $e$ de matériau, pour une surface $S$.
+4. **(2,5 pts)** Dessiner le schéma électrique équivalent d'un mètre carré du vieux mur, échanges avec l'air compris. Montrer que $r = 0{,}29\ \text{K}\cdot\text{W}^{-1}$. Calculer la puissance perdue par les $80\ \text{m}^2$ de murs.
+5. **(2,5 pts)** L'air de la pièce contient de la vapeur d'eau, à la pression partielle de $1{,}32\ \text{kPa}$. Calculer la température de la surface intérieure du mur. De l'eau peut-elle s'y condenser ?
 
-1. **(1,5 pt)** Énoncer la loi de Fourier pour le vecteur densité de flux thermique $\vec{j}_{\text{th}}$ et préciser la signification physique du signe moins.
-2. **(2,5 pts)** En effectuant un bilan d'énergie sur une tranche élémentaire comprise entre $x$ et $x + \mathrm{d}x$, démontrer que le flux thermique $\Phi$ est conservatif le long du mur et établir le profil de température $T(x)$.
-3. **(2 pts)** En déduire l'expression de la résistance thermique de conduction $R_{\text{th}} = \frac{T_1 - T_2}{\Phi}$ en fonction de $e$, $\lambda$ et $S$, et l'analogie avec la loi d'Ohm électrique.
+   | Température ($^\circ\text{C}$) | 8 | 10 | 12 | 14 | 16 | 18 |
+   | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+   | Pression de vapeur saturante (kPa) | $1{,}07$ | $1{,}23$ | $1{,}40$ | $1{,}60$ | $1{,}82$ | $2{,}06$ |
 
-<DsSolution title="Corrigé — Partie I : Résistance thermique de conduction" points="6 pts">
+6. **(2 pts)** On colle $16\ \text{cm}$ d'isolant sur le mur. Montrer que la résistance d'un mètre carré passe à $4{,}29\ \text{K}\cdot\text{W}^{-1}$. Par combien la puissance perdue est-elle divisée ? Reste-t-il un risque de condensation sur la surface intérieure ?
+7. **(2 pts)** Une caméra thermique filme la façade depuis la rue. Vers quelle longueur d'onde le mur émet-il le plus ? Quelles températures de surface la caméra montre-t-elle avant et après l'isolation ?
 
-1. **Loi de Fourier** (1,5 pt) :
-   - $\vec{j}_{\text{th}} = -\lambda\,\overrightarrow{\text{grad}}\,T$, qui devient en 1D selon $(Ox)$ : $j_{\text{th}}(x) = -\lambda \frac{\mathrm{d}T}{\mathrm{d}x}$.
-   - Le signe moins traduit le second principe : l'énergie thermique s'écoule spontanément des zones chaudes vers les zones froides (dans le sens des températures décroissantes).
+On hésite entre deux façons de poser l'isolant.
 
-2. **Conservation de $\Phi$ et profil $T(x)$** (2,5 pts) :
-   - Sur la tranche $[x, x + \mathrm{d}x]$ de volume $S\,\mathrm{d}x$, en régime stationnaire ($\frac{\partial U}{\partial t} = 0$) et sans source interne :
-     $$\Phi(x) - \Phi(x + \mathrm{d}x) = 0 \implies \frac{\mathrm{d}\Phi}{\mathrm{d}x} = 0 \implies \Phi = \text{cte}$$
-   - Or $\Phi = S j_{\text{th}}(x) = -\lambda S \frac{\mathrm{d}T}{\mathrm{d}x} = \text{cte} \implies \frac{\mathrm{d}^2 T}{\mathrm{d}x^2} = 0$.
-   - Le profil est affine : $T(x) = a x + b$. Avec $T(0) = T_1$ et $T(e) = T_2$ :
-     $$T(x) = T_1 - \frac{T_1 - T_2}{e}\,x$$
+<SchemaPlaceholder src="/images/physique-chimie/ds/05-isolations.svg" alt="Deux coupes de mur. À gauche, isolation par l'intérieur : de l'intérieur vers l'extérieur, 16 cm d'isolant puis 20 cm de béton. À droite, isolation par l'extérieur : 20 cm de béton puis 16 cm d'isolant" caption="Figure 2 — Isolation par l'intérieur ou par l'extérieur." />
 
-3. **Résistance thermique de conduction** (2 pts) :
-   - On injecte dans $\Phi = -\lambda S \frac{\mathrm{d}T}{\mathrm{d}x} = \frac{\lambda S}{e}(T_1 - T_2)$, d'où :
-     $$R_{\text{th}} = \frac{T_1 - T_2}{\Phi} = \frac{e}{\lambda S}$$
-   - Par analogie électrique : $T$ joue le rôle du potentiel $V$, $\Phi$ celui de l'intensité $I$, et $R_{\text{th}}$ celui de la résistance $R$.
+8. **(2,5 pts)** Calculer la température au milieu du béton dans les deux cas.
+9. **(2 pts)** Tracer l'allure de la température en fonction de $x$ dans les deux cas. Citer deux avantages de l'isolation par l'extérieur.
+
+<DsSolution title="Corrigé de la partie I" points="19 pts">
+
+1. $\vec{j}_{\text{th}} = -\lambda\,\overrightarrow{\text{grad}}\,T$, soit $\Phi = -\lambda S\,\frac{\mathrm{d}T}{\mathrm{d}x}$. Le signe moins : l'énergie va du chaud vers le froid, dans le sens où la température diminue. $\lambda$ est une densité de flux ($\text{W}\cdot\text{m}^{-2}$) divisée par un gradient ($\text{K}\cdot\text{m}^{-1}$) : $\text{W}\cdot\text{m}^{-1}\cdot\text{K}^{-1}$.
+
+2. Pendant $\mathrm{d}t$, la tranche reçoit $\Phi(x)\,\mathrm{d}t$ et cède $\Phi(x + \mathrm{d}x)\,\mathrm{d}t$. En régime stationnaire, son énergie ne varie pas : $\Phi(x) = \Phi(x + \mathrm{d}x)$, le flux est le même partout. Alors $\frac{\mathrm{d}T}{\mathrm{d}x} = -\frac{\Phi}{\lambda S}$ est constante : $T(x) = T(0) - \dfrac{\Phi}{\lambda S}\,x$, fonction affine.
+
+3. $T(0) - T(e) = \dfrac{e}{\lambda S}\,\Phi$ : par analogie avec la loi d'Ohm, $R_{\text{th}} = \dfrac{e}{\lambda S}$.
+
+4. Trois résistances en série entre $T_i$ et $T_e$ :
+
+   <SchemaPlaceholder src="/images/physique-chimie/ds/05-schema-mur-corrige.svg" alt="Trois résistances en série entre la température intérieure et la température extérieure : échange intérieur 0,125, béton 0,125, échange extérieur 0,040 ; le flux les traverse toutes" caption="Schéma équivalent d'un mètre carré de mur (résistances en kelvins par watt)." />
+
+   $r = \dfrac{1}{8{,}0} + \dfrac{0{,}20}{1{,}6} + \dfrac{1}{25} = 0{,}125 + 0{,}125 + 0{,}040 = 0{,}29\ \text{K}\cdot\text{W}^{-1}$. $\varphi = \frac{20}{0{,}29} \approx 69\ \text{W}$ par mètre carré, soit $80 \times 69 \approx 5{,}5\ \text{kW}$.
+
+5. $T_p = T_i - 0{,}125 \times 69 \approx 19 - 8{,}6 = 10{,}4\ ^\circ\text{C}$. À cette température, la pression de vapeur saturante vaut environ $1{,}26\ \text{kPa}$ (entre $1{,}23$ et $1{,}40$). La vapeur est à $1{,}32\ \text{kPa}$, au-dessus : elle se condense. Le mur est humide et peut moisir.
+
+6. L'isolant ajoute $\frac{0{,}16}{0{,}040} = 4{,}0\ \text{K}\cdot\text{W}^{-1}$ : $r' = 0{,}29 + 4{,}0 = 4{,}29$. La puissance est divisée par $\frac{4{,}29}{0{,}29} \approx 15$ : $\varphi' = \frac{20}{4{,}29} \approx 4{,}7\ \text{W}$ par mètre carré. Surface intérieure : $19 - 0{,}125 \times 4{,}7 \approx 18{,}4\ ^\circ\text{C}$, où la vapeur saturante est à plus de $2\ \text{kPa}$ : plus de condensation.
+
+7. Le mur est vers $273\ \text{K}$ : $\lambda_{\max} = \frac{2{,}9 \times 10^{-3}}{273} \approx 11\ \mu\text{m}$, dans l'infrarouge. Température de la surface extérieure : $T_e + \frac{\varphi}{h_e}$. Avant : $-1 + 0{,}040 \times 69 \approx 1{,}8\ ^\circ\text{C}$. Après : $-1 + 0{,}040 \times 4{,}7 \approx -0{,}8\ ^\circ\text{C}$. Un mur mal isolé apparaît plus chaud.
+
+8. Le flux est le même dans les deux cas, $4{,}66\ \text{W}$ par mètre carré. La moitié du béton représente $0{,}0625\ \text{K}\cdot\text{W}^{-1}$.
+
+   Par l'intérieur, on part de l'extérieur : $T = -1 + 4{,}66 \times (0{,}040 + 0{,}0625) \approx -0{,}5\ ^\circ\text{C}$.
+
+   Par l'extérieur, on part de l'intérieur : $T = 19 - 4{,}66 \times (0{,}125 + 0{,}0625) \approx 18{,}1\ ^\circ\text{C}$.
+
+9. Presque toute la chute de température a lieu dans l'isolant.
+
+   <SchemaPlaceholder src="/images/physique-chimie/ds/05-profils-corrige.svg" alt="Deux graphiques de la température en fonction de x. Par l'intérieur, elle chute de 18,4 à moins 0,2 degré dans l'isolant et le béton est froid. Par l'extérieur, le béton reste vers 18 degrés et la chute a lieu dans l'isolant" caption="Température dans le mur, selon la position de l'isolant." />
+
+   Par l'extérieur, le béton reste chaud : il ne gèle pas, et il stocke de l'énergie qui stabilise la température de la maison. L'isolant n'est pas non plus interrompu par les planchers. On ne perd pas de surface habitable.
 
 </DsSolution>
 
----
+## Partie II — Les fenêtres et le bilan de la maison (18 points)
 
-## Partie II — Mur composite et convection pariétale (7 points)
+10. **(1,5 pt)** Les vieilles fenêtres ont une seule vitre, de $4\ \text{mm}$. Montrer que la résistance d'un mètre carré vaut environ $0{,}17\ \text{K}\cdot\text{W}^{-1}$. Quelle part vient du verre ?
+11. **(2 pts)** On les remplace par un double vitrage. Entre les deux vitres, on ne compte d'abord que la conduction dans l'air immobile. Montrer que la résistance d'un mètre carré vaut $0{,}81\ \text{K}\cdot\text{W}^{-1}$. Pourquoi ne pas écarter les vitres de $10\ \text{cm}$ pour isoler encore mieux ?
 
-On étudie maintenant le mur réel décrit dans les données (air intérieur $\to$ béton $\to$ laine minérale $\to$ air extérieur) en régime stationnaire.
+<SchemaPlaceholder src="/images/physique-chimie/ds/05-vitrage.svg" alt="Coupe d'un double vitrage : deux vitres de 4 mm séparées par 16 mm d'air immobile, entre l'intérieur à 19 degrés et l'extérieur à moins 1 degré" caption="Figure 3 — Le double vitrage." />
 
-1. **(1,5 pt)** Donner le schéma électrique équivalent complet de la paroi en précisant chacune des 4 résistances thermiques.
-2. **(2,5 pts)** Calculer numériquement les 4 résistances thermiques ($R_{\text{si}}$, $R_1$, $R_2$, $R_{\text{se}}$), la résistance totale $R_{\text{tot}}$ et le flux thermique $\Phi$ perdu à travers la paroi. Quelle couche assure quasiment toute l'isolation ?
-3. **(2 pts)** Calculer la température de surface intérieure du mur $T_{p,\text{int}}$ et la température d'interface béton/isolant $T_{\text{inter}}$. Commenter le risque de condensation intérieure.
-4. **(1 pt)** Quelle aurait été la puissance thermique perdue sans laine minérale ($e_2 = 0$) ? Calculer le facteur de réduction des pertes apporté par l'isolant.
+12. **(2,5 pts)** Les deux vitres rayonnent aussi l'une vers l'autre, comme des corps noirs, à des températures $T_1$ et $T_2$ proches, de moyenne $T_m = 280\ \text{K}$. Montrer que la puissance nette échangée par mètre carré vaut environ $h_r\,(T_1 - T_2)$ avec $h_r = 4\sigma T_m^3 \approx 5{,}0\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$. On donne $2{,}8^3 \approx 22$ et $a^4 - b^4 = (a - b)(a + b)(a^2 + b^2)$.
+13. **(2,5 pts)** Ce rayonnement et la conduction dans l'air sont deux chemins en parallèle. Avec $h_r = 5{,}0\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$, calculer la vraie résistance d'un mètre carré de double vitrage. On donne $\frac{1}{6{,}56} \approx 0{,}152$. Les vitrages récents portent une couche métallique très fine qui supprime presque ce rayonnement : par combien réduit-elle les pertes ?
+14. **(2 pts)** La ventilation renouvelle la moitié des $250\ \text{m}^3$ d'air de la maison toutes les heures. Avec le premier principe pour un écoulement stationnaire, montrer que chauffer cet air demande $42\ \text{W}$ par kelvin d'écart entre l'intérieur et l'extérieur.
+15. **(4,5 pts)** Tous ces échanges se font en parallèle entre l'intérieur et l'extérieur : la puissance totale perdue s'écrit $P = G\,(T_i - T_e)$. Les nouvelles fenêtres portent la couche métallique de la question 13, qui supprime le rayonnement. Recopier et compléter le tableau avec la contribution de chaque poste à $G$. Montrer que $G \approx 540\ \text{W}\cdot\text{K}^{-1}$ avant les travaux et $98\ \text{W}\cdot\text{K}^{-1}$ après. Montrer que la puissance de chauffage passe de $10{,}8$ à $2{,}0\ \text{kW}$. Quel poste devient le plus important ?
 
-<DsSolution title="Corrigé — Partie II : Paroi multicouche et convection" points="7 pts">
+    | Poste | Surface | $r$ avant | $r$ après | $G$ avant | $G$ après |
+    | :--- | :---: | :---: | :---: | :---: | :---: |
+    | Murs | $80\ \text{m}^2$ | $0{,}29$ | $4{,}29$ | … | … |
+    | Fenêtres | $20\ \text{m}^2$ | $0{,}17$ | $0{,}81$ | … | … |
+    | Toit | $100\ \text{m}^2$ | $1{,}0$ | $8{,}0$ | … | … |
+    | Ventilation | | | | $42$ | $42$ |
 
-1. **Schéma équivalent en série** (1,5 pt) :
-   - Le même flux $\Phi$ traverse successivement les 4 résistances en série :
-     $$T_{\text{int}} \xrightarrow{R_{\text{si}}} T_{p,\text{int}} \xrightarrow{R_1} T_{\text{inter}} \xrightarrow{R_2} T_{p,\text{ext}} \xrightarrow{R_{\text{se}}} T_{\text{ext}}$$
-     avec $R_{\text{si}} = \frac{1}{h_{\text{int}} S}$, $R_1 = \frac{e_1}{\lambda_1 S}$, $R_2 = \frac{e_2}{\lambda_2 S}$ et $R_{\text{se}} = \frac{1}{h_{\text{ext}} S}$.
+16. **(1,5 pt)** Avec une isolation par l'intérieur, la dalle de béton du plafond coupe l'isolant sur $40\ \text{m}$ de longueur. Chaque mètre laisse passer $0{,}80\ \text{W}$ par kelvin. Comment appelle-t-on ce défaut ? De quel pourcentage augmente-t-il les pertes de la maison rénovée ?
+17. **(1,5 pt)** La saison de chauffage dure $5000\ \text{h}$, avec un écart moyen de $10\ \text{K}$. Montrer que l'énergie de chauffage d'une année passe d'environ $27$ à $4{,}9\ \text{MWh}$.
 
-2. **Calcul des résistances et du flux** (2,5 pts) :
-   - $R_{\text{si}} = \frac{1}{10{,}0 \times 10{,}0} = 0{,}010\,\text{K}\cdot\text{W}^{-1}$
-   - $R_1 = \frac{0{,}200}{2{,}00 \times 10{,}0} = 0{,}010\,\text{K}\cdot\text{W}^{-1}$
-   - $R_2 = \frac{0{,}120}{0{,}040 \times 10{,}0} = 0{,}300\,\text{K}\cdot\text{W}^{-1}$
-   - $R_{\text{se}} = \frac{1}{20{,}0 \times 10{,}0} = 0{,}005\,\text{K}\cdot\text{W}^{-1}$
-   - $R_{\text{tot}} = 0{,}325\,\text{K}\cdot\text{W}^{-1}$, d'où $\Phi = \frac{T_{\text{int}} - T_{\text{ext}}}{R_{\text{tot}}} = \frac{20{,}0 - (-6{,}0)}{0{,}325} = 80\,\text{W}$.
-   - La laine minérale représente environ $92\,\%$ de la résistance thermique totale.
+<DsSolution title="Corrigé de la partie II" points="18 pts">
 
-3. **Températures remarquables** (2 pts) :
-   - $T_{p,\text{int}} = T_{\text{int}} - \Phi R_{\text{si}} = 20{,}0 - 80 \times 0{,}010 = 19{,}2\,^\circ\text{C}$ (paroi intérieure chaude, confort thermique et absence de condensation superficielle).
-   - $T_{\text{inter}} = T_{p,\text{int}} - \Phi R_1 = 19{,}2 - 80 \times 0{,}010 = 18{,}4\,^\circ\text{C}$ (l'isolant placé à l'extérieur maintient le béton à température quasi-intérieure, limitant la condensation dans le béton).
+10. $r = \frac{1}{8{,}0} + \frac{0{,}004}{1{,}0} + \frac{1}{25} = 0{,}125 + 0{,}004 + 0{,}040 = 0{,}169 \approx 0{,}17\ \text{K}\cdot\text{W}^{-1}$. Le verre ne compte que pour $\frac{0{,}004}{0{,}169} \approx 2\,\%$ : ce sont les échanges avec l'air qui freinent.
 
-4. **Gain énergétique de l'isolant** (1 pt) :
-   - Sans isolant : $R_{\text{sans}} = R_{\text{si}} + R_1 + R_{\text{se}} = 0{,}025\,\text{K}\cdot\text{W}^{-1}$, soit $\Phi_{\text{sans}} = \frac{26}{0{,}025} = 1040\,\text{W}$.
-   - L'isolant divise les pertes thermiques par un facteur $\frac{1040}{80} = 13$.
+11. L'air ajoute $\frac{0{,}016}{0{,}025} = 0{,}64$, et la seconde vitre $0{,}004$ : $r = 0{,}169 + 0{,}004 + 0{,}64 \approx 0{,}81\ \text{K}\cdot\text{W}^{-1}$. Dans une couche épaisse, l'air se met en mouvement : la convection transporte alors l'énergie d'une vitre à l'autre, et on ne gagne plus rien.
+
+12. Puissance nette : $\sigma(T_1^4 - T_2^4) = \sigma(T_1 - T_2)(T_1 + T_2)(T_1^2 + T_2^2)$. Comme les températures sont proches de $T_m$ : $T_1 + T_2 = 2T_m$ et $T_1^2 + T_2^2 \approx 2T_m^2$. On obtient $4\sigma T_m^3(T_1 - T_2)$. $h_r = 4 \times 5{,}67 \times 10^{-8} \times 22 \times 10^6 \approx 5{,}0\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$.
+
+13. En parallèle, les conductances s'ajoutent : $\frac{1}{0{,}64} + 5{,}0 = 1{,}56 + 5{,}0 = 6{,}56\ \text{W}\cdot\text{K}^{-1}$, soit une résistance de $0{,}152$. Avec les vitres et les échanges avec l'air : $r = 0{,}173 + 0{,}152 \approx 0{,}325\ \text{K}\cdot\text{W}^{-1}$. Sans rayonnement, on retrouve $0{,}81$ : les pertes sont divisées par $\frac{0{,}81}{0{,}325} \approx 2{,}5$.
+
+14. Débit massique : $D_m = \frac{125 \times 1{,}2}{3600} \approx 0{,}042\ \text{kg}\cdot\text{s}^{-1}$. L'air entre à $T_e$ et sort à $T_i$, sans travail ; on néglige les variations d'énergie cinétique et potentielle : $P = D_m\,\Delta h = D_m\,c_p\,(T_i - T_e)$. $D_m\,c_p = 0{,}042 \times 1000 = 42\ \text{W}\cdot\text{K}^{-1}$.
+
+15. Pour chaque paroi, $G = \frac{S}{r}$.
+
+    | Poste | $G$ avant | $G$ après |
+    | :--- | :---: | :---: |
+    | Murs | $\frac{80}{0{,}29} \approx 276$ | $\frac{80}{4{,}29} \approx 18{,}6$ |
+    | Fenêtres | $\frac{20}{0{,}17} \approx 118$ | $\frac{20}{0{,}81} \approx 24{,}7$ |
+    | Toit | $100$ | $12{,}5$ |
+    | Ventilation | $42$ | $42$ |
+    | **Total** | $536 \approx 540$ | $97{,}8 \approx 98$ |
+
+    Avec $20\ \text{K}$ d'écart : $540 \times 20 \approx 10{,}8\ \text{kW}$ avant, $98 \times 20 \approx 2{,}0\ \text{kW}$ après. Les murs dominaient ; après les travaux, c'est la **ventilation**, avec 43 % des pertes. On peut la réduire en réchauffant l'air neuf avec l'air sortant.
+
+16. $40 \times 0{,}80 = 32\ \text{W}\cdot\text{K}^{-1}$, à ajouter à $98$ : $\frac{32}{98} \approx 33\,\%$ de pertes en plus. C'est un **pont thermique**.
+
+17. Avant : $540 \times 10 \times 5000 = 2{,}7 \times 10^7\ \text{Wh} = 27\ \text{MWh}$. Après : $98 \times 10 \times 5000 = 4{,}9\ \text{MWh}$, soit 82 % de moins.
 
 </DsSolution>
 
----
+## Partie III — Chauffer au bon moment (13 points)
 
-## Partie III — Régime quasi stationnaire (ARQS) et rayonnement (7 points)
+La température $T(t)$ est supposée la même dans toute la maison, dont la capacité thermique totale vaut $C = 4{,}0 \times 10^7\ \text{J}\cdot\text{K}^{-1}$. La puissance perdue vaut $G\,(T - T_e)$, avec $G = 540\ \text{W}\cdot\text{K}^{-1}$ avant les travaux et $98\ \text{W}\cdot\text{K}^{-1}$ après. L'isolant est posé à l'extérieur : le béton reste du côté chaud et $C$ ne change pas. La température extérieure reste à $-1\ ^\circ\text{C}$.
 
-1. **(4 pts)** Un bloc d'acier de masse $m = 0{,}800\,\text{kg}$, de capacité thermique massique $c = 450\,\text{J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$ et de surface totale $S_b = 0{,}0400\,\text{m}^2$, initialement à $T_0 = 200\,^\circ\text{C}$, est plongé à $t = 0$ dans un grand bain d'huile thermostaté à $T_a = 25{,}0\,^\circ\text{C}$ ($h = 25{,}0\,\text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$). On admet que la température $T(t)$ du bloc reste uniforme à chaque instant.
-   - a) **(2 pts)** Établir l'équation différentielle vérifiée par $T(t)$ et identifier la constante de temps $\tau_{\text{th}}$.
-   - b) **(2 pts)** Calculer $\tau_{\text{th}}$ et déterminer la température du bloc au bout de $6{,}00\,\text{min}$.
-2. **(3 pts)** On modélise la Terre (rayon $R_T$) comme un corps noir à la température effective $T_T$ recevant du Soleil une puissance surfacique incidente moyenne (sur l'ensemble de la sphère) $\bar{\varphi}_s = \frac{1 - A}{4}\varphi_0$, avec l'albédo $A = 0{,}30$ et la constante solaire $\varphi_0 = 1361\,\text{W}\cdot\text{m}^{-2}$. Calculer la température d'équilibre radiatif $T_T$ sans effet de serre et comparer brièvement aux $15\,^\circ\text{C}$ mesurés sur Terre.
+18. **(1,5 pt)** Calculer la capacité thermique des $80\ \text{m}^2$ de murs en béton de $20\ \text{cm}$ d'épaisseur ($\rho_b = 2400\ \text{kg}\cdot\text{m}^{-3}$, $c_b = 0{,}88\ \text{kJ}\cdot\text{K}^{-1}\cdot\text{kg}^{-1}$), puis celle des $250\ \text{m}^3$ d'air. Où la maison stocke-t-elle son énergie ?
+19. **(3 pts)** À $t = 0$, une panne arrête le chauffage ; la maison est à $19\ ^\circ\text{C}$. Établir l'équation différentielle vérifiée par $T(t)$ et la résoudre. Montrer que la constante de temps vaut environ $20{,}6\ \text{h}$ avant les travaux et la calculer après.
+20. **(2 pts)** Quelle est la température au bout de $12\ \text{h}$ dans les deux cas ? On donne $\mathrm{e}^{-0{,}58} \approx 0{,}56$ et $\mathrm{e}^{-0{,}11} \approx 0{,}90$.
+21. **(3,5 pts)** Avant les travaux, on remet en route une chaudière de $15\ \text{kW}$ dans la maison descendue à $12\ ^\circ\text{C}$. Vers quelle température tend la maison ? Au bout de combien de temps atteint-elle $19\ ^\circ\text{C}$ ? On donne $\ln 1{,}9 \approx 0{,}64$.
+22. **(3 pts)** « Baisser le chauffage la nuit ne sert à rien : le matin, il faut dépenser encore plus pour réchauffer la maison. » Écrire le bilan d'énergie de la maison sur 24 heures, si elle retrouve chaque matin la même température. Montrer que l'énergie de chauffage ne dépend que de la température moyenne de la maison et conclure.
 
-<DsSolution title="Corrigé — Partie III : ARQS thermique et bilan radiatif" points="7 pts">
+<DsSolution title="Corrigé de la partie III" points="13 pts">
 
-1. **Refroidissement en ARQS thermique** (4 pts) :
-   - **a)** Bilan d'enthalpie/énergie interne sur le bloc incompressible entre $t$ et $t + \mathrm{d}t$ : $\mathrm{d}U = m c\,\mathrm{d}T = \delta Q = \Phi_{\text{reçu}}\,\mathrm{d}t$, avec la loi de Newton $\Phi_{\text{reçu}} = -h S_b (T(t) - T_a)$.
-     D'où :
-     $$m c \frac{\mathrm{d}T}{\mathrm{d}t} = -h S_b (T - T_a) \implies \tau_{\text{th}} \frac{\mathrm{d}T}{\mathrm{d}t} + T = T_a \quad \text{avec} \quad \tau_{\text{th}} = \frac{mc}{h S_b}$$
-   - **b)** Numériquement : $\tau_{\text{th}} = \frac{0{,}800 \times 450}{25{,}0 \times 0{,}0400} = 360\,\text{s} = 6{,}00\,\text{min}$.
-     La solution est $T(t) = T_a + (T_0 - T_a) e^{-t/\tau_{\text{th}}}$.
-     À $t = 6{,}00\,\text{min} = \tau_{\text{th}}$, $T(\tau_{\text{th}}) = 25{,}0 + (200 - 25{,}0)e^{-1} = 25 + 175 \times 0{,}37 \approx 90\,^\circ\text{C}$.
+18. Béton : $80 \times 0{,}20 \times 2400 \times 880 \approx 3{,}4 \times 10^7\ \text{J}\cdot\text{K}^{-1}$. Air : $250 \times 1{,}2 \times 1000 = 3{,}0 \times 10^5\ \text{J}\cdot\text{K}^{-1}$, cent fois moins. L'énergie est stockée dans les murs, pas dans l'air.
 
-2. **Bilan radiatif terrestre sans effet de serre** (3 pts) :
-   - À l'équilibre radiatif, le flux moyen absorbé égale le flux émis par la loi de Stefan-Boltzmann :
-     $$\sigma T_T^4 = \frac{1 - A}{4}\varphi_0 = \frac{0{,}70}{4}\times 1361 \approx 238\,\text{W}\cdot\text{m}^{-2}$$
-   - D'où $T_T^4 = \frac{238}{5{,}67 \times 10^{-8}} \approx 4{,}2 \times 10^9\,\text{K}^4$, soit $T_T \approx 255\,\text{K} \approx -18\,^\circ\text{C}$.
-   - L'écart de $+33\,\text{K}$ jusqu'à $+15\,^\circ\text{C}$ s'explique par **l'effet de serre** naturel de l'atmosphère ($\text{H}_2\text{O}, \text{CO}_2, \text{CH}_4$) qui absorbe le rayonnement infrarouge terrestre et réémet vers le sol.
+19. Pendant $\mathrm{d}t$ : $C\,\mathrm{d}T = -G\,(T - T_e)\,\mathrm{d}t$, donc $\dfrac{\mathrm{d}T}{\mathrm{d}t} + \dfrac{T}{\tau} = \dfrac{T_e}{\tau}$ avec $\tau = \dfrac{C}{G}$. Avec $T(0) = T_i$ : $T(t) = T_e + (T_i - T_e)\,\mathrm{e}^{-t/\tau}$. Avant : $\tau = \frac{4{,}0 \times 10^7}{540} \approx 7{,}4 \times 10^4\ \text{s} \approx 20{,}6\ \text{h}$. Après : $\frac{4{,}0 \times 10^7}{98} \approx 4{,}1 \times 10^5\ \text{s} \approx 113\ \text{h}$, presque cinq jours.
+
+20. Avant : $\frac{12}{20{,}6} \approx 0{,}58$ et $T = -1 + 20 \times 0{,}56 \approx 10\ ^\circ\text{C}$. Après : $\frac{12}{113} \approx 0{,}11$ et $T = -1 + 20 \times 0{,}90 = 17\ ^\circ\text{C}$.
+
+    <SchemaPlaceholder src="/images/physique-chimie/ds/05-refroidissement-corrige.svg" alt="Température de la maison sans chauffage pendant 48 heures : avant travaux elle passe de 19 à 10 degrés en 12 heures puis à 1 degré ; après travaux elle est encore à 17 degrés au bout de 12 heures et à 12 degrés au bout de 48 heures" caption="Refroidissement de la maison sans chauffage." />
+
+21. $C\,\dfrac{\mathrm{d}T}{\mathrm{d}t} = P - G\,(T - T_e)$. La température finale vérifie $P = G\,(T_\infty - T_e)$ : $T_\infty = -1 + \frac{15\,000}{540} \approx 26{,}8\ ^\circ\text{C}$. Solution : $T(t) = T_\infty + (12 - T_\infty)\,\mathrm{e}^{-t/\tau}$. $T = 19$ pour $\mathrm{e}^{-t/\tau} = \dfrac{26{,}8 - 19}{26{,}8 - 12} = \dfrac{7{,}8}{14{,}8} \approx \dfrac{1}{1{,}9}$, donc $t = \tau\ln 1{,}9 \approx 20{,}6 \times 0{,}64 \approx 13\ \text{h}$.
+
+22. Sur 24 heures, l'énergie de la maison revient à sa valeur de départ : tout ce que donne le chauffage est perdu vers l'extérieur. $E = \displaystyle\int_0^{24\,\text{h}} G\,(T - T_e)\,\mathrm{d}t = G\,(T_{\text{moy}} - T_e) \times 24\ \text{h}$. Baisser le chauffage la nuit diminue la température moyenne, donc l'énergie dépensée : l'affirmation est **fausse**. Réchauffer la maison le matin coûte moins que ce que la nuit fraîche a économisé. Dans une maison bien isolée, la température baisse peu : le gain est faible.
+
+</DsSolution>
+
+## Partie IV — Choisir le chauffage (7,5 points)
+
+La maison rénovée a besoin de $2{,}0\ \text{kW}$. Une pompe à chaleur prend de l'énergie à l'air extérieur, à la température $T_F$ ($-1\ ^\circ\text{C}$), et chauffe l'eau des radiateurs, à la température $T_C$ ($45\ ^\circ\text{C}$).
+
+23. **(1,5 pt)** Représenter les échanges d'énergie du fluide de la pompe à chaleur, avec leur sens et leur signe. Définir son coefficient de performance (COP).
+24. **(3 pts)** Avec les deux principes, montrer que le COP maximal vaut $\dfrac{T_C}{T_C - T_F}$. Le calculer.
+25. **(2 pts)** Le COP réel vaut $3{,}0$. Calculer la puissance électrique consommée, puis l'énergie électrique d'une année si la maison a besoin de $4{,}9\ \text{MWh}$ de chaleur.
+26. **(1 pt)** Pourquoi le vendeur conseille-t-il un plancher chauffant, où l'eau n'est qu'à $30\ ^\circ\text{C}$ ? Justifier par un calcul.
+
+<DsSolution title="Corrigé de la partie IV" points="7,5 pts">
+
+23. Le fluide reçoit le travail électrique $W > 0$ et l'énergie $Q_F > 0$ prise à l'air extérieur ; il cède de l'énergie à l'eau des radiateurs, $Q_C < 0$.
+
+    <SchemaPlaceholder src="/images/physique-chimie/ds/05-pompe-corrige.svg" alt="Le fluide de la pompe à chaleur reçoit Q F de l'air extérieur à 272 K et W du réseau électrique ; il cède Q C à l'eau des radiateurs à 318 K" caption="Échanges d'énergie de la pompe à chaleur." />
+
+    $\text{COP} = \dfrac{-Q_C}{W}$ : ce qu'on obtient, divisé par ce qu'on paie.
+
+24. Premier principe sur un cycle : $W + Q_F + Q_C = 0$. Second principe : $\dfrac{Q_F}{T_F} + \dfrac{Q_C}{T_C} \le 0$, donc $Q_F \le -Q_C\,\dfrac{T_F}{T_C}$. Alors $W = -Q_C - Q_F \ge -Q_C\left(1 - \dfrac{T_F}{T_C}\right)$, d'où $\text{COP} = \dfrac{-Q_C}{W} \le \dfrac{T_C}{T_C - T_F}$, avec égalité si le cycle est réversible. $\text{COP}_{\max} = \dfrac{318}{318 - 272} \approx 6{,}9$.
+
+25. $\frac{2{,}0}{3{,}0} \approx 0{,}67\ \text{kW}$. Sur l'année : $\frac{4{,}9}{3{,}0} \approx 1{,}6\ \text{MWh}$, contre $27\ \text{MWh}$ de chaleur avant les travaux.
+
+26. L'écart de température est plus petit : le COP maximal passe à $\dfrac{303}{303 - 272} \approx 9{,}8$. Pour la même chaleur, la pompe consomme moins.
+
+</DsSolution>
+
+## Partie V — Le Soleil sur le toit (12 points)
+
+On pose sur le toit $4{,}0\ \text{m}^2$ de capteurs solaires pour chauffer l'eau.
+
+27. **(1,5 pt)** Le Soleil rayonne comme un corps noir dont la surface est à $5800\ \text{K}$. Calculer la longueur d'onde pour laquelle son émission est maximale et préciser le domaine du spectre.
+28. **(3 pts)** Le Soleil a pour rayon $7{,}0 \times 10^8\ \text{m}$ et se trouve à $1{,}5 \times 10^{11}\ \text{m}$ de la Terre. Calculer la puissance qu'un mètre carré, face au Soleil et hors de l'atmosphère, reçoit au niveau de la Terre. On donne $5{,}8^4 \approx 1{,}13 \times 10^3$.
+29. **(2 pts)** Au sol, une plaque noire reçoit $800\ \text{W}\cdot\text{m}^{-2}$. Isolée à l'arrière, elle n'échange de l'énergie que par rayonnement ; on néglige le rayonnement du ciel. Calculer sa température d'équilibre. On donne $3{,}45^4 \approx 142$.
+30. **(3 pts)** On la couvre d'une vitre, transparente au rayonnement solaire et opaque à l'infrarouge, qui se comporte comme un corps noir dans l'infrarouge. Avec les bilans de la vitre et de la plaque, calculer la nouvelle température de la plaque. On donne $2^{1/4} \approx 1{,}19$. Comment s'appelle ce phénomène ?
+
+<SchemaPlaceholder src="/images/physique-chimie/ds/05-capteur.svg" alt="Capteur solaire : le rayonnement solaire traverse la vitre et arrive sur la plaque noire ; la plaque émet de l'infrarouge vers la vitre ; la vitre émet de l'infrarouge vers le haut et vers la plaque" caption="Figure 4 — Le capteur solaire et sa vitre." />
+
+31. **(2,5 pts)** La famille utilise $200\ \text{L}$ d'eau chaude par jour, chauffée de $15$ à $55\ ^\circ\text{C}$. Chaque mètre carré de capteur reçoit $5{,}0\ \text{kWh}$ par jour en été et $1{,}5\ \text{kWh}$ en hiver ; il en transmet la moitié à l'eau. Quelle part du besoin couvrent-ils à chaque saison ?
+
+<DsSolution title="Corrigé de la partie V" points="12 pts">
+
+27. $\lambda_{\max} = \frac{2{,}9 \times 10^{-3}}{5800} = 5{,}0 \times 10^{-7}\ \text{m} = 500\ \text{nm}$ : lumière visible (vert).
+
+28. Un mètre carré du Soleil émet $\sigma T^4 = 5{,}67 \times 10^{-8} \times 1{,}13 \times 10^{15} \approx 6{,}4 \times 10^7\ \text{W}$. La puissance totale, $4\pi R_S^2\,\sigma T^4$, se répartit sur une sphère de rayon $d$ : $\varphi_S = \sigma T^4\left(\dfrac{R_S}{d}\right)^2 = 6{,}4 \times 10^7 \times \left(4{,}67 \times 10^{-3}\right)^2 \approx 6{,}4 \times 10^7 \times 2{,}18 \times 10^{-5} \approx 1{,}4 \times 10^3\ \text{W}\cdot\text{m}^{-2}$.
+
+29. La plaque émet ce qu'elle reçoit : $\sigma T^4 = 800$, donc $T = \left(\frac{800}{5{,}67 \times 10^{-8}}\right)^{1/4} = \left(141 \times 10^8\right)^{1/4} \approx 3{,}45 \times 10^2\ \text{K} = 72\ ^\circ\text{C}$.
+
+30. Bilan de la vitre : elle absorbe $\sigma T_p^4$ et émet $\sigma T_v^4$ sur chacune de ses deux faces, donc $\sigma T_p^4 = 2\,\sigma T_v^4$. Bilan de la plaque : $800 + \sigma T_v^4 = \sigma T_p^4$. On en tire $\sigma T_v^4 = 800$ et $\sigma T_p^4 = 2 \times 800$. $T_p = 2^{1/4} \times 345 \approx 410\ \text{K} = 137\ ^\circ\text{C}$. C'est l'**effet de serre** : la vitre laisse entrer la lumière et renvoie une partie de l'infrarouge.
+
+31. Besoin : $200 \times 4{,}2 \times 40 = 33\,600\ \text{kJ} \approx 9{,}3\ \text{kWh}$ par jour. Été : $4{,}0 \times 5{,}0 \times 0{,}5 = 10\ \text{kWh}$, tout le besoin. Hiver : $4{,}0 \times 1{,}5 \times 0{,}5 = 3{,}0\ \text{kWh}$, environ un tiers : il faut un appoint.
+
+</DsSolution>
+
+## Partie VI — Une nuit claire et un hiver sans chauffage (10,5 points)
+
+32. **(2,5 pts)** Un matin d'hiver, le pare-brise de la voiture est couvert de givre alors que l'air est à $T_a = 276\ \text{K}$, soit $3\ ^\circ\text{C}$. Par nuit claire, le ciel rayonne vers le sol comme un corps noir à $250\ \text{K}$. Le pare-brise est un corps noir, et il échange avec l'air avec $h = 10\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ ; on néglige ses échanges avec l'habitacle. Faire le bilan d'un mètre carré quand il est à $273\ \text{K}$ et expliquer le givre. On donne $2{,}73^4 \approx 55{,}5$ et $2{,}50^4 \approx 39{,}1$.
+33. **(3,5 pts)** La température d'équilibre $T$ du pare-brise vérifie $f(T) = \sigma\,(T^4 - 250^4) - h\,(T_a - T) = 0$. Justifier que la solution se trouve entre $250$ et $276\ \text{K}$. Écrire un programme Python qui la calcule à $0{,}01\ \text{K}$ près par dichotomie. Combien de tours de boucle fait-il ?
+34. **(4,5 pts)** *Problème ouvert : toute démarche, même incomplète, sera valorisée.* Même en hiver, les habitants, les appareils et le Soleil chauffent la maison gratuitement. Au-dessus de quelle température extérieure la famille peut-elle se passer de chauffage après les travaux ? Et avant ? On rappelle les pertes : $98\ \text{W}\cdot\text{K}^{-1}$ après les travaux, $540$ avant. Données : quatre habitants ; une personne au repos dégage environ $100\ \text{W}$ ; les appareils consomment $10\ \text{kWh}$ par jour ; en hiver, une façade reçoit environ $1{,}5\ \text{kWh}$ de rayonnement par mètre carré et par jour, et les $20\ \text{m}^2$ de vitres en laissent passer 60 %.
+
+<DsSolution title="Corrigé de la partie VI" points="10,5 pts">
+
+32. Par rayonnement, il perd $\sigma(273^4 - 250^4) = 5{,}67 \times 10^{-8} \times (55{,}5 - 39{,}1) \times 10^8 \approx 93\ \text{W}$ par mètre carré. L'air lui apporte $h(T_a - T) = 10 \times 3 = 30\ \text{W}$. Il perd plus qu'il ne reçoit : il continue de se refroidir **sous** $0\ ^\circ\text{C}$, et l'humidité de l'air s'y dépose en givre. Un nuage ou un arbre, plus chauds que le ciel clair, l'éviteraient.
+
+33. $\sigma T^4$ et $-h\,(T_a - T)$ augmentent tous les deux avec $T$ : $f$ est continue et strictement croissante. $f(250) = -10 \times 26 = -260 < 0$ et $f(276) = \sigma(276^4 - 250^4) > 0$ : elle s'annule une seule fois entre les deux.
+
+    ```python
+    def f(T):
+        return 5.67e-8 * (T**4 - 250**4) - 10 * (276 - T)
+
+    a, b = 250, 276
+    while b - a > 0.01:
+        m = (a + b) / 2
+        if f(m) < 0:
+            a = m
+        else:
+            b = m
+    print((a + b) / 2)
+    ```
+
+    Le programme affiche environ $268{,}6\ \text{K}$, soit $-4{,}4\ ^\circ\text{C}$. Après $n$ tours, l'intervalle mesure $\frac{26}{2^n}$ : il faut $2^n \ge 2600$, donc $n = 12$, car $2^{11} = 2048$ et $2^{12} = 4096$.
+
+34. **Apports gratuits, en moyenne sur 24 h.** Habitants : s'ils sont présents environ 15 h par jour, $4 \times 100 \times \frac{15}{24} = 250\ \text{W}$. Appareils : toute leur énergie finit en chaleur, $\frac{10\,000}{24} \approx 420\ \text{W}$. Soleil : $20 \times 1500 \times 0{,}60 = 18\ \text{kWh}$ par jour, soit $\frac{18\,000}{24} = 750\ \text{W}$. Total : environ $1{,}4\ \text{kW}$.
+
+    **Limite** : sans chauffage, $1{,}4\ \text{kW} = G\,(19 - T_e)$. Après travaux : $19 - T_e = \frac{1400}{98} \approx 14\ \text{K}$, donc $T_e \approx 5\ ^\circ\text{C}$. Avant travaux : $\frac{1400}{540} \approx 2{,}6\ \text{K}$, donc $T_e \approx 16\ ^\circ\text{C}$.
+
+    **Conclusion** : la maison rénovée n'a besoin de chauffage que lorsqu'il fait moins de $5\ ^\circ\text{C}$ environ, en moyenne sur la journée ; sa grande constante de temps (cinq jours) lisse les nuits froides. L'ancienne en avait besoin d'octobre à mai. L'estimation dépend surtout de l'ensoleillement. Ces apports dépassent même les pertes moyennes de la saison ($98 \times 10 = 0{,}98\ \text{kW}$) : on ne chauffe que les jours froids, et les $4{,}9\ \text{MWh}$ par an étaient une estimation haute.
 
 </DsSolution>
