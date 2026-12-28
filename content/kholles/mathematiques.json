@@ -1,36 +1,236 @@
 [
   {
-    "id": "math-fourier-parabole",
-    "chapterId": "10-series-numeriques-fourier",
-    "part": "analyse",
-    "title": "Série de Fourier d'une parabole",
-    "context": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$ la fonction $2\\pi$-périodique définie par $f(t) = t^2$ pour tout $t \\in [-\\pi, \\pi]$.",
+    "id": "math-sommes-empilees",
+    "chapterId": "00-raisonnement-calculs-base",
+    "part": "algebre",
+    "title": "Des sommes de produits",
+    "context": "Soit $n \\ge 1$ un entier. On pose $$A_n = \\sum_{k=1}^{n} k(k+1) \\qquad \\text{et} \\qquad B_n = \\sum_{k=1}^{n} k(k+1)(k+2)$$ On rappelle que $\\displaystyle\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$.",
     "questions": [
       {
-        "prompt": "Étudier la parité et la continuité de $f$ sur $\\mathbb{R}$, puis calculer la valeur moyenne $a_0$ de $f$.",
-        "hint": "Vérifiez que $f(-\\pi) = f(\\pi)$ pour justifier la continuité aux points de raccordement $(2k+1)\\pi$.",
-        "solution": "$f$ est paire sur $[-\\pi, \\pi]$ et $f(-\\pi) = (-\\pi)^2 = \\pi^2 = f(\\pi)$, donc $f$ est continue sur $\\mathbb{R}$ tout entier. Par parité, $b_n = 0$ pour tout $n \\ge 1$, et : $$a_0 = \\frac{1}{\\pi}\\int_0^\\pi t^2\\,\\mathrm{d}t = \\frac{1}{\\pi}\\left[\\frac{t^3}{3}\\right]_0^\\pi = \\frac{\\pi^2}{3}$$"
+        "prompt": "Pour $k \\ge 1$, simplifier $k(k+1)(k+2) - (k-1)k(k+1)$. En déduire $A_n$ sous forme factorisée.",
+        "hint": "Factoriser par $k(k+1)$. Ensuite, dans la somme, les termes se simplifient deux à deux.",
+        "solution": "On factorise : $k(k+1)\\big[(k+2) - (k-1)\\big] = 3k(k+1)$.\nOn ajoute ces égalités de $k = 1$ à $k = n$. À gauche, la somme est télescopique : il reste $n(n+1)(n+2) - 0$. Donc $$A_n = \\frac{n(n+1)(n+2)}{3}$$ Vérification avec $n = 2$ : $2 + 6 = 8$ et $\\frac{2 \\times 3 \\times 4}{3} = 8$."
       },
       {
-        "prompt": "À l'aide d'une double intégration par parties, démontrer que pour tout $n \\ge 1$, $a_n = \\frac{4(-1)^n}{n^2}$.",
-        "hint": "Posez $u(t) = t^2$ et $v'(t) = \\cos(nt)$, et n'oubliez pas que $\\sin(n\\pi) = 0$ et $\\cos(n\\pi) = (-1)^n$.",
-        "solution": "Par parité : $a_n = \\frac{2}{\\pi}\\int_0^\\pi t^2\\cos(nt)\\,\\mathrm{d}t$. Première IPP : $$a_n = \\frac{2}{\\pi}\\left(\\left[t^2\\frac{\\sin(nt)}{n}\\right]_0^\\pi - \\int_0^\\pi 2t\\frac{\\sin(nt)}{n}\\,\\mathrm{d}t\\right) = -\\frac{4}{n\\pi}\\int_0^\\pi t\\sin(nt)\\,\\mathrm{d}t$$ Seconde IPP : $$a_n = -\\frac{4}{n\\pi}\\left(\\left[-t\\frac{\\cos(nt)}{n}\\right]_0^\\pi + \\int_0^\\pi \\frac{\\cos(nt)}{n}\\,\\mathrm{d}t\\right) = \\frac{4(-1)^n}{n^2}$$"
+        "prompt": "En déduire $\\displaystyle\\sum_{k=1}^{n} k^2$.",
+        "solution": "$k^2 = k(k+1) - k$, donc $$\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(n+2)}{3} - \\frac{n(n+1)}{2} = \\frac{n(n+1)\\big[2(n+2) - 3\\big]}{6} = \\frac{n(n+1)(2n+1)}{6}$$"
       },
       {
-        "prompt": "En appliquant le théorème de Dirichlet en un point judicieusement choisi, déterminer les sommes $\\sum_{n=1}^{+\\infty} \\frac{1}{n^2}$ et $\\sum_{n=1}^{+\\infty} \\frac{(-1)^{n-1}}{n^2}$.",
-        "hint": "Évaluez la série de Fourier en $t = \\pi$ (où $\\cos(n\\pi) = (-1)^n$) puis en $t = 0$.",
-        "solution": "$f$ est continue et $\\mathcal{C}^1$ par morceaux sur $\\mathbb{R}$, donc d'après le théorème de Dirichlet, pour tout $t \\in \\mathbb{R}$ : $$f(t) = \\frac{\\pi^2}{3} + 4\\sum_{n=1}^{+\\infty} \\frac{(-1)^n}{n^2}\\cos(nt)$$ En $t = \\pi$, $f(\\pi) = \\pi^2$ et $(-1)^n\\cos(n\\pi) = 1$ : $$\\pi^2 = \\frac{\\pi^2}{3} + 4\\sum_{n=1}^{+\\infty}\\frac{1}{n^2} \\implies \\sum_{n=1}^{+\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}$$ En $t = 0$, $f(0) = 0 \\implies \\sum_{n=1}^{+\\infty} \\frac{(-1)^{n-1}}{n^2} = \\frac{\\pi^2}{12}$."
+        "prompt": "Trouver $B_n$ avec la même idée, puis en déduire $\\displaystyle\\sum_{k=1}^{n} k^3$.",
+        "hint": "Partir de $k(k+1)(k+2)(k+3) - (k-1)k(k+1)(k+2)$.",
+        "solution": "$k(k+1)(k+2)(k+3) - (k-1)k(k+1)(k+2) = 4k(k+1)(k+2)$. La somme est encore télescopique : $$B_n = \\frac{n(n+1)(n+2)(n+3)}{4}$$\nOr $k(k+1)(k+2) = k^3 + 3k^2 + 2k$, donc $\\displaystyle\\sum k^3 = B_n - 3\\sum k^2 - 2\\sum k$ : $$\\sum_{k=1}^{n} k^3 = \\frac{n(n+1)}{4}\\Big[(n+2)(n+3) - 2(2n+1) - 4\\Big] = \\frac{n(n+1)(n^2+n)}{4} = \\left(\\frac{n(n+1)}{2}\\right)^2$$"
       },
       {
-        "prompt": "En appliquant la formule de Parseval à la fonction $f$, calculer la somme exacte $S_4 = \\sum_{n=1}^{+\\infty} \\frac{1}{n^4}$.",
-        "hint": "Calculez d'abord la valeur moyenne de $|f(t)|^2 = t^4$ sur $[-\\pi, \\pi]$.",
-        "solution": "D'une part, $\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} t^4\\,\\mathrm{d}t = \\frac{\\pi^4}{5}$. D'autre part, par Parseval : $$\\frac{\\pi^4}{5} = a_0^2 + \\frac{1}{2}\\sum_{n=1}^{+\\infty} a_n^2 = \\frac{\\pi^4}{9} + 8\\sum_{n=1}^{+\\infty}\\frac{1}{n^4} \\implies \\sum_{n=1}^{+\\infty}\\frac{1}{n^4} = \\frac{\\pi^4}{90}$$"
+        "prompt": "On empile des oranges en pyramide : $1$ au sommet, $3$ en dessous, puis $6$, $10$… L'étage numéro $k$ est un triangle de $\\frac{k(k+1)}{2}$ oranges. Combien d'oranges contient une pyramide de $n$ étages ? Combien d'étages faut-il pour ranger $220$ oranges ?",
+        "solution": "Le total vaut $T_n = \\frac{1}{2}A_n = \\frac{n(n+1)(n+2)}{6}$.\nOn veut $n(n+1)(n+2) = 1320$. Or $10 \\times 11 \\times 12 = 1320$, et ce produit augmente avec $n$ : il faut exactement $10$ étages."
       }
     ],
     "asks": [
       {
-        "prompt": "Énoncer précisément le théorème de Dirichlet et la formule de Parseval pour une fonction $f : \\mathbb{R} \\to \\mathbb{R}$ qui est $2\\pi$-périodique et de classe $\\mathcal{C}^1$ par morceaux. Préciser la simplification des coefficients $a_n$ et $b_n$ lorsque $f$ est paire.",
-        "solution": "Hypothèses : $f$ est $2\\pi$-périodique et de classe $\\mathcal{C}^1$ par morceaux. On pose $a_0 = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f$, puis pour $n \\ge 1$ : $a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(t)\\cos(nt)\\,\\mathrm{d}t$ et $b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(t)\\sin(nt)\\,\\mathrm{d}t$.\n**Dirichlet** : la série de Fourier converge en tout point $t$ et $$a_0 + \\sum_{n=1}^{+\\infty} \\big(a_n\\cos(nt) + b_n\\sin(nt)\\big) = \\frac{f(t^+) + f(t^-)}{2}$$ Cette somme vaut $f(t)$ là où $f$ est continue.\n**Parseval** : $$\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} f(t)^2\\,\\mathrm{d}t = a_0^2 + \\frac{1}{2}\\sum_{n=1}^{+\\infty} (a_n^2 + b_n^2)$$**Cas pair** : $b_n = 0$, $a_0 = \\frac{1}{\\pi}\\int_0^\\pi f$ et $a_n = \\frac{2}{\\pi}\\int_0^\\pi f(t)\\cos(nt)\\,\\mathrm{d}t$."
+        "prompt": "Démontrer la formule de $A_n$ par récurrence.",
+        "solution": "Au rang $1$ : $A_1 = 2$ et $\\frac{1 \\times 2 \\times 3}{3} = 2$.\nSi la formule est vraie au rang $n$, alors $$A_{n+1} = \\frac{n(n+1)(n+2)}{3} + (n+1)(n+2) = \\frac{(n+1)(n+2)(n+3)}{3}$$ C'est la formule au rang $n+1$. Elle est donc vraie pour tout $n \\ge 1$."
+      },
+      {
+        "prompt": "On note $T_n$ le nombre d'oranges d'une pyramide de $n$ étages. Écrire $T_n$ avec un coefficient du binôme.",
+        "solution": "$$\\binom{n+2}{3} = \\frac{(n+2)!}{3!\\,(n-1)!} = \\frac{(n+2)(n+1)n}{6} = T_n$$ De même, l'étage $k$ contient $\\binom{k+1}{2}$ oranges."
+      }
+    ]
+  },
+  {
+    "id": "math-produit-cosinus",
+    "chapterId": "00-raisonnement-calculs-base",
+    "part": "algebre",
+    "title": "Un produit de cosinus",
+    "context": "Pour $x \\in {]0, \\pi[}$ et $n \\ge 1$, on pose $$P_n(x) = \\prod_{k=1}^{n} \\cos\\left(\\frac{x}{2^k}\\right) = \\cos\\frac{x}{2} \\times \\cos\\frac{x}{4} \\times \\cdots \\times \\cos\\frac{x}{2^n}$$",
+    "questions": [
+      {
+        "prompt": "Écrire $\\cos\\frac{x}{2}$ comme un quotient de deux sinus, à un facteur près. Faire de même pour $P_2(x)$.",
+        "hint": "Penser à la formule de $\\sin 2a$.",
+        "solution": "$\\sin x = 2\\sin\\frac{x}{2}\\cos\\frac{x}{2}$, et $\\sin\\frac{x}{2} \\neq 0$ sur $]0, \\pi[$. Donc $\\cos\\frac{x}{2} = \\frac{\\sin x}{2\\sin\\frac{x}{2}}$.\nDe même, $\\cos\\frac{x}{4} = \\frac{\\sin\\frac{x}{2}}{2\\sin\\frac{x}{4}}$. En multipliant, $\\sin\\frac{x}{2}$ se simplifie : $$P_2(x) = \\frac{\\sin x}{4\\sin\\frac{x}{4}}$$"
+      },
+      {
+        "prompt": "Montrer par récurrence que, pour tout $n \\ge 1$ : $\\displaystyle P_n(x) = \\frac{\\sin x}{2^n\\sin\\left(\\frac{x}{2^n}\\right)}$.",
+        "solution": "La question 1 donne le rang $1$. On suppose la formule vraie au rang $n$. On a $P_{n+1}(x) = P_n(x)\\cos\\frac{x}{2^{n+1}}$ et $\\sin\\frac{x}{2^n} = 2\\sin\\frac{x}{2^{n+1}}\\cos\\frac{x}{2^{n+1}}$, donc $$P_{n+1}(x) = \\frac{\\sin x \\, \\cos\\frac{x}{2^{n+1}}}{2^n \\times 2\\sin\\frac{x}{2^{n+1}}\\cos\\frac{x}{2^{n+1}}} = \\frac{\\sin x}{2^{n+1}\\sin\\frac{x}{2^{n+1}}}$$ On peut simplifier car $0 < \\frac{x}{2^{n+1}} < \\frac{\\pi}{2}$ : ni le sinus ni le cosinus ne sont nuls. La formule est vraie au rang $n+1$."
+      },
+      {
+        "prompt": "Déterminer la limite de $P_n(x)$ quand $n \\to +\\infty$.",
+        "hint": "Quand $h \\to 0$, $\\sin h \\sim h$.",
+        "solution": "$\\frac{x}{2^n} \\to 0$, donc $2^n\\sin\\frac{x}{2^n} \\sim 2^n \\times \\frac{x}{2^n} = x$. Ainsi $$P_n(x) \\xrightarrow[n \\to +\\infty]{} \\frac{\\sin x}{x}$$"
+      },
+      {
+        "prompt": "On choisit $x = \\frac{\\pi}{2}$. Calculer $\\cos\\frac{\\pi}{4}$ et $\\cos\\frac{\\pi}{8}$, puis écrire $\\frac{2}{\\pi}$ comme la limite d'un produit de racines carrées.",
+        "hint": "$\\cos^2 a = \\frac{1 + \\cos 2a}{2}$.",
+        "solution": "$\\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$. Comme $\\cos\\frac{\\pi}{8} > 0$ : $\\cos\\frac{\\pi}{8} = \\sqrt{\\frac{1 + \\frac{\\sqrt{2}}{2}}{2}} = \\frac{\\sqrt{2 + \\sqrt{2}}}{2}$. Plus généralement, pour $a \\in {\\left]0, \\frac{\\pi}{2}\\right[}$, $2\\cos\\frac{a}{2} = \\sqrt{2 + 2\\cos a}$ : à chaque étape, on ajoute $2$ au nombre précédent et on prend la racine. Le facteur suivant est donc $\\frac{\\sqrt{2 + \\sqrt{2 + \\sqrt{2}}}}{2}$, et ainsi de suite.\nLa limite vaut $\\frac{\\sin(\\pi/2)}{\\pi/2} = \\frac{2}{\\pi}$ : $$\\frac{2}{\\pi} = \\frac{\\sqrt{2}}{2} \\times \\frac{\\sqrt{2 + \\sqrt{2}}}{2} \\times \\frac{\\sqrt{2 + \\sqrt{2 + \\sqrt{2}}}}{2} \\times \\cdots$$ C'est la formule de Viète."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Sans utiliser la formule de la question 2, montrer que la suite $(P_n(x))$ converge.",
+        "solution": "Pour $k \\ge 1$, $\\frac{x}{2^k} \\in {\\left]0, \\frac{\\pi}{2}\\right[}$, donc $0 < \\cos\\frac{x}{2^k} < 1$. Alors $0 < P_{n+1}(x) = P_n(x)\\cos\\frac{x}{2^{n+1}} < P_n(x)$. La suite est décroissante et minorée par $0$ : elle converge."
+      },
+      {
+        "prompt": "Démontrer la formule $\\sin 2a = 2\\sin a\\cos a$ avec les nombres complexes.",
+        "solution": "$\\mathrm{e}^{2\\mathrm{i}a} = \\left(\\mathrm{e}^{\\mathrm{i}a}\\right)^2 = (\\cos a + \\mathrm{i}\\sin a)^2 = \\cos^2 a - \\sin^2 a + 2\\mathrm{i}\\sin a\\cos a$. On lit la partie imaginaire : $\\sin 2a = 2\\sin a\\cos a$. La partie réelle donne $\\cos 2a = \\cos^2 a - \\sin^2 a$."
+      }
+    ]
+  },
+  {
+    "id": "math-equation-degre-n",
+    "chapterId": "01-nombres-complexes",
+    "part": "algebre",
+    "title": "Une équation de degré quelconque",
+    "context": "Soit $n \\ge 2$ un entier. On cherche les nombres complexes $z$ tels que $$(E_n) : \\quad (z + 1)^n = (z - 1)^n$$",
+    "questions": [
+      {
+        "prompt": "Résoudre $(E_2)$ et $(E_3)$ en développant.",
+        "solution": "$(z+1)^2 - (z-1)^2 = 4z$ : la seule solution de $(E_2)$ est $z = 0$.\n$(z+1)^3 - (z-1)^3 = 6z^2 + 2$ : $z^2 = -\\frac{1}{3}$, donc $z = \\pm\\frac{\\mathrm{i}}{\\sqrt{3}}$."
+      },
+      {
+        "prompt": "Montrer, sans résoudre l'équation, que toutes les solutions de $(E_n)$ sont des imaginaires purs.",
+        "hint": "Prendre les modules. Que représentent $|z + 1|$ et $|z - 1|$ ?",
+        "solution": "Si $z$ est solution, alors $|z+1|^n = |z-1|^n$, donc $|z+1| = |z-1|$ car ce sont des réels positifs. Le point d'affixe $z$ est à égale distance des points d'affixes $-1$ et $1$. Il est sur la médiatrice de ces deux points, qui est l'axe des ordonnées : $z$ est imaginaire pur (ou nul)."
+      },
+      {
+        "prompt": "On pose $Z = \\frac{z+1}{z-1}$. Montrer que $z$ est solution de $(E_n)$ si et seulement si $Z^n = 1$ et $Z \\neq 1$. Exprimer $z$ en fonction de $Z$.",
+        "solution": "$z = 1$ n'est pas solution, car $2^n \\neq 0$. On peut donc diviser par $(z-1)^n$ : $(E_n)$ équivaut à $Z^n = 1$.\n$Z(z - 1) = z + 1$ s'écrit $z(Z - 1) = Z + 1$. Avec $Z = 1$ on aurait $0 = 2$ : c'est impossible, donc $Z \\neq 1$. Alors $z = \\frac{Z+1}{Z-1}$."
+      },
+      {
+        "prompt": "En déduire toutes les solutions de $(E_n)$, sous la forme la plus simple possible.",
+        "hint": "Dans $\\mathrm{e}^{\\mathrm{i}\\theta} + 1$ et $\\mathrm{e}^{\\mathrm{i}\\theta} - 1$, mettre $\\mathrm{e}^{\\mathrm{i}\\theta/2}$ en facteur.",
+        "solution": "$Z = \\mathrm{e}^{\\mathrm{i}\\theta_k}$ avec $\\theta_k = \\frac{2k\\pi}{n}$ et $1 \\le k \\le n - 1$ ($k = 0$ donne $Z = 1$). On met $\\mathrm{e}^{\\mathrm{i}\\theta_k/2}$ en facteur en haut et en bas : $$z_k = \\frac{\\mathrm{e}^{\\mathrm{i}\\theta_k} + 1}{\\mathrm{e}^{\\mathrm{i}\\theta_k} - 1} = \\frac{2\\cos\\frac{\\theta_k}{2}}{2\\mathrm{i}\\sin\\frac{\\theta_k}{2}} = -\\mathrm{i}\\,\\frac{\\cos\\frac{k\\pi}{n}}{\\sin\\frac{k\\pi}{n}}$$ On retrouve bien des imaginaires purs. Ces $n - 1$ nombres sont distincts, car $\\theta \\mapsto \\frac{\\cos\\theta}{\\sin\\theta}$ est strictement décroissante sur $]0, \\pi[$. Pour $n = 3$ : $k = 1$ donne $-\\frac{\\mathrm{i}}{\\sqrt{3}}$ et $k = 2$ donne $\\frac{\\mathrm{i}}{\\sqrt{3}}$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Pourquoi trouve-t-on $n - 1$ solutions et non $n$ ?",
+        "solution": "En développant, les termes en $z^n$ se simplifient. Il reste $nz^{n-1} - (-nz^{n-1}) = 2nz^{n-1}$ comme terme de plus haut degré. L'équation est de degré $n - 1$ : elle a au plus $n - 1$ solutions."
+      },
+      {
+        "prompt": "Donner les racines $n$-ièmes de l'unité et calculer leur somme.",
+        "solution": "Ce sont les $n$ nombres $\\mathrm{e}^{\\frac{2\\mathrm{i}k\\pi}{n}}$ avec $0 \\le k \\le n - 1$. Avec $\\omega = \\mathrm{e}^{\\frac{2\\mathrm{i}\\pi}{n}} \\neq 1$ (car $n \\ge 2$), leur somme est géométrique : $$\\sum_{k=0}^{n-1}\\omega^k = \\frac{1 - \\omega^n}{1 - \\omega} = 0$$"
+      }
+    ]
+  },
+  {
+    "id": "math-profil-aile",
+    "chapterId": "01-nombres-complexes",
+    "part": "algebre",
+    "title": "Une transformation qui dessine des ailes",
+    "context": "À tout nombre complexe $z \\neq 0$, on associe $f(z) = z + \\frac{1}{z}$. Cette transformation sert à obtenir des profils d'aile d'avion à partir de cercles.",
+    "questions": [
+      {
+        "prompt": "Résoudre $f(z) = 1$ et écrire les solutions sous forme exponentielle.",
+        "solution": "On multiplie par $z \\neq 0$ : $z^2 - z + 1 = 0$, $\\Delta = -3$. $$z = \\frac{1 \\pm \\mathrm{i}\\sqrt{3}}{2} = \\mathrm{e}^{\\pm\\mathrm{i}\\frac{\\pi}{3}}$$"
+      },
+      {
+        "prompt": "Soit $z$ une de ces deux solutions. Calculer $z^{100} + \\frac{1}{z^{100}}$.",
+        "hint": "Avec la forme exponentielle, reconnaître une formule d'Euler.",
+        "solution": "$z = \\mathrm{e}^{\\pm\\mathrm{i}\\frac{\\pi}{3}}$, donc $z^{100} + \\frac{1}{z^{100}} = \\mathrm{e}^{\\mathrm{i}\\frac{100\\pi}{3}} + \\mathrm{e}^{-\\mathrm{i}\\frac{100\\pi}{3}} = 2\\cos\\frac{100\\pi}{3}$. Or $\\frac{100\\pi}{3} = 32\\pi + \\frac{4\\pi}{3}$ : le résultat est $2\\cos\\frac{4\\pi}{3} = -1$."
+      },
+      {
+        "prompt": "Déterminer l'ensemble des nombres complexes $z$ tels que $f(z)$ soit réel.",
+        "hint": "Écrire $f(z) - \\overline{f(z)} = 0$ et factoriser par $z - \\bar{z}$.",
+        "solution": "$f(z)$ est réel si et seulement si $f(z) = \\overline{f(z)}$ : $$z - \\bar{z} + \\frac{1}{z} - \\frac{1}{\\bar{z}} = 0, \\quad \\text{soit} \\quad (z - \\bar{z})\\left(1 - \\frac{1}{z\\bar{z}}\\right) = 0$$ Donc $z = \\bar{z}$ ou $|z|^2 = 1$. L'ensemble cherché est la réunion de l'axe des réels privé de $O$ et du cercle de centre $O$ et de rayon $1$."
+      },
+      {
+        "prompt": "Quelle est l'image par $f$ du cercle de centre $O$ et de rayon $1$ ? Et celle du cercle de centre $O$ et de rayon $2$ ?",
+        "solution": "**Rayon 1.** $z = \\mathrm{e}^{\\mathrm{i}\\theta}$ donne $f(z) = 2\\cos\\theta$. Quand $\\theta$ varie, on obtient tout le segment $[-2, 2]$ de l'axe réel.\n**Rayon 2.** $z = 2\\mathrm{e}^{\\mathrm{i}\\theta}$ donne $f(z) = 2\\mathrm{e}^{\\mathrm{i}\\theta} + \\frac{1}{2}\\mathrm{e}^{-\\mathrm{i}\\theta} = \\frac{5}{2}\\cos\\theta + \\mathrm{i}\\,\\frac{3}{2}\\sin\\theta$. C'est l'ellipse d'équation $$\\frac{x^2}{(5/2)^2} + \\frac{y^2}{(3/2)^2} = 1$$",
+        "figure": {
+          "src": "/images/kholles/ma-ellipse.svg",
+          "alt": "À gauche, les cercles de rayon 1 et 2. À droite, leurs images : le segment de -2 à 2, et une ellipse de demi-axes 5/2 et 3/2.",
+          "width": 562,
+          "height": 220
+        }
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Soit $w \\in \\mathbb{C}$. Combien l'équation $f(z) = w$ a-t-elle de solutions ?",
+        "solution": "Elle équivaut à $z^2 - wz + 1 = 0$, car $0$ n'est pas racine de ce polynôme. Le discriminant vaut $w^2 - 4$. Il y a deux solutions si $w \\neq \\pm 2$ : leur produit vaut $1$, elles sont donc inverses l'une de l'autre. Si $w = 2$, la seule solution est $1$. Si $w = -2$, c'est $-1$."
+      },
+      {
+        "prompt": "Déterminer les racines carrées de $3 + 4\\mathrm{i}$.",
+        "solution": "On cherche $\\delta = a + \\mathrm{i}b$ avec $\\delta^2 = 3 + 4\\mathrm{i}$. Partie réelle : $a^2 - b^2 = 3$. Module : $a^2 + b^2 = \\sqrt{9 + 16} = 5$. Donc $a^2 = 4$ et $b^2 = 1$. Partie imaginaire : $2ab = 4 > 0$, donc $a$ et $b$ ont le même signe. Les racines carrées sont $2 + \\mathrm{i}$ et $-2 - \\mathrm{i}$."
+      }
+    ]
+  },
+  {
+    "id": "math-tetraedre",
+    "chapterId": "02-geometrie-plan-espace",
+    "part": "algebre",
+    "title": "Un tétraèdre dans l'espace",
+    "context": "Dans un repère orthonormé direct, on donne $A(1, 0, 0)$, $B(0, 2, 0)$ et $C(0, 0, 3)$.",
+    "questions": [
+      {
+        "prompt": "Déterminer une équation du plan $(ABC)$.",
+        "hint": "Un produit vectoriel donne un vecteur normal.",
+        "solution": "$\\overrightarrow{AB} = (-1, 2, 0)$ et $\\overrightarrow{AC} = (-1, 0, 3)$. Le vecteur $\\overrightarrow{AB} \\wedge \\overrightarrow{AC} = (6, 3, 2)$ est normal au plan. Le point $A$ donne la constante : $6x + 3y + 2z = 6$."
+      },
+      {
+        "prompt": "Calculer l'aire du triangle $ABC$ et la distance de $O$ au plan $(ABC)$.",
+        "solution": "Aire : $\\frac{1}{2}\\left\\|\\overrightarrow{AB} \\wedge \\overrightarrow{AC}\\right\\| = \\frac{1}{2}\\sqrt{36 + 9 + 4} = \\frac{7}{2}$.\nDistance : $\\frac{|6 \\times 0 + 3 \\times 0 + 2 \\times 0 - 6|}{\\sqrt{36 + 9 + 4}} = \\frac{6}{7}$."
+      },
+      {
+        "prompt": "En déduire le volume du tétraèdre $OABC$. Le retrouver par une autre méthode.",
+        "solution": "$V = \\frac{1}{3} \\times \\text{aire} \\times \\text{hauteur} = \\frac{1}{3} \\times \\frac{7}{2} \\times \\frac{6}{7} = 1$.\nAvec le produit mixte : $V = \\frac{1}{6}\\big|\\det(\\overrightarrow{OA}, \\overrightarrow{OB}, \\overrightarrow{OC})\\big| = \\frac{1 \\times 2 \\times 3}{6} = 1$."
+      },
+      {
+        "prompt": "Déterminer le projeté orthogonal $H$ de $O$ sur $(ABC)$, puis montrer que $H$ est sur la hauteur du triangle $ABC$ issue de $A$.",
+        "hint": "$\\overrightarrow{OH}$ est colinéaire au vecteur normal.",
+        "solution": "$H$ est sur la droite qui passe par $O$ et dirigée par $(6, 3, 2)$ : $H(6t, 3t, 2t)$. Il est dans le plan : $36t + 9t + 4t = 6$, donc $t = \\frac{6}{49}$ et $H\\left(\\frac{36}{49}, \\frac{18}{49}, \\frac{12}{49}\\right)$.\n$\\overrightarrow{AH} = \\frac{1}{49}(-13, 18, 12)$ et $\\overrightarrow{BC} = (0, -2, 3)$, donc $\\overrightarrow{AH} \\cdot \\overrightarrow{BC} = \\frac{-36 + 36}{49} = 0$. La droite $(AH)$ est perpendiculaire à $(BC)$ : c'est la hauteur issue de $A$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Expliquer sans coordonnées pourquoi $H$ est l'orthocentre du triangle $ABC$.",
+        "solution": "$(OA)$ est orthogonale à $(OB)$ et à $(OC)$, donc au plan $(OBC)$, donc à $(BC)$. $(OH)$ est orthogonale au plan $(ABC)$, donc aussi à $(BC)$. Alors $\\overrightarrow{AH} = \\overrightarrow{OH} - \\overrightarrow{OA}$ est orthogonal à $\\overrightarrow{BC}$. On fait de même avec $B$ et $C$ : $H$ est sur les trois hauteurs."
+      },
+      {
+        "prompt": "Démontrer la formule de la distance d'un point $M$ à un plan d'équation $ax + by + cz = d$.",
+        "solution": "Soit $H$ le projeté orthogonal de $M$ et $\\vec{n}(a, b, c)$. On a $\\overrightarrow{HM} = \\lambda\\vec{n}$, donc $\\vec{n} \\cdot \\overrightarrow{HM} = \\lambda\\|\\vec{n}\\|^2$. Comme $H$ est dans le plan, on a aussi $\\vec{n} \\cdot \\overrightarrow{HM} = ax_M + by_M + cz_M - d$. Donc $$HM = |\\lambda|\\,\\|\\vec{n}\\| = \\frac{|ax_M + by_M + cz_M - d|}{\\sqrt{a^2 + b^2 + c^2}}$$"
+      }
+    ]
+  },
+  {
+    "id": "math-droites-tangentes",
+    "chapterId": "02-geometrie-plan-espace",
+    "part": "algebre",
+    "title": "Une famille de droites",
+    "context": "Le plan est muni d'un repère orthonormé d'origine $O$. Pour tout réel $m$, on note $D_m$ la droite d'équation $$(1 - m^2)\\,x + 2m\\,y = 1 + m^2$$",
+    "questions": [
+      {
+        "prompt": "Donner les équations de $D_0$, $D_1$ et $D_{-1}$. Vérifier que l'équation de $D_m$ est celle d'une droite pour tout $m$.",
+        "solution": "$D_0 : x = 1$. $D_1 : 2y = 2$, soit $y = 1$. $D_{-1} : y = -1$.\nC'est une droite si $1 - m^2$ et $2m$ ne sont pas nuls en même temps. Or $2m = 0$ donne $m = 0$, et alors $1 - m^2 = 1 \\neq 0$."
+      },
+      {
+        "prompt": "Calculer la distance de $O$ à $D_m$. Que peut-on en conclure ?",
+        "hint": "Développer $(1 - m^2)^2 + 4m^2$, puis reconnaître un carré.",
+        "solution": "$(1 - m^2)^2 + 4m^2 = 1 + 2m^2 + m^4 = (1 + m^2)^2$, donc $$d(O, D_m) = \\frac{|1 + m^2|}{\\sqrt{(1 + m^2)^2}} = 1$$ Toutes ces droites sont tangentes au cercle $\\mathcal{C}$ de centre $O$ et de rayon $1$."
+      },
+      {
+        "prompt": "Déterminer les coordonnées du point $T_m$ où $D_m$ touche le cercle.",
+        "hint": "$\\overrightarrow{OT_m}$ est colinéaire à un vecteur normal à $D_m$.",
+        "solution": "$T_m$ est le projeté orthogonal de $O$ sur $D_m$ : $\\overrightarrow{OT_m} = \\lambda(1 - m^2, 2m)$. On remplace dans l'équation : $\\lambda\\big[(1 - m^2)^2 + 4m^2\\big] = 1 + m^2$, donc $\\lambda = \\frac{1}{1 + m^2}$ et $$T_m\\left(\\frac{1 - m^2}{1 + m^2},\\ \\frac{2m}{1 + m^2}\\right)$$"
+      },
+      {
+        "prompt": "Quelles sont les droites $D_m$ qui passent par $A(1, 2)$ ? En déduire les tangentes au cercle $\\mathcal{C}$ issues de $A$.",
+        "solution": "On remplace : $(1 - m^2) + 4m = 1 + m^2$, soit $2m(2 - m) = 0$. Donc $m = 0$ ou $m = 2$ : ce sont $D_0 : x = 1$ et $D_2 : -3x + 4y = 5$. $OA = \\sqrt{5} > 1$ : $A$ est à l'extérieur du cercle. D'un tel point, on mène exactement deux tangentes : on les a donc toutes.",
+        "figure": {
+          "src": "/images/kholles/ma-tangentes.svg",
+          "alt": "Le cercle de rayon 1 et plusieurs droites de la famille, toutes tangentes. En rouge, les deux droites qui passent par A(1, 2) : D0, verticale, et D2.",
+          "width": 365,
+          "height": 337
+        }
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Toutes les tangentes au cercle sont-elles des droites $D_m$ ?",
+        "solution": "Non, il en manque une : la tangente au point $(-1, 0)$, d'équation $x = -1$. En effet, $\\frac{1 - m^2}{1 + m^2} = -1$ donnerait $1 = -1$. Toutes les autres y sont : avec $m = \\tan\\frac{\\theta}{2}$, le point $T_m$ a pour coordonnées $(\\cos\\theta, \\sin\\theta)$, et $\\theta$ décrit $]-\\pi, \\pi[$."
+      },
+      {
+        "prompt": "Par un point $M(a, b)$, avec $a \\neq -1$, combien passe-t-il de droites $D_m$ ?",
+        "solution": "On cherche $m$ tel que $(a + 1)m^2 - 2bm + (1 - a) = 0$. Le discriminant vaut $4\\big[b^2 - (1 + a)(1 - a)\\big] = 4(a^2 + b^2 - 1)$. Il y a deux droites si $M$ est à l'extérieur du cercle, une seule s'il est sur le cercle, aucune s'il est à l'intérieur."
       }
     ]
   },
@@ -39,200 +239,187 @@
     "chapterId": "03-equations-differentielles",
     "part": "analyse",
     "title": "Une équation d'ordre 2",
-    "context": "On considère $(E)$ : $y'' + 4y' + 13y = 13x + 4$ sur $\\mathbb{R}$.",
+    "context": "On considère sur $\\mathbb{R}$ l'équation $(E)$ : $y'' + 4y' + 13y = 13x + 4$.",
     "questions": [
       {
-        "prompt": "Résoudre l'équation homogène.",
-        "hint": "Le discriminant est négatif.",
-        "solution": "Équation caractéristique : $r^2 + 4r + 13 = 0$, $\\Delta = 16 - 52 = -36$, donc $r = -2 \\pm 3\\mathrm{i}$. Solutions : $$y_h(x) = \\mathrm{e}^{-2x}\\big(A\\cos 3x + B\\sin 3x\\big), \\quad (A, B) \\in \\mathbb{R}^2$$"
+        "prompt": "Résoudre l'équation homogène associée.",
+        "hint": "Le discriminant de l'équation caractéristique est négatif.",
+        "solution": "Équation caractéristique : $r^2 + 4r + 13 = 0$, $\\Delta = 16 - 52 = -36$, donc $r = -2 \\pm 3\\mathrm{i}$. Les solutions sont $$y_h(x) = \\mathrm{e}^{-2x}\\big(A\\cos 3x + B\\sin 3x\\big), \\quad (A, B) \\in \\mathbb{R}^2$$"
       },
       {
         "prompt": "Trouver une solution particulière, puis toutes les solutions de $(E)$.",
-        "hint": "Le second membre est un polynôme de degré $1$.",
-        "solution": "On cherche $y_p = ax + b$ : $4a + 13(ax + b) = 13x + 4$ donne $a = 1$ et $b = 0$. Donc $y_p = x$ et $y(x) = x + \\mathrm{e}^{-2x}(A\\cos 3x + B\\sin 3x)$."
+        "solution": "Le second membre est un polynôme de degré $1$ : on cherche $y_p = ax + b$. Alors $4a + 13(ax + b) = 13x + 4$, donc $a = 1$ et $b = 0$. Les solutions sont $$y(x) = x + \\mathrm{e}^{-2x}\\big(A\\cos 3x + B\\sin 3x\\big)$$"
       },
       {
-        "prompt": "Déterminer la solution telle que $y(0) = 1$ et $y'(0) = 2$.",
-        "solution": "$y(0) = A = 1$. $y'(0) = 1 - 2A + 3B = 2$, donc $B = 1$. Ainsi $y(x) = x + \\mathrm{e}^{-2x}(\\cos 3x + \\sin 3x)$."
+        "prompt": "Déterminer la solution qui vérifie $y(0) = 1$ et $y'(0) = 2$.",
+        "solution": "$y(0) = A = 1$.\n$y'(x) = 1 + \\mathrm{e}^{-2x}\\big[(-2A + 3B)\\cos 3x + (-2B - 3A)\\sin 3x\\big]$, donc $y'(0) = 1 - 2A + 3B = 2$ et $B = 1$. $$y(x) = x + \\mathrm{e}^{-2x}(\\cos 3x + \\sin 3x)$$"
+      },
+      {
+        "prompt": "Montrer que les courbes de toutes les solutions de $(E)$ ont la même asymptote en $+\\infty$.",
+        "solution": "$|A\\cos 3x + B\\sin 3x| \\le |A| + |B|$, donc $|y(x) - x| \\le (|A| + |B|)\\,\\mathrm{e}^{-2x} \\to 0$. La droite d'équation $y = x$ est asymptote à toutes ces courbes, quelles que soient les conditions initiales."
+      },
+      {
+        "prompt": "Résoudre maintenant $y'' + 4y' + 13y = 13x + 4 + 10\\,\\mathrm{e}^{-x}$.",
+        "hint": "Utiliser le principe de superposition.",
+        "solution": "On cherche une solution particulière pour le seul terme $10\\,\\mathrm{e}^{-x}$, sous la forme $\\lambda\\mathrm{e}^{-x}$ : $(1 - 4 + 13)\\lambda = 10$, donc $\\lambda = 1$. Par superposition, les solutions sont $$y(x) = x + \\mathrm{e}^{-x} + \\mathrm{e}^{-2x}\\big(A\\cos 3x + B\\sin 3x\\big)$$"
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Pourquoi les solutions sont-elles la somme d'une solution particulière et des solutions de l'équation homogène ?",
+        "solution": "Soit $y_p$ une solution de $(E)$. Par linéarité, $(y - y_p)'' + 4(y - y_p)' + 13(y - y_p) = (y'' + 4y' + 13y) - (13x + 4)$. Donc $y$ est solution de $(E)$ si et seulement si $y - y_p$ est solution de l'équation homogène."
+      },
+      {
+        "prompt": "Quelle est la forme des solutions de l'équation homogène si l'équation caractéristique a deux racines réelles ? Et si elle a une racine double ?",
+        "solution": "Deux racines réelles distinctes $r_1$ et $r_2$ : $y = A\\mathrm{e}^{r_1x} + B\\mathrm{e}^{r_2x}$. Une racine double $r_0$ : $y = (Ax + B)\\mathrm{e}^{r_0x}$. En physique, avec des racines négatives, ce sont les régimes apériodique et critique. Ici, on a un régime pseudo-périodique."
+      }
+    ]
   },
   {
     "id": "math-edo-variation",
     "chapterId": "03-equations-differentielles",
     "part": "analyse",
     "title": "Variation de la constante",
-    "context": "On considère $(F)$ : $x\\,y' + 2y = 4x^2$ sur $]0, +\\infty[$.",
+    "context": "On considère l'équation $(F)$ : $x\\,y' + 2y = 4x^2$.",
     "questions": [
       {
-        "prompt": "Résoudre $(F)$ par la méthode de variation de la constante.",
+        "prompt": "Résoudre $(F)$ sur $]0, +\\infty[$ par la méthode de variation de la constante.",
         "hint": "Commencer par diviser par $x$, qui n'est pas nul.",
-        "solution": "On divise par $x$ : $y' + \\frac{2}{x}y = 4x$. Homogène : $y_h = \\frac{C}{x^2}$. On pose $y = \\frac{C(x)}{x^2}$ : $\\frac{C'(x)}{x^2} = 4x$, donc $C'(x) = 4x^3$ et $C(x) = x^4$. Solutions : $$y(x) = x^2 + \\frac{C}{x^2}, \\quad C \\in \\mathbb{R}$$"
+        "solution": "On divise par $x \\neq 0$ : $y' + \\frac{2}{x}y = 4x$. Une primitive de $\\frac{2}{x}$ est $2\\ln x$, donc les solutions de l'équation homogène sont $y_h = C\\mathrm{e}^{-2\\ln x} = \\frac{C}{x^2}$.\nOn cherche $y = \\frac{C(x)}{x^2}$ : $\\frac{C'(x)}{x^2} = 4x$, donc $C'(x) = 4x^3$ et $C(x) = x^4 + K$. Les solutions sont $$y(x) = x^2 + \\frac{K}{x^2}, \\quad K \\in \\mathbb{R}$$"
       },
       {
-        "prompt": "Trouver la solution qui vérifie $y(1) = 2$, puis son minimum.",
-        "solution": "$1 + C = 2$ donne $C = 1$ : $y = x^2 + \\frac{1}{x^2}$. $y' = 2x - \\frac{2}{x^3} = \\frac{2(x^4 - 1)}{x^3}$ s'annule en $x = 1$ en passant de négatif à positif. Le minimum vaut $y(1) = 2$."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-integrales-impropres",
-    "chapterId": "09-integration-segments-impropres",
-    "part": "analyse",
-    "title": "Deux intégrales impropres",
-    "questions": [
-      {
-        "prompt": "Montrer que $\\int_1^{+\\infty} \\frac{\\mathrm{d}x}{x^2 + x}$ converge et calculer sa valeur.",
-        "hint": "Décomposer la fraction. Ne pas séparer l'intégrale en deux intégrales qui divergent.",
-        "solution": "La fonction est continue et positive sur $[1, +\\infty[$, et $\\frac{1}{x^2 + x} \\le \\frac{1}{x^2}$ : l'intégrale converge par comparaison à Riemann ($2 > 1$). De plus $\\frac{1}{x(x+1)} = \\frac{1}{x} - \\frac{1}{x+1}$, donc $$\\int_1^X \\frac{\\mathrm{d}x}{x^2+x} = \\left[\\ln\\frac{x}{x+1}\\right]_1^X = \\ln\\frac{X}{X+1} + \\ln 2 \\to \\ln 2$$"
+        "prompt": "Déterminer la solution qui vérifie $y(1) = 2$, puis l'étudier sur $]0, +\\infty[$ : variations, limites, minimum.",
+        "solution": "$1 + K = 2$ donne $K = 1$ : $y(x) = x^2 + \\frac{1}{x^2}$. $$y'(x) = 2x - \\frac{2}{x^3} = \\frac{2(x^4 - 1)}{x^3}$$ $y$ est décroissante sur $]0, 1]$ et croissante sur $[1, +\\infty[$. Elle tend vers $+\\infty$ en $0$ et en $+\\infty$. Son minimum vaut $y(1) = 2$."
       },
       {
-        "prompt": "Calculer $\\int_0^{+\\infty} x\\,\\mathrm{e}^{-2x}\\,\\mathrm{d}x$.",
-        "solution": "Sur $[0, X]$, par parties avec $u = x$ et $v' = \\mathrm{e}^{-2x}$ : $$\\left[-\\frac{x}{2}\\mathrm{e}^{-2x}\\right]_0^X + \\frac{1}{2}\\int_0^X \\mathrm{e}^{-2x}\\,\\mathrm{d}x = -\\frac{X}{2}\\mathrm{e}^{-2X} + \\frac{1 - \\mathrm{e}^{-2X}}{4}$$ Quand $X \\to +\\infty$, la limite vaut $\\frac{1}{4}$ (croissances comparées)."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-integrales-logarithme",
-    "chapterId": "09-integration-segments-impropres",
-    "part": "analyse",
-    "title": "Une suite d'intégrales",
-    "context": "Pour $n \\in \\mathbb{N}$, on pose $I_n = \\int_1^{\\mathrm{e}} (\\ln x)^n\\,\\mathrm{d}x$.",
-    "questions": [
-      {
-        "prompt": "Calculer $I_0$ et $I_1$.",
-        "solution": "$I_0 = \\mathrm{e} - 1$. $I_1 = \\big[x\\ln x - x\\big]_1^{\\mathrm{e}} = 0 - (-1) = 1$."
+        "prompt": "Retrouver les solutions de la question 1 sans variation de la constante, en posant $z(x) = x^2y(x)$.",
+        "hint": "Dériver $z$ et faire apparaître $x\\,y' + 2y$.",
+        "solution": "$z' = 2xy + x^2y' = x(xy' + 2y) = x \\times 4x^2 = 4x^3$. Donc $z = x^4 + K$ et $y = \\frac{z}{x^2} = x^2 + \\frac{K}{x^2}$."
       },
       {
-        "prompt": "Montrer que $I_{n+1} = \\mathrm{e} - (n+1)\\,I_n$, puis donner $I_2$.",
-        "hint": "Dériver $(\\ln x)^{n+1}$ fait apparaître $\\frac{1}{x}$.",
-        "solution": "Par parties, avec $u = (\\ln x)^{n+1}$ et $v' = 1$ : $$I_{n+1} = \\big[x(\\ln x)^{n+1}\\big]_1^{\\mathrm{e}} - \\int_1^{\\mathrm{e}} x \\cdot \\frac{(n+1)(\\ln x)^n}{x}\\,\\mathrm{d}x = \\mathrm{e} - (n+1)I_n$$ Donc $I_2 = \\mathrm{e} - 2I_1 = \\mathrm{e} - 2$."
-      },
-      {
-        "prompt": "Montrer que $I_n \\to 0$, puis donner un équivalent de $I_n$.",
-        "hint": "Utiliser le signe de $I_{n+1}$ dans la relation.",
-        "solution": "Sur $[1, \\mathrm{e}]$, $(\\ln x)^n \\ge 0$, donc $I_n \\ge 0$ pour tout $n$. La relation donne $(n+1)I_n = \\mathrm{e} - I_{n+1} \\le \\mathrm{e}$, donc $0 \\le I_n \\le \\frac{\\mathrm{e}}{n+1}$ et $I_n \\to 0$. Alors $(n+1)I_n = \\mathrm{e} - I_{n+1} \\to \\mathrm{e}$ : $I_n \\sim \\frac{\\mathrm{e}}{n}$."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-suite-racine",
-    "chapterId": "07-suites-limites-continuite",
-    "part": "analyse",
-    "title": "Une suite définie par une racine",
-    "context": "Soit $u_0 = 0$ et $u_{n+1} = \\sqrt{2 + u_n}$.",
-    "questions": [
-      {
-        "prompt": "Montrer que $0 \\le u_n \\le 2$ pour tout $n$.",
-        "solution": "Par récurrence. $u_0 = 0$ convient. Si $0 \\le u_n \\le 2$, alors $2 \\le 2 + u_n \\le 4$, et comme la racine carrée est croissante : $\\sqrt{2} \\le u_{n+1} \\le 2$. La propriété est vraie au rang $n + 1$."
-      },
-      {
-        "prompt": "Étudier la monotonie, puis la limite.",
-        "hint": "Étudier le signe de $u_{n+1}^2 - u_n^2$.",
-        "solution": "$u_{n+1}^2 - u_n^2 = 2 + u_n - u_n^2 = (2 - u_n)(1 + u_n) \\ge 0$, et les termes sont positifs : la suite est croissante. Croissante et majorée, elle converge vers $\\ell \\in [0, 2]$. La fonction $x \\mapsto \\sqrt{2 + x}$ est continue, donc $\\ell = \\sqrt{2 + \\ell}$, soit $\\ell^2 - \\ell - 2 = 0$ et $\\ell = 2$ (l'autre racine, $-1$, est négative)."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-dl-exp-sinus",
-    "chapterId": "08-derivabilite-developpements-limites",
-    "part": "analyse",
-    "title": "Développement limité et tangente",
-    "context": "Soit $f(x) = \\mathrm{e}^x \\sin x$.",
-    "questions": [
-      {
-        "prompt": "Déterminer le développement limité de $f$ en $0$ à l'ordre $3$.",
-        "solution": "$\\mathrm{e}^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$ et $\\sin x = x - \\frac{x^3}{6} + o(x^3)$. En ne gardant que les termes de degré au plus $3$ : $$f(x) = x + x^2 + \\left(\\frac{1}{2} - \\frac{1}{6}\\right)x^3 + o(x^3) = x + x^2 + \\frac{x^3}{3} + o(x^3)$$"
-      },
-      {
-        "prompt": "En déduire la tangente en $0$ et la position de la courbe.",
-        "solution": "La tangente a pour équation $y = x$. $f(x) - x \\sim x^2 > 0$ : la courbe est au-dessus de sa tangente près de $0$, des deux côtés."
-      },
-      {
-        "prompt": "Calculer $\\lim_{x \\to 0} \\frac{\\mathrm{e}^x \\sin x - x - x^2}{x^3}$.",
-        "solution": "D'après le développement, le numérateur est équivalent à $\\frac{x^3}{3}$ : la limite vaut $\\frac{1}{3}$."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-extremum-cubique",
-    "chapterId": "11-fonctions-plusieurs-variables",
-    "part": "analyse",
-    "title": "Points critiques d'une fonction de deux variables",
-    "context": "Soit $f(x, y) = x^3 + y^3 - 3xy$ sur $\\mathbb{R}^2$.",
-    "questions": [
-      {
-        "prompt": "Calculer le gradient et trouver les points critiques.",
-        "hint": "Remplacer $y$ par $x^2$ dans la seconde équation.",
-        "solution": "$\\overrightarrow{\\mathrm{grad}}\\,f = (3x^2 - 3y\\,;\\, 3y^2 - 3x)$. Il est nul si $y = x^2$ et $x = y^2$, donc $x = x^4$ : $x = 0$ ou $x = 1$. Points critiques : $(0, 0)$ et $(1, 1)$."
-      },
-      {
-        "prompt": "Le point $(0, 0)$ est-il un extremum ? Étudier $f(x, 0)$.",
-        "solution": "$f(0, 0) = 0$ et $f(x, 0) = x^3$, qui est positif si $x > 0$ et négatif si $x < 0$. Aussi près que l'on veut de $(0,0)$, $f$ prend des valeurs des deux signes : ce n'est pas un extremum."
-      },
-      {
-        "prompt": "Donner l'équation du plan tangent à la surface $z = f(x, y)$ au point $x = 2$, $y = 1$.",
-        "solution": "$f(2, 1) = 8 + 1 - 6 = 3$. $\\frac{\\partial f}{\\partial x}(2, 1) = 12 - 3 = 9$ et $\\frac{\\partial f}{\\partial y}(2, 1) = 3 - 6 = -3$. Plan tangent : $z = 3 + 9(x - 2) - 3(y - 1)$, soit $z = 9x - 3y - 12$."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-tetraedre",
-    "chapterId": "02-geometrie-plan-espace",
-    "part": "algebre",
-    "title": "Un tétraèdre dans l'espace",
-    "context": "Dans un repère orthonormé direct, $A(1, 0, 0)$, $B(0, 2, 0)$ et $C(0, 0, 3)$.",
-    "questions": [
-      {
-        "prompt": "Donner une équation du plan $(ABC)$.",
-        "hint": "Un produit vectoriel donne un vecteur normal.",
-        "solution": "$\\overrightarrow{AB} = (-1, 2, 0)$ et $\\overrightarrow{AC} = (-1, 0, 3)$. $\\overrightarrow{AB} \\wedge \\overrightarrow{AC} = (6, 3, 2)$ est normal au plan. Avec $A$ : $6x + 3y + 2z = 6$."
-      },
-      {
-        "prompt": "Calculer l'aire du triangle $ABC$ et la distance de $O$ au plan.",
-        "solution": "Aire : $\\frac{1}{2}\\sqrt{36 + 9 + 4} = \\frac{7}{2}$. Distance : $\\frac{\\vert 6 \\times 0 + 3 \\times 0 + 2 \\times 0 - 6 \\vert}{7} = \\frac{6}{7}$."
-      },
-      {
-        "prompt": "En déduire le volume du tétraèdre $OABC$ et vérifier autrement.",
-        "solution": "$V = \\frac{1}{3} \\times \\frac{7}{2} \\times \\frac{6}{7} = 1$. Vérification : $V = \\frac{1}{6}\\big\\vert\\det(\\overrightarrow{OA}, \\overrightarrow{OB}, \\overrightarrow{OC})\\big\\vert = \\frac{1 \\times 2 \\times 3}{6} = 1$."
-      }
-    ],
-    "asks": []
-  },
-  {
-    "id": "math-matrice-de-uns",
-    "chapterId": "06-reduction-endomorphismes",
-    "part": "algebre",
-    "title": "Puissances d'une matrice et système différentiel",
-    "context": "On considère la matrice réelle symétrique $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{pmatrix} \\in \\mathcal{M}_3(\\mathbb{R})$ et la matrice $M = A + 2 I_3$.",
-    "questions": [
-      {
-        "prompt": "Sans calculer de déterminant, déterminer le rang de $A$, en déduire que $0$ est valeur propre de $A$ en précisant la dimension de $E_0(A)$, puis trouver la dernière valeur propre à l'aide de la trace de $A$.",
-        "hint": "Les trois colonnes de $A$ sont identiques donc $\\text{rg}(A) = 1$. Utilisez le théorème du rang puis $\\text{Tr}(A) = \\lambda_1 + \\lambda_2 + \\lambda_3$.",
-        "solution": "Les 3 colonnes de $A$ sont égales à $(1,1,1)^T$, donc $\\text{rg}(A) = 1$. D'après le théorème du rang, $\\dim(\\ker A) = 3 - \\text{rg}(A) = 2$ : ainsi $\\lambda = 0$ est valeur propre de $A$ d'ordre au moins 2 ($\\dim E_0(A) = 2$). Comme $A$ est symétrique réelle, elle est diagonalisable et $\\text{Tr}(A) = 1 + 1 + 1 = 3 = 0 + 0 + \\lambda_3 \\implies \\lambda_3 = 3$ (de vecteur propre $V_3 = (1, 1, 1)^T$)."
-      },
-      {
-        "prompt": "En déduire les valeurs propres de $M = A + 2 I_3$, exprimer $A^k$ pour tout $k \\ge 1$, puis calculer explicitement $M^n$ pour tout $n \\in \\mathbb{N}$ à l'aide de la formule du binôme de Newton.",
-        "hint": "Vérifiez que $A^2 = 3A$, d'où $A^k = 3^{k-1}A$ pour $k \\ge 1$. Comme $A$ et $2I_3$ commutent, appliquez le binôme de Newton.",
-        "solution": "Les valeurs propres de $M = A + 2I_3$ sont $0+2 = 2$ (double) et $3+2 = 5$ (simple). Par calcul direct, $A^2 = 3A$, donc par récurrence $\\forall k \\ge 1, \\; A^k = 3^{k-1}A$. Comme $A$ et $2I_3$ commutent : $$M^n = (2I_3 + A)^n = 2^n I_3 + \\sum_{k=1}^n \\binom{n}{k} 2^{n-k} 3^{k-1} A = 2^n I_3 + \\frac{1}{3}\\left((2+3)^n - 2^n\\right)A = 2^n I_3 + \\frac{5^n - 2^n}{3}A$$"
-      },
-      {
-        "prompt": "Résoudre le système différentiel couplé $X'(t) = M\\,X(t)$ où $X(t) = (x(t), y(t), z(t))^T$ avec la condition initiale $X(0) = (1, 0, -1)^T$.",
-        "hint": "Remarquez que le vecteur initial $X(0) = (1, 0, -1)^T$ vérifie $x(0) + y(0) + z(0) = 0$, donc $X(0) \\in E_0(A) = E_2(M)$ !",
-        "solution": "On observe que $A\\,X(0) = (0, 0, 0)^T$, donc $M\\,X(0) = 2\\,X(0)$ : le vecteur initial $X(0)$ est un vecteur propre de $M$ associé à la valeur propre $\\lambda = 2$. La solution unique du problème de Cauchy est donc immédiatement : $$X(t) = \\mathrm{e}^{2t}\\,X(0) = \\begin{pmatrix} \\mathrm{e}^{2t} \\\\ 0 \\\\ -\\mathrm{e}^{2t} \\end{pmatrix}$$"
+        "prompt": "L'équation $(F)$ a-t-elle des solutions sur $\\mathbb{R}$ tout entier ?",
+        "hint": "Résoudre aussi sur $]-\\infty, 0[$, puis regarder ce qui se passe en $0$.",
+        "solution": "Sur $]-\\infty, 0[$, le même calcul donne $y = x^2 + \\frac{K_2}{x^2}$. Une solution sur $\\mathbb{R}$ est dérivable en $0$, donc elle a une limite finie en $0$ des deux côtés. Cela impose $K = 0$ et $K_2 = 0$, donc $y = x^2$.\nRéciproquement, $y = x^2$ vérifie $x \\times 2x + 2x^2 = 4x^2$ pour tout $x$, même en $0$. C'est la seule solution sur $\\mathbb{R}$."
       }
     ],
     "asks": [
       {
-        "prompt": "Donner la définition d'une valeur propre et d'un vecteur propre d'une matrice $A \\in \\mathcal{M}_n(\\mathbb{R})$. Énoncer la condition nécessaire et suffisante de diagonalisabilité portant sur les dimensions des sous-espaces propres $E_\\lambda = \\ker(A - \\lambda I_n)$, ainsi que le théorème spectral pour les matrices symétriques réelles.",
-        "solution": "$\\lambda$ est valeur propre de $A$ s'il existe $X \\neq 0$ tel que $AX = \\lambda X$, soit $\\det(A - \\lambda I_n) = 0$. $A$ est diagonalisable sur $\\mathbb{R}$ si et seulement si son polynôme caractéristique est scindé sur $\\mathbb{R}$ et pour chaque valeur propre $\\lambda_i$ de multiplicité algébrique $m_i$, $\\dim E_{\\lambda_i} = n - \\text{rg}(A - \\lambda_i I_n) = m_i$. Théorème spectral : toute matrice symétrique réelle ($A^T = A$) est diagonalisable dans une base orthonormée de vecteurs propres ($A = P D P^T$ avec $P^{-1} = P^T$)."
+        "prompt": "Démontrer que les solutions de $y' + a(x)\\,y = 0$ sur un intervalle sont les fonctions $C\\mathrm{e}^{-A(x)}$, où $A$ est une primitive de $a$.",
+        "solution": "On pose $u(x) = y(x)\\,\\mathrm{e}^{A(x)}$. Alors $u' = (y' + a\\,y)\\,\\mathrm{e}^{A}$. Donc $y$ est solution si et seulement si $u' = 0$, c'est-à-dire si $u$ est une constante $C$ (on est sur un intervalle). Cela donne $y = C\\mathrm{e}^{-A}$."
+      },
+      {
+        "prompt": "Deux courbes de solutions de $(F)$ sur $]0, +\\infty[$ peuvent-elles se couper ?",
+        "solution": "Non, sauf si elles sont confondues. Si $x_0^2 + \\frac{K}{x_0^2} = x_0^2 + \\frac{K'}{x_0^2}$, alors $K = K'$. Par chaque point du demi-plan $x > 0$ passe une seule courbe : une condition initiale détermine une seule solution."
+      }
+    ]
+  },
+  {
+    "id": "math-systeme-parametre",
+    "chapterId": "04-systemes-lineaires-matrices",
+    "part": "algebre",
+    "title": "Un système avec un paramètre",
+    "context": "Soit $m \\in \\mathbb{R}$. On considère le système $$\\begin{cases} x + y + mz = 1 \\\\ x + my + z = 1 \\\\ mx + y + z = 1 \\end{cases}$$",
+    "questions": [
+      {
+        "prompt": "Pour quelles valeurs de $m$ le système a-t-il une solution unique ?",
+        "hint": "Ajouter toutes les colonnes à la première, puis factoriser par $m + 2$.",
+        "solution": "On ajoute les colonnes $2$ et $3$ à la première, on factorise par $m + 2$, puis on soustrait la première ligne aux deux autres : $$\\begin{vmatrix} 1 & 1 & m \\\\ 1 & m & 1 \\\\ m & 1 & 1 \\end{vmatrix} = (m + 2)\\begin{vmatrix} 1 & 1 & m \\\\ 1 & m & 1 \\\\ 1 & 1 & 1 \\end{vmatrix} = (m + 2)\\begin{vmatrix} 1 & 1 & m \\\\ 0 & m - 1 & 1 - m \\\\ 0 & 0 & 1 - m \\end{vmatrix}$$ Le déterminant vaut $-(m - 1)^2(m + 2)$. La solution est unique si et seulement si $m \\neq 1$ et $m \\neq -2$."
+      },
+      {
+        "prompt": "Résoudre le système dans chaque cas.",
+        "solution": "**Si $m \\neq 1$ et $m \\neq -2$.** Le système est symétrique en $x$, $y$, $z$ : on essaie $x = y = z$. Alors $(m + 2)x = 1$, donc $x = y = z = \\frac{1}{m + 2}$. C'est une solution, et on sait qu'il n'y en a qu'une.\n**Si $m = 1$.** Les trois équations sont identiques : $x + y + z = 1$. Les solutions sont les $(x, y, 1 - x - y)$.\n**Si $m = -2$.** La somme des trois équations donne $0 = 3$ : il n'y a pas de solution."
+      },
+      {
+        "prompt": "Interpréter ces résultats avec des plans de l'espace.",
+        "solution": "Chaque équation est celle d'un plan. En général, les trois plans se coupent en un seul point. Si $m = 1$, ils sont confondus. Si $m = -2$, les vecteurs normaux $(1, 1, -2)$, $(1, -2, 1)$ et $(-2, 1, 1)$ ne sont pas colinéaires deux à deux : les plans se coupent deux à deux suivant des droites. Ces trois droites sont parallèles, dirigées par $(1, 1, 1)$ : les plans forment un prisme, sans point commun."
+      },
+      {
+        "prompt": "On prend $m = -2$ et on remplace le second membre par $(a, b, c)$. À quelle condition le système a-t-il des solutions ? Combien ?",
+        "hint": "Additionner les trois équations.",
+        "solution": "La somme des trois équations donne $0 = a + b + c$ : cette condition est nécessaire.\nSi elle est vérifiée, la troisième équation est l'opposée de la somme des deux premières : on peut la supprimer. Il reste deux plans qui ne sont pas parallèles, donc une droite de solutions. La condition $a + b + c = 0$ suffit, et il y a alors une infinité de solutions."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Quel est le rang de la matrice du système, selon $m$ ?",
+        "solution": "Si $m \\neq 1$ et $m \\neq -2$, la matrice est inversible : le rang vaut $3$. Si $m = 1$, les trois lignes sont égales : le rang vaut $1$. Si $m = -2$, les deux premières lignes ne sont pas proportionnelles et la somme des trois lignes est nulle : le rang vaut $2$."
+      },
+      {
+        "prompt": "Si le second membre est nul, que peut-on dire des solutions ?",
+        "solution": "Le système est homogène : $(0, 0, 0)$ est toujours solution. C'est la seule si la matrice est inversible. Pour $m = 1$, les solutions forment le plan $x + y + z = 0$. Pour $m = -2$, elles forment la droite $\\operatorname{Vect}(1, 1, 1)$. La dimension vaut chaque fois $3$ moins le rang."
+      }
+    ]
+  },
+  {
+    "id": "math-polynome-miroir",
+    "chapterId": "04-systemes-lineaires-matrices",
+    "part": "algebre",
+    "title": "Un polynôme qui se lit dans les deux sens",
+    "context": "On considère $P = X^4 - 5X^3 + 8X^2 - 5X + 1$. Ses coefficients sont les mêmes de gauche à droite et de droite à gauche.",
+    "questions": [
+      {
+        "prompt": "Montrer que $1$ est racine de $P$ et déterminer sa multiplicité.",
+        "hint": "Calculer $P(1)$, $P'(1)$, $P''(1)$, jusqu'à trouver un nombre non nul.",
+        "solution": "$P(1) = 1 - 5 + 8 - 5 + 1 = 0$. $P' = 4X^3 - 15X^2 + 16X - 5$, donc $P'(1) = 0$. $P'' = 12X^2 - 30X + 16$, donc $P''(1) = -2 \\neq 0$. Le nombre $1$ est une racine double de $P$."
+      },
+      {
+        "prompt": "Montrer que si $\\alpha$ est racine de $P$, alors $\\alpha \\neq 0$ et $\\frac{1}{\\alpha}$ est racine de $P$.",
+        "solution": "$P(0) = 1 \\neq 0$, donc $\\alpha \\neq 0$. On divise $P(\\alpha) = 0$ par $\\alpha^4$ : $$1 - \\frac{5}{\\alpha} + \\frac{8}{\\alpha^2} - \\frac{5}{\\alpha^3} + \\frac{1}{\\alpha^4} = 0$$ C'est exactement $P\\left(\\frac{1}{\\alpha}\\right) = 0$, car les coefficients sont symétriques."
+      },
+      {
+        "prompt": "Pour $x \\neq 0$, on pose $y = x + \\frac{1}{x}$. Exprimer $\\frac{P(x)}{x^2}$ en fonction de $y$. En déduire toutes les racines de $P$.",
+        "hint": "Commencer par calculer $y^2$.",
+        "solution": "$y^2 = x^2 + 2 + \\frac{1}{x^2}$, donc $$\\frac{P(x)}{x^2} = \\left(x^2 + \\frac{1}{x^2}\\right) - 5\\left(x + \\frac{1}{x}\\right) + 8 = y^2 - 5y + 6 = (y - 2)(y - 3)$$\n$y = 2$ donne $x^2 - 2x + 1 = 0$ : on retrouve la racine double $1$. $y = 3$ donne $x^2 - 3x + 1 = 0$ : $x = \\frac{3 \\pm \\sqrt{5}}{2}$."
+      },
+      {
+        "prompt": "Factoriser $P$ dans $\\mathbb{R}[X]$, puis résoudre l'inéquation $P(x) > 0$.",
+        "solution": "$P = (X - 1)^2(X - a)(X - b)$ avec $a = \\frac{3 - \\sqrt{5}}{2}$ et $b = \\frac{3 + \\sqrt{5}}{2}$.\n$(x - 1)^2$ est strictement positif, sauf en $1$. Le trinôme $x^2 - 3x + 1$ est strictement positif à l'extérieur de ses racines. Comme $a < 1 < b$, le point $1$ n'est pas dans cette zone. L'ensemble des solutions est $]-\\infty, a[ \\,\\cup\\, ]b, +\\infty[$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Contrôler les racines avec leur somme et leur produit.",
+        "solution": "Pour un polynôme de degré $4$ de coefficient dominant $1$, la somme des racines, comptées avec leur multiplicité, est l'opposé du coefficient de $X^3$, soit $5$. Le produit est le coefficient constant, soit $1$. On trouve bien $1 + 1 + a + b = 2 + 3 = 5$ et $1 \\times 1 \\times ab = \\frac{9 - 5}{4} = 1$."
+      },
+      {
+        "prompt": "Quelle est la forme de la factorisation d'un polynôme à coefficients réels, dans $\\mathbb{C}[X]$ puis dans $\\mathbb{R}[X]$ ?",
+        "solution": "Dans $\\mathbb{C}[X]$, tout polynôme non constant est un produit de facteurs de degré $1$ : c'est le théorème de d'Alembert-Gauss. Si les coefficients sont réels, une racine non réelle $\\alpha$ va avec son conjugué $\\bar{\\alpha}$, de même multiplicité. On regroupe $(X - \\alpha)(X - \\bar{\\alpha}) = X^2 - 2\\operatorname{Re}(\\alpha)X + |\\alpha|^2$. Dans $\\mathbb{R}[X]$, les facteurs sont donc de degré $1$, ou de degré $2$ avec un discriminant strictement négatif."
+      }
+    ]
+  },
+  {
+    "id": "math-matrices-exponentielles",
+    "chapterId": "04-systemes-lineaires-matrices",
+    "part": "algebre",
+    "title": "Des matrices qui imitent l'exponentielle",
+    "context": "On pose $N = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$ et, pour tout réel $t$, $E(t) = I_3 + tN + \\frac{t^2}{2}N^2$.",
+    "questions": [
+      {
+        "prompt": "Calculer $N^2$ et $N^3$, puis écrire la matrice $E(t)$.",
+        "solution": "$N^2 = \\begin{pmatrix} 0 & 0 & 1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$ et $N^3 = 0$, donc $$E(t) = \\begin{pmatrix} 1 & t & \\frac{t^2}{2} \\\\ 0 & 1 & t \\\\ 0 & 0 & 1 \\end{pmatrix}$$"
+      },
+      {
+        "prompt": "Montrer que $E(s)\\,E(t) = E(s + t)$ pour tous réels $s$ et $t$.",
+        "hint": "Garder la lettre $N$ dans le calcul et utiliser $N^3 = 0$.",
+        "solution": "On développe. Les termes en $N^3$ et $N^4$ sont nuls : $$E(s)E(t) = I_3 + (s + t)N + \\left(\\frac{s^2}{2} + st + \\frac{t^2}{2}\\right)N^2 = I_3 + (s + t)N + \\frac{(s + t)^2}{2}N^2 = E(s + t)$$"
+      },
+      {
+        "prompt": "En déduire que $E(t)$ est inversible, puis donner $E(t)^{-1}$ et $E(t)^n$ pour $n \\in \\mathbb{N}$.",
+        "solution": "$E(t)\\,E(-t) = E(0) = I_3$ : $E(t)$ est inversible et $E(t)^{-1} = E(-t)$.\nPar récurrence, $E(t)^n = E(nt)$ : c'est vrai pour $n = 0$, et $E(t)^{n+1} = E(nt)\\,E(t) = E\\big((n+1)t\\big)$. Donc $$E(t)^n = \\begin{pmatrix} 1 & nt & \\frac{n^2t^2}{2} \\\\ 0 & 1 & nt \\\\ 0 & 0 & 1 \\end{pmatrix}$$"
+      },
+      {
+        "prompt": "On pose $X(t) = E(t)X_0$, où $X_0$ est une colonne fixée. Montrer que $X'(t) = N\\,X(t)$. En déduire une solution du système $x' = y$, $y' = z$, $z' = 0$ avec $x(0) = 1$, $y(0) = 0$ et $z(0) = 2$.",
+        "solution": "En dérivant chaque terme : $E'(t) = N + tN^2$. Or $N\\,E(t) = N + tN^2 + \\frac{t^2}{2}N^3 = N + tN^2$. Donc $E'(t) = N\\,E(t)$ et $X'(t) = N\\,X(t)$.\nLe système s'écrit $X' = NX$ avec $X = (x, y, z)^T$. Avec $X_0 = (1, 0, 2)^T$ : $$x(t) = 1 + t^2, \\quad y(t) = 2t, \\quad z(t) = 2$$ C'est un mouvement d'accélération constante : $x$ est la position, $y$ la vitesse et $z$ l'accélération."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "La matrice $N$ est-elle diagonalisable ?",
+        "solution": "Non. $N$ est triangulaire avec des zéros sur la diagonale : sa seule valeur propre est $0$. Si elle était diagonalisable, elle serait semblable à la matrice nulle, donc nulle. Ce n'est pas le cas."
+      },
+      {
+        "prompt": "A-t-on $(A + B)^2 = A^2 + 2AB + B^2$ pour toutes matrices carrées $A$ et $B$ de même taille ?",
+        "solution": "Non : $(A + B)^2 = A^2 + AB + BA + B^2$. L'égalité est vraie si et seulement si $AB = BA$. C'est aussi la condition à vérifier avant d'utiliser la formule du binôme. Ici, $I_3$ et $N$ commutent."
       }
     ]
   },
@@ -241,41 +428,828 @@
     "chapterId": "05-espaces-vectoriels",
     "part": "algebre",
     "title": "Projection sur un plan",
-    "context": "Soit $p$ l'endomorphisme de $\\mathbb{R}^3$ de matrice $P = \\frac{1}{3}\\begin{pmatrix} 2 & -1 & -1 \\\\ -1 & 2 & -1 \\\\ -1 & -1 & 2 \\end{pmatrix}$ dans la base canonique.",
+    "context": "Soit $p$ l'endomorphisme de $\\mathbb{R}^3$ dont la matrice dans la base canonique est $$P = \\frac{1}{3}\\begin{pmatrix} 2 & -1 & -1 \\\\ -1 & 2 & -1 \\\\ -1 & -1 & 2 \\end{pmatrix}$$",
     "questions": [
       {
         "prompt": "Calculer $P^2$. Que peut-on en conclure ?",
-        "hint": "Écrire $P = I_3 - \\frac{1}{3}J$, où $J$ ne contient que des $1$ et $J^2 = 3J$.",
-        "solution": "On trouve $P^2 = P$ : $p$ est un projecteur, sur $\\operatorname{Im} p$ parallèlement à $\\operatorname{Ker} p$."
+        "hint": "Écrire $P = I_3 - \\frac{1}{3}J$, où $J$ ne contient que des $1$.",
+        "solution": "$P = I_3 - \\frac{1}{3}J$, où $J$ ne contient que des $1$, et $J^2 = 3J$. Donc $$P^2 = I_3 - \\frac{2}{3}J + \\frac{1}{9}J^2 = I_3 - \\frac{2}{3}J + \\frac{1}{3}J = P$$ $p$ est un projecteur : c'est la projection sur $\\operatorname{Im}p$ parallèlement à $\\operatorname{Ker}p$."
       },
       {
-        "prompt": "Déterminer $\\operatorname{Ker} p$ et $\\operatorname{Im} p$.",
-        "solution": "$PX = 0$ équivaut à $x = y = z$ : $\\operatorname{Ker} p = \\operatorname{Vect}(1, 1, 1)$. Par le théorème du rang, $\\dim \\operatorname{Im} p = 2$. Dans chaque colonne, la somme des coefficients est nulle : $\\operatorname{Im} p$ est le plan $x + y + z = 0$."
+        "prompt": "Déterminer $\\operatorname{Ker}p$ et $\\operatorname{Im}p$.",
+        "solution": "$PX = 0$ équivaut à $x = y = z = \\frac{x + y + z}{3}$ : $\\operatorname{Ker}p = \\operatorname{Vect}(1, 1, 1)$, de dimension $1$. Par le théorème du rang, $\\dim\\operatorname{Im}p = 2$. Dans chaque colonne de $P$, la somme des coefficients est nulle : l'image est contenue dans le plan $x + y + z = 0$. Les dimensions sont égales, donc $\\operatorname{Im}p$ est ce plan."
       },
       {
-        "prompt": "Montrer que la projection est orthogonale, puis calculer la distance de $M(1, 2, 3)$ à ce plan.",
-        "solution": "$(1, 1, 1)$ est normal au plan $x + y + z = 0$, donc le noyau est orthogonal à l'image. $M - p(M) = \\frac{1+2+3}{3}(1, 1, 1) = (2, 2, 2)$, de norme $2\\sqrt{3}$ : la distance vaut $2\\sqrt{3}$."
+        "prompt": "Montrer que la projection est orthogonale, puis calculer la distance de $M(1, 2, 3)$ au plan $\\operatorname{Im}p$.",
+        "solution": "$(1, 1, 1)$ est normal au plan $x + y + z = 0$ : le noyau est orthogonal à l'image. $p(M)$ est donc le projeté orthogonal de $M$, et la distance est la norme de $M - p(M)$.\n$M - p(M) = \\frac{1}{3}JM = \\frac{1 + 2 + 3}{3}(1, 1, 1) = (2, 2, 2)$, de norme $2\\sqrt{3}$."
+      },
+      {
+        "prompt": "On pose $s = 2p - \\mathrm{id}$. Calculer $s \\circ s$, reconnaître $s$, puis calculer $s(M)$.",
+        "hint": "Développer $(2p - \\mathrm{id}) \\circ (2p - \\mathrm{id})$.",
+        "solution": "Comme $p \\circ p = p$ : $s \\circ s = 4\\,p \\circ p - 4p + \\mathrm{id} = \\mathrm{id}$. $s$ est une symétrie : elle laisse fixes les vecteurs de $\\operatorname{Im}p$ et change en leur opposé ceux de $\\operatorname{Ker}p$. C'est la symétrie orthogonale par rapport au plan $x + y + z = 0$.\n$p(M) = (1, 2, 3) - (2, 2, 2) = (-1, 0, 1)$, donc $s(M) = 2p(M) - M = (-3, -2, -1)$."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Quelle est la matrice de $p$ dans une base bien choisie ? Comparer sa trace à celle de $P$.",
+        "solution": "On choisit deux vecteurs qui forment une base de $\\operatorname{Im}p$, puis $(1, 1, 1)$. La matrice de $p$ est alors $\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$, de trace $2$. C'est aussi la trace de $P$ : $\\frac{2 + 2 + 2}{3} = 2$. La trace ne dépend pas de la base. Pour un projecteur, elle est égale au rang."
+      },
+      {
+        "prompt": "Comment montre-t-on que deux sous-espaces $F$ et $G$ de $\\mathbb{R}^3$ sont supplémentaires ? L'appliquer au noyau et à l'image de $p$.",
+        "solution": "On montre que $F \\cap G = \\{0\\}$ et que $\\dim F + \\dim G = 3$. Ici, un vecteur $\\lambda(1, 1, 1)$ du noyau est dans l'image si $3\\lambda = 0$, donc si $\\lambda = 0$ : l'intersection est réduite à $\\{0\\}$. De plus $1 + 2 = 3$ : ils sont supplémentaires."
+      }
+    ]
   },
   {
-    "id": "math-systeme-parametre",
-    "chapterId": "04-systemes-lineaires-matrices",
+    "id": "math-noyau-polynomes",
+    "chapterId": "05-espaces-vectoriels",
     "part": "algebre",
-    "title": "Un système avec un paramètre",
-    "context": "Soit $m \\in \\mathbb{R}$ et le système $\\begin{cases} x + y + mz = 1 \\\\ x + my + z = 1 \\\\ mx + y + z = 1 \\end{cases}$",
+    "title": "Une application linéaire sur les polynômes",
+    "context": "On note $E = \\mathbb{R}_2[X]$ l'espace des polynômes réels de degré au plus $2$. Pour $P \\in E$, on pose $$f(P) = 2P - (X + 1)P'$$",
     "questions": [
       {
-        "prompt": "Pour quelles valeurs de $m$ le système a-t-il une solution unique ?",
-        "hint": "Ajouter toutes les colonnes à la première, puis factoriser par $m + 2$.",
-        "solution": "Le déterminant vaut $\\begin{vmatrix} 1 & 1 & m \\\\ 1 & m & 1 \\\\ m & 1 & 1 \\end{vmatrix} = -(m - 1)^2(m + 2)$. La solution est unique si $m \\ne 1$ et $m \\ne -2$."
+        "prompt": "Montrer que $f$ est un endomorphisme de $E$.",
+        "hint": "Il y a deux choses à vérifier : la linéarité, et le degré de $f(P)$.",
+        "solution": "**Linéarité.** Pour $P, Q \\in E$ et $\\lambda \\in \\mathbb{R}$ : $f(\\lambda P + Q) = 2(\\lambda P + Q) - (X + 1)(\\lambda P' + Q') = \\lambda f(P) + f(Q)$.\n**Arrivée dans $E$.** Si $\\deg P \\le 2$, alors $\\deg P' \\le 1$ et $\\deg\\big((X + 1)P'\\big) \\le 2$, donc $f(P) \\in E$."
       },
       {
-        "prompt": "Résoudre dans chaque cas.",
-        "solution": "Si $m \\ne 1$ et $m \\ne -2$ : par symétrie, $x = y = z = \\frac{1}{m + 2}$, et c'est la seule solution. Si $m = 1$ : une seule équation, $x + y + z = 1$, donc un plan de solutions. Si $m = -2$ : la somme des trois équations donne $0 = 3$, il n'y a pas de solution."
+        "prompt": "Écrire la matrice de $f$ dans la base $(1, X, X^2)$.",
+        "solution": "$f(1) = 2$, $f(X) = 2X - (X + 1) = -1 + X$ et $f(X^2) = 2X^2 - 2X(X + 1) = -2X$. On range ces résultats en colonnes : $$\\begin{pmatrix} 2 & -1 & 0 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$"
+      },
+      {
+        "prompt": "Déterminer le noyau et l'image de $f$. L'application $f$ est-elle bijective ?",
+        "solution": "$P = a + bX + cX^2$ est dans le noyau si $2a - b = 0$ et $b - 2c = 0$ : $b = 2c$ et $a = c$. Donc $P = c(1 + 2X + X^2)$ et $\\operatorname{Ker}f = \\operatorname{Vect}\\big((X + 1)^2\\big)$.\nPar le théorème du rang, $\\dim\\operatorname{Im}f = 3 - 1 = 2$. L'image est engendrée par $2$, $-1 + X$ et $-2X$, qui sont tous dans $\\mathbb{R}_1[X]$, de dimension $2$ : $\\operatorname{Im}f = \\mathbb{R}_1[X]$.\nLe noyau n'est pas réduit à $\\{0\\}$ : $f$ n'est pas injective, donc pas bijective."
+      },
+      {
+        "prompt": "Résoudre dans $E$ l'équation $f(P) = X$.",
+        "hint": "Chercher d'abord une solution particulière dans les calculs de la question 2.",
+        "solution": "$f(X^2) = -2X$, donc $f\\left(-\\frac{1}{2}X^2\\right) = X$ : on a une solution particulière. Par linéarité, $f(P) = X$ équivaut à $P + \\frac{1}{2}X^2 \\in \\operatorname{Ker}f$. Les solutions sont $$P = -\\frac{1}{2}X^2 + c(X + 1)^2, \\quad c \\in \\mathbb{R}$$"
+      },
+      {
+        "prompt": "Calculer $f\\big((X + 1)^k\\big)$ pour $k = 0, 1, 2$. Que peut-on en conclure ?",
+        "solution": "$f\\big((X + 1)^k\\big) = 2(X + 1)^k - (X + 1) \\times k(X + 1)^{k-1} = (2 - k)(X + 1)^k$ (pour $k = 0$, $f(1) = 2$).\nLes polynômes $1$, $X + 1$ et $(X + 1)^2$ sont de degrés différents : ils forment une base de $E$. Ce sont des vecteurs propres, pour les valeurs propres $2$, $1$ et $0$. Donc $f$ est diagonalisable."
       }
     ],
-    "asks": []
+    "asks": [
+      {
+        "prompt": "Énoncer le théorème du rang.",
+        "solution": "Si $f$ est une application linéaire de $E$ dans $F$ et si $E$ est de dimension finie, alors $$\\dim E = \\dim\\operatorname{Ker}f + \\operatorname{rg}f, \\quad \\text{avec } \\operatorname{rg}f = \\dim\\operatorname{Im}f$$ C'est la dimension de l'espace **de départ** qui apparaît. Le théorème ne dit pas que le noyau et l'image sont supplémentaires."
+      },
+      {
+        "prompt": "Ici, $\\operatorname{Ker}f$ et $\\operatorname{Im}f$ sont-ils supplémentaires dans $E$ ?",
+        "solution": "Oui. $c(X + 1)^2$ est de degré $2$ si $c \\neq 0$ : il n'est alors pas dans $\\mathbb{R}_1[X]$. L'intersection est donc réduite à $\\{0\\}$, et la somme des dimensions vaut $1 + 2 = 3 = \\dim E$."
+      }
+    ]
+  },
+  {
+    "id": "math-noyau-image",
+    "chapterId": "05-espaces-vectoriels",
+    "part": "algebre",
+    "title": "Noyau et image selon un paramètre",
+    "context": "Pour $a \\in \\mathbb{R}$, on note $f_a$ l'endomorphisme de $\\mathbb{R}^3$ dont la matrice dans la base canonique est $$M_a = \\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & 1 & -1 \\\\ 1 & -1 & a \\end{pmatrix}$$",
+    "questions": [
+      {
+        "prompt": "Déterminer le rang de $M_a$ selon la valeur de $a$.",
+        "hint": "Échelonner la matrice par des opérations sur les lignes.",
+        "solution": "On fait $L_2 \\leftarrow L_2 - 2L_1$ et $L_3 \\leftarrow L_3 - L_1$ : $$\\begin{pmatrix} 1 & 2 & 1 \\\\ 0 & -3 & -3 \\\\ 0 & -3 & a - 1 \\end{pmatrix}$$ Puis $L_3 \\leftarrow L_3 - L_2$ : $$\\begin{pmatrix} 1 & 2 & 1 \\\\ 0 & -3 & -3 \\\\ 0 & 0 & a + 2 \\end{pmatrix}$$ Le rang vaut $3$ si $a \\neq -2$, et $2$ si $a = -2$."
+      },
+      {
+        "prompt": "On prend maintenant $a = -2$ et on note $f = f_{-2}$. Déterminer une base de $\\operatorname{Ker}f$.",
+        "solution": "Avec la matrice échelonnée : $y + z = 0$ et $x + 2y + z = 0$. Donc $y = -z$ et $x = z$ : $\\operatorname{Ker}f = \\operatorname{Vect}(1, -1, 1)$."
+      },
+      {
+        "prompt": "Déterminer une base de $\\operatorname{Im}f$, puis une équation de ce plan.",
+        "solution": "Le rang vaut $2$. Les deux premières colonnes, $(1, 2, 1)$ et $(2, 1, -1)$, ne sont pas colinéaires : elles forment une base de l'image. Un vecteur normal est $(1, 2, 1) \\wedge (2, 1, -1) = (-3, 3, -3)$, colinéaire à $(1, -1, 1)$. L'image a pour équation $x - y + z = 0$."
+      },
+      {
+        "prompt": "Résoudre $f(u) = (3, 3, 0)$, puis $f(u) = (1, 0, 0)$.",
+        "hint": "Vérifier d'abord si le second membre est dans l'image.",
+        "solution": "$3 - 3 + 0 = 0$ : $(3, 3, 0)$ est dans l'image. C'est la somme des deux premières colonnes, donc $u_0 = (1, 1, 0)$ est une solution. Toutes les solutions sont $$u = (1, 1, 0) + \\lambda(1, -1, 1), \\quad \\lambda \\in \\mathbb{R}$$\n$1 - 0 + 0 = 1 \\neq 0$ : $(1, 0, 0)$ n'est pas dans l'image. La seconde équation n'a pas de solution."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Pour $a \\neq -2$, que peut-on dire de $f_a$ ?",
+        "solution": "Son rang vaut $3$ : $f_a$ est surjectif. Pour un endomorphisme en dimension finie, « injectif », « surjectif » et « bijectif » sont équivalents, grâce au théorème du rang. Donc $f_a$ est bijectif : l'équation $f_a(u) = b$ a une solution unique pour tout $b$."
+      },
+      {
+        "prompt": "Pour $a = -2$, le noyau est dirigé par un vecteur normal à l'image. Est-ce un hasard ?",
+        "solution": "Non : la matrice $M = M_{-2}$ est symétrique. Soit $u$ un vecteur du noyau et $U$ sa colonne de coordonnées : $MU = 0$. Alors, pour toute colonne $V$, le produit scalaire de $U$ et de $MV$ vaut $U^T M V = (MU)^T V = 0$. Le vecteur $u$ est donc orthogonal à tous les vecteurs de l'image."
+      }
+    ]
+  },
+  {
+    "id": "math-carres-magiques",
+    "chapterId": "05-espaces-vectoriels",
+    "part": "algebre",
+    "title": "Les carrés magiques",
+    "context": "Une matrice $3 \\times 3$ à coefficients réels est dite *magique* si ses trois lignes, ses trois colonnes et ses deux diagonales ont la même somme. On note $E$ l'ensemble de ces matrices et, pour $M \\in E$, $s(M)$ cette somme commune. Par exemple, $$M_0 = \\begin{pmatrix} 2 & 7 & 6 \\\\ 9 & 5 & 1 \\\\ 4 & 3 & 8 \\end{pmatrix} \\in E \\quad \\text{et} \\quad s(M_0) = 15$$",
+    "questions": [
+      {
+        "prompt": "Montrer que $E$ est un sous-espace vectoriel de $\\mathcal{M}_3(\\mathbb{R})$ et que $s$ est une application linéaire de $E$ dans $\\mathbb{R}$.",
+        "solution": "La matrice nulle est magique, de somme $0$. Soit $M, M' \\in E$ et $\\lambda \\in \\mathbb{R}$. Chaque ligne, colonne ou diagonale de $\\lambda M + M'$ a pour somme $\\lambda s(M) + s(M')$ : c'est toujours la même. Donc $\\lambda M + M' \\in E$ et $s(\\lambda M + M') = \\lambda s(M) + s(M')$."
+      },
+      {
+        "prompt": "Montrer que le coefficient central d'une matrice magique $M$ vaut $\\frac{s(M)}{3}$.",
+        "hint": "Additionner les quatre alignements qui passent par le centre.",
+        "solution": "On ajoute la ligne du milieu, la colonne du milieu et les deux diagonales : on trouve $4s$. Dans ce total, chaque coefficient est compté une fois, sauf le centre $e$, compté quatre fois. Or la somme de tous les coefficients vaut $3s$ (trois lignes). Donc $4s = 3s + 3e$ et $e = \\frac{s}{3}$."
+      },
+      {
+        "prompt": "Déterminer toutes les matrices magiques de somme nulle. En déduire la dimension de $\\operatorname{Ker}s$.",
+        "hint": "Le centre vaut $0$. Appeler $a$ et $c$ les deux coins du haut et compléter.",
+        "solution": "Le centre est nul. Deux coefficients opposés par rapport au centre sont donc de signes contraires. Avec $a$ et $c$ dans les coins du haut, la première ligne et la première colonne donnent le reste : $$M = \\begin{pmatrix} a & -a - c & c \\\\ c - a & 0 & a - c \\\\ -c & a + c & -a \\end{pmatrix} = a\\begin{pmatrix} 1 & -1 & 0 \\\\ -1 & 0 & 1 \\\\ 0 & 1 & -1 \\end{pmatrix} + c\\begin{pmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 0 \\end{pmatrix}$$ On vérifie que les huit sommes sont nulles. Notons $A$ et $C$ ces deux matrices : elles ne sont pas colinéaires, donc $(A, C)$ est une base de $\\operatorname{Ker}s$, de dimension $2$."
+      },
+      {
+        "prompt": "En déduire la dimension de $E$ et une base de $E$.",
+        "solution": "$s$ est linéaire, à valeurs dans $\\mathbb{R}$ et non nulle ($s(M_0) = 15$) : son rang vaut $1$. Par le théorème du rang, $\\dim E = 2 + 1 = 3$.\nLa matrice $J$ dont tous les coefficients valent $1$ est magique, de somme $3$ : elle n'est pas dans $\\operatorname{Ker}s$. La famille $(J, A, C)$ est donc libre, avec trois vecteurs : c'est une base de $E$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "On note $J$ la matrice dont tous les coefficients valent $1$, $A = \\begin{pmatrix} 1 & -1 & 0 \\\\ -1 & 0 & 1 \\\\ 0 & 1 & -1 \\end{pmatrix}$ et $C = \\begin{pmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 0 \\end{pmatrix}$. On admet que $(J, A, C)$ est une base de $E$. Donner les coordonnées de $M_0$ dans cette base.",
+        "solution": "Le centre donne $5J$. Il reste $M_0 - 5J$, dont les coins du haut valent $2 - 5 = -3$ et $6 - 5 = 1$. Donc $M_0 = 5J - 3A + C$. On contrôle un autre coefficient : en haut au milieu, $5 + 3 - 1 = 7$."
+      },
+      {
+        "prompt": "Le produit de deux matrices magiques est-il toujours magique ?",
+        "solution": "Non. Avec $A = \\begin{pmatrix} 1 & -1 & 0 \\\\ -1 & 0 & 1 \\\\ 0 & 1 & -1 \\end{pmatrix}$, qui est magique : $A^2 = \\begin{pmatrix} 2 & -1 & -1 \\\\ -1 & 2 & -1 \\\\ -1 & -1 & 2 \\end{pmatrix}$ : les lignes et les colonnes ont une somme nulle, mais une diagonale vaut $2 + 2 + 2 = 6$ et l'autre $-1 + 2 - 1 = 0$. Un sous-espace vectoriel est stable par combinaison linéaire, pas forcément par produit."
+      }
+    ]
+  },
+  {
+    "id": "math-matrice-de-uns",
+    "chapterId": "06-reduction-endomorphismes",
+    "part": "algebre",
+    "title": "Puissances d'une matrice et système différentiel",
+    "context": "On pose $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{pmatrix}$ et $M = A + 2I_3 = \\begin{pmatrix} 3 & 1 & 1 \\\\ 1 & 3 & 1 \\\\ 1 & 1 & 3 \\end{pmatrix}$.",
+    "questions": [
+      {
+        "prompt": "Sans calculer de déterminant, déterminer les valeurs propres de $A$ et la dimension de chaque sous-espace propre.",
+        "hint": "Utiliser le rang de $A$, puis sa trace.",
+        "solution": "Les trois colonnes de $A$ sont égales et non nulles : $\\operatorname{rg}A = 1$. Par le théorème du rang, $\\dim\\operatorname{Ker}A = 2$ : $0$ est valeur propre, avec un sous-espace propre de dimension $2$, le plan $x + y + z = 0$.\n$A$ est symétrique réelle, donc diagonalisable. La somme de ses valeurs propres est sa trace : $0 + 0 + \\lambda = 3$. La troisième valeur propre est $3$, avec le vecteur propre $(1, 1, 1)$."
+      },
+      {
+        "prompt": "Calculer $A^2$, puis $A^k$ pour $k \\ge 1$. En déduire $M^n$ pour tout $n \\in \\mathbb{N}$.",
+        "hint": "Écrire $M = 2I_3 + A$ et utiliser la formule du binôme de Newton.",
+        "solution": "$A^2 = 3A$, donc par récurrence $A^k = 3^{k-1}A$ pour $k \\ge 1$. Comme $A$ et $2I_3$ commutent, la formule du binôme s'applique : $$M^n = 2^nI_3 + \\sum_{k=1}^{n}\\binom{n}{k}2^{n-k}\\,3^{k-1}A = 2^nI_3 + \\frac{1}{3}\\left[\\sum_{k=1}^{n}\\binom{n}{k}2^{n-k}\\,3^k\\right]A$$ Le crochet est le développement de $(2 + 3)^n$ sans son terme $k = 0$, qui vaut $2^n$. Donc $$M^n = 2^nI_3 + \\frac{5^n - 2^n}{3}A$$"
+      },
+      {
+        "prompt": "Donner les valeurs propres de $M$ et une base orthonormée de vecteurs propres.",
+        "solution": "Si $AX = \\lambda X$, alors $MX = (\\lambda + 2)X$. Les valeurs propres de $M$ sont $2$ (double) et $5$, avec les mêmes vecteurs propres que $A$.\nPour $5$ : $\\frac{1}{\\sqrt{3}}(1, 1, 1)$. Pour $2$, on choisit dans le plan $x + y + z = 0$ deux vecteurs orthogonaux : $\\frac{1}{\\sqrt{2}}(1, -1, 0)$ et $\\frac{1}{\\sqrt{6}}(1, 1, -2)$."
+      },
+      {
+        "prompt": "Résoudre le système différentiel $X'(t) = M\\,X(t)$ avec $X(0) = (1, 0, -1)^T$.",
+        "hint": "Calculer d'abord $M\\,X(0)$.",
+        "solution": "$X(0)$ vérifie $x + y + z = 0$ : c'est un vecteur propre de $M$, pour la valeur propre $2$. La fonction $X(t) = \\mathrm{e}^{2t}X(0)$ convient, car $X'(t) = 2X(t) = M\\,X(t)$. Avec la condition initiale, la solution est unique : $$X(t) = \\begin{pmatrix} \\mathrm{e}^{2t} \\\\ 0 \\\\ -\\mathrm{e}^{2t} \\end{pmatrix}$$"
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Donner la définition d'une valeur propre et d'un vecteur propre. À quelle condition une matrice est-elle diagonalisable ? Que dit le théorème spectral ?",
+        "solution": "$\\lambda$ est une valeur propre de $A$ s'il existe une colonne $X \\neq 0$ telle que $AX = \\lambda X$ : $X$ est alors un vecteur propre. Cela équivaut à $\\det(A - \\lambda I_n) = 0$.\n$A$ est diagonalisable dans $\\mathbb{R}$ si et seulement si son polynôme caractéristique est scindé sur $\\mathbb{R}$ et si, pour chaque valeur propre, la dimension du sous-espace propre est égale à la multiplicité.\n**Théorème spectral.** Toute matrice symétrique réelle est diagonalisable dans une base orthonormée de vecteurs propres : $A = PDP^T$ avec $P^{-1} = P^T$."
+      },
+      {
+        "prompt": "La formule de $M^n$ est-elle encore vraie pour $n = -1$ ?",
+        "solution": "Oui. Elle donnerait $B = \\frac{1}{2}I_3 + \\frac{1}{3}\\left(\\frac{1}{5} - \\frac{1}{2}\\right)A = \\frac{1}{2}I_3 - \\frac{1}{10}A$. On vérifie avec $A^2 = 3A$ : $$(2I_3 + A)\\left(\\frac{1}{2}I_3 - \\frac{1}{10}A\\right) = I_3 - \\frac{1}{5}A + \\frac{1}{2}A - \\frac{3}{10}A = I_3$$ Donc $B = M^{-1}$."
+      }
+    ]
+  },
+  {
+    "id": "math-suite-fractions",
+    "chapterId": "06-reduction-endomorphismes",
+    "part": "algebre",
+    "title": "Une suite de fractions et sa matrice",
+    "context": "On considère la suite définie par $u_0 = 1$ et $u_{n+1} = 1 + \\frac{2}{u_n}$. On pose $A = \\begin{pmatrix} 1 & 2 \\\\ 1 & 0 \\end{pmatrix}$, $X_0 = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ et $X_{n+1} = AX_n$. On note $X_n = \\begin{pmatrix} x_n \\\\ y_n \\end{pmatrix}$.",
+    "questions": [
+      {
+        "prompt": "Calculer $u_1$, $u_2$ et $u_3$. Montrer que $x_n > 0$, $y_n > 0$ et $u_n = \\frac{x_n}{y_n}$ pour tout $n$.",
+        "solution": "$u_1 = 3$, $u_2 = \\frac{5}{3}$, $u_3 = \\frac{11}{5}$.\nPar récurrence : c'est vrai pour $n = 0$. Si c'est vrai au rang $n$, alors $x_{n+1} = x_n + 2y_n > 0$ et $y_{n+1} = x_n > 0$. De plus $$\\frac{x_{n+1}}{y_{n+1}} = \\frac{x_n + 2y_n}{x_n} = 1 + 2\\,\\frac{y_n}{x_n} = 1 + \\frac{2}{u_n} = u_{n+1}$$"
+      },
+      {
+        "prompt": "Déterminer les valeurs propres de $A$ et un vecteur propre pour chacune.",
+        "solution": "$\\det(A - \\lambda I_2) = -\\lambda(1 - \\lambda) - 2 = \\lambda^2 - \\lambda - 2 = (\\lambda - 2)(\\lambda + 1)$. Les valeurs propres sont $2$ et $-1$.\nPour $2$ : $-x + 2y = 0$, donc $V_1 = (2, 1)^T$. Pour $-1$ : $2x + 2y = 0$, donc $V_2 = (1, -1)^T$."
+      },
+      {
+        "prompt": "Écrire $X_0$ comme combinaison des deux vecteurs propres. En déduire $X_n$, puis $u_n$ en fonction de $n$.",
+        "hint": "Multiplier par $A^n$ revient à multiplier chaque vecteur propre par $\\lambda^n$.",
+        "solution": "$\\alpha(2, 1) + \\beta(1, -1) = (1, 1)$ donne $\\alpha = \\frac{2}{3}$ et $\\beta = -\\frac{1}{3}$. Comme $A^nV_1 = 2^nV_1$ et $A^nV_2 = (-1)^nV_2$ : $$X_n = \\frac{2^{n+1}}{3}\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} - \\frac{(-1)^n}{3}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix} \\quad \\text{donc} \\quad u_n = \\frac{2^{n+2} - (-1)^n}{2^{n+1} + (-1)^n}$$ Pour $n = 1$ : $\\frac{8 + 1}{4 - 1} = 3$."
+      },
+      {
+        "prompt": "Déterminer la limite de $(u_n)$ et calculer $u_n - 2$. À partir de quel rang a-t-on $|u_n - 2| \\le 10^{-2}$ ?",
+        "solution": "En divisant en haut et en bas par $2^{n+1}$, on voit que $u_n \\to 2$. De plus $$u_n - 2 = \\frac{2^{n+2} - (-1)^n - 2^{n+2} - 2(-1)^n}{2^{n+1} + (-1)^n} = \\frac{-3(-1)^n}{2^{n+1} + (-1)^n}$$ On veut $2^{n+1} + (-1)^n \\ge 300$. Si $n \\le 7$, ce nombre vaut au plus $255$ : ce n'est pas assez. Si $n \\ge 8$, il vaut au moins $512 - 1 = 511$. L'inégalité est donc vraie à partir de $n = 8$, et fausse avant."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Que devient la suite si $u_0 = 2$ ? Et si $u_0 = -1$ ? Faire le lien avec les vecteurs propres.",
+        "solution": "$1 + \\frac{2}{2} = 2$ et $1 + \\frac{2}{-1} = -1$ : dans les deux cas, la suite est constante. Les limites possibles sont les solutions de $\\ell = 1 + \\frac{2}{\\ell}$, soit $\\ell^2 - \\ell - 2 = 0$. Elles correspondent aux vecteurs propres : $\\frac{2}{1} = 2$ et $\\frac{1}{-1} = -1$. Quand on part d'un vecteur propre, le quotient $\\frac{x_n}{y_n}$ ne change pas."
+      },
+      {
+        "prompt": "Pourquoi une matrice $2 \\times 2$ qui a deux valeurs propres distinctes est-elle toujours diagonalisable ?",
+        "solution": "Chaque valeur propre donne au moins un vecteur propre, et des vecteurs propres associés à des valeurs propres distinctes forment une famille libre. On a donc deux vecteurs libres dans un espace de dimension $2$ : c'est une base de vecteurs propres."
+      }
+    ]
+  },
+  {
+    "id": "math-suite-racine",
+    "chapterId": "07-suites-limites-continuite",
+    "part": "analyse",
+    "title": "Une suite définie par une racine",
+    "context": "On considère la suite définie par $u_0 = 0$ et $u_{n+1} = \\sqrt{2 + u_n}$.",
+    "questions": [
+      {
+        "prompt": "Montrer que $0 \\le u_n \\le 2$ pour tout $n$.",
+        "solution": "Par récurrence. $u_0 = 0$ convient. Si $0 \\le u_n \\le 2$, alors $2 \\le 2 + u_n \\le 4$. La racine carrée est croissante, donc $\\sqrt{2} \\le u_{n+1} \\le 2$. La propriété est vraie au rang $n + 1$."
+      },
+      {
+        "prompt": "Montrer que la suite converge et déterminer sa limite.",
+        "hint": "Étudier le signe de $u_{n+1}^2 - u_n^2$.",
+        "solution": "$u_{n+1}^2 - u_n^2 = 2 + u_n - u_n^2 = (2 - u_n)(1 + u_n) \\ge 0$. Les termes sont positifs, donc $u_{n+1} \\ge u_n$ : la suite est croissante. Elle est majorée par $2$, donc elle converge vers un réel $\\ell \\in [0, 2]$.\nLa fonction $x \\mapsto \\sqrt{2 + x}$ est continue : $\\ell = \\sqrt{2 + \\ell}$, donc $\\ell^2 - \\ell - 2 = 0$. Les racines sont $2$ et $-1$. Comme $\\ell \\ge 0$, $\\ell = 2$."
+      },
+      {
+        "prompt": "Montrer que $0 \\le 2 - u_{n+1} \\le \\frac{1}{2}(2 - u_n)$. En déduire un rang $n$ pour lequel $u_n$ est une valeur approchée de $2$ à $10^{-3}$ près.",
+        "hint": "Multiplier $2 - \\sqrt{2 + u_n}$ par son expression conjuguée.",
+        "solution": "Avec l'expression conjuguée : $$2 - \\sqrt{2 + u_n} = \\frac{4 - (2 + u_n)}{2 + \\sqrt{2 + u_n}} = \\frac{2 - u_n}{2 + u_{n+1}} \\le \\frac{2 - u_n}{2} \\quad \\text{car } u_{n+1} \\ge 0$$ Par récurrence, $0 \\le 2 - u_n \\le \\frac{2}{2^n}$. Il suffit que $2^n \\ge 2000$. Comme $2^{11} = 2048$, le rang $n = 11$ convient."
+      },
+      {
+        "prompt": "Montrer que $u_n = 2\\cos\\left(\\frac{\\pi}{2^{n+1}}\\right)$ pour tout $n$.",
+        "hint": "$1 + \\cos 2a = 2\\cos^2 a$.",
+        "solution": "Au rang $0$ : $2\\cos\\frac{\\pi}{2} = 0 = u_0$. Si c'est vrai au rang $n$, on pose $a = \\frac{\\pi}{2^{n+2}}$. Alors $u_n = 2\\cos 2a$ et $$u_{n+1} = \\sqrt{2 + 2\\cos 2a} = \\sqrt{4\\cos^2 a} = 2|\\cos a| = 2\\cos a$$ car $0 < a < \\frac{\\pi}{2}$. C'est la formule au rang $n + 1$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Énoncer le théorème de la limite monotone.",
+        "solution": "Une suite croissante et majorée converge. Une suite croissante et non majorée tend vers $+\\infty$. De même, une suite décroissante et minorée converge. Attention : si $M$ est un majorant, la limite est inférieure ou égale à $M$, mais elle n'est pas forcément égale à $M$."
+      },
+      {
+        "prompt": "Avec la question 4, donner un équivalent de $2 - u_n$. La majoration de la question 3 était-elle précise ?",
+        "solution": "En $0$, $1 - \\cos x \\sim \\frac{x^2}{2}$. Avec $x = \\frac{\\pi}{2^{n+1}}$ : $2 - u_n = 2(1 - \\cos x) \\sim x^2 = \\frac{\\pi^2}{4^{n+1}}$. L'écart est divisé par $4$ environ à chaque étape. La majoration, qui divise par $2$, est juste mais peu précise."
+      }
+    ]
+  },
+  {
+    "id": "math-suite-implicite",
+    "chapterId": "07-suites-limites-continuite",
+    "part": "analyse",
+    "title": "Une suite de solutions d'équations",
+    "context": "Pour tout entier $n \\ge 1$, on considère l'équation $(E_n)$ : $x + \\ln x = n$, d'inconnue $x > 0$.",
+    "questions": [
+      {
+        "prompt": "Montrer que $(E_n)$ a une solution et une seule. On la note $x_n$. Que vaut $x_1$ ?",
+        "solution": "On pose $f(x) = x + \\ln x$ sur $]0, +\\infty[$. $f$ est continue et strictement croissante, car $f'(x) = 1 + \\frac{1}{x} > 0$. Elle tend vers $-\\infty$ en $0$ et vers $+\\infty$ en $+\\infty$. C'est donc une bijection de $]0, +\\infty[$ sur $\\mathbb{R}$ : le nombre $n$ a un antécédent et un seul. Comme $f(1) = 1$, $x_1 = 1$."
+      },
+      {
+        "prompt": "Montrer que la suite $(x_n)$ est strictement croissante et que $1 \\le x_n \\le n$.",
+        "hint": "Comparer $f(x_n)$ et $f(x_{n+1})$, avec $f(x) = x + \\ln x$.",
+        "solution": "$f(x_n) = n < n + 1 = f(x_{n+1})$ et $f$ est strictement croissante, donc $x_n < x_{n+1}$. Par suite $x_n \\ge x_1 = 1$, donc $\\ln x_n \\ge 0$ et $x_n = n - \\ln x_n \\le n$."
+      },
+      {
+        "prompt": "Montrer que $x_n \\to +\\infty$, puis que $x_n \\sim n$.",
+        "hint": "Encadrer $\\ln x_n$ avec la question 2.",
+        "solution": "$x_n \\le n$, donc $\\ln x_n \\le \\ln n$ et $n - \\ln n \\le x_n \\le n$. En divisant par $n$ : $$1 - \\frac{\\ln n}{n} \\le \\frac{x_n}{n} \\le 1$$ Or $\\frac{\\ln n}{n} \\to 0$ par croissances comparées. Par encadrement, $\\frac{x_n}{n} \\to 1$ : $x_n \\sim n$, et donc $x_n \\to +\\infty$."
+      },
+      {
+        "prompt": "Montrer que $x_n = n - \\ln n + o(1)$.",
+        "hint": "Écrire $x_n = n \\times \\frac{x_n}{n}$ dans le logarithme.",
+        "solution": "$\\ln x_n = \\ln n + \\ln\\frac{x_n}{n}$. Comme $\\frac{x_n}{n} \\to 1$, $\\ln\\frac{x_n}{n} \\to 0$. Donc $\\ln x_n = \\ln n + o(1)$ et $$x_n = n - \\ln x_n = n - \\ln n + o(1)$$"
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Énoncer le théorème utilisé à la question 1. Quel théorème donne l'existence ? Qu'est-ce qui donne l'unicité ?",
+        "solution": "**Théorème de la bijection.** Si $f$ est continue et strictement monotone sur un intervalle $I$, elle réalise une bijection de $I$ sur l'intervalle $f(I)$. L'existence vient de la continuité (théorème des valeurs intermédiaires). L'unicité vient de la stricte monotonie."
+      },
+      {
+        "prompt": "A-t-on $x_n - n \\to 0$ ?",
+        "solution": "Non : $x_n - n = -\\ln x_n \\to -\\infty$. Dire que $x_n \\sim n$ signifie que le **quotient** tend vers $1$. Cela ne dit rien sur la différence."
+      }
+    ]
+  },
+  {
+    "id": "math-dl-exp-sinus",
+    "chapterId": "08-derivabilite-developpements-limites",
+    "part": "analyse",
+    "title": "Développement limité et dérivées successives",
+    "context": "On considère la fonction définie sur $\\mathbb{R}$ par $f(x) = \\mathrm{e}^x\\sin x$.",
+    "questions": [
+      {
+        "prompt": "Déterminer le développement limité de $f$ en $0$ à l'ordre $3$.",
+        "solution": "$\\mathrm{e}^x = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + o(x^3)$ et $\\sin x = x - \\frac{x^3}{6} + o(x^3)$. On multiplie en ne gardant que les termes de degré au plus $3$ : $$f(x) = x + x^2 + \\left(\\frac{1}{2} - \\frac{1}{6}\\right)x^3 + o(x^3) = x + x^2 + \\frac{x^3}{3} + o(x^3)$$"
+      },
+      {
+        "prompt": "En déduire l'équation de la tangente à la courbe en $0$ et la position de la courbe par rapport à elle.",
+        "solution": "La tangente a pour équation $y = x$. $f(x) - x = x^2 + o(x^2) \\sim x^2 > 0$ : près de $0$, la courbe est au-dessus de sa tangente, des deux côtés."
+      },
+      {
+        "prompt": "Calculer $\\displaystyle\\lim_{x \\to 0}\\frac{\\mathrm{e}^x\\sin x - x - x^2}{x - \\sin x}$.",
+        "hint": "Chercher un équivalent du numérateur et un équivalent du dénominateur.",
+        "solution": "D'après la question 1, le numérateur est équivalent à $\\frac{x^3}{3}$. Comme $\\sin x = x - \\frac{x^3}{6} + o(x^3)$, le dénominateur est équivalent à $\\frac{x^3}{6}$. La limite vaut $\\frac{1/3}{1/6} = 2$."
+      },
+      {
+        "prompt": "Montrer que, pour tout $n \\in \\mathbb{N}$ : $f^{(n)}(x) = \\left(\\sqrt{2}\\right)^n\\mathrm{e}^x\\sin\\left(x + \\frac{n\\pi}{4}\\right)$.",
+        "hint": "$\\sin a + \\cos a = \\sqrt{2}\\sin\\left(a + \\frac{\\pi}{4}\\right)$.",
+        "solution": "C'est vrai pour $n = 0$. Si c'est vrai au rang $n$, on pose $a = x + \\frac{n\\pi}{4}$ et on dérive : $$f^{(n+1)}(x) = \\left(\\sqrt{2}\\right)^n\\mathrm{e}^x(\\sin a + \\cos a) = \\left(\\sqrt{2}\\right)^n\\mathrm{e}^x \\times \\sqrt{2}\\sin\\left(a + \\frac{\\pi}{4}\\right)$$ C'est la formule au rang $n + 1$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Énoncer la formule de Taylor-Young. Retrouver le résultat de la question 1 avec la question 4.",
+        "solution": "Si $f$ est de classe $\\mathcal{C}^n$ au voisinage de $0$ : $f(x) = \\displaystyle\\sum_{k=0}^{n}\\frac{f^{(k)}(0)}{k!}x^k + o(x^n)$.\nIci $f(0) = 0$, $f'(0) = \\sqrt{2}\\sin\\frac{\\pi}{4} = 1$, $f''(0) = 2\\sin\\frac{\\pi}{2} = 2$ et $f^{(3)}(0) = 2\\sqrt{2}\\sin\\frac{3\\pi}{4} = 2$. On retrouve $x + \\frac{2}{2}x^2 + \\frac{2}{6}x^3 + o(x^3)$."
+      },
+      {
+        "prompt": "Que signifie la notation $o(x^3)$ ? Que vaut $o(x^3) - o(x^3)$ ?",
+        "solution": "$o(x^3)$ désigne une fonction qui s'écrit $x^3\\varepsilon(x)$, avec $\\varepsilon(x) \\to 0$ quand $x \\to 0$. Deux $o(x^3)$ ne sont pas forcément la même fonction. Leur différence n'est donc pas nulle en général : c'est encore un $o(x^3)$."
+      }
+    ]
+  },
+  {
+    "id": "math-distance-parabole",
+    "chapterId": "08-derivabilite-developpements-limites",
+    "part": "analyse",
+    "title": "Le point le plus proche",
+    "context": "Dans un repère orthonormé, on note $\\mathcal{P}$ la parabole d'équation $y = x^2$ et $A$ le point $(0, a)$, avec $a > 0$. On cherche les points de $\\mathcal{P}$ les plus proches de $A$.",
+    "questions": [
+      {
+        "prompt": "Soit $M$ le point de $\\mathcal{P}$ d'abscisse $x$. Montrer que $AM^2 = x^4 + (1 - 2a)x^2 + a^2$. On note $g(x)$ cette expression. Pourquoi suffit-il d'étudier $g$ sur $[0, +\\infty[$ ?",
+        "solution": "$AM^2 = x^2 + (x^2 - a)^2 = x^4 + (1 - 2a)x^2 + a^2$. La racine carrée est croissante : la distance est minimale quand son carré $g(x)$ l'est. $g$ est paire, donc l'étude sur $[0, +\\infty[$ suffit."
+      },
+      {
+        "prompt": "Étudier les variations de $g$ selon la valeur de $a$. En déduire la distance de $A$ à la parabole.",
+        "hint": "Factoriser $g'(x)$ et discuter selon le signe de $1 - 2a$.",
+        "solution": "$g'(x) = 4x^3 + 2(1 - 2a)x = 2x(2x^2 + 1 - 2a)$.\n**Si $a \\le \\frac{1}{2}$ :** $g' \\ge 0$ sur $[0, +\\infty[$. Le minimum est atteint en $x = 0$ : la distance est $OA = a$.\n**Si $a > \\frac{1}{2}$ :** $g'$ s'annule aussi en $x_0 = \\sqrt{a - \\frac{1}{2}}$. Elle est négative avant et positive après : le minimum est atteint en $x_0$ (et en $-x_0$). Comme $x_0^2 - a = -\\frac{1}{2}$, on a $g(x_0) = a - \\frac{1}{2} + \\frac{1}{4} = a - \\frac{1}{4}$. La distance est $\\sqrt{a - \\frac{1}{4}}$."
+      },
+      {
+        "prompt": "On suppose $a > \\frac{1}{2}$ et on note $M_0$ le point d'abscisse $x_0 = \\sqrt{a - \\frac{1}{2}}$. Montrer que $(AM_0)$ est perpendiculaire à la tangente à $\\mathcal{P}$ en $M_0$.",
+        "solution": "La tangente est dirigée par $\\vec{u}(1, 2x_0)$. $\\overrightarrow{AM_0} = (x_0,\\ x_0^2 - a) = \\left(x_0,\\ -\\frac{1}{2}\\right)$. Le produit scalaire vaut $x_0 - \\frac{1}{2} \\times 2x_0 = 0$ : les droites sont perpendiculaires.",
+        "figure": {
+          "src": "/images/kholles/ma-parabole.svg",
+          "alt": "La parabole et le point A. Deux segments égaux relient A à deux points symétriques de la parabole ; ils sont perpendiculaires aux tangentes. En orange, le cercle du cas a = 1/2, qui touche la parabole en O.",
+          "width": 413,
+          "height": 319
+        }
+      },
+      {
+        "prompt": "On prend $a = \\frac{1}{2}$. Près de $O$, le cercle de centre $A$ qui passe par $O$ a pour équation $y = \\frac{1}{2} - \\sqrt{\\frac{1}{4} - x^2}$. Donner le développement limité de $y$ en $0$ à l'ordre $4$, puis comparer le cercle et la parabole.",
+        "hint": "Mettre $\\frac{1}{4}$ en facteur sous la racine, puis poser $u = 4x^2$.",
+        "solution": "$\\sqrt{\\frac{1}{4} - x^2} = \\frac{1}{2}\\sqrt{1 - 4x^2}$ et $\\sqrt{1 - u} = 1 - \\frac{u}{2} - \\frac{u^2}{8} + o(u^2)$ avec $u = 4x^2$ : $$y = \\frac{1}{2} - \\frac{1}{2}\\left(1 - 2x^2 - 2x^4 + o(x^4)\\right) = x^2 + x^4 + o(x^4)$$ L'écart avec la parabole est équivalent à $x^4$. Le cercle (en orange sur le schéma) est juste au-dessus et se confond presque avec elle près de $O$. C'est pour cela qu'un petit miroir sphérique se comporte presque comme un miroir parabolique."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Énoncer le théorème des accroissements finis. En déduire qu'une fonction de dérivée strictement positive est strictement croissante.",
+        "solution": "Si $f$ est continue sur $[a, b]$ et dérivable sur $]a, b[$, il existe $c \\in {]a, b[}$ tel que $f(b) - f(a) = (b - a)f'(c)$. Si $f' > 0$ sur l'intervalle et si $a < b$, alors $f(b) - f(a) > 0$ : $f$ est strictement croissante."
+      },
+      {
+        "prompt": "Une fonction dérivable a-t-elle toujours un extremum là où sa dérivée s'annule ?",
+        "solution": "Non : pour $x \\mapsto x^3$, la dérivée s'annule en $0$ sans changer de signe, et il n'y a pas d'extremum. En revanche, si $f$ est dérivable et a un extremum local en un point intérieur à l'intervalle, sa dérivée y est nulle. La condition est nécessaire, mais pas suffisante."
+      }
+    ]
+  },
+  {
+    "id": "math-integrales-impropres",
+    "chapterId": "09-integration-segments-impropres",
+    "part": "analyse",
+    "title": "Des intégrales impropres",
+    "questions": [
+      {
+        "prompt": "Montrer que $\\displaystyle\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x^2 + x}$ converge et calculer sa valeur.",
+        "hint": "Décomposer la fraction, puis calculer sur $[1, X]$ avant de passer à la limite.",
+        "solution": "La fonction est continue et positive sur $[1, +\\infty[$, et $\\frac{1}{x^2 + x} \\le \\frac{1}{x^2}$ : l'intégrale converge par comparaison à une intégrale de Riemann ($2 > 1$).\nComme $\\frac{1}{x(x + 1)} = \\frac{1}{x} - \\frac{1}{x + 1}$ : $$\\int_1^X\\frac{\\mathrm{d}x}{x^2 + x} = \\left[\\ln\\frac{x}{x + 1}\\right]_1^X = \\ln\\frac{X}{X + 1} + \\ln 2 \\xrightarrow[X \\to +\\infty]{} \\ln 2$$"
+      },
+      {
+        "prompt": "Montrer que $\\displaystyle\\int_0^{+\\infty}x\\,\\mathrm{e}^{-2x}\\,\\mathrm{d}x$ converge et calculer sa valeur.",
+        "solution": "Sur $[0, X]$, on intègre par parties avec $u = x$ et $v' = \\mathrm{e}^{-2x}$ : $$\\int_0^X x\\,\\mathrm{e}^{-2x}\\,\\mathrm{d}x = \\left[-\\frac{x}{2}\\mathrm{e}^{-2x}\\right]_0^X + \\frac{1}{2}\\int_0^X\\mathrm{e}^{-2x}\\,\\mathrm{d}x = -\\frac{X}{2}\\mathrm{e}^{-2X} + \\frac{1 - \\mathrm{e}^{-2X}}{4}$$ Quand $X \\to +\\infty$, $X\\mathrm{e}^{-2X} \\to 0$ par croissances comparées. L'intégrale converge et vaut $\\frac{1}{4}$."
+      },
+      {
+        "prompt": "Montrer que $\\displaystyle\\int_0^{+\\infty}\\frac{\\mathrm{d}x}{\\sqrt{x}\\,(1 + x)}$ converge, puis la calculer avec le changement de variable $u = \\sqrt{x}$.",
+        "hint": "Étudier séparément la borne $0$ et la borne $+\\infty$, avec des équivalents.",
+        "solution": "La fonction est continue et positive sur $]0, +\\infty[$ : il y a deux bornes à étudier.\nEn $0$ : elle est équivalente à $\\frac{1}{x^{1/2}}$, et $\\frac{1}{2} < 1$ : convergence. En $+\\infty$ : elle est équivalente à $\\frac{1}{x^{3/2}}$, et $\\frac{3}{2} > 1$ : convergence.\nAvec $x = u^2$ et $\\mathrm{d}x = 2u\\,\\mathrm{d}u$ : $$\\int_0^{+\\infty}\\frac{2u\\,\\mathrm{d}u}{u(1 + u^2)} = 2\\int_0^{+\\infty}\\frac{\\mathrm{d}u}{1 + u^2} = 2\\Big[\\arctan u\\Big]_0^{+\\infty} = \\pi$$"
+      },
+      {
+        "prompt": "L'intégrale $\\displaystyle\\int_1^{+\\infty}\\frac{\\sin x}{x^2}\\,\\mathrm{d}x$ converge-t-elle ?",
+        "solution": "La fonction change de signe : on étudie sa valeur absolue. $\\left|\\frac{\\sin x}{x^2}\\right| \\le \\frac{1}{x^2}$, et l'intégrale de $\\frac{1}{x^2}$ converge sur $[1, +\\infty[$. L'intégrale est absolument convergente, donc convergente."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Pour quelles valeurs de $\\alpha$ les intégrales $\\displaystyle\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x^\\alpha}$ et $\\displaystyle\\int_0^1\\frac{\\mathrm{d}x}{x^\\alpha}$ convergent-elles ?",
+        "solution": "La première converge si et seulement si $\\alpha > 1$. La seconde converge si et seulement si $\\alpha < 1$. Pour $\\alpha = 1$, les deux divergent, car $\\ln X \\to +\\infty$ en $+\\infty$ et $\\ln X \\to -\\infty$ en $0$."
+      },
+      {
+        "prompt": "À la question 1, pourquoi ne peut-on pas écrire $\\displaystyle\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x} - \\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x + 1}$ ?",
+        "solution": "Ces deux intégrales divergent : leur différence n'a pas de sens. On ne sépare une intégrale impropre en deux que si les deux morceaux convergent. C'est pour cela qu'on calcule d'abord sur $[1, X]$, et qu'on prend la limite à la fin."
+      }
+    ]
+  },
+  {
+    "id": "math-integrales-logarithme",
+    "chapterId": "09-integration-segments-impropres",
+    "part": "analyse",
+    "title": "Une suite d'intégrales",
+    "context": "Pour $n \\in \\mathbb{N}$, on pose $\\displaystyle I_n = \\int_1^{\\mathrm{e}}(\\ln x)^n\\,\\mathrm{d}x$.",
+    "questions": [
+      {
+        "prompt": "Calculer $I_0$ et $I_1$.",
+        "solution": "$I_0 = \\mathrm{e} - 1$.\nUne primitive de $\\ln x$ est $x\\ln x - x$, donc $I_1 = \\big[x\\ln x - x\\big]_1^{\\mathrm{e}} = 0 - (-1) = 1$."
+      },
+      {
+        "prompt": "Montrer que $I_{n+1} = \\mathrm{e} - (n + 1)\\,I_n$. En déduire $I_2$ et $I_3$.",
+        "hint": "Intégrer par parties en dérivant $(\\ln x)^{n+1}$.",
+        "solution": "On intègre par parties, avec $u = (\\ln x)^{n+1}$ et $v' = 1$ : $$I_{n+1} = \\Big[x(\\ln x)^{n+1}\\Big]_1^{\\mathrm{e}} - \\int_1^{\\mathrm{e}}x \\times \\frac{(n + 1)(\\ln x)^n}{x}\\,\\mathrm{d}x = \\mathrm{e} - (n + 1)I_n$$ Donc $I_2 = \\mathrm{e} - 2I_1 = \\mathrm{e} - 2$ et $I_3 = \\mathrm{e} - 3I_2 = 6 - 2\\mathrm{e}$."
+      },
+      {
+        "prompt": "Montrer que $I_n \\to 0$, puis donner un équivalent de $I_n$.",
+        "hint": "Utiliser le signe de $I_{n+1}$ dans la relation de la question 2.",
+        "solution": "Sur $[1, \\mathrm{e}]$, $\\ln x \\ge 0$, donc $I_n \\ge 0$ pour tout $n$. La relation donne $(n + 1)I_n = \\mathrm{e} - I_{n+1} \\le \\mathrm{e}$. Donc $0 \\le I_n \\le \\frac{\\mathrm{e}}{n + 1}$ et $I_n \\to 0$.\nAlors $(n + 1)I_n = \\mathrm{e} - I_{n+1} \\to \\mathrm{e}$, donc $I_n \\sim \\frac{\\mathrm{e}}{n + 1} \\sim \\frac{\\mathrm{e}}{n}$."
+      },
+      {
+        "prompt": "Avec le changement de variable $u = \\ln x$, écrire $I_n$ comme une intégrale sur $[0, 1]$. En déduire un encadrement de $I_n$.",
+        "solution": "$x = \\mathrm{e}^u$ et $\\mathrm{d}x = \\mathrm{e}^u\\,\\mathrm{d}u$ : $I_n = \\displaystyle\\int_0^1 u^n\\mathrm{e}^u\\,\\mathrm{d}u$. Sur $[0, 1]$, $1 \\le \\mathrm{e}^u \\le \\mathrm{e}$, donc $u^n \\le u^n\\mathrm{e}^u \\le \\mathrm{e}\\,u^n$. En intégrant : $$\\frac{1}{n + 1} \\le I_n \\le \\frac{\\mathrm{e}}{n + 1}$$"
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "On calcule $I_1, I_2, I_3, \\dots$ sur machine avec la relation de la question 2 et une valeur arrondie de $\\mathrm{e}$. Pourquoi est-ce une mauvaise méthode pour les grandes valeurs de $n$ ?",
+        "solution": "À chaque étape, l'erreur sur $I_n$ est multipliée par $n + 1$. Elle devient vite énorme, alors que $I_n$ tend vers $0$. Il vaut mieux calculer en descendant, avec $I_n = \\frac{\\mathrm{e} - I_{n+1}}{n + 1}$ : l'erreur est alors divisée par $n + 1$ à chaque étape."
+      },
+      {
+        "prompt": "Montrer directement que la suite $(I_n)$ est décroissante.",
+        "solution": "Pour $x \\in [1, \\mathrm{e}]$, $0 \\le \\ln x \\le 1$, donc $(\\ln x)^{n+1} \\le (\\ln x)^n$. On intègre, les bornes étant dans le bon ordre : $I_{n+1} \\le I_n$. Décroissante et minorée par $0$, la suite converge."
+      }
+    ]
+  },
+  {
+    "id": "math-fourier-parabole",
+    "chapterId": "10-series-numeriques-fourier",
+    "part": "analyse",
+    "title": "Série de Fourier d'une parabole",
+    "context": "Soit $f$ la fonction $2\\pi$-périodique telle que $f(t) = t^2$ pour tout $t \\in [-\\pi, \\pi]$.",
+    "questions": [
+      {
+        "prompt": "Étudier la parité et la continuité de $f$. Calculer sa valeur moyenne $a_0$.",
+        "hint": "Pour la continuité, comparer $f(-\\pi)$ et $f(\\pi)$.",
+        "solution": "$f$ est paire. Elle est continue sur $[-\\pi, \\pi]$ et $f(-\\pi) = \\pi^2 = f(\\pi)$ : les morceaux se raccordent, donc $f$ est continue sur $\\mathbb{R}$. Par parité, $b_n = 0$ pour tout $n \\ge 1$, et $$a_0 = \\frac{1}{\\pi}\\int_0^\\pi t^2\\,\\mathrm{d}t = \\frac{\\pi^2}{3}$$"
+      },
+      {
+        "prompt": "Montrer que, pour tout $n \\ge 1$, $a_n = \\frac{4(-1)^n}{n^2}$.",
+        "hint": "Intégrer deux fois par parties. $\\sin(n\\pi) = 0$ et $\\cos(n\\pi) = (-1)^n$.",
+        "solution": "Par parité, $a_n = \\frac{2}{\\pi}\\displaystyle\\int_0^\\pi t^2\\cos(nt)\\,\\mathrm{d}t$. Première intégration par parties, en dérivant $t^2$ (le crochet est nul) : $$a_n = -\\frac{4}{n\\pi}\\int_0^\\pi t\\sin(nt)\\,\\mathrm{d}t$$ Seconde intégration par parties : $$\\int_0^\\pi t\\sin(nt)\\,\\mathrm{d}t = \\left[-\\frac{t\\cos(nt)}{n}\\right]_0^\\pi + \\frac{1}{n}\\int_0^\\pi\\cos(nt)\\,\\mathrm{d}t = -\\frac{\\pi(-1)^n}{n} + 0$$ Donc $a_n = \\frac{4(-1)^n}{n^2}$."
+      },
+      {
+        "prompt": "En déduire les sommes $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{1}{n^2}$ et $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^{n-1}}{n^2}$.",
+        "hint": "Appliquer le théorème de Dirichlet en $t = \\pi$, puis en $t = 0$.",
+        "solution": "$f$ est continue et de classe $\\mathcal{C}^1$ par morceaux. D'après le théorème de Dirichlet, pour tout réel $t$ : $$f(t) = \\frac{\\pi^2}{3} + 4\\sum_{n=1}^{+\\infty}\\frac{(-1)^n}{n^2}\\cos(nt)$$\nEn $t = \\pi$ : $\\pi^2 = \\frac{\\pi^2}{3} + 4\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{1}{n^2}$, donc la première somme vaut $\\frac{\\pi^2}{6}$.\nEn $t = 0$ : $0 = \\frac{\\pi^2}{3} + 4\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{(-1)^n}{n^2}$, donc la seconde vaut $\\frac{\\pi^2}{12}$."
+      },
+      {
+        "prompt": "Avec la formule de Parseval, calculer $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{1}{n^4}$.",
+        "solution": "$\\displaystyle\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}t^4\\,\\mathrm{d}t = \\frac{\\pi^4}{5}$. La formule de Parseval donne $$\\frac{\\pi^4}{5} = a_0^2 + \\frac{1}{2}\\sum_{n=1}^{+\\infty}a_n^2 = \\frac{\\pi^4}{9} + 8\\sum_{n=1}^{+\\infty}\\frac{1}{n^4}$$ La somme vaut $\\frac{1}{8}\\left(\\frac{\\pi^4}{5} - \\frac{\\pi^4}{9}\\right) = \\frac{\\pi^4}{90}$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Énoncer le théorème de Dirichlet et la formule de Parseval, avec leurs hypothèses.",
+        "solution": "Soit $f$ une fonction $2\\pi$-périodique et de classe $\\mathcal{C}^1$ par morceaux.\n**Dirichlet.** Pour tout réel $t$, la série de Fourier de $f$ converge et $$a_0 + \\sum_{n=1}^{+\\infty}\\big(a_n\\cos(nt) + b_n\\sin(nt)\\big) = \\frac{f(t^+) + f(t^-)}{2}$$ Cette somme vaut $f(t)$ en tout point où $f$ est continue.\n**Parseval.** $$\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f(t)^2\\,\\mathrm{d}t = a_0^2 + \\frac{1}{2}\\sum_{n=1}^{+\\infty}\\left(a_n^2 + b_n^2\\right)$$ Elle est vraie dès que $f$ est continue par morceaux."
+      },
+      {
+        "prompt": "Que vaut $\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{1}{(2p + 1)^2}$ ?",
+        "solution": "On retire les termes pairs : $\\displaystyle\\sum_{p=1}^{+\\infty}\\frac{1}{(2p)^2} = \\frac{1}{4} \\times \\frac{\\pi^2}{6} = \\frac{\\pi^2}{24}$. La somme cherchée vaut $\\frac{\\pi^2}{6} - \\frac{\\pi^2}{24} = \\frac{\\pi^2}{8}$. On peut séparer ainsi parce que la série converge et que ses termes sont positifs."
+      }
+    ]
+  },
+  {
+    "id": "math-fourier-arches",
+    "chapterId": "10-series-numeriques-fourier",
+    "part": "analyse",
+    "title": "Des arches de parabole",
+    "context": "Soit $f$ la fonction **impaire** et $2\\pi$-périodique telle que $f(t) = t(\\pi - t)$ pour tout $t \\in [0, \\pi]$.",
+    "questions": [
+      {
+        "prompt": "Tracer l'allure de $f$ sur $[-\\pi, 3\\pi]$. Justifier que $f$ est continue. Que valent les coefficients $a_n$ ?",
+        "solution": "Sur $[0, \\pi]$, la courbe est une arche de parabole : elle part de $0$, monte jusqu'à $\\frac{\\pi^2}{4}$ en $\\frac{\\pi}{2}$ et revient à $0$ en $\\pi$. Sur $[-\\pi, 0]$, l'arche est en dessous de l'axe, car $f$ est impaire. On répète ce motif tous les $2\\pi$.\n$f$ vaut $0$ en tous les multiples de $\\pi$ : les arches se raccordent, donc $f$ est continue. $f$ est impaire : $a_n = 0$ pour tout $n \\ge 0$.",
+        "figure": {
+          "src": "/images/kholles/ma-arches.svg",
+          "alt": "La courbe de f, formée d'arches de parabole alternativement au-dessus et en dessous de l'axe. En pointillés, le fondamental, presque confondu avec elle.",
+          "width": 583,
+          "height": 233
+        }
+      },
+      {
+        "prompt": "Montrer que, pour $n \\ge 1$, $b_n = \\frac{4\\big(1 - (-1)^n\\big)}{\\pi n^3}$.",
+        "hint": "Se ramener à $[0, \\pi]$, puis intégrer deux fois par parties.",
+        "solution": "$t \\mapsto f(t)\\sin(nt)$ est paire, donc $b_n = \\frac{2}{\\pi}\\displaystyle\\int_0^\\pi t(\\pi - t)\\sin(nt)\\,\\mathrm{d}t$. On intègre deux fois par parties, et les deux crochets sont nuls : $$b_n = \\frac{2}{n\\pi}\\int_0^\\pi(\\pi - 2t)\\cos(nt)\\,\\mathrm{d}t = \\frac{4}{n^2\\pi}\\int_0^\\pi\\sin(nt)\\,\\mathrm{d}t = \\frac{4\\big(1 - (-1)^n\\big)}{\\pi n^3}$$"
+      },
+      {
+        "prompt": "Écrire la série de Fourier de $f$. En déduire $\\displaystyle\\sum_{p=0}^{+\\infty}\\frac{(-1)^p}{(2p + 1)^3}$.",
+        "hint": "Choisir $t$ pour que les sinus valent $1$ ou $-1$.",
+        "solution": "$b_n = 0$ si $n$ est pair et $b_n = \\frac{8}{\\pi n^3}$ si $n$ est impair. $f$ est continue et $\\mathcal{C}^1$ par morceaux : d'après le théorème de Dirichlet, pour tout $t$, $$f(t) = \\frac{8}{\\pi}\\sum_{p=0}^{+\\infty}\\frac{\\sin\\big((2p + 1)t\\big)}{(2p + 1)^3}$$ En $t = \\frac{\\pi}{2}$ : $\\sin\\left((2p + 1)\\frac{\\pi}{2}\\right) = (-1)^p$ et $f\\left(\\frac{\\pi}{2}\\right) = \\frac{\\pi^2}{4}$. La somme vaut donc $\\frac{\\pi}{8} \\times \\frac{\\pi^2}{4} = \\frac{\\pi^3}{32}$."
+      },
+      {
+        "prompt": "Comparer les amplitudes des harmoniques de rang $3$ et $5$ à celle du fondamental. Que peut-on dire de la forme de $f$ ?",
+        "solution": "$\\frac{b_3}{b_1} = \\frac{1}{27}$ et $\\frac{b_5}{b_1} = \\frac{1}{125}$ : les harmoniques sont très faibles. Le signal est presque une sinusoïde d'amplitude $\\frac{8}{\\pi} \\approx 2{,}55$. Son maximum exact est $\\frac{\\pi^2}{4} \\approx 2{,}47$. Sur le schéma de la question 1, les deux courbes sont presque confondues."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Les coefficients d'un signal carré décroissent en $\\frac{1}{n}$. Pourquoi décroissent-ils ici en $\\frac{1}{n^3}$ ?",
+        "solution": "Le signal carré a des sauts. Ici, $f$ est continue, et même de classe $\\mathcal{C}^1$ : à droite et à gauche de $0$, la dérivée vaut $\\pi$ ; à droite et à gauche de $\\pi$, elle vaut $-\\pi$. Plus un signal est régulier, plus ses harmoniques décroissent vite."
+      },
+      {
+        "prompt": "On donne $\\displaystyle\\int_0^\\pi t^2(\\pi - t)^2\\,\\mathrm{d}t = \\frac{\\pi^5}{30}$. Que donne la formule de Parseval ?",
+        "solution": "Par parité de $f^2$, $\\displaystyle\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f^2 = \\frac{1}{\\pi} \\times \\frac{\\pi^5}{30} = \\frac{\\pi^4}{30}$. L'autre membre est $\\displaystyle\\frac{1}{2} \\times \\frac{64}{\\pi^2}\\sum_{p=0}^{+\\infty}\\frac{1}{(2p + 1)^6}$. Donc $$\\sum_{p=0}^{+\\infty}\\frac{1}{(2p + 1)^6} = \\frac{\\pi^6}{960}$$"
+      }
+    ]
+  },
+  {
+    "id": "math-serie-cachee",
+    "chapterId": "10-series-numeriques-fourier",
+    "part": "analyse",
+    "title": "Une somme télescopique bien cachée",
+    "context": "Pour $n \\ge 1$, on pose $u_n = \\frac{n}{2^n}$ et $\\displaystyle S_n = \\sum_{k=1}^{n}u_k$.",
+    "questions": [
+      {
+        "prompt": "Montrer que la série $\\sum u_n$ converge.",
+        "solution": "$u_n > 0$ et $\\frac{u_{n+1}}{u_n} = \\frac{n + 1}{2n} \\to \\frac{1}{2} < 1$ : la série converge, d'après la règle de d'Alembert.\nAutre méthode : $n^2u_n = \\frac{n^3}{2^n} \\to 0$, donc $u_n = o\\left(\\frac{1}{n^2}\\right)$, et on compare à une série de Riemann."
+      },
+      {
+        "prompt": "Trouver deux réels $a$ et $b$ tels qu'avec $v_n = \\frac{an + b}{2^n}$, on ait $u_n = v_n - v_{n+1}$ pour tout $n \\ge 1$.",
+        "hint": "Mettre $v_n - v_{n+1}$ sur le dénominateur $2^{n+1}$.",
+        "solution": "$$v_n - v_{n+1} = \\frac{2(an + b) - \\big(a(n + 1) + b\\big)}{2^{n+1}} = \\frac{an + b - a}{2^{n+1}}$$ On veut $\\frac{n}{2^n} = \\frac{2n}{2^{n+1}}$ : $a = 2$ et $b - a = 0$, donc $b = 2$. Ainsi $v_n = \\frac{2n + 2}{2^n}$."
+      },
+      {
+        "prompt": "En déduire $S_n$, puis la somme de la série.",
+        "solution": "La somme est télescopique : $$S_n = v_1 - v_{n+1} = \\frac{4}{2} - \\frac{2n + 4}{2^{n+1}} = 2 - \\frac{n + 2}{2^n}$$ Quand $n \\to +\\infty$, $\\frac{n + 2}{2^n} \\to 0$ : la somme vaut $2$."
+      },
+      {
+        "prompt": "À partir de quel rang $S_n$ est-elle une valeur approchée de la somme à $10^{-2}$ près ?",
+        "solution": "L'écart vaut $\\frac{n + 2}{2^n}$. Il diminue quand $n$ augmente. Pour $n = 10$ : $\\frac{12}{1024} > \\frac{1}{100}$. Pour $n = 11$ : $\\frac{13}{2048} < \\frac{1}{100}$. C'est donc à partir de $n = 11$."
+      },
+      {
+        "prompt": "Calculer de la même façon $\\displaystyle\\sum_{n=1}^{+\\infty}\\frac{n^2}{2^n}$.",
+        "hint": "Ajouter un terme en $n^2$ au numérateur de $v_n$.",
+        "solution": "On cherche $w_n = \\frac{\\alpha n^2 + \\beta n + \\gamma}{2^n}$ avec $w_n - w_{n+1} = \\frac{n^2}{2^n}$. Sur le dénominateur $2^{n+1}$, le numérateur est $\\alpha n^2 + (\\beta - 2\\alpha)n + (\\gamma - \\alpha - \\beta)$ et il doit être égal à $2n^2$. Donc $\\alpha = 2$, $\\beta = 4$ et $\\gamma = 6$.\nLa somme vaut $w_1 - \\lim w_n = \\frac{2 + 4 + 6}{2} - 0 = 6$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Si $u_n \\to 0$, la série $\\sum u_n$ converge-t-elle ?",
+        "solution": "Pas forcément : $\\frac{1}{n} \\to 0$, mais la série harmonique $\\sum\\frac{1}{n}$ diverge. La condition $u_n \\to 0$ est nécessaire, mais pas suffisante. Si $u_n$ ne tend pas vers $0$, la série diverge grossièrement."
+      },
+      {
+        "prompt": "Retrouver la somme de la série en dérivant $\\displaystyle\\sum_{k=0}^{n}x^k$.",
+        "solution": "Pour $x \\neq 1$, $\\displaystyle\\sum_{k=0}^{n}x^k = \\frac{1 - x^{n+1}}{1 - x}$. On dérive, puis on multiplie par $x$ : $$\\sum_{k=1}^{n}kx^k = x\\,\\frac{1 - (n + 1)x^n + nx^{n+1}}{(1 - x)^2}$$ Pour $x = \\frac{1}{2}$, la limite quand $n \\to +\\infty$ est $\\frac{x}{(1 - x)^2} = \\frac{1/2}{1/4} = 2$."
+      }
+    ]
+  },
+  {
+    "id": "math-extremum-cubique",
+    "chapterId": "11-fonctions-plusieurs-variables",
+    "part": "analyse",
+    "title": "Points critiques d'une fonction de deux variables",
+    "context": "On considère la fonction définie sur $\\mathbb{R}^2$ par $f(x, y) = x^3 + y^3 - 3xy$.",
+    "questions": [
+      {
+        "prompt": "Déterminer les points critiques de $f$.",
+        "hint": "Remplacer $y$ par $x^2$ dans la seconde équation.",
+        "solution": "$\\frac{\\partial f}{\\partial x} = 3x^2 - 3y$ et $\\frac{\\partial f}{\\partial y} = 3y^2 - 3x$. Les deux sont nulles si $y = x^2$ et $x = y^2$. Alors $x = x^4$, soit $x(x^3 - 1) = 0$ : $x = 0$ ou $x = 1$. Les points critiques sont $(0, 0)$ et $(1, 1)$."
+      },
+      {
+        "prompt": "Étudier la nature de chacun de ces points.",
+        "solution": "Avec les notations de Monge : $r = 6x$, $s = -3$ et $t = 6y$.\nEn $(0, 0)$ : $rt - s^2 = -9 < 0$. Ce n'est pas un extremum, c'est un point col.\nEn $(1, 1)$ : $rt - s^2 = 36 - 9 = 27 > 0$ et $r = 6 > 0$. C'est un minimum local, de valeur $f(1, 1) = -1$."
+      },
+      {
+        "prompt": "Ce minimum local est-il un minimum global ?",
+        "hint": "Étudier $f(x, 0)$.",
+        "solution": "Non : $f(x, 0) = x^3 \\to -\\infty$ quand $x \\to -\\infty$. Par exemple, $f(-2, 0) = -8 < -1$."
+      },
+      {
+        "prompt": "Déterminer une équation du plan tangent à la surface $z = f(x, y)$ au point où $x = 2$ et $y = 1$.",
+        "solution": "$f(2, 1) = 8 + 1 - 6 = 3$, $\\frac{\\partial f}{\\partial x}(2, 1) = 12 - 3 = 9$ et $\\frac{\\partial f}{\\partial y}(2, 1) = 3 - 6 = -3$. Le plan tangent a pour équation $$z = 3 + 9(x - 2) - 3(y - 1), \\quad \\text{soit} \\quad z = 9x - 3y - 12$$"
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Vérifier que la courbe d'équation $f(x, y) = 0$ passe par le point $B\\left(\\frac{3}{2}, \\frac{3}{2}\\right)$. Déterminer sa tangente en ce point.",
+        "solution": "$f\\left(\\frac{3}{2}, \\frac{3}{2}\\right) = 2 \\times \\frac{27}{8} - 3 \\times \\frac{9}{4} = 0$. Le gradient est orthogonal à la ligne de niveau. En $B$, il vaut $\\left(\\frac{27}{4} - \\frac{9}{2}, \\frac{27}{4} - \\frac{9}{2}\\right) = \\left(\\frac{9}{4}, \\frac{9}{4}\\right)$, colinéaire à $(1, 1)$. La tangente a pour équation $x + y = 3$."
+      },
+      {
+        "prompt": "Un point critique est-il toujours un extremum ? Et un extremum, est-il toujours un point critique ?",
+        "solution": "Un point critique n'est pas toujours un extremum : $(0, 0)$ est ici un point col. Dans l'autre sens, sur un **ouvert**, un extremum local d'une fonction de classe $\\mathcal{C}^1$ est toujours un point critique. Si le domaine a un bord, un extremum peut se trouver sur ce bord, sans que le gradient soit nul."
+      }
+    ]
+  },
+  {
+    "id": "math-triangle-aire",
+    "chapterId": "11-fonctions-plusieurs-variables",
+    "part": "analyse",
+    "title": "Le triangle de plus grande aire",
+    "context": "Un triangle a pour périmètre $6$. On note $x$, $y$ et $z = 6 - x - y$ les longueurs de ses côtés. D'après la formule de Héron, son aire $S$ vérifie $S^2 = 3(3 - x)(3 - y)(3 - z)$. On cherche la plus grande aire possible.",
+    "questions": [
+      {
+        "prompt": "Montrer que $x < 3$, $y < 3$ et $x + y > 3$. Exprimer $S^2$ avec $f(x, y) = (3 - x)(3 - y)(x + y - 3)$.",
+        "hint": "Utiliser l'inégalité triangulaire.",
+        "solution": "Dans un triangle, chaque côté est plus petit que la somme des deux autres : $x < y + z = 6 - x$, donc $x < 3$. De même, $y < 3$ et $z < 3$, ce qui s'écrit $x + y > 3$. Enfin $3 - z = x + y - 3$, donc $S^2 = 3f(x, y)$."
+      },
+      {
+        "prompt": "On note $U$ l'ouvert défini par ces trois inégalités. Déterminer les points critiques de $f$ dans $U$.",
+        "hint": "Factoriser $\\frac{\\partial f}{\\partial x}$ par $3 - y$.",
+        "solution": "$\\frac{\\partial f}{\\partial x} = (3 - y)\\big[-(x + y - 3) + (3 - x)\\big] = (3 - y)(6 - 2x - y)$. Par symétrie, $\\frac{\\partial f}{\\partial y} = (3 - x)(6 - x - 2y)$. Dans $U$, $3 - x$ et $3 - y$ ne sont pas nuls : il faut $2x + y = 6$ et $x + 2y = 6$. Le seul point critique est $(2, 2)$."
+      },
+      {
+        "prompt": "Quelle est la nature de ce point critique ?",
+        "solution": "$r = -2(3 - y)$, $t = -2(3 - x)$ et $s = -(6 - 2x - y) - (3 - y)$. En $(2, 2)$ : $r = -2$, $t = -2$ et $s = -1$. Donc $rt - s^2 = 3 > 0$ et $r < 0$ : c'est un maximum local, de valeur $f(2, 2) = 1$."
+      },
+      {
+        "prompt": "Montrer que $f \\le 1$ sur $U$ tout entier. Conclure.",
+        "hint": "Poser $a = 3 - x$, $b = 3 - y$, $c = 3 - z$. Pour $b, c > 0$ : $bc \\le \\left(\\frac{b + c}{2}\\right)^2$.",
+        "solution": "On pose $a = 3 - x$, $b = 3 - y$ et $c = 3 - z$ : ils sont strictement positifs et $a + b + c = 9 - 6 = 3$. Comme $bc \\le \\left(\\frac{b + c}{2}\\right)^2$ : $$f(x, y) = abc \\le a\\left(\\frac{3 - a}{2}\\right)^2 = \\varphi(a)$$ $\\varphi'(a) = \\frac{(3 - a)(3 - 3a)}{4}$ : $\\varphi$ est croissante sur $[0, 1]$, décroissante sur $[1, 3]$, et son maximum est $\\varphi(1) = 1$. Donc $f \\le 1$ sur $U$.\nL'aire maximale est $S = \\sqrt{3}$, obtenue pour $x = y = z = 2$ : c'est le triangle équilatéral."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Retrouver la nature du point critique en développant $f(2 + h, 2 + k)$.",
+        "solution": "$f(2 + h, 2 + k) = (1 - h)(1 - k)(1 + h + k) = 1 - (h^2 + hk + k^2) + hk(h + k)$. Or $h^2 + hk + k^2 = \\frac{h^2 + k^2}{2} + \\frac{(h + k)^2}{2} \\ge \\frac{h^2 + k^2}{2}$, et le dernier terme, $hk(h + k)$, est négligeable devant $h^2 + k^2$. Près de $(2, 2)$, $f$ est donc plus petite que $1$ : c'est un maximum local."
+      },
+      {
+        "prompt": "Démontrer l'inégalité $bc \\le \\left(\\frac{b + c}{2}\\right)^2$. Quand y a-t-il égalité ?",
+        "solution": "$\\left(\\frac{b + c}{2}\\right)^2 - bc = \\frac{b^2 + 2bc + c^2 - 4bc}{4} = \\left(\\frac{b - c}{2}\\right)^2 \\ge 0$. Il y a égalité si et seulement si $b = c$. À périmètre donné, le rectangle de plus grande aire est donc le carré."
+      }
+    ]
+  },
+  {
+    "id": "math-comparer-puissances",
+    "chapterId": "12-etude-fonctions-usuelles",
+    "part": "analyse",
+    "title": "Lequel est le plus grand ?",
+    "context": "On considère la fonction définie sur $]0, +\\infty[$ par $f(x) = \\frac{\\ln x}{x}$.",
+    "questions": [
+      {
+        "prompt": "Étudier les variations et les limites de $f$, puis tracer l'allure de sa courbe.",
+        "solution": "$f'(x) = \\frac{1 - \\ln x}{x^2}$ : $f$ est croissante sur $]0, \\mathrm{e}]$ et décroissante sur $[\\mathrm{e}, +\\infty[$. Son maximum est $f(\\mathrm{e}) = \\frac{1}{\\mathrm{e}}$.\nEn $0$, $f(x) \\to -\\infty$ : l'axe des ordonnées est asymptote. En $+\\infty$, $f(x) \\to 0$ par croissances comparées : l'axe des abscisses est asymptote. La courbe coupe l'axe des abscisses en $x = 1$, puis reste au-dessus.",
+        "figure": {
+          "src": "/images/kholles/ma-ln-x-sur-x.svg",
+          "alt": "La courbe de ln x sur x : elle monte depuis moins l'infini, coupe l'axe en 1, atteint 1/e en x = e, puis redescend vers 0. Les points d'abscisses 2 et 4 sont à la même hauteur.",
+          "width": 503,
+          "height": 241
+        }
+      },
+      {
+        "prompt": "Sans calculatrice, comparer $\\mathrm{e}^\\pi$ et $\\pi^{\\mathrm{e}}$.",
+        "hint": "Comparer leurs logarithmes, puis faire apparaître $f(\\pi)$ et $f(\\mathrm{e})$.",
+        "solution": "On compare les logarithmes : $\\ln(\\mathrm{e}^\\pi) = \\pi$ et $\\ln(\\pi^{\\mathrm{e}}) = \\mathrm{e}\\ln\\pi$. Comme $\\pi \\neq \\mathrm{e}$, $f(\\pi) < f(\\mathrm{e})$, c'est-à-dire $\\frac{\\ln\\pi}{\\pi} < \\frac{1}{\\mathrm{e}}$. Donc $\\mathrm{e}\\ln\\pi < \\pi$, et $\\pi^{\\mathrm{e}} < \\mathrm{e}^\\pi$."
+      },
+      {
+        "prompt": "Selon la valeur du réel $m$, combien l'équation $\\ln x = mx$ a-t-elle de solutions ?",
+        "solution": "Pour $x > 0$, elle équivaut à $f(x) = m$. On lit le tableau de variations :\n- si $m > \\frac{1}{\\mathrm{e}}$ : aucune solution ;\n- si $m = \\frac{1}{\\mathrm{e}}$ : une seule, $x = \\mathrm{e}$ ;\n- si $0 < m < \\frac{1}{\\mathrm{e}}$ : deux, l'une dans $]1, \\mathrm{e}[$ et l'autre dans $]\\mathrm{e}, +\\infty[$ ;\n- si $m \\le 0$ : une seule, dans $]0, 1]$."
+      },
+      {
+        "prompt": "Déterminer tous les couples d'entiers $(p, q)$ avec $1 \\le p < q$ et $p^q = q^p$.",
+        "hint": "Traduire l'égalité avec $f$, puis placer $p$ et $q$ par rapport à $\\mathrm{e}$.",
+        "solution": "$p^q = q^p$ équivaut à $q\\ln p = p\\ln q$, soit $f(p) = f(q)$. $f$ est strictement monotone de chaque côté de $\\mathrm{e}$, donc $p < \\mathrm{e} < q$ : $p = 1$ ou $p = 2$.\n$p = 1$ : $f(q) = 0$ donne $q = 1$, ce qui est exclu. $p = 2$ : $f(4) = \\frac{2\\ln 2}{4} = f(2)$, donc $q = 4$ convient. C'est la seule valeur, car $f$ est strictement décroissante sur $[\\mathrm{e}, +\\infty[$.\nLe seul couple est $(2, 4)$ : $2^4 = 4^2 = 16$."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Parmi $\\sqrt{2}$, $\\sqrt[3]{3}$, $\\sqrt[4]{4}$ et $\\sqrt[5]{5}$, quel est le plus grand nombre ?",
+        "solution": "$\\ln\\left(n^{1/n}\\right) = \\frac{\\ln n}{n} = f(n)$. À partir de $\\mathrm{e}$, $f$ décroît : $f(3) > f(4) > f(5)$. De plus $f(2) = f(4) < f(3)$. Le plus grand est $\\sqrt[3]{3}$."
+      },
+      {
+        "prompt": "Démontrer que $\\frac{\\ln x}{x} \\to 0$ en $+\\infty$.",
+        "solution": "Pour $t \\ge 1$, $\\frac{1}{t} \\le \\frac{1}{\\sqrt{t}}$. On intègre de $1$ à $x \\ge 1$ : $0 \\le \\ln x \\le 2\\sqrt{x} - 2 \\le 2\\sqrt{x}$. Donc $0 \\le \\frac{\\ln x}{x} \\le \\frac{2}{\\sqrt{x}}$, et on conclut par encadrement."
+      }
+    ]
+  },
+  {
+    "id": "math-angle-adouci",
+    "chapterId": "12-etude-fonctions-usuelles",
+    "part": "analyse",
+    "title": "Adoucir un angle",
+    "context": "On considère la fonction définie sur $\\mathbb{R}$ par $f(x) = \\ln(1 + \\mathrm{e}^x)$. Dans les réseaux de neurones, elle remplace la fonction $x \\mapsto \\max(x, 0)$, dont la courbe a un angle en $0$.",
+    "questions": [
+      {
+        "prompt": "Étudier les variations et les limites de $f$.",
+        "solution": "$f'(x) = \\frac{\\mathrm{e}^x}{1 + \\mathrm{e}^x} > 0$ : $f$ est strictement croissante sur $\\mathbb{R}$. En $-\\infty$, $\\mathrm{e}^x \\to 0$, donc $f(x) \\to 0$. En $+\\infty$, $f(x) \\to +\\infty$."
+      },
+      {
+        "prompt": "Montrer que $f(x) = x + \\ln(1 + \\mathrm{e}^{-x})$. En déduire les asymptotes de la courbe et sa position par rapport à elles.",
+        "hint": "Mettre $\\mathrm{e}^x$ en facteur dans le logarithme.",
+        "solution": "$1 + \\mathrm{e}^x = \\mathrm{e}^x(1 + \\mathrm{e}^{-x})$, et on prend le logarithme.\nEn $+\\infty$ : $f(x) - x = \\ln(1 + \\mathrm{e}^{-x}) \\to 0$. La droite $y = x$ est asymptote, et la courbe est au-dessus car $\\ln(1 + \\mathrm{e}^{-x}) > 0$.\nEn $-\\infty$ : $f(x) \\to 0$. L'axe des abscisses est asymptote, et la courbe est au-dessus car $f(x) > 0$.",
+        "figure": {
+          "src": "/images/kholles/ma-angle-adouci.svg",
+          "alt": "La courbe de ln(1 + exp(x)), au-dessus de la fonction max(x, 0) en pointillés. En 0, elle vaut ln 2.",
+          "width": 443,
+          "height": 263
+        }
+      },
+      {
+        "prompt": "Montrer que, pour tout réel $x$ : $\\max(x, 0) < f(x) \\le \\max(x, 0) + \\ln 2$.",
+        "hint": "Séparer les cas $x \\le 0$ et $x \\ge 0$.",
+        "solution": "**Si $x \\le 0$ :** $0 < \\mathrm{e}^x \\le 1$, donc $1 < 1 + \\mathrm{e}^x \\le 2$ et $0 < f(x) \\le \\ln 2$. Or $\\max(x, 0) = 0$.\n**Si $x \\ge 0$ :** $0 < \\mathrm{e}^{-x} \\le 1$, donc $0 < f(x) - x \\le \\ln 2$ d'après la question 2. Or $\\max(x, 0) = x$.\nL'écart est le plus grand en $x = 0$, où il vaut $\\ln 2$."
+      },
+      {
+        "prompt": "Montrer que $f$ est une bijection de $\\mathbb{R}$ sur $]0, +\\infty[$ et déterminer sa réciproque.",
+        "solution": "$f$ est continue et strictement croissante, de limites $0$ et $+\\infty$ : c'est une bijection de $\\mathbb{R}$ sur $]0, +\\infty[$. Pour $y > 0$ : $$y = \\ln(1 + \\mathrm{e}^x) \\quad \\text{équivaut à} \\quad \\mathrm{e}^x = \\mathrm{e}^y - 1 \\quad \\text{puis à} \\quad x = \\ln(\\mathrm{e}^y - 1)$$ C'est possible car $\\mathrm{e}^y > 1$. Donc $f^{-1}(y) = \\ln(\\mathrm{e}^y - 1)$."
+      },
+      {
+        "prompt": "Pour $a > 0$, on pose $f_a(x) = \\frac{1}{a}\\ln(1 + \\mathrm{e}^{ax})$. Quelle est la limite de $f_a(x)$ quand $a \\to +\\infty$ ?",
+        "hint": "Remplacer $x$ par $ax$ dans l'encadrement de la question 3.",
+        "solution": "On applique la question 3 au nombre $ax$. Comme $a > 0$, $\\max(ax, 0) = a\\max(x, 0)$. En divisant par $a$ : $$\\max(x, 0) < f_a(x) \\le \\max(x, 0) + \\frac{\\ln 2}{a}$$ Par encadrement, $f_a(x) \\to \\max(x, 0)$. Plus $a$ est grand, plus l'angle est marqué."
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Montrer que la fonction $g(x) = f(x) - \\frac{x}{2}$ est paire.",
+        "solution": "En remplaçant $x$ par $-x$ dans l'égalité de la question 2 : $f(-x) = -x + \\ln(1 + \\mathrm{e}^x) = f(x) - x$. Donc $g(-x) = f(-x) + \\frac{x}{2} = f(x) - \\frac{x}{2} = g(x)$."
+      },
+      {
+        "prompt": "Quelles valeurs prend $f'$ ? Que vaut $f'(x) + f'(-x)$ ?",
+        "solution": "$f'(x) = \\frac{\\mathrm{e}^x}{1 + \\mathrm{e}^x} = \\frac{1}{1 + \\mathrm{e}^{-x}}$ : elle est strictement croissante, de limites $0$ et $1$, donc elle prend toutes les valeurs de $]0, 1[$. $f'(-x) = \\frac{1}{1 + \\mathrm{e}^x}$, donc $f'(x) + f'(-x) = \\frac{\\mathrm{e}^x + 1}{1 + \\mathrm{e}^x} = 1$."
+      }
+    ]
+  },
+  {
+    "id": "math-cardioide",
+    "chapterId": "13-courbes-parametrees",
+    "part": "analyse",
+    "title": "Une courbe en forme de cœur",
+    "context": "On étudie la courbe $\\Gamma$ définie pour $t \\in \\mathbb{R}$ par $$x(t) = 2\\cos t - \\cos 2t, \\qquad y(t) = 2\\sin t - \\sin 2t$$",
+    "questions": [
+      {
+        "prompt": "Montrer qu'il suffit d'étudier la courbe sur $[0, \\pi]$, puis de la compléter par une symétrie.",
+        "solution": "$x$ et $y$ sont $2\\pi$-périodiques : un intervalle de longueur $2\\pi$, comme $[-\\pi, \\pi]$, donne toute la courbe. De plus $x(-t) = x(t)$ et $y(-t) = -y(t)$ : le point $M(-t)$ est le symétrique de $M(t)$ par rapport à l'axe des abscisses. On étudie sur $[0, \\pi]$ et on complète par cette symétrie."
+      },
+      {
+        "prompt": "Montrer que $x'(t) = 4\\sin\\frac{t}{2}\\cos\\frac{3t}{2}$ et $y'(t) = 4\\sin\\frac{t}{2}\\sin\\frac{3t}{2}$. En déduire les variations de $x$ et de $y$ sur $[0, \\pi]$.",
+        "hint": "$\\sin p - \\sin q = 2\\cos\\frac{p + q}{2}\\sin\\frac{p - q}{2}$ et $\\cos p - \\cos q = -2\\sin\\frac{p + q}{2}\\sin\\frac{p - q}{2}$.",
+        "solution": "$x' = 2(\\sin 2t - \\sin t)$ et $y' = 2(\\cos t - \\cos 2t)$. Les formules de factorisation donnent le résultat.\nSur $]0, \\pi[$, $\\sin\\frac{t}{2} > 0$. Donc $x'$ a le signe de $\\cos\\frac{3t}{2}$ : positif avant $\\frac{\\pi}{3}$, négatif après. $y'$ a le signe de $\\sin\\frac{3t}{2}$ : positif avant $\\frac{2\\pi}{3}$, négatif après.\n$x$ monte de $1$ à $\\frac{3}{2}$, puis descend jusqu'à $-3$. $y$ monte de $0$ à $\\frac{3\\sqrt{3}}{2}$, puis redescend à $0$."
+      },
+      {
+        "prompt": "Donner les coordonnées des points de paramètres $\\frac{\\pi}{3}$, $\\frac{2\\pi}{3}$ et $\\pi$, et la direction de leur tangente.",
+        "solution": "$M\\left(\\frac{\\pi}{3}\\right) = \\left(\\frac{3}{2}, \\frac{\\sqrt{3}}{2}\\right)$ : $x' = 0$ et $y' = 2$, tangente verticale.\n$M\\left(\\frac{2\\pi}{3}\\right) = \\left(-\\frac{1}{2}, \\frac{3\\sqrt{3}}{2}\\right)$ : $y' = 0$ et $x' = -2\\sqrt{3}$, tangente horizontale.\n$M(\\pi) = (-3, 0)$ : $x' = 0$ et $y' = -4$, tangente verticale."
+      },
+      {
+        "prompt": "Étudier la courbe près du point de paramètre $0$ : tangente et allure. Tracer ensuite toute la courbe.",
+        "hint": "Faire un développement limité de $x$ et de $y$ à l'ordre $3$ en $0$.",
+        "solution": "$x'(0) = y'(0) = 0$ : le point $A(1, 0)$ est stationnaire. À l'ordre $3$ : $$x(t) = 2 - t^2 - (1 - 2t^2) + o(t^3) = 1 + t^2 + o(t^3)$$ $$y(t) = 2t - \\frac{t^3}{3} - \\left(2t - \\frac{4t^3}{3}\\right) + o(t^3) = t^3 + o(t^3)$$ Le premier vecteur non nul est $(1, 0)$, devant $t^2$ : la tangente est horizontale. $x - 1 \\sim t^2$ garde le même signe et $y \\sim t^3$ change de signe : c'est un point de rebroussement de première espèce. La courbe a la forme d'un cœur couché, avec sa pointe en $A$.",
+        "figure": {
+          "src": "/images/kholles/ma-cardioide.svg",
+          "alt": "La courbe complète, en forme de cœur couché : la pointe est en A(1, 0) et le point opposé en (-3, 0). Trois tangentes sont tracées en rouge.",
+          "width": 353,
+          "height": 360
+        }
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Soit $z(t) = x(t) + \\mathrm{i}y(t)$. Montrer que $z(t) - 1 = -(\\mathrm{e}^{\\mathrm{i}t} - 1)^2$. Quel est le point de $\\Gamma$ le plus éloigné de $A(1, 0)$ ?",
+        "solution": "$z(t) = 2\\mathrm{e}^{\\mathrm{i}t} - \\mathrm{e}^{2\\mathrm{i}t}$, donc $z(t) - 1 = -(\\mathrm{e}^{2\\mathrm{i}t} - 2\\mathrm{e}^{\\mathrm{i}t} + 1) = -(\\mathrm{e}^{\\mathrm{i}t} - 1)^2$. Alors $AM(t) = |\\mathrm{e}^{\\mathrm{i}t} - 1|^2 = \\left(2\\sin\\frac{t}{2}\\right)^2 = 2(1 - \\cos t)$. Le maximum vaut $4$, pour $t = \\pi$ : c'est le point $(-3, 0)$."
+      },
+      {
+        "prompt": "Qu'est-ce qu'un point stationnaire ? Comment y trouve-t-on la tangente ?",
+        "solution": "C'est un point où le vecteur dérivé $(x'(t_0), y'(t_0))$ est nul : un mobile qui parcourt la courbe s'y arrête. La tangente est dirigée par le premier vecteur dérivé non nul, donc par le premier vecteur non nul du développement limité. L'allure dépend de la parité des deux premières puissances qui donnent des vecteurs non colinéaires."
+      }
+    ]
+  },
+  {
+    "id": "math-strophoide",
+    "chapterId": "13-courbes-parametrees",
+    "part": "analyse",
+    "title": "Une boucle et une asymptote",
+    "context": "On étudie la courbe $\\Gamma$ définie pour $t \\in \\mathbb{R}$ par $$x(t) = \\frac{1 - t^2}{1 + t^2}, \\qquad y(t) = \\frac{t(1 - t^2)}{1 + t^2}$$",
+    "questions": [
+      {
+        "prompt": "Montrer que $\\Gamma$ a un axe de symétrie. Sur quel intervalle suffit-il de l'étudier ?",
+        "solution": "$x(-t) = x(t)$ et $y(-t) = -y(t)$ : $\\Gamma$ est symétrique par rapport à l'axe des abscisses. On l'étudie sur $[0, +\\infty[$."
+      },
+      {
+        "prompt": "Montrer que $y'(t) = \\frac{1 - 4t^2 - t^4}{(1 + t^2)^2}$. Dresser le tableau des variations de $x$ et de $y$ sur $[0, +\\infty[$, avec les limites.",
+        "hint": "Pour le signe de $y'$, poser $T = t^2$.",
+        "solution": "$x'(t) = \\frac{-4t}{(1 + t^2)^2} \\le 0$ : $x$ décroît de $1$ à $-1$.\n$y = \\frac{t - t^3}{1 + t^2}$, donc $y' = \\frac{(1 - 3t^2)(1 + t^2) - 2t(t - t^3)}{(1 + t^2)^2} = \\frac{1 - 4t^2 - t^4}{(1 + t^2)^2}$. Avec $T = t^2$ : $T^2 + 4T - 1 = 0$ donne $T = \\sqrt{5} - 2$ (l'autre racine est négative). $y'$ s'annule en $t_0 = \\sqrt{\\sqrt{5} - 2}$.\n$y$ croît de $0$ à $y(t_0)$ sur $[0, t_0]$, puis décroît vers $-\\infty$, car $y(t) \\sim -t$ en $+\\infty$."
+      },
+      {
+        "prompt": "Montrer que $\\Gamma$ a une asymptote et préciser la position de la courbe.",
+        "solution": "Quand $t \\to +\\infty$, $x(t) \\to -1$ et $y(t) \\to -\\infty$ : la droite $x = -1$ est asymptote. $x(t) + 1 = \\frac{2}{1 + t^2} > 0$ : la courbe est à droite de son asymptote. Par symétrie, c'est la même asymptote quand $t \\to -\\infty$, vers le haut."
+      },
+      {
+        "prompt": "Montrer que $\\Gamma$ passe deux fois par l'origine. Quelles sont les tangentes en ce point ? Tracer la courbe.",
+        "hint": "Résoudre $x(t) = 0$, puis calculer $(x', y')$ pour chaque valeur de $t$.",
+        "solution": "$x(t) = 0$ donne $t = 1$ ou $t = -1$, et dans les deux cas $y(t) = 0$ : $O$ est un point double.\nEn $t = 1$ : $x' = -1$ et $y' = \\frac{1 - 4 - 1}{4} = -1$, tangente $y = x$. En $t = -1$ : $x' = 1$ et $y' = -1$, tangente $y = -x$. Les deux tangentes sont perpendiculaires.\nLa courbe part de $(1, 0)$ et monte jusqu'au point de paramètre $t_0$. Elle redescend ensuite, passe par $O$ en $t = 1$, puis continue le long de son asymptote. Avec la symétrie, on obtient une boucle entre $O$ et $(1, 0)$, et deux branches infinies.",
+        "figure": {
+          "src": "/images/kholles/ma-strophoide.svg",
+          "alt": "La courbe forme une boucle entre l'origine et le point (1, 0), puis deux branches qui longent la droite x = -1. À l'origine, les tangentes sont y = x et y = -x.",
+          "width": 269,
+          "height": 366
+        }
+      }
+    ],
+    "asks": [
+      {
+        "prompt": "Déterminer une équation cartésienne de $\\Gamma$.",
+        "solution": "Pour $x \\neq 0$, $\\frac{y}{x} = t$. On remplace : $x = \\frac{1 - y^2/x^2}{1 + y^2/x^2} = \\frac{x^2 - y^2}{x^2 + y^2}$, donc $$x(x^2 + y^2) = x^2 - y^2$$ L'origine vérifie aussi cette équation. Réciproquement, si $(x, y)$ la vérifie avec $x \\neq 0$, on pose $t = \\frac{y}{x}$ : on obtient $x(1 + t^2) = 1 - t^2$, donc c'est le point $M(t)$. Si $x = 0$, alors $y = 0$ : c'est $O = M(1)$. L'équation décrit donc exactement $\\Gamma$."
+      },
+      {
+        "prompt": "Que représente géométriquement le paramètre $t$ ?",
+        "solution": "$y(t) = t\\,x(t)$ : $t$ est le coefficient directeur de la droite $(OM)$. Chaque droite qui passe par $O$, de pente $t$, recoupe la courbe en un seul point, $M(t)$. Pour $t = \\pm 1$, ce point est $O$ lui-même : la droite est alors tangente à la courbe."
+      }
+    ]
   }
 ]
