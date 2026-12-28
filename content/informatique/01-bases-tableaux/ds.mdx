@@ -1,84 +1,271 @@
 ---
-title: "DS — Mesures d'un capteur et image"
-duration: "1h"
-points: 20
+title: "DS n°1 — Contrôler des pièces avec une caméra"
+duration: "2h"
+points: 40
+program: "types et expressions, boucles, fonctions, assertions, tableaux à une et deux dimensions, images, lecture d'un fichier, tris, complexité."
 ---
 
-Tous les programmes sont en Python. On n'utilise ni `numpy`, ni les tranches, ni les listes par compréhension.
+Dans une usine, des pièces défilent sur un convoyeur. Une balance mesure leur masse et une caméra les photographie. On écrit en Python les programmes qui les contrôlent. On n'utilise ni `numpy`, ni les tranches, ni les listes par compréhension, ni les fonctions `max`, `min`, `sum`, `sort` et `sorted`.
 
-## Exercice 1 — Température d'un four (12 points)
+## Partie I — Lire du Python (8 points)
 
-Un capteur relève la température d'un four toutes les $10$ secondes. Les mesures, en °C, sont dans un tableau `T` non vide.
+1. **(2 pts)** Que valent `17 // 5`, `17 % 5`, `2 ** 5`, `7 / 2` et `3 > 2 or 1 / 0 == 1` ? Pourquoi la dernière expression ne provoque-t-elle pas d'erreur ?
+2. **(2 pts)** Qu'affiche le programme suivant ? Que calcule-t-il à partir de `n` ?
 
-1. **(2 pts)** Écrire `duree(T)`, qui renvoie la durée en secondes entre la première et la dernière mesure.
-2. **(3 pts)** Écrire `indice_max(T)`, qui renvoie l'indice de la première température maximale.
-3. **(3 pts)** Écrire `premier_depassement(T, seuil)`, qui renvoie l'instant (en secondes) de la première mesure strictement supérieure au seuil, ou `-1` si le seuil n'est jamais dépassé.
-4. **(4 pts)** On veut lisser les mesures. Écrire `lisser(T)`, qui renvoie un tableau de même taille : les deux extrémités sont recopiées, et chaque autre valeur est remplacée par la moyenne d'elle-même et de ses deux voisines. Quelle valeur remplace $90$ dans `[20, 30, 90, 30, 20]` ?
+    ```python
+    n = 5309
+    s = 0
+    while n > 0:
+        s = s + n % 10
+        n = n // 10
+    print(s)
+    ```
 
-## Exercice 2 — Tri par insertion et miroir (8 points)
+3. **(2 pts)** Qu'affiche le programme suivant ? Comment obtenir une vraie copie de `a`, avec une boucle ?
 
-1. **(3 pts)** Donner le tableau `[6, 3, 8, 1]` après chaque passage du tri par insertion.
-2. **(2 pts)** Un tri par sélection dure $0{,}2\ \mathrm{s}$ pour $2\,000$ valeurs. Estimer la durée pour $6\,000$ valeurs.
-3. **(3 pts)** Écrire `miroir(img)`, qui renverse chaque ligne d'une image sur place (gauche et droite échangées).
+    ```python
+    a = [1, 2, 3]
+    b = a
+    b[0] = 9
+    print(a[0], b[0])
+    ```
 
-<DsSolution title="Corrigé de l'exercice 1" points="12 pts">
+4. **(2 pts)** Une étudiante veut chercher la plus grande température d'un congélateur dans la liste `T`. Son programme affiche `0` pour `T = [-18, -20, -17]`. Trouver l'erreur et la corriger. Que faut-il supposer sur la liste ?
 
-```python
-def duree(T):
-    return 10 * (len(T) - 1)
+    ```python
+    m = 0
+    for i in range(len(T)):
+        if T[i] > m:
+            m = T[i]
+    print(m)
+    ```
 
-def indice_max(T):
-    ind = 0
-    for i in range(1, len(T)):
-        if T[i] > T[ind]:
-            ind = i
-    return ind
+<DsSolution title="Corrigé de la partie I" points="8 pts">
 
-def premier_depassement(T, seuil):
-    for i in range(0, len(T)):
-        if T[i] > seuil:
-            return 10 * i
-    return -1
+1. `3`, `2`, `32`, `3.5` et `True`. Avec `or`, si la première condition est vraie, Python n'évalue pas la seconde : la division par zéro n'est jamais calculée.
 
-def lisser(T):
-    res = []
-    n = len(T)
-    for i in range(0, n):
-        if i == 0 or i == n - 1:
-            res.append(T[i])
-        else:
-            res.append((T[i - 1] + T[i] + T[i + 1]) / 3)
-    return res
+2. Le programme prend les chiffres un par un, en partant de la droite : $9 + 0 + 3 + 5$. Il affiche `17`, la somme des chiffres de `n`.
 
-T = [20, 30, 90, 30, 20]
-print(duree(T), indice_max(T), premier_depassement(T, 50), lisser(T))
-```
+3. Il affiche `9 9` : `b = a` ne copie pas la liste, les deux noms désignent la même. Pour copier :
 
-1. Avec `len(T)` mesures, il y a `len(T) - 1` intervalles de $10\ \mathrm{s}$. L'erreur classique est d'oublier le $-1$.
-2. L'inégalité stricte `>` garde le premier maximum en cas d'égalité.
-3. Le `return -1` est après la boucle : on ne peut conclure qu'après avoir tout lu.
-4. $90$ est remplacé par $\dfrac{30 + 90 + 30}{3} = 50$. On écrit dans un **nouveau** tableau : si l'on modifiait `T` au fur et à mesure, on utiliserait des valeurs déjà lissées.
+    ```python
+    c = []
+    for i in range(len(a)):
+        c.append(a[i])
+    ```
+
+4. Toutes les températures sont négatives : aucune ne dépasse la valeur de départ `0`, qui n'est pas dans la liste. Il faut partir du premier élément : `m = T[0]`. La liste ne doit pas être vide, sinon `T[0]` provoque une erreur.
 
 </DsSolution>
 
-<DsSolution title="Corrigé de l'exercice 2" points="8 pts">
+## Partie II — Les masses des pièces (11 points)
 
-1. Départ : `[6, 3, 8, 1]`. On insère $3$ : `[3, 6, 8, 1]`. On insère $8$, déjà à sa place : `[3, 6, 8, 1]`. On insère $1$ : `[1, 3, 6, 8]`.
-2. La durée est proportionnelle à $n^2$. La taille est multipliée par $3$, donc la durée par $3^2 = 9$ : environ $1{,}8\ \mathrm{s}$.
-3. On échange les pixels symétriques, jusqu'à la moitié de la ligne :
+La balance donne les masses en grammes, dans l'ordre de passage, dans une liste `M`.
 
-```python
-def miroir(img):
-    p = len(img[0])
-    for i in range(0, len(img)):
-        for j in range(0, p // 2):
-            temp = img[i][j]
-            img[i][j] = img[i][p - 1 - j]
-            img[i][p - 1 - j] = temp
+5. **(2 pts)** Le fichier `masses.csv` contient une ligne par pièce : son numéro, puis sa masse, séparés par un point-virgule, par exemple `17;52.4`. Écrire les instructions qui remplissent la liste `M` avec les masses, sous forme de nombres.
+6. **(2 pts)** Écrire une fonction `moyenne(M)` qui renvoie la moyenne des masses. Elle vérifie d'abord, avec une assertion, que la liste n'est pas vide.
+7. **(1,5 pt)** Écrire une fonction `nb_hors(M, mini, maxi)` qui renvoie le nombre de pièces dont la masse est en dehors de l'intervalle $[\text{mini}, \text{maxi}]$.
+8. **(3 pts)** Le réglage de la machine dérive quand trois pièces de suite sont trop lourdes. Écrire une fonction `alerte(M, maxi)` qui renvoie l'indice de la première de ces trois pièces, ou `-1` si cela n'arrive pas. Que renvoie `alerte([50, 56, 57, 51, 55, 58, 59], 54)` ?
+9. **(2,5 pts)** On veut un histogramme des masses, toutes comprises entre $0$ (inclus) et $100$ (exclu). Écrire une fonction `histogramme(M)` qui renvoie une liste de $10$ nombres : le premier est le nombre de masses de $[0, 10[$, le deuxième de $[10, 20[$, et ainsi de suite. La liste `M` ne doit être parcourue qu'une seule fois. (Pour un nombre positif `x`, `int(x)` donne sa partie entière.)
 
-photo = [[1, 2, 3], [4, 5, 6]]
-miroir(photo)
-print(photo)
-```
+<DsSolution title="Corrigé de la partie II" points="11 pts">
+
+5. Chaque ligne est lue comme une liste de deux textes. Le deuxième est la masse, que l'on convertit en nombre :
+
+    ```python
+    import csv
+    M = []
+    fichier = open("masses.csv")
+    for ligne in csv.reader(fichier, delimiter=";"):
+        M.append(float(ligne[1]))
+    fichier.close()
+    ```
+
+6. L'accumulateur part de zéro :
+
+    ```python
+    def moyenne(M):
+        assert len(M) > 0
+        s = 0
+        for i in range(len(M)):
+            s = s + M[i]
+        return s / len(M)
+    ```
+
+7. Une pièce est mauvaise si elle est trop légère **ou** trop lourde :
+
+    ```python
+    def nb_hors(M, mini, maxi):
+        n = 0
+        for i in range(len(M)):
+            if M[i] < mini or M[i] > maxi:
+                n = n + 1
+        return n
+    ```
+
+8. Le dernier triplet commence à l'indice `len(M) - 3` :
+
+    ```python
+    def alerte(M, maxi):
+        for i in range(len(M) - 2):
+            if M[i] > maxi and M[i + 1] > maxi and M[i + 2] > maxi:
+                return i
+        return -1
+    ```
+
+    L'appel renvoie `4` : les masses $55$, $58$ et $59$ sont toutes au-dessus de $54$. Les deux masses $56$ et $57$ ne suffisent pas. Avec `range(len(M))`, le programme lirait `M[i + 2]` en dehors de la liste.
+
+9. Une masse $m$ va dans la case d'indice `m // 10`, converti en entier :
+
+    ```python
+    def histogramme(M):
+        H = []
+        for k in range(10):
+            H.append(0)
+        for i in range(len(M)):
+            k = int(M[i] // 10)
+            H[k] = H[k] + 1
+        return H
+    ```
+
+    Avec une masse à virgule, `52.4 // 10` vaut `5.0`, un nombre à virgule qui ne peut pas servir d'indice : `int` est nécessaire.
+
+</DsSolution>
+
+## Partie III — L'image d'une pièce (13 points)
+
+L'image est une liste de lignes. `img[i][j]` est le niveau de gris du pixel de la ligne `i` et de la colonne `j`, un entier entre $0$ (noir) et $255$ (blanc). La pièce est claire, le convoyeur est sombre.
+
+<SchemaPlaceholder src="/images/informatique/ds/01-image.svg" alt="Image de 6 lignes et 7 colonnes. Valeurs claires, supérieures à 100 : ligne 1, colonnes 2 et 3 ; ligne 2, colonnes 1 à 4 ; ligne 3, colonnes 1 à 5 ; ligne 4, colonnes 2 à 4. Toutes les autres valeurs sont inférieures à 100. La ligne 3 contient 13, 185, 225, 215, 205, 160, 15" caption="Figure 1 — Une petite image : numéros des lignes à gauche, des colonnes en haut." />
+
+10. **(1,5 pt)** Pour l'image de la figure 1, que valent `len(img)`, `len(img[0])` et `img[3][1]` ? Écrire l'instruction qui met à $0$ le pixel de valeur $60$.
+11. **(2,5 pts)** Écrire une fonction `seuil(img, s)` qui renvoie une **nouvelle** image, de même taille, où chaque pixel vaut $1$ si son niveau de gris est supérieur ou égal à `s`, et $0$ sinon.
+12. **(2 pts)** On note `B` l'image obtenue avec le seuil $100$. Écrire une fonction `aire(B)` qui renvoie le nombre de pixels égaux à $1$. Que renvoie-t-elle pour la figure 1 ? Un pixel est un carré de $0{,}5\ \text{mm}$ de côté : quelle est l'aire de cette pièce en $\text{mm}^2$ ?
+13. **(3 pts)** Écrire une fonction `cadre(B)` qui renvoie les numéros de la première et de la dernière ligne, puis de la première et de la dernière colonne qui contiennent un pixel de la pièce. On suppose que `B` contient au moins un pixel égal à $1$. Que renvoie-t-elle pour la figure 1 ?
+14. **(2,5 pts)** Le bras du robot doit saisir la pièce en son centre, dont la position est la moyenne des numéros de ligne et la moyenne des numéros de colonne des pixels de la pièce. Écrire une fonction `centre(B)` qui renvoie ces deux nombres, avec la même hypothèse sur `B`.
+15. **(1,5 pt)** La vraie caméra donne des images de $800$ lignes et $1000$ colonnes. Le traitement d'un pixel par la fonction `seuil` dure environ $0{,}2\ \mu\text{s}$. Combien d'images peut-on traiter par seconde ? Que devient ce nombre avec deux fois plus de lignes et de colonnes ?
+
+<DsSolution title="Corrigé de la partie III" points="13 pts">
+
+10. `6` (lignes), `7` (colonnes) et `185`. Le pixel de valeur $60$ est en ligne $1$, colonne $1$ : `img[1][1] = 0`.
+
+11. On construit la nouvelle image ligne par ligne, sans modifier `img` :
+
+    ```python
+    def seuil(img, s):
+        B = []
+        for i in range(len(img)):
+            ligne = []
+            for j in range(len(img[0])):
+                if img[i][j] >= s:
+                    ligne.append(1)
+                else:
+                    ligne.append(0)
+            B.append(ligne)
+        return B
+    ```
+
+12. Il suffit d'additionner tous les pixels, qui valent $0$ ou $1$ :
+
+    ```python
+    def aire(B):
+        n = 0
+        for i in range(len(B)):
+            for j in range(len(B[0])):
+                n = n + B[i][j]
+        return n
+    ```
+
+    Figure 1 : $2 + 4 + 5 + 3 = 14$ pixels. Un pixel couvre $0{,}25\ \text{mm}^2$ : l'aire vaut $14 \times 0{,}25 = 3{,}5\ \text{mm}^2$.
+
+13. On part de valeurs « impossibles », que le premier pixel trouvé remplacera :
+
+    ```python
+    def cadre(B):
+        i1 = len(B)
+        i2 = -1
+        j1 = len(B[0])
+        j2 = -1
+        for i in range(len(B)):
+            for j in range(len(B[0])):
+                if B[i][j] == 1:
+                    if i < i1:
+                        i1 = i
+                    if i > i2:
+                        i2 = i
+                    if j < j1:
+                        j1 = j
+                    if j > j2:
+                        j2 = j
+        return i1, i2, j1, j2
+    ```
+
+    Figure 1 : `(1, 4, 1, 5)`.
+
+14. On cumule les numéros des pixels de la pièce, puis on divise par leur nombre :
+
+    ```python
+    def centre(B):
+        si = 0
+        sj = 0
+        n = 0
+        for i in range(len(B)):
+            for j in range(len(B[0])):
+                if B[i][j] == 1:
+                    si = si + i
+                    sj = sj + j
+                    n = n + 1
+        return si / n, sj / n
+    ```
+
+    Pour la figure 1, on obtient environ `(2.64, 2.79)`.
+
+15. $800 \times 1000 = 8 \times 10^5$ pixels, soit $8 \times 10^5 \times 0{,}2 \times 10^{-6} = 0{,}16\ \text{s}$ par image : environ $6$ images par seconde. Avec deux fois plus de lignes et de colonnes, il y a $4$ fois plus de pixels : $0{,}64\ \text{s}$ par image, soit un peu plus de $1{,}5$ image par seconde.
+
+</DsSolution>
+
+## Partie IV — Classer les pièces (8 points)
+
+16. **(1,5 pt)** On trie la liste `[52, 48, 61, 50]` par insertion. Écrire la liste après chaque insertion.
+17. **(3 pts)** La liste `A` contient les aires des pièces et la liste `N` leurs numéros, dans le même ordre : la pièce de numéro `N[i]` a pour aire `A[i]`. Écrire une fonction `trier(A, N)` qui trie les aires par ordre croissant, avec un tri par sélection, en gardant chaque numéro en face de son aire. Les deux listes sont modifiées sur place.
+18. **(2 pts)** La médiane d'une liste triée est la valeur du milieu, ou la moyenne des deux valeurs du milieu si leur nombre est pair. Écrire une fonction `mediane(A)` qui reçoit une liste **déjà triée**, non vide, et renvoie sa médiane.
+19. **(1,5 pt)** Le tri par sélection de $5000$ aires dure $0{,}5\ \text{s}$. Combien de comparaisons fait-il ? Estimer la durée pour $20\,000$ aires.
+
+<DsSolution title="Corrigé de la partie IV" points="8 pts">
+
+16. Départ : `[52, 48, 61, 50]`. On insère $48$ : `[48, 52, 61, 50]`. On insère $61$, déjà à sa place : `[48, 52, 61, 50]`. On insère $50$ : `[48, 50, 52, 61]`.
+
+17. À chaque étape, on cherche la plus petite aire du reste et on fait les mêmes échanges dans les deux listes :
+
+    ```python
+    def trier(A, N):
+        n = len(A)
+        for i in range(n - 1):
+            k = i
+            for j in range(i + 1, n):
+                if A[j] < A[k]:
+                    k = j
+            temp = A[i]
+            A[i] = A[k]
+            A[k] = temp
+            temp = N[i]
+            N[i] = N[k]
+            N[k] = temp
+    ```
+
+18. Pour $n$ valeurs, les indices vont de $0$ à $n - 1$ :
+
+    ```python
+    def mediane(A):
+        n = len(A)
+        if n % 2 == 1:
+            return A[n // 2]
+        else:
+            return (A[n // 2 - 1] + A[n // 2]) / 2
+    ```
+
+    Exemples : `mediane([1, 5, 9])` renvoie `5` et `mediane([1, 5, 9, 11])` renvoie `7.0`.
+
+19. $\dfrac{n(n - 1)}{2} = \dfrac{5000 \times 4999}{2} \approx 1{,}25 \times 10^7$ comparaisons. La durée est à peu près proportionnelle à $n^2$ : avec $4$ fois plus d'aires, elle est multipliée par $16$, soit environ $8\ \text{s}$.
 
 </DsSolution>
