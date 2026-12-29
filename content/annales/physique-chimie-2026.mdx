@@ -1,0 +1,657 @@
+---
+title: "Mesurer une masse"
+pdf: "https://www.concoursats.fr/pdfs/ats/annales/2026/Physique_ATS_957_2026.pdf"
+report: "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+duration: "3h"
+mean: 9.39
+---
+
+* **Programme.** C'est le premier sujet depuis le nouveau programme (rentrée 2025) : toutes les questions sont utiles.
+* **Calculatrice.** Elle est interdite. Le sujet demande des valeurs approchées : deux chiffres suffisent, avec l'unité.
+* **Temps.** 46 questions en 3 h, soit environ 4 minutes par question. Les quatre parties sont indépendantes.
+* **Des points faciles à prendre.** Les questions 28, 30 et 35 portent sur la régression et les incertitudes. D'après le jury, elles ont été très peu traitées, alors que les réponses sont courtes.
+* **Conseils du jury.** Donne chaque résultat en écriture scientifique, pas sous forme de fraction. Suis les étapes de l'énoncé sans prendre d'avance.
+
+<Partie titre="Comparaison de masses">
+
+<Question n="1" page="2" titre="Masse volumique de l'alliage" cours="physique-chimie/04-fluides-repos-ecoulement#applications-de-la-statique-des-fluides-et-poussee-d-archimede">
+
+Le volume d'un cylindre est l'aire de sa base multipliée par sa hauteur :
+
+$$\rho = \frac{m}{V} = \frac{m}{\pi R_0^2\,h}$$
+
+On met les longueurs en mètres : $R_0 = 2 \times 10^{-2}\ \text{m}$ et $h = 4 \times 10^{-2}\ \text{m}$.
+
+$$V \approx 3{,}14 \times 4 \times 10^{-4} \times 4 \times 10^{-2} \approx 5{,}0 \times 10^{-5}\ \text{m}^3 \qquad \rho \approx \frac{1}{5{,}0 \times 10^{-5}} \approx 2{,}0 \times 10^{4}\ \text{kg}\cdot\text{m}^{-3}$$
+
+C'est 20 fois plus que l'eau : le platine et l'iridium sont des métaux très denses.
+
+<Jury>Beaucoup d'expressions du volume sont fausses, et même pas homogènes à un volume. Contrôle l'unité : $R_0^2\,h$ est bien en $\text{m}^3$.</Jury>
+
+</Question>
+
+<Question n="2" page="3" titre="Masse volumique de l'air" cours="physique-chimie/02-energie-conversion-transferts#parametres-d-etat-et-equation-d-un-gaz-parfait">
+
+Pour une masse $m$ d'air, la quantité de matière est $n = \frac{m}{M}$. L'équation d'état du gaz parfait devient :
+
+$$pV = \frac{m}{M}RT \quad\Longrightarrow\quad \rho_{\text{air}} = \frac{m}{V} = \frac{pM}{RT}$$
+
+Attention, avec cette formule, $M$ doit être en $\text{kg}\cdot\text{mol}^{-1}$ : $M = 29 \times 10^{-3}\ \text{kg}\cdot\text{mol}^{-1}$.
+
+</Question>
+
+<Question n="3" page="3" titre="Poussée d'Archimède sur un étalon" cours="physique-chimie/04-fluides-repos-ecoulement#applications-de-la-statique-des-fluides-et-poussee-d-archimede">
+
+La poussée d'Archimède est égale, en norme, au poids du fluide déplacé. L'étalon est entièrement dans l'air, donc le volume déplacé est celui du cylindre :
+
+$$\Pi = \rho_{\text{air}}\,V\,g = \rho_{\text{air}}\,\pi R_0^2\,h\,g \approx 1 \times 5{,}0 \times 10^{-5} \times 9{,}8 \approx 4{,}9 \times 10^{-4}\ \text{N}$$
+
+<Jury>La formule est très mal connue. C'est la masse volumique du **fluide** qu'il faut prendre, pas celle de l'objet.</Jury>
+
+</Question>
+
+<Question n="4" page="3" titre="Effet de la poussée sur la pesée" cours="physique-chimie/04-fluides-repos-ecoulement#applications-de-la-statique-des-fluides-et-poussee-d-archimede">
+
+La poussée est dirigée vers le haut : elle soulage la balance. L'étalon appuie sur le plateau avec la force $mg - \rho_{\text{air}}Vg$. La balance affiche donc :
+
+$$m_{\text{aff}} = m - \rho_{\text{air}}V$$
+
+La masse affichée est **inférieure** à $1\ \text{kg}$, de $\rho_{\text{air}}V \approx 5{,}0 \times 10^{-5}\ \text{kg} = 50\ \text{mg}$.
+
+**Faut-il en tenir compte ?** Un comparateur est précis à $10\ \mu\text{g}$ ou mieux. L'effet de la poussée vaut $50\ \text{mg} = 50\,000\ \mu\text{g}$ : c'est au moins $5\,000$ fois plus. Il ne s'annule dans la comparaison que si les deux masses ont exactement le même volume. Ce n'est pas le cas d'un étalon en platine iridié et d'un étalon en inox. Il faut donc **en tenir compte**.
+
+**Ordre de grandeur.** $1\ \text{kg}$ d'inox (environ $8 \times 10^{3}\ \text{kg}\cdot\text{m}^{-3}$) occupe $1{,}25 \times 10^{-4}\ \text{m}^3$, ce qui fait un effet de $125\ \text{mg}$. L'écart entre les deux étalons est de $75\ \text{mg}$.
+
+<Jury>Dire « c'est négligeable » ou « ce n'est pas négligeable » ne suffit pas. Il faut calculer l'effet et le comparer à la précision recherchée.</Jury>
+
+</Question>
+
+<Question n="5" page="3" titre="Force à une hauteur a, au premier ordre" cours="mathematiques/08-derivabilite-developpements-limites#3-formules-de-taylor-et-developpements-limites-dl">
+
+On met $R_T$ en facteur pour faire apparaître la petite quantité $\frac{a}{R_T}$ :
+
+$$F(R_T + a) = mg\,\frac{R_T^2}{(R_T + a)^2} = mg\left(1 + \frac{a}{R_T}\right)^{-2}$$
+
+Au premier ordre, $(1 + x)^{\alpha} \approx 1 + \alpha x$. Ici $\alpha = -2$ :
+
+$$F(R_T + a) \approx mg\left(1 - \frac{2a}{R_T}\right) \quad\Longrightarrow\quad F(R_T) - F(R_T + a) \approx \frac{2mg\,a}{R_T}$$
+
+<Jury>Presque personne n'a essayé, alors que l'énoncé donne la méthode. Apprends par cœur le développement de $(1+x)^{\alpha}$ : c'est le plus utile en physique.</Jury>
+
+</Question>
+
+<Question n="6" page="3" titre="Effet de la hauteur sur la comparaison" cours="mathematiques/08-derivabilite-developpements-limites#3-formules-de-taylor-et-developpements-limites-dl">
+
+La distance $r$ va jusqu'au **centre de masse** de l'objet, qui est à mi-hauteur du cylindre : $2\ \text{cm}$ au-dessus du plateau pour le platine, $3{,}2\ \text{cm}$ pour l'inox. Donc $a = 1{,}2\ \text{cm}$, et non $2{,}4\ \text{cm}$.
+
+$$F(R_T) - F(R_T + a) \approx \frac{2 \times 1 \times 9{,}8 \times 1{,}2 \times 10^{-2}}{6{,}4 \times 10^{6}} \approx 3{,}7 \times 10^{-8}\ \text{N}$$
+
+Pour comparer avec la précision de l'appareil, on traduit cette force en masse, en divisant par $g$ :
+
+$$\delta m = \frac{2ma}{R_T} \approx 3{,}8 \times 10^{-9}\ \text{kg} = 3{,}8\ \mu\text{g}$$
+
+C'est du même ordre que l'incertitude du comparateur (de $1$ à $10\ \mu\text{g}$) : il faut **en tenir compte**.
+
+<Jury>La plupart ont conclu à l'envers. Une force de $10^{-8}\ \text{N}$ semble minuscule, mais elle ne veut rien dire tant qu'on ne l'a pas comparée à la précision de l'appareil.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Balance de Kibble">
+
+<Question n="7" page="3" titre="Force de Laplace sur la tige" cours="physique-chimie/06-electromagnetisme#force-magnetique-force-de-laplace-et-dipole-magnetique">
+
+Sur la figure II.1, le courant va dans le sens de $\vec{e}_x$ dans la tige. Le champ est uniforme, donc :
+
+$$\vec{F}_L = I\,a\,\vec{e}_x \wedge B_0\,\vec{e}_y = I\,a\,B_0\,\vec{e}_z$$
+
+L'axe $z$ est dirigé vers le bas : la force l'est aussi, comme sur la figure.
+
+<Jury>L'intensité $I$ est souvent oubliée. Sans courant, il n'y a pas de force de Laplace.</Jury>
+
+</Question>
+
+<Question n="8" page="4" titre="Orientation du circuit et vecteur normal" cours="physique-chimie/06-electromagnetisme#loi-de-faraday-loi-de-lenz-et-auto-induction">
+
+On choisit un sens pour $I_d$. Ici, il va de droite à gauche dans la tige, puis descend le rail de gauche, traverse $R$ de gauche à droite et remonte par le rail de droite.
+
+La **règle de la main droite** donne le vecteur normal : les doigts suivent le courant, le pouce donne $\vec{n}$. Le circuit tourne dans le sens inverse des aiguilles d'une montre, donc $\vec{n}$ sort de la feuille :
+
+$$\vec{n} = \vec{e}_y$$
+
+<SchemaPlaceholder src="/images/annales/physique-2026-rails.svg" alt="Circuit rectangulaire formé par la tige en haut, les deux rails et la résistance en bas. Le courant induit va vers la gauche dans la tige et vers la droite dans la résistance. Le vecteur normal sort de la feuille, comme le champ B. La tige descend à la vitesse v0" caption="Le sens choisi pour le courant et le vecteur normal vont toujours ensemble. La hauteur du circuit diminue quand la tige descend." />
+
+**L'autre choix est juste aussi.** Si $I_d$ va de gauche à droite dans la tige, alors $\vec{n} = -\vec{e}_y$. Dans ce cas, $e$ et $I_d$ changent de signe, mais $u_R$ reste la même.
+
+<Jury>Orienter le courant n'est que la moitié du travail. Presque aucune copie ne dessine $\vec{n}$, alors qu'il est indispensable pour calculer le flux.</Jury>
+
+</Question>
+
+<Question n="9" page="4" titre="Force électromotrice induite" cours="physique-chimie/06-electromagnetisme#loi-de-faraday-loi-de-lenz-et-auto-induction">
+
+**Surface.** La tige descend vers le bas du circuit. À l'instant $t$, elle est en $z = v_0 t$ et la hauteur du circuit n'est plus que $L_0 - v_0 t$ :
+
+$$S(t) = a\,(L_0 - v_0 t)$$
+
+**Flux.** Le champ est uniforme et $\vec{B}\cdot\vec{n} = B_0$ :
+
+$$\Phi(t) = \vec{B}\cdot\vec{n}\;S(t) = B_0\,a\,(L_0 - v_0 t)$$
+
+**Loi de Faraday.** $L_0$ est une constante, sa dérivée est nulle :
+
+$$e = -\frac{\mathrm{d}\Phi}{\mathrm{d}t} = a\,B_0\,v_0$$
+
+**Contrôle avec la loi de Lenz.** $e > 0$, donc le courant induit va vers la gauche dans la tige. La force de Laplace est alors $-I_d\,a\,B_0\,\vec{e}_z$ : vers le haut, elle s'oppose bien à la descente.
+
+<Jury>Le résultat est souvent juste, mais la démonstration est fausse. C'est la hauteur $L_0 - v_0 t$ qui varie, pas $L_0$.</Jury>
+
+</Question>
+
+<Question n="10" page="4" titre="Mesure du produit aB₀" cours="physique-chimie/06-electromagnetisme#couplage-electromecanique-dispositif-des-rails-de-laplace">
+
+La seule résistance du circuit est $R$. La loi des mailles donne $e = R\,I_d$.
+
+Le courant $I_d$ traverse $R$ de gauche à droite et la flèche de $u_R$ pointe vers la gauche. C'est la convention récepteur, donc $u_R = R\,I_d$. Ainsi $u_R = e = a\,B_0\,v_0$ :
+
+$$a\,B_0 = \frac{u_R}{v_0}$$
+
+</Question>
+
+<Question n="11" page="4" titre="Masse pesée" cours="physique-chimie/06-electromagnetisme#couplage-electromecanique-dispositif-des-rails-de-laplace">
+
+En mode statique, l'équilibre s'écrit $mg = \|\vec{F}_L\| = I\,a\,B_0$. On remplace $a\,B_0$ par la mesure faite en mode dynamique :
+
+$$mg = I\,\frac{u_R}{v_0} \quad\Longrightarrow\quad m = \frac{I\,u_R}{g\,v_0}$$
+
+**Contrôle des unités.** $I\,u_R$ est une puissance et $mg\,v_0$ aussi : la formule est homogène.
+
+<Jury>La démonstration manque souvent. Écris l'équilibre, puis dis d'où vient $a\,B_0$.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Plan chargé et condensateur">
+
+<Question n="12" page="5" titre="Symétries et invariances" cours="physique-chimie/06-electromagnetisme#loi-de-coulomb-distributions-de-charges-et-symetries">
+
+On étudie la **distribution de charges**, puis on en déduit le champ.
+
+* **Invariances.** Le plan est infini et chargé uniformément. La distribution ne change pas si on la déplace le long de $\vec{e}_x$ ou de $\vec{e}_y$ : le champ ne dépend que de $z$.
+* **Symétries.** Soit $M$ un point quelconque. Les plans $(M, \vec{e}_x, \vec{e}_z)$ et $(M, \vec{e}_y, \vec{e}_z)$ sont des plans de symétrie des charges. $\vec{E}(M)$ appartient à ces deux plans, donc à leur intersection : il est dirigé selon $\vec{e}_z$.
+
+$$\vec{E}(M) = E(z)\,\vec{e}_z$$
+
+<Jury>La phrase « le champ est invariant selon $x$ et $y$ » est refusée. Ce sont les charges qui sont invariantes, et le champ hérite de cette propriété.</Jury>
+
+</Question>
+
+<Question n="13" page="5" titre="Champ de part et d'autre du plan" cours="physique-chimie/06-electromagnetisme#loi-de-coulomb-distributions-de-charges-et-symetries">
+
+Le plan chargé $(O, \vec{e}_x, \vec{e}_y)$ est lui-même un **plan de symétrie des charges**. Le champ en deux points symétriques par rapport à ce plan est donc lui aussi symétrique.
+
+Le symétrique du point de cote $z$ est le point de cote $-z$. Un vecteur perpendiculaire au plan a pour symétrique son opposé. Donc :
+
+$$\vec{E}(-z) = -\vec{E}(z)$$
+
+<Jury>Ce plan est souvent oublié, ou appelé « plan d'antisymétrie ». Or il porte des charges toutes de même signe : c'est un plan de symétrie.</Jury>
+
+</Question>
+
+<Question n="14" page="5" titre="Surface de Gauss" cours="physique-chimie/06-electromagnetisme#potentiel-electrostatique-et-theoreme-de-gauss">
+
+On prend un cylindre fermé, d'axe perpendiculaire au plan. Ses deux bases ont pour aire $S$. L'une passe par $M$, en $z$, l'autre est en $-z$.
+
+<SchemaPlaceholder src="/images/annales/physique-2026-gauss.svg" alt="Plan chargé vu en perspective, traversé par un cylindre vertical dont les bases sont aux cotes moins z et z. Le champ sort du cylindre par les deux bases, et le point M est sur la base du bas" caption="Le cylindre est symétrique par rapport au plan. Dessin pour σ > 0, avec l'axe z vers le bas comme dans le sujet." />
+
+**Pourquoi ce choix ?** Le champ est perpendiculaire aux deux bases, où il a la même norme, et parallèle au côté du cylindre. Le flux est facile à calculer.
+
+</Question>
+
+<Question n="15" page="5" titre="Champ créé par un plan" cours="physique-chimie/06-electromagnetisme#potentiel-electrostatique-et-theoreme-de-gauss">
+
+On calcule le flux sortant du cylindre, pour $z > 0$ :
+
+* à travers le côté : $0$, car $\vec{E}$ est perpendiculaire au vecteur surface ;
+* à travers la base en $z$ (normale $+\vec{e}_z$) : $E(z)\,S$ ;
+* à travers la base en $-z$ (normale $-\vec{e}_z$) : $-E(-z)\,S = E(z)\,S$, d'après la question 13.
+
+Le cylindre contient la charge $Q_{\text{int}} = \sigma S$. Le théorème de Gauss donne :
+
+$$2\,E(z)\,S = \frac{\sigma S}{\varepsilon_0} \quad\Longrightarrow\quad E(z) = \frac{\sigma}{2\varepsilon_0}$$
+
+$$\vec{E} = +\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z \ \text{ si } z > 0 \qquad\text{et}\qquad \vec{E} = -\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z \ \text{ si } z < 0$$
+
+Le champ ne dépend pas de la distance au plan.
+
+</Question>
+
+<Question n="16" page="6" titre="Champ créé par les deux plans" cours="physique-chimie/06-electromagnetisme#condensateur-plan-et-energie-electrostatique">
+
+On utilise le **principe de superposition** : on ajoute les champs des deux plans. Le résultat de la question 15 s'applique à chacun, avec sa charge et sa position.
+
+| Zone | Plan $-\sigma$ (en $z = 0$) | Plan $+\sigma$ (en $z = d$) | Champ total |
+| --- | --- | --- | --- |
+| $z < 0$ | $+\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z$ | $-\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z$ | $\vec{0}$ |
+| ${0 < z < d}$ | $-\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z$ | $-\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z$ | $-\frac{\sigma}{\varepsilon_0}\,\vec{e}_z$ |
+| $z > d$ | $-\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z$ | $+\frac{\sigma}{2\varepsilon_0}\,\vec{e}_z$ | $\vec{0}$ |
+
+<SchemaPlaceholder src="/images/annales/physique-2026-condensateur.svg" alt="Deux plans horizontaux vus de côté, moins sigma en haut et plus sigma en bas. En bleu le champ du plan du haut, en orange celui du plan du bas. Au-dessus et au-dessous ils sont opposés, entre les plans ils vont tous les deux vers le haut" caption="En bleu, le champ du plan −σ. En orange, celui du plan +σ (dessin pour σ > 0). Entre les plans, ils vont dans le même sens." />
+
+**Contrôle.** Si $\sigma > 0$, le champ va bien du plan positif vers le plan négatif.
+
+<Jury>Les copies avec une couleur par plaque s'en sortent mieux : fais ce dessin au brouillon.</Jury>
+
+</Question>
+
+<Question n="17" page="6" titre="Capacité du condensateur" cours="physique-chimie/06-electromagnetisme#condensateur-plan-et-energie-electrostatique">
+
+Entre les plans, $\vec{E} = -\overrightarrow{\text{grad}}\,V$ donne $E_z = -\frac{\mathrm{d}V}{\mathrm{d}z}$, donc $\frac{\mathrm{d}V}{\mathrm{d}z} = \frac{\sigma}{\varepsilon_0}$. On intègre entre $0$ et $d$ :
+
+$$U = V(d) - V(0) = \int_0^d \frac{\sigma}{\varepsilon_0}\,\mathrm{d}z = \frac{\sigma d}{\varepsilon_0}$$
+
+Le plan en $z = d$ porte la charge $Q = \sigma S$. Donc :
+
+$$C = \frac{Q}{U} = \frac{\varepsilon_0 S}{d}$$
+
+<Jury>La formule est souvent récitée sans démonstration. Il faut passer par le potentiel.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Force entre les plaques">
+
+<Question n="18" page="6" titre="Force sur un élément de surface" cours="physique-chimie/06-electromagnetisme#loi-de-coulomb-distributions-de-charges-et-symetries">
+
+L'élément $\mathrm{d}S$ porte la charge $\mathrm{d}q = \sigma\,\mathrm{d}S$. Il est placé dans le champ de l'autre plaque :
+
+$$\mathrm{d}\vec{F} = \mathrm{d}q\;\vec{E}_{\text{haut}}(M) = -\frac{\sigma^2}{2\varepsilon_0}\,\mathrm{d}S\;\vec{e}_z$$
+
+**Pourquoi pas le champ total ?** Une plaque n'exerce pas de force sur elle-même. On prend seulement le champ créé par la plaque du haut, $\frac{\sigma}{2\varepsilon_0}$, et pas $\frac{\sigma}{\varepsilon_0}$.
+
+</Question>
+
+<Question n="19" page="6" titre="Force totale entre les plaques" cours="physique-chimie/06-electromagnetisme#loi-de-coulomb-distributions-de-charges-et-symetries">
+
+Le champ est le même en tout point de la plaque du bas. On additionne sur toute la surface $S$ :
+
+$$\vec{F}_e = -\frac{\sigma^2 S}{2\varepsilon_0}\,\vec{e}_z$$
+
+La plaque du bas est en $z = d > 0$ et la force est dirigée vers les $z$ décroissants, donc vers la plaque du haut : la force est **attractive**. C'est normal, les deux plaques portent des charges de signes opposés.
+
+</Question>
+
+<Question n="20" page="6" titre="Force et capacité" cours="physique-chimie/06-electromagnetisme#condensateur-plan-et-energie-electrostatique">
+
+On calcule les deux membres et on montre qu'ils sont égaux.
+
+**Membre de gauche.** D'après la question 17, avec $z$ à la place de $d$, $U = \frac{\sigma z}{\varepsilon_0}$, donc $\sigma = \frac{\varepsilon_0 U}{z}$. On remplace dans la question 19 :
+
+$$\vec{F}_e = -\frac{S}{2\varepsilon_0}\left(\frac{\varepsilon_0 U}{z}\right)^2\vec{e}_z = -\frac{\varepsilon_0 S\,U^2}{2z^2}\,\vec{e}_z$$
+
+**Membre de droite.** $U$ est constante, on ne dérive que $C(z) = \frac{\varepsilon_0 S}{z}$ :
+
+$$\frac{\mathrm{d}}{\mathrm{d}z}\left(\frac{1}{2}CU^2\right) = \frac{1}{2}U^2\,\frac{\mathrm{d}C}{\mathrm{d}z} = \frac{1}{2}U^2 \times \left(-\frac{\varepsilon_0 S}{z^2}\right) = -\frac{\varepsilon_0 S\,U^2}{2z^2}$$
+
+Les deux expressions sont égales, donc $\vec{F}_e = \dfrac{\mathrm{d}}{\mathrm{d}z}\left(\dfrac{1}{2}CU^2\right)\vec{e}_z$.
+
+<Jury>Peu de candidats ont essayé. Pourtant, il n'y a que deux idées : remplacer $\sigma$ par $U$, et dériver $\frac{1}{z}$.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Charge d'un circuit RC">
+
+<Question n="21" page="7" titre="Équation différentielle du circuit RC" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#circuit-rc-serie-premier-ordre">
+
+On note $i$ le courant qui traverse $R$ de gauche à droite, puis arrive sur l'armature du haut de $C$. Pour $t \geq 0$, la loi des mailles s'écrit $E = Ri + u$. Le condensateur est en convention récepteur, donc $i = C\frac{\mathrm{d}u}{\mathrm{d}t}$ :
+
+$$RC\,\frac{\mathrm{d}u}{\mathrm{d}t} + u = E \quad\Longleftrightarrow\quad \frac{\mathrm{d}u}{\mathrm{d}t} + \frac{u}{\tau} = \frac{E}{\tau} \quad\text{avec } \tau = RC$$
+
+</Question>
+
+<Question n="22" page="7" titre="Expression de u(t)" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#circuit-rc-serie-premier-ordre">
+
+* Solution de l'équation sans second membre : $A\,\mathrm{e}^{-t/\tau}$.
+* Solution particulière constante : $u = E$.
+
+Donc $u(t) = E + A\,\mathrm{e}^{-t/\tau}$.
+
+**Condition initiale.** La tension aux bornes d'un condensateur est **continue**. Il est déchargé pour $t < 0$, donc $u(0^+) = u(0^-) = 0$, ce qui donne $A = -E$ :
+
+$$u(t) = E\left(1 - \mathrm{e}^{-t/\tau}\right)$$
+
+<Jury>La question est bien réussie. Il manque parfois la justification de $u(0^+) = 0$ : écris le mot « continuité ».</Jury>
+
+</Question>
+
+<Question n="23" page="7" titre="Valeur de C sur l'oscilloscope" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#circuit-rc-serie-premier-ordre">
+
+**Méthode.** À $t = \tau$, $u(\tau) = E(1 - \mathrm{e}^{-1}) \approx 0{,}63\,E$. On cherche donc l'instant où $u$ atteint $63\,\%$ de sa valeur finale.
+
+1. La valeur finale est à environ 5 carreaux au-dessus du zéro, soit $5 \times 2 = 10\ \text{V}$.
+2. $63\,\%$ de $10\ \text{V}$ font $6{,}3\ \text{V}$, soit un peu plus de 3 carreaux.
+3. La courbe passe à cette hauteur environ **1 carreau** après le début de la charge : $\tau \approx 100\ \mu\text{s}$.
+
+$$C = \frac{\tau}{R} \approx \frac{100 \times 10^{-6}}{1 \times 10^{3}} = 1{,}0 \times 10^{-7}\ \text{F} = 100\ \text{nF}$$
+
+<SchemaPlaceholder src="/images/annales/physique-2026-charge.svg" alt="Courbe de charge d'un condensateur en fonction du temps. À 63 pour cent de la valeur finale, soit 6,3 volts, la courbe est à 100 microsecondes après le début" caption="Lecture de τ à 63 % de la valeur finale. La charge commence un carreau après le bord gauche de l'écran : on compte à partir de là." />
+
+<Jury>La méthode est connue, mais les lectures sont fausses. Pars bien du zéro de $u$ et du début de la charge, pas du bord de l'écran.</Jury>
+
+</Question>
+
+<Question n="24" page="8" titre="Limites du premier modèle" cours="physique-chimie/09-mesures-incertitudes-regression#4-regression-lineaire-linearisation-et-analyse-des-residus">
+
+**Graphique de gauche.** Le modèle prévoit $\tau = RC$ : $\tau$ est proportionnel à $R$. Les points devraient donc être sur une **droite passant par l'origine**. Or ils se courbent. Avec $\tau \approx 9\ \text{ms}$ pour $100\ \text{k}\Omega$, on attendrait $45\ \text{ms}$ pour $500\ \text{k}\Omega$. On mesure $33\ \text{ms}$.
+
+<SchemaPlaceholder src="/images/annales/physique-2026-tau.svg" alt="Constante de temps en fonction de la résistance. Le premier modèle est une droite qui atteint 45 millisecondes à 500 kilohms. Les mesures suivent une courbe plus basse, à 33 millisecondes" caption="En pointillés, la droite qui passe par l'origine et par le point à 100 kΩ. Les mesures s'en écartent quand R augmente." />
+
+**Graphique de droite.** D'après la question 22, $u$ doit tendre vers $E$. Or la tension $u$ se stabilise vers $9{,}2\ \text{V}$, **en dessous** des $10\ \text{V}$ du générateur.
+
+<Jury>Peu de candidats ont écrit que les points de gauche ne sont pas alignés. L'écart entre $u$ et $E$ à droite a été mieux vu.</Jury>
+
+</Question>
+
+<Question n="25" page="8" titre="Courants et tension avec l'oscilloscope" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#critere-de-validite-de-l-arqs-et-lois-de-kirchhoff">
+
+* Condensateur en convention récepteur : $i_1 = C\,\dfrac{\mathrm{d}u}{\mathrm{d}t}$.
+* La résistance $R_e$ est en parallèle avec le condensateur, elle a la même tension $u$ : $i_2 = \dfrac{u}{R_e}$.
+* La loi des nœuds donne le courant dans $R$, égal à $i_1 + i_2$, et la loi d'Ohm donne :
+
+$$u_R = R\,(i_1 + i_2) = RC\,\frac{\mathrm{d}u}{\mathrm{d}t} + \frac{R}{R_e}\,u$$
+
+<Jury>Aucune loi des mailles n'est demandée ici, elle vient à la question suivante. Ceux qui ont voulu tout faire d'un coup se sont perdus.</Jury>
+
+</Question>
+
+<Question n="26" page="8" titre="Nouvelle constante de temps" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#circuit-rc-serie-premier-ordre">
+
+La loi des mailles donne $E = u_R + u$. Avec la question 25 :
+
+$$E = RC\,\frac{\mathrm{d}u}{\mathrm{d}t} + \left(\frac{R}{R_e} + 1\right)u$$
+
+On divise par $RC$ :
+
+$$\frac{E}{RC} = \frac{\mathrm{d}u}{\mathrm{d}t} + \frac{R + R_e}{R\,R_e\,C}\,u$$
+
+On reconnaît l'équation (1), avec :
+
+$$\tau' = \frac{R\,R_e}{R + R_e}\,C$$
+
+**Contrôle.** C'est la résistance équivalente à $R$ et $R_e$ en parallèle, multipliée par $C$. Si $R \ll R_e$, on retrouve $\tau' \approx RC$. Pour $R = 500\ \text{k}\Omega$ et $C \approx 100\ \text{nF}$, $\tau' \approx 33\ \text{ms}$, comme sur la figure.
+
+</Question>
+
+<Question n="27" page="8" titre="Tension aux temps longs" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#circuit-rc-serie-premier-ordre">
+
+Aux temps longs, le régime est permanent : $\frac{\mathrm{d}u}{\mathrm{d}t} = 0$. L'équation (1) devient :
+
+$$\frac{E}{RC} = \frac{u_\infty}{\tau'} \quad\Longrightarrow\quad u_\infty = \frac{\tau'}{RC}\,E = \frac{R_e}{R + R_e}\,E$$
+
+Avec $R = 100\ \text{k}\Omega$ et $R_e = 1\,000\ \text{k}\Omega$ :
+
+$$u_\infty = \frac{1\,000}{1\,100} \times 10 \approx 9{,}1\ \text{V}$$
+
+C'est bien ce que montre la figure III.7 de droite, où $u$ se stabilise vers $9{,}2\ \text{V}$. En régime permanent, le condensateur ne laisse plus passer de courant : $R$ et $R_e$ forment un **diviseur de tension**, et il reste une tension aux bornes de $R$.
+
+<Jury>Inutile de résoudre l'équation différentielle : il suffit d'annuler la dérivée.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Régression linéaire et valeur de C">
+
+<Question n="28" page="9" titre="Le modèle affine est-il compatible ?" cours="physique-chimie/09-mesures-incertitudes-regression#4-regression-lineaire-linearisation-et-analyse-des-residus">
+
+On regarde le graphique de droite, celui des écarts entre les mesures et la droite. Il y a deux critères :
+
+1. **Pas de tendance nette.** Plusieurs points sont un peu en dessous de $0$, mais la barre d'incertitude coupe $0$ pour 6 points sur 7. Des écarts aussi faibles ne permettent pas de dire que les points dessinent une courbe.
+2. **Des écarts compatibles avec l'incertitude.** Chaque écart est inférieur à **deux incertitudes-types**. Le plus grand, à $R = 0{,}6\ \text{k}\Omega$, vaut environ $1{,}7\ \mu\text{s}$ pour une barre de $1{,}4\ \mu\text{s}$ : le rapport est de $1{,}2$.
+
+Le modèle $\tau = aR + b$ est donc **compatible** avec les mesures sur cette plage.
+
+<Jury>Ces deux critères ne sont presque jamais cités. Ce sont pourtant toujours les mêmes : retiens-les.</Jury>
+
+</Question>
+
+<Question n="29" page="9" titre="Origine du coefficient b" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#dipoles-lineaires-passifs-sources-reelles-et-piles">
+
+**Ce que dit $b$.** C'est la valeur de $\tau$ pour $R = 0$. Comme elle n'est pas nulle, il reste une résistance dans le circuit quand on enlève $R$.
+
+**L'élément oublié.** C'est la **résistance interne $r$ du générateur**, en série avec $R$. Ici $R$ est petite devant $R_e$, on peut donc oublier l'oscilloscope :
+
+$$\tau = (R + r)\,C = C\,R + r\,C$$
+
+On compare avec $\tau = aR + b$ : $a = C$ et $b = rC$. Donc :
+
+$$r = \frac{b}{a} = \frac{4{,}8 \times 10^{-6}}{97 \times 10^{-9}} \approx 50\ \Omega$$
+
+C'est la valeur habituelle pour un générateur de laboratoire.
+
+**Un indice le confirme.** Sur la figure III.6, la tension du générateur ne démarre pas à $10\ \text{V}$, mais vers $9{,}6\ \text{V}$. Au début, le condensateur se comporte comme un fil : le générateur débite le plus de courant et perd $ri$. Avec $r = 50\ \Omega$ et $R = 1\ \text{k}\Omega$, on prévoit $\frac{1\,000}{1\,050} \times 10 \approx 9{,}5\ \text{V}$.
+
+<Jury>Peu de copies relient les coefficients de la droite aux grandeurs du circuit. Le bon réflexe : écrire la formule théorique sous la forme $aR + b$, puis comparer terme à terme.</Jury>
+
+</Question>
+
+<Question n="30" page="9" titre="Valeur de C et incertitude" cours="physique-chimie/09-mesures-incertitudes-regression#4-regression-lineaire-linearisation-et-analyse-des-residus">
+
+D'après la question 29, la pente de la droite est la capacité : $C = a$. L'incertitude est donc celle de la pente :
+
+$$C = 97\ \text{nF} \qquad\text{avec}\qquad u(C) = u(a) = 1\ \text{nF}$$
+
+<Jury>Question très peu traitée, alors qu'il n'y a aucun calcul à faire.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Circuit RC en régime sinusoïdal">
+
+<Question n="31" page="9" titre="Tension complexe aux bornes de C" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#diviseur-de-tension-et-comportements-limites">
+
+Les impédances sont $\underline{Z}_R = R$ et $\underline{Z}_C = \frac{1}{\mathrm{j}C\omega}$. Elles sont en série : on applique un diviseur de tension.
+
+$$\underline{u} = \frac{\underline{Z}_C}{\underline{Z}_R + \underline{Z}_C}\,\underline{e} = \frac{\frac{1}{\mathrm{j}C\omega}}{R + \frac{1}{\mathrm{j}C\omega}}\,\underline{e} = \frac{\underline{e}}{1 + \mathrm{j}RC\omega}$$
+
+<Jury>Les impédances sont connues, mais la loi d'Ohm $\underline{u} = \underline{Z}\,\underline{i}$ est mal écrite. Le diviseur de tension évite ce passage.</Jury>
+
+</Question>
+
+<Question n="32" page="9" titre="Amplitude de u(t)" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#representation-complexe-et-impedances">
+
+L'amplitude est le module du signal complexe : $U_0 = |\underline{u}|$ et $E_0 = |\underline{e}|$. Le module d'un quotient est le quotient des modules :
+
+$$U_0 = \frac{E_0}{|1 + \mathrm{j}RC\omega|} = \frac{E_0}{\sqrt{1 + (RC\omega)^2}}$$
+
+<Jury>Certains gardent un $\mathrm{j}$ dans le résultat. Une amplitude est un nombre réel positif : le $\mathrm{j}$ disparaît avec le module.</Jury>
+
+</Question>
+
+<Question n="33" page="9" titre="Cas où RCω est très grand" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#diviseur-de-tension-et-comportements-limites">
+
+Si $RC\omega \gg 1$, on néglige $1$ devant $(RC\omega)^2$ :
+
+$$U_0 \approx \frac{E_0}{RC\omega}$$
+
+</Question>
+
+<Question n="34" page="9" titre="Mesure de C au voltmètre" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#diviseur-de-tension-et-comportements-limites">
+
+On isole $C$ :
+
+$$C = \frac{E_0}{R\,\omega\,U_0} = \frac{E_0}{2\pi f R\,U_0}$$
+
+**Calcul à la main.** On regroupe avec $\frac{1}{\pi} \approx 0{,}3183$, qui est presque égal à $0{,}3185$ :
+
+$$C = \frac{1}{\pi} \times \frac{2{,}001}{2 \times 0{,}3185} \times \frac{1}{fR} \approx \frac{0{,}3183}{0{,}3185} \times 1{,}0005 \times \frac{1}{10^{3} \times 10^{4}} \approx 1{,}00 \times 10^{-7}\ \text{F} = 100\ \text{nF}$$
+
+<Jury>La méthode est comprise, mais le calcul est souvent faux. Compare ton résultat aux $97\ \text{nF}$ de la question 30 : l'ordre de grandeur doit être le même.</Jury>
+
+</Question>
+
+<Question n="35" page="10" titre="Les deux mesures de C sont-elles compatibles ?" cours="physique-chimie/09-mesures-incertitudes-regression#3-validation-d-un-resultat-experimental-ecart-normalise-score-z">
+
+On calcule l'**écart normalisé** entre $C_1 = 97\ \text{nF}$, avec $u(C_1) = 1\ \text{nF}$, et $C_2 = 98{,}7\ \text{nF}$ :
+
+$$\frac{|C_1 - C_2|}{\sqrt{u(C_1)^2 + u(C_2)^2}} \leq \frac{|C_1 - C_2|}{u(C_1)} = \frac{1{,}7}{1} = 1{,}7$$
+
+L'énoncé ne donne pas $u(C_2)$. Ce n'est pas gênant : en tenir compte agrandit le dénominateur, donc l'écart normalisé vaut **au plus** $1{,}7$.
+
+Il est inférieur à $2$ : les deux valeurs sont **compatibles**.
+
+<Jury>Question rarement traitée. La formule est pourtant donnée au début du sujet : il reste à la calculer et à comparer à $2$.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Une pesée avec la balance électrostatique">
+
+<Question n="36" page="10" titre="Valeur de la masse" cours="physique-chimie/06-electromagnetisme#condensateur-plan-et-energie-electrostatique">
+
+À l'équilibre, la force électrostatique compense le poids. Avec la question 20 et $U$ constante :
+
+$$mg = \frac{1}{2}U^2\left|\frac{\mathrm{d}C}{\mathrm{d}z}\right| \quad\Longrightarrow\quad m = \frac{U^2}{2g}\left|\frac{\mathrm{d}C}{\mathrm{d}z}\right|$$
+
+**Lecture.** Sur la figure III.12 de droite, à $z = 70\ \mu\text{m}$, on lit environ $-0{,}89\ \text{pF}/\mu\text{m}$. On convertit l'unité :
+
+$$1\ \text{pF}/\mu\text{m} = \frac{10^{-12}\ \text{F}}{10^{-6}\ \text{m}} = 10^{-6}\ \text{F}\cdot\text{m}^{-1}$$
+
+**Calcul.** $U^2 = 14{,}49^2 \approx 210\ \text{V}^2$ :
+
+$$m \approx \frac{210 \times 0{,}89 \times 10^{-6}}{2 \times 9{,}8} \approx 9{,}5 \times 10^{-6}\ \text{kg} = 9{,}5\ \text{mg}$$
+
+La balance est faite pour des masses de l'ordre du milligramme : c'est cohérent. Selon ta lecture, une réponse entre $9{,}4$ et $9{,}7\ \text{mg}$ est juste.
+
+<Jury>Presque aucune copie n'est allée jusque-là. La question ne demande pourtant que le résultat de la question 20, qui est donné.</Jury>
+
+</Question>
+
+<Question n="37" page="10" titre="Écart avec le condensateur infini" cours="physique-chimie/06-electromagnetisme#condensateur-plan-et-energie-electrostatique">
+
+Les vraies plaques ont une taille finie : ce sont les **effets de bord**. Près des bords, les lignes de champ débordent à l'extérieur des plaques. Tout se passe comme si la surface $S$ était un peu plus grande, et $C = \frac{\varepsilon_0 S}{z}$ augmente.
+
+</Question>
+
+</Partie>
+
+<Partie titre="Mesure de g par chute libre">
+
+<Question n="38" page="11" titre="Position en chute libre" cours="physique-chimie/01-mouvement-et-interactions#referentiels-galileens-et-principes-fondamentaux">
+
+On étudie l'aimant dans le référentiel du laboratoire, supposé galiléen. Il n'est soumis qu'à son poids. La deuxième loi de Newton, projetée sur l'axe $z$ dirigé vers le bas, donne $m\ddot{z} = mg$. On intègre deux fois :
+
+* $\ddot{z} = g$ donne $\dot{z}(t) = gt + K_1$. Vitesse initiale nulle : $K_1 = 0$.
+* $\dot{z} = gt$ donne $z(t) = \frac{1}{2}gt^2 + K_2$. Départ en $z = 0$ : $K_2 = 0$.
+
+$$z(t) = \frac{1}{2}gt^2$$
+
+<Jury>Bien traité dans l'ensemble. Justifie chaque constante d'intégration par une condition initiale.</Jury>
+
+</Question>
+
+<Question n="39" page="11" titre="Instants de passage" cours="physique-chimie/01-mouvement-et-interactions#referentiels-galileens-et-principes-fondamentaux">
+
+À l'instant $t_1$, $z(t_1) = d_1$, donc $\frac{1}{2}gt_1^2 = d_1$. On garde la solution positive, et on fait pareil pour $d_2$ :
+
+$$t_1 = \sqrt{\frac{2d_1}{g}} \qquad\qquad t_2 = \sqrt{\frac{2d_2}{g}}$$
+
+</Question>
+
+<Question n="40" page="11" titre="Expression de g" cours="physique-chimie/01-mouvement-et-interactions#referentiels-galileens-et-principes-fondamentaux">
+
+$$\Delta t = t_2 - t_1 = \sqrt{\frac{2}{g}}\left(\sqrt{d_2} - \sqrt{d_1}\right)$$
+
+On élève au carré, puis on isole $g$ :
+
+$$g = \frac{2\left(\sqrt{d_2} - \sqrt{d_1}\right)^2}{\Delta t^2}$$
+
+**Le piège.** $\left(\sqrt{d_2} - \sqrt{d_1}\right)^2 = d_2 + d_1 - 2\sqrt{d_1 d_2}$. Ce n'est pas $d_2 - d_1$. Avec cette erreur, les valeurs de l'énoncé donneraient $g \approx 22\ \text{m}\cdot\text{s}^{-2}$ : le contrôle est immédiat.
+
+<Jury>Cette erreur se retrouve dans beaucoup de copies. La parenthèse peut rester telle quelle, il n'y a rien à développer.</Jury>
+
+</Question>
+
+<Question n="41" page="11" titre="Champ de l'aimant et loi utilisée" cours="physique-chimie/06-electromagnetisme#proprietes-du-champ-magnetostatique-et-theoreme-d-ampere">
+
+<SchemaPlaceholder src="/images/annales/physique-2026-aimant.svg" alt="Aimant droit vertical, pôle nord en bas et pôle sud en haut. Les lignes de champ sortent du pôle nord, contournent l'aimant des deux côtés et rentrent par le pôle sud" caption="À l'extérieur, les lignes vont du nord vers le sud. Elles sont plus serrées près des pôles, où le champ est plus fort." />
+
+Les lignes de champ sortent par le **pôle nord** et rentrent par le **pôle sud**. Elles se referment à l'intérieur de l'aimant. L'énoncé n'impose pas quel pôle est en bas.
+
+**Loi.** Quand l'aimant approche puis s'éloigne d'une bobine, le flux du champ à travers la bobine varie. Une force électromotrice induite apparaît : c'est la **loi de Faraday**, $e = -\frac{\mathrm{d}\Phi}{\mathrm{d}t}$.
+
+</Question>
+
+<Question n="42" page="11" titre="Lecture de Δt" cours="physique-chimie/06-electromagnetisme#loi-de-faraday-loi-de-lenz-et-auto-induction">
+
+On mesure la durée entre **le même point** des deux signaux. Le plus précis est le passage par zéro entre les deux pics : à cet instant, l'aimant est au centre de la bobine, le flux est maximal en valeur absolue et sa dérivée est nulle.
+
+Il y a $6{,}0$ carreaux entre les deux passages par zéro :
+
+$$\Delta t \approx 6{,}0 \times 36 = 216\ \text{ms} \approx 0{,}22\ \text{s}$$
+
+C'est cohérent avec les 15 mesures de l'énoncé, qui vont de $0{,}216$ à $0{,}219\ \text{s}$.
+
+<Jury>Compte directement les carreaux entre les deux signaux. Repérer chaque instant depuis le bord de l'écran ajoute des erreurs.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Incertitude sur g">
+
+<Question n="43" page="11" titre="Moyenne d'une liste en Python" cours="informatique/01-bases-tableaux#quatre-algorithmes-a-savoir-ecrire-sans-aide">
+
+```python
+N = len(liste_Dt)
+somme = 0
+for i in range(N):
+    somme = somme + liste_Dt[i]   # instruction 1
+
+Dt_moy = somme / N                # instruction 2
+print(Dt_moy)
+```
+
+L'instruction 2 est **après** la boucle : on divise une seule fois, quand la somme est terminée. Le programme affiche environ $0{,}2177$, en secondes.
+
+</Question>
+
+<Question n="44" page="12" titre="Tirage au sort de Monte-Carlo" cours="physique-chimie/09-mesures-incertitudes-regression#methode-de-monte-carlo">
+
+On tire $d_1$ et $d_2$ dans leurs intervalles, comme l'énoncé le fait pour $\overline{\Delta t}$. L'incertitude-type sur $g$ est l'**écart-type** des $100\,000$ valeurs obtenues.
+
+```python
+d1_k = np.random.uniform(d1 - Delta_d, d1 + Delta_d)   # instruction 1
+d2_k = np.random.uniform(d2 - Delta_d, d2 + Delta_d)   # instruction 2
+
+print(np.std(g_liste))                                 # instruction 3
+```
+
+Les deux premières lignes sont dans la boucle. La troisième est en dehors. L'énoncé demande d'**afficher** le résultat : n'oublie pas `print`.
+
+</Question>
+
+<Question n="45" page="12" titre="Unité de l'incertitude" cours="physique-chimie/09-mesures-incertitudes-regression#1-erreur-de-mesure-incertitude-type-et-ecriture-d-un-resultat-annexe-v">
+
+Une incertitude-type a la même unité que la grandeur mesurée : $\text{m}\cdot\text{s}^{-2}$.
+
+</Question>
+
+<Question n="46" page="12" titre="Écriture du résultat" cours="physique-chimie/09-mesures-incertitudes-regression#1-erreur-de-mesure-incertitude-type-et-ecriture-d-un-resultat-annexe-v">
+
+1. On arrondit l'incertitude à un chiffre significatif : $u(g) = 0{,}045949 \approx 0{,}05\ \text{m}\cdot\text{s}^{-2}$.
+2. On arrondit $g$ au même rang, ici le centième : $9{,}73376 \approx 9{,}73$.
+
+$$g = 9{,}73\ \text{m}\cdot\text{s}^{-2} \qquad\text{avec}\qquad u(g) = 0{,}05\ \text{m}\cdot\text{s}^{-2}$$
+
+**Pour aller plus loin.** L'écart avec $9{,}8$ vaut $0{,}07$, soit $1{,}4$ incertitude-type. C'est moins de $2$ : la mesure est compatible avec la valeur du début du sujet.
+
+</Question>
+
+</Partie>
