@@ -32,7 +32,7 @@ export default function SolvedLink({ subjectId, subjectTitle, year, title }: Sol
         <span className="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-300">
           {subjectTitle} {year}
         </span>
-        <span className="block text-xs text-slate-600 dark:text-slate-400">{title}. Corrigé et avis du jury, question par question</span>
+        <span className="block text-xs text-slate-600 dark:text-slate-400">{title}. Corrigé et avis du jury</span>
       </span>
       {mark !== undefined && (
         <span className="shrink-0 text-right text-sm font-bold tabular-nums text-slate-900 dark:text-white">

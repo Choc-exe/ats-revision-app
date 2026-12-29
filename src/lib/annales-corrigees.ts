@@ -29,8 +29,13 @@ export interface SolvedPaper {
   minutes: number;
   /** Moyenne des candidats, d'après le concours. */
   mean: number;
+  /** Français : deux exercices rédigés, notés par critères. « Question » devient « Critère ». */
+  criteria: boolean;
   parts: SolvedPart[];
 }
+
+/** « Question » ou « Critère », selon l'épreuve. */
+export const itemWord = (criteria: boolean) => (criteria ? "Critère" : "Question");
 
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
 
@@ -68,7 +73,7 @@ export const shareOf = (mark: string) => MARKS.find(({ value }) => value === mar
 export const scoreOn20 = (marks: string) => Math.round((200 * [...marks].reduce((sum, mark) => sum + shareOf(mark), 0)) / marks.length) / 10;
 
 /** « 12, 14 » ou « Exercice 1 : 3a, 5b ; exercice 2 : 1a ». */
-export function questionList(parts: SolvedPart[], wanted: SolvedQuestion[]): string {
+export function questionList(parts: SolvedPart[], wanted: SolvedQuestion[], word = "Question"): string {
   const groups = new Map<string, string[]>();
   for (const part of parts) {
     const labels = part.questions.filter((question) => wanted.includes(question)).map(({ label }) => label);
@@ -77,7 +82,7 @@ export function questionList(parts: SolvedPart[], wanted: SolvedQuestion[]): str
   return [...groups]
     .map(([group, labels], index) => {
       const name = index === 0 ? group : group.charAt(0).toLowerCase() + group.slice(1);
-      return name ? `${name} : ${labels.join(", ")}` : `Question${labels.length > 1 ? "s" : ""} ${labels.join(", ")}`;
+      return name ? `${name} : ${labels.join(", ")}` : `${word}${labels.length > 1 ? "s" : ""} ${labels.join(", ")}`;
     })
     .join(" ; ");
 }

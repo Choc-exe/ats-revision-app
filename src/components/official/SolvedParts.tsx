@@ -3,10 +3,11 @@
 import React, { createContext, useContext, useId, useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronDown, FileText, MessageSquareQuote } from "lucide-react";
-import { MARKS, NO_MARK, shareOf, type SolvedPart } from "@/lib/annales-corrigees";
+import { itemWord, MARKS, NO_MARK, shareOf, type SolvedPart } from "@/lib/annales-corrigees";
 
 interface SolvedState {
   parts: SolvedPart[];
+  criteria: boolean;
   marks: string;
   setMark: (index: number, mark: string) => void;
   /** Ouvre le sujet officiel à cette page. */
@@ -66,7 +67,8 @@ interface QuestionProps {
 
 /** Une question : son sujet en quelques mots, puis le corrigé, l'avis du jury, le cours à revoir et les points. */
 export function Question({ n, page, titre, cours, children }: QuestionProps) {
-  const { parts, marks, setMark, showPage } = useSolved();
+  const { parts, criteria, marks, setMark, showPage } = useSolved();
+  const word = itemWord(criteria);
   const [open, setOpen] = useState(false);
   const id = useId();
   const rank = useContext(PartContext);
@@ -98,13 +100,13 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
             />
           </button>
           <span className="hidden print:block font-bold">
-            Question {n}. {titre}
+            {word} {n}. {titre}
           </span>
         </h3>
         <button
           type="button"
           onClick={() => showPage(Number(page))}
-          aria-label={`Voir la question ${n} dans le sujet, page ${page}`}
+          aria-label={`Voir le sujet, page ${page} (${word.toLowerCase()} ${n})`}
           className="no-print inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
         >
           <FileText className="h-3.5 w-3.5" /> p. {page}
@@ -116,7 +118,7 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
           <Link href={courseHref(cours)} className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline">
             <BookOpen className="h-4 w-4" /> Revoir le cours
           </Link>
-          <div role="group" aria-label={`Tes points à la question ${n}`} className="flex items-center gap-1.5">
+          <div role="group" aria-label={`Tes points, ${word.toLowerCase()} ${n}`} className="flex items-center gap-1.5">
             <span className="mr-1 text-sm text-slate-600 dark:text-slate-400">Tes points</span>
             {MARKS.map(({ value, label }) => (
               <button

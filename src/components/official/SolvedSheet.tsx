@@ -8,6 +8,7 @@ import ScrollHints from "@/components/mdx/ScrollHints";
 import { formatTime, useCountdown } from "@/components/modules/useCountdown";
 import {
   chaptersToReview,
+  itemWord,
   loadSolvedCopy,
   NO_MARK,
   questionList,
@@ -35,7 +36,7 @@ const decimal = (value: number, digits = 1) =>
 
 /** Un vrai sujet et son corrigé : le PDF officiel d'un côté, les questions de l'autre. */
 export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; children: React.ReactNode }) {
-  const { subjectId, subjectTitle, year, pdf, minutes, parts } = paper;
+  const { subjectId, subjectTitle, year, pdf, minutes, criteria, parts } = paper;
   const key = solvedKey(subjectId, year);
   const duration = formatDuration(minutes).replaceAll(" ", "\u00a0");
   const questions = useMemo(() => parts.flatMap((part) => part.questions), [parts]);
@@ -86,11 +87,11 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
       const missed = parts.flatMap(({ group, questions: own }) =>
         own
           .filter((question) => marks[questions.indexOf(question)] !== "2")
-          .map(({ label }) => (group ? `${group}, question ${label}` : `Question ${label}`))
+          .map(({ label }) => (group ? `${group}, question ${label}` : `${itemWord(criteria)} ${label}`))
       );
       saveDsRecord(key, { score: scoreOn20(marks), max: 20, date: Date.now(), missed: missed.slice(0, 60) });
     },
-    [key, parts, questions, update]
+    [criteria, key, parts, questions, update]
   );
   const setMark = useCallback(
     (index: number, mark: string) => {
@@ -106,7 +107,7 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
     },
     [beside, pdf]
   );
-  const state = useMemo(() => ({ parts, marks: copy.marks, setMark, showPage }), [copy.marks, parts, setMark, showPage]);
+  const state = useMemo(() => ({ parts, criteria, marks: copy.marks, setMark, showPage }), [copy.marks, criteria, parts, setMark, showPage]);
 
   return (
     <SolvedContext.Provider value={state}>
@@ -120,7 +121,7 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
               {subjectTitle}, session {year}
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              {paper.title}. {questions.length} questions en {duration}. Moyenne au concours : {decimal(paper.mean, 2)}.
+              {paper.title}. {criteria ? `${parts.length} exercices` : `${questions.length} questions`} en {duration}. Moyenne au concours : {decimal(paper.mean, 2)}.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -170,12 +171,13 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
                 </p>
                 <p className="text-xl font-bold">{paper.title}</p>
               </div>
-              <Steps />
+              <Steps criteria={criteria} />
               {children}
               <Result paper={paper} marks={copy.marks} onZero={() => setMarks(copy.marks.replaceAll(NO_MARK, "0"))} />
               <p className="no-print mt-6 text-sm text-slate-600 dark:text-slate-400">
-                Le sujet reste sur le site du concours. Ce corrigé a été écrit pour ce site : le concours n&apos;en publie pas. Les
-                remarques du jury sont résumées d&apos;après son{" "}
+                Le sujet reste sur le site du concours. Ce corrigé a été écrit pour ce site
+                {criteria ? ". Le jury donne aussi son propre exemple" : " : le concours n'en publie pas. Les remarques du jury sont résumées d'après"}{" "}
+                {criteria ? "dans son" : "son"}{" "}
                 <a href={paper.report} target="_blank" rel="noreferrer" className="underline hover:text-blue-600">
                   rapport
                 </a>
@@ -190,10 +192,13 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
   );
 }
 
-function Steps() {
+function Steps({ criteria }: { criteria: boolean }) {
   const steps = [
     ["Fais le sujet sur papier.", "En entier avec le chrono, ou une partie à la fois."],
-    ["Ouvre chaque corrigé et donne-toi les points.", "« Moitié » : bonne méthode, mais une erreur ou une justification manque."],
+    [
+      "Ouvre chaque corrigé et donne-toi les points.",
+      criteria ? "« Moitié » : c'est fait, mais en partie ou maladroitement." : "« Moitié » : bonne méthode, mais une erreur ou une justification manque.",
+    ],
     ["Regarde quoi revoir.", "En bas, tes points perdus sont rangés par chapitre."],
   ];
   return (
@@ -217,6 +222,8 @@ function Result({ paper, marks, onZero }: { paper: SolvedPaper; marks: string; o
   const questions = paper.parts.flatMap((part) => part.questions);
   const left = [...marks].filter((mark) => mark === NO_MARK).length;
   const review = chaptersToReview(questions, marks);
+  const word = itemWord(paper.criteria);
+  const plural = questions.length - left > 1 ? "s" : "";
   if (left === questions.length) return null;
   return (
     <section className="no-print mt-8 space-y-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 sm:p-5" aria-label="Ton résultat">
@@ -224,21 +231,25 @@ function Result({ paper, marks, onZero }: { paper: SolvedPaper; marks: string; o
         <div>
           <p className="text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">{decimal(scoreOn20(marks))} / 20</p>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Note enregistrée. Toutes les questions comptent pareil ici, car le concours ne publie pas son barème : c&apos;est une
-            estimation. Moyenne des candidats : {decimal(paper.mean, 2)}.
+            Note enregistrée.{" "}
+            {paper.criteria
+              ? "Le jury note chaque exercice sur 10. Ici, chaque critère vaut 2 points"
+              : "Toutes les questions comptent pareil ici, car le concours ne publie pas son barème"}{" "}
+            : c&apos;est une estimation. Moyenne des candidats : {decimal(paper.mean, 2)}.
           </p>
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-slate-700 dark:text-slate-300">
             <strong className="text-slate-900 dark:text-white">
-              {questions.length - left} question{questions.length - left > 1 ? "s" : ""} notée{questions.length - left > 1 ? "s" : ""} sur{" "}
-              {questions.length}.
+              {questions.length - left} {word.toLowerCase()}
+              {plural} {paper.criteria ? "noté" : "notée"}
+              {plural} sur {questions.length}.
             </strong>{" "}
-            Note-les toutes pour avoir ta note sur 20.
+            {paper.criteria ? "Note-les tous" : "Note-les toutes"} pour avoir ta note sur 20.
           </p>
           <button type="button" onClick={onZero} className="py-2 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline cursor-pointer">
-            {left === 1 ? "Mettre 0 à la dernière" : `Mettre 0 aux ${left} autres`}
+            {left === 1 ? `Mettre 0 ${paper.criteria ? "au dernier" : "à la dernière"}` : `Mettre 0 aux ${left} autres`}
           </button>
         </div>
       )}
@@ -254,7 +265,7 @@ function Result({ paper, marks, onZero }: { paper: SolvedPaper; marks: string; o
                     {getChapterById(subjectId, chapterId)?.title}
                   </Link>
                   <span className="text-slate-600 dark:text-slate-400"> ({getSubjectById(subjectId)?.shortTitle})</span>
-                  <span className="block text-slate-700 dark:text-slate-300">{questionList(paper.parts, missed)}</span>
+                  <span className="block text-slate-700 dark:text-slate-300">{questionList(paper.parts, missed, word)}</span>
                 </li>
               );
             })}

@@ -253,6 +253,8 @@ const slug = (title) =>
     .replace(/[*_`#]/g, " ")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/œ/gi, "oe")
+    .replace(/æ/gi, "ae")
     .toLowerCase()
     .replace(/\\[a-z]+/g, " ")
     .replace(/[^a-z0-9]+/g, "-")

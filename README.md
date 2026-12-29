@@ -26,7 +26,7 @@ npm run build      # vérifie et construit le site
 | Test d'anglais : tirage d'un sujet, points de langue et leur part au concours | `src/lib/english.ts` |
 | Vrais sujets d'anglais : bonnes lettres, explications, moyennes (jamais le texte des questions) | `content/anglais/annales.json` |
 | Vrais sujets d'anglais : barème, feuille de réponses, corrigé | `src/lib/annales-anglais.ts`, `src/components/official/` |
-| Vrais sujets corrigés (SII…) : corrigé, avis du jury, page du PDF et cours à revoir pour chaque question | `content/annales/<matière>-<année>.mdx`, schémas dans `public/images/annales/` |
+| Vrais sujets corrigés : corrigé, avis du jury, page du PDF et cours à revoir pour chaque question (`criteria: true` pour le français, noté par critères) | `content/annales/<matière>-<année>.mdx`, schémas dans `public/images/annales/` |
 | Vrais sujets corrigés : page, points de l'élève, chapitres à revoir | `src/lib/annales-corrigees.ts`, `src/components/official/Solved*.tsx` |
 | Concours blanc : les cinq sujets, et le chapitre de chaque question (`revoir`) | `content/concours-blanc/<matière>.mdx` |
 | Concours blanc : horaires, coefficients, moyenne, chapitres à revoir | `src/lib/concours-blanc.ts`, `src/components/exam/MockPlanning.tsx` |

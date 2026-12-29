@@ -195,6 +195,7 @@ export function getSolvedPapers(): (SolvedPaper & { content: string })[] {
         report: String(data.report),
         minutes: durationMinutes(String(data.duration)),
         mean: Number(data.mean),
+        criteria: data.criteria === true,
         parts: readParts(content),
         content: prepareMdx(content),
       };
