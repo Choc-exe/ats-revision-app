@@ -1,0 +1,648 @@
+---
+title: "Cycle thermogravitationnel"
+pdf: "https://www.concoursats.fr/pdfs/ats/annales/2025/Physique_ATS_957_2025.pdf"
+report: "https://www.concoursats.fr/pdfs/ats/annales/2025/Rapport_Jury_ATS_2025.pdf"
+duration: "3h"
+mean: 9.54
+---
+
+* **Programme.** Ce sujet date de l'ancien programme, mais ses 40 questions sont toutes dans le programme actuel. Elles comptent toutes dans ta note.
+* **Calculatrice.** Elle est interdite. Les valeurs sont choisies pour un calcul à la main : deux chiffres suffisent, avec l'unité.
+* **Temps.** 40 questions en 3 h, soit 4 minutes et demie par question. Les deux parties sont indépendantes. Beaucoup de sous-parties aussi : si tu bloques, passe à la suivante.
+* **Erreur dans le sujet.** Le rendement donné page 4 ($2{,}6 \times 10^{-5}$) est plus de 100 fois trop petit par rapport aux autres données. Utilise-le quand même pour répondre. L'explication est à la question 25.
+* **Conseils du jury.** Utilise les 3 heures : certaines copies s'arrêtent trop tôt. Une formule seule ne suffit pas : nomme la loi en toutes lettres, le système et les hypothèses.
+
+<Partie titre="Description du cycle">
+
+<Question n="1" page="4" titre="Masse de fluide" cours="physique-chimie/02-energie-conversion-transferts#parametres-d-etat-et-equation-d-un-gaz-parfait">
+
+On utilise l'état liquide, où l'on connaît le volume et la masse volumique :
+
+$$m = \rho_{\text{liq}}\,V_1 = 1{,}7 \times 80 \times 10^{-6} = 136 \times 10^{-6}\ \text{kg} = 0{,}136\ \text{g}$$
+
+Les litres se simplifient : $80\ \text{µL} = 80 \times 10^{-6}\ \text{L}$. À la main, on calcule $17 \times 8 = 136$, puis on place la virgule.
+
+La membrane est imperméable : cette masse reste la même pendant tout le cycle.
+
+<Jury>Entraîne-toi au calcul à la main. Cette multiplication a fait perdre beaucoup de points, tout comme les microlitres mal convertis.</Jury>
+
+</Question>
+
+<Question n="2" page="4" titre="Zones du diagramme et températures" cours="physique-chimie/02-energie-conversion-transferts#cycle-de-carnot-et-diagramme-t-s">
+
+<SchemaPlaceholder src="/images/annales/physique-2025-ts.svg" alt="Diagramme (T, s) du cycle : liquide à gauche de la courbe de saturation, gaz à droite, mélange en dessous ; les états 1, 2, 3 et 4 sont parcourus dans le sens horaire" caption="Le cycle sur le diagramme (T, s), avec les zones et les quatre états." />
+
+* À gauche de la courbe, le fluide est **liquide**.
+* À droite, il est **gazeux**.
+* Sous la courbe, les deux phases sont **en équilibre**.
+
+Un palier horizontal est un changement d'état. Il se fait à la température où la pression de vapeur saturante est égale à la pression du fluide :
+
+* palier du bas, à $p_1 = 1{,}00\ \text{bar}$ : $T_a = 56\ \text{°C}$ ;
+* palier du haut, à $p_2 = 1{,}05\ \text{bar}$ : $T_b = 57\ \text{°C}$.
+
+<Jury>Relis la question avant de passer à la suivante : beaucoup de copies donnent les zones, mais oublient $T_a$ et $T_b$.</Jury>
+
+</Question>
+
+<Question n="3" page="4" titre="Numéroter les quatre états" cours="physique-chimie/02-energie-conversion-transferts#cycle-de-carnot-et-diagramme-t-s">
+
+Les numéros sont sur le schéma de la question 2.
+
+* **État 1** : liquide saturant à $p_1$. C'est le bout gauche du palier du bas.
+* **État 2** : la compression est adiabatique et réversible, donc l'entropie ne change pas. On monte à la verticale, juste au-dessus de 1, jusqu'à la pression $p_2$.
+* **État 3** : gaz plus chaud que $T_b$, à la pression $p_2$. C'est le point le plus haut.
+* **État 4** : la détente est adiabatique et réversible, donc on descend à la verticale. On arrive au bout droit du palier du bas : vapeur saturante à $p_1$.
+
+Le cycle tourne dans le **sens horaire** : c'est bien un cycle moteur.
+
+<Jury>Question plutôt réussie. Une correction sur le rapport : il annonce le sens trigonométrique pour un cycle moteur. C'est une erreur : ce sens est celui d'un réfrigérateur ou d'une pompe à chaleur.</Jury>
+
+</Question>
+
+<Question n="4" page="4" titre="Transfert thermique avec la source froide" cours="physique-chimie/02-energie-conversion-transferts#changements-d-etat-d-un-corps-pur">
+
+**Système :** le fluide du ballon. Il est fermé.
+
+La transformation est isobare et le seul travail est celui de la pression. Le premier principe donne donc $\Delta H = Q_f$.
+
+Le fluide passe de la vapeur saturante au liquide saturant : c'est l'inverse d'une vaporisation. Son enthalpie diminue de $m\,\Delta h_{\text{vap}}$ :
+
+$$Q_f = -m\,\Delta h_{\text{vap}}$$
+
+<Jury>Pour avoir tous les points, il faut le raisonnement avec : le système, le premier principe et l'hypothèse « pression constante ».</Jury>
+
+</Question>
+
+<Question n="5" page="4" titre="Valeur et signe" cours="physique-chimie/02-energie-conversion-transferts#changements-d-etat-d-un-corps-pur">
+
+$$Q_f = -0{,}136\ \text{g} \times 90\ \text{J}\cdot\text{g}^{-1} \approx -12\ \text{J}$$
+
+Le signe moins veut dire que le fluide **cède** de l'énergie à la source froide. C'est logique : pour liquéfier un gaz, il faut lui prendre de la chaleur.
+
+<Jury>Le signe a été bien expliqué, mais le calcul a encore coûté des points. Astuce : garde les grammes, ils se simplifient.</Jury>
+
+</Question>
+
+<Question n="6" page="4" titre="Transfert thermique avec la source chaude" cours="physique-chimie/02-energie-conversion-transferts#changements-d-etat-d-un-corps-pur">
+
+La transformation est encore isobare, donc $Q_c = \Delta H$. L'enthalpie ne dépend que de l'état du fluide : on peut découper le trajet $2 \to 3$ en trois étapes.
+
+1. Le liquide chauffe de $T_2$ à $T_b$ : $m\,c_{p,\text{liq}}\,(T_b - T_2)$.
+2. Le liquide se vaporise à $T_b$ : $m\,\Delta h_{\text{vap}}$.
+3. Le gaz chauffe de $T_b$ à $T_3$ : $m\,c_{p,\text{gaz}}\,(T_3 - T_b)$.
+
+$$Q_c = m\,\bigl[c_{p,\text{liq}}\,(T_b - T_2) + \Delta h_{\text{vap}} + c_{p,\text{gaz}}\,(T_3 - T_b)\bigr]$$
+
+<Jury>C'est le découpage en étapes qui a manqué. Suis le trajet sur le diagramme : chaque changement de direction est une nouvelle étape.</Jury>
+
+</Question>
+
+<Question n="7" page="4" titre="Rendement du cycle" cours="physique-chimie/02-energie-conversion-transferts#5-machines-cycliques-dithermes-et-theoreme-de-carnot">
+
+Le rendement est l'énergie utile divisée par l'énergie dépensée. On récupère le travail $-W$ et on dépense $Q_c$ :
+
+$$\eta_{\text{cycle}} = \frac{-W}{Q_c}$$
+
+Sur un cycle, $\Delta U = 0$. Le premier principe donne $W + Q_c + Q_f = 0$, donc $-W = Q_c + Q_f$ :
+
+$$\eta_{\text{cycle}} = \frac{Q_c + Q_f}{Q_c} = 1 + \frac{Q_f}{Q_c}$$
+
+Comme $Q_f$ est négatif, on trouve bien un rendement plus petit que 1.
+
+<Jury>Ne confonds pas avec l'efficacité d'un réfrigérateur ou d'une pompe à chaleur. Repars toujours de la définition.</Jury>
+
+</Question>
+
+<Question n="8" page="4" titre="Rendement du cycle réversible" cours="physique-chimie/02-energie-conversion-transferts#5-machines-cycliques-dithermes-et-theoreme-de-carnot">
+
+Le fluide échange de l'énergie avec deux sources de température constante. Le **second principe** s'écrit $\Delta S = S_{\text{ech}} + S_{\text{cre}}$, avec $S_{\text{ech}} = \frac{Q_c}{T_c} + \frac{Q_f}{T_f}$.
+
+Sur un cycle, $\Delta S = 0$. Le cycle est réversible, donc $S_{\text{cre}} = 0$. Il reste :
+
+$$\frac{Q_c}{T_c} + \frac{Q_f}{T_f} = 0 \quad\Longrightarrow\quad \frac{Q_f}{Q_c} = -\frac{T_f}{T_c}$$
+
+On remplace dans l'expression de la question 7 :
+
+$$\eta_{\text{rév}} = 1 - \frac{T_f}{T_c}$$
+
+Les températures sont en kelvins : $\eta_{\text{rév}} = 1 - \frac{329}{331} = \frac{2}{331} \approx 6 \times 10^{-3}$, comme dans le sujet.
+
+<Jury>Une démonstration se rédige : écris les deux hypothèses, cycle réversible et sources à température constante.</Jury>
+
+</Question>
+
+<Question n="9" page="4" titre="Étapes non réversibles" cours="physique-chimie/02-energie-conversion-transferts#fonction-entropie-et-irreversibilite">
+
+Un transfert thermique est réversible si le fluide est à la même température que la source.
+
+* **$1 \to 2$ et $3 \to 4$** : l'énoncé les suppose adiabatiques et réversibles.
+* **$4 \to 1$** : le fluide est à $T_a = 56\ \text{°C}$, comme la source froide. Cette étape est réversible.
+* **$2 \to 3$** : la source est à $58\ \text{°C}$, mais le fluide se vaporise à $57\ \text{°C}$, et il est encore plus froid au début. Cette étape est **irréversible**.
+
+Seule l'étape $2 \to 3$ crée de l'entropie. Elle explique que $\eta_{\text{cycle}}$ soit plus petit que $\eta_{\text{rév}}$.
+
+<Jury>Question mal réussie. Le bon réflexe : comparer la température du fluide à celle de la source. Un changement d'état à la température de la source est réversible.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Pression dans l'eau et descente du ballon">
+
+<Question n="10" page="5" titre="Pression à la profondeur z" cours="physique-chimie/04-fluides-repos-ecoulement#applications-de-la-statique-des-fluides-et-poussee-d-archimede">
+
+L'eau est immobile et soumise à la pesanteur. L'axe $z$ est dirigé vers le **bas**, donc la relation de la statique des fluides s'écrit :
+
+$$\frac{\mathrm{d}p_e}{\mathrm{d}z} = +\rho_e\,g$$
+
+$\rho_e$ et $g$ sont constants. On intègre entre la surface ($z = 0$, pression $p_1$) et la profondeur $z$ :
+
+$$p_e(z) = p_1 + \rho_e\,g\,z$$
+
+La pression augmente quand on descend : le signe est cohérent.
+
+<Jury>Pars de la relation de la statique des fluides, que tu as le droit d'admettre, et intègre-la. Donner seulement le résultat ne suffit pas. Garde Bernoulli pour les fluides en mouvement.</Jury>
+
+</Question>
+
+<Question n="11" page="5" titre="Hauteur de la colonne" cours="physique-chimie/04-fluides-repos-ecoulement#applications-de-la-statique-des-fluides-et-poussee-d-archimede">
+
+En $z = h$, la pression vaut $p_2$ :
+
+$$h = \frac{p_2 - p_1}{\rho_e\,g} = \frac{0{,}05 \times 10^5}{1{,}0 \times 10^3 \times 9{,}8} \approx 0{,}51\ \text{m}$$
+
+Une colonne de 50 cm suffit pour gagner $0{,}05\ \text{bar}$.
+
+<Jury>Convertis les bars en pascals avant de calculer : $1\ \text{bar} = 10^5\ \text{Pa}$.</Jury>
+
+</Question>
+
+<Question n="12" page="5" titre="Accélération pendant la descente" cours="physique-chimie/01-mouvement-et-interactions#referentiels-galileens-et-principes-fondamentaux">
+
+<SchemaPlaceholder src="/images/annales/physique-2025-forces.svg" alt="Forces sur le ballon : pendant la descente le poids est plus grand que la poussée d'Archimède, pendant la montée c'est l'inverse" caption="Les deux forces, pendant la descente et pendant la montée." />
+
+**Système :** le ballon, de masse $m = \rho_b V_b$. **Référentiel :** le sol, supposé galiléen. La deuxième loi de Newton donne :
+
+$$m\,\vec{a} = \vec{P} + \vec{F} = \rho_b V_b\,\vec{g} - \rho_e V_b\,\vec{g}$$
+
+On projette sur $\vec{e}_z$, dirigé vers le bas comme $\vec{g}$ :
+
+$$\rho_b V_b\,\ddot{z} = \rho_b V_b\,g - \rho_e V_b\,g$$
+
+On divise par $\rho_b V_b$ :
+
+$$\ddot{z} = g' \quad \text{avec} \quad g' = g\left(1 - \frac{\rho_e}{\rho_b}\right)$$
+
+Toutes ces grandeurs sont constantes, donc $g'$ aussi : $g' = 9{,}8 \times \frac{0{,}7}{1{,}7} \approx 4\ \text{m}\cdot\text{s}^{-2}$.
+
+<Jury>Bien réussi. Note le vecteur unitaire $\vec{e}_z$, et surtout pas $\vec{z}$ : sinon, il reste souvent un $z$ en trop après la projection.</Jury>
+
+</Question>
+
+<Question n="13" page="5" titre="Durée de la descente" cours="physique-chimie/01-mouvement-et-interactions#vecteurs-position-vitesse-et-acceleration">
+
+L'accélération est constante. On intègre deux fois, avec une vitesse nulle et $z = 0$ au départ :
+
+$$\dot{z}(t) = g'\,t \qquad\qquad z(t) = \frac{1}{2}\,g'\,t^2$$
+
+Le ballon arrive en bas quand $z = h$ :
+
+$$\Delta t = \sqrt{\frac{2h}{g'}} = \sqrt{\frac{2 \times 0{,}5}{4}} = \sqrt{0{,}25} = 0{,}5\ \text{s}$$
+
+<Jury>Bien traitée dans l'ensemble. Les points perdus viennent du calcul final : prends dix secondes pour le vérifier.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Montée du ballon">
+
+<Question n="14" page="6" titre="Loi de Laplace" cours="physique-chimie/02-energie-conversion-transferts#fonction-entropie-et-irreversibilite">
+
+Il faut trois hypothèses :
+
+* le gaz est **parfait**, avec $\gamma$ constant ;
+* la transformation est **adiabatique** ;
+* elle est **réversible**.
+
+Entre une profondeur quelconque et la surface :
+
+$$p_b\,V_b^{\gamma} = p_4\,V_4^{\gamma}$$
+
+<Jury>L'hypothèse la plus oubliée est « gaz parfait ». Apprends les trois ensemble.</Jury>
+
+</Question>
+
+<Question n="15" page="6" titre="Volume pendant la montée" cours="physique-chimie/04-fluides-repos-ecoulement#applications-de-la-statique-des-fluides-et-poussee-d-archimede">
+
+Le raisonnement se fait en trois temps.
+
+1. Le ballon monte, donc $z$ diminue et la pression $p_b = p_4 + \rho_e g z$ **diminue**.
+2. D'après la loi de Laplace, $V_b^{\gamma} = \frac{p_4 V_4^{\gamma}}{p_b}$. La pression baisse, donc le volume **augmente**.
+3. La poussée d'Archimède, de norme $\rho_e V_b g$, augmente avec le volume. Le poids ne change pas, car la masse est constante.
+
+La force totale vers le haut devient donc plus grande : cela a tendance à **accélérer** le mouvement.
+
+<Jury>Va au bout du raisonnement : volume, puis poussée d'Archimède, puis accélération. C'est le lien avec la poussée qui a manqué.</Jury>
+
+</Question>
+
+<Question n="16" page="6" titre="Masse volumique du gaz" cours="physique-chimie/02-energie-conversion-transferts#fonction-entropie-et-irreversibilite">
+
+La masse de gaz est constante : $m = \rho_b V_b = \rho_4 V_4$, donc $\frac{\rho_b}{\rho_4} = \frac{V_4}{V_b}$.
+
+La loi de Laplace donne $\left(\frac{V_4}{V_b}\right)^{\gamma} = \frac{p_b}{p_4}$. On élève les deux membres à la puissance $\frac{1}{\gamma}$ :
+
+$$\rho_b = \rho_4\left(\frac{p_b}{p_4}\right)^{1/\gamma}$$
+
+<Jury>Révise les puissances : pour enlever un exposant $\gamma$, on élève tout à la puissance $\frac{1}{\gamma}$. Cette étape a coûté des points.</Jury>
+
+</Question>
+
+<Question n="17" page="6" titre="Développement limité" cours="mathematiques/08-derivabilite-developpements-limites#3-formules-de-taylor-et-developpements-limites-dl">
+
+On remplace $p_b$ par $p_4 + \rho_e g z$ :
+
+$$\frac{p_b}{p_4} = 1 + \varepsilon \quad \text{avec} \quad \varepsilon = \frac{\rho_e\,g\,z}{p_4}$$
+
+$\varepsilon$ est petit devant 1. On utilise $(1 + \varepsilon)^{n} \approx 1 + n\,\varepsilon$ avec $n = \frac{1}{\gamma}$ :
+
+$$\rho_b = \rho_4\,(1 + \varepsilon)^{1/\gamma} \approx \rho_4\left(1 + \frac{\rho_e\,g\,z}{\gamma\,p_4}\right)$$
+
+On reconnaît la forme demandée, avec :
+
+$$H = \frac{\gamma\,p_4}{\rho_e\,g}$$
+
+<Jury>Il fallait combiner deux relations avant de faire le développement limité. Donne un nom au petit terme, comme $\varepsilon$ ici : le calcul devient plus clair.</Jury>
+
+</Question>
+
+<Question n="18" page="6" titre="Unité et valeur de H" cours="mathematiques/08-derivabilite-developpements-limites#3-formules-de-taylor-et-developpements-limites-dl">
+
+$\frac{z}{H}$ s'ajoute à 1, donc il n'a pas d'unité : $H$ est une longueur, en **mètres**.
+
+$$H = \frac{1{,}03 \times 10^5}{1{,}0 \times 10^3 \times 9{,}8} \approx 10{,}5\ \text{m}$$
+
+La profondeur $z$ ne dépasse pas $h = 0{,}5\ \text{m}$, donc $\frac{z}{H} \le 0{,}05$. C'est petit devant 1 : le développement limité est justifié.
+
+En bas de la colonne, le calcul exact donne $\frac{\rho_b}{\rho_4} = 1{,}04754$ et le développement limité $1{,}04757$. L'erreur est minuscule.
+
+<Jury>Ici, $H$ est une longueur, pas une enthalpie. N'oublie pas la fin de la question : comparer $z$ à $H$, ce que peu de copies ont fait.</Jury>
+
+</Question>
+
+<Question n="19" page="6" titre="Masse volumique en haut" cours="physique-chimie/02-energie-conversion-transferts#parametres-d-etat-et-equation-d-un-gaz-parfait">
+
+La quantité de matière est $n = \frac{m}{M}$. L'équation d'état du gaz parfait donne $p_4 V_4 = \frac{m}{M}\,R\,T_4$, donc :
+
+$$\rho_4 = \frac{m}{V_4} = \frac{p_4\,M}{R\,T_4}$$
+
+Vérification, avec $M$ en $\text{kg}\cdot\text{mol}^{-1}$ et $T_4 = 56\ \text{°C} = 329\ \text{K}$ : $\rho_4 = \frac{10^5 \times 0{,}338}{8{,}3 \times 329} \approx 12\ \text{kg}\cdot\text{m}^{-3}$. C'est la valeur du sujet.
+
+</Question>
+
+<Question n="20" page="6" titre="Équation du mouvement" cours="physique-chimie/01-mouvement-et-interactions#referentiels-galileens-et-principes-fondamentaux">
+
+Les forces sont les mêmes qu'à la question 12 et la masse $m = \rho_b V_b$ reste constante, donc on a encore $\ddot{z} = g\left(1 - \frac{\rho_e}{\rho_b}\right)$. Mais cette fois, $\rho_b$ dépend de $z$. On utilise la formule donnée :
+
+$$\ddot{z} = g - g\,\frac{\rho_e}{\rho_4}\left(1 - \frac{z}{H}\right) = g - g\,\frac{\rho_e}{\rho_4} + \frac{\rho_e\,g}{\rho_4\,H}\,z$$
+
+On met le terme en $z$ à gauche :
+
+$$\ddot{z} - \omega_0^2\,z = -\alpha \quad \text{avec} \quad \omega_0 = \sqrt{\frac{\rho_e\,g}{\rho_4\,H}} \quad \text{et} \quad \alpha = g\left(\frac{\rho_e}{\rho_4} - 1\right)$$
+
+Avec les valeurs du sujet : $\omega_0 \approx 8{,}8\ \text{s}^{-1}$ et $\alpha \approx 8{,}1 \times 10^2\ \text{m}\cdot\text{s}^{-2}$.
+
+<Jury>Avance par étapes : la loi de Newton, puis la formule donnée, puis le rangement des termes. Enchaîner plusieurs résultats a perdu des candidats.</Jury>
+
+</Question>
+
+<Question n="21" page="7" titre="Forme générale des solutions" cours="mathematiques/03-equations-differentielles#resolution-de-l-equation-homogene-e-0">
+
+**Équation homogène.** Son équation caractéristique est $r^2 - \omega_0^2 = 0$. Elle a deux racines réelles, $r = \omega_0$ et $r = -\omega_0$ : les solutions sont des exponentielles.
+
+**Solution particulière.** Le second membre est constant, donc on cherche une constante $z_p$. Sa dérivée seconde est nulle : $-\omega_0^2\,z_p = -\alpha$, donc $z_p = \frac{\alpha}{\omega_0^2}$.
+
+$$z(t) = A\,\mathrm{e}^{\omega_0 t} + B\,\mathrm{e}^{-\omega_0 t} + \frac{\alpha}{\omega_0^2}$$
+
+<Jury>Le piège est de croire que c'est un oscillateur. Il y a un signe moins devant $\omega_0^2$, donc pas de cosinus. Pense au ballon : il monte, il n'oscille pas.</Jury>
+
+</Question>
+
+<Question n="22" page="7" titre="Solution avec les conditions initiales" cours="mathematiques/03-equations-differentielles#probleme-de-cauchy-d-ordre-2">
+
+* $z(0) = h$ donne $A + B + \frac{\alpha}{\omega_0^2} = h$.
+* $\dot{z}(0) = 0$ donne $\omega_0\,(A - B) = 0$, donc $A = B$.
+
+On en déduit $A = B = \frac{1}{2}\left(h - \frac{\alpha}{\omega_0^2}\right)$, puis :
+
+$$z(t) = \frac{\alpha}{\omega_0^2} + \left(h - \frac{\alpha}{\omega_0^2}\right)\frac{\mathrm{e}^{\omega_0 t} + \mathrm{e}^{-\omega_0 t}}{2}$$
+
+La fraction est $\mathrm{ch}(\omega_0 t)$. Contrôle : $\frac{\alpha}{\omega_0^2} \approx 10{,}4\ \text{m}$ est plus grand que $h$. La parenthèse est donc négative : $z$ diminue, le ballon monte bien.
+
+<Jury>Même avec une erreur à la question 21, écris les deux conditions initiales et résous : cette méthode rapporte des points.</Jury>
+
+</Question>
+
+<Question n="23" page="7" titre="Conditions pour la dichotomie" cours="informatique/02-algorithmique-numerique#a-methode-de-dichotomie">
+
+On cherche un zéro de $z$ entre $a = 0$ et $b = 0{,}04\ \text{s}$. Il faut que :
+
+* la fonction soit **continue** sur $[a\,;\,b]$ ;
+* elle **change de signe** : $z(0) = 0{,}5\ \text{m}$ est positif et $z(0{,}04) \approx -0{,}12\ \text{m}$ est négatif.
+
+D'après le théorème des valeurs intermédiaires, $z$ s'annule alors au moins une fois. De plus, elle est **strictement décroissante** : elle ne s'annule qu'une seule fois, donc le programme trouve la bonne valeur.
+
+<Jury>Donne toutes les conditions. Beaucoup de copies n'en citent qu'une partie, et cela ne suffit pas.</Jury>
+
+</Question>
+
+<Question n="24" page="7" titre="Compléter le programme" cours="informatique/02-algorithmique-numerique#a-methode-de-dichotomie">
+
+Le sujet laisse le choix du langage : écris d'abord « Python » sur ta copie.
+
+* **1.** On continue tant que l'intervalle est plus long que la précision voulue.
+* **2.** Si $z(a)$ et $z(m)$ sont de signes contraires, le zéro est entre $a$ et $m$ : on garde la moitié gauche.
+* **3.** Sinon, il est entre $m$ et $b$ : on garde la moitié droite.
+
+La fonction `z` est déjà fournie dans le sujet. Elle est ajoutée ici pour que tu puisses lancer le programme.
+
+```python
+from math import exp, sqrt
+
+g = 9.8                      # pesanteur
+H = 10.5                     # question 18
+rho_e = 1000                 # masse volumique de l'eau
+rho_4 = 12                   # masse volumique du gaz en haut
+h = 0.5                      # hauteur de la colonne
+w0 = sqrt(rho_e * g / (rho_4 * H))
+c = g * (rho_e / rho_4 - 1) / w0 ** 2      # alpha / w0²
+
+
+def z(t):
+    return c + (h - c) * (exp(w0 * t) + exp(-w0 * t)) / 2
+
+
+# Le programme du sujet, complété
+a = 0
+b = 0.04
+epsilon = 1e-6
+
+while b - a > epsilon:       # 1
+    m = (a + b) / 2
+    if z(a) * z(m) < 0:
+        b = m                # 2
+    else:
+        a = m                # 3
+
+print(m)
+```
+
+Il affiche environ `0.0359` : la montée dure $0{,}036\ \text{s}$, comme sur le document 6. À chaque tour, l'intervalle est divisé par 2, donc 16 tours suffisent.
+
+Le ballon arriverait en haut à $28\ \text{m}\cdot\text{s}^{-1}$, soit $100\ \text{km}\cdot\text{h}^{-1}$ : sans frottement, le modèle n'est pas réaliste.
+
+<Jury>Ne saute pas cette question, comme beaucoup le font chaque année. Trois lignes à compléter, ce sont des points rapides si tu t'es entraîné.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Bilan et réalisation">
+
+<Question n="25" page="7" titre="Travail et puissance du cycle" cours="physique-chimie/02-energie-conversion-transferts#5-machines-cycliques-dithermes-et-theoreme-de-carnot">
+
+**Travail.** On connaît le rendement, il manque $Q_c$. Le rendement est minuscule, donc $Q_c$ est presque égal à $-Q_f$ (question 7) : $Q_c \approx 12\ \text{J}$.
+
+$$|W| = \eta_{\text{cycle}}\,Q_c \approx 2{,}6 \times 10^{-5} \times 12 \approx 3 \times 10^{-4}\ \text{J}$$
+
+**Durée.** La descente dure $0{,}5\ \text{s}$ et la montée $0{,}036\ \text{s}$. On ne connaît pas la durée des deux transferts thermiques : on les néglige. Le cycle dure alors environ $0{,}54\ \text{s}$.
+
+**Puissance.**
+
+$$P = \frac{|W|}{\Delta t} \approx \frac{3 \times 10^{-4}}{0{,}54} \approx 6 \times 10^{-4}\ \text{W} = 0{,}6\ \text{mW}$$
+
+C'est un maximum : en vrai, les transferts thermiques prennent du temps.
+
+**Pour aller plus loin.** On peut vérifier ce travail avec l'aire du cycle dans le diagramme $(p, V)$.
+
+<SchemaPlaceholder src="/images/annales/physique-2025-pv.svg" alt="Cycle du ballon dans le diagramme (p, V) : presque un rectangle, entre 1,00 et 1,05 bar et entre 0,08 et 11 mL" caption="Le cycle sur le diagramme (p, V) : l'aire donne le travail fourni." />
+
+Le gaz occupe $V_4 = \frac{m}{\rho_4} \approx 11\ \text{mL}$ et la pression change de $5 \times 10^3\ \text{Pa}$. L'aire vaut donc environ $5 \times 10^3 \times 11 \times 10^{-6} \approx 55 \times 10^{-3}\ \text{J}$, soit un rendement de $4{,}5 \times 10^{-3}$. C'est 170 fois plus que la valeur du sujet, et cela reste plus petit que $\eta_{\text{rév}}$.
+
+D'où vient l'écart ? Sans doute du calcul de $1 + \frac{Q_f}{Q_c}$ : $Q_c$ et $-Q_f$ sont presque égaux, donc une petite erreur dans les tables change tout. À l'épreuve, utilise la valeur donnée.
+
+<Jury>Très peu d'essais. Pourtant, le sujet promet des points pour les pistes, même sans résultat : écris au moins la définition du rendement et celle de la puissance.</Jury>
+
+</Question>
+
+<Question n="26" page="8" titre="Flux dans la bobine" cours="physique-chimie/06-electromagnetisme#loi-de-faraday-loi-de-lenz-et-auto-induction">
+
+<SchemaPlaceholder src="/images/annales/physique-2025-bobine.svg" alt="À gauche, bobine avec le courant vers la gauche devant, normale et champ vers le bas ; à droite, tension e(t) négative avant le passage de l'aimant et positive après" caption="À gauche, l'orientation de la bobine. À droite, la tension de la question 27." />
+
+La normale $\vec{n}$ suit le sens de $i$, avec la règle de la main droite. Devant, le courant va vers la gauche, donc $\vec{n}$ est vers le bas : $\vec{n} = \vec{e}_z$.
+
+Le champ est uniforme sur la section et parallèle à $\vec{n}$. Une spire a pour aire $\pi a^2$, et il y en a $N$ :
+
+$$\Phi = N\,B\,\pi a^2 = \frac{N\,\pi\,a^2\,K}{\left(a^2 + z_r^2\right)^{3/2}}$$
+
+<Jury>Un flux, c'est un champ multiplié par une surface. Ce n'est pas une circulation, et le théorème d'Ampère ne sert à rien ici.</Jury>
+
+</Question>
+
+<Question n="27" page="8" titre="Force électromotrice" cours="physique-chimie/06-electromagnetisme#loi-de-faraday-loi-de-lenz-et-auto-induction">
+
+Comme $z_r = v\,|t|$, on a $z_r^2 = v^2 t^2$ : la valeur absolue disparaît. On pose $u = a^2 + v^2 t^2$, donc $u' = 2\,v^2 t$ :
+
+$$\Phi = N\pi a^2 K\,u^{-3/2} \quad\Longrightarrow\quad \frac{\mathrm{d}\Phi}{\mathrm{d}t} = N\pi a^2 K \times \left(-\frac{3}{2}\right) \times 2\,v^2 t \times u^{-5/2}$$
+
+La loi de Faraday $e = -\frac{\mathrm{d}\Phi}{\mathrm{d}t}$ donne :
+
+$$e(t) = \frac{3\,\pi\,N\,K\,a^2\,v^2\,t}{\left(a^2 + v^2 t^2\right)^{5/2}}$$
+
+Contrôle avec le document 8 : $e$ est négative avant le passage ($t < 0$), nulle quand l'aimant est au centre, puis positive. C'est bien la forme mesurée, avec $K > 0$.
+
+<Jury>La loi de Faraday est connue, mais presque personne n'a tenté la dérivée. Pose $u = a^2 + v^2 t^2$, puis dérive $u^{-3/2}$ : c'est une ligne.</Jury>
+
+</Question>
+
+<Question n="28" page="8" titre="Puissance reçue par la résistance" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#conventions-et-puissance-electrique">
+
+La tension $e$ est aux bornes de la résistance. La loi d'Ohm donne $i = \frac{e}{R}$, donc :
+
+$$P = e\,i = \frac{e^2}{R}$$
+
+<Jury>Des points faciles, souvent laissés de côté : $P = u\,i$ et $u = R\,i$ suffisent.</Jury>
+
+</Question>
+
+<Question n="29" page="8" titre="Force de la bobine sur l'aimant" cours="physique-chimie/06-electromagnetisme#loi-de-faraday-loi-de-lenz-et-auto-induction">
+
+C'est la **loi de Lenz** : les effets du courant induit s'opposent à la cause qui l'a créé. La cause est le mouvement de l'aimant, donc la force s'oppose à ce mouvement.
+
+Elle est **résistive** : elle freine le ballon. C'est logique, car l'énergie électrique récupérée est prise au ballon.
+
+<Jury>Attention aux noms : Lorentz, c'est la force sur une charge dans un champ. Ici, c'est Lenz.</Jury>
+
+</Question>
+
+<Question n="30" page="9" titre="Puissance électrique moyenne" cours="physique-chimie/03-electrocinetique-regimes-sinusoidaux#conventions-et-puissance-electrique">
+
+Il manque la durée entre deux passages. Sur le document 8, le premier pic positif est à $0{,}7\ \text{s}$ et le septième à $25{,}7\ \text{s}$ : cela fait 6 intervalles en $25\ \text{s}$, soit un passage toutes les $4{,}2\ \text{s}$ environ. Un cycle complet compte deux passages, un à la montée et un à la descente.
+
+Chaque passage donne $28\ \text{µJ}$ :
+
+$$P_{\text{moy}} = \frac{\mathcal{E}}{\Delta t} \approx \frac{28 \times 10^{-6}}{4{,}2} \approx 7 \times 10^{-6}\ \text{W} = 7\ \text{µW}$$
+
+C'est près de 100 fois moins que les $0{,}6\ \text{mW}$ de la question 25. Dans le vrai montage, l'eau freine le ballon, les transferts thermiques prennent du temps et la bobine ne récupère qu'une partie de l'énergie.
+
+<Jury>Peu de copies savent relier énergie, puissance et durée. À retenir : la puissance moyenne est l'énergie divisée par la durée.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Température dans l'eau">
+
+<Question n="31" page="9" titre="Bilan sur une tranche d'eau" cours="physique-chimie/05-transferts-thermiques#profil-de-temperature-et-resistance-thermique-de-conduction-demonstration-a-savo">
+
+<SchemaPlaceholder src="/images/annales/physique-2025-tranche.svg" alt="Tranche d'eau entre z et z + dz : le flux qui entre est égal au flux qui sort ; à droite, la température est une fonction affine de la profondeur" caption="À gauche, le bilan sur une tranche : les flèches montrent le sens positif. À droite, la température de la question 32." />
+
+**Système :** l'eau comprise entre $z$ et $z + \mathrm{d}z$, de section $S$. On compte les flux positivement vers le bas. Pendant $\mathrm{d}t$ :
+
+* elle reçoit $j_q(z)\,S\,\mathrm{d}t$ par le haut ;
+* elle cède $j_q(z + \mathrm{d}z)\,S\,\mathrm{d}t$ par le bas ;
+* elle n'échange rien sur les côtés, car les pertes latérales sont négligées.
+
+Le régime est stationnaire : son énergie ne change pas. Ce qui entre est donc égal à ce qui sort :
+
+$$j_q(z)\,S\,\mathrm{d}t = j_q(z + \mathrm{d}z)\,S\,\mathrm{d}t \quad\Longrightarrow\quad \frac{\mathrm{d}j_q}{\mathrm{d}z} = 0$$
+
+Le vecteur $\vec{j}_q$ ne dépend pas de $z$.
+
+<Jury>Cette démonstration est dans ton cours. Apprends à la refaire sans notes.</Jury>
+
+</Question>
+
+<Question n="32" page="9" titre="Profil de température" cours="physique-chimie/05-transferts-thermiques#profil-de-temperature-et-resistance-thermique-de-conduction-demonstration-a-savo">
+
+La loi de Fourier s'écrit $j_q = -\lambda\,\frac{\mathrm{d}T_e}{\mathrm{d}z}$. Comme $j_q$ et $\lambda$ sont constants, $\frac{\mathrm{d}T_e}{\mathrm{d}z}$ l'est aussi : la température est une fonction affine de $z$.
+
+Avec $T_e(0) = T_f$ et $T_e(h) = T_c$ :
+
+$$T_e(z) = T_f + (T_c - T_f)\,\frac{z}{h}$$
+
+</Question>
+
+<Question n="33" page="9" titre="Flux thermique" cours="physique-chimie/05-transferts-thermiques#profil-de-temperature-et-resistance-thermique-de-conduction-demonstration-a-savo">
+
+$j_q$ est uniforme, donc $\Phi_q = j_q\,S$ :
+
+$$\Phi_q = -\lambda\,S\,\frac{\mathrm{d}T_e}{\mathrm{d}z} = -\frac{\lambda\,S\,(T_c - T_f)}{h}$$
+
+Ce flux est compté positivement vers le bas. Il est négatif : l'énergie va donc vers le haut, du chaud vers le froid. Sa valeur absolue est $\frac{\lambda\,S\,(T_c - T_f)}{h}$.
+
+</Question>
+
+<Question n="34" page="9" titre="Valeur du flux et comparaison" cours="physique-chimie/05-transferts-thermiques#profil-de-temperature-et-resistance-thermique-de-conduction-demonstration-a-savo">
+
+On convertit la section : $S = 50\ \text{cm}^2 = 50 \times 10^{-4}\ \text{m}^2$.
+
+$$|\Phi_q| = \frac{0{,}6 \times 50 \times 10^{-4} \times 2}{0{,}5} = 1{,}2 \times 10^{-2}\ \text{W} = 12\ \text{mW}$$
+
+C'est presque 2 000 fois plus que les $7\ \text{µW}$ récupérés par la bobine. Cette énergie passe directement de la source chaude à la source froide, à travers l'eau. Elle ne fait pas bouger le ballon : c'est une perte.
+
+<Jury>Pas besoin de parler de résistance thermique : l'expression de la question 33 suffit.</Jury>
+
+</Question>
+
+<Question n="35" page="9" titre="Un autre mode de transport" cours="physique-chimie/05-transferts-thermiques#loi-phenomenologique-de-newton-convection-a-une-paroi">
+
+C'est la **convection**. L'eau chaude du bas est moins dense : elle monte et emporte son énergie avec elle. Le sujet le disait déjà page 4, juste avant la question 8.
+
+Le rayonnement existe aussi, mais avec 2 °C d'écart, son effet est faible.
+
+</Question>
+
+</Partie>
+
+<Partie titre="Cycle en écoulement">
+
+<Question n="36" page="10" titre="Différence de pression" cours="physique-chimie/04-fluides-repos-ecoulement#ecoulement-parfait-et-relation-de-bernoulli">
+
+L'écoulement est parfait, stationnaire et incompressible, et il n'y a pas de partie mobile entre 1 et 2. On applique donc la relation de Bernoulli le long d'une ligne de courant :
+
+$$p_1 + \frac{1}{2}\,\rho\,v_1^2 + \rho\,g\,z_1 = p_2 + \frac{1}{2}\,\rho\,v_2^2 + \rho\,g\,z_2$$
+
+Le débit se conserve et la section est constante, donc $v_1 = v_2$. Il reste, avec $z_1 - z_2 = H$ :
+
+$$p_2 - p_1 = \rho\,g\,H$$
+
+<Jury>Cite chaque hypothèse de Bernoulli et explique pourquoi les deux vitesses sont égales. C'est cette rédaction précise qui rapporte.</Jury>
+
+</Question>
+
+<Question n="37" page="10" titre="Hauteur de l'immeuble" cours="physique-chimie/02-energie-conversion-transferts#isothermes-d-andrews-et-diagramme-p-h">
+
+Le diagramme est à la page 11. Il est imprimé tourné, avec une échelle de pression logarithmique. On lit :
+
+* au point 1, $p_1 \approx 1{,}6\ \text{bar}$ ; au point 2, $p_2 \approx 8\ \text{bar}$ ;
+* tout près du point 2, la ligne de volume massique $v = 0{,}00070\ \text{m}^3\cdot\text{kg}^{-1}$.
+
+La masse volumique est $\rho = \frac{1}{v} \approx 1{,}4 \times 10^3\ \text{kg}\cdot\text{m}^{-3}$. On en déduit :
+
+$$H = \frac{p_2 - p_1}{\rho\,g} = \frac{(p_2 - p_1)\,v}{g} \approx \frac{6{,}4 \times 10^5 \times 7{,}0 \times 10^{-4}}{9{,}8} \approx 46\ \text{m}$$
+
+C'est un immeuble d'une quinzaine d'étages.
+
+<Jury>L'erreur à éviter : prendre la masse volumique de l'eau ou celle du ballon. Le R123 a la sienne, et c'est le volume massique qui la donne.</Jury>
+
+</Question>
+
+<Question n="38" page="10" titre="Travail massique dans la turbine" cours="physique-chimie/02-energie-conversion-transferts#6-machines-thermiques-en-systeme-ouvert-ecoulements">
+
+<SchemaPlaceholder src="/images/annales/physique-2025-ph.svg" alt="Cycle dans le diagramme (p, h) : descente de 1 à 2, évaporateur de 2 à 3, turbine de 3 à 4, condenseur de 5 à 1" caption="Le cycle remis à l'endroit, avec les énergies reçues par 1 kg de fluide." />
+
+Premier principe pour un fluide en écoulement stationnaire :
+
+$$\Delta h + \Delta e_c + \Delta e_p = w_i + q$$
+
+La turbine est adiabatique, donc $q = 0$. On néglige les variations d'énergie cinétique et d'énergie potentielle. On lit $h_3 \approx 440$ et $h_4 \approx 420\ \text{kJ}\cdot\text{kg}^{-1}$ :
+
+$$w_{i,34} = h_4 - h_3 \approx 420 - 440 = -20\ \text{kJ}\cdot\text{kg}^{-1}$$
+
+Il est négatif : le fluide fournit du travail à la turbine.
+
+<Jury>La formule $w_i = h_4 - h_3$ sans explication ne vaut pas tous les points. Écris d'abord la loi, puis pourquoi $q$ est nul.</Jury>
+
+</Question>
+
+<Question n="39" page="10" titre="Puissance de la turbine" cours="physique-chimie/02-energie-conversion-transferts#6-machines-thermiques-en-systeme-ouvert-ecoulements">
+
+Chaque seconde, $D_m = 0{,}5\ \text{kg}$ de fluide traverse la turbine :
+
+$$P = D_m\,|w_{i,34}| = 0{,}5 \times 20 \times 10^3 = 1{,}0 \times 10^4\ \text{W} = 10\ \text{kW}$$
+
+</Question>
+
+<Question n="40" page="10" titre="Rendement du cycle" cours="physique-chimie/02-energie-conversion-transferts#lire-un-cycle-sur-un-diagramme-p-h">
+
+On compare ce qu'on récupère à ce qu'on dépense, pour 1 kg de fluide.
+
+* **On récupère** le travail de la turbine : $20\ \text{kJ}\cdot\text{kg}^{-1}$. C'est le seul travail échangé, car il n'y a pas d'autre partie mobile. Il n'y a même pas de pompe.
+* **On dépense** la chaleur reçue dans l'évaporateur. Il n'a pas de partie mobile, donc $w_i = 0$ et $q_{23} = h_3 - h_2 \approx 440 - 240 = 200\ \text{kJ}\cdot\text{kg}^{-1}$.
+
+$$\eta = \frac{-w_{i,34}}{q_{23}} \approx \frac{20}{200} = 0{,}10 = 10\ \%$$
+
+**Contrôles.**
+
+* Le condenseur cède $420 - 240 = 180\ \text{kJ}\cdot\text{kg}^{-1}$, et on a bien $200 = 20 + 180$.
+* Le fluide évolue entre 40 °C et 100 °C. Un moteur réversible aurait un rendement de $1 - \frac{313}{373} \approx 16\ \%$ : on est bien en dessous.
+* L'énergie de pesanteur vaut $g\,H \approx 0{,}45\ \text{kJ}\cdot\text{kg}^{-1}$. C'est petit devant $20\ \text{kJ}\cdot\text{kg}^{-1}$ : on pouvait la négliger. C'est aussi pour cela que les points 4 et 5 sont presque confondus.
+
+<Jury>Tente cette question même si tu as sauté la partie I : elle ne demande que le diagramme, et la plupart des essais ont réussi.</Jury>
+
+</Question>
+
+</Partie>
