@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 import { ChevronLeft, ChevronRight, Flag, Timer } from "lucide-react";
-import QuestionCard, { QuestionCorrection, useQuestionShortcuts } from "@/components/modules/QuestionCard";
+import QuestionCard, { QuestionCorrection, showNext, useQuestionShortcuts } from "@/components/modules/QuestionCard";
 import { formatTime } from "@/components/modules/useCountdown";
 import type { Exam } from "./types";
 
@@ -26,9 +26,9 @@ export default function ExamRun({ exam, remaining, onChange, onFinish }: ExamRun
     (next: number) => {
       if (next < 0 || next >= items.length) return;
       onChange({ ...exam, index: next });
-      window.scrollTo({ top: 0 });
+      showNext(question, items[next].question);
     },
-    [exam, items.length, onChange]
+    [exam, items, onChange, question]
   );
   const select = useCallback(
     (letter: string) => {

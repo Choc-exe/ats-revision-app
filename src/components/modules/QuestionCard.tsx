@@ -2,10 +2,12 @@
 
 import React, { useEffect } from "react";
 import { AlertTriangle, CheckCircle2, Flame, XCircle } from "lucide-react";
-import type { QcmQuestion } from "@/types/pedagogy";
+import type { QcmQuestion, QcmSource } from "@/types/pedagogy";
 import { correctLetter } from "@/lib/qcm";
 import { isDynamic } from "@/lib/dynamic-qcm";
+import { officialList } from "@/lib/annales-anglais";
 import MathText from "@/components/mdx/MathText";
+import ReadingText from "@/components/modules/ReadingText";
 
 /** Difficulté en trois barres : le vert et le rouge restent réservés aux réponses justes et fausses. */
 const DIFFICULTY_LEVEL: Record<string, number> = {
@@ -40,93 +42,99 @@ interface QuestionCardProps {
   onSelect?: (letter: string) => void;
   /** Montre les bonnes et mauvaises réponses. */
   revealed: boolean;
+  /** Texte replié : dans un bilan, le même article revient à chaque question. */
+  folded?: boolean;
 }
 
-/** Énoncé et choix d'une question de QCM. */
-export default function QuestionCard({ question, selected, onSelect, revealed }: QuestionCardProps) {
+/** Énoncé et choix d'une question de QCM. Sur un grand écran, un texte à lire se place à côté de sa question. */
+export default function QuestionCard({ question, selected, onSelect, revealed, folded = false }: QuestionCardProps) {
+  const { context } = question;
+  const beside = context !== undefined && !folded;
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 space-y-5">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Difficulty name={question.difficulty} />
-        {isDynamic(question.id) && (
-          <span className="text-xs text-slate-500 dark:text-slate-400">Valeurs aléatoires</span>
-        )}
-      </div>
-
-      {question.context && (
-        <details
-          open
-          className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 text-sm text-slate-800 dark:text-slate-200 leading-relaxed"
-        >
-          <summary className="font-bold cursor-pointer">{question.context.title}</summary>
-          {question.context.text.split("\n\n").map((paragraph, index) => (
-            <p key={index} lang="en" className="mt-3">
-              {paragraph}
-            </p>
-          ))}
-        </details>
+    <div
+      data-reading={beside || undefined}
+      className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-8 ${
+        beside ? "space-y-5 xl:grid xl:grid-cols-2 xl:items-start xl:gap-8 xl:space-y-0" : ""
+      }`}
+    >
+      {beside && (
+        <ReadingText
+          context={context}
+          question={question.question}
+          className="xl:sticky xl:top-16 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto"
+        />
       )}
-
-      <div className="math-flow text-base md:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
-        <MathText text={question.question} />
-      </div>
-
-      {question.image && (
-        // Fond blanc aussi en mode sombre : les graphiques sont dessinés pour un fond clair.
-        <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-2 sm:p-3" style={{ backgroundColor: "#fff" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={question.image.src}
-            alt={question.image.alt}
-            width={question.image.width}
-            height={question.image.height}
-            className="mx-auto h-auto w-full max-w-md"
-          />
+      <div data-question className="min-w-0 space-y-5 scroll-mt-28 lg:scroll-mt-14">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Difficulty name={question.difficulty} />
+          {isDynamic(question.id) && (
+            <span className="text-xs text-slate-500 dark:text-slate-400">Valeurs aléatoires</span>
+          )}
         </div>
-      )}
 
-      <div data-choices className="space-y-3 scroll-mt-20 lg:scroll-mt-4">
-        {question.options.map((option) => {
-          const isSelected = selected === option.letter;
-          let style =
-            "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 text-slate-800 dark:text-slate-100";
-          let badge =
-            "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200";
-          if (revealed && option.isCorrect) {
-            style =
-              "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-200 font-semibold";
-            badge = "bg-emerald-600 text-white";
-          } else if (revealed && isSelected) {
-            style = "border-red-500 bg-red-50/90 dark:bg-red-950/50 text-red-950 dark:text-red-200";
-            badge = "bg-red-600 text-white";
-          } else if (isSelected) {
-            style = "border-blue-500 bg-blue-50 dark:bg-sky-950/50 text-slate-900 dark:text-white";
-            badge = "bg-blue-600 text-white";
-          }
-          return (
-            <button
-              key={option.letter}
-              type="button"
-              onClick={() => onSelect?.(option.letter)}
-              disabled={revealed || !onSelect}
-              aria-pressed={isSelected}
-              className={`w-full flex items-center gap-3 p-3 sm:p-4 rounded-xl border text-left transition-colors ${style} ${
-                revealed || !onSelect ? "cursor-default" : "cursor-pointer hover:border-blue-400"
-              }`}
-            >
-              <span
-                className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 ${badge}`}
+        {context && folded && <ReadingText context={context} question={question.question} folded />}
+
+        <div className="math-flow text-base md:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
+          <MathText text={question.question} />
+        </div>
+
+        {question.image && (
+          // Fond blanc aussi en mode sombre : les graphiques sont dessinés pour un fond clair.
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-2 sm:p-3" style={{ backgroundColor: "#fff" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={question.image.src}
+              alt={question.image.alt}
+              width={question.image.width}
+              height={question.image.height}
+              className="mx-auto h-auto w-full max-w-md"
+            />
+          </div>
+        )}
+
+        <div data-choices className="space-y-3 scroll-mt-20 lg:scroll-mt-4">
+          {question.options.map((option) => {
+            const isSelected = selected === option.letter;
+            let style =
+              "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 text-slate-800 dark:text-slate-100";
+            let badge =
+              "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200";
+            if (revealed && option.isCorrect) {
+              style =
+                "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-200 font-semibold";
+              badge = "bg-emerald-600 text-white";
+            } else if (revealed && isSelected) {
+              style = "border-red-500 bg-red-50/90 dark:bg-red-950/50 text-red-950 dark:text-red-200";
+              badge = "bg-red-600 text-white";
+            } else if (isSelected) {
+              style = "border-blue-500 bg-blue-50 dark:bg-sky-950/50 text-slate-900 dark:text-white";
+              badge = "bg-blue-600 text-white";
+            }
+            return (
+              <button
+                key={option.letter}
+                type="button"
+                onClick={() => onSelect?.(option.letter)}
+                disabled={revealed || !onSelect}
+                aria-pressed={isSelected}
+                className={`w-full flex items-center gap-3 p-3 sm:p-4 rounded-xl border text-left transition-colors ${style} ${
+                  revealed || !onSelect ? "cursor-default" : "cursor-pointer hover:border-blue-400"
+                }`}
               >
-                {option.letter}
-              </span>
-              <span className="math-flow min-w-0 flex-1 text-sm md:text-base">
-                <MathText text={option.text} />
-              </span>
-              {revealed && option.isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
-              {revealed && isSelected && !option.isCorrect && <XCircle className="w-5 h-5 text-red-600 shrink-0" />}
-            </button>
-          );
-        })}
+                <span
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 ${badge}`}
+                >
+                  {option.letter}
+                </span>
+                <span className="math-flow min-w-0 flex-1 text-sm md:text-base">
+                  <MathText text={option.text} />
+                </span>
+                {revealed && option.isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                {revealed && isSelected && !option.isCorrect && <XCircle className="w-5 h-5 text-red-600 shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -169,6 +177,10 @@ export function QuestionCorrection({ question, selected }: { question: QcmQuesti
           </div>
         </div>
       )}
+
+      {question.official && (
+        <p className="text-xs text-slate-500 dark:text-slate-400">Même point au concours : {officialList(question.official)}.</p>
+      )}
     </div>
   );
 }
@@ -183,6 +195,20 @@ export function showCorrection() {
     if (!correction || correction.getBoundingClientRect().top < window.innerHeight - 220) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelector("[data-choices]")?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  });
+}
+
+/**
+ * Au changement de question, la page remonte. Si le texte à lire est toujours le même et se trouve au-dessus de la question
+ * (téléphone), elle s'arrête à la question : le texte est juste au-dessus pour qui veut le relire.
+ */
+export function showNext(from?: QcmQuestion | QcmSource, to?: QcmQuestion | QcmSource) {
+  requestAnimationFrame(() => {
+    const sameText = from?.context !== undefined && from.context.title === to?.context?.title;
+    const beside = window.matchMedia("(min-width: 1280px)").matches;
+    const question = sameText && !beside ? document.querySelector("[data-question]") : null;
+    if (question) question.scrollIntoView({ block: "start" });
+    else window.scrollTo({ top: 0 });
   });
 }
 

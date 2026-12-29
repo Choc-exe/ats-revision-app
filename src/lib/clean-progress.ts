@@ -11,6 +11,7 @@ const DAY = 24 * 60 * 60 * 1000;
 /** « qcm-math-01-12 », « fc-ang-02-03 », « mathematiques/01-nombres-complexes ». */
 const ID = /^[a-z]+(?:[-/][a-z0-9]+)+$/;
 const CHAPTER = /^\d{2}(?:-[a-z0-9]+)+$/;
+const READING_KINDS = ["cloze", "words", "reading"] as const;
 const IMAGE = /^\/images\/[a-z0-9/_-]+\.(?:svg|png|jpe?g|webp)$/i;
 
 const fields = (value: unknown): Record<string, unknown> =>
@@ -66,6 +67,7 @@ function cleanQuestion(value: unknown, id: string): QcmSource | undefined {
   return {
     id,
     difficulty: (text(source.difficulty, 50) ?? "") as QcmDifficulty,
+    point: text(source.point, 30),
     question,
     options,
     correct: correct!,
@@ -80,7 +82,15 @@ function cleanQuestion(value: unknown, id: string): QcmSource | undefined {
           height: number(image.height, 1, 4000) ?? 400,
         }
       : undefined,
-    context: source.context ? { title: text(context.title, 300) ?? "", text: text(context.text, 10_000) ?? "" } : undefined,
+    context: source.context
+      ? {
+          title: text(context.title, 300) ?? "",
+          text: text(context.text, 10_000) ?? "",
+          kind: READING_KINDS.find((kind) => kind === context.kind),
+          blank: number(context.blank, 1, 100),
+        }
+      : undefined,
+    official: source.official ? texts(source.official, 20).filter((item) => /^\d{4}-\d{1,3}$/.test(item)) : undefined,
   };
 }
 

@@ -3,6 +3,7 @@
     {
       "id": "ang-exam-l01",
       "difficulty": "Application directe",
+      "point": "temps",
       "question": "By the end of next year, the company …… three new sites.",
       "options": [
         "will have opened",
@@ -18,6 +19,7 @@
     {
       "id": "ang-exam-l02",
       "difficulty": "Application directe",
+      "point": "temps",
       "question": "She …… in this laboratory for ten years, and she still loves it.",
       "options": [
         "has worked",
@@ -33,6 +35,7 @@
     {
       "id": "ang-exam-l03",
       "difficulty": "Application directe",
+      "point": "temps",
       "question": "When the alarm rang, the technicians …… lunch.",
       "options": [
         "were having",
@@ -48,6 +51,7 @@
     {
       "id": "ang-exam-l04",
       "difficulty": "Application directe",
+      "point": "temps",
       "question": "I …… him yesterday at the workshop.",
       "options": [
         "saw",
@@ -63,6 +67,7 @@
     {
       "id": "ang-exam-l05",
       "difficulty": "Intermédiaire",
+      "point": "condition",
       "question": "It is high time we …… this old machine.",
       "options": [
         "replaced",
@@ -78,6 +83,7 @@
     {
       "id": "ang-exam-l06",
       "difficulty": "Intermédiaire",
+      "point": "condition",
       "question": "I wish we …… more engineers in the team right now.",
       "options": [
         "had",
@@ -93,6 +99,7 @@
     {
       "id": "ang-exam-l07",
       "difficulty": "Intermédiaire",
+      "point": "condition",
       "question": "I'd rather you …… this file to anyone.",
       "options": [
         "didn't show",
@@ -108,6 +115,7 @@
     {
       "id": "ang-exam-l08",
       "difficulty": "Intermédiaire",
+      "point": "condition",
       "question": "If I …… you, I would check the figures again.",
       "options": [
         "were",
@@ -117,12 +125,13 @@
       ],
       "correct": 0,
       "steps": [
-        "« If I were you » : si j'étais toi. Jamais « would » après « if »."
+        "« If I were you » : si j'étais toi. Pas de « would » après un « if » de condition."
       ]
     },
     {
       "id": "ang-exam-l09",
       "difficulty": "Application directe",
+      "point": "modaux",
       "question": "The new line can …… 200 parts per hour.",
       "options": [
         "produce",
@@ -138,6 +147,7 @@
     {
       "id": "ang-exam-l10",
       "difficulty": "Application directe",
+      "point": "modaux",
       "question": "You …… wear a helmet here: it is compulsory.",
       "options": [
         "must",
@@ -153,6 +163,7 @@
     {
       "id": "ang-exam-l11",
       "difficulty": "Intermédiaire",
+      "point": "modaux",
       "question": "The lights are off: they …… have left already.",
       "options": [
         "must",
@@ -168,6 +179,7 @@
     {
       "id": "ang-exam-l12",
       "difficulty": "Intermédiaire",
+      "point": "modaux",
       "question": "You …… have called me: I already knew the answer.",
       "options": [
         "needn't",
@@ -183,6 +195,7 @@
     {
       "id": "ang-exam-l13",
       "difficulty": "Application directe",
+      "point": "passif",
       "question": "These parts …… in Germany every day.",
       "options": [
         "are made",
@@ -198,6 +211,7 @@
     {
       "id": "ang-exam-l14",
       "difficulty": "Intermédiaire",
+      "point": "passif",
       "question": "The bridge …… at the moment, so traffic is diverted.",
       "options": [
         "is being repaired",
@@ -213,6 +227,7 @@
     {
       "id": "ang-exam-l15",
       "difficulty": "Intermédiaire",
+      "point": "passif",
       "question": "He had his car …… last week.",
       "options": [
         "repaired",
@@ -228,6 +243,7 @@
     {
       "id": "ang-exam-l16",
       "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
       "question": "The manager made everyone …… the safety video.",
       "options": [
         "watch",
@@ -243,6 +259,7 @@
     {
       "id": "ang-exam-l17",
       "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
       "question": "They let us …… the control room.",
       "options": [
         "visit",
@@ -258,6 +275,7 @@
     {
       "id": "ang-exam-l18",
       "difficulty": "Application directe",
+      "point": "infinitif-ing",
       "question": "He apologised for …… late.",
       "options": [
         "being",
@@ -273,6 +291,7 @@
     {
       "id": "ang-exam-l19",
       "difficulty": "Application directe",
+      "point": "infinitif-ing",
       "question": "We decided …… the launch.",
       "options": [
         "to postpone",
@@ -288,6 +307,7 @@
     {
       "id": "ang-exam-l20",
       "difficulty": "Application directe",
+      "point": "infinitif-ing",
       "question": "She suggested …… the software first.",
       "options": [
         "updating",
@@ -303,6 +323,7 @@
     {
       "id": "ang-exam-l21",
       "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
       "question": "He stopped …… because of his health.",
       "options": [
         "smoking",
@@ -318,6 +339,7 @@
     {
       "id": "ang-exam-l22",
       "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
       "question": "I'm not used to …… so early.",
       "options": [
         "getting up",
@@ -333,6 +355,7 @@
     {
       "id": "ang-exam-l23",
       "difficulty": "Intermédiaire",
+      "point": "temps",
       "question": "There …… to be a station here, but it closed in 1970.",
       "options": [
         "used",
@@ -348,6 +371,7 @@
     {
       "id": "ang-exam-l24",
       "difficulty": "Application directe",
+      "point": "quantite",
       "question": "How …… water does the plant need each day?",
       "options": [
         "much",
@@ -363,6 +387,7 @@
     {
       "id": "ang-exam-l25",
       "difficulty": "Application directe",
+      "point": "quantite",
       "question": "There are too …… cars in the city centre.",
       "options": [
         "many",
@@ -378,6 +403,7 @@
     {
       "id": "ang-exam-l26",
       "difficulty": "Intermédiaire",
+      "point": "quantite",
       "question": "We have …… time left, so we must hurry.",
       "options": [
         "little",
@@ -393,6 +419,7 @@
     {
       "id": "ang-exam-l27",
       "difficulty": "Application directe",
+      "point": "quantite",
       "question": "Each of the machines …… a serial number.",
       "options": [
         "has",
@@ -408,6 +435,7 @@
     {
       "id": "ang-exam-l28",
       "difficulty": "Intermédiaire",
+      "point": "noms",
       "question": "The police …… looking for witnesses.",
       "options": [
         "are",
@@ -423,6 +451,7 @@
     {
       "id": "ang-exam-l29",
       "difficulty": "Intermédiaire",
+      "point": "noms",
       "question": "The news …… worse than expected.",
       "options": [
         "was",
@@ -438,6 +467,7 @@
     {
       "id": "ang-exam-l30",
       "difficulty": "Application directe",
+      "point": "adjectifs",
       "question": "This battery is …… than the old one.",
       "options": [
         "more reliable",
@@ -453,6 +483,7 @@
     {
       "id": "ang-exam-l31",
       "difficulty": "Application directe",
+      "point": "adjectifs",
       "question": "It is the …… dam in the country.",
       "options": [
         "highest",
@@ -468,6 +499,7 @@
     {
       "id": "ang-exam-l32",
       "difficulty": "Intermédiaire",
+      "point": "adjectifs",
       "question": "The new engine is twice …… the old one.",
       "options": [
         "as powerful as",
@@ -483,6 +515,7 @@
     {
       "id": "ang-exam-l33",
       "difficulty": "Intermédiaire",
+      "point": "adjectifs",
       "question": "Prices are getting …….",
       "options": [
         "higher and higher",
@@ -498,6 +531,7 @@
     {
       "id": "ang-exam-l34",
       "difficulty": "Application directe",
+      "point": "liaison",
       "question": "…… it was raining, they finished the test.",
       "options": [
         "Although",
@@ -513,6 +547,7 @@
     {
       "id": "ang-exam-l35",
       "difficulty": "Application directe",
+      "point": "liaison",
       "question": "The flight was cancelled …… the storm.",
       "options": [
         "because of",
@@ -528,6 +563,7 @@
     {
       "id": "ang-exam-l36",
       "difficulty": "Intermédiaire",
+      "point": "liaison",
       "question": "Take a spare battery …… the first one fails.",
       "options": [
         "in case",
@@ -543,6 +579,7 @@
     {
       "id": "ang-exam-l37",
       "difficulty": "Intermédiaire",
+      "point": "liaison",
       "question": "We will be late …… we leave now.",
       "options": [
         "unless",
@@ -558,6 +595,7 @@
     {
       "id": "ang-exam-l38",
       "difficulty": "Intermédiaire",
+      "point": "liaison",
       "question": "He explained it slowly …… everyone could understand.",
       "options": [
         "so that",
@@ -573,6 +611,7 @@
     {
       "id": "ang-exam-l39",
       "difficulty": "Intermédiaire",
+      "point": "liaison",
       "question": "Some countries use nuclear power, …… others have abandoned it.",
       "options": [
         "whereas",
@@ -588,6 +627,7 @@
     {
       "id": "ang-exam-l40",
       "difficulty": "Application directe",
+      "point": "liaison",
       "question": "The factory, …… was built in 1960, will close.",
       "options": [
         "which",
@@ -603,6 +643,7 @@
     {
       "id": "ang-exam-l41",
       "difficulty": "Intermédiaire",
+      "point": "liaison",
       "question": "…… surprised me was the price.",
       "options": [
         "What",
@@ -618,6 +659,7 @@
     {
       "id": "ang-exam-l42",
       "difficulty": "Type Concours",
+      "point": "questions",
       "question": "Not until 1969 …… on the Moon.",
       "options": [
         "did humans walk",
@@ -633,6 +675,7 @@
     {
       "id": "ang-exam-l43",
       "difficulty": "Type Concours",
+      "point": "questions",
       "question": "Under no circumstances …… this door.",
       "options": [
         "should you open",
@@ -648,6 +691,7 @@
     {
       "id": "ang-exam-l44",
       "difficulty": "Type Concours",
+      "point": "condition",
       "question": "…… I known about the leak, I would have warned you.",
       "options": [
         "Had",
@@ -663,6 +707,7 @@
     {
       "id": "ang-exam-l45",
       "difficulty": "Application directe",
+      "point": "prepositions",
       "question": "She is responsible …… quality.",
       "options": [
         "for",
@@ -678,6 +723,7 @@
     {
       "id": "ang-exam-l46",
       "difficulty": "Application directe",
+      "point": "prepositions",
       "question": "The cost depends …… the material.",
       "options": [
         "on",
@@ -693,6 +739,7 @@
     {
       "id": "ang-exam-l47",
       "difficulty": "Application directe",
+      "point": "prepositions",
       "question": "He is good …… solving problems.",
       "options": [
         "at",
@@ -708,6 +755,7 @@
     {
       "id": "ang-exam-l48",
       "difficulty": "Intermédiaire",
+      "point": "prepositions",
       "question": "The report focuses …… water use.",
       "options": [
         "on",
@@ -723,6 +771,7 @@
     {
       "id": "ang-exam-l49",
       "difficulty": "Intermédiaire",
+      "point": "prepositions",
       "question": "Output rose …… 15%, from 200 to 230 units.",
       "options": [
         "by",
@@ -738,6 +787,7 @@
     {
       "id": "ang-exam-l50",
       "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
       "question": "The company is about to …… a new product.",
       "options": [
         "launch",
@@ -753,6 +803,7 @@
     {
       "id": "ang-exam-l51",
       "difficulty": "Application directe",
+      "point": "vocabulaire",
       "question": "Which word is closest in meaning to *reliable*?",
       "options": [
         "dependable",
@@ -768,6 +819,7 @@
     {
       "id": "ang-exam-l52",
       "difficulty": "Application directe",
+      "point": "vocabulaire",
       "question": "Which word is the opposite of *to increase*?",
       "options": [
         "to decrease",
@@ -783,6 +835,7 @@
     {
       "id": "ang-exam-l53",
       "difficulty": "Intermédiaire",
+      "point": "particules",
       "question": "*He turned down the offer.* What did he do?",
       "options": [
         "He refused it",
@@ -798,6 +851,7 @@
     {
       "id": "ang-exam-l54",
       "difficulty": "Intermédiaire",
+      "point": "particules",
       "question": "*The project was put off.* This means that it was:",
       "options": [
         "postponed",
@@ -813,6 +867,7 @@
     {
       "id": "ang-exam-l55",
       "difficulty": "Intermédiaire",
+      "point": "particules",
       "question": "We have run …… of spare parts.",
       "options": [
         "out",
@@ -828,6 +883,7 @@
     {
       "id": "ang-exam-l56",
       "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
       "question": "Engineers must …… into account the weight of the cables.",
       "options": [
         "take",
@@ -843,6 +899,7 @@
     {
       "id": "ang-exam-l57",
       "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
       "question": "*Cutting-edge technology* is:",
       "options": [
         "very advanced",
@@ -858,6 +915,7 @@
     {
       "id": "ang-exam-l58",
       "difficulty": "Type Concours",
+      "point": "vocabulaire",
       "question": "*The figures do not add up.* The speaker thinks that the figures are:",
       "options": [
         "inconsistent",
@@ -873,6 +931,7 @@
     {
       "id": "ang-exam-l59",
       "difficulty": "Type Concours",
+      "point": "vocabulaire",
       "question": "*The benefits outweigh the risks.* This means that:",
       "options": [
         "the benefits are greater than the risks",
@@ -888,6 +947,7 @@
     {
       "id": "ang-exam-l60",
       "difficulty": "Type Concours",
+      "point": "vocabulaire",
       "question": "*He took the results with a pinch of salt.* He:",
       "options": [
         "did not fully believe them",
@@ -903,6 +963,7 @@
     {
       "id": "ang-exam-l61",
       "difficulty": "Application directe",
+      "point": "quantite",
       "question": "…… people are not aware of the problem.",
       "options": [
         "Most",
@@ -918,6 +979,7 @@
     {
       "id": "ang-exam-l62",
       "difficulty": "Application directe",
+      "point": "questions",
       "question": "She asked me where …….",
       "options": [
         "the meeting was",
@@ -933,6 +995,7 @@
     {
       "id": "ang-exam-l63",
       "difficulty": "Intermédiaire",
+      "point": "temps",
       "question": "He told us that he …… the results the day before.",
       "options": [
         "had checked",
@@ -948,6 +1011,7 @@
     {
       "id": "ang-exam-l64",
       "difficulty": "Intermédiaire",
+      "point": "liaison",
       "question": "Neither the pump …… the valve is working.",
       "options": [
         "nor",
@@ -958,6 +1022,4438 @@
       "correct": 0,
       "steps": [
         "« Neither… nor… » : ni… ni…"
+      ]
+    },
+    {
+      "id": "ang-exam-l65",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "It's the second time this month that the printer …….",
+      "options": [
+        "has broken down",
+        "breaks down",
+        "is breaking down",
+        "had broken down"
+      ],
+      "correct": 0,
+      "steps": [
+        "« It's the first (second…) time » + present perfect. Avec « It was », ce serait le past perfect."
+      ],
+      "official": [
+        "2023-33"
+      ]
+    },
+    {
+      "id": "ang-exam-l66",
+      "difficulty": "Type Concours",
+      "point": "temps",
+      "question": "It was the first time the crew …… the emergency brake.",
+      "options": [
+        "had used",
+        "has used",
+        "have been using",
+        "uses"
+      ],
+      "correct": 0,
+      "steps": [
+        "« It was the first time » + past perfect. Avec « It's », ce serait le present perfect."
+      ],
+      "official": [
+        "2024-33"
+      ]
+    },
+    {
+      "id": "ang-exam-l67",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "Don't touch the settings until the supervisor …….",
+      "options": [
+        "arrives",
+        "will arrive",
+        "arrived",
+        "would arrive"
+      ],
+      "correct": 0,
+      "steps": [
+        "Après « until », « when » et « as soon as », pas de futur : présent simple, ou present perfect si l'action doit être achevée."
+      ],
+      "official": [
+        "2023-42",
+        "2023-90",
+        "2024-42"
+      ]
+    },
+    {
+      "id": "ang-exam-l68",
+      "difficulty": "Application directe",
+      "point": "temps",
+      "question": "When she …… eighteen next spring, she will be able to sign the contract herself.",
+      "options": [
+        "turns",
+        "will turn",
+        "turned",
+        "would turn"
+      ],
+      "correct": 0,
+      "steps": [
+        "Après « when » qui parle du futur, on met le présent simple, pas « will »."
+      ],
+      "official": [
+        "2023-91",
+        "2024-51",
+        "2025-6",
+        "2026-31"
+      ]
+    },
+    {
+      "id": "ang-exam-l69",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "This time next week, we …… over the Alps on our way to Turin.",
+      "options": [
+        "will be flying",
+        "would fly",
+        "have been flying",
+        "were flying"
+      ],
+      "correct": 0,
+      "steps": [
+        "« This time next week » : une action en cours dans le futur, « will be » + -ing."
+      ],
+      "official": [
+        "2022-1"
+      ]
+    },
+    {
+      "id": "ang-exam-l70",
+      "difficulty": "Type Concours",
+      "point": "temps",
+      "question": "By the time the train finally arrived, we …… on the platform for over an hour.",
+      "options": [
+        "had been waiting",
+        "have been waiting",
+        "are waiting",
+        "would wait"
+      ],
+      "correct": 0,
+      "steps": [
+        "Une durée jusqu'à un moment passé : past perfect, ici en -ing car l'attente a duré."
+      ],
+      "official": [
+        "2025-7"
+      ]
+    },
+    {
+      "id": "ang-exam-l71",
+      "difficulty": "Application directe",
+      "point": "temps",
+      "question": "Things …… a lot since the new owner took over.",
+      "options": [
+        "have changed",
+        "changed",
+        "were changing",
+        "would change"
+      ],
+      "correct": 0,
+      "steps": [
+        "« since » + point de départ : present perfect dans la phrase principale."
+      ],
+      "official": [
+        "2025-75"
+      ]
+    },
+    {
+      "id": "ang-exam-l72",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "I …… very well lately: the neighbours are having work done.",
+      "options": [
+        "haven't been sleeping",
+        "wouldn't sleep",
+        "wasn't sleeping",
+        "hadn't slept"
+      ],
+      "correct": 0,
+      "steps": [
+        "« lately » (ces derniers temps) appelle le present perfect, ici en -ing car cela dure."
+      ],
+      "official": [
+        "2026-43"
+      ]
+    },
+    {
+      "id": "ang-exam-l73",
+      "difficulty": "Type Concours",
+      "point": "temps",
+      "question": "The children …… very quiet today. What are they up to?",
+      "options": [
+        "are being",
+        "are been",
+        "do be",
+        "have being"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be being » + adjectif : un comportement inhabituel, en ce moment. « What are they up to? » : qu'est-ce qu'ils mijotent ?"
+      ],
+      "official": [
+        "2026-42"
+      ]
+    },
+    {
+      "id": "ang-exam-l74",
+      "difficulty": "Application directe",
+      "point": "temps",
+      "question": "We …… the application last Friday, so we should get an answer soon.",
+      "options": [
+        "sent",
+        "have sent",
+        "had sent",
+        "send"
+      ],
+      "correct": 0,
+      "steps": [
+        "« last Friday » : moment passé et terminé, donc prétérit."
+      ],
+      "official": [
+        "2025-50",
+        "2026-118"
+      ]
+    },
+    {
+      "id": "ang-exam-l75",
+      "difficulty": "Application directe",
+      "point": "temps",
+      "question": "As I …… the lab, the fire alarm went off.",
+      "options": [
+        "was leaving",
+        "have left",
+        "am leaving",
+        "had been left"
+      ],
+      "correct": 0,
+      "steps": [
+        "Une action en cours (was + -ing) au moment où une autre se produit."
+      ],
+      "official": [
+        "2023-86",
+        "2024-86",
+        "2026-55"
+      ]
+    },
+    {
+      "id": "ang-exam-l76",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "“Are you free on Thursday?” “Sorry, I …… Mia to the airport.”",
+      "options": [
+        "am driving",
+        "drive",
+        "drove",
+        "have driven"
+      ],
+      "correct": 0,
+      "steps": [
+        "Un projet déjà prévu : présent en be + -ing."
+      ],
+      "official": [
+        "2022-3",
+        "2024-90",
+        "2025-74",
+        "2026-61"
+      ]
+    },
+    {
+      "id": "ang-exam-l77",
+      "difficulty": "Type Concours",
+      "point": "temps",
+      "question": "You …… try, I'll give you that, but the result is not good enough.",
+      "options": [
+        "did",
+        "were",
+        "had",
+        "made"
+      ],
+      "correct": 0,
+      "steps": [
+        "« did » + base verbale : on insiste. « Tu as vraiment essayé, je te l'accorde. »"
+      ],
+      "official": [
+        "2022-5"
+      ]
+    },
+    {
+      "id": "ang-exam-l78",
+      "difficulty": "Type Concours",
+      "point": "temps",
+      "question": "The guide told us that the mill …… a century earlier.",
+      "options": [
+        "had burnt down",
+        "has burnt down",
+        "was burning down",
+        "would burn down"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a century earlier » recule encore dans le passé : past perfect."
+      ],
+      "official": [
+        "2022-16",
+        "2022-51"
+      ]
+    },
+    {
+      "id": "ang-exam-l79",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "He …… for the same firm ever since he left school.",
+      "options": [
+        "has been working",
+        "is working",
+        "worked",
+        "was working"
+      ],
+      "correct": 0,
+      "steps": [
+        "« ever since » : l'action a commencé dans le passé et dure encore, donc present perfect en be + -ing."
+      ],
+      "official": [
+        "2022-24",
+        "2022-7",
+        "2023-35",
+        "2024-35"
+      ]
+    },
+    {
+      "id": "ang-exam-l80",
+      "difficulty": "Application directe",
+      "point": "temps",
+      "question": "I haven't finished ……: give me five more minutes.",
+      "options": [
+        "yet",
+        "already",
+        "still",
+        "ever"
+      ],
+      "correct": 0,
+      "steps": [
+        "« not … yet » : pas encore. « still » se place avant la négation : « I still haven't finished »."
+      ],
+      "official": [
+        "2025-49"
+      ]
+    },
+    {
+      "id": "ang-exam-l81",
+      "difficulty": "Type Concours",
+      "point": "modaux",
+      "question": "When we were little, my grandfather …… tell us the same story every Christmas.",
+      "options": [
+        "would",
+        "used",
+        "was used to",
+        "had"
+      ],
+      "correct": 0,
+      "steps": [
+        "« would » + base verbale : une habitude passée. « used » et « had » demanderaient « to », « was used to » demanderait -ing."
+      ],
+      "official": [
+        "2025-8"
+      ]
+    },
+    {
+      "id": "ang-exam-l82",
+      "difficulty": "Intermédiaire",
+      "point": "modaux",
+      "question": "You …… hurry: the shop doesn't close until eight.",
+      "options": [
+        "needn't",
+        "mustn't",
+        "don't need",
+        "haven't"
+      ],
+      "correct": 0,
+      "steps": [
+        "« needn't » + base verbale : ce n'est pas la peine de. « don't need » demanderait « to », « mustn't » serait une interdiction."
+      ],
+      "official": [
+        "2025-17",
+        "2026-51"
+      ]
+    },
+    {
+      "id": "ang-exam-l83",
+      "difficulty": "Intermédiaire",
+      "point": "modaux",
+      "question": "That …… be Paul at the door: he's in Canada until Friday.",
+      "options": [
+        "can't",
+        "mustn't",
+        "needn't",
+        "won't to"
+      ],
+      "correct": 0,
+      "steps": [
+        "Une déduction négative : c'est impossible que ce soit lui. Le contraire est « must be ». « mustn't » exprime une interdiction."
+      ],
+      "official": [
+        "2025-22"
+      ]
+    },
+    {
+      "id": "ang-exam-l84",
+      "difficulty": "Intermédiaire",
+      "point": "modaux",
+      "question": "The parcel was posted on Monday, so it …… be here by now.",
+      "options": [
+        "should",
+        "ought",
+        "can",
+        "needs"
+      ],
+      "correct": 0,
+      "steps": [
+        "« should » : il devrait, quand on s'attend à quelque chose. « ought » et « needs » demanderaient « to »."
+      ],
+      "official": [
+        "2026-83"
+      ]
+    },
+    {
+      "id": "ang-exam-l85",
+      "difficulty": "Intermédiaire",
+      "point": "modaux",
+      "question": "There is water all over the floor. Somebody …… the tap on.",
+      "options": [
+        "must have left",
+        "must leave",
+        "should have left",
+        "can't have left"
+      ],
+      "correct": 0,
+      "steps": [
+        "Une déduction presque sûre sur le passé : « must have » + participe passé."
+      ],
+      "official": [
+        "2026-93"
+      ]
+    },
+    {
+      "id": "ang-exam-l86",
+      "difficulty": "Type Concours",
+      "point": "modaux",
+      "question": "Employers …… to ask applicants about their health.",
+      "options": [
+        "ought not",
+        "should not",
+        "must not",
+        "had better not"
+      ],
+      "correct": 0,
+      "steps": [
+        "« ought » est le seul de la liste qui est suivi de « to ». Les autres sont suivis de la base verbale."
+      ],
+      "official": [
+        "2025-96"
+      ]
+    },
+    {
+      "id": "ang-exam-l87",
+      "difficulty": "Application directe",
+      "point": "modaux",
+      "question": "It's a shame we …… come to your party last Saturday.",
+      "options": [
+        "couldn't",
+        "can't",
+        "mustn't",
+        "needn't"
+      ],
+      "correct": 0,
+      "steps": [
+        "« last Saturday » : c'est passé, donc « couldn't », nous n'avons pas pu."
+      ],
+      "official": [
+        "2023-77",
+        "2024-77"
+      ]
+    },
+    {
+      "id": "ang-exam-l88",
+      "difficulty": "Type Concours",
+      "point": "modaux",
+      "question": "Thanks to the airbag, the accident was less serious than it …….",
+      "options": [
+        "might have been",
+        "must have been",
+        "can be",
+        "needn't be"
+      ],
+      "correct": 0,
+      "steps": [
+        "« might have been » : aurait pu être. « must have been » serait une déduction."
+      ],
+      "official": [
+        "2022-100"
+      ]
+    },
+    {
+      "id": "ang-exam-l89",
+      "difficulty": "Intermédiaire",
+      "point": "condition",
+      "question": "I wish I …… how to weld: I would build the frame myself.",
+      "options": [
+        "knew",
+        "know",
+        "have known",
+        "would know"
+      ],
+      "correct": 0,
+      "steps": [
+        "« I wish » + prétérit : un regret sur le présent."
+      ],
+      "official": [
+        "2023-69",
+        "2024-22",
+        "2024-69"
+      ]
+    },
+    {
+      "id": "ang-exam-l90",
+      "difficulty": "Application directe",
+      "point": "condition",
+      "question": "It's about time somebody …… that dripping tap.",
+      "options": [
+        "fixed",
+        "fixes",
+        "will fix",
+        "has fixed"
+      ],
+      "correct": 0,
+      "steps": [
+        "« It's time », « It's about time », « It's high time » + sujet + prétérit."
+      ],
+      "official": [
+        "2022-8",
+        "2023-31",
+        "2024-31",
+        "2025-39",
+        "2026-29"
+      ]
+    },
+    {
+      "id": "ang-exam-l91",
+      "difficulty": "Intermédiaire",
+      "point": "condition",
+      "question": "How would you react if you …… to work abroad for a year?",
+      "options": [
+        "were asked",
+        "are asked",
+        "will be asked",
+        "would be asked"
+      ],
+      "correct": 0,
+      "steps": [
+        "If + prétérit, puis « would ». Ici au passif : si on te demandait."
+      ],
+      "official": [
+        "2022-11",
+        "2024-9",
+        "2026-53"
+      ]
+    },
+    {
+      "id": "ang-exam-l92",
+      "difficulty": "Application directe",
+      "point": "condition",
+      "question": "If the pressure …… above eight bars, the valve will open by itself.",
+      "options": [
+        "rises",
+        "will rise",
+        "would rise",
+        "rose"
+      ],
+      "correct": 0,
+      "steps": [
+        "If + présent, puis futur. Pas de « will » après un « if » de condition."
+      ],
+      "official": [
+        "2022-12",
+        "2026-15"
+      ]
+    },
+    {
+      "id": "ang-exam-l93",
+      "difficulty": "Intermédiaire",
+      "point": "condition",
+      "question": "If she …… me she was a vegetarian, I would have cooked something else.",
+      "options": [
+        "had told",
+        "told",
+        "has told",
+        "would have told"
+      ],
+      "correct": 0,
+      "steps": [
+        "If + past perfect, puis « would have » + participe passé : c'est trop tard."
+      ],
+      "official": [
+        "2022-76"
+      ]
+    },
+    {
+      "id": "ang-exam-l94",
+      "difficulty": "Intermédiaire",
+      "point": "condition",
+      "question": "If I …… more organised, I wouldn't always be looking for my keys.",
+      "options": [
+        "were",
+        "am",
+        "would be",
+        "will be"
+      ],
+      "correct": 0,
+      "steps": [
+        "Situation imaginaire : if + « were » (ou « was »), puis « would »."
+      ],
+      "official": [
+        "2023-71",
+        "2025-24",
+        "2026-85"
+      ]
+    },
+    {
+      "id": "ang-exam-l95",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "We can finish on time, …… nobody falls ill.",
+      "options": [
+        "provided",
+        "unless",
+        "as long",
+        "whether"
+      ],
+      "correct": 0,
+      "steps": [
+        "« provided (that) » : à condition que. « as long » demanderait un deuxième « as »."
+      ],
+      "official": [
+        "2022-88",
+        "2023-61",
+        "2024-61"
+      ]
+    },
+    {
+      "id": "ang-exam-l96",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "Run! The gates …… close.",
+      "options": [
+        "are about to",
+        "are near to",
+        "are going",
+        "are due"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be about to » + base verbale : être sur le point de. « are going » et « are due » demanderaient « to »."
+      ],
+      "official": [
+        "2025-23"
+      ]
+    },
+    {
+      "id": "ang-exam-l97",
+      "difficulty": "Application directe",
+      "point": "infinitif-ing",
+      "question": "I'll join you when I've finished …… the results.",
+      "options": [
+        "typing up",
+        "to type up",
+        "type up",
+        "typed up"
+      ],
+      "correct": 0,
+      "steps": [
+        "« finish » est suivi de la forme en -ing, comme « enjoy » et « quit »."
+      ],
+      "official": [
+        "2023-3",
+        "2023-87",
+        "2024-87",
+        "2026-1"
+      ]
+    },
+    {
+      "id": "ang-exam-l98",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "This documentary is really worth …….",
+      "options": [
+        "watching",
+        "to watch",
+        "to be watched",
+        "watched"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be worth » (valoir la peine) est suivi de la forme en -ing."
+      ],
+      "official": [
+        "2022-89",
+        "2026-2"
+      ]
+    },
+    {
+      "id": "ang-exam-l99",
+      "difficulty": "Application directe",
+      "point": "infinitif-ing",
+      "question": "It's getting late. We had better …… a taxi.",
+      "options": [
+        "take",
+        "to take",
+        "taking",
+        "took"
+      ],
+      "correct": 0,
+      "steps": [
+        "« had better » (ferait mieux de) + base verbale, sans « to »."
+      ],
+      "official": [
+        "2026-3",
+        "2026-47"
+      ]
+    },
+    {
+      "id": "ang-exam-l100",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "She would rather …… than take the underground at rush hour.",
+      "options": [
+        "walk",
+        "to walk",
+        "walking",
+        "walked"
+      ],
+      "correct": 0,
+      "steps": [
+        "« would rather » (préférerait) + base verbale, sans « to »."
+      ],
+      "official": [
+        "2023-8",
+        "2024-8",
+        "2026-74"
+      ]
+    },
+    {
+      "id": "ang-exam-l101",
+      "difficulty": "Application directe",
+      "point": "infinitif-ing",
+      "question": "Why not …… the two tests at the same time?",
+      "options": [
+        "run",
+        "running",
+        "to run",
+        "we run"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Why not » + base verbale : pourquoi ne pas… ?"
+      ],
+      "official": [
+        "2023-70",
+        "2024-70"
+      ]
+    },
+    {
+      "id": "ang-exam-l102",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "The landlord expects us …… the flat by the end of the month.",
+      "options": [
+        "to leave",
+        "leaving",
+        "leave",
+        "that we leave"
+      ],
+      "correct": 0,
+      "steps": [
+        "« expect » se construit comme « want » : verbe + personne + « to » + verbe."
+      ],
+      "official": [
+        "2023-44",
+        "2025-36"
+      ]
+    },
+    {
+      "id": "ang-exam-l103",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "I find …… hard to concentrate with the radio on.",
+      "options": [
+        "it",
+        "that",
+        "this",
+        "me"
+      ],
+      "correct": 0,
+      "steps": [
+        "« find it » + adjectif + « to » + verbe : « it » annonce la suite."
+      ],
+      "official": [
+        "2023-26",
+        "2024-26"
+      ]
+    },
+    {
+      "id": "ang-exam-l104",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "They agreed …… the accident to the press.",
+      "options": [
+        "not to mention",
+        "to not mentioning",
+        "not mentioning",
+        "don't mention"
+      ],
+      "correct": 0,
+      "steps": [
+        "Infinitif négatif : « not to » + verbe."
+      ],
+      "official": [
+        "2023-89"
+      ]
+    },
+    {
+      "id": "ang-exam-l105",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "The suspect denied …… inside the building that night.",
+      "options": [
+        "being",
+        "to be",
+        "be",
+        "to being"
+      ],
+      "correct": 0,
+      "steps": [
+        "« deny » (nier) est suivi de la forme en -ing."
+      ],
+      "official": [
+        "2023-80"
+      ]
+    },
+    {
+      "id": "ang-exam-l106",
+      "difficulty": "Application directe",
+      "point": "infinitif-ing",
+      "question": "How about …… the meeting until everyone is back?",
+      "options": [
+        "postponing",
+        "to postpone",
+        "postpone",
+        "we postponing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« How about » et « What about » + -ing : et si… ?"
+      ],
+      "official": [
+        "2022-84",
+        "2024-79",
+        "2025-45",
+        "2026-94"
+      ]
+    },
+    {
+      "id": "ang-exam-l107",
+      "difficulty": "Type Concours",
+      "point": "infinitif-ing",
+      "question": "This tank is used …… rainwater for the garden.",
+      "options": [
+        "to store",
+        "to storing",
+        "for store",
+        "store"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be used to » + base verbale : servir à. « be used to » + -ing veut dire « être habitué à »."
+      ],
+      "official": [
+        "2025-88"
+      ]
+    },
+    {
+      "id": "ang-exam-l108",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "…… enough sleep before an exam is a serious mistake.",
+      "options": [
+        "Not getting",
+        "Not get",
+        "Don't get",
+        "No getting"
+      ],
+      "correct": 0,
+      "steps": [
+        "La forme en -ing est sujet de « is ». La négation se place devant."
+      ],
+      "official": [
+        "2023-19",
+        "2024-19"
+      ]
+    },
+    {
+      "id": "ang-exam-l109",
+      "difficulty": "Application directe",
+      "point": "infinitif-ing",
+      "question": "Before …… the fuse, switch off the power.",
+      "options": [
+        "replacing",
+        "replace",
+        "to replace",
+        "replaced"
+      ],
+      "correct": 0,
+      "steps": [
+        "Après une préposition (« before », « after », « without »), le verbe prend -ing."
+      ],
+      "official": [
+        "2025-95",
+        "2026-34",
+        "2026-91"
+      ]
+    },
+    {
+      "id": "ang-exam-l110",
+      "difficulty": "Type Concours",
+      "point": "infinitif-ing",
+      "question": "Dear Ms Lee, we regret …… you that the position has already been filled.",
+      "options": [
+        "to inform",
+        "informing",
+        "inform",
+        "to informing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« regret to inform » : avoir le regret d'annoncer. « regret » + -ing : regretter ce qu'on a déjà fait."
+      ],
+      "official": [
+        "2025-44"
+      ]
+    },
+    {
+      "id": "ang-exam-l111",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "I can't help …… if I locked the door.",
+      "options": [
+        "wondering",
+        "to wonder",
+        "wonder",
+        "but wondering"
+      ],
+      "correct": 0,
+      "steps": [
+        "« can't help » + -ing : ne pas pouvoir s'empêcher de. « can't help but » demanderait la base verbale : « but wonder »."
+      ],
+      "official": [
+        "2022-61",
+        "2025-72"
+      ]
+    },
+    {
+      "id": "ang-exam-l112",
+      "difficulty": "Intermédiaire",
+      "point": "infinitif-ing",
+      "question": "He can't stand …… what to do.",
+      "options": [
+        "being told",
+        "be told",
+        "to being told",
+        "been told"
+      ],
+      "correct": 0,
+      "steps": [
+        "« can't stand » + -ing : ne pas supporter. Ici au passif : qu'on lui dise quoi faire."
+      ],
+      "official": [
+        "2024-16"
+      ]
+    },
+    {
+      "id": "ang-exam-l113",
+      "difficulty": "Type Concours",
+      "point": "infinitif-ing",
+      "question": "Many people consider this law …… a mistake.",
+      "options": [
+        "to be",
+        "to being",
+        "be",
+        "been"
+      ],
+      "correct": 0,
+      "steps": [
+        "« consider » + complément + « to be » : considérer que quelque chose est…"
+      ],
+      "official": [
+        "2026-14"
+      ]
+    },
+    {
+      "id": "ang-exam-l114",
+      "difficulty": "Intermédiaire",
+      "point": "passif",
+      "question": "My phone is at the shop: I'm having the screen …….",
+      "options": [
+        "replaced",
+        "replace",
+        "replacing",
+        "to replace"
+      ],
+      "correct": 0,
+      "steps": [
+        "« have something replaced » : faire remplacer. L'objet se place avant le participe passé."
+      ],
+      "official": [
+        "2023-81",
+        "2024-81"
+      ]
+    },
+    {
+      "id": "ang-exam-l115",
+      "difficulty": "Intermédiaire",
+      "point": "passif",
+      "question": "The snow …… to melt by the weekend.",
+      "options": [
+        "is expected",
+        "expects",
+        "is expecting",
+        "has expected"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be expected to » : on s'attend à ce que. C'est la même construction que « be said to »."
+      ],
+      "official": [
+        "2022-70",
+        "2025-41"
+      ]
+    },
+    {
+      "id": "ang-exam-l116",
+      "difficulty": "Intermédiaire",
+      "point": "passif",
+      "question": "When we got to the hotel, we …… that our room had been given to someone else.",
+      "options": [
+        "were told",
+        "told",
+        "have told",
+        "were telling"
+      ],
+      "correct": 0,
+      "steps": [
+        "On nous l'a dit : passif, au prétérit."
+      ],
+      "official": [
+        "2022-10",
+        "2026-38"
+      ]
+    },
+    {
+      "id": "ang-exam-l117",
+      "difficulty": "Intermédiaire",
+      "point": "passif",
+      "question": "These chemicals …… in the same cupboard: it is dangerous.",
+      "options": [
+        "must not be stored",
+        "must not store",
+        "must not be storing",
+        "must not to be stored"
+      ],
+      "correct": 0,
+      "steps": [
+        "Modal + « be » + participe passé : ils ne doivent pas être rangés."
+      ],
+      "official": [
+        "2022-20",
+        "2023-28"
+      ]
+    },
+    {
+      "id": "ang-exam-l118",
+      "difficulty": "Intermédiaire",
+      "point": "passif",
+      "question": "The samples …… by an independent lab since January.",
+      "options": [
+        "have been tested",
+        "are tested",
+        "were tested",
+        "have tested"
+      ],
+      "correct": 0,
+      "steps": [
+        "« since » demande le present perfect, ici au passif : « have been » + participe passé."
+      ],
+      "official": [
+        "2022-10",
+        "2023-25"
+      ]
+    },
+    {
+      "id": "ang-exam-l119",
+      "difficulty": "Type Concours",
+      "point": "passif",
+      "question": "We couldn't use the main entrance because it …….",
+      "options": [
+        "was being painted",
+        "was painting",
+        "had painted",
+        "was been painted"
+      ],
+      "correct": 0,
+      "steps": [
+        "Passif en be + -ing, au passé : on la peignait à ce moment-là."
+      ],
+      "official": [
+        "2022-44"
+      ]
+    },
+    {
+      "id": "ang-exam-l120",
+      "difficulty": "Type Concours",
+      "point": "passif",
+      "question": "The beach, …… as one of the cleanest in Europe, is closed to cars.",
+      "options": [
+        "known",
+        "knowing",
+        "which known",
+        "is known"
+      ],
+      "correct": 0,
+      "steps": [
+        "Le participe passé remplace une relative : « which is known as »."
+      ],
+      "official": [
+        "2026-86"
+      ]
+    },
+    {
+      "id": "ang-exam-l121",
+      "difficulty": "Type Concours",
+      "point": "passif",
+      "question": "The boss wants the job …… by Friday.",
+      "options": [
+        "done",
+        "do",
+        "to do",
+        "be done"
+      ],
+      "correct": 0,
+      "steps": [
+        "« want something done » : vouloir que quelque chose soit fait. Il faut le participe passé."
+      ],
+      "official": [
+        "2023-76",
+        "2024-76"
+      ]
+    },
+    {
+      "id": "ang-exam-l122",
+      "difficulty": "Intermédiaire",
+      "point": "questions",
+      "question": "“I've never been to Scotland.” “Neither …….”",
+      "options": [
+        "have I",
+        "I have",
+        "did I",
+        "am I"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Neither » + auxiliaire + sujet : moi non plus. L'auxiliaire est celui de la première phrase."
+      ],
+      "official": [
+        "2026-79"
+      ]
+    },
+    {
+      "id": "ang-exam-l123",
+      "difficulty": "Type Concours",
+      "point": "questions",
+      "question": "“My brother failed his driving test last week.” “So …….”",
+      "options": [
+        "did mine",
+        "mine did",
+        "has mine",
+        "was mine"
+      ],
+      "correct": 0,
+      "steps": [
+        "« So » + auxiliaire + sujet. Le verbe est au prétérit, donc « did ». « mine » : le mien."
+      ],
+      "official": [
+        "2022-72",
+        "2023-43",
+        "2024-43"
+      ]
+    },
+    {
+      "id": "ang-exam-l124",
+      "difficulty": "Application directe",
+      "point": "questions",
+      "question": "“Do you think it will rain tomorrow?” “I hope …….”",
+      "options": [
+        "not",
+        "no",
+        "don't",
+        "none"
+      ],
+      "correct": 0,
+      "steps": [
+        "« I hope not » : j'espère que non. Le contraire est « I hope so »."
+      ],
+      "official": [
+        "2023-46",
+        "2024-46"
+      ]
+    },
+    {
+      "id": "ang-exam-l125",
+      "difficulty": "Application directe",
+      "point": "questions",
+      "question": "You haven't seen my glasses, ……?",
+      "options": [
+        "have you",
+        "haven't you",
+        "did you",
+        "do you"
+      ],
+      "correct": 0,
+      "steps": [
+        "Phrase négative, tag positif, avec le même auxiliaire."
+      ],
+      "official": [
+        "2022-48",
+        "2022-82"
+      ]
+    },
+    {
+      "id": "ang-exam-l126",
+      "difficulty": "Type Concours",
+      "point": "questions",
+      "question": "She said she would call, …… she?",
+      "options": [
+        "didn't",
+        "wouldn't",
+        "hadn't",
+        "doesn't"
+      ],
+      "correct": 0,
+      "steps": [
+        "Le verbe principal est « said », au prétérit : le tag est « didn't she »."
+      ],
+      "official": [
+        "2025-15"
+      ]
+    },
+    {
+      "id": "ang-exam-l127",
+      "difficulty": "Application directe",
+      "point": "questions",
+      "question": "“How …… do you have the brakes checked?” “Once a year.”",
+      "options": [
+        "often",
+        "long",
+        "much",
+        "far"
+      ],
+      "correct": 0,
+      "steps": [
+        "« How often » : à quelle fréquence. « How long » : combien de temps."
+      ],
+      "official": [
+        "2025-85"
+      ]
+    },
+    {
+      "id": "ang-exam-l128",
+      "difficulty": "Application directe",
+      "point": "questions",
+      "question": "“How …… is the station from your flat?” “About two kilometres.”",
+      "options": [
+        "far",
+        "long",
+        "much",
+        "away"
+      ],
+      "correct": 0,
+      "steps": [
+        "« How far » : à quelle distance."
+      ],
+      "official": [
+        "2023-74",
+        "2024-74"
+      ]
+    },
+    {
+      "id": "ang-exam-l129",
+      "difficulty": "Type Concours",
+      "point": "questions",
+      "question": "“What ……?” “She's funny and very patient.”",
+      "options": [
+        "is your new boss like",
+        "does your new boss like",
+        "is your new boss",
+        "does your new boss look like"
+      ],
+      "correct": 0,
+      "steps": [
+        "« What is she like? » : comment est-elle, de caractère ? « look like » demande l'apparence, « does she like » demande ses goûts."
+      ],
+      "official": [
+        "2022-97"
+      ]
+    },
+    {
+      "id": "ang-exam-l130",
+      "difficulty": "Intermédiaire",
+      "point": "questions",
+      "question": "Do you know …… gloves these are? They were on my desk.",
+      "options": [
+        "whose",
+        "who's",
+        "whom",
+        "of who"
+      ],
+      "correct": 0,
+      "steps": [
+        "« whose » + nom : à qui sont. « who's » est la contraction de « who is »."
+      ],
+      "official": [
+        "2026-67"
+      ]
+    },
+    {
+      "id": "ang-exam-l131",
+      "difficulty": "Type Concours",
+      "point": "questions",
+      "question": "Never before …… such a demand for electricians.",
+      "options": [
+        "has there been",
+        "there has been",
+        "there was",
+        "has been there"
+      ],
+      "correct": 0,
+      "steps": [
+        "Un mot négatif en tête de phrase : l'auxiliaire passe avant le sujet, ici « there »."
+      ],
+      "official": [
+        "2024-100",
+        "2026-95"
+      ]
+    },
+    {
+      "id": "ang-exam-l132",
+      "difficulty": "Intermédiaire",
+      "point": "questions",
+      "question": "…… makes these tyres so expensive?",
+      "options": [
+        "What",
+        "Why",
+        "How",
+        "How much"
+      ],
+      "correct": 0,
+      "steps": [
+        "« What » est le sujet : qu'est-ce qui rend… ? « Why » demanderait un auxiliaire et un sujet."
+      ],
+      "official": [
+        "2023-54",
+        "2025-19",
+        "2026-46"
+      ]
+    },
+    {
+      "id": "ang-exam-l133",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "We had …… trouble finding the house: your map was very clear.",
+      "options": [
+        "little",
+        "few",
+        "a few",
+        "many"
+      ],
+      "correct": 0,
+      "steps": [
+        "« trouble » est indénombrable : « little », peu de. « few » va avec un pluriel."
+      ],
+      "official": [
+        "2026-27",
+        "2026-99"
+      ]
+    },
+    {
+      "id": "ang-exam-l134",
+      "difficulty": "Type Concours",
+      "point": "quantite",
+      "question": "There were so …… applicants that the job was advertised a second time.",
+      "options": [
+        "few",
+        "little",
+        "less",
+        "a few"
+      ],
+      "correct": 0,
+      "steps": [
+        "« applicants » est un pluriel : « so few », si peu de."
+      ],
+      "official": [
+        "2026-99"
+      ]
+    },
+    {
+      "id": "ang-exam-l135",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "You can park on …… side of the street: there are no restrictions.",
+      "options": [
+        "either",
+        "both",
+        "all",
+        "two"
+      ],
+      "correct": 0,
+      "steps": [
+        "« either » + singulier : l'un ou l'autre côté. « both » demanderait « sides »."
+      ],
+      "official": [
+        "2026-5"
+      ]
+    },
+    {
+      "id": "ang-exam-l136",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "The strike left two …… passengers stranded at the airport.",
+      "options": [
+        "thousand",
+        "thousands",
+        "thousands of",
+        "thousand of"
+      ],
+      "correct": 0,
+      "steps": [
+        "Après un nombre, « thousand » ne prend ni -s ni « of ». Sans nombre, on dit « thousands of passengers »."
+      ],
+      "official": [
+        "2023-16"
+      ]
+    },
+    {
+      "id": "ang-exam-l137",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "…… electric cars are quieter than petrol cars, according to most drivers.",
+      "options": [
+        "(no word)",
+        "The",
+        "An",
+        "Every"
+      ],
+      "correct": 0,
+      "steps": [
+        "Les voitures électriques en général, au pluriel : pas d'article."
+      ],
+      "official": [
+        "2025-53",
+        "2025-65",
+        "2026-58"
+      ]
+    },
+    {
+      "id": "ang-exam-l138",
+      "difficulty": "Application directe",
+      "point": "quantite",
+      "question": "Her father is …… electrician and her mother teaches …… physics.",
+      "options": [
+        "an / (no word)",
+        "(no word) / (no word)",
+        "an / the",
+        "the / the"
+      ],
+      "correct": 0,
+      "steps": [
+        "Devant un métier, « a » ou « an ». Devant une matière, pas d'article."
+      ],
+      "official": [
+        "2022-38",
+        "2026-32"
+      ]
+    },
+    {
+      "id": "ang-exam-l139",
+      "difficulty": "Type Concours",
+      "point": "quantite",
+      "question": "…… United States …… more oil than any other country.",
+      "options": [
+        "The / produces",
+        "The / produce",
+        "(no word) / produces",
+        "(no word) / produce"
+      ],
+      "correct": 0,
+      "steps": [
+        "« The United States » prend l'article, mais on le traite comme un singulier."
+      ],
+      "official": [
+        "2022-34"
+      ]
+    },
+    {
+      "id": "ang-exam-l140",
+      "difficulty": "Application directe",
+      "point": "quantite",
+      "question": "There are …… tickets left: the concert is sold out.",
+      "options": [
+        "no",
+        "not",
+        "none",
+        "any"
+      ],
+      "correct": 0,
+      "steps": [
+        "« no » + nom : aucun, avec un verbe à la forme affirmative. « any » demanderait « there aren't »."
+      ],
+      "official": [
+        "2022-25",
+        "2025-61",
+        "2026-20"
+      ]
+    },
+    {
+      "id": "ang-exam-l141",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "They have bought …… for the meeting room.",
+      "options": [
+        "some new furniture",
+        "a new furniture",
+        "some new furnitures",
+        "new furnitures"
+      ],
+      "correct": 0,
+      "steps": [
+        "« furniture » est indénombrable, comme « information » : ni « a », ni -s."
+      ],
+      "official": [
+        "2026-82"
+      ]
+    },
+    {
+      "id": "ang-exam-l142",
+      "difficulty": "Type Concours",
+      "point": "quantite",
+      "question": "…… that this glue loses its strength above 60 °C.",
+      "options": [
+        "Recent research shows",
+        "A recent research shows",
+        "Recent research show",
+        "Recent researches shows"
+      ],
+      "correct": 0,
+      "steps": [
+        "« research » est indénombrable : ni « a », ni -s, et un verbe au singulier."
+      ],
+      "official": [
+        "2024-116"
+      ]
+    },
+    {
+      "id": "ang-exam-l143",
+      "difficulty": "Application directe",
+      "point": "quantite",
+      "question": "She goes to the gym ……, even in the holidays.",
+      "options": [
+        "three times a week",
+        "three times the week",
+        "three time a week",
+        "three times by week"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a week » : par semaine. « times » prend un -s."
+      ],
+      "official": [
+        "2024-47"
+      ]
+    },
+    {
+      "id": "ang-exam-l144",
+      "difficulty": "Application directe",
+      "point": "quantite",
+      "question": "There is a bus …… twenty minutes.",
+      "options": [
+        "every",
+        "all",
+        "each",
+        "any"
+      ],
+      "correct": 0,
+      "steps": [
+        "« every » + durée : toutes les vingt minutes. « each » ne s'emploie pas devant un nombre."
+      ],
+      "official": [
+        "2023-39",
+        "2024-39"
+      ]
+    },
+    {
+      "id": "ang-exam-l145",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "…… passenger without a valid ticket will be fined.",
+      "options": [
+        "Any",
+        "All",
+        "Some of",
+        "Several"
+      ],
+      "correct": 0,
+      "steps": [
+        "« any » + singulier : n'importe quel passager, tout passager."
+      ],
+      "official": [
+        "2022-23"
+      ]
+    },
+    {
+      "id": "ang-exam-l146",
+      "difficulty": "Type Concours",
+      "point": "quantite",
+      "question": "…… of my parents can drive, so we always take the train.",
+      "options": [
+        "Neither",
+        "None",
+        "Either",
+        "No one"
+      ],
+      "correct": 0,
+      "steps": [
+        "Pour deux personnes : « neither of », aucun des deux. « none of » s'emploie à partir de trois."
+      ],
+      "official": [
+        "2025-94"
+      ]
+    },
+    {
+      "id": "ang-exam-l147",
+      "difficulty": "Intermédiaire",
+      "point": "quantite",
+      "question": "Electric buses make …… noise than diesel ones and need …… repairs.",
+      "options": [
+        "less / fewer",
+        "fewer / less",
+        "less / less",
+        "few / little"
+      ],
+      "correct": 0,
+      "steps": [
+        "« less » + indénombrable, « fewer » + pluriel."
+      ],
+      "official": [
+        "2023-56",
+        "2024-56"
+      ]
+    },
+    {
+      "id": "ang-exam-l148",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "Nobody helped them: they painted the whole house …….",
+      "options": [
+        "themselves",
+        "each other",
+        "theirselves",
+        "them"
+      ],
+      "correct": 0,
+      "steps": [
+        "Pronom réfléchi : eux-mêmes. « theirselves » est incorrect, « each other » veut dire « l'un l'autre »."
+      ],
+      "official": [
+        "2026-50"
+      ]
+    },
+    {
+      "id": "ang-exam-l149",
+      "difficulty": "Application directe",
+      "point": "noms",
+      "question": "The company is proud of …… safety record.",
+      "options": [
+        "its",
+        "it's",
+        "his",
+        "it"
+      ],
+      "correct": 0,
+      "steps": [
+        "« its » : son, sa, pour une chose. « it's » est la contraction de « it is »."
+      ],
+      "official": [
+        "2023-57",
+        "2024-57"
+      ]
+    },
+    {
+      "id": "ang-exam-l150",
+      "difficulty": "Application directe",
+      "point": "noms",
+      "question": "That isn't my coat. It must be …….",
+      "options": [
+        "hers",
+        "her",
+        "her's",
+        "she"
+      ],
+      "correct": 0,
+      "steps": [
+        "« hers » : le sien, à elle. « hers », « ours », « yours » et « theirs » n'ont pas d'apostrophe."
+      ],
+      "official": [
+        "2023-85",
+        "2024-85"
+      ]
+    },
+    {
+      "id": "ang-exam-l151",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "We spent the weekend at ……, near the coast.",
+      "options": [
+        "my uncle's",
+        "my uncle",
+        "the uncle's of mine",
+        "my uncle house"
+      ],
+      "correct": 0,
+      "steps": [
+        "« my uncle's » : chez mon oncle. Le mot « house » est sous-entendu."
+      ],
+      "official": [
+        "2023-66",
+        "2024-66"
+      ]
+    },
+    {
+      "id": "ang-exam-l152",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "…… drive on the left, like the Japanese.",
+      "options": [
+        "The British",
+        "British",
+        "The Britishs",
+        "Britishes"
+      ],
+      "correct": 0,
+      "steps": [
+        "Un peuple dont le nom finit en -sh ou -ese, et aussi « French » et « Dutch » : avec « the » et sans -s."
+      ],
+      "official": [
+        "2023-18",
+        "2023-59"
+      ]
+    },
+    {
+      "id": "ang-exam-l153",
+      "difficulty": "Type Concours",
+      "point": "noms",
+      "question": "My cousin married …… she had met in Gdansk.",
+      "options": [
+        "a Pole",
+        "a Polish",
+        "a Poland",
+        "one Polish"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a Pole » : un Polonais, une Polonaise. « Polish » est l'adjectif et la langue."
+      ],
+      "official": [
+        "2026-62"
+      ]
+    },
+    {
+      "id": "ang-exam-l154",
+      "difficulty": "Application directe",
+      "point": "noms",
+      "question": "My flatmate comes from …… and teaches …….",
+      "options": [
+        "Germany / German",
+        "Germany / german",
+        "Deutschland / German",
+        "German / Germany"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Germany » : l'Allemagne. « German » : la langue, toujours avec une majuscule."
+      ],
+      "official": [
+        "2025-16"
+      ]
+    },
+    {
+      "id": "ang-exam-l155",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "The police are investigating a …… of fires in the forest.",
+      "options": [
+        "series",
+        "serie",
+        "serial",
+        "serials"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a series of » : une série de. Le mot garde son -s au singulier."
+      ],
+      "official": [
+        "2026-81"
+      ]
+    },
+    {
+      "id": "ang-exam-l156",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "…… who wish to take part should sign up before Friday.",
+      "options": [
+        "Those",
+        "These",
+        "Them",
+        "That"
+      ],
+      "correct": 0,
+      "steps": [
+        "« those who » : ceux qui."
+      ],
+      "official": [
+        "2025-52"
+      ]
+    },
+    {
+      "id": "ang-exam-l157",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "Divers have discovered a new …… of coral.",
+      "options": [
+        "species",
+        "specie",
+        "kinds",
+        "special"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a species » : une espèce. Le mot garde son -s au singulier, comme « a series »."
+      ],
+      "official": [
+        "2022-125"
+      ]
+    },
+    {
+      "id": "ang-exam-l158",
+      "difficulty": "Intermédiaire",
+      "point": "noms",
+      "question": "After ten years of renting, they finally have …….",
+      "options": [
+        "a house of their own",
+        "a house of them",
+        "an own house",
+        "their proper house"
+      ],
+      "correct": 0,
+      "steps": [
+        "« of their own » : rien qu'à eux. « own » s'emploie avec un possessif : « their own house ». « proper » est un faux ami : convenable."
+      ],
+      "official": [
+        "2025-77"
+      ]
+    },
+    {
+      "id": "ang-exam-l159",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "The results of the first test were ……, so the team changed the design.",
+      "options": [
+        "disappointing",
+        "disappointed",
+        "disappoint",
+        "disappointedly"
+      ],
+      "correct": 0,
+      "steps": [
+        "-ing : ce qui provoque l'effet. -ed : ce que ressent la personne."
+      ],
+      "official": [
+        "2022-57",
+        "2026-37"
+      ]
+    },
+    {
+      "id": "ang-exam-l160",
+      "difficulty": "Application directe",
+      "point": "adjectifs",
+      "question": "She was …… to hear that her project had been selected.",
+      "options": [
+        "delighted",
+        "delighting",
+        "delightful",
+        "delight"
+      ],
+      "correct": 0,
+      "steps": [
+        "« delighted » : ravie. « delightful » : charmant, qui ravit les autres."
+      ],
+      "official": [
+        "2025-35"
+      ]
+    },
+    {
+      "id": "ang-exam-l161",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "The …… you insulate the loft, the …… you will spend on heating.",
+      "options": [
+        "better / less",
+        "best / least",
+        "better / fewer",
+        "well / less"
+      ],
+      "correct": 0,
+      "steps": [
+        "« The » + comparatif, « the » + comparatif : mieux tu isoles, moins tu dépenses."
+      ],
+      "official": [
+        "2023-14",
+        "2025-54",
+        "2026-48"
+      ]
+    },
+    {
+      "id": "ang-exam-l162",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "It was …… boring lecture that half the room fell asleep.",
+      "options": [
+        "such a",
+        "so a",
+        "so",
+        "a such"
+      ],
+      "correct": 0,
+      "steps": [
+        "« such a » + adjectif + nom. « so » s'emploie devant un adjectif seul."
+      ],
+      "official": [
+        "2023-55",
+        "2025-68"
+      ]
+    },
+    {
+      "id": "ang-exam-l163",
+      "difficulty": "Intermédiaire",
+      "point": "temps",
+      "question": "This is by far the best pizza I …….",
+      "options": [
+        "have ever eaten",
+        "have never eaten",
+        "never ate",
+        "am ever eating"
+      ],
+      "correct": 0,
+      "steps": [
+        "Superlatif + present perfect + « ever ». En anglais, pas de négation ici."
+      ],
+      "official": [
+        "2025-73"
+      ]
+    },
+    {
+      "id": "ang-exam-l164",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "Fibre is at least ten …… than the old copper line.",
+      "options": [
+        "times faster",
+        "times more fast",
+        "time faster",
+        "times as fast"
+      ],
+      "correct": 0,
+      "steps": [
+        "« ten times faster than ». Avec « as fast », il faudrait « as » ensuite, pas « than »."
+      ],
+      "official": [
+        "2025-91"
+      ]
+    },
+    {
+      "id": "ang-exam-l165",
+      "difficulty": "Application directe",
+      "point": "adjectifs",
+      "question": "The second test was …… harder than the first.",
+      "options": [
+        "much",
+        "very",
+        "more",
+        "so"
+      ],
+      "correct": 0,
+      "steps": [
+        "« much » et « far » renforcent un comparatif. « very » va avec un adjectif simple."
+      ],
+      "official": [
+        "2026-80"
+      ]
+    },
+    {
+      "id": "ang-exam-l166",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "Have you read her …… novel? It came out a week ago.",
+      "options": [
+        "latest",
+        "later",
+        "lately",
+        "late"
+      ],
+      "correct": 0,
+      "steps": [
+        "« latest » : le plus récent. Au concours, « last » (le dernier de tous) est le piège habituel."
+      ],
+      "official": [
+        "2022-73",
+        "2025-69",
+        "2026-52"
+      ]
+    },
+    {
+      "id": "ang-exam-l167",
+      "difficulty": "Application directe",
+      "point": "adjectifs",
+      "question": "Their method is not the same …… ours.",
+      "options": [
+        "as",
+        "than",
+        "that",
+        "like"
+      ],
+      "correct": 0,
+      "steps": [
+        "« the same as » : le même que."
+      ],
+      "official": [
+        "2023-11",
+        "2024-11"
+      ]
+    },
+    {
+      "id": "ang-exam-l168",
+      "difficulty": "Application directe",
+      "point": "adjectifs",
+      "question": "The rope isn't …… to reach the ground.",
+      "options": [
+        "long enough",
+        "enough long",
+        "too long",
+        "so long"
+      ],
+      "correct": 0,
+      "steps": [
+        "« enough » se place après l'adjectif."
+      ],
+      "official": [
+        "2025-56"
+      ]
+    },
+    {
+      "id": "ang-exam-l169",
+      "difficulty": "Type Concours",
+      "point": "adjectifs",
+      "question": "They live in a …… house near the canal.",
+      "options": [
+        "nice old brick",
+        "old nice brick",
+        "nice brick old",
+        "brick nice old"
+      ],
+      "correct": 0,
+      "steps": [
+        "Ordre des adjectifs : opinion, âge, matière."
+      ],
+      "official": [
+        "2022-43"
+      ]
+    },
+    {
+      "id": "ang-exam-l170",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "She has just signed a …… contract.",
+      "options": [
+        "three-year",
+        "three-years",
+        "three years",
+        "three year's"
+      ],
+      "correct": 0,
+      "steps": [
+        "Un nombre et un nom employés comme adjectif : trait d'union et pas de -s."
+      ],
+      "official": [
+        "2022-77"
+      ]
+    },
+    {
+      "id": "ang-exam-l171",
+      "difficulty": "Application directe",
+      "point": "adjectifs",
+      "question": "The new alloy is …… light, but it is not very strong.",
+      "options": [
+        "incredibly",
+        "incredible",
+        "incredulous",
+        "incredulously"
+      ],
+      "correct": 0,
+      "steps": [
+        "Devant un adjectif, il faut un adverbe. « incredulous » veut dire « incrédule »."
+      ],
+      "official": [
+        "2024-40"
+      ]
+    },
+    {
+      "id": "ang-exam-l172",
+      "difficulty": "Type Concours",
+      "point": "adjectifs",
+      "question": "It is …… that the strike will last: the talks are going well.",
+      "options": [
+        "unlikely",
+        "improbably",
+        "hardly",
+        "doubtless"
+      ],
+      "correct": 0,
+      "steps": [
+        "« it is unlikely that » : il est peu probable que. Les autres choix sont des adverbes."
+      ],
+      "official": [
+        "2026-88"
+      ]
+    },
+    {
+      "id": "ang-exam-l173",
+      "difficulty": "Type Concours",
+      "point": "adjectifs",
+      "question": "Of the two routes, the northern one is …….",
+      "options": [
+        "the shorter",
+        "the shortest",
+        "the more short",
+        "the most short"
+      ],
+      "correct": 0,
+      "steps": [
+        "Entre deux choses, la règle demande le comparatif, avec « the ». À l'oral, on entend aussi « the shortest »."
+      ],
+      "official": [
+        "2022-63"
+      ]
+    },
+    {
+      "id": "ang-exam-l174",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "For …… details, contact the reception desk.",
+      "options": [
+        "further",
+        "farther",
+        "furthest",
+        "far"
+      ],
+      "correct": 0,
+      "steps": [
+        "« further » : supplémentaire. « farther » ne sert que pour la distance."
+      ],
+      "official": [
+        "2025-84"
+      ]
+    },
+    {
+      "id": "ang-exam-l175",
+      "difficulty": "Application directe",
+      "point": "adjectifs",
+      "question": "Changing supplier was …… than I had expected.",
+      "options": [
+        "easier",
+        "more easy",
+        "more easier",
+        "easily"
+      ],
+      "correct": 0,
+      "steps": [
+        "Adjectif court : « easier ». On n'ajoute pas « more » à un comparatif."
+      ],
+      "official": [
+        "2023-22"
+      ]
+    },
+    {
+      "id": "ang-exam-l176",
+      "difficulty": "Intermédiaire",
+      "point": "adjectifs",
+      "question": "The two reports are ……: one of them must be wrong.",
+      "options": [
+        "inconsistent",
+        "unconsistent",
+        "disconsistent",
+        "misconsistent"
+      ],
+      "correct": 0,
+      "steps": [
+        "Le préfixe négatif s'apprend avec le mot : « inconsistent » (incohérent), « irresponsible », « unfortunate »."
+      ],
+      "official": [
+        "2024-17",
+        "2025-51"
+      ]
+    },
+    {
+      "id": "ang-exam-l177",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "…… all our efforts, the prototype was not ready on time.",
+      "options": [
+        "Despite",
+        "Although",
+        "In spite",
+        "Even though"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Despite » + nom. « In spite » demanderait « of ». « Although » et « even though » demandent un verbe."
+      ],
+      "official": [
+        "2024-98",
+        "2026-76"
+      ]
+    },
+    {
+      "id": "ang-exam-l178",
+      "difficulty": "Application directe",
+      "point": "liaison",
+      "question": "He kept working …… he was exhausted.",
+      "options": [
+        "even though",
+        "despite",
+        "in spite of",
+        "however"
+      ],
+      "correct": 0,
+      "steps": [
+        "« even though » + sujet + verbe : bien que. « despite » et « in spite of » sont suivis d'un nom ou de -ing."
+      ],
+      "official": [
+        "2025-38",
+        "2026-68"
+      ]
+    },
+    {
+      "id": "ang-exam-l179",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "It looks …… somebody has been using my tools.",
+      "options": [
+        "as if",
+        "like if",
+        "as",
+        "as that"
+      ],
+      "correct": 0,
+      "steps": [
+        "« it looks as if » (ou « as though ») : on dirait que."
+      ],
+      "official": [
+        "2026-16"
+      ]
+    },
+    {
+      "id": "ang-exam-l180",
+      "difficulty": "Type Concours",
+      "point": "liaison",
+      "question": "Speak quietly …… wake the baby.",
+      "options": [
+        "so as not to",
+        "for not to",
+        "so that not",
+        "in order not"
+      ],
+      "correct": 0,
+      "steps": [
+        "But négatif : « so as not to » ou « in order not to » + base verbale."
+      ],
+      "official": [
+        "2026-69"
+      ]
+    },
+    {
+      "id": "ang-exam-l181",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "…… diesel engines, this one makes almost no noise.",
+      "options": [
+        "Unlike",
+        "Contrary",
+        "Whereas",
+        "However"
+      ],
+      "correct": 0,
+      "steps": [
+        "« unlike » + nom : contrairement à. « contrary » demanderait « to », « whereas » demande un verbe."
+      ]
+    },
+    {
+      "id": "ang-exam-l182",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "She started …… an apprentice and now runs the whole plant.",
+      "options": [
+        "as",
+        "like",
+        "such",
+        "for"
+      ],
+      "correct": 0,
+      "steps": [
+        "« as » + métier : en tant que. « like » : comme, pour comparer."
+      ],
+      "official": [
+        "2022-33",
+        "2025-100"
+      ]
+    },
+    {
+      "id": "ang-exam-l183",
+      "difficulty": "Application directe",
+      "point": "liaison",
+      "question": "The shop sells spare parts …… belts, filters and fuses.",
+      "options": [
+        "such as",
+        "such",
+        "so as",
+        "as such"
+      ],
+      "correct": 0,
+      "steps": [
+        "« such as » : comme, par exemple."
+      ],
+      "official": [
+        "2022-54"
+      ]
+    },
+    {
+      "id": "ang-exam-l184",
+      "difficulty": "Application directe",
+      "point": "liaison",
+      "question": "The battery was flat; ……, we had to push the car.",
+      "options": [
+        "therefore",
+        "however",
+        "whereas",
+        "although"
+      ],
+      "correct": 0,
+      "steps": [
+        "« therefore » : donc. « however » : cependant."
+      ],
+      "official": [
+        "2022-83"
+      ]
+    },
+    {
+      "id": "ang-exam-l185",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "The flat is small. ……, it gets plenty of light.",
+      "options": [
+        "However",
+        "Although",
+        "Despite",
+        "Whereas"
+      ],
+      "correct": 0,
+      "steps": [
+        "« However » peut commencer une phrase, suivi d'une virgule. « Although » et « whereas » relient deux parties d'une même phrase."
+      ],
+      "official": [
+        "2022-90"
+      ]
+    },
+    {
+      "id": "ang-exam-l186",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "Tom was carrying the boxes upstairs. ……, I was parking the van.",
+      "options": [
+        "Meanwhile",
+        "While",
+        "During",
+        "Whereas"
+      ],
+      "correct": 0,
+      "steps": [
+        "« Meanwhile » : pendant ce temps. « While » relie deux parties d'une même phrase, « during » est suivi d'un nom."
+      ],
+      "official": [
+        "2023-96",
+        "2024-96"
+      ]
+    },
+    {
+      "id": "ang-exam-l187",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "…… to a power cut, the lift is out of service.",
+      "options": [
+        "Owing",
+        "Because",
+        "Since",
+        "As"
+      ],
+      "correct": 0,
+      "steps": [
+        "« owing to » et « due to » : en raison de. « because » demanderait « of »."
+      ],
+      "official": [
+        "2023-78",
+        "2025-5"
+      ]
+    },
+    {
+      "id": "ang-exam-l188",
+      "difficulty": "Application directe",
+      "point": "liaison",
+      "question": "…… the new software, we save two hours a day.",
+      "options": [
+        "Thanks to",
+        "Thanks",
+        "Grace to",
+        "Thanks for"
+      ],
+      "correct": 0,
+      "steps": [
+        "« thanks to » : grâce à. « thanks for » : merci de, merci pour."
+      ],
+      "official": [
+        "2025-70"
+      ]
+    },
+    {
+      "id": "ang-exam-l189",
+      "difficulty": "Type Concours",
+      "point": "liaison",
+      "question": "The bolts …… we ordered last week haven't arrived.",
+      "options": [
+        "(no word)",
+        "whose",
+        "what",
+        "who"
+      ],
+      "correct": 0,
+      "steps": [
+        "Le relatif est complément : on peut le supprimer. « which » et « that » conviendraient aussi."
+      ],
+      "official": [
+        "2026-98"
+      ]
+    },
+    {
+      "id": "ang-exam-l190",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "He never answers his emails, …… is really annoying.",
+      "options": [
+        "which",
+        "what",
+        "that",
+        "it"
+      ],
+      "correct": 0,
+      "steps": [
+        "Relative après une virgule : « which », pas « that ». Ici, « which » reprend toute la phrase : ce qui."
+      ],
+      "official": [
+        "2023-111",
+        "2025-107"
+      ]
+    },
+    {
+      "id": "ang-exam-l191",
+      "difficulty": "Type Concours",
+      "point": "liaison",
+      "question": "This is the pump …… the whole system depends.",
+      "options": [
+        "on which",
+        "which",
+        "on that",
+        "of which"
+      ],
+      "correct": 0,
+      "steps": [
+        "« depend on » : la préposition passe devant le relatif, « on which ». Le relatif « that » ne s'emploie pas après une préposition."
+      ],
+      "official": [
+        "2022-60"
+      ]
+    },
+    {
+      "id": "ang-exam-l192",
+      "difficulty": "Type Concours",
+      "point": "liaison",
+      "question": "Nobody …… the night guard has a key to this room.",
+      "options": [
+        "besides",
+        "beside",
+        "apart",
+        "except of"
+      ],
+      "correct": 0,
+      "steps": [
+        "« besides » : à part, en plus de. « beside » : à côté de. « apart » demanderait « from »."
+      ],
+      "official": [
+        "2026-70"
+      ]
+    },
+    {
+      "id": "ang-exam-l193",
+      "difficulty": "Application directe",
+      "point": "liaison",
+      "question": "You can have …… the blue one or the grey one, but not both.",
+      "options": [
+        "either",
+        "neither",
+        "both",
+        "whether"
+      ],
+      "correct": 0,
+      "steps": [
+        "« either … or » : soit… soit… « neither … nor » : ni… ni…"
+      ],
+      "official": [
+        "2023-83",
+        "2024-83",
+        "2025-34"
+      ]
+    },
+    {
+      "id": "ang-exam-l194",
+      "difficulty": "Type Concours",
+      "point": "liaison",
+      "question": "…… happens, don't open this valve.",
+      "options": [
+        "Whatever",
+        "However",
+        "What",
+        "That"
+      ],
+      "correct": 0,
+      "steps": [
+        "« whatever happens » : quoi qu'il arrive."
+      ],
+      "official": [
+        "2022-96",
+        "2022-99"
+      ]
+    },
+    {
+      "id": "ang-exam-l195",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "…… far as I know, the road is still closed.",
+      "options": [
+        "As",
+        "How",
+        "Thus",
+        "That"
+      ],
+      "correct": 0,
+      "steps": [
+        "« as far as I know » : autant que je sache."
+      ],
+      "official": [
+        "2022-131"
+      ]
+    },
+    {
+      "id": "ang-exam-l196",
+      "difficulty": "Intermédiaire",
+      "point": "liaison",
+      "question": "…… that the team is so young, the results are remarkable.",
+      "options": [
+        "Given",
+        "Giving",
+        "Despite",
+        "Because"
+      ],
+      "correct": 0,
+      "steps": [
+        "« given that » : étant donné que."
+      ],
+      "official": [
+        "2026-4"
+      ]
+    },
+    {
+      "id": "ang-exam-l197",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "The unions are very critical …… the new timetable.",
+      "options": [
+        "of",
+        "with",
+        "against",
+        "for"
+      ],
+      "correct": 0,
+      "steps": [
+        "« critical of » : critique envers."
+      ],
+      "official": [
+        "2023-6",
+        "2024-6"
+      ]
+    },
+    {
+      "id": "ang-exam-l198",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "My parents never approved …… my motorbike.",
+      "options": [
+        "of",
+        "for",
+        "with",
+        "on"
+      ],
+      "correct": 0,
+      "steps": [
+        "« approve of » et « disapprove of » : approuver, désapprouver."
+      ],
+      "official": [
+        "2026-7"
+      ]
+    },
+    {
+      "id": "ang-exam-l199",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "She is passionate …… old radios.",
+      "options": [
+        "about",
+        "of",
+        "in",
+        "with"
+      ],
+      "correct": 0,
+      "steps": [
+        "« passionate about » : passionné par."
+      ],
+      "official": [
+        "2024-53",
+        "2026-57"
+      ]
+    },
+    {
+      "id": "ang-exam-l200",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "I'm not familiar …… this part of town.",
+      "options": [
+        "with",
+        "to",
+        "of",
+        "on"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be familiar with » : bien connaître."
+      ],
+      "official": [
+        "2025-76"
+      ]
+    },
+    {
+      "id": "ang-exam-l201",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "We will answer your message …… two working days.",
+      "options": [
+        "within",
+        "until",
+        "since",
+        "by"
+      ],
+      "correct": 0,
+      "steps": [
+        "« within » + durée : en moins de. « by » demande une date ou un jour : « by Friday »."
+      ],
+      "official": [
+        "2025-46",
+        "2026-64"
+      ]
+    },
+    {
+      "id": "ang-exam-l202",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "Your application must reach us …… 30 June at the latest.",
+      "options": [
+        "by",
+        "until",
+        "within",
+        "during"
+      ],
+      "correct": 0,
+      "steps": [
+        "« by » + date : au plus tard le. « until » : jusqu'à."
+      ],
+      "official": [
+        "2022-39"
+      ]
+    },
+    {
+      "id": "ang-exam-l203",
+      "difficulty": "Type Concours",
+      "point": "prepositions",
+      "question": "The bakery …… our office opens at six.",
+      "options": [
+        "opposite",
+        "in front",
+        "across",
+        "opposite of"
+      ],
+      "correct": 0,
+      "steps": [
+        "« opposite » : en face de, sans préposition. « across » demanderait « from », « in front » demanderait « of »."
+      ],
+      "official": [
+        "2026-73"
+      ]
+    },
+    {
+      "id": "ang-exam-l204",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "There has been a sharp rise …… the price of copper.",
+      "options": [
+        "in",
+        "of",
+        "on",
+        "at"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a rise in » + ce qui monte. « of » introduit la valeur : « a rise of 10% »."
+      ],
+      "official": [
+        "2022-45"
+      ]
+    },
+    {
+      "id": "ang-exam-l205",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "He borrowed the van …… his cousin.",
+      "options": [
+        "from",
+        "to",
+        "at",
+        "by"
+      ],
+      "correct": 0,
+      "steps": [
+        "« borrow from » : emprunter à. « lend to » : prêter à."
+      ],
+      "official": [
+        "2022-53"
+      ]
+    },
+    {
+      "id": "ang-exam-l206",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "She has applied …… a grant to study in Ireland.",
+      "options": [
+        "for",
+        "to",
+        "at",
+        "on"
+      ],
+      "correct": 0,
+      "steps": [
+        "« apply for » + ce qu'on demande : un emploi, une bourse."
+      ],
+      "official": [
+        "2022-58"
+      ]
+    },
+    {
+      "id": "ang-exam-l207",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "I prefer taking the stairs …… waiting for the lift.",
+      "options": [
+        "to",
+        "than",
+        "that",
+        "from"
+      ],
+      "correct": 0,
+      "steps": [
+        "« prefer … to … ». Ici « to » est une préposition, donc le verbe prend -ing."
+      ],
+      "official": [
+        "2023-68",
+        "2024-68"
+      ]
+    },
+    {
+      "id": "ang-exam-l208",
+      "difficulty": "Type Concours",
+      "point": "prepositions",
+      "question": "The workshop is closed …… weekends and …… Christmas Day.",
+      "options": [
+        "at / on",
+        "in / at",
+        "at / at",
+        "in / on"
+      ],
+      "correct": 0,
+      "steps": [
+        "« at weekends » en général, mais « on » devant un jour précis."
+      ],
+      "official": [
+        "2022-71",
+        "2024-13",
+        "2025-92"
+      ]
+    },
+    {
+      "id": "ang-exam-l209",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "You will find the manual …… our website.",
+      "options": [
+        "on",
+        "in",
+        "over",
+        "into"
+      ],
+      "correct": 0,
+      "steps": [
+        "« on a website », comme « on the Internet »."
+      ],
+      "official": [
+        "2023-24",
+        "2024-24"
+      ]
+    },
+    {
+      "id": "ang-exam-l210",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "The money was divided …… the two winners.",
+      "options": [
+        "between",
+        "into",
+        "in",
+        "onto"
+      ],
+      "correct": 0,
+      "steps": [
+        "« divide between » : partager entre. « divide into » : diviser en."
+      ],
+      "official": [
+        "2026-21"
+      ]
+    },
+    {
+      "id": "ang-exam-l211",
+      "difficulty": "Type Concours",
+      "point": "prepositions",
+      "question": "We agreed …… a date, but I don't agree …… you about the place.",
+      "options": [
+        "on / with",
+        "with / on",
+        "for / with",
+        "on / to"
+      ],
+      "correct": 0,
+      "steps": [
+        "« agree on something », mais « agree with someone »."
+      ],
+      "official": [
+        "2022-28",
+        "2022-36"
+      ]
+    },
+    {
+      "id": "ang-exam-l212",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "This design is based …… a drawing from 1912.",
+      "options": [
+        "on",
+        "in",
+        "over",
+        "at"
+      ],
+      "correct": 0,
+      "steps": [
+        "« based on » : fondé sur, inspiré de."
+      ],
+      "official": [
+        "2025-58"
+      ]
+    },
+    {
+      "id": "ang-exam-l213",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "The workshop is available …… all students on Wednesdays.",
+      "options": [
+        "to",
+        "at",
+        "by",
+        "of"
+      ],
+      "correct": 0,
+      "steps": [
+        "« available to » : à la disposition de."
+      ],
+      "official": [
+        "2025-86"
+      ]
+    },
+    {
+      "id": "ang-exam-l214",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "The train left exactly …… time, at 9.02.",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "by"
+      ],
+      "correct": 0,
+      "steps": [
+        "« on time » : à l'heure prévue. « in time » : à temps, assez tôt."
+      ],
+      "official": [
+        "2022-52",
+        "2025-48"
+      ]
+    },
+    {
+      "id": "ang-exam-l215",
+      "difficulty": "Type Concours",
+      "point": "prepositions",
+      "question": "Nobody could account …… the missing parts.",
+      "options": [
+        "for",
+        "of",
+        "on",
+        "about"
+      ],
+      "correct": 0,
+      "steps": [
+        "« account for » : expliquer, justifier."
+      ],
+      "official": [
+        "2025-43"
+      ]
+    },
+    {
+      "id": "ang-exam-l216",
+      "difficulty": "Application directe",
+      "point": "prepositions",
+      "question": "How much did you spend …… your new phone?",
+      "options": [
+        "on",
+        "for",
+        "in",
+        "at"
+      ],
+      "correct": 0,
+      "steps": [
+        "« spend money on something » : dépenser de l'argent pour quelque chose."
+      ],
+      "official": [
+        "2022-29"
+      ]
+    },
+    {
+      "id": "ang-exam-l217",
+      "difficulty": "Intermédiaire",
+      "point": "prepositions",
+      "question": "“What is she so good ……?” “Drawing animals.”",
+      "options": [
+        "at",
+        "in",
+        "of",
+        "by"
+      ],
+      "correct": 0,
+      "steps": [
+        "« good at » : douée pour. Dans une question, la préposition reste à la fin."
+      ],
+      "official": [
+        "2022-46",
+        "2023-53",
+        "2023-93"
+      ]
+    },
+    {
+      "id": "ang-exam-l218",
+      "difficulty": "Intermédiaire",
+      "point": "particules",
+      "question": "I came …… some old photos while I was tidying the attic.",
+      "options": [
+        "across",
+        "over",
+        "through",
+        "along"
+      ],
+      "correct": 0,
+      "steps": [
+        "« come across » : tomber sur, par hasard."
+      ],
+      "official": [
+        "2025-9"
+      ]
+    },
+    {
+      "id": "ang-exam-l219",
+      "difficulty": "Intermédiaire",
+      "point": "particules",
+      "question": "Nobody dared to …… the subject during the meal.",
+      "options": [
+        "bring up",
+        "grow up",
+        "turn up",
+        "get up"
+      ],
+      "correct": 0,
+      "steps": [
+        "« bring up a subject » : aborder un sujet."
+      ],
+      "official": [
+        "2025-4"
+      ]
+    },
+    {
+      "id": "ang-exam-l220",
+      "difficulty": "Type Concours",
+      "point": "particules",
+      "question": "Can you …… your claim with figures?",
+      "options": [
+        "back up",
+        "back off",
+        "back down",
+        "back out"
+      ],
+      "correct": 0,
+      "steps": [
+        "« back up » : appuyer, confirmer. « back down » : céder, « back out » : se retirer."
+      ],
+      "official": [
+        "2025-1"
+      ]
+    },
+    {
+      "id": "ang-exam-l221",
+      "difficulty": "Intermédiaire",
+      "point": "particules",
+      "question": "Only twelve people turned …… for the evening class.",
+      "options": [
+        "up",
+        "on",
+        "down",
+        "over"
+      ],
+      "correct": 0,
+      "steps": [
+        "« turn up » : venir, se montrer. « turn down » : refuser."
+      ],
+      "official": [
+        "2024-91"
+      ]
+    },
+    {
+      "id": "ang-exam-l222",
+      "difficulty": "Intermédiaire",
+      "point": "particules",
+      "question": "Don't answer now. Think it …… and call me on Friday.",
+      "options": [
+        "over",
+        "off",
+        "on",
+        "by"
+      ],
+      "correct": 0,
+      "steps": [
+        "« think over » : bien réfléchir à. Le pronom se place au milieu."
+      ],
+      "official": [
+        "2023-73",
+        "2024-73"
+      ]
+    },
+    {
+      "id": "ang-exam-l223",
+      "difficulty": "Application directe",
+      "point": "particules",
+      "question": "Guests must …… of their rooms before eleven.",
+      "options": [
+        "check out",
+        "check up",
+        "check in",
+        "check off"
+      ],
+      "correct": 0,
+      "steps": [
+        "« check out » : quitter l'hôtel. « check in » : arriver et s'enregistrer."
+      ],
+      "official": [
+        "2025-13"
+      ]
+    },
+    {
+      "id": "ang-exam-l224",
+      "difficulty": "Intermédiaire",
+      "point": "particules",
+      "question": "It took us a week to …… the mix-up with the invoices.",
+      "options": [
+        "sort out",
+        "set off",
+        "turn out",
+        "give out"
+      ],
+      "correct": 0,
+      "steps": [
+        "« sort out » : régler un problème. Ici, une erreur de factures."
+      ],
+      "official": [
+        "2026-45"
+      ]
+    },
+    {
+      "id": "ang-exam-l225",
+      "difficulty": "Type Concours",
+      "point": "particules",
+      "question": "A fire …… in the warehouse at around midnight.",
+      "options": [
+        "broke out",
+        "broke up",
+        "broke in",
+        "broke off"
+      ],
+      "correct": 0,
+      "steps": [
+        "« break out » : éclater. « break up » : se séparer. « break in » : entrer par effraction."
+      ],
+      "official": [
+        "2026-66"
+      ]
+    },
+    {
+      "id": "ang-exam-l226",
+      "difficulty": "Intermédiaire",
+      "point": "particules",
+      "question": "This idea was put …… by one of the apprentices.",
+      "options": [
+        "forward",
+        "off",
+        "away",
+        "on"
+      ],
+      "correct": 0,
+      "steps": [
+        "« put forward » : proposer. « put off » : remettre à plus tard."
+      ],
+      "official": [
+        "2026-12"
+      ]
+    },
+    {
+      "id": "ang-exam-l227",
+      "difficulty": "Application directe",
+      "point": "particules",
+      "question": "The two teams get …… very well.",
+      "options": [
+        "on",
+        "in",
+        "over",
+        "off"
+      ],
+      "correct": 0,
+      "steps": [
+        "« get on (with) » : bien s'entendre."
+      ],
+      "official": [
+        "2022-41"
+      ]
+    },
+    {
+      "id": "ang-exam-l228",
+      "difficulty": "Application directe",
+      "point": "particules",
+      "question": "I've lost my badge. Could you help me look …… it?",
+      "options": [
+        "for",
+        "at",
+        "after",
+        "into"
+      ],
+      "correct": 0,
+      "steps": [
+        "« look for » : chercher. « look after » : s'occuper de. « look into » : examiner."
+      ],
+      "official": [
+        "2023-34",
+        "2024-34",
+        "2025-90"
+      ]
+    },
+    {
+      "id": "ang-exam-l229",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*“The written test was a piece of cake.”* The speaker found it:",
+      "options": [
+        "very easy",
+        "rather short",
+        "quite pleasant",
+        "a little unfair"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a piece of cake » : un jeu d'enfant."
+      ],
+      "official": [
+        "2023-65",
+        "2026-54"
+      ]
+    },
+    {
+      "id": "ang-exam-l230",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*Life as a start-up founder is no bed of roses.* It is:",
+      "options": [
+        "difficult at times",
+        "badly paid",
+        "always exciting",
+        "often lonely"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a bed of roses » : une situation facile et agréable. Avec « no », c'est l'inverse : tout n'est pas rose."
+      ],
+      "official": [
+        "2024-65"
+      ]
+    },
+    {
+      "id": "ang-exam-l231",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*Put yourself in her shoes.* You are asked to:",
+      "options": [
+        "imagine her situation",
+        "do her job for a day",
+        "follow her example",
+        "offer her your help"
+      ],
+      "correct": 0,
+      "steps": [
+        "« put yourself in someone's shoes » : se mettre à la place de quelqu'un, par la pensée."
+      ],
+      "official": [
+        "2023-23",
+        "2024-23"
+      ]
+    },
+    {
+      "id": "ang-exam-l232",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*The launch went like clockwork.* It:",
+      "options": [
+        "went exactly as planned",
+        "lasted a very long time",
+        "was over in a few minutes",
+        "started later than planned"
+      ],
+      "correct": 0,
+      "steps": [
+        "« like clockwork » : parfaitement, comme une horloge."
+      ],
+      "official": [
+        "2026-36"
+      ]
+    },
+    {
+      "id": "ang-exam-l233",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*The party got out of hand.* It:",
+      "options": [
+        "could no longer be controlled",
+        "was cancelled at the last minute",
+        "finished earlier than planned",
+        "took place in another house"
+      ],
+      "correct": 0,
+      "steps": [
+        "« get out of hand » : devenir incontrôlable."
+      ],
+      "official": [
+        "2023-97",
+        "2024-97"
+      ]
+    },
+    {
+      "id": "ang-exam-l234",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*He finds it hard to make ends meet.* He:",
+      "options": [
+        "has barely enough money to live on",
+        "never finishes what he starts",
+        "has trouble making friends",
+        "cannot find time to rest"
+      ],
+      "correct": 0,
+      "steps": [
+        "« make ends meet » : joindre les deux bouts."
+      ],
+      "official": [
+        "2023-100"
+      ]
+    },
+    {
+      "id": "ang-exam-l235",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*The team worked around the clock.* They worked:",
+      "options": [
+        "day and night",
+        "at a slow pace",
+        "during office hours only",
+        "with a strict deadline"
+      ],
+      "correct": 0,
+      "steps": [
+        "« around the clock » : vingt-quatre heures sur vingt-quatre."
+      ],
+      "official": [
+        "2023-95",
+        "2024-95"
+      ]
+    },
+    {
+      "id": "ang-exam-l236",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*Keep me posted.* The speaker wants to:",
+      "options": [
+        "be told the latest news",
+        "receive a letter",
+        "keep the same job",
+        "stay where he is"
+      ],
+      "correct": 0,
+      "steps": [
+        "« keep someone posted » : tenir quelqu'un au courant."
+      ],
+      "official": [
+        "2025-40"
+      ]
+    },
+    {
+      "id": "ang-exam-l237",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*She has a lot on her mind.* She:",
+      "options": [
+        "is worried about several things",
+        "knows a great many things",
+        "often changes her opinion",
+        "has a very good memory"
+      ],
+      "correct": 0,
+      "steps": [
+        "« on my mind » : ce qui me préoccupe."
+      ],
+      "official": [
+        "2026-49"
+      ]
+    },
+    {
+      "id": "ang-exam-l238",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*The second candidate fits the bill.* This candidate:",
+      "options": [
+        "is the right person for the job",
+        "asks for too much money",
+        "looks very sure of himself",
+        "will have to pay a fee"
+      ],
+      "correct": 0,
+      "steps": [
+        "« fit the bill » : convenir, être ce qu'on cherche."
+      ],
+      "official": [
+        "2026-133"
+      ]
+    },
+    {
+      "id": "ang-exam-l239",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*When it comes to tax forms, I'm completely at sea.* The speaker:",
+      "options": [
+        "does not understand them at all",
+        "fills them in on holiday",
+        "finds them relaxing",
+        "sends them at the last minute"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be at sea » : être complètement perdu."
+      ],
+      "official": [
+        "2026-131"
+      ]
+    },
+    {
+      "id": "ang-exam-l240",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*Look on the bright side!* The speaker wants you to be more:",
+      "options": [
+        "optimistic",
+        "careful",
+        "honest",
+        "patient"
+      ],
+      "correct": 0,
+      "steps": [
+        "« look on the bright side » : voir le bon côté des choses."
+      ],
+      "official": [
+        "2024-112"
+      ]
+    },
+    {
+      "id": "ang-exam-l241",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*She became famous overnight.* It happened:",
+      "options": [
+        "very suddenly",
+        "while she was asleep",
+        "little by little",
+        "after her death"
+      ],
+      "correct": 0,
+      "steps": [
+        "« overnight » : du jour au lendemain."
+      ],
+      "official": [
+        "2025-125"
+      ]
+    },
+    {
+      "id": "ang-exam-l242",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Only …… qualified electricians may open this cabinet.",
+      "options": [
+        "fully",
+        "hardly",
+        "hugely",
+        "strongly"
+      ],
+      "correct": 0,
+      "steps": [
+        "« fully qualified » : pleinement diplômé. « hardly » veut dire « à peine »."
+      ],
+      "official": [
+        "2025-21",
+        "2026-19"
+      ]
+    },
+    {
+      "id": "ang-exam-l243",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "The tram stop is within walking …… of the campus.",
+      "options": [
+        "distance",
+        "reach",
+        "range",
+        "length"
+      ],
+      "correct": 0,
+      "steps": [
+        "« within walking distance of » : assez près pour y aller à pied."
+      ],
+      "official": [
+        "2022-65",
+        "2023-45",
+        "2024-45",
+        "2026-63"
+      ]
+    },
+    {
+      "id": "ang-exam-l244",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "The nurses are asking for a 5% pay …….",
+      "options": [
+        "rise",
+        "growth",
+        "augmentation",
+        "climb"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a pay rise » : une augmentation de salaire. « augmentation » est un faux ami."
+      ],
+      "official": [
+        "2026-17"
+      ]
+    },
+    {
+      "id": "ang-exam-l245",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "He got a €90 …… for parking on the pavement.",
+      "options": [
+        "fine",
+        "fee",
+        "reward",
+        "loan"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a fine » : une amende. « a fee » : un tarif, des frais."
+      ],
+      "official": [
+        "2026-56"
+      ]
+    },
+    {
+      "id": "ang-exam-l246",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "There are only two …… seats left at the back of the room.",
+      "options": [
+        "vacant",
+        "vacancy",
+        "vacation",
+        "evacuated"
+      ],
+      "correct": 0,
+      "steps": [
+        "« vacant » : libre. « a vacancy » est le nom : un poste à pourvoir, une chambre libre."
+      ],
+      "official": [
+        "2025-97"
+      ]
+    },
+    {
+      "id": "ang-exam-l247",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "About two hundred people …… the opening ceremony.",
+      "options": [
+        "attended",
+        "assisted",
+        "attended to",
+        "were present"
+      ],
+      "correct": 0,
+      "steps": [
+        "« attend » : assister à, sans préposition. « assist » : aider. « were present » demanderait « at »."
+      ],
+      "official": [
+        "2025-98"
+      ]
+    },
+    {
+      "id": "ang-exam-l248",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "Please …… that all the windows are closed before you leave.",
+      "options": [
+        "ensure",
+        "assure",
+        "reassure",
+        "control"
+      ],
+      "correct": 0,
+      "steps": [
+        "« ensure that » : s'assurer que. « assure » demande une personne : « assure someone that ». « control » est un faux ami : maîtriser."
+      ],
+      "official": [
+        "2025-82"
+      ]
+    },
+    {
+      "id": "ang-exam-l249",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "The shop stocks a wide …… of tools.",
+      "options": [
+        "range",
+        "rank",
+        "row",
+        "scale"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a wide range of » : un large choix de."
+      ],
+      "official": [
+        "2025-80"
+      ]
+    },
+    {
+      "id": "ang-exam-l250",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Painting the fence was a …… job: it took us three weekends.",
+      "options": [
+        "time-consuming",
+        "time-saving",
+        "timeless",
+        "timely"
+      ],
+      "correct": 0,
+      "steps": [
+        "« time-consuming » : qui prend beaucoup de temps. « timeless » : intemporel, « timely » : opportun."
+      ],
+      "official": [
+        "2025-99"
+      ]
+    },
+    {
+      "id": "ang-exam-l251",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "The police have begun a …… on illegal dumping.",
+      "options": [
+        "crackdown",
+        "breakdown",
+        "countdown",
+        "letdown"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a crackdown on » : une répression contre. « breakdown » : une panne, « letdown » : une déception."
+      ],
+      "official": [
+        "2026-114"
+      ]
+    },
+    {
+      "id": "ang-exam-l252",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "This railway company is ……: it belongs to the government.",
+      "options": [
+        "state-owned",
+        "state-owning",
+        "state-owner",
+        "owned-state"
+      ],
+      "correct": 0,
+      "steps": [
+        "Nom + participe passé : « state-owned », possédé par l'État."
+      ],
+      "official": [
+        "2025-116"
+      ]
+    },
+    {
+      "id": "ang-exam-l253",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "Shops are …… prices by up to 70% in the January sales.",
+      "options": [
+        "slashing",
+        "dashing",
+        "splashing",
+        "lashing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« slash prices » : casser les prix."
+      ],
+      "official": [
+        "2025-119"
+      ]
+    },
+    {
+      "id": "ang-exam-l254",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Which word or phrase does NOT mean « en ce moment »?",
+      "options": [
+        "eventually",
+        "currently",
+        "at present",
+        "right now"
+      ],
+      "correct": 0,
+      "steps": [
+        "« eventually » est un faux ami : finalement, au bout du compte."
+      ],
+      "official": [
+        "2022-74"
+      ]
+    },
+    {
+      "id": "ang-exam-l255",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "Which word does NOT mean « une entreprise »?",
+      "options": [
+        "a society",
+        "a firm",
+        "a company",
+        "a business"
+      ],
+      "correct": 0,
+      "steps": [
+        "« society » : la société, au sens de l'ensemble des gens. « a society » : une association."
+      ],
+      "official": [
+        "2023-48",
+        "2024-48",
+        "2025-63"
+      ]
+    },
+    {
+      "id": "ang-exam-l256",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "Which spelling is correct?",
+      "options": [
+        "She is an engineer in a big company.",
+        "She is an ingeneer in a big company.",
+        "She is an engineer in a big compagny.",
+        "She is an enginer in a big company."
+      ],
+      "correct": 0,
+      "steps": [
+        "« engineer » s'écrit avec e au début et deux e à la fin. « company » n'a pas de g."
+      ],
+      "official": [
+        "2023-21",
+        "2023-48",
+        "2024-21",
+        "2024-48"
+      ]
+    },
+    {
+      "id": "ang-exam-l257",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Which word is the odd one out?",
+      "options": [
+        "effortless",
+        "demanding",
+        "challenging",
+        "tough"
+      ],
+      "correct": 0,
+      "steps": [
+        "« effortless » : facile, sans effort. Les trois autres veulent dire « difficile, exigeant »."
+      ],
+      "official": [
+        "2025-26"
+      ]
+    },
+    {
+      "id": "ang-exam-l258",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Which of these people is NOT learning the job?",
+      "options": [
+        "a trainer",
+        "a trainee",
+        "an intern",
+        "an apprentice"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a trainer » : un formateur. « -ee » désigne celui qui reçoit : « a trainee », un stagiaire."
+      ],
+      "official": [
+        "2023-50",
+        "2024-50"
+      ]
+    },
+    {
+      "id": "ang-exam-l259",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Which phrase is NOT used to sum up?",
+      "options": [
+        "to begin with",
+        "in a nutshell",
+        "to cut a long story short",
+        "in short"
+      ],
+      "correct": 0,
+      "steps": [
+        "« to begin with » : pour commencer. Les trois autres veulent dire « en bref »."
+      ],
+      "official": [
+        "2023-99",
+        "2024-99"
+      ]
+    },
+    {
+      "id": "ang-exam-l260",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*An even-tempered colleague* is:",
+      "options": [
+        "always calm",
+        "quick to get angry",
+        "always cheerful",
+        "rather shy"
+      ],
+      "correct": 0,
+      "steps": [
+        "« even-tempered » : d'humeur égale. « even » a ici le sens de « régulier »."
+      ],
+      "official": [
+        "2025-27"
+      ]
+    },
+    {
+      "id": "ang-exam-l261",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*Neil is an only child.* Neil:",
+      "options": [
+        "has no brothers or sisters",
+        "has no friends",
+        "lives on his own",
+        "is still very young"
+      ],
+      "correct": 0,
+      "steps": [
+        "« an only child » : un enfant unique."
+      ],
+      "official": [
+        "2023-82",
+        "2024-82"
+      ]
+    },
+    {
+      "id": "ang-exam-l262",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "The election will take …… in two weeks.",
+      "options": [
+        "place",
+        "part",
+        "room",
+        "seat"
+      ],
+      "correct": 0,
+      "steps": [
+        "« take place » : avoir lieu. « take part in » : participer à."
+      ],
+      "official": [
+        "2023-62",
+        "2024-62"
+      ]
+    },
+    {
+      "id": "ang-exam-l263",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "If you …… an effort, you will catch up with the others.",
+      "options": [
+        "make",
+        "do",
+        "give",
+        "pay"
+      ],
+      "correct": 0,
+      "steps": [
+        "« make an effort » : faire un effort."
+      ],
+      "official": [
+        "2024-80"
+      ]
+    },
+    {
+      "id": "ang-exam-l264",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "The house has been under …… since the burglary.",
+      "options": [
+        "surveillance",
+        "watching",
+        "survey",
+        "overlook"
+      ],
+      "correct": 0,
+      "steps": [
+        "« under surveillance » : sous surveillance. « a survey » : une enquête, un sondage."
+      ],
+      "official": [
+        "2023-92",
+        "2024-92"
+      ]
+    },
+    {
+      "id": "ang-exam-l265",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "I can smell gas: there must be a …… somewhere.",
+      "options": [
+        "leak",
+        "flight",
+        "flow",
+        "drop"
+      ],
+      "correct": 0,
+      "steps": [
+        "« a leak » : une fuite de gaz ou d'eau. « flight » : un vol, ou la fuite de quelqu'un."
+      ],
+      "official": [
+        "2023-79"
+      ]
+    },
+    {
+      "id": "ang-exam-l266",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "The minister handed in his …… after the scandal.",
+      "options": [
+        "resignation",
+        "demission",
+        "dismissal",
+        "retirement"
+      ],
+      "correct": 0,
+      "steps": [
+        "« hand in one's resignation » : donner sa démission. « dismissal » : un licenciement."
+      ],
+      "official": [
+        "2022-147"
+      ]
+    },
+    {
+      "id": "ang-exam-l267",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*She was reluctant to sign.* She:",
+      "options": [
+        "did not really want to sign",
+        "was in a hurry to sign",
+        "had forgotten to sign",
+        "was not allowed to sign"
+      ],
+      "correct": 0,
+      "steps": [
+        "« reluctant » : réticent, peu disposé à."
+      ],
+      "official": [
+        "2022-110"
+      ]
+    },
+    {
+      "id": "ang-exam-l268",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*Sales have surged.* They have:",
+      "options": [
+        "risen sharply",
+        "fallen sharply",
+        "risen a little",
+        "stopped growing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« surge » : bondir, augmenter d'un coup."
+      ],
+      "official": [
+        "2025-122"
+      ]
+    },
+    {
+      "id": "ang-exam-l269",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*The factory's output has doubled.* What has doubled?",
+      "options": [
+        "The quantity it produces",
+        "The number of its employees",
+        "The money it earns",
+        "The waste it creates"
+      ],
+      "correct": 0,
+      "steps": [
+        "« output » : la production."
+      ],
+      "official": [
+        "2025-128"
+      ]
+    },
+    {
+      "id": "ang-exam-l270",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*I felt drained after the exam.* The speaker was:",
+      "options": [
+        "exhausted",
+        "relieved",
+        "disappointed",
+        "thirsty"
+      ],
+      "correct": 0,
+      "steps": [
+        "« drained » : vidé, épuisé."
+      ],
+      "official": [
+        "2023-136"
+      ]
+    },
+    {
+      "id": "ang-exam-l271",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*She has a meaningful job.* Her job:",
+      "options": [
+        "really matters to her",
+        "is badly paid",
+        "is hard to describe",
+        "makes other people unhappy"
+      ],
+      "correct": 0,
+      "steps": [
+        "« meaningful » : qui a du sens, qui compte. À ne pas confondre avec « mean », méchant."
+      ],
+      "official": [
+        "2026-123"
+      ]
+    },
+    {
+      "id": "ang-exam-l272",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*This model is obsolete.* It is:",
+      "options": [
+        "out of date",
+        "out of stock",
+        "out of order",
+        "out of reach"
+      ],
+      "correct": 0,
+      "steps": [
+        "« obsolete » : dépassé. « out of stock » : en rupture, « out of order » : en panne."
+      ],
+      "official": [
+        "2026-137"
+      ]
+    },
+    {
+      "id": "ang-exam-l273",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*Phone coverage is patchy in the mountains.* It is:",
+      "options": [
+        "good in some places only",
+        "excellent everywhere",
+        "very expensive",
+        "completely missing"
+      ],
+      "correct": 0,
+      "steps": [
+        "« patchy » : inégal d'un endroit à l'autre."
+      ],
+      "official": [
+        "2023-135"
+      ]
+    },
+    {
+      "id": "ang-exam-l274",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "The council will start to …… the new speed limit on Monday.",
+      "options": [
+        "enforce",
+        "reinforce",
+        "force",
+        "oblige"
+      ],
+      "correct": 0,
+      "steps": [
+        "« enforce » : faire respecter une règle. « reinforce » : renforcer."
+      ],
+      "official": [
+        "2026-28"
+      ]
+    },
+    {
+      "id": "ang-exam-l275",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*They tackled the problem straight away.* They:",
+      "options": [
+        "started to deal with it",
+        "solved it",
+        "refused to see it",
+        "explained it to everyone"
+      ],
+      "correct": 0,
+      "steps": [
+        "« tackle » : s'attaquer à. Rien ne dit que le problème est réglé."
+      ],
+      "official": [
+        "2023-137"
+      ]
+    },
+    {
+      "id": "ang-exam-l276",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*The more, the merrier!* The speaker:",
+      "options": [
+        "is happy if more people come",
+        "wants to earn more money",
+        "thinks the room is too full",
+        "prefers quality to quantity"
+      ],
+      "correct": 0,
+      "steps": [
+        "Plus on est de fous, plus on rit."
+      ],
+      "official": [
+        "2022-79"
+      ]
+    },
+    {
+      "id": "ang-exam-l277",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "*That's music to my ears!* The speaker has just heard:",
+      "options": [
+        "good news",
+        "a new song",
+        "a strange noise",
+        "a bad joke"
+      ],
+      "correct": 0,
+      "steps": [
+        "« music to my ears » : une nouvelle qui fait plaisir à entendre."
+      ],
+      "official": [
+        "2022-86"
+      ]
+    },
+    {
+      "id": "ang-exam-l278",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "Give it a ……: it is not as hard as it looks.",
+      "options": [
+        "try",
+        "trial",
+        "proof",
+        "essay"
+      ],
+      "correct": 0,
+      "steps": [
+        "« give it a try » : tenter le coup. « a trial » : un procès, un essai technique."
+      ],
+      "official": [
+        "2022-85"
+      ]
+    },
+    {
+      "id": "ang-exam-l279",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "The road is closed. We are sorry for any …….",
+      "options": [
+        "inconvenience",
+        "inconvenient",
+        "disadvantage",
+        "unconvenience"
+      ],
+      "correct": 0,
+      "steps": [
+        "« inconvenience » : la gêne. « inconvenient » est l'adjectif."
+      ],
+      "official": [
+        "2022-94"
+      ]
+    },
+    {
+      "id": "ang-exam-l280",
+      "difficulty": "Application directe",
+      "point": "vocabulaire",
+      "question": "You won't …… much money selling lemonade.",
+      "options": [
+        "make",
+        "win",
+        "do",
+        "beat"
+      ],
+      "correct": 0,
+      "steps": [
+        "« make money » : gagner de l'argent en travaillant. « win » : gagner un jeu ou un prix."
+      ],
+      "official": [
+        "2022-92"
+      ]
+    },
+    {
+      "id": "ang-exam-l281",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*They left us in the lurch.* They:",
+      "options": [
+        "did not help us when we needed them",
+        "arrived long before us",
+        "played a trick on us",
+        "left without saying goodbye"
+      ],
+      "correct": 0,
+      "steps": [
+        "« leave someone in the lurch » : laisser tomber quelqu'un."
+      ],
+      "official": [
+        "2022-143"
+      ]
+    },
+    {
+      "id": "ang-exam-l282",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*She stormed out of the meeting.* She left:",
+      "options": [
+        "in anger",
+        "in tears",
+        "in silence",
+        "in secret"
+      ],
+      "correct": 0,
+      "steps": [
+        "« storm out » : partir furieux."
+      ],
+      "official": [
+        "2022-141"
+      ]
+    },
+    {
+      "id": "ang-exam-l283",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*He had a strict upbringing.* This is about:",
+      "options": [
+        "the way he was raised",
+        "his first years at work",
+        "his promotion",
+        "the way he dressed"
+      ],
+      "correct": 0,
+      "steps": [
+        "« upbringing » : l'éducation reçue dans l'enfance."
+      ],
+      "official": [
+        "2022-144"
+      ]
+    },
+    {
+      "id": "ang-exam-l284",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*Upwards of 2,000 people applied.* The number was:",
+      "options": [
+        "over 2,000",
+        "exactly 2,000",
+        "just under 2,000",
+        "well under 2,000"
+      ],
+      "correct": 0,
+      "steps": [
+        "« upwards of » + nombre : plus de."
+      ],
+      "official": [
+        "2022-138"
+      ]
+    },
+    {
+      "id": "ang-exam-l285",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*He passed out during the ceremony.* He:",
+      "options": [
+        "fainted",
+        "left early",
+        "died",
+        "won a prize"
+      ],
+      "correct": 0,
+      "steps": [
+        "« pass out » : s'évanouir. « pass away » : mourir."
+      ],
+      "official": [
+        "2022-139"
+      ]
+    },
+    {
+      "id": "ang-exam-l286",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*His desk was littered with papers.* The papers were:",
+      "options": [
+        "all over it",
+        "in neat piles",
+        "in the drawers",
+        "in the bin"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be littered with » : être jonché, couvert de choses en désordre."
+      ],
+      "official": [
+        "2026-122"
+      ]
+    },
+    {
+      "id": "ang-exam-l287",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*The two brothers always try to outdo each other.* Each one wants to:",
+      "options": [
+        "be better than the other",
+        "help the other",
+        "avoid the other",
+        "look like the other"
+      ],
+      "correct": 0,
+      "steps": [
+        "« outdo » : faire mieux que. Le préfixe out- exprime l'idée de dépasser."
+      ],
+      "official": [
+        "2026-125"
+      ]
+    },
+    {
+      "id": "ang-exam-l288",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "*We're not on the same page.* We:",
+      "options": [
+        "do not agree",
+        "are not in the same office",
+        "have never met",
+        "did not start at the same time"
+      ],
+      "correct": 0,
+      "steps": [
+        "« be on the same page » : être d'accord."
+      ],
+      "official": [
+        "2026-126"
+      ]
+    },
+    {
+      "id": "ang-exam-l289",
+      "difficulty": "Type Concours",
+      "point": "vocabulaire",
+      "question": "Which phrase does NOT mean « très facile »?",
+      "options": [
+        "an ordeal",
+        "a piece of cake",
+        "a breeze",
+        "child's play"
+      ],
+      "correct": 0,
+      "steps": [
+        "« an ordeal » : une épreuve, une souffrance."
+      ],
+      "official": [
+        "2025-126"
+      ]
+    },
+    {
+      "id": "ang-exam-l290",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*Many small shops are struggling.* They are:",
+      "options": [
+        "in difficulty",
+        "on strike",
+        "fighting each other",
+        "opening new branches"
+      ],
+      "correct": 0,
+      "steps": [
+        "« struggle » : avoir du mal à s'en sortir."
+      ],
+      "official": [
+        "2026-113"
+      ]
+    },
+    {
+      "id": "ang-exam-l291",
+      "difficulty": "Intermédiaire",
+      "point": "vocabulaire",
+      "question": "*Don't forget your climbing gear.* You must take your:",
+      "options": [
+        "equipment",
+        "shoes",
+        "insurance card",
+        "map"
+      ],
+      "correct": 0,
+      "steps": [
+        "« gear » : le matériel, l'équipement."
+      ],
+      "official": [
+        "2022-140"
       ]
     }
   ],
@@ -1522,6 +6018,1218 @@
           "correct": 0,
           "steps": [
             "Le texte montre la rareté, les dégâts et les solutions, dont la principale est d'utiliser moins de béton."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The stadium that runs on old cars",
+      "kind": "cloze",
+      "text": "On match nights, the floodlights of Halden Park run on something the fans never see. Behind the car park, [1] a low building without windows, two hundred batteries are stacked on metal shelves. All of them [2] to electric cars that are now off the road.\n\nA car battery is usually [3] when it has lost about a quarter of its capacity. Drivers notice the change, because the [4] of the car drops: it can no longer go as far. But a battery that is too tired for the motorway is [5] good enough for a building. Nobody minds if it is heavy, and nobody asks it to accelerate.\n\nThe idea came [6] Priya Nair, the club's energy manager. Three years ago, the club [7] solar panels on the roof of the main stand. They produced plenty of electricity in the afternoon, when the stadium was empty, and none in the evening, when it was full. \"We were giving our power [8] at noon and buying it back at night,\" she says. \"It [9] me mad.\"\n\nNew batteries would have cost [10] much. So Nair contacted a scrapyard that had hundreds of used ones and did not know what to do with [11]. The club bought them for a third of the normal price, and a local firm spent six months [12] them one by one. Those that failed were sent to a recycling plant, [13] their metals are recovered.\n\nSince the system was switched on, the club's electricity bill has fallen [14] 40%. Several hospitals have [15] interest, and Nair now receives visitors every week. She warns them not to expect miracles. The batteries will [16] to be replaced in eight or nine years, and [17] them by hand is slow work.\n\nStill, she has [18] regrets. \"People look [19] a dead car and see rubbish,\" she says. \"I see ten years of light. It all depends on [20] question you ask.\"",
+      "questions": [
+        {
+          "id": "ang-exam-a5-1",
+          "difficulty": "Application directe",
+          "question": "(1) Behind the car park, …… a low building without windows, two hundred batteries are stacked on metal shelves.",
+          "options": [
+            "in",
+            "at",
+            "into",
+            "to"
+          ],
+          "correct": 0,
+          "steps": [
+            "Les batteries sont à l'intérieur du bâtiment : « in »."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-2",
+          "difficulty": "Intermédiaire",
+          "question": "(2) All of them …… to electric cars that are now off the road.",
+          "options": [
+            "once belonged",
+            "were belonged",
+            "are belonging",
+            "have been belonged"
+          ],
+          "correct": 0,
+          "steps": [
+            "« belong to » : appartenir à. C'est un verbe d'état : ni passif, ni be + -ing. « once » : autrefois."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-3",
+          "difficulty": "Application directe",
+          "question": "(3) A car battery is usually …… when it has lost about a quarter of its capacity.",
+          "options": [
+            "replaced",
+            "replacing",
+            "replace",
+            "to replace"
+          ],
+          "correct": 0,
+          "steps": [
+            "C'est la batterie qu'on remplace : passif, be + participe passé."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-4",
+          "difficulty": "Type Concours",
+          "question": "(4) The …… of the car drops: it can no longer go as far.",
+          "options": [
+            "range",
+            "rank",
+            "rate",
+            "row"
+          ],
+          "correct": 0,
+          "steps": [
+            "« the range » : l'autonomie, la distance qu'une voiture peut parcourir. « rank » : le rang, « rate » : le taux."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-5",
+          "difficulty": "Intermédiaire",
+          "question": "(5) Too tired for the motorway, the battery is …… good enough for a building.",
+          "options": [
+            "still",
+            "yet",
+            "ever",
+            "anymore"
+          ],
+          "correct": 0,
+          "steps": [
+            "« still » : encore, toujours. La batterie est usée, mais elle convient encore."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-6",
+          "difficulty": "Application directe",
+          "question": "(6) The idea came …… Priya Nair, the club's energy manager.",
+          "options": [
+            "from",
+            "by",
+            "of",
+            "at"
+          ],
+          "correct": 0,
+          "steps": [
+            "« come from » : venir de."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-7",
+          "difficulty": "Application directe",
+          "question": "(7) Three years ago, the club …… solar panels on the roof.",
+          "options": [
+            "installed",
+            "has installed",
+            "installs",
+            "was installed"
+          ],
+          "correct": 0,
+          "steps": [
+            "« Three years ago » : moment passé et terminé, donc prétérit."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-8",
+          "difficulty": "Type Concours",
+          "question": "(8) We were giving our power …… at noon and buying it back at night.",
+          "options": [
+            "away",
+            "off",
+            "in",
+            "down"
+          ],
+          "correct": 0,
+          "steps": [
+            "« give away » : donner, céder pour rien."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-9",
+          "difficulty": "Type Concours",
+          "question": "(9) It …… me mad.",
+          "options": [
+            "drove",
+            "put",
+            "took",
+            "set"
+          ],
+          "correct": 0,
+          "steps": [
+            "« drive someone mad » : rendre quelqu'un fou."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-10",
+          "difficulty": "Intermédiaire",
+          "question": "(10) New batteries would have cost …… much.",
+          "options": [
+            "far too",
+            "too many",
+            "so more",
+            "very too"
+          ],
+          "correct": 0,
+          "steps": [
+            "« far too much » : beaucoup trop. « many » va avec un pluriel, « very » ne renforce pas « too »."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-11",
+          "difficulty": "Application directe",
+          "question": "(11) The scrapyard did not know what to do with …….",
+          "options": [
+            "them",
+            "they",
+            "their",
+            "theirs"
+          ],
+          "correct": 0,
+          "steps": [
+            "Après une préposition, le pronom complément : « them »."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-12",
+          "difficulty": "Intermédiaire",
+          "question": "(12) A local firm spent six months …… them one by one.",
+          "options": [
+            "testing",
+            "to test",
+            "tested",
+            "test"
+          ],
+          "correct": 0,
+          "steps": [
+            "« spend » + durée + -ing : passer du temps à."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-13",
+          "difficulty": "Intermédiaire",
+          "question": "(13) They were sent to a recycling plant, …… their metals are recovered.",
+          "options": [
+            "where",
+            "which",
+            "when",
+            "whose"
+          ],
+          "correct": 0,
+          "steps": [
+            "Relative de lieu : dans une usine où. « which » demanderait « in »."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-14",
+          "difficulty": "Intermédiaire",
+          "question": "(14) The club's electricity bill has fallen …… 40%.",
+          "options": [
+            "by",
+            "of",
+            "at",
+            "on"
+          ],
+          "correct": 0,
+          "steps": [
+            "« fall by » + valeur : baisser de."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-15",
+          "difficulty": "Intermédiaire",
+          "question": "(15) Several hospitals have …… interest.",
+          "options": [
+            "shown",
+            "made",
+            "done",
+            "given"
+          ],
+          "correct": 0,
+          "steps": [
+            "« show interest » : manifester de l'intérêt."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-16",
+          "difficulty": "Intermédiaire",
+          "question": "(16) The batteries will …… to be replaced in eight or nine years.",
+          "options": [
+            "have",
+            "must",
+            "can",
+            "ought"
+          ],
+          "correct": 0,
+          "steps": [
+            "Après « will », la base verbale. « have to » exprime l'obligation au futur : « will have to »."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-17",
+          "difficulty": "Intermédiaire",
+          "question": "(17) …… them by hand is slow work.",
+          "options": [
+            "Sorting",
+            "Sort",
+            "Sorted",
+            "For sort"
+          ],
+          "correct": 0,
+          "steps": [
+            "La forme en -ing est sujet de « is » : trier les batteries à la main."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-18",
+          "difficulty": "Intermédiaire",
+          "question": "(18) Still, she has …… regrets.",
+          "options": [
+            "few",
+            "little",
+            "less",
+            "any"
+          ],
+          "correct": 0,
+          "steps": [
+            "« regrets » est un pluriel : « few », peu de. « any » demanderait une négation."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-19",
+          "difficulty": "Application directe",
+          "question": "(19) People look …… a dead car and see rubbish.",
+          "options": [
+            "at",
+            "for",
+            "after",
+            "like"
+          ],
+          "correct": 0,
+          "steps": [
+            "« look at » : regarder. « look for » : chercher, « look after » : s'occuper de."
+          ]
+        },
+        {
+          "id": "ang-exam-a5-20",
+          "difficulty": "Intermédiaire",
+          "question": "(20) It all depends on …… question you ask.",
+          "options": [
+            "which",
+            "whom",
+            "how",
+            "who"
+          ],
+          "correct": 0,
+          "steps": [
+            "« which » + nom : quelle question, parmi celles qu'on peut poser."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The village that switched off the night",
+      "kind": "cloze",
+      "text": "At eleven o'clock every night, Lower Marsden disappears. One after [1], the street lamps go out, and the village stays in the dark [2] five in the morning. The decision, which [3] by the council two years ago, was first of all a question of money: lighting empty streets cost £18,000 a year.\n\nNot everybody was [4] with the idea. At the first meeting, a hundred angry residents [5] up, and some predicted a wave of burglaries. \"You [6] have heard them,\" says Colin Reeve, who chairs the council. \"According to them, we would all be robbed [7] Christmas.\" In fact, the number of break-ins has not [8]. Burglars, the local police point out, need to see what they are doing, too.\n\nWhat nobody had [9] was the return of the wildlife. Moths, which [10] around the lamps until they died of exhaustion, are now back in the gardens, and [11] are the bats that feed on them. A team of biologists counted twice as [12] species in the second summer as in the first.\n\nThe sky has changed too. [13] a clear night, the Milky Way can be seen with the [14] eye. The village inn, which was about to close, now [15] \"star weekends\", and visitors come from as [16] away as Edinburgh. Last winter, every room was booked.\n\nThere are still a few problems to [17] out. Nurses who come home late complain that they cannot find their keys, and an elderly man broke his wrist [18] he tripped over a kerb. The council has therefore handed out torches and kept four lamps lit near the bus stop.\n\nWould Reeve go back? He shakes his head. \"My grandson had never seen a shooting star,\" he says. \"He saw eleven [19] one hour. How much would you pay [20] that?\"",
+      "questions": [
+        {
+          "id": "ang-exam-a6-1",
+          "difficulty": "Intermédiaire",
+          "question": "(1) One after ……, the street lamps go out.",
+          "options": [
+            "another",
+            "other",
+            "others",
+            "each"
+          ],
+          "correct": 0,
+          "steps": [
+            "« one after another » : l'un après l'autre. « other » demanderait « the » : « one after the other »."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-2",
+          "difficulty": "Application directe",
+          "question": "(2) The village stays in the dark …… five in the morning.",
+          "options": [
+            "until",
+            "by",
+            "since",
+            "for"
+          ],
+          "correct": 0,
+          "steps": [
+            "« until » : jusqu'à. « by five » voudrait dire « à cinq heures au plus tard »."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-3",
+          "difficulty": "Intermédiaire",
+          "question": "(3) The decision …… by the council two years ago.",
+          "options": [
+            "was taken",
+            "has been taken",
+            "took",
+            "has taken"
+          ],
+          "correct": 0,
+          "steps": [
+            "Passif, au prétérit : « two years ago » est un moment passé et terminé."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-4",
+          "difficulty": "Intermédiaire",
+          "question": "(4) Not everybody was …… with the idea.",
+          "options": [
+            "pleased",
+            "pleasant",
+            "pleasing",
+            "pleasure"
+          ],
+          "correct": 0,
+          "steps": [
+            "« pleased with » : content de. « pleasant » et « pleasing » : agréable."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-5",
+          "difficulty": "Type Concours",
+          "question": "(5) A hundred angry residents …… up.",
+          "options": [
+            "turned",
+            "brought",
+            "put",
+            "broke"
+          ],
+          "correct": 0,
+          "steps": [
+            "« turn up » : venir, se montrer."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-6",
+          "difficulty": "Type Concours",
+          "question": "(6) You …… have heard them!",
+          "options": [
+            "should",
+            "ought",
+            "need",
+            "can"
+          ],
+          "correct": 0,
+          "steps": [
+            "« You should have heard them! » : si tu les avais entendus ! « ought » demanderait « to »."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-7",
+          "difficulty": "Type Concours",
+          "question": "(7) According to them, we would all be robbed …… Christmas.",
+          "options": [
+            "by",
+            "until",
+            "within",
+            "since"
+          ],
+          "correct": 0,
+          "steps": [
+            "« by Christmas » : d'ici Noël. « within » demande une durée."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-8",
+          "difficulty": "Type Concours",
+          "question": "(8) The number of break-ins has not …….",
+          "options": [
+            "risen",
+            "raised",
+            "risen up",
+            "been risen"
+          ],
+          "correct": 0,
+          "steps": [
+            "« rise, rose, risen » : augmenter, sans complément. « raise » : augmenter quelque chose."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-9",
+          "difficulty": "Intermédiaire",
+          "question": "(9) What nobody had …… was the return of the wildlife.",
+          "options": [
+            "expected",
+            "waited",
+            "attended",
+            "assisted"
+          ],
+          "correct": 0,
+          "steps": [
+            "« expect » : s'attendre à. « wait for » : attendre. « attend » : assister à, « assist » : aider."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-10",
+          "difficulty": "Intermédiaire",
+          "question": "(10) Moths …… around the lamps until they died of exhaustion.",
+          "options": [
+            "used to circle",
+            "were used to circle",
+            "use to circling",
+            "used to circling"
+          ],
+          "correct": 0,
+          "steps": [
+            "« used to » + base verbale : une habitude passée qui a cessé."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-11",
+          "difficulty": "Intermédiaire",
+          "question": "(11) The moths are back, and …… are the bats that feed on them.",
+          "options": [
+            "so",
+            "neither",
+            "such",
+            "as"
+          ],
+          "correct": 0,
+          "steps": [
+            "« so » + auxiliaire + sujet : les chauves-souris aussi."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-12",
+          "difficulty": "Intermédiaire",
+          "question": "(12) They counted twice as …… species in the second summer as in the first.",
+          "options": [
+            "many",
+            "much",
+            "more",
+            "lots"
+          ],
+          "correct": 0,
+          "steps": [
+            "« twice as many … as » : deux fois plus de. « species » est ici un pluriel."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-13",
+          "difficulty": "Intermédiaire",
+          "question": "(13) …… a clear night, the Milky Way can be seen.",
+          "options": [
+            "On",
+            "In",
+            "At",
+            "By"
+          ],
+          "correct": 0,
+          "steps": [
+            "« on » devant un jour, ou une nuit qu'on décrit : « on a clear night ». Mais « at night » : la nuit, en général."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-14",
+          "difficulty": "Type Concours",
+          "question": "(14) It can be seen with the …… eye.",
+          "options": [
+            "naked",
+            "nude",
+            "open",
+            "empty"
+          ],
+          "correct": 0,
+          "steps": [
+            "« with the naked eye » : à l'œil nu."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-15",
+          "difficulty": "Intermédiaire",
+          "question": "(15) The village inn now …… “star weekends”.",
+          "options": [
+            "offers",
+            "proposes",
+            "suggests",
+            "disposes"
+          ],
+          "correct": 0,
+          "steps": [
+            "« offer » : proposer un service. « propose » est un faux ami : suggérer un plan, ou demander en mariage."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-16",
+          "difficulty": "Intermédiaire",
+          "question": "(16) Visitors come from as …… away as Edinburgh.",
+          "options": [
+            "far",
+            "long",
+            "distant",
+            "farther"
+          ],
+          "correct": 0,
+          "steps": [
+            "« as far away as » : d'aussi loin que."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-17",
+          "difficulty": "Intermédiaire",
+          "question": "(17) There are still a few problems to …… out.",
+          "options": [
+            "sort",
+            "get",
+            "make",
+            "take"
+          ],
+          "correct": 0,
+          "steps": [
+            "« sort out » : régler."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-18",
+          "difficulty": "Application directe",
+          "question": "(18) An elderly man broke his wrist …… he tripped over a kerb.",
+          "options": [
+            "when",
+            "during",
+            "whereas",
+            "unless"
+          ],
+          "correct": 0,
+          "steps": [
+            "« when » + prétérit : au moment où. « during » est suivi d'un nom."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-19",
+          "difficulty": "Application directe",
+          "question": "(19) He saw eleven …… one hour.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "since"
+          ],
+          "correct": 0,
+          "steps": [
+            "« in » + durée : en une heure."
+          ]
+        },
+        {
+          "id": "ang-exam-a6-20",
+          "difficulty": "Application directe",
+          "question": "(20) How much would you pay …… that?",
+          "options": [
+            "for",
+            "to",
+            "of",
+            "at"
+          ],
+          "correct": 0,
+          "steps": [
+            "« pay for something » : payer quelque chose."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Why tomorrow never comes",
+      "kind": "words",
+      "text": "Most of us know the feeling. The report is due on Friday, it is Wednesday afternoon, and suddenly the kitchen cupboards __are crying out to be cleaned__. For a long time, people who put things off were simply called lazy. Psychologists __no longer buy that explanation__.\n\nLazy people are happy to do nothing. Procrastinators, by contrast, feel dreadful. They know that the delay __will cost them dear__, and they do it anyway. According to recent research, the problem has little to do with managing time and a great deal to do with managing emotions. A difficult task makes us anxious or bored; avoiding it brings relief __at once__. The brain remembers the relief, and the habit __takes root__.\n\nThis is why the usual advice so often __falls flat__. Telling a procrastinator to buy a diary is like telling someone with a broken leg to buy better shoes. What does help, it seems, is to make the first step ridiculously small. Write one sentence. Open the file. Once we have started, the task rarely turns out to be as __daunting__ as we had feared.\n\nThere is another finding that may come as a surprise. Students who forgave themselves for putting off their revision before a first exam were less likely to do so before the next one. Those who __gave themselves a hard time__ did it again. Guilt, after all, is one more unpleasant feeling, and we know exactly what procrastinators do with those.",
+      "questions": [
+        {
+          "id": "ang-exam-a7-1",
+          "difficulty": "Intermédiaire",
+          "question": "The cupboards *are crying out to be cleaned*. They:",
+          "options": [
+            "really need a good clean",
+            "have never been cleaned",
+            "are cleaned far too often",
+            "are very hard to clean"
+          ],
+          "correct": 0,
+          "steps": [
+            "« cry out for » : avoir grand besoin de. C'est une image : tout paraît urgent, sauf le rapport."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-2",
+          "difficulty": "Intermédiaire",
+          "question": "Psychologists *no longer buy that explanation*. They:",
+          "options": [
+            "do not believe it any more",
+            "find it too complicated",
+            "have never heard of it",
+            "cannot explain it any more"
+          ],
+          "correct": 0,
+          "steps": [
+            "« buy an idea » : y croire, l'accepter. « no longer » : ne… plus."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-3",
+          "difficulty": "Intermédiaire",
+          "question": "The delay *will cost them dear*. It will:",
+          "options": [
+            "have serious consequences for them",
+            "be paid by someone else",
+            "make them lose a friend",
+            "save them some money"
+          ],
+          "correct": 0,
+          "steps": [
+            "« cost someone dear » : coûter cher, au sens figuré aussi."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-4",
+          "difficulty": "Intermédiaire",
+          "question": "*At once* is NOT close in meaning to:",
+          "options": [
+            "at times",
+            "immediately",
+            "straight away",
+            "right away"
+          ],
+          "correct": 0,
+          "steps": [
+            "« at once » : tout de suite. « at times » : parfois."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-5",
+          "difficulty": "Intermédiaire",
+          "question": "The habit *takes root*. It:",
+          "options": [
+            "becomes firmly established",
+            "disappears little by little",
+            "becomes easier to control",
+            "changes from day to day"
+          ],
+          "correct": 0,
+          "steps": [
+            "« take root » : prendre racine, s'installer."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-6",
+          "difficulty": "Type Concours",
+          "question": "The usual advice *falls flat*. It:",
+          "options": [
+            "has no effect",
+            "is hard to understand",
+            "makes people angry",
+            "comes too early"
+          ],
+          "correct": 0,
+          "steps": [
+            "« fall flat » : tomber à plat, ne produire aucun effet."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-7",
+          "difficulty": "Type Concours",
+          "question": "*Daunting* means:",
+          "options": [
+            "intimidating",
+            "exciting",
+            "boring",
+            "urgent"
+          ],
+          "correct": 0,
+          "steps": [
+            "« daunting » : intimidant, décourageant par sa taille ou sa difficulté. La fin de la phrase aide : « as we had feared »."
+          ]
+        },
+        {
+          "id": "ang-exam-a7-8",
+          "difficulty": "Type Concours",
+          "question": "They *gave themselves a hard time*. They:",
+          "options": [
+            "blamed themselves",
+            "worked much harder",
+            "had very little time",
+            "set themselves a difficult goal"
+          ],
+          "correct": 0,
+          "steps": [
+            "« give someone a hard time » : être dur avec quelqu'un. L'opposition avec « forgave themselves » (se pardonner) le confirme."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The office is closed on Fridays",
+      "kind": "words",
+      "text": "When Marta Olsen announced that her forty employees would work four days a week for the same pay, her accountant thought she had __lost her mind__. Eighteen months later, he has __come round to the idea__, and so have most of her customers.\n\nHer design studio is one of a growing number of small firms that have tried the experiment. The principle is simple: a shorter week, an unchanged salary and, in theory, the same amount of work. The first weeks were __far from plain sailing__. Meetings overlapped, emails were left unanswered, and two clients threatened to leave. So the team got rid of everything that was not strictly necessary. Meetings were cut to fifteen minutes, and half of them were __scrapped altogether__.\n\nThe figures are encouraging. Sales have __held steady__, sick leave has been halved, and when a job was advertised in March, three hundred people applied. \"Good designers used to __turn us down__,\" says Olsen. \"Now they are queuing at the door.\"\n\nNot everyone is convinced. Economists point out that the firms which volunteer for such trials are often well run __to begin with__, and that what suits a studio may not suit a hospital or a bakery. Olsen agrees. \"It isn't a magic wand,\" she says. \"But ask anyone here to go back to five days, and you'll have a revolt __on your hands__.\"",
+      "questions": [
+        {
+          "id": "ang-exam-a8-1",
+          "difficulty": "Intermédiaire",
+          "question": "The accountant thought she had *lost her mind*. He thought she:",
+          "options": [
+            "had gone mad",
+            "had changed her opinion",
+            "had forgotten something",
+            "was not listening to him"
+          ],
+          "correct": 0,
+          "steps": [
+            "« lose one's mind » : perdre la tête. « change one's mind » : changer d'avis."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-2",
+          "difficulty": "Type Concours",
+          "question": "He has *come round to the idea*. He:",
+          "options": [
+            "now accepts it",
+            "had it first",
+            "still rejects it",
+            "is thinking about it"
+          ],
+          "correct": 0,
+          "steps": [
+            "« come round to » : finir par accepter, après avoir été contre."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-3",
+          "difficulty": "Type Concours",
+          "question": "The first weeks were *far from plain sailing*. They were:",
+          "options": [
+            "rather difficult",
+            "extremely boring",
+            "easier than expected",
+            "just like a holiday"
+          ],
+          "correct": 0,
+          "steps": [
+            "« plain sailing » : une chose facile, sans obstacle. « far from » : loin de."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-4",
+          "difficulty": "Type Concours",
+          "question": "Half of the meetings were *scrapped altogether*. They were:",
+          "options": [
+            "completely cancelled",
+            "held on the same day",
+            "made even shorter",
+            "moved to another room"
+          ],
+          "correct": 0,
+          "steps": [
+            "« scrap » : abandonner, supprimer. « altogether » : complètement. À ne pas confondre avec « all together », tous ensemble."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-5",
+          "difficulty": "Intermédiaire",
+          "question": "Sales have *held steady*. They have:",
+          "options": [
+            "stayed at the same level",
+            "risen month after month",
+            "fallen a little",
+            "been hard to predict"
+          ],
+          "correct": 0,
+          "steps": [
+            "« hold steady » : rester stable. « rise steadily » voudrait dire « augmenter régulièrement »."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-6",
+          "difficulty": "Application directe",
+          "question": "Good designers used to *turn us down*. They used to:",
+          "options": [
+            "refuse our offers",
+            "make us sad",
+            "ask us for advice",
+            "leave after a few months"
+          ],
+          "correct": 0,
+          "steps": [
+            "« turn down » : refuser une offre."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-7",
+          "difficulty": "Type Concours",
+          "question": "These firms are often well run *to begin with*. They are well run:",
+          "options": [
+            "from the start",
+            "for a short time only",
+            "thanks to the trial",
+            "by their first owner"
+          ],
+          "correct": 0,
+          "steps": [
+            "« to begin with » : ici, au départ, avant même l'expérience. Leurs bons résultats ne prouvent donc pas tout."
+          ]
+        },
+        {
+          "id": "ang-exam-a8-8",
+          "difficulty": "Intermédiaire",
+          "question": "You'll have a revolt *on your hands*. You will:",
+          "options": [
+            "have to deal with it",
+            "be the one who leads it",
+            "be able to prevent it",
+            "hear about it later"
+          ],
+          "correct": 0,
+          "steps": [
+            "« have something on one's hands » : avoir quelque chose à gérer, souvent un problème."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The woman who listens to bridges",
+      "kind": "reading",
+      "text": "Most drivers cross the Carrow viaduct in forty seconds. Ellen Strand has been known to take four hours. She walks along it before dawn, when the road is closed, taps the concrete with a small hammer, and listens. A healthy surface answers with a clear ring. A damaged one sounds dull, like a knock on a cardboard box.\n\nStrand, 58, is one of the last inspectors in the county to have learnt the job by ear. When she started, in the early 1990s, there were eleven of them. Today she works with two colleagues and some nine hundred sensors. Glued to the steel, the sensors measure every vibration and send their figures to a screen thirty miles away. They never sleep, they never catch cold and, as her employer likes to remind her, they never ask for a pay rise.\n\nYou might expect her to resent them. She doesn't. \"A sensor tells me that something moved at 3.12 in the morning,\" she says. \"I couldn't have known that in the old days. What it can't tell me is why.\" Two winters ago, the screen turned red: one end of the viaduct was shifting by a few millimetres every night. The computer recommended closing the road at once. Strand asked for one day. She drove out, lay down under the deck with a torch, and found the culprit: a drain blocked by leaves. The water was freezing each night and pushing the joint apart. A man with a shovel solved the problem before lunch. Closing the viaduct would have sent eighteen thousand vehicles a day through the town.\n\nStories of this kind make her a popular speaker in engineering schools, where she is usually introduced as the woman who beat the machine. The label annoys her. The sensors were right, she points out: the bridge really was moving. And there are faults no hammer will ever find. In 2019 it was a sensor, not she, that spotted a broken cable inside a concrete beam. \"If we had relied on my ears that time,\" she says, \"you would have read about it in the papers.\"\n\nWhat worries her is something else. The bridges of the region were nearly all built in the same twenty years, and they are growing old together. The county can afford to repair about six of them a year. It has four hundred. The data are excellent, the money is not there, and a perfectly measured crack is still a crack. \"We have become very good at watching things get worse,\" she says.\n\nShe also wonders who will replace her. The two young engineers on her team are brilliant with figures, but they had never touched a bridge before they joined her. She now takes them out every Thursday, whatever the weather, with a hammer each. At first they were embarrassed. Last month, one of them stopped in the middle of a span, tapped again, and frowned. The screen showed nothing unusual. They opened the surface anyway and found a hollow the size of a dinner plate.\n\n\"Nobody was in danger,\" Strand says. \"It would have shown up on the sensors in a year or so.\" She tries to sound casual, and fails. She has kept the piece of concrete on her desk.",
+      "questions": [
+        {
+          "id": "ang-exam-a9-1",
+          "difficulty": "Application directe",
+          "question": "How does Ellen Strand recognise a damaged surface?",
+          "options": [
+            "By the sound it makes",
+            "By its colour in the early morning",
+            "By the way it moves under her feet",
+            "By the figures on her screen"
+          ],
+          "correct": 0,
+          "steps": [
+            "Une surface saine donne un son clair, une surface abîmée un son sourd (« dull »)."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-2",
+          "difficulty": "Application directe",
+          "question": "What has changed since the early 1990s?",
+          "options": [
+            "There are fewer inspectors",
+            "The inspectors are younger",
+            "The bridges are inspected less often",
+            "The inspectors have to work alone"
+          ],
+          "correct": 0,
+          "steps": [
+            "Ils étaient onze. Ils sont trois aujourd'hui, avec environ neuf cents capteurs."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-3",
+          "difficulty": "Type Concours",
+          "question": "The remark about the pay rise shows that her employer:",
+          "options": [
+            "sees sensors as cheaper than people",
+            "has just refused to pay her more",
+            "is unhappy with her work",
+            "wants to buy better sensors"
+          ],
+          "correct": 0,
+          "steps": [
+            "Un capteur ne demande jamais d'augmentation : c'est une plaisanterie, mais elle rappelle ce que coûte un salarié."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-4",
+          "difficulty": "Intermédiaire",
+          "question": "What does Strand think of the sensors?",
+          "options": [
+            "They are useful but cannot explain everything",
+            "They should replace inspectors completely",
+            "They make too many mistakes",
+            "They are too difficult to use"
+          ],
+          "correct": 0,
+          "steps": [
+            "Ils disent quand quelque chose a bougé, mais pas pourquoi."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-5",
+          "difficulty": "Intermédiaire",
+          "question": "Two winters ago, what was pushing the viaduct apart?",
+          "options": [
+            "Ice",
+            "Heavy traffic",
+            "A broken cable",
+            "The roots of a tree"
+          ],
+          "correct": 0,
+          "steps": [
+            "L'eau ne s'écoulait plus à cause des feuilles. Elle gelait la nuit et écartait le joint."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-6",
+          "difficulty": "Intermédiaire",
+          "question": "In the text, *the culprit* means:",
+          "options": [
+            "the cause of the problem",
+            "the person she was looking for",
+            "the way out",
+            "the missing part"
+          ],
+          "correct": 0,
+          "steps": [
+            "« culprit » : le coupable. Ici, c'est une image : le coupable est un conduit bouché."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-7",
+          "difficulty": "Type Concours",
+          "question": "Why does the label “the woman who beat the machine” annoy her?",
+          "options": [
+            "The machine had not been wrong",
+            "She does not like speaking in public",
+            "She was not alone that day",
+            "It makes engineering look too easy"
+          ],
+          "correct": 0,
+          "steps": [
+            "Elle le rappelle : le pont bougeait vraiment, donc les capteurs avaient raison."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-8",
+          "difficulty": "Type Concours",
+          "question": "What happened in 2019?",
+          "options": [
+            "A sensor found what she could not have heard",
+            "She found a broken cable with her hammer",
+            "A sensor missed a serious fault",
+            "A bridge collapsed and made the news"
+          ],
+          "correct": 0,
+          "steps": [
+            "C'est un capteur qui a repéré le câble cassé. « you would have read about it » : la catastrophe n'a pas eu lieu."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-9",
+          "difficulty": "Intermédiaire",
+          "question": "At the current rate, repairing every bridge in the county would take:",
+          "options": [
+            "nearly seventy years",
+            "about twenty years",
+            "about forty years",
+            "about six years"
+          ],
+          "correct": 0,
+          "steps": [
+            "Quatre cents ponts, six par an : $400 / 6 \\approx 67$ ans."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-10",
+          "difficulty": "Type Concours",
+          "question": "“We have become very good at watching things get worse.” Strand means that:",
+          "options": [
+            "the damage is known but not repaired",
+            "the sensors do more harm than good",
+            "people no longer look at the data",
+            "the bridges were badly built"
+          ],
+          "correct": 0,
+          "steps": [
+            "Les données sont excellentes, mais l'argent manque pour les travaux."
+          ]
+        },
+        {
+          "id": "ang-exam-a9-11",
+          "difficulty": "Type Concours",
+          "question": "How does Strand feel at the end of the text?",
+          "options": [
+            "Proud of her young colleague",
+            "Worried about her own hearing",
+            "Disappointed by the sensors",
+            "Annoyed by the lost time"
+          ],
+          "correct": 0,
+          "steps": [
+            "Elle essaie d'avoir l'air détachée (« casual ») sans y arriver, et garde le morceau de béton sur son bureau."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Thirty days with a dumb phone",
+      "kind": "reading",
+      "text": "The man in the shop looked at me with something close to pity. \"You do realise it only makes calls?\" he said. I did. That was the whole point. For one month, my smartphone would live in a drawer, and I would carry a grey plastic object with real buttons and a battery that lasts a week.\n\nI wasn't an obvious candidate. I like my screen. I check the weather while looking out of the window. But my daughter, who is seven, had drawn a portrait of the family, and in it everyone had two hands except me: I had one hand and a rectangle. So I went and bought the phone.\n\nThe first three days were a disaster. I got lost on my way to a dentist I have been seeing for ten years. I missed a birthday dinner because the time had been changed in a group chat I could no longer read. My colleagues, who had promised to ring me if anything came up, sent emails instead and then wondered why I was so calm. Worst of all was the reflex. Every few minutes, my hand went to my pocket on its own, found the grey thing, and came back empty, like a dog that has been told there is no walk.\n\nThings began to change in the second week. I had bought a map, an alarm clock and a small notebook, and I looked like a spy in an old film. I discovered that strangers are generally delighted to give directions, and that some of them walk with you to make sure you don't go wrong. I read a novel on the train; it was 600 pages long, and I was sorry when it ended. I was bored, too, properly bored, for the first time in years, and I can report that it isn't fatal. It was while I was staring at a wall in a waiting room that I solved a problem I had been struggling with at work since the autumn.\n\nI don't want to sound like a convert. Quite a lot of modern life now takes it for granted that you own a smartphone. I couldn't open the door of my gym, pay for parking near the station or see my own payslip. When I asked the parking company how people without a smartphone were supposed to pay, a recorded voice invited me to download the app. A friend who looks after her elderly father told me, rather sharply, that going without a smartphone was a hobby for people with nobody to worry about. I have thought about that remark a good deal since.\n\nOn the last evening I opened the drawer. There were 1,214 messages. It took me two hours to read them and, by my count, nine had really mattered. Five of the nine senders had ended up ringing me anyway.\n\nSo the smartphone is back, because of the parking, and the gym, and my friend's remark. But it sleeps in the kitchen now, and most of the apps are gone. Last week my daughter drew us again. I examined my arm with some anxiety. Two hands. In one of them, admittedly, she had put a parking ticket.",
+      "questions": [
+        {
+          "id": "ang-exam-a10-1",
+          "difficulty": "Intermédiaire",
+          "question": "Why did the man in the shop look at the author with pity?",
+          "options": [
+            "He thought the phone was far too basic",
+            "He knew the phone would soon break",
+            "He could see that the author was poor",
+            "He had already sold this phone to many people"
+          ],
+          "correct": 0,
+          "steps": [
+            "« It only makes calls » : pour lui, personne ne veut d'un téléphone qui sert seulement à appeler."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-2",
+          "difficulty": "Intermédiaire",
+          "question": "“I check the weather while looking out of the window.” The author:",
+          "options": [
+            "uses the phone even when there is no need",
+            "does not trust weather forecasts",
+            "spends too much time indoors",
+            "cannot see very well"
+          ],
+          "correct": 0,
+          "steps": [
+            "Il suffirait de regarder dehors : l'auteur se moque de son habitude."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-3",
+          "difficulty": "Application directe",
+          "question": "What made the author buy the grey phone?",
+          "options": [
+            "A child's drawing",
+            "A bet with colleagues",
+            "The advice of a friend",
+            "The price of the smartphone"
+          ],
+          "correct": 0,
+          "steps": [
+            "Sur le dessin de sa fille, une main était remplacée par un rectangle : le téléphone."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-4",
+          "difficulty": "Application directe",
+          "question": "Why did the author miss the birthday dinner?",
+          "options": [
+            "The new time was only given in a group chat",
+            "The taxi took the wrong road",
+            "The invitation arrived too late",
+            "The phone's battery was flat"
+          ],
+          "correct": 0,
+          "steps": [
+            "L'heure avait changé dans une discussion de groupe que ce téléphone ne permet pas de lire."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-5",
+          "difficulty": "Intermédiaire",
+          "question": "They promised to ring *if anything came up*. This means:",
+          "options": [
+            "if something happened",
+            "if someone arrived",
+            "if the author came back",
+            "if there was good news"
+          ],
+          "correct": 0,
+          "steps": [
+            "« come up » : se présenter, survenir, en parlant d'un problème ou d'un imprévu."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-6",
+          "difficulty": "Type Concours",
+          "question": "The dog in the third paragraph shows that the author's gesture was:",
+          "options": [
+            "automatic and disappointed",
+            "quick and aggressive",
+            "friendly and playful",
+            "slow and tired"
+          ],
+          "correct": 0,
+          "steps": [
+            "La main va toute seule vers la poche (« on its own ») et revient vide."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-7",
+          "difficulty": "Intermédiaire",
+          "question": "What does the author learn about boredom?",
+          "options": [
+            "It can be useful",
+            "It can be dangerous",
+            "It only happens on trains",
+            "It gets worse every week"
+          ],
+          "correct": 0,
+          "steps": [
+            "C'est en fixant un mur, sans rien faire, que l'auteur a résolu un problème de travail."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-8",
+          "difficulty": "Intermédiaire",
+          "question": "Modern life *takes it for granted that you own a smartphone*. It:",
+          "options": [
+            "assumes that you have one",
+            "gives you one for free",
+            "advises you to buy one",
+            "punishes you if you use one"
+          ],
+          "correct": 0,
+          "steps": [
+            "« take something for granted » : tenir quelque chose pour acquis."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-9",
+          "difficulty": "Type Concours",
+          "question": "What does the friend's remark mean?",
+          "options": [
+            "Some people cannot do without a smartphone",
+            "Old people should not have a smartphone",
+            "The author ought to find another hobby",
+            "Families spend too much on phones"
+          ],
+          "correct": 0,
+          "steps": [
+            "Elle s'occupe de son père âgé : elle ne peut pas se permettre de manquer un message."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-10",
+          "difficulty": "Intermédiaire",
+          "question": "What does the author say about the 1,214 messages?",
+          "options": [
+            "Fewer than ten were important",
+            "Most came from five people",
+            "Nine of them were never answered",
+            "They took two days to read"
+          ],
+          "correct": 0,
+          "steps": [
+            "« nine had really mattered » : neuf seulement comptaient vraiment. La lecture a pris deux heures."
+          ]
+        },
+        {
+          "id": "ang-exam-a10-11",
+          "difficulty": "Application directe",
+          "question": "At the end of the month, the author:",
+          "options": [
+            "goes back to the smartphone, but uses it less",
+            "gives up smartphones for good",
+            "goes back to exactly the same habits",
+            "keeps both phones, one for work"
+          ],
+          "correct": 0,
+          "steps": [
+            "Il dort dans la cuisine et la plupart des applications ont été supprimées."
           ]
         }
       ]

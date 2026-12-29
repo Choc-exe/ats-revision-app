@@ -26,6 +26,9 @@ const CHAPTER_FILES = ["course.mdx", "summary.mdx", "flashcards.json", "qcm.json
 const DRAWN = fs.readFileSync(path.join(ROOT, "src/components/mdx/SchemaPlaceholder.tsx"), "utf-8");
 
 const problems = [];
+/** Questions reliées à un vrai sujet, et questions qui existent dans ces sujets. */
+const references = [];
+let official = new Set();
 const ids = new Map();
 const relative = (file) => path.relative(ROOT, file).replaceAll("\\", "/");
 const inTarget = (file) => file === target || file.startsWith(target + path.sep);
@@ -56,6 +59,13 @@ function checkId(file, id) {
   ids.set(id, file);
 }
 
+/** Points de langue du test d'anglais, avec leur part dans un vrai sujet : LANGUAGE_POINTS, dans src/lib/english.ts. */
+const POINTS = new Map(
+  [...fs.readFileSync(path.join(ROOT, "src/lib/english.ts"), "utf-8").matchAll(/^  "?([a-z-]+)"?: \{ label: .+?, share: (\d+) \}/gm)].map(
+    ([, point, share]) => [point, Number(share)]
+  )
+);
+
 function readJson(file) {
   try {
     return JSON.parse(fs.readFileSync(file, "utf-8").replace(/^\uFEFF/, ""));
@@ -74,6 +84,8 @@ function checkQuestion(file, question) {
   if (options[question.correct] === undefined) report(file, `${where}« correct » ne désigne aucun choix`);
   if (!DIFFICULTIES.includes(question.difficulty)) report(file, `${where}difficulté inconnue « ${question.difficulty} »`);
   if (!question.steps?.length) report(file, `${where}pas de corrigé (steps)`);
+  if (question.point !== undefined && !POINTS.has(question.point)) report(file, `${where}point de langue inconnu « ${question.point} »`);
+  for (const reference of question.official ?? []) references.push([file, `${where}« ${reference} »`, reference]);
   const explanation = [...(question.steps ?? []), question.trap ?? ""];
   for (const [, letter] of explanation.join(" ").matchAll(/\[\[([A-F])\]\]/g)) {
     if (options["ABCDEF".indexOf(letter)] === undefined) report(file, `${where}le corrigé cite [[${letter}]], qui n'existe pas`);
@@ -87,6 +99,47 @@ function checkQuestion(file, question) {
     if (/[$`]/.test(question.keyFormula)) checkText(file, question.keyFormula, where);
     else checkFormula(file, question.keyFormula, where);
   }
+}
+
+/** Textes du test d'anglais : trous numérotés à la suite, et passages soulignés repris dans les questions. */
+function checkArticle(file, article) {
+  const where = `« ${article.title} », `;
+  const questions = article.questions ?? [];
+  const blanks = [...article.text.matchAll(/\[(\d+)\]/g)].map((match) => Number(match[1]));
+  const words = [...article.text.matchAll(/__(.+?)__/g)].map((match) => match[1].toLowerCase());
+  if (!["cloze", "words", "reading", undefined].includes(article.kind)) report(file, `${where}« kind » inconnu`);
+  if (article.kind === "cloze" && blanks.join() !== questions.map((_, index) => index + 1).join()) {
+    report(file, `${where}les trous ne correspondent pas aux ${questions.length} questions`);
+  }
+  if (article.kind !== "cloze" && blanks.length > 0) report(file, `${where}des trous dans un texte qui n'en a pas`);
+  for (const word of words) {
+    if (!questions.some((question) => question.question.toLowerCase().includes(word))) report(file, `${where}« ${word} » est souligné sans question`);
+  }
+}
+
+/** Corrigés des vrais sujets : une lettre et une explication par question, jamais le texte du sujet. */
+function checkOfficial(file, papers) {
+  const counts = new Map([...POINTS.keys()].map((point) => [point, 0]));
+  const known = new Set();
+  for (const [year, paper] of Object.entries(papers)) {
+    if (!paper.pdf?.startsWith("https://www.concoursats.fr/pdfs/ats/annales/")) report(file, `${year}, adresse du sujet à vérifier`);
+    if (!(paper.mean > 0 && paper.mean < 20)) report(file, `${year}, moyenne à indiquer`);
+    paper.parts.forEach((part, rank) => {
+      part.answers.forEach((answer, index) => {
+        const where = `${year}, question ${part.from + index}, `;
+        known.add(`${year}-${part.from + index}`);
+        if (!/^[a-d]{1,2}$/.test(answer.right)) report(file, `${where}réponse « ${answer.right} »`);
+        if (!answer.why) report(file, `${where}pas d'explication`);
+        if (rank === 0 !== POINTS.has(answer.point)) report(file, `${where}point de langue « ${answer.point} »`);
+        if (answer.point) counts.set(answer.point, counts.get(answer.point) + 1);
+      });
+    });
+  }
+  for (const [point, share] of POINTS) {
+    const average = counts.get(point) / Object.keys(papers).length;
+    if (Math.abs(average - share) >= 1) report(file, `${point} : ${average} questions par sujet, et ${share} dans src/lib/english.ts`);
+  }
+  return known;
 }
 
 /** Exercice de khôlle : content/kholles/<matière>.json. */
@@ -234,9 +287,18 @@ for (const entry of fs.readdirSync(CONTENT, { recursive: true, withFileTypes: tr
   } else if (entry.name === "concours.json") {
     const exam = readJson(file);
     [...(exam?.language ?? []), ...(exam?.articles ?? []).flatMap((a) => a.questions)].forEach((q) => checkQuestion(file, q));
+    exam?.language.filter((question) => !question.point).forEach((question) => report(file, `${question.id}, pas de point de langue (point)`));
+    exam?.articles.forEach((article) => checkArticle(file, article));
+  } else if (entry.name === "annales.json") {
+    const papers = readJson(file);
+    if (papers) official = checkOfficial(file, papers);
   } else if (parts[0] === "kholles") {
     readJson(file)?.forEach((exercise) => checkOral(file, exercise));
   }
+}
+
+for (const [file, where, reference] of references) {
+  if (!official.has(reference)) report(file, `${where} n'est pas une question d'un vrai sujet`);
 }
 
 if (problems.length > 0) {

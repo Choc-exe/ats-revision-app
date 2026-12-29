@@ -9,7 +9,7 @@ import { correctLetter, prepareQuestion } from "@/lib/qcm";
 import { chapterKey, getChapterResults, getSrsRecords, markLater, rateFlashcardSrs, recordAnswer, recordQcmMistake, recordQcmSuccess, saveSession, type SrsRating } from "@/lib/srs-storage";
 import { FlashcardFace, RATINGS } from "@/components/modules/FlashcardDeck";
 import ActionBar, { Key } from "@/components/modules/ActionBar";
-import QuestionCard, { ignoreShortcut, QuestionCorrection, showCorrection, useQuestionShortcuts } from "@/components/modules/QuestionCard";
+import QuestionCard, { ignoreShortcut, QuestionCorrection, showCorrection, showNext, useQuestionShortcuts } from "@/components/modules/QuestionCard";
 
 export interface SessionAnswer {
   /** Nom affiché au bilan : le chapitre, ou la partie d'anglais. */
@@ -97,8 +97,9 @@ export default function SessionRun({
     setFlipped(false);
     if (index + 1 >= queue.length) finish();
     else setIndex(index + 1);
-    window.scrollTo({ top: 0 });
-  }, [index, queue.length, finish]);
+    const upcoming = queue[index + 1]?.item;
+    showNext(question, upcoming?.kind === "question" ? upcoming.item.question : undefined);
+  }, [index, queue, question, finish]);
 
   const note = (source: QcmBankItem, result: SessionAnswer["result"]) =>
     summary.current.answers.push({
