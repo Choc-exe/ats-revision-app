@@ -119,7 +119,7 @@ export default function OfficialSheet({ paper }: { paper: OfficialPaper }) {
         <Intro paper={paper} count={items.length} onBegin={begin} />
       ) : running ? (
         <div className={beside ? "grid h-[calc(100dvh-9rem)] min-h-[32rem] grid-cols-[minmax(0,1fr)_20rem] gap-4" : ""}>
-          {beside && <PaperFrame year={year} pdf={pdf} onHide={() => setHidden(true)} />}
+          {beside && <PaperFrame subject="Anglais" year={year} pdf={pdf} onHide={() => setHidden(true)} />}
           <section aria-label="Feuille de réponses" className={`${card} ${beside ? "flex min-h-0 flex-col overflow-hidden" : ""}`}>
             <div
               className={`z-10 flex items-center justify-between gap-3 rounded-t-2xl border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm ${

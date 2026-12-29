@@ -1,0 +1,799 @@
+---
+title: "Une machine à injecter le plastique"
+pdf: "https://www.concoursats.fr/pdfs/ats/annales/2026/SI_ATS_959_2026.pdf"
+report: "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+duration: "5h"
+mean: 9.27
+---
+
+* **Programme.** C'est le premier sujet depuis le nouveau programme (rentrée 2025) : toutes les questions sont utiles.
+* **Calculatrice.** Elle était autorisée pour ce sujet. La notice 2027 l'interdit à l'écrit : essaie de faire les calculs à la main.
+* **Temps.** 64 questions en 5 h, soit moins de 5 minutes par question. Les parties sont indépendantes.
+* **Deux erreurs dans le sujet.** Sur les documents réponses 2 et 3, lis $\pi$ au lieu de $\frac{\pi}{2}$, et $\frac{5\pi}{3}$ au lieu de $\frac{10\pi}{3}$. À la question 62, on utilise les résultats des questions 59 et 61.
+* **Conseils du jury.** Vérifie les unités de chaque résultat. Justifie chaque étape. Ne donne qu'une réponse par question : avec deux réponses, tu perds les points. Traite la mécanique et l'électricité.
+
+<Partie titre="Cadence de fabrication">
+
+<Question n="1" page="6" titre="Durée d'un cycle pour tenir la cadence" cours="sii/05-ingenierie-systeme-conception-exp#les-5-diagrammes-sysml-a-savoir-lire">
+
+L'exigence 112 (annexe 1) demande $6000$ pièces par heure. Le moule en fait $10$ à la fois, donc il faut $\frac{6000}{10} = 600$ cycles par heure :
+
+$$t_{moy} = \frac{3600}{600} = 6{,}0\ \text{s}$$
+
+<Jury>Certains confondent la cadence (des pièces par heure) et la durée d'un cycle (des secondes).</Jury>
+
+</Question>
+
+<Question n="2" page="6" titre="Débit de matière pendant l'injection" cours="physique-chimie/04-fluides-repos-ecoulement#approche-eulerienne-lignes-de-courant-et-debits">
+
+La vis pousse la matière comme un piston. Le débit est la section multipliée par la vitesse :
+
+$$Q_i = \frac{\pi D_f^2}{4}\,v_i$$
+
+Avec $D_f = 4\ \text{cm}$ et $v_i = 12\ \text{cm}\cdot\text{s}^{-1}$ : $Q_i = 4\pi \times 12 \approx 151\ \text{cm}^3\cdot\text{s}^{-1}$.
+
+**Astuce.** Passe tout en centimètres dès le début : il n'y a plus rien à convertir à la fin.
+
+</Question>
+
+<Question n="3" page="6" titre="Durée de l'injection" cours="physique-chimie/04-fluides-repos-ecoulement#approche-eulerienne-lignes-de-courant-et-debits">
+
+$$t_i = \frac{V_p}{Q_i} = \frac{4V_p}{\pi D_f^2\,v_i} = \frac{210}{151} \approx 1{,}4\ \text{s}$$
+
+<Jury>Les questions 2 et 3 sont bien réussies. Les erreurs sont surtout des conversions : vérifier que le résultat est bien en secondes suffit à les voir.</Jury>
+
+</Question>
+
+<Question n="4" page="7" titre="Durée de l'éjection" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+Les éjecteurs font un **aller et un retour** à vitesse constante. Ils parcourent donc deux fois la course :
+
+$$t_e = \frac{2\,x_e}{v_e} = \frac{2 \times 0{,}15}{0{,}3} = 1{,}0\ \text{s}$$
+
+<Jury>Beaucoup de candidats oublient le retour.</Jury>
+
+</Question>
+
+<Question n="5" page="7" titre="Allure de la vitesse du moule" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+La vitesse monte en ligne droite jusqu'à $0{,}6\ \text{m}\cdot\text{s}^{-1}$, reste constante, puis redescend avec la même pente. Les durées indiquées sur le tracé viennent de la question 6.
+
+<SchemaPlaceholder src="/images/annales/sii-2026-trapeze.svg" alt="Vitesse du moule en fonction du temps : elle monte de 0 à 0,6 mètre par seconde en 0,6 seconde, reste constante jusqu'à 0,72 seconde, puis redescend à 0 en 1,32 seconde" caption="La loi de vitesse en trapèze. L'aire sous la courbe est la distance parcourue." />
+
+</Question>
+
+<Question n="6" page="7" titre="Durée minimale d'une ouverture ou d'une fermeture" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+* **Accélération** : $t_1 = \frac{v_{max}}{a_{max}} = 0{,}6\ \text{s}$. La distance est l'aire d'un triangle : $\frac{0{,}6 \times 0{,}6}{2} = 0{,}18\ \text{m}$.
+* **Freinage** : même durée, même distance.
+* **Vitesse constante** : il reste $0{,}432 - 2 \times 0{,}18 = 0{,}072\ \text{m}$, parcourus en $\frac{0{,}072}{0{,}6} = 0{,}12\ \text{s}$.
+
+$$t_{o/f} = 0{,}6 + 0{,}12 + 0{,}6 = 1{,}32\ \text{s}$$
+
+**Formule directe** : $t_{o/f} = \frac{\Delta x}{v_{max}} + \frac{v_{max}}{a_{max}} = 0{,}72 + 0{,}6 = 1{,}32\ \text{s}$.
+
+<Jury>Les difficultés viennent d'une lecture trop rapide des données : les trois phases du mouvement ne sont pas reconnues.</Jury>
+
+</Question>
+
+<Question n="7" page="7" titre="Durée d'un cycle complet" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+Un cycle contient une fermeture, une injection, une ouverture et une éjection, sans chevauchement :
+
+$$t_{cycl} = 2\,t_{o/f} + t_i + t_e = 2 \times 1{,}32 + 1{,}39 + 1{,}0 \approx 5{,}0\ \text{s}$$
+
+<Jury>L'erreur la plus fréquente est de ne compter qu'un mouvement du moule au lieu de deux.</Jury>
+
+</Question>
+
+<Question n="8" page="7" titre="La cadence est-elle tenue ?" cours="sii/05-ingenierie-systeme-conception-exp#les-5-diagrammes-sysml-a-savoir-lire">
+
+$5{,}0\ \text{s} < 6{,}0\ \text{s}$ : l'exigence 112 est respectée. La machine peut produire environ $\frac{3600}{5{,}03} \times 10 \approx 7150$ pièces par heure.
+
+**À retenir.** Une conclusion compare toujours deux nombres et cite l'exigence.
+
+</Question>
+
+</Partie>
+
+<Partie titre="Géométrie et vitesse du moteur">
+
+<Question n="9" page="8" titre="Figures de changement de base" cours="sii/02-cinematique-solide#2-vecteurs-position-vitesse-acceleration-et-derivation-vectorielle">
+
+On dessine une figure par angle, avec un angle **petit et positif**, même si $\beta$ et $\varphi$ sont négatifs dans la position dessinée par le sujet. Les trois bases ont le même vecteur $\vec{z}_0$.
+
+<SchemaPlaceholder src="/images/annales/sii-2026-bases.svg" alt="Trois figures planes : la base 2 est tournée de l'angle bêta par rapport à la base 0, la base 3 de l'angle thêta et la base 4 de l'angle phi, autour du même axe z0" caption="Les trois rotations autour de l'axe commun." />
+
+<Jury>Question réussie par presque tous. Les rares erreurs viennent du sens des angles.</Jury>
+
+</Question>
+
+<Question n="10" page="8" titre="Fermeture géométrique sur OABO" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+Relation de Chasles sur la boucle : $\vec{OA} + \vec{AB} + \vec{BO} = \vec{0}$, donc
+
+$$\lambda\,\vec{x}_0 + h\,\vec{y}_0 + d\,\vec{x}_2 - e\,\vec{x}_3 = \vec{0}$$
+
+On projette avec $\vec{x}_2 = \cos\beta\,\vec{x}_0 + \sin\beta\,\vec{y}_0$ et $\vec{x}_3 = \cos\theta\,\vec{x}_0 + \sin\theta\,\vec{y}_0$ :
+
+* sur $\vec{x}_0$ : $\lambda + d\cos\beta - e\cos\theta = 0$ ;
+* sur $\vec{y}_0$ : $h + d\sin\beta - e\sin\theta = 0$.
+
+<Jury>La boucle est souvent bien écrite. Les points se perdent sur les signes des projections, et quand un vecteur est écrit égal à un nombre.</Jury>
+
+</Question>
+
+<Question n="11" page="9" titre="Éliminer l'angle β" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+On isole les termes en $\beta$ :
+
+$$d\cos\beta = e\cos\theta - \lambda \quad ; \quad d\sin\beta = e\sin\theta - h$$
+
+On élève au carré et on additionne. Comme $\cos^2 + \sin^2 = 1$, l'angle $\beta$ disparaît :
+
+$$d^2 = e^2 + \lambda^2 + h^2 - 2e\lambda\cos\theta - 2eh\sin\theta$$
+
+C'est bien la forme demandée, avec :
+
+$$P = 2e\lambda \quad ; \quad Q = 2eh \quad ; \quad R = e^2 + \lambda^2 + h^2 - d^2$$
+
+**À retenir.** Pour éliminer un angle : l'isoler, élever au carré, additionner.
+
+</Question>
+
+<Question n="12" page="9" titre="Exprimer θ" cours="mathematiques/01-nombres-complexes#applications-trigonometriques">
+
+Avec l'angle $\psi$ défini par le sujet, la relation devient :
+
+$$\cos\psi\cos\theta + \sin\psi\sin\theta = \cos(\theta - \psi) = \frac{R}{\sqrt{P^2 + Q^2}}$$
+
+Il y a donc deux solutions :
+
+$$\theta = \psi \pm \arccos\left(\frac{R}{\sqrt{P^2 + Q^2}}\right) \quad \text{avec} \quad \tan\psi = \frac{Q}{P}$$
+
+Si $P > 0$, $\psi = \arctan\frac{Q}{P}$. Si $P < 0$, $\psi = \pi + \arctan\frac{Q}{P}$, car $\sin\psi$ est toujours positif ici.
+
+**Quel signe choisir ?** Moule fermé, $\theta = 0$ et l'annexe 3 montre que $A$ est au-dessus de $B$ : $\lambda = e$ et $h = d$. Alors $R = 2e^2 = P$, donc l'arccosinus vaut $\psi$. Il faut le signe **moins** pour obtenir $\theta = 0$. Avec ce signe, la formule redonne bien la courbe de la figure 8.
+
+<Jury>Questions 11 et 12 moins réussies. Peu de candidats voient la simplification après l'élévation au carré, ou font apparaître l'arctangente.</Jury>
+
+</Question>
+
+<Question n="13" page="10" titre="Déplacement de l'écrou, lu sur la figure 8" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+* Moule fermé, $\theta = 0^\circ$ : la courbe arrive sur l'axe en $\lambda = 150\ \text{mm}$.
+* Moule ouvert, $\theta = 90^\circ$ : $\lambda \approx -210\ \text{mm}$.
+
+$$\Delta\lambda = 150 - (-210) \approx 360\ \text{mm}$$
+
+Une lecture à quelques millimètres près est acceptable. Ne perds pas le signe de $-210$.
+
+</Question>
+
+<Question n="14" page="10" titre="Vitesse moyenne de l'écrou" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+$$\dot\lambda_{moy} = \frac{\Delta\lambda}{\Delta t} = \frac{0{,}36}{1{,}2} = 0{,}30\ \text{m}\cdot\text{s}^{-1}$$
+
+<Jury>Question bien réussie. À la question 13, quelques lectures imprécises ont donné des résultats faux.</Jury>
+
+</Question>
+
+<Question n="15" page="11" titre="Relation entre la vitesse de l'écrou et celle de la vis" cours="sii/02-cinematique-solide#rapport-de-transmission-des-transmetteurs-de-puissance-usuels">
+
+À chaque tour de vis, l'écrou avance d'un pas. En une minute, la vis fait $N_{6/0}$ tours, donc l'écrou parcourt $p_v\,N_{6/0}$. On divise par $60$ pour avoir des mètres par seconde :
+
+$$\dot\lambda_{moy} = \frac{p_v\,N_{6/0}}{60}$$
+
+Unités : $\frac{\text{m}}{\text{tr}} \times \frac{\text{tr}}{\text{min}} \times \frac{\text{min}}{\text{s}} = \frac{\text{m}}{\text{s}}$. Il n'y a **pas** de $2\pi$ ici, car la vitesse est déjà en tours.
+
+</Question>
+
+<Question n="16" page="11" titre="Vitesse du moteur" cours="sii/02-cinematique-solide#rapport-de-transmission-des-transmetteurs-de-puissance-usuels">
+
+La courroie crantée ne glisse pas, donc $Z_m\,N_m = Z_6\,N_{6/0}$ :
+
+$$N_m = \frac{Z_6}{Z_m}\,N_{6/0} = \frac{Z_6}{Z_m} \times \frac{60\,\dot\lambda_{moy}}{p_v}$$
+
+$N_{6/0} = \frac{60 \times 0{,}30}{0{,}03} = 600\ \text{tr}\cdot\text{min}^{-1}$, puis $N_m = 3 \times 600 = 1800\ \text{tr}\cdot\text{min}^{-1}$. On retrouve la vitesse de l'exigence 1121.
+
+**Vérifie le sens.** La grande poulie ($90$ dents) tourne moins vite que la petite ($30$ dents) : le moteur doit tourner plus vite que la vis.
+
+<Jury>Questions 15 et 16 : beaucoup de résultats dont les unités ne vont pas, ou sans unité. La relation des poulies n'est pas toujours connue.</Jury>
+
+</Question>
+
+<Question n="17" page="11" titre="Distance OD, moule ouvert" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+Pour $\theta = 90^\circ$ (dernier dessin de l'annexe 3), $OC$ est vertical et $OD$ horizontal. Le triangle $OCD$ est rectangle en $O$ et son hypoténuse est la bielle $CD = L$ :
+
+$$OD = \sqrt{L^2 - (2e)^2} = \sqrt{400^2 - 300^2} \approx 265\ \text{mm}$$
+
+**À la main** : $\sqrt{70\,000} = 100\sqrt{7} \approx 265$.
+
+</Question>
+
+<Question n="18" page="11" titre="Distance OD, moule fermé, et ouverture du moule" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+Pour $\theta = 0^\circ$ (premier dessin de l'annexe 3), $O$, $C$ et $D$ sont alignés :
+
+$$OD = 2e + L = 300 + 400 = 700\ \text{mm}$$
+
+$$\Delta x = 700 - 265 = 435\ \text{mm}$$
+
+L'exigence 1211 demande au moins $400\ \text{mm}$ : elle est respectée.
+
+<Jury>Beaucoup n'ont pas vu que les positions extrêmes donnent un triangle rectangle ou des points alignés, pourtant dessinés en annexe. Le théorème de Pythagore est souvent mal appliqué, et la question 18 parfois oubliée.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Étude des liaisons">
+
+<Question n="19" page="12" titre="Graphe de structure" cours="sii/02-cinematique-solide#liaison-equivalente">
+
+<SchemaPlaceholder src="/images/annales/sii-2026-graphe.svg" alt="Graphe de structure : les solides 0 et 1 sont reliés par deux pivots glissants d'axes K x0 et J x0 ; 0 et 6 par un pivot d'axe M x0 ; 1 et 6 par une liaison hélicoïdale d'axe L x0" caption="Chaque solide apparaît une seule fois, et chaque liaison est un trait." />
+
+Les deux liaisons entre $0$ et $1$ relient directement les mêmes solides : elles sont **en parallèle**.
+
+<Jury>Le graphe est souvent juste. Deux erreurs reviennent : dessiner deux fois le même solide, et ne mettre qu'un seul pivot glissant entre 0 et 1.</Jury>
+
+</Question>
+
+<Question n="20" page="13" titre="Torseurs du pivot glissant en K" cours="sii/02-cinematique-solide#les-liaisons-normalisees-usuelles">
+
+Un pivot glissant d'axe $(K, \vec{x}_0)$ permet une rotation autour de $\vec{x}_0$ et une translation suivant $\vec{x}_0$. Dans la base $(\vec{x}_0, \vec{y}_0, \vec{z}_0)$ :
+
+$$\left\{\mathcal{V}_{1/0}\right\} = \left\{\begin{array}{cc} \omega_K & v_K \\ 0 & 0 \\ 0 & 0 \end{array}\right\}_K \quad ; \quad \left\{\mathcal{T}_{0 \to 1}\right\} = \left\{\begin{array}{cc} 0 & 0 \\ Y_K & M_K \\ Z_K & N_K \end{array}\right\}_K$$
+
+**N'oublie pas** d'écrire le point ($K$) et la base à côté de chaque tableau.
+
+**Vérification.** La liaison est parfaite : là où il y a un mouvement possible, l'effort est nul, et inversement. Les deux tableaux se complètent.
+
+</Question>
+
+<Question n="21" page="13" titre="Liaison équivalente" cours="sii/02-cinematique-solide#liaison-equivalente">
+
+**Avec les torseurs cinématiques.** En parallèle, les deux liaisons imposent le même mouvement de $1$ par rapport à $0$. On écrit les deux torseurs au point $K$.
+
+La liaison en $J$ donne $\vec\Omega = \omega_J\,\vec{x}_0$ et $\vec{V}(J) = v_J\,\vec{x}_0$. On change de point, avec $\vec{KJ} = 2a\,\vec{z}_0$ :
+
+$$\vec{V}(K) = \vec{V}(J) + \vec{KJ} \wedge \vec\Omega = v_J\,\vec{x}_0 + 2a\,\omega_J\,\vec{y}_0$$
+
+On égale avec la liaison en $K$ :
+
+* rotation : $\omega_K = \omega_J$ ;
+* translation suivant $\vec{x}_0$ : $v_K = v_J$ ;
+* translation suivant $\vec{y}_0$ : $0 = 2a\,\omega_J$, donc $\omega_J = 0$.
+
+Il ne reste qu'une translation suivant $\vec{x}_0$ : la liaison équivalente est une **glissière de direction $\vec{x}_0$**.
+
+$$\left\{\mathcal{V}_{1/0}\right\} = \left\{\begin{array}{cc} 0 & v \\ 0 & 0 \\ 0 & 0 \end{array}\right\}$$
+
+**Avec les torseurs statiques**, les efforts des deux liaisons s'additionnent. On choisit le point $L$, au milieu :
+
+$$\left\{\mathcal{T}_{0 \to 1}\right\} = \left\{\begin{array}{cc} 0 & a\,(Y_K - Y_J) \\ Y_K + Y_J & M_K + M_J \\ Z_K + Z_J & N_K + N_J \end{array}\right\}_L$$
+
+Une seule composante est nulle, la résultante suivant $\vec{x}_0$ : c'est encore une glissière de direction $\vec{x}_0$. Une seule des deux méthodes suffit.
+
+<Jury>Beaucoup écrivent « glissière » sans aller au bout de la démonstration. C'est elle qui rapporte les points.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Couple du moteur">
+
+<Question n="22" page="15" titre="Moment d'inertie de la vis" cours="sii/03-statique-dynamique-pfd#centre-d-inertie-matrice-d-inertie-et-torseurs-cinetique-dynamique">
+
+Masse de la vis : volume $\times$ masse volumique, soit $m = \rho\,\frac{\pi d_v^2}{4}\,L_v$. Son rayon est $\frac{d_v}{2}$ :
+
+$$J_v = \frac{1}{2}\,m\left(\frac{d_v}{2}\right)^2 = \frac{\pi\,\rho\,L_v\,d_v^4}{32}$$
+
+Unités : $\text{kg}\cdot\text{m}^{-3} \times \text{m} \times \text{m}^4 = \text{kg}\cdot\text{m}^2$. C'est bien un moment d'inertie.
+
+<Jury>Réponses souvent incomplètes : la masse n'est pas remplacée par la masse volumique et les dimensions, ou le volume du cylindre est faux.</Jury>
+
+</Question>
+
+<Question n="23" page="15" titre="Vitesse du moule en fonction de celle du moteur" cours="sii/02-cinematique-solide#rapport-de-transmission-des-transmetteurs-de-puissance-usuels">
+
+On suit la chaîne, du moteur vers le moule :
+
+$$\omega_v = r\,\omega_m \quad ; \quad \dot\lambda = \frac{p_v}{2\pi}\,\omega_v \quad ; \quad \dot{x} = i\,\dot\lambda$$
+
+$$\dot{x} = \frac{p_v}{2\pi}\,r\,i\,\omega_m$$
+
+**Pourquoi $2\pi$ ici et pas à la question 15 ?** La vitesse est maintenant en **radians** par seconde et le pas en mètres par **tour**. Un tour vaut $2\pi$ radians, donc on **divise** par $2\pi$.
+
+<Jury>Nombreuses erreurs qu'un contrôle des unités aurait montrées. Le facteur $2\pi$ est souvent mal utilisé.</Jury>
+
+</Question>
+
+<Question n="24" page="15" titre="Énergie cinétique et inertie équivalente" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+Trois éléments comptent : l'arbre moteur et la vis en rotation, le moule en translation.
+
+$$E_{c(S/0)} = \frac{1}{2}J_m\,\omega_m^2 + \frac{1}{2}J_v\,\omega_v^2 + \frac{1}{2}M\,\dot{x}^2$$
+
+On remplace $\omega_v = r\,\omega_m$ et $\dot{x} = k\,\omega_m$ :
+
+$$E_{c(S/0)} = \frac{1}{2}\left(J_m + r^2 J_v + k^2 M\right)\omega_m^2 \quad \Longrightarrow \quad J_{eq} = J_m + r^2 J_v + k^2 M$$
+
+<Jury>Un des trois termes manque souvent. Fais la liste des pièces qui bougent avant d'écrire.</Jury>
+
+</Question>
+
+<Question n="25" page="15" titre="Bilan des puissances" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+Le bâti $0$ est supposé galiléen.
+
+**Puissances extérieures :**
+* moteur (le stator est fixé au bâti, donc hors de $S$) : $C_m\,\omega_m$ ;
+* poids du moule : nulle, car le poids est vertical et la vitesse horizontale. L'arbre et la vis tournent autour d'un axe qui passe par leur centre de gravité : nulle aussi ;
+* liaisons avec le bâti : nulle, car elles sont parfaites.
+
+**Puissances intérieures :** nulles, car les liaisons sont parfaites et les rendements égaux à $1$. On y range aussi la courroie et les pièces $2'$, $3'$ et $4'$, de masse négligée.
+
+</Question>
+
+<Question n="26" page="15" titre="Théorème de l'énergie cinétique" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+Dans le référentiel galiléen lié au bâti :
+
+$$\frac{\mathrm{d}E_{c(S/0)}}{\mathrm{d}t} = \mathcal{P}_{ext} + \mathcal{P}_{int} \quad \Longrightarrow \quad J_{eq}\,\omega_m\,\dot\omega_m = C_m\,\omega_m$$
+
+On simplifie par $\omega_m$, qui n'est pas nul pendant le mouvement :
+
+$$C_m = J_{eq}\,\dot\omega_m$$
+
+<Jury>Pour les questions 25 à 27 : la puissance du moteur est extérieure, pas intérieure. Peu de candidats justifient que celle du poids est nulle, ou disent que le référentiel est galiléen. Utilise directement l'inertie équivalente, le calcul tient en deux lignes.</Jury>
+
+</Question>
+
+<Question n="27" page="15" titre="Valeur du couple moteur" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+On dérive $\dot{x} = k\,\omega_m$ : $\dot\omega_m = \frac{\ddot{x}}{k} = \frac{1}{2{,}4 \cdot 10^{-3}} \approx 417\ \text{rad}\cdot\text{s}^{-2}$.
+
+$$C_m = J_{eq}\,\frac{\ddot{x}}{k} = 2 \cdot 10^{-2} \times 417 \approx 8{,}3\ \text{N}\cdot\text{m}$$
+
+</Question>
+
+<Question n="28" page="15" titre="Choix du moteur dans l'annexe 4" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Il faut une vitesse nominale d'au moins $1900\ \text{tr}\cdot\text{min}^{-1}$ **et** un couple nominal d'au moins $9\ \text{N}\cdot\text{m}$.
+
+* Les moteurs à $4$ et $6$ pôles tournent à moins de $1500\ \text{tr}\cdot\text{min}^{-1}$ : trop lents. On prend un moteur à $2$ pôles.
+* Le LS 90 L ($2{,}2\ \text{kW}$) donne $7{,}30\ \text{N}\cdot\text{m}$ : trop faible.
+* Le **LS 100 L de $3\ \text{kW}$, à $2$ pôles**, donne $10\ \text{N}\cdot\text{m}$ à $2860\ \text{tr}\cdot\text{min}^{-1}$ : il convient. C'est le plus petit possible.
+
+**Contrôle.** La puissance utile est $9 \times \frac{2\pi \times 1900}{60} \approx 1{,}8\ \text{kW}$, moins que $3\ \text{kW}$.
+
+<Jury>Question indépendante, que beaucoup n'ont pas essayée. Ceux qui l'ont faite ont souvent trouvé le bon moteur : ne la saute pas.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Coussinets des bielles">
+
+<Question n="29" page="17" titre="Effort sur chaque coussinet" cours="sii/03-statique-dynamique-pfd#principe-fondamental-de-la-statique-pfs-et-strategie-d-isolement">
+
+L'effort se répartit également entre les $4$ bielles :
+
+$$F_R = \frac{F}{4} = \frac{1000}{4} = 250\ \text{kN}$$
+
+</Question>
+
+<Question n="30" page="17" titre="Pression sur un coussinet" cours="physique-chimie/04-fluides-repos-ecoulement#forces-de-pression-surfaciques-et-volumiques">
+
+La surface à utiliser est la **surface projetée**, dessinée page 16. C'est un rectangle de côtés $d_{int}$ et $b$ :
+
+$$p = \frac{F_R}{d_{int}\,b} = \frac{250\,000}{75 \times 80} \approx 42\ \text{N}\cdot\text{mm}^{-2}$$
+
+**À retenir.** Des newtons divisés par des millimètres carrés donnent des $\text{N}\cdot\text{mm}^{-2}$, c'est-à-dire des mégapascals.
+
+</Question>
+
+<Question n="31" page="17" titre="Vérification de la pression" cours="sii/05-ingenierie-systeme-conception-exp#1-demarche-de-l-ingenieur-sii-triptyque-et-diagrammes-sysml">
+
+L'injection se fait moule immobile : on prend la limite en charge **statique**, $200\ \text{N}\cdot\text{mm}^{-2}$. Comme $42 < 200$, les coussinets conviennent, avec un coefficient de sécurité de $\frac{200}{42} \approx 4{,}8$.
+
+<Jury>La difficulté des questions 30 et 31 est de trouver la surface projetée, pourtant dessinée dans l'énoncé.</Jury>
+
+</Question>
+
+<Question n="32" page="17" titre="Vitesse de glissement dans un coussinet" cours="sii/02-cinematique-solide#composition-des-mouvements-et-vitesse-de-glissement">
+
+Le glissement a lieu sur le rayon intérieur $\frac{d_{int}}{2}$. Une vitesse est un rayon multiplié par une vitesse angulaire en $\text{rad}\cdot\text{s}^{-1}$ :
+
+$$v_{gliss} = \frac{d_{int}}{2} \times \frac{2\pi N_{4/5}}{60} = \frac{\pi\,d_{int}\,N_{4/5}}{60}$$
+
+</Question>
+
+<Question n="33" page="17" titre="Vérification de la vitesse de glissement" cours="sii/02-cinematique-solide#composition-des-mouvements-et-vitesse-de-glissement">
+
+Sur la figure 13, le maximum est d'environ $9{,}8\ \text{tr}\cdot\text{min}^{-1}$ :
+
+$$v_{gliss,\,max} = \frac{\pi \times 75 \times 9{,}8}{60} \approx 38\ \text{mm}\cdot\text{s}^{-1}$$
+
+La limite est $200\ \text{mm}\cdot\text{s}^{-1}$ : les coussinets conviennent aussi pour ce critère.
+
+<Jury>La lecture du graphique est bonne. C'est la relation entre vitesse, rayon et fréquence de rotation qui pose problème.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Température du fourreau">
+
+<Question n="34" page="19" titre="Équation différentielle du modèle thermique" cours="physique-chimie/05-transferts-thermiques#analogie-electrique-et-associations-de-resistances-thermiques">
+
+La puissance thermique joue le rôle d'un courant, et l'écart de température celui d'une tension. On écrit la **loi des nœuds** : la puissance des colliers se partage entre l'isolant et l'ensemble fourreau et vis.
+
+* Dans la résistance : $P_R = \frac{\Delta\theta}{R_{th}}$.
+* Dans la capacité : $P_C = C_{th}\,\frac{\mathrm{d}\Delta\theta}{\mathrm{d}t}$.
+
+$$P_{th}(t) = P_R + P_C = \frac{\Delta\theta(t)}{R_{th}} + C_{th}\,\frac{\mathrm{d}\Delta\theta(t)}{\mathrm{d}t}$$
+
+<Jury>Plus de 30 % des candidats utilisent la loi des mailles. Le sujet dit pourtant de traiter la puissance comme un courant.</Jury>
+
+</Question>
+
+<Question n="35" page="19" titre="Fonction de transfert H(p)" cours="sii/01-systemes-asservis-slci#hypotheses-slci-et-formalisme-de-laplace">
+
+Conditions de Heaviside : tout est nul au départ, donc dériver revient à multiplier par $p$.
+
+$$P_{th}(p) = \frac{\Delta\theta(p)}{R_{th}} + C_{th}\,p\,\Delta\theta(p) = \frac{1 + R_{th}C_{th}\,p}{R_{th}}\,\Delta\theta(p)$$
+
+$$H(p) = \frac{\Delta\theta(p)}{P_{th}(p)} = \frac{R_{th}}{1 + R_{th}C_{th}\,p}$$
+
+<Jury>Une factorisation suffit. Quand le résultat est donné, le correcteur regarde chaque étape : ne saute rien.</Jury>
+
+</Question>
+
+<Question n="36" page="19" titre="Ordre et classe" cours="sii/01-systemes-asservis-slci#fonction-de-transfert-et-forme-canonique">
+
+* **Ordre 1** : la plus grande puissance de $p$ au dénominateur est $1$.
+* **Classe 0** : on ne peut pas mettre $p$ en facteur au dénominateur, il n'y a pas d'intégrateur $\frac{1}{p}$.
+
+<Jury>Presque tous connaissent l'ordre. Moins de la moitié connaissent la classe : la réponse la plus fréquente est 1, et elle est fausse.</Jury>
+
+</Question>
+
+<Question n="37" page="20" titre="Fonction de transfert en boucle fermée" cours="sii/01-systemes-asservis-slci#3-algebre-des-schemas-blocs-ftbo-et-ftbf">
+
+Le retour est unitaire. On applique la formule de Black, puis on **remplace** $H(p)$ :
+
+$$\text{FTBF}_1(p) = \frac{K_p H(p)}{1 + K_p H(p)} = \frac{K_p R_{th}}{1 + K_p R_{th} + R_{th}C_{th}\,p}$$
+
+On divise en haut et en bas par $1 + K_p R_{th}$ pour obtenir la forme canonique :
+
+$$\text{FTBF}_1(p) = \frac{K_{BF}}{1 + \tau_{BF}\,p} \quad \text{avec} \quad K_{BF} = \frac{K_p R_{th}}{1 + K_p R_{th}} \quad \text{et} \quad \tau_{BF} = \frac{R_{th}C_{th}}{1 + K_p R_{th}}$$
+
+C'est un premier ordre de gain statique $K_{BF}$ (sans unité, un peu inférieur à $1$) et de constante de temps $\tau_{BF}$.
+
+<Jury>La formule est connue, mais une partie des candidats s'arrête là, sans remplacer $H(p)$ par son expression.</Jury>
+
+</Question>
+
+<Question n="38" page="20" titre="Stabilité" cours="sii/01-systemes-asservis-slci#a-la-stabilite">
+
+Non, aucun problème. La boucle fermée est un premier ordre. Son seul pôle est $-\frac{1}{\tau_{BF}}$, strictement négatif pour toute valeur de $K_p > 0$ : le système est **toujours stable**.
+
+<Jury>Peu de candidats savent qu'un premier ordre est stable quel que soit le gain.</Jury>
+
+</Question>
+
+<Question n="39" page="20" titre="Expression de l'écart ε(p)" cours="sii/01-systemes-asservis-slci#3-algebre-des-schemas-blocs-ftbo-et-ftbf">
+
+Le comparateur donne $\varepsilon(p) = \theta_c(p) - \theta(p)$, et la chaîne directe $\theta(p) = K_p H(p)\,\varepsilon(p)$. Donc :
+
+$$\varepsilon(p)\left(1 + K_p H(p)\right) = \theta_c(p) \quad \Longrightarrow \quad \varepsilon(p) = \frac{\theta_c(p)}{1 + K_p H(p)}$$
+
+En remplaçant $H(p)$ : $\varepsilon(p) = \frac{1 + R_{th}C_{th}\,p}{1 + K_p R_{th} + R_{th}C_{th}\,p}\,\theta_c(p)$.
+
+<Jury>La moitié des candidats lit correctement le comparateur, et très peu terminent le calcul. C'est la question clé de la partie : elle sert aussi aux questions 40 et 44.</Jury>
+
+</Question>
+
+<Question n="40" page="20" titre="Erreur statique et réglage de Kp" cours="sii/01-systemes-asservis-slci#b-la-precision-en-regime-permanent">
+
+Le système est stable, on peut appliquer le théorème de la valeur finale :
+
+$$\varepsilon_\infty = \lim_{p \to 0} p \times \frac{1 + R_{th}C_{th}\,p}{1 + K_p R_{th} + R_{th}C_{th}\,p} \times \frac{\theta_c}{p} = \frac{\theta_c}{1 + K_p R_{th}}$$
+
+L'erreur relative est donc $\frac{\varepsilon_\infty}{\theta_c} = \frac{1}{1 + K_p R_{th}}$. On veut qu'elle soit inférieure à $0{,}1\,\% = \frac{1}{1000}$ :
+
+$$1 + K_p R_{th} > 1000 \quad \Longrightarrow \quad K_p > \frac{999}{17{,}56 \cdot 10^{-3}} \approx 5{,}69 \cdot 10^4\ \text{W}\cdot\text{K}^{-1}$$
+
+<Jury>Le théorème est souvent récité, sans être appliqué. Il faut aller jusqu'à la condition sur le gain.</Jury>
+
+</Question>
+
+<Question n="41" page="20" titre="Améliorer la précision et la rapidité" cours="sii/01-systemes-asservis-slci#correcteur-proportionnel-p">
+
+Le terme $1 + K_p R_{th}$ est au dénominateur de l'erreur **et** de $\tau_{BF}$. En **augmentant $K_p$**, on réduit les deux : le système est plus précis et plus rapide. Il reste stable, puisque c'est un premier ordre.
+
+</Question>
+
+<Question n="42" page="20" titre="Correcteur qui annule l'erreur statique" cours="sii/01-systemes-asservis-slci#correcteur-proportionnel-integral-pi">
+
+Un correcteur avec une **action intégrale**, par exemple proportionnel intégral. Il ajoute un intégrateur $\frac{1}{p}$ dans la boucle ouverte : la classe passe à $1$ et l'erreur statique devient nulle, quel que soit $K_p$.
+
+<Jury>Les trois quarts des candidats connaissent cet effet.</Jury>
+
+</Question>
+
+<Question n="43" page="20" titre="Temps de réponse avec Kp = 60 000" cours="sii/01-systemes-asservis-slci#systeme-fondamental-du-premier-ordre">
+
+$R_{th}C_{th} = 17{,}56 \cdot 10^{-3} \times 158 \cdot 10^3 \approx 2774\ \text{s}$ et $1 + K_p R_{th} = 1 + 1053{,}6 \approx 1055$.
+
+$$\tau_{BF} = \frac{2774}{1055} \approx 2{,}63\ \text{s} \quad ; \quad t_{r5\%} \approx 3\,\tau_{BF} \approx 7{,}9\ \text{s}$$
+
+L'exigence 141 demande moins de $8\ \text{s}$ : elle est respectée, de peu. L'erreur statique vaut $\frac{1}{1055} \approx 0{,}095\,\%$ : l'exigence 142 l'est aussi.
+
+<Jury>Bien réussie par ceux qui ont la bonne constante de temps et connaissent la règle des $3\,\tau$.</Jury>
+
+</Question>
+
+<Question n="44" page="20" titre="Puissance demandée aux colliers" cours="sii/01-systemes-asservis-slci#3-algebre-des-schemas-blocs-ftbo-et-ftbf">
+
+Le correcteur donne $P_{th}(p) = K_p\,\varepsilon(p)$. Avec la question 39 :
+
+$$P_{th}(p) = \frac{K_p}{1 + K_p H(p)}\,\theta_c(p)$$
+
+<Jury>Ceux qui ont réussi la question 39 réussissent celle-ci.</Jury>
+
+</Question>
+
+<Question n="45" page="20" titre="Puissance au démarrage" cours="sii/01-systemes-asservis-slci#hypotheses-slci-et-formalisme-de-laplace">
+
+**Avec le théorème de la valeur initiale** : $f(0^+) = \lim_{p \to +\infty} p\,F(p)$. Quand $p$ devient très grand, $H(p)$ tend vers $0$ :
+
+$$P_{th}(0^+) = \lim_{p \to +\infty} p \times \frac{K_p}{1 + K_p H(p)} \times \frac{220}{p} = 220\,K_p = 1{,}32 \cdot 10^7\ \text{W} = 13{,}2\ \text{MW}$$
+
+**Sans le théorème.** Au premier instant, le fourreau n'a pas encore chauffé : l'écart vaut toute la consigne, $\varepsilon = 220$. Le correcteur demande donc $60\,000 \times 220 = 13{,}2\ \text{MW}$. C'est la bonne façon de vérifier.
+
+<Jury>Le théorème de la valeur initiale est souvent cité, très rarement bien appliqué.</Jury>
+
+</Question>
+
+<Question n="46" page="20" titre="Effet de la puissance limitée" cours="sii/01-systemes-asservis-slci#c-la-rapidite">
+
+Les colliers sont limités à $30\ \text{kW}$, environ $440$ fois moins que la puissance demandée. La température monte donc beaucoup moins vite : le temps de réponse à $5\,\%$ **augmente** nettement.
+
+<Jury>Certains écrivent que le temps de réponse augmente, donc que le système accélère. C'est l'inverse : un temps plus long veut dire un système plus lent.</Jury>
+
+</Question>
+
+<Question n="47" page="21" titre="Réglage du bloc saturation" cours="sii/01-systemes-asservis-slci#construire-et-transformer-un-schema-bloc">
+
+Le signal qui sort du bloc est la puissance $P_{th}$. Les bornes sont donc des **puissances** :
+
+* limite haute : $v_1 = 30\,000\ \text{W}$, la puissance maximale des colliers ;
+* limite basse : $v_2 = 0\ \text{W}$, car les colliers chauffent mais ne peuvent pas refroidir.
+
+<Jury>Très peu ont compris. À cause des noms $v_1$ et $v_2$, beaucoup répondent par des tensions. Les unités sont presque toujours oubliées. Regarde toujours quel signal passe dans le bloc.</Jury>
+
+</Question>
+
+<Question n="48" page="21" titre="Temps de réponse mesuré sur la simulation" cours="sii/01-systemes-asservis-slci#c-la-rapidite">
+
+La valeur finale est $220\,^\circ\text{C}$. On cherche l'instant où la courbe atteint $0{,}95 \times 220 = 209\,^\circ\text{C}$ : on lit $t_{r5\%} \approx 1400\ \text{s}$, soit environ $23$ minutes.
+
+**Écart avec la question 43.** On passe de $8$ secondes à $23$ minutes. Le calcul supposait un système linéaire, capable de fournir $13{,}2\ \text{MW}$. En réalité, la puissance est bloquée à $30\ \text{kW}$ pendant presque toute la montée.
+
+**Conclusion.** L'exigence 111 demande un préchauffage en moins de $30$ minutes : elle est respectée. Ne la confonds pas avec les $8\ \text{s}$ de l'exigence 141, qui concernent un ajout de matière et non le démarrage.
+
+**Attention.** À cause de la saturation, la courbe n'est pas celle d'un premier ordre. Mesurer $\tau$ à $63\,\%$ puis calculer $3\,\tau$ donne un résultat faux.
+
+<Jury>Les méthodes de mesure varient beaucoup. Certains candidats ont mesuré une constante de temps, puis l'ont multipliée par 3.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Alimentation de la machine asynchrone">
+
+<Question n="49" page="22" titre="Reconnaître les trois tensions" cours="sii/04-convertisseurs-machines#les-4-convertisseurs-statiques-au-programme-ats">
+
+* Courbe du bas : $u_1$, la sinusoïde du réseau, qui change de signe.
+* Courbe en haut à droite : $u_2$, la sortie du pont de diodes. C'est la sinusoïde redressée, $u_2 = |u_1|$.
+* Courbe en haut à gauche : $u_3$, la sortie du filtre. Elle est presque constante, autour de $200\ \text{V}$.
+
+</Question>
+
+<Question n="50" page="22" titre="Type de convertisseur" cours="sii/04-convertisseurs-machines#les-4-convertisseurs-statiques-au-programme-ats">
+
+C'est un convertisseur **alternatif → continu** : un redresseur monophasé. Il est **non commandé**, car il est fait de diodes.
+
+<Jury>Un bon tiers des candidats répond « convertisseur analogique-numérique ». Rien à voir : ici on convertit de l'énergie, pas une information.</Jury>
+
+</Question>
+
+<Question n="51" page="23" titre="Interrupteurs d'un même bras" cours="sii/04-convertisseurs-machines#regles-d-interconnexion-des-sources-et-cellule-de-commutation">
+
+Si $T_x$ et $T_x'$ sont fermés en même temps, ils relient directement les deux bornes de la **source de tension** $E$. Or une source de tension ne doit jamais être mise en court-circuit : le courant deviendrait très grand et détruirait les interrupteurs.
+
+<Jury>« Court-circuit » est souvent cité, mais peu de candidats précisent que le problème vient de la source de tension. C'est cette phrase qui est attendue.</Jury>
+
+</Question>
+
+<Question n="52" page="23" titre="Tensions composées de l'onduleur" cours="sii/04-convertisseurs-machines#regles-d-interconnexion-des-sources-et-cellule-de-commutation">
+
+**Méthode.** Si $T_x$ est fermé, la borne $x$ est au potentiel haut $E$. Si $T_x'$ est fermé, elle est au potentiel bas $0$. La tension $u_{12}$ est la différence entre les potentiels des bornes $1$ et $2$.
+
+| Intervalle | Potentiels 1, 2, 3 | $u_{12}$ | $u_{23}$ | $u_{31}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $0$ à $\frac{\pi}{3}$ | $E$, $0$, $E$ | $E$ | $-E$ | $0$ |
+| $\frac{\pi}{3}$ à $\frac{2\pi}{3}$ | $E$, $0$, $0$ | $E$ | $0$ | $-E$ |
+| $\frac{2\pi}{3}$ à $\pi$ | $E$, $E$, $0$ | $0$ | $E$ | $-E$ |
+| $\pi$ à $\frac{4\pi}{3}$ | $0$, $E$, $0$ | $-E$ | $E$ | $0$ |
+| $\frac{4\pi}{3}$ à $\frac{5\pi}{3}$ | $0$, $E$, $E$ | $-E$ | $0$ | $E$ |
+| $\frac{5\pi}{3}$ à $2\pi$ | $0$, $0$, $E$ | $0$ | $-E$ | $E$ |
+
+**Contrôle.** Sur chaque ligne, la somme des trois tensions est nulle.
+
+</Question>
+
+<Question n="53" page="23" titre="Tensions simples en fonction des tensions composées" cours="sii/04-convertisseurs-machines#puissances-en-regime-sinusoidal-monophase-et-triphase-equilibre">
+
+D'après la figure 21, $u_{12} = v_1 - v_2$ et $u_{31} = v_3 - v_1$. Donc :
+
+$$u_{12} - u_{31} = (v_1 - v_2) - (v_3 - v_1) = 2v_1 - (v_2 + v_3)$$
+
+Or $v_1 + v_2 + v_3 = 0$, donc $v_2 + v_3 = -v_1$ et $u_{12} - u_{31} = 3v_1$ :
+
+$$v_1 = \frac{1}{3}\left(u_{12} - u_{31}\right)$$
+
+On trouve $v_2$ et $v_3$ de la même façon, en décalant les indices : $u_{23} - u_{12} = 3v_2$ et $u_{31} - u_{23} = 3v_3$.
+
+<Jury>Beaucoup écrivent $U = V\sqrt{3}$ sans regarder la figure. Cette formule relie des valeurs efficaces de sinusoïdes : elle ne sert à rien ici. D'autres font des calculs qui finissent par « 0 = 0 », ce qui ne démontre rien.</Jury>
+
+</Question>
+
+<Question n="54" page="23" titre="Valeurs et tracé des tensions simples" cours="sii/04-convertisseurs-machines#les-4-convertisseurs-statiques-au-programme-ats">
+
+On applique les formules de la question 53, colonne par colonne :
+
+| Intervalle | $v_1$ | $v_2$ | $v_3$ |
+| :---: | :---: | :---: | :---: |
+| $0$ à $\frac{\pi}{3}$ | $\frac{E}{3}$ | $-\frac{2E}{3}$ | $\frac{E}{3}$ |
+| $\frac{\pi}{3}$ à $\frac{2\pi}{3}$ | $\frac{2E}{3}$ | $-\frac{E}{3}$ | $-\frac{E}{3}$ |
+| $\frac{2\pi}{3}$ à $\pi$ | $\frac{E}{3}$ | $\frac{E}{3}$ | $-\frac{2E}{3}$ |
+| $\pi$ à $\frac{4\pi}{3}$ | $-\frac{E}{3}$ | $\frac{2E}{3}$ | $-\frac{E}{3}$ |
+| $\frac{4\pi}{3}$ à $\frac{5\pi}{3}$ | $-\frac{2E}{3}$ | $\frac{E}{3}$ | $\frac{E}{3}$ |
+| $\frac{5\pi}{3}$ à $2\pi$ | $-\frac{E}{3}$ | $-\frac{E}{3}$ | $\frac{2E}{3}$ |
+
+<SchemaPlaceholder src="/images/annales/sii-2026-tensions.svg" alt="Trois courbes en escalier à six marches. v1 vaut E/3, 2E/3, E/3, puis les valeurs opposées. v2 a la même forme avec un tiers de période de retard, v3 avec deux tiers de période de retard" caption="Chaque tension a la même forme, décalée d'un tiers de période." />
+
+Avec $E = 200\ \text{V}$ : $\frac{E}{3} \approx 67\ \text{V}$ et $\frac{2E}{3} \approx 133\ \text{V}$.
+
+**Contrôle.** La somme des trois tensions est nulle à chaque instant, et les courbes sont décalées de $\frac{2\pi}{3}$.
+
+<Jury>Ceux qui ont réussi la question 52 réussissent en général celle-ci.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Communication avec le robot">
+
+<Question n="55" page="24" titre="Liaison full-duplex" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+Les deux appareils peuvent émettre et recevoir **en même temps**. Il faut pour cela deux lignes séparées, une par sens : ici TxD et RxD (annexe 5).
+
+**À comparer.** En *half-duplex*, les deux sens sont possibles, mais chacun son tour. En *simplex*, un seul sens existe.
+
+<Jury>Répondre « dans les deux sens » ne suffit pas : il faut ajouter « en même temps ».</Jury>
+
+</Question>
+
+<Question n="56" page="24" titre="Transmission asynchrone et bit de start" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+* **Asynchrone** : l'émetteur n'envoie pas de **signal d'horloge** au récepteur. Chacun utilise sa propre horloge.
+* **Bit de start** : la ligne est à $1$ au repos. Le passage à $0$ prévient le récepteur qu'une trame commence, et lui donne l'instant à partir duquel compter les bits.
+* **Réglage préalable** : les deux appareils doivent avoir le **même débit**, et le même format de trame (nombre de bits, parité, bits de stop).
+
+<Jury>Un bon tiers des candidats a parlé du moteur asynchrone et de son glissement. Le mot est le même, le sens n'a rien à voir. Très peu citent l'absence d'horloge.</Jury>
+
+</Question>
+
+<Question n="57" page="24" titre="Bit de parité" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+* **Principe** : l'émetteur compte les $1$ de la donnée. Il choisit le bit de parité pour que le nombre total de $1$ soit pair (parité paire) ou impair (parité impaire). Le récepteur refait le compte.
+* **Utilité** : détecter une erreur de transmission.
+* **Limite** : si un nombre **pair** de bits sont faux (deux, par exemple), la parité redevient correcte et l'erreur passe inaperçue. De plus, on ne sait pas quel bit est faux : on ne peut pas corriger, il faut renvoyer la trame.
+
+<Jury>Notion peu connue. Le jury a lu beaucoup de réponses inventées : signe du nombre, annonce du bit de stop.</Jury>
+
+</Question>
+
+<Question n="58" page="25" titre="Nombre de trames pour une position" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+Une trame contient $8$ bits de données. La position est codée sur $16$ bits : il faut $\frac{16}{8} = 2$ trames.
+
+</Question>
+
+<Question n="59" page="25" titre="Plus petite variation détectable" cours="sii/07-acquerir-communiquer#quantification-le-convertisseur-analogique-numerique-can">
+
+Avec $16$ bits, on code les entiers de $0$ à $2^{16} - 1 = 65\,535$, pour une course de $1500\ \text{mm}$ :
+
+$$q = \frac{1500}{65\,535} \approx 0{,}023\ \text{mm}$$
+
+L'exigence 152 demande une précision d'au moins $0{,}05\ \text{mm}$ : elle est respectée. (Diviser par $2^{16} = 65\,536$ donne le même résultat à cette précision.)
+
+</Question>
+
+<Question n="60" page="25" titre="Durée d'un bit et débit" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+Les deux curseurs de l'oscilloscope entourent le bit de start et indiquent $T = 52\ \mu\text{s}$ :
+
+$$D = \frac{1}{T} = \frac{1}{52 \cdot 10^{-6}} \approx 19\,200\ \text{bit}\cdot\text{s}^{-1}$$
+
+C'est un débit normalisé du RS232.
+
+<Jury>La lecture est plutôt bonne. C'est le passage de la durée au débit qui pose problème.</Jury>
+
+</Question>
+
+<Question n="61" page="25" titre="Lire les deux octets" cours="sii/07-acquerir-communiquer#bases-2-10-et-16">
+
+On découpe chaque trame en cases de $52\ \mu\text{s}$. On enlève le bit de start, puis on lit les $8$ bits de données. Le premier reçu est le bit de poids **faible** : on écrit donc l'octet de droite à gauche.
+
+<SchemaPlaceholder src="/images/annales/sii-2026-trames.svg" alt="Trame 1 : après le bit de start, les bits de données b0 à b7 valent 1, 0, 0, 0, 0, 0, 1, 0, puis la parité 0. Trame 2 : les bits b0 à b7 valent 1, 1, 0, 0, 0, 1, 1, 0, puis la parité 0" caption="Les deux trames, découpées bit par bit. Seuls les bits en rouge portent la donnée." />
+
+* Trame 1 : $0100\,0001_2 = 41_{16} = 65$.
+* Trame 2 : $0110\,0011_2 = 63_{16} = 99$.
+
+Les bits de poids faible partent en premier, donc la trame 1 est l'octet de poids faible. On met l'octet de poids fort à gauche :
+
+$$0110\,0011\,0100\,0001_2 = 99 \times 256 + 65 = 25\,409$$
+
+**Contrôle.** Il y a deux $1$ dans la première trame, quatre dans la seconde, et la parité vaut $0$ dans les deux : c'est cohérent avec une parité paire.
+
+<Jury>Trois erreurs reviennent : compter le bit de start dans la donnée, lire les bits dans le mauvais ordre, et donner deux nombres au lieu d'un seul.</Jury>
+
+</Question>
+
+<Question n="62" page="25" titre="Position de l'axe" cours="sii/07-acquerir-communiquer#quantification-le-convertisseur-analogique-numerique-can">
+
+On multiplie le nombre par le pas de la question 59 :
+
+$$x = 25\,409 \times \frac{1500}{65\,535} \approx 582\ \text{mm}$$
+
+**Garde la fraction.** Avec le pas arrondi $0{,}023$, on trouverait $584\ \text{mm}$.
+
+</Question>
+
+<Question n="63" page="25" titre="Durée minimale pour transmettre une position" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+Une trame compte $1$ start $+\ 8$ données $+\ 1$ parité $+\ 2$ stops $= 12$ bits. Il en faut deux, l'une juste après l'autre :
+
+$$t = 2 \times 12 \times 52 = 1248\ \mu\text{s} \approx 1{,}25\ \text{ms}$$
+
+<Jury>Réussie par ceux qui ont trouvé la durée d'un bit.</Jury>
+
+</Question>
+
+<Question n="64" page="26" titre="Algorithme de surveillance" cours="informatique/01-bases-tableaux#structures-de-controle-fonctions-et-assertions">
+
+On convertit les deux limites en nombres sur $16$ bits. $375\ \text{mm}$ est le quart de la course et $750\ \text{mm}$ la moitié : $\frac{65\,535}{4} \approx 16\,384$ et $\frac{65\,535}{2} \approx 32\,768$, arrondis à l'entier.
+
+```
+Limite_inf_x0 = 16384
+Limite_sup_x0 = 32768
+Valeur = lire_capteur_x0
+SI (Valeur < Limite_inf_x0) OU (Valeur > Limite_sup_x0)
+    Allumer_alarme
+```
+
+* **SI**, et pas TANT QUE : `Valeur` n'est lue qu'une fois. Avec TANT QUE, elle ne changerait jamais et le programme resterait bloqué dans la boucle.
+* **OU**, et pas ET : la position ne peut pas être à la fois trop petite et trop grande.
+
+<Jury>Beaucoup ont écrit les limites en binaire. Le sujet attend les valeurs numériques. Les deux conditions sont souvent bien posées.</Jury>
+
+</Question>
+
+</Partie>

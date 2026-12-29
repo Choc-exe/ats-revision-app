@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { solvedHref } from "@/lib/annales-corrigees";
 import { MOCK_EXAM, MOCK_PAPERS } from "@/lib/concours-blanc";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { ORALS } from "@/lib/kholles";
-import { getFormulaSheet, getOfficialPapers, hasMdx } from "@/lib/content-loader";
+import { getFormulaSheet, getOfficialPapers, getSolvedPapers, hasMdx } from "@/lib/content-loader";
 
 export const dynamic = "force-static";
 
@@ -25,5 +26,6 @@ export async function GET() {
   const papers = MOCK_PAPERS.map((paper) => `/${MOCK_EXAM}/${paper.id}`);
   const orals = ORALS.map((oral) => `/api/kholles/${oral.id}`);
   const official = getOfficialPapers().map(({ year }) => `/annales/anglais/${year}`);
-  return NextResponse.json([...pages, ...sheets, ...papers, "/annales/anglais", ...official, ...orals]);
+  const solved = getSolvedPapers().map(({ subjectId, year }) => solvedHref(subjectId, year));
+  return NextResponse.json([...pages, ...sheets, ...papers, "/annales/anglais", ...official, ...solved, ...orals]);
 }

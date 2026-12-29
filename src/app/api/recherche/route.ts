@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 import { MOCK_EXAM, MOCK_PAPERS } from "@/lib/concours-blanc";
+import { solvedHref } from "@/lib/annales-corrigees";
 import {
+  type MdxContent,
+  type MdxFile,
   getFlashcardsData,
   getMdxContent,
   getMockPaper,
   getOralExercises,
   getQcmData,
   getSections,
-  type MdxContent,
-  type MdxFile,
+  getSolvedPapers,
 } from "@/lib/content-loader";
 import { createSlugger } from "@/components/mdx/heading-ids";
 import { ATS_CURRICULUM, getChapterById, getSubjectById } from "@/lib/curriculum";
@@ -51,6 +53,11 @@ export async function GET() {
     { title: "Concours blanc", text: "cinq épreuves écrites sujet corrigé barème moyenne coefficients horaires", href: `/${MOCK_EXAM}` },
     { title: "Annales officielles", text: "sujets rapports de jury concours", href: "/annales" },
     { title: "Vrais sujets d'anglais", text: "annales qcm corrigé officiel 2022 2023 2024 2025 2026 barème points faibles", href: "/annales/anglais" },
+    ...getSolvedPapers().map(({ subjectId, subjectTitle, year, title }) => ({
+      title: `Vrai sujet ${year} : ${subjectTitle}`,
+      text: `annales corrigé officiel rapport du jury ${title}`,
+      href: solvedHref(subjectId, year),
+    })),
     { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
     { title: "Khôlles", text: "colle oral blanc planche tirage passage au tableau examinateur entretien", href: "/kholle" },
     { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },

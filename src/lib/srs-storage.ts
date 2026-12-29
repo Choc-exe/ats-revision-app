@@ -361,7 +361,7 @@ export function chapterLevel(
 
 const PROGRESS_KEYS = [SRS_KEY, MISTAKES_KEY, RESULTS_KEY, DS_KEY, SESSIONS_KEY, LATER_KEY, SEEN_KEY, CLEARED_KEY];
 /** Travail en cours et derniers réglages : pas synchronisés, mais la personne suivante ne doit pas les trouver. */
-const LOCAL_KEYS = ["ats-exam-current-v1", "ats-agent-v1", "ats-english-choice-v1", "ats-annales-anglais-v1", "ats-kholle-v1", "ats-last-page-v1", "ats-orientation-v1"];
+const LOCAL_KEYS = ["ats-exam-current-v1", "ats-agent-v1", "ats-english-choice-v1", "ats-annales-anglais-v1", "ats-annales-corrigees-v1", "ats-kholle-v1", "ats-last-page-v1", "ats-orientation-v1"];
 const QCM_SESSION = "ats-qcm-session:";
 
 /** Toute la progression en un seul texte : fichier de sauvegarde ou envoi vers le compte. */

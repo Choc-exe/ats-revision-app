@@ -3,7 +3,9 @@ import path from "path";
 import matter from "gray-matter";
 import type { FlashcardItem, QcmBankItem, QcmSource, ReadingContext } from "@/types/pedagogy";
 import type { OfficialPaper } from "@/lib/annales-anglais";
-import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { readParts, type SolvedPaper } from "@/lib/annales-corrigees";
+import { ATS_CURRICULUM, getSubjectById } from "@/lib/curriculum";
+import { durationMinutes } from "@/lib/ds";
 import { isWordPoint } from "@/lib/english";
 import { ORALS, type OralExercise, type OralSummary } from "@/lib/kholles";
 
@@ -173,6 +175,31 @@ export function getOfficialPapers(): OfficialPaper[] {
   return Object.entries(papers)
     .map(([year, paper]) => ({ year: Number(year), ...paper }))
     .sort((a, b) => b.year - a.year);
+}
+
+/** Vrais sujets corrigés : content/annales/<matière>-<année>.mdx, du plus récent au plus ancien. */
+export function getSolvedPapers(): (SolvedPaper & { content: string })[] {
+  return fs
+    .readdirSync(path.join(CONTENT_ROOT, "annales"))
+    .flatMap((file) => {
+      const [, subjectId, year] = file.match(/^(.+)-(\d{4})\.mdx$/) ?? [];
+      const subject = getSubjectById(subjectId ?? "");
+      if (!subject) return [];
+      const { data, content } = matter(readFile("annales", "", file) ?? "");
+      return {
+        subjectId,
+        subjectTitle: subject.title,
+        year: Number(year),
+        title: String(data.title),
+        pdf: String(data.pdf),
+        report: String(data.report),
+        minutes: durationMinutes(String(data.duration)),
+        mean: Number(data.mean),
+        parts: readParts(content),
+        content: prepareMdx(content),
+      };
+    })
+    .sort((a, b) => b.year - a.year || a.subjectTitle.localeCompare(b.subjectTitle));
 }
 
 /** Exercices de khôlle d'une matière : content/kholles/<matière>.json */

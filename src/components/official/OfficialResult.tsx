@@ -96,7 +96,7 @@ export default function OfficialResult({ paper, items, answers, children }: Offi
         <div className={beside ? "grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-start gap-4" : ""}>
           {beside && (
             <div className="sticky top-4 grid h-[calc(100dvh-2rem)]">
-              <PaperFrame year={paper.year} pdf={paper.pdf} onHide={() => setHidden(true)} />
+              <PaperFrame subject="Anglais" year={paper.year} pdf={paper.pdf} onHide={() => setHidden(true)} />
             </div>
           )}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-5">

@@ -246,6 +246,44 @@ function checkReview(file, mdx) {
   if (waiting.size > 0) report(file, `« revoir » : pas de chapitre pour ${[...waiting].join(", ")}`);
 }
 
+/** Comme slugify (src/lib/text.ts), pour vérifier les liens vers une section d'un cours. */
+const slug = (title) =>
+  title
+    .replace(/\$+/g, " ")
+    .replace(/[*_`#]/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\\[a-z]+/g, " ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+
+/** Vrai sujet corrigé : content/annales/<matière>-<année>.mdx. */
+function checkSolved(file, mdx) {
+  const { data, content } = matter(mdx);
+  for (const key of ["pdf", "report"]) {
+    if (!String(data[key]).startsWith("https://www.concoursats.fr/pdfs/ats/annales/")) report(file, `${key} : adresse à vérifier`);
+  }
+  if (!data.title || !/^\dh$/.test(data.duration) || !(data.mean > 0 && data.mean < 20)) report(file, "titre, durée ou moyenne à indiquer");
+  for (const tag of ["Partie", "Question", "Jury"]) {
+    const [opened, closed] = [new RegExp(`<${tag}[ >]`, "g"), new RegExp(`</${tag}>`, "g")].map((pattern) => content.match(pattern)?.length ?? 0);
+    if (opened !== closed) report(file, `<${tag}> ouvert ${opened} fois et fermé ${closed} fois`);
+  }
+  let last = 1;
+  [...content.matchAll(/<Question ([^>]*)>/g)].forEach(([, attributes], index) => {
+    const [, n, page, , course] = attributes.match(/^n="(\d+)" page="(\d+)" titre="([^"]+)" cours="([^"]+)"$/) ?? [];
+    if (Number(n) !== index + 1) return report(file, `question ${n ?? "illisible"} à la place ${index + 1}`);
+    if (Number(page) < last) report(file, `question ${n} : page ${page} après la page ${last}`);
+    last = Number(page);
+    const [chapter, section] = course.split("#");
+    const lesson = path.join(CONTENT, chapter, "course.mdx");
+    if (!fs.existsSync(lesson)) return report(file, `question ${n} : cours inconnu ${chapter}`);
+    const titles = [...fs.readFileSync(lesson, "utf-8").matchAll(/^#{2,3}\s+(.+?)\s*$/gm)].map((match) => slug(match[1]));
+    if (!titles.includes(section)) report(file, `question ${n} : section inconnue ${course}`);
+  });
+}
+
 function checkMdx(file) {
   const mdx = fs.readFileSync(file, "utf-8").replaceAll("\r\n", "\n");
   checkText(file, mdx);
@@ -260,6 +298,7 @@ function checkMdx(file) {
   const mock = path.basename(path.dirname(file)) === "concours-blanc";
   if (mock || path.basename(file) === "ds.mdx") checkScale(file, mdx);
   if (mock) checkReview(file, mdx);
+  if (path.basename(path.dirname(file)) === "annales") checkSolved(file, mdx);
 }
 
 if (!fs.existsSync(target)) {

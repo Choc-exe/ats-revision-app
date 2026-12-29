@@ -1,0 +1,112 @@
+/**
+ * Vrais sujets corrigés sur le site : l'élève lit le PDF officiel, puis se corrige ici.
+ * Les énoncés ne nous appartiennent pas : content/annales/<matière>-<année>.mdx n'en garde que le numéro et la page.
+ */
+export interface SolvedQuestion {
+  number: number;
+  title: string;
+  /** Page du PDF officiel. */
+  page: number;
+  /** Section du cours à revoir : « sii/02-cinematique-solide#liaison-equivalente ». */
+  course: string;
+}
+
+export interface SolvedPart {
+  title: string;
+  questions: SolvedQuestion[];
+}
+
+export interface SolvedPaper {
+  subjectId: string;
+  subjectTitle: string;
+  year: number;
+  title: string;
+  pdf: string;
+  report: string;
+  minutes: number;
+  /** Moyenne des candidats, d'après le concours. */
+  mean: number;
+  parts: SolvedPart[];
+}
+
+const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
+
+/** Plan du sujet, lu dans les balises <Partie> et <Question> du corrigé. */
+export function readParts(mdx: string): SolvedPart[] {
+  const parts: SolvedPart[] = [];
+  for (const [tag, name] of mdx.matchAll(/<(Partie|Question)\s[^>]*>/g)) {
+    if (name === "Partie") parts.push({ title: attribute(tag, "titre"), questions: [] });
+    else
+      parts[parts.length - 1].questions.push({
+        number: Number(attribute(tag, "n")),
+        title: attribute(tag, "titre"),
+        page: Number(attribute(tag, "page")),
+        course: attribute(tag, "cours"),
+      });
+  }
+  return parts;
+}
+
+export const solvedHref = (subjectId: string, year: number) => `/annales/${subjectId}/${year}`;
+
+/** La note est rangée avec celles des devoirs : « annales-sii/2026 ». */
+export const solvedKey = (subjectId: string, year: number) => `annales-${subjectId}/${year}`;
+
+/** Une question rapporte 0, la moitié ou tout. Le concours ne publie pas son barème : elles comptent toutes pareil. */
+export const MARKS = [
+  { value: "0", label: "0", share: 0 },
+  { value: "1", label: "Moitié", share: 0.5 },
+  { value: "2", label: "Tout", share: 1 },
+];
+export const NO_MARK = ".";
+export const shareOf = (mark: string) => MARKS.find(({ value }) => value === mark)?.share ?? 0;
+
+/** Note sur 20, au dixième. */
+export const scoreOn20 = (marks: string) => Math.round((200 * [...marks].reduce((sum, mark) => sum + shareOf(mark), 0)) / marks.length) / 10;
+
+/** Questions où il manque des points, rangées par chapitre du cours, du plus grand manque au plus petit. */
+export function chaptersToReview(questions: SolvedQuestion[], marks: string) {
+  const chapters = new Map<string, { chapter: string; lost: number; questions: SolvedQuestion[] }>();
+  questions.forEach((question, index) => {
+    if (marks[index] === NO_MARK || shareOf(marks[index]) === 1) return;
+    const chapter = question.course.split("#")[0];
+    const entry = chapters.get(chapter) ?? { chapter, lost: 0, questions: [] };
+    entry.lost += 1 - shareOf(marks[index]);
+    entry.questions.push(question);
+    chapters.set(chapter, entry);
+  });
+  return [...chapters.values()].sort((a, b) => b.lost - a.lost);
+}
+
+// ---------------------------------------------------------------- Copie gardée sur l'appareil
+
+export interface SolvedCopy {
+  /** Un caractère par question : « . » si elle n'est pas notée, puis « 0 », « 1 » ou « 2 ». */
+  marks: string;
+  /** Fin du chrono, ou null. */
+  endsAt: number | null;
+}
+
+const KEY = "ats-annales-corrigees-v1";
+
+function loadCopies(): Record<string, SolvedCopy> {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export function loadSolvedCopy(key: string, count: number): SolvedCopy {
+  const copy = loadCopies()[key];
+  const valid = typeof copy?.marks === "string" && copy.marks.length === count && /^[.012]+$/.test(copy.marks);
+  return { marks: valid ? copy.marks : NO_MARK.repeat(count), endsAt: typeof copy?.endsAt === "number" ? copy.endsAt : null };
+}
+
+export function saveSolvedCopy(key: string, copy: SolvedCopy) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...loadCopies(), [key]: copy }));
+  } catch {
+    // Stockage indisponible : la correction continue sans sauvegarde.
+  }
+}
