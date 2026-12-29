@@ -1,0 +1,849 @@
+---
+title: "Matrices, Fourier, séries et complexes"
+pdf: "https://www.concoursats.fr/pdfs/ats/annales/2025/Maths_ATS_956_2025.pdf"
+report: "https://www.concoursats.fr/pdfs/ats/annales/2025/Rapport_Jury_ATS_2025.pdf"
+duration: "3h"
+mean: 9.71
+---
+
+* **Programme.** Ce sujet date de l'ancien programme, mais toutes les questions te servent encore. Deux notions ne sont pas dans le programme actuel : le polynôme annulateur (exercice 1, question 5b) et l'écriture d'une rotation avec des nombres complexes (exercice 4, partie B). Le corrigé te donne ce qu'il faut savoir.
+* **Calculatrice.** Elle est interdite.
+* **Temps.** 61 questions en 3 h. Le jury précise que ce sujet n'était pas fait pour être terminé. Commence par l'exercice où tu es le plus à l'aise.
+* **Erreur dans le sujet.** Dans l'exercice 4, $Q$ et $R$ sont échangés dans la relation de départ. Avec elle, $PQR$ est bien équilatéral, mais il n'est pas direct. C'est expliqué aux questions 6 et 13.
+* **Conseils du jury.** Beaucoup de réponses sont trop courtes : écris toujours pourquoi. Cherche aussi le lien entre les parties d'un exercice.
+
+<Partie groupe="Exercice 1" titre="Première méthode : diagonaliser">
+
+<Question n="1a" page="2" titre="Vérifier un vecteur propre" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+On calcule le produit :
+
+$$AU = \begin{pmatrix} 3 & 1 & -2 \\ 0 & 2 & 0 \\ 1 & 1 & 0 \end{pmatrix}\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} = \begin{pmatrix} -2 \\ 2 \\ 0 \end{pmatrix} = 2\,U$$
+
+$U$ n'est pas nul et $AU = 2U$. C'est donc un vecteur propre de $A$, pour la valeur propre $\alpha = 2$.
+
+**N'oublie pas** d'écrire que $U$ n'est pas nul : cela fait partie de la définition.
+
+<Jury>Dans cet exercice, peu de candidats voient le lien entre les parties : on calcule trois fois la même chose, $A^n$, avec trois méthodes. Certains parlent de diagonalisation dès le début, sans répondre à la question posée.</Jury>
+
+</Question>
+
+<Question n="1b" page="2" titre="Rang et dimension du sous-espace propre" cours="mathematiques/04-systemes-lineaires-matrices#application-lineaire-canoniquement-associee-noyau-et-image-d-une-matrice">
+
+$$A - 2I_3 = \begin{pmatrix} 1 & 1 & -2 \\ 0 & 0 & 0 \\ 1 & 1 & -2 \end{pmatrix}$$
+
+Les lignes 1 et 3 sont égales et la ligne 2 est nulle : le rang vaut $1$.
+
+Le sous-espace propre $E_2$ est le noyau de $A - 2I_3$. D'après le théorème du rang :
+
+$$\dim E_2 = 3 - 1 = 2$$
+
+</Question>
+
+<Question n="1c" page="2" titre="Une base de ce sous-espace" cours="mathematiques/05-espaces-vectoriels#familles-libres-familles-generatrices-et-bases">
+
+Il reste une seule équation : $x + y - 2z = 0$, soit $x = -y + 2z$. On sépare $y$ et $z$ :
+
+$$\begin{pmatrix} x \\ y \\ z \end{pmatrix} = y\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} + z\begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}$$
+
+Une base de $E_2$ est donc formée de $U$ et de $V = \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}$. Ces deux vecteurs engendrent $E_2$ et ils ne sont pas colinéaires.
+
+**Vérification.** $AV = \begin{pmatrix} 4 \\ 0 \\ 2 \end{pmatrix} = 2V$.
+
+<Jury>Une dimension 2 demande **deux** vecteurs. Des candidats trouvent 2 à la question 1b, puis n'en donnent qu'un seul.</Jury>
+
+</Question>
+
+<Question n="2a" page="2" titre="Polynôme caractéristique" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+$$\chi_A(X) = \det(XI_3 - A) = \begin{vmatrix} X - 3 & -1 & 2 \\ 0 & X - 2 & 0 \\ -1 & -1 & X \end{vmatrix}$$
+
+On développe selon la deuxième ligne, qui n'a qu'un terme non nul :
+
+$$\chi_A(X) = (X - 2)\big[(X - 3)X + 2\big] = (X - 2)(X^2 - 3X + 2)$$
+
+$X^2 - 3X + 2 = (X - 1)(X - 2)$, donc :
+
+$$\chi_A(X) = (X - 2)^2(X - 1)$$
+
+**Deux contrôles rapides.** On retrouve la racine $2$ de la question 1. Et la somme des racines, $2 + 2 + 1 = 5$, est égale à la trace de $A$ : $3 + 2 + 0 = 5$.
+
+<Jury>Regarde le degré à la fin du calcul : une matrice de taille 3 donne un polynôme de degré 3. Certains ont trouvé un degré 2 sans réagir.</Jury>
+
+</Question>
+
+<Question n="2b" page="2" titre="Les deux valeurs propres" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+Les valeurs propres sont les racines du polynôme caractéristique :
+
+* $\alpha = 2$, racine double ;
+* $\beta = 1$, racine simple.
+
+</Question>
+
+<Question n="2c" page="2" titre="A est diagonalisable" cours="mathematiques/06-reduction-endomorphismes#criteres-de-diagonalisabilite-et-de-trigonalisabilite">
+
+**Critère.** Une matrice est diagonalisable si son polynôme caractéristique est scindé et si, pour chaque valeur propre, la dimension du sous-espace propre est égale à la multiplicité.
+
+* $\chi_A$ est scindé : il est écrit comme un produit de facteurs de degré 1.
+* Pour $2$ : multiplicité $2$ et dimension $2$ (question 1b).
+* Pour $1$ : la dimension est au moins $1$ et au plus la multiplicité, qui vaut $1$. Elle vaut donc $1$.
+
+$A$ est diagonalisable.
+
+<Jury>Ce critère est mal connu. On le confond avec celui de la trigonalisation, qui demande seulement un polynôme scindé. Pour la valeur propre 1, aucun calcul n'est nécessaire.</Jury>
+
+</Question>
+
+<Question n="3a" page="2" titre="Puissances de D" cours="mathematiques/06-reduction-endomorphismes#criteres-de-diagonalisabilite-et-de-trigonalisabilite">
+
+$D$ est diagonale : on met chaque terme de la diagonale à la puissance $n$.
+
+$$D^n = \begin{pmatrix} 2^n & 0 & 0 \\ 0 & 2^n & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+</Question>
+
+<Question n="3b" page="2" titre="Vérifier l'inverse de P" cours="mathematiques/04-systemes-lineaires-matrices#matrices-inversibles-et-groupe-lineaire-gl-n-k">
+
+La matrice est donnée : il suffit de faire le produit.
+
+$$\begin{pmatrix} -1 & 2 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 1 & -1 \\ -1 & -1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+Les matrices sont carrées, donc un seul produit suffit : c'est bien l'inverse de $P$.
+
+<Jury>Ne recalcule pas l'inverse avec un pivot ou une comatrice : c'est beaucoup plus long. Peu de candidats pensent à faire simplement le produit.</Jury>
+
+</Question>
+
+<Question n="3c" page="2" titre="Puissances de A" cours="mathematiques/06-reduction-endomorphismes#criteres-de-diagonalisabilite-et-de-trigonalisabilite">
+
+$D = P^{-1}AP$ donne $A = PDP^{-1}$. Dans le produit $A^n = (PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})$, chaque $P^{-1}P$ vaut $I_3$. Il reste :
+
+$$A^n = P D^n P^{-1}$$
+
+On multiplie d'abord $P$ par $D^n$ : ses deux premières colonnes sont multipliées par $2^n$.
+
+$$P D^n = \begin{pmatrix} -2^n & 2^{n+1} & 1 \\ 2^n & 0 & 0 \\ 0 & 2^n & 1 \end{pmatrix}$$
+
+Puis on multiplie par $P^{-1}$ :
+
+$$A^n = \begin{pmatrix} 2^{n+1} - 1 & 2^n - 1 & 2 - 2^{n+1} \\ 0 & 2^n & 0 \\ 2^n - 1 & 2^n - 1 & 2 - 2^n \end{pmatrix}$$
+
+**Vérification.** Avec $n = 1$, on retrouve $A$. Fais-le toujours : cela prend dix secondes.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 1" titre="Deuxième méthode : formule du binôme">
+
+<Question n="4a" page="2" titre="Puissances de B" cours="mathematiques/00-raisonnement-calculs-base#les-raisonnements-a-savoir-rediger">
+
+$$B = A - 2I_3 = \begin{pmatrix} 1 & 1 & -2 \\ 0 & 0 & 0 \\ 1 & 1 & -2 \end{pmatrix} \quad ; \quad B^2 = \begin{pmatrix} -1 & -1 & 2 \\ 0 & 0 & 0 \\ -1 & -1 & 2 \end{pmatrix} = -B$$
+
+On montre par récurrence que $B^n = (-1)^{n+1}B$ pour tout $n \geqslant 1$.
+
+* **Départ.** Pour $n = 1$ : $(-1)^2 B = B$. C'est vrai.
+* **Passage de $n$ à $n + 1$.** Si $B^n = (-1)^{n+1}B$, alors $B^{n+1} = B^n B = (-1)^{n+1}B^2 = (-1)^{n+2}B$. C'est la formule au rang $n + 1$.
+
+La formule est donc vraie pour tout $n \geqslant 1$.
+
+</Question>
+
+<Question n="4b" page="2" titre="Puissances de A par le binôme" cours="mathematiques/04-systemes-lineaires-matrices#produit-matriciel-et-formule-du-binome">
+
+$A = 2I_3 + B$, et $2I_3$ commute avec $B$. On a donc le droit d'utiliser la formule du binôme :
+
+$$A^n = \sum_{k=0}^{n}\binom{n}{k}2^{n-k}B^k$$
+
+On met à part le terme $k = 0$, qui vaut $2^n I_3$ : la formule de la question 4a n'est vraie qu'à partir de $k = 1$. Comme $(-1)^{k+1} = -(-1)^k$ :
+
+$$A^n = 2^n I_3 - \left(\sum_{k=1}^{n}\binom{n}{k}2^{n-k}(-1)^k\right)B$$
+
+Si on ajoute le terme $k = 0$, la somme entre parenthèses vaut $(2 - 1)^n = 1$. Sans ce terme, elle vaut $1 - 2^n$. Donc :
+
+$$A^n = 2^n I_3 + (2^n - 1)B$$
+
+On remplace $B$ par $A - 2I_3$ :
+
+$$A^n = (2^n - 1)A + (2 - 2^n)I_3$$
+
+**Le mot à ne pas oublier** : « commutent ». Sans cela, la formule du binôme est fausse pour des matrices.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 1" titre="Troisième méthode : diviser des polynômes">
+
+<Question n="5a" page="2" titre="Une relation entre A² et A" cours="mathematiques/04-systemes-lineaires-matrices#produit-matriciel-et-formule-du-binome">
+
+$$A^2 = \begin{pmatrix} 7 & 3 & -6 \\ 0 & 4 & 0 \\ 3 & 3 & -2 \end{pmatrix} \quad ; \quad 3A = \begin{pmatrix} 9 & 3 & -6 \\ 0 & 6 & 0 \\ 3 & 3 & 0 \end{pmatrix}$$
+
+$A^2 - 3A = \begin{pmatrix} -2 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & -2 \end{pmatrix} = -2I_3$, donc $A^2 - 3A + 2I_3 = 0_3$.
+
+</Question>
+
+<Question n="5b" page="2" titre="Polynôme annulateur" cours="mathematiques/04-systemes-lineaires-matrices#arithmetique-dans-k-x-et-racines">
+
+Un polynôme annulateur de $A$ est un polynôme qui donne la matrice nulle quand on remplace $X$ par $A$. La constante est alors multipliée par $I_3$.
+
+D'après la question 5a, $X^2 - 3X + 2$ en est un.
+
+**Avec le programme actuel**, ce mot n'est pas à connaître : un sujet devrait te donner sa définition.
+
+</Question>
+
+<Question n="5c" page="3" titre="Division euclidienne de Xⁿ" cours="mathematiques/04-systemes-lineaires-matrices#arithmetique-dans-k-x-et-racines">
+
+C'est le théorème de la **division euclidienne**. On divise $X^n$ par $X^2 - 3X + 2$, qui n'est pas nul. Il existe un unique couple (quotient, reste), et le degré du reste est strictement plus petit que celui du diviseur, qui vaut $2$ :
+
+$$X^n = (X^2 - 3X + 2)\,Q_n(X) + R_n(X) \quad \text{avec} \quad \deg R_n \leqslant 1$$
+
+</Question>
+
+<Question n="5d" page="3" titre="Valeurs du reste en 1 et en 2" cours="mathematiques/04-systemes-lineaires-matrices#arithmetique-dans-k-x-et-racines">
+
+$X^2 - 3X + 2 = (X - 1)(X - 2)$ est nul en $1$ et en $2$. On remplace $X$ par ces deux valeurs, et le quotient disparaît :
+
+$$R_n(1) = 1^n = 1 \quad ; \quad R_n(2) = 2^n$$
+
+</Question>
+
+<Question n="6" page="3" titre="Calcul du reste, puis de Aⁿ" cours="mathematiques/04-systemes-lineaires-matrices#arithmetique-dans-k-x-et-racines">
+
+$R_n$ est de degré au plus $1$ : on écrit $R_n(X) = cX + d$. La question 5d donne deux équations :
+
+$$c + d = 1 \quad ; \quad 2c + d = 2^n$$
+
+Par différence, $c = 2^n - 1$, puis $d = 1 - c = 2 - 2^n$. Donc $R_n(X) = (2^n - 1)X + 2 - 2^n$.
+
+On remplace $X$ par $A$ dans la division. Le premier terme est nul, car $A^2 - 3A + 2I_3 = 0_3$ :
+
+$$A^n = (2^n - 1)A + (2 - 2^n)I_3$$
+
+C'est le même résultat qu'à la question 4b.
+
+</Question>
+
+<Question n="7" page="3" titre="Inverse de A" cours="mathematiques/04-systemes-lineaires-matrices#matrices-inversibles-et-groupe-lineaire-gl-n-k">
+
+On part de $A^2 - 3A + 2I_3 = 0_3$ et on isole $I_3$ :
+
+$$A(3I_3 - A) = 2I_3 \quad \text{soit} \quad A \times \frac{1}{2}(3I_3 - A) = I_3$$
+
+$A$ est donc inversible, et :
+
+$$A^{-1} = \frac{1}{2}(3I_3 - A) = \frac{1}{2}\begin{pmatrix} 0 & -1 & 2 \\ 0 & 1 & 0 \\ -1 & -1 & 3 \end{pmatrix}$$
+
+<Jury>La relation de la question 5a donne l'inverse en deux lignes. Beaucoup préfèrent un pivot ou une comatrice, longs et risqués. À la fin, vérifie que le produit avec $A$ donne $I_3$.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 2" titre="Coefficients et convergence">
+
+<Question n="1" page="3" titre="Tracer f sur [−3π, 3π]" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+Sur $[-\pi, \pi]$, c'est un arc de parabole. Ensuite, on le recopie tous les $2\pi$.
+
+<SchemaPlaceholder src="/images/annales/maths-2025-parabole.svg" alt="Trois arcs de parabole identiques entre moins 3 pi et 3 pi. La fonction vaut 0 en moins 2 pi, 0 et 2 pi, et pi au carré en moins 3 pi, moins pi, pi et 3 pi" caption="L'arc de la période centrale, recopié à gauche et à droite." />
+
+**Piège.** En dehors de $[-\pi, \pi]$, $f(t)$ n'est plus $t^2$. Par exemple $f(2\pi) = f(0) = 0$.
+
+<Jury>Certains n'ont pas compris comment $f$ est définie, et leur courbe est fausse. Trace d'abord une seule période.</Jury>
+
+</Question>
+
+<Question n="2" page="3" titre="Continuité de f" cours="mathematiques/07-suites-limites-continuite#3-continuite-des-fonctions-d-une-variable-reelle-sur-un-intervalle">
+
+Oui. Il y a deux choses à vérifier :
+
+* à l'intérieur de chaque période, $f$ est un polynôme, donc elle est continue ;
+* aux points de raccord, $f(-\pi) = (-\pi)^2 = \pi^2$ et $f(\pi) = \pi^2$. Les arcs se rejoignent : il n'y a pas de saut.
+
+Par périodicité, $f$ est continue sur $\mathbb{R}$.
+
+<Jury>Il faut une justification, même pour cette question. Le mot « oui » ne suffit pas.</Jury>
+
+</Question>
+
+<Question n="3a" page="3" titre="Coefficients bₙ nuls" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+$$b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(t)\sin(nt)\,\mathrm{d}t$$
+
+$f$ est paire et $t \mapsto \sin(nt)$ est impaire : leur produit est impair. Son intégrale sur $[-\pi, \pi]$, symétrique par rapport à $0$, est nulle. Donc $b_n = 0$ pour tout $n \in \mathbb{N}^*$.
+
+</Question>
+
+<Question n="3b" page="3" titre="Valeur moyenne a₀" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+$a_0$ est la valeur moyenne de $f$ sur une période. Comme $f$ est paire :
+
+$$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} t^2\,\mathrm{d}t = \frac{1}{\pi}\int_0^{\pi} t^2\,\mathrm{d}t = \frac{1}{\pi} \times \frac{\pi^3}{3} = \frac{\pi^2}{3}$$
+
+<Jury>Les formules des coefficients sont à savoir par cœur : elles ont rapporté des points à tous ceux qui les connaissaient.</Jury>
+
+</Question>
+
+<Question n="3c" page="3" titre="Deux intégrations par parties" cours="mathematiques/09-integration-segments-impropres#2-techniques-de-calcul-integration-par-parties-et-changement-de-variable">
+
+**Première.** On dérive $t^2$ et on intègre $\cos(nt)$ en $\frac{\sin(nt)}{n}$. Ces fonctions sont de classe $\mathcal{C}^1$ sur $[0, \pi]$ :
+
+$$\int_0^\pi t^2\cos(nt)\,\mathrm{d}t = \left[\frac{t^2\sin(nt)}{n}\right]_0^\pi - \frac{2}{n}\int_0^\pi t\sin(nt)\,\mathrm{d}t$$
+
+Le crochet est nul, car $\sin(n\pi) = 0$.
+
+**Seconde.** On dérive $t$ et on intègre $\sin(nt)$ en $-\frac{\cos(nt)}{n}$ :
+
+$$\int_0^\pi t\sin(nt)\,\mathrm{d}t = \left[-\frac{t\cos(nt)}{n}\right]_0^\pi + \frac{1}{n}\int_0^\pi \cos(nt)\,\mathrm{d}t$$
+
+La dernière intégrale est nulle. Comme $\cos(n\pi) = (-1)^n$, il reste $-\frac{\pi(-1)^n}{n}$. Finalement :
+
+$$\int_0^\pi t^2\cos(nt)\,\mathrm{d}t = -\frac{2}{n} \times \left(-\frac{\pi(-1)^n}{n}\right) = \frac{2\pi(-1)^n}{n^2}$$
+
+</Question>
+
+<Question n="3d" page="3" titre="Coefficients aₙ" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+$f$ est paire, donc on intègre sur une demi-période et on double :
+
+$$a_n = \frac{2}{\pi}\int_0^\pi t^2\cos(nt)\,\mathrm{d}t = \frac{2}{\pi} \times \frac{2\pi(-1)^n}{n^2} = 4\,\frac{(-1)^n}{n^2}$$
+
+</Question>
+
+<Question n="3e" page="3" titre="Convergence : théorème de Dirichlet" cours="mathematiques/10-series-numeriques-fourier#3-theoreme-de-dirichlet-et-formule-de-parseval-energie-puissance">
+
+**Théorème de Dirichlet.** Si $f$ est $2\pi$-périodique et de classe $\mathcal{C}^1$ par morceaux, sa série de Fourier converge en tout point $t$ vers $\frac{f(t^+) + f(t^-)}{2}$.
+
+Ici, les deux hypothèses sont vraies : $f$ est $2\pi$-périodique, et elle est formée d'arcs de parabole, de classe $\mathcal{C}^1$.
+
+De plus, $f$ est continue (question 2) : la demi-somme vaut $f(t)$. La série converge donc vers $f$ sur tout $\mathbb{R}$ :
+
+$$\forall t \in \mathbb{R}, \quad f(t) = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2}\cos(nt)$$
+
+<Jury>Ce sont les hypothèses du théorème qui manquent dans les copies. Apprends-les avec le résultat.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 2" titre="Sommes de séries">
+
+<Question n="4" page="3" titre="Somme des 1/n²" cours="mathematiques/10-series-numeriques-fourier#3-theoreme-de-dirichlet-et-formule-de-parseval-energie-puissance">
+
+La série converge vers $f$, donc $Sf(\pi) = f(\pi) = \pi^2$. Et $\cos(n\pi) = (-1)^n$, donc $(-1)^n\cos(n\pi) = 1$ :
+
+$$\pi^2 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty}\frac{1}{n^2} \quad \Rightarrow \quad \sum_{n=1}^{+\infty}\frac{1}{n^2} = \frac{1}{4} \times \frac{2\pi^2}{3} = \frac{\pi^2}{6}$$
+
+</Question>
+
+<Question n="5" page="3" titre="Somme des (−1)ⁿ/n²" cours="mathematiques/10-series-numeriques-fourier#3-theoreme-de-dirichlet-et-formule-de-parseval-energie-puissance">
+
+$Sf(0) = f(0) = 0$ et $\cos(0) = 1$ :
+
+$$0 = \frac{\pi^2}{3} + 4\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2} \quad \Rightarrow \quad \sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2} = -\frac{\pi^2}{12}$$
+
+**Contrôle.** Le premier terme vaut $-1$ et la somme vaut environ $-0{,}82$ : c'est cohérent.
+
+</Question>
+
+<Question n="6" page="3" titre="Séparer les rangs pairs et impairs" cours="mathematiques/10-series-numeriques-fourier#methode-calculer-une-somme">
+
+La série converge absolument : on peut séparer les termes.
+
+* **Rangs pairs**, $n = 2p$ avec $p \geqslant 1$ : $(-1)^n = 1$ et $\frac{1}{n^2} = \frac{1}{4p^2}$.
+* **Rangs impairs**, $n = 2p + 1$ avec $p \geqslant 0$ : $(-1)^n = -1$.
+
+$$\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^2} = \frac{1}{4}\sum_{p=1}^{+\infty}\frac{1}{p^2} - \sum_{p=0}^{+\infty}\frac{1}{(2p + 1)^2}$$
+
+On isole la dernière somme et on utilise les questions 4 et 5 :
+
+$$\sum_{p=0}^{+\infty}\frac{1}{(2p + 1)^2} = \frac{1}{4} \times \frac{\pi^2}{6} + \frac{\pi^2}{12} = \frac{\pi^2}{24} + \frac{2\pi^2}{24} = \frac{\pi^2}{8}$$
+
+</Question>
+
+<Question n="7" page="3" titre="Parseval et somme des 1/n⁴" cours="mathematiques/10-series-numeriques-fourier#3-theoreme-de-dirichlet-et-formule-de-parseval-energie-puissance">
+
+**Théorème de Parseval.** Si $f$ est $2\pi$-périodique et continue par morceaux, alors :
+
+$$\frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)^2\,\mathrm{d}t = a_0^2 + \frac{1}{2}\sum_{n=1}^{+\infty}\left(a_n^2 + b_n^2\right)$$
+
+Ici, $f$ est même continue (question 2) : l'hypothèse est vérifiée.
+
+* À gauche : $\displaystyle\frac{1}{\pi}\int_0^\pi t^4\,\mathrm{d}t = \frac{\pi^4}{5}$.
+* À droite : $\displaystyle\frac{\pi^4}{9} + \frac{1}{2}\sum_{n=1}^{+\infty}\frac{16}{n^4} = \frac{\pi^4}{9} + 8\sum_{n=1}^{+\infty}\frac{1}{n^4}$.
+
+$$8\sum_{n=1}^{+\infty}\frac{1}{n^4} = \frac{\pi^4}{5} - \frac{\pi^4}{9} = \frac{4\pi^4}{45} \quad \Rightarrow \quad \sum_{n=1}^{+\infty}\frac{1}{n^4} = \frac{\pi^4}{90}$$
+
+**Pièges.** N'oublie ni le carré de $a_n$, qui donne $16$, ni le facteur $\frac{1}{2}$ devant la somme.
+
+<Jury>Les calculs sont souvent justes. Ce qui manque, c'est l'énoncé précis du théorème, avec son hypothèse.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 2" titre="Valeur approchée par programme">
+
+<Question n="8a" page="3" titre="Écart entre la somme partielle et π²" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+On remplace $t$ par $\pi$. Comme à la question 4, $(-1)^n\cos(n\pi) = 1$ :
+
+$$S_N f(\pi) = \frac{\pi^2}{3} + 4\sum_{n=1}^{N}\frac{1}{n^2}$$
+
+$$S_N f(\pi) - \pi^2 = 4\sum_{n=1}^{N}\frac{1}{n^2} - \frac{2\pi^2}{3} = 4\left(\sum_{n=1}^{N}\frac{1}{n^2} - \frac{\pi^2}{6}\right)$$
+
+</Question>
+
+<Question n="8b" page="3" titre="Programme : la fonction s" cours="informatique/01-bases-tableaux#quatre-algorithmes-a-savoir-ecrire-sans-aide">
+
+La constante est la valeur de départ. La boucle ajoute ensuite les $N$ termes.
+
+```python
+from math import pi
+
+def s(N):
+    somme = pi**2 / 3
+    for n in range(1, N + 1):
+        somme = somme + 4 / n**2
+    return somme
+
+print(s(10))
+```
+
+**Test.** On obtient $9{,}489$ : c'est déjà proche de $\pi^2 \approx 9{,}870$.
+
+**Piège.** `range(1, N + 1)` s'arrête à $N$. Avec `range(1, N)`, il manquerait le dernier terme.
+
+<Jury>Certains ont mis $\frac{\pi^2}{6}$ à l'intérieur de la somme. C'est une constante : on ne l'ajoute pas à chaque tour.</Jury>
+
+</Question>
+
+<Question n="8c" page="4" titre="Programme : le plus petit N" cours="informatique/02-algorithmique-numerique#s-arreter-sur-une-condition">
+
+On essaie $N = 1$, puis $2$, puis $3$… et on s'arrête dès que l'écart est assez petit. Le premier $N$ qui convient est donc le plus petit.
+
+```python
+from math import pi
+
+def s(N):
+    somme = pi**2 / 3
+    for n in range(1, N + 1):
+        somme = somme + 4 / n**2
+    return somme
+
+def trouve_N(eps):
+    N = 1
+    while abs(s(N) - pi**2) > eps:
+        N = N + 1
+    return N
+
+print(trouve_N(0.01))
+```
+
+Sur ta copie, écris seulement `trouve_N` : la fonction `s` vient de la question 8b. Le test donne $N = 400$.
+
+La condition du `while` est le **contraire** de ce qu'on veut : on continue tant que l'écart est trop grand. En calcul exact, la boucle s'arrête toujours, car $S_N f(\pi)$ tend vers $\pi^2$.
+
+</Question>
+
+<Question n="8d" page="4" titre="Approcher la somme à 10⁻¹⁰ près" cours="informatique/02-algorithmique-numerique#s-arreter-sur-une-condition">
+
+D'après la question 8a, l'erreur sur la somme est quatre fois plus petite que l'écart avec $\pi^2$ :
+
+$$\left|\sum_{n=1}^{N}\frac{1}{n^2} - \frac{\pi^2}{6}\right| = \frac{1}{4}\,\big|S_N f(\pi) - \pi^2\big|$$
+
+Pour une erreur d'au plus $10^{-10}$, on prend donc $\varepsilon = 4 \times 10^{-10}$. Et on retrouve la somme en isolant $\sum\frac{1}{n^2}$ dans $S_N f(\pi)$ :
+
+```text
+N = trouve_N(4e-10)
+valeur = (s(N) - pi**2 / 3) / 4
+print(valeur)
+```
+
+Prendre $\varepsilon = 10^{-10}$ est juste aussi : on est seulement plus précis que demandé.
+
+**Ne lance pas ce programme.** C'est la réponse attendue sur la copie, mais sur un vrai ordinateur, il ne finit jamais. Il faudrait environ dix milliards de termes. Or après 67 millions, les termes sont si petits que Python ne les compte plus : la somme n'avance plus.
+
+**Pour essayer quand même**, prends le programme de la question 8c et remplace la dernière ligne par `print((s(trouve_N(0.004)) - pi**2 / 3) / 4)`. Tu obtiens $1{,}6439$ avec $N = 1000$, à $0{,}001$ près.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 3" titre="Une intégrale pour approcher Hₙ">
+
+<Question n="1" page="4" titre="Valeur de g entre deux entiers" cours="mathematiques/12-etude-fonctions-usuelles#5-valeur-absolue-et-partie-entiere">
+
+C'est la définition de la partie entière. Si $k \leqslant x < k + 1$, avec $k$ entier, alors $\lfloor x \rfloor = k$. Donc :
+
+$$g(x) = \frac{1}{\lfloor x \rfloor} = \frac{1}{k}$$
+
+<Jury>Une seule phrase suffit, mais elle doit être bien écrite : cite la définition. Dans cet exercice, beaucoup de candidats répondent aussi aux questions une par une, sans voir le but : comparer $H_n$ à $\ln(n)$.</Jury>
+
+</Question>
+
+<Question n="2" page="4" titre="Tracer f et g sur [1, 6]" cours="mathematiques/12-etude-fonctions-usuelles#5-valeur-absolue-et-partie-entiere">
+
+<SchemaPlaceholder src="/images/annales/maths-2025-escalier.svg" alt="Courbe décroissante de 1 sur x entre 1 et 6, et fonction g en escalier au-dessus : 1 entre 1 et 2, un demi entre 2 et 3, un tiers entre 3 et 4, un quart entre 4 et 5, un cinquième entre 5 et 6" caption="Les ronds vides ne font pas partie de la courbe de g. Les deux courbes se touchent à chaque entier." />
+
+**N'oublie pas** le point isolé : $g(6) = \frac{1}{6}$.
+
+</Question>
+
+<Question n="3" page="4" titre="Comparer les deux intégrales" cours="mathematiques/09-integration-segments-impropres#encadrer-une-integrale">
+
+Pour $x \geqslant 1$, on a $1 \leqslant \lfloor x \rfloor \leqslant x$. On prend l'inverse de nombres positifs, donc l'ordre change :
+
+$$0 < \frac{1}{x} \leqslant \frac{1}{\lfloor x \rfloor} \quad \text{soit} \quad 0 \leqslant f(x) \leqslant g(x)$$
+
+On intègre cette inégalité de $1$ à $n$. Les bornes sont dans le bon sens, car $1 \leqslant n$ :
+
+$$0 \leqslant I_n \leqslant J_n$$
+
+</Question>
+
+<Question n="4" page="4" titre="Découper l'intégrale de g" cours="mathematiques/09-integration-segments-impropres#1-integrale-d-une-fonction-continue-sur-un-segment-a-b">
+
+On découpe $[1, n]$ à chaque entier avec la relation de Chasles :
+
+$$J_n = \sum_{k=1}^{n-1}\int_k^{k+1} g(x)\,\mathrm{d}x$$
+
+Sur $[k, k + 1[$, $g(x) = \frac{1}{k}$ (question 1). La valeur au seul point $k + 1$ ne change pas l'intégrale. Donc :
+
+$$J_n = \sum_{k=1}^{n-1}\int_k^{k+1}\frac{1}{k}\,\mathrm{d}x$$
+
+</Question>
+
+<Question n="5" page="4" titre="Jₙ est une somme harmonique" cours="mathematiques/09-integration-segments-impropres#1-integrale-d-une-fonction-continue-sur-un-segment-a-b">
+
+Dans chaque intégrale, $\frac{1}{k}$ est une constante et l'intervalle a pour longueur $1$ :
+
+$$\int_k^{k+1}\frac{1}{k}\,\mathrm{d}x = \frac{1}{k} \quad \Rightarrow \quad J_n = \sum_{k=1}^{n-1}\frac{1}{k} = H_{n-1}$$
+
+Pour $n = 1$, la somme est vide : $J_1 = 0$, avec la convention $H_0 = 0$.
+
+**Ce que cela montre.** Avec la question 3, $\ln(n) = I_n \leqslant H_{n-1}$.
+
+<Jury>N'échange pas la somme et l'intégrale : ici, les bornes changent avec $k$. On calcule d'abord chaque intégrale, puis on additionne.</Jury>
+
+</Question>
+
+<Question n="6" page="4" titre="Programme : la fonction H" cours="informatique/01-bases-tableaux#quatre-algorithmes-a-savoir-ecrire-sans-aide">
+
+```python
+def H(n):
+    somme = 0
+    for k in range(1, n + 1):
+        somme = somme + 1 / k
+    return somme
+
+print(H(4))
+```
+
+**Test.** On obtient environ $2{,}083$, soit $1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} = \frac{25}{12}$.
+
+<Jury>L'exercice est assez mal réussi, mais les questions 6 et 7, sur les programmes, ont permis de gagner des points. Ne les saute pas.</Jury>
+
+</Question>
+
+<Question n="7" page="5" titre="Comprendre un programme" cours="informatique/02-algorithmique-numerique#3-calcul-approche-d-integrales">
+
+* **Les réglages.** On choisit $n$, le nombre de rectangles, puis les bornes $a = 1$ et $b = 10$. $h$ est la largeur d'un rectangle.
+* **Avant la boucle.** $x$ est le bord gauche du premier rectangle. $S$ est la somme des aires, nulle au départ.
+* **Dans la boucle**, répétée $n$ fois. On ajoute l'aire du rectangle de hauteur $\frac{1}{x}$ et de largeur $h$. Puis on avance de $h$, vers le rectangle suivant.
+* **À la fin**, on renvoie $S$.
+
+**Ce qu'il fait.** Il calcule une valeur approchée de $\displaystyle\int_1^{10}\frac{\mathrm{d}x}{x} = \ln(10)$ par la méthode des **rectangles à gauche**.
+
+**Pour $n = 9$**, $h = \frac{10 - 1}{9} = 1$ et $x$ prend les valeurs $1, 2, \ldots, 9$. Le programme renvoie :
+
+$$1 + \frac{1}{2} + \cdots + \frac{1}{9} = H_9 \approx 2{,}83$$
+
+C'est aussi $J_{10}$, l'aire sous l'escalier de la question 2 prolongé jusqu'à $10$. La vraie valeur est $\ln(10) \approx 2{,}30$. Le programme donne trop, car $\frac{1}{x}$ est décroissante : les rectangles dépassent de la courbe.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 3" titre="Comportement de Hₙ quand n est grand">
+
+<Question n="8" page="5" titre="Encadrer 1/k par deux intégrales" cours="mathematiques/10-series-numeriques-fourier#comparer-une-serie-et-une-integrale">
+
+La fonction $t \mapsto \frac{1}{t}$ est décroissante sur $]0, +\infty[$. On intègre chaque inégalité sur un intervalle de longueur $1$ :
+
+* pour $k \geqslant 2$ et $t \in [k - 1, k]$, $\frac{1}{t} \geqslant \frac{1}{k}$, donc $\displaystyle\frac{1}{k} \leqslant \int_{k-1}^{k}\frac{\mathrm{d}t}{t}$ ;
+* pour $k \geqslant 1$ et $t \in [k, k + 1]$, $\frac{1}{t} \leqslant \frac{1}{k}$, donc $\displaystyle\int_k^{k+1}\frac{\mathrm{d}t}{t} \leqslant \frac{1}{k}$.
+
+**Pourquoi $k \geqslant 2$ dans la première ?** Avec $k = 1$, l'intégrale commencerait à $0$, où $\frac{1}{t}$ n'existe pas.
+
+</Question>
+
+<Question n="9" page="5" titre="Encadrement de Hₙ" cours="mathematiques/10-series-numeriques-fourier#comparer-une-serie-et-une-integrale">
+
+**À gauche.** On additionne la seconde inégalité pour $k$ de $1$ à $n$. Les intégrales se recollent :
+
+$$\ln(n + 1) = \int_1^{n+1}\frac{\mathrm{d}t}{t} \leqslant H_n$$
+
+**À droite.** On additionne la première pour $k$ de $2$ à $n$. Il manque le terme $k = 1$, qui vaut $1$ :
+
+$$H_n - 1 \leqslant \int_1^n\frac{\mathrm{d}t}{t} = \ln(n) \quad \Rightarrow \quad H_n \leqslant \ln(n) + 1$$
+
+Pour $n = 1$, cette dernière inégalité s'écrit $1 \leqslant 1$ : elle est vraie aussi.
+
+</Question>
+
+<Question n="10" page="5" titre="Limite d'un quotient de logarithmes" cours="mathematiques/07-suites-limites-continuite#methode-lever-une-forme-indeterminee">
+
+On factorise $n$ dans le logarithme : $\ln(n + 1) = \ln\left[n\left(1 + \frac{1}{n}\right)\right] = \ln(n) + \ln\left(1 + \frac{1}{n}\right)$. Pour $n \geqslant 2$ :
+
+$$\frac{\ln(n + 1)}{\ln(n)} = 1 + \frac{\ln\left(1 + \frac{1}{n}\right)}{\ln(n)}$$
+
+Le numérateur tend vers $0$ et le dénominateur vers $+\infty$ : la fraction tend vers $0$, et le tout vers $1$.
+
+</Question>
+
+<Question n="11" page="5" titre="Hₙ est équivalent à ln(n)" cours="mathematiques/07-suites-limites-continuite#2-equivalents-negligeabilite-et-croissances-comparees">
+
+Pour $n \geqslant 2$, $\ln(n) > 0$. On divise l'encadrement de la question 9 par $\ln(n)$ :
+
+$$\frac{\ln(n + 1)}{\ln(n)} \leqslant \frac{H_n}{\ln(n)} \leqslant 1 + \frac{1}{\ln(n)}$$
+
+Les deux côtés tendent vers $1$ (question 10 à gauche). D'après le théorème des gendarmes, $\frac{H_n}{\ln(n)} \to 1$. C'est la définition de $H_n \sim \ln(n)$.
+
+</Question>
+
+<Question n="12" page="5" titre="Expression de Vₙ" cours="mathematiques/10-series-numeriques-fourier#methode-calculer-une-somme">
+
+On regroupe les sommes d'un côté et les logarithmes de l'autre :
+
+$$V_n = (H_{n+1} - H_n) - \big(\ln(n + 1) - \ln(n)\big) = \frac{1}{n + 1} + \ln\left(\frac{n}{n + 1}\right)$$
+
+Or $\frac{n}{n + 1} = \frac{(n + 1) - 1}{n + 1} = 1 - \frac{1}{n + 1}$, donc :
+
+$$V_n = \frac{1}{n + 1} + \ln\left(1 - \frac{1}{n + 1}\right)$$
+
+</Question>
+
+<Question n="13" page="5" titre="Développement limité de Vₙ" cours="mathematiques/08-derivabilite-developpements-limites#3-formules-de-taylor-et-developpements-limites-dl">
+
+On pose $u = \frac{1}{n + 1}$, qui tend vers $0$. Le développement à connaître est :
+
+$$\ln(1 - u) = -u - \frac{u^2}{2} + o(u^2)$$
+
+Les termes en $u$ se simplifient :
+
+$$V_n = u + \ln(1 - u) = -\frac{u^2}{2} + o(u^2) = -\frac{1}{2(n + 1)^2} + o\left(\frac{1}{n^2}\right)$$
+
+On peut écrire $o\left(\frac{1}{n^2}\right)$, car $\frac{1}{(n + 1)^2} \sim \frac{1}{n^2}$.
+
+**Pourquoi l'ordre 2 ?** À l'ordre 1, on trouverait seulement $V_n = o\left(\frac{1}{n}\right)$ : ce n'est pas assez précis pour la question 14.
+
+</Question>
+
+<Question n="14" page="5" titre="Nature de la série des Vₙ" cours="mathematiques/10-series-numeriques-fourier#methode-trouver-la-nature-d-une-serie">
+
+D'après la question 13 :
+
+$$-V_n \sim \frac{1}{2(n + 1)^2} \sim \frac{1}{2n^2}$$
+
+$-V_n$ est donc positif pour $n$ assez grand, et on peut utiliser les équivalents. La série $\sum\frac{1}{n^2}$ converge : c'est une série de Riemann avec $2 > 1$. Donc $\sum(-V_n)$ converge, et $\sum V_n$ **converge** aussi.
+
+<Jury>« Déterminer la nature » veut dire : la série est-elle convergente ou divergente ? Des candidats ont répondu « géométrique ».</Jury>
+
+</Question>
+
+<Question n="15" page="5" titre="Convergence de la suite Uₙ" cours="mathematiques/10-series-numeriques-fourier#methode-calculer-une-somme">
+
+La somme des $V_k$ se simplifie, car chaque terme est une différence :
+
+$$\sum_{k=1}^{n-1}V_k = \sum_{k=1}^{n-1}(U_{k+1} - U_k) = U_n - U_1$$
+
+La série $\sum V_n$ converge, donc ces sommes ont une limite finie. Alors $U_n = U_1 + \displaystyle\sum_{k=1}^{n-1}V_k$ converge aussi. Sa limite $\gamma$ s'appelle la constante d'Euler : $\gamma \approx 0{,}577$.
+
+</Question>
+
+<Question n="16" page="5" titre="Développement asymptotique de Hₙ" cours="mathematiques/07-suites-limites-continuite#2-equivalents-negligeabilite-et-croissances-comparees">
+
+$U_n \to \gamma$ s'écrit aussi $U_n = \gamma + o(1)$. Comme $H_n = \ln(n) + U_n$ :
+
+$$H_n = \ln(n) + \gamma + o(1)$$
+
+**Ce que veut dire $o(1)$** : une quantité qui tend vers $0$.
+
+**Test.** Pour $n = 100$, $\ln(100) + 0{,}577 \approx 5{,}182$, et la vraie valeur est $H_{100} \approx 5{,}187$.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 4" titre="Triangle équilatéral et nombres complexes">
+
+<Question n="1" page="6" titre="Valeur de j³" cours="mathematiques/01-nombres-complexes#racines-n-iemes-de-l-unite-et-d-un-nombre-complexe">
+
+$$j^3 = \left(\mathrm{e}^{\frac{2i\pi}{3}}\right)^3 = \mathrm{e}^{2i\pi} = 1$$
+
+<Jury>Cet exercice est très peu traité, et sa partie géométrique fait peur. Pourtant, cette question est facile : va jusqu'au bout et écris $1$. Beaucoup s'arrêtent à $\mathrm{e}^{2i\pi}$.</Jury>
+
+</Question>
+
+<Question n="2" page="6" titre="Somme 1 + j + j²" cours="mathematiques/01-nombres-complexes#racines-n-iemes-de-l-unite-et-d-un-nombre-complexe">
+
+C'est une somme géométrique de raison $j \neq 1$ :
+
+$$1 + j + j^2 = \frac{1 - j^3}{1 - j} = \frac{1 - 1}{1 - j} = 0$$
+
+**Autre méthode.** $j = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$ et $j^2 = -\frac{1}{2} - i\frac{\sqrt{3}}{2}$. Leur somme vaut $-1$.
+
+<Jury>Beaucoup de candidats n'arrivent pas à le montrer. Fais aussi attention à ne pas confondre $i$, d'argument $\frac{\pi}{2}$, et $j$, d'argument $\frac{2\pi}{3}$.</Jury>
+
+</Question>
+
+<Question n="3" page="6" titre="Isoler l'affixe de Q" cours="mathematiques/01-nombres-complexes#forme-algebrique-et-representation-geometrique">
+
+On part de $j^2 z_R + j z_P + z_Q = 0$ et on passe deux termes de l'autre côté :
+
+$$z_Q = -j z_P - j^2 z_R$$
+
+</Question>
+
+<Question n="4" page="6" titre="Quotient de deux vecteurs" cours="mathematiques/01-nombres-complexes#forme-algebrique-et-representation-geometrique">
+
+On remplace $z_Q$ par son expression, puis on utilise $1 + j = -j^2$ (question 2) :
+
+$$z_Q - z_P = -(1 + j)z_P - j^2 z_R = j^2 z_P - j^2 z_R = -j^2(z_R - z_P)$$
+
+$P$ et $R$ sont distincts, donc $z_R - z_P \neq 0$. On peut diviser :
+
+$$\frac{z_Q - z_P}{z_R - z_P} = -j^2$$
+
+</Question>
+
+<Question n="5" page="6" titre="Module et argument" cours="mathematiques/01-nombres-complexes#forme-trigonometrique-et-exponentielle-complexe">
+
+On écrit $-j^2$ sous forme exponentielle, avec $-1 = \mathrm{e}^{i\pi}$ :
+
+$$-j^2 = \mathrm{e}^{i\pi}\,\mathrm{e}^{\frac{4i\pi}{3}} = \mathrm{e}^{\frac{7i\pi}{3}} = \mathrm{e}^{\frac{i\pi}{3}}$$
+
+Le module vaut $1$ et un argument est $\frac{\pi}{3}$, à $2\pi$ près.
+
+**Piège.** Un signe moins ne se met pas dans le module, qui est toujours positif. Il ajoute $\pi$ à l'argument.
+
+</Question>
+
+<Question n="6" page="6" titre="Le triangle est équilatéral" cours="mathematiques/01-nombres-complexes#5-lire-geometriquement-z-b-z-et-az">
+
+* **Module.** $|z_Q - z_P| = |z_R - z_P|$, donc $PQ = PR$ : le triangle est isocèle en $P$.
+* **Argument.** L'angle orienté $(\vec{PR}, \vec{PQ})$ vaut $\frac{\pi}{3}$ : l'angle en $P$ mesure $60^\circ$.
+
+Un triangle isocèle avec un angle de $60^\circ$ est équilatéral.
+
+**Une erreur dans le sujet.** L'angle de $+60^\circ$ va de $\vec{PR}$ vers $\vec{PQ}$. Avec cette relation, c'est donc $PRQ$ qui est direct, et pas $PQR$. Pour obtenir $PQR$ direct, il faut échanger $Q$ et $R$ : $j^2 z_Q + j z_P + z_R = 0$.
+
+<SchemaPlaceholder src="/images/annales/maths-2025-orientation.svg" alt="Deux triangles équilatéraux. Avec la relation du sujet, on tourne de 60 degrés pour aller de PR à PQ : PRQ est direct. En échangeant Q et R, on tourne de 60 degrés pour aller de PQ à PR : PQR est direct" caption="Direct : on parcourt les sommets dans le sens inverse des aiguilles d'une montre." />
+
+**Un exemple pour s'en convaincre.** Avec $z_P = 0$ et $z_R = 1$, on trouve $z_Q = -j^2 = \frac{1}{2} + i\frac{\sqrt{3}}{2}$. De $P$ à $Q$ puis à $R$, on tourne dans le sens des aiguilles d'une montre.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 4" titre="Théorème de Morley">
+
+<Question n="7" page="7" titre="Trois points qui ne bougent pas" cours="mathematiques/01-nombres-complexes#5-lire-geometriquement-z-b-z-et-az">
+
+$g \circ h$ veut dire : d'abord $h$, puis $g$. On suit le point $P$.
+
+<SchemaPlaceholder src="/images/annales/maths-2025-morley-p.svg" alt="Triangle ABC avec le point P à l'intérieur, près du côté BC. La rotation h de centre C l'envoie en P prime, son symétrique par rapport à la droite BC, puis la rotation g de centre B le ramène en P" caption="P′ est le symétrique de P par rapport à la droite (BC)." />
+
+* $P$ est sur la trisectrice issue de $C$ la plus proche de $(BC)$. Le triangle $ABC$ est **direct**, donc $(\vec{CP}, \vec{CB}) = +c$. La rotation $h$, de centre $C$ et d'angle $2c$, tourne dans ce même sens : elle fait passer $P$ de l'autre côté de $(BC)$, à la même distance et avec le même angle. On obtient $P'$, le symétrique de $P$ par rapport à $(BC)$.
+* De même, $(\vec{BP'}, \vec{BC}) = +b$. La rotation $g$, de centre $B$ et d'angle $2b$, ramène $P'$ en $P$.
+
+Donc $g \circ h(z_P) = z_P$. Les deux autres se montrent de la même façon :
+
+* $f$ envoie $Q$ sur son symétrique par rapport à $(AC)$, puis $h$ le ramène : $h \circ f(z_Q) = z_Q$ ;
+* $g$ envoie $R$ sur son symétrique par rapport à $(AB)$, puis $f$ le ramène : $f \circ g(z_R) = z_R$.
+
+**Avec le programme actuel**, les rotations écrites sous la forme $\alpha z + \beta$ ne sont pas à connaître. Le sujet les donne, comme ici.
+
+</Question>
+
+<Question n="8" page="7" titre="Affixe de P" cours="mathematiques/01-nombres-complexes#forme-algebrique-et-representation-geometrique">
+
+On calcule la composée :
+
+$$g \circ h(z) = a_2(a_3 z + b_3) + b_2 = a_2a_3\,z + a_2b_3 + b_2$$
+
+$P$ ne bouge pas, donc $z_P = a_2a_3\,z_P + a_2b_3 + b_2$, soit $(1 - a_2a_3)\,z_P = a_2b_3 + b_2$. Comme $a_2a_3 \neq 1$, on peut diviser :
+
+$$z_P = \frac{a_2b_3 + b_2}{1 - a_2a_3}$$
+
+</Question>
+
+<Question n="9" page="7" titre="Affixes de Q et de R" cours="mathematiques/01-nombres-complexes#forme-algebrique-et-representation-geometrique">
+
+On fait le même calcul avec les deux autres composées :
+
+$$h \circ f(z) = a_3a_1\,z + a_3b_1 + b_3 \quad ; \quad f \circ g(z) = a_1a_2\,z + a_1b_2 + b_1$$
+
+$$z_Q = \frac{a_3b_1 + b_3}{1 - a_1a_3} \quad ; \quad z_R = \frac{a_1b_2 + b_1}{1 - a_1a_2}$$
+
+</Question>
+
+<Question n="10" page="7" titre="Une composée égale à l'identité" cours="mathematiques/01-nombres-complexes#5-lire-geometriquement-z-b-z-et-az">
+
+$f^3$ est une rotation de centre $A$ et d'angle $3 \times 2a = 6a$ : c'est le **double** de l'angle du triangle en $A$. De même pour $g^3$ en $B$ et $h^3$ en $C$.
+
+**1. La composée est une translation.** Les angles s'ajoutent : $6a + 6b + 6c = 2(3a + 3b + 3c) = 2\pi$. Après un tour complet, les directions n'ont pas changé.
+
+**2. Le point $C$ ne bouge pas.** Le triangle $ABC$ est direct, donc $(\vec{BC}, \vec{BA}) = +3b$ et $(\vec{AB}, \vec{AC}) = +3a$ : les rotations tournent dans le bon sens. On suit $C$, en commençant par $h^3$ :
+
+* $h^3$ a pour centre $C$, donc $C$ reste en place ;
+* $g^3$ tourne $C$ autour de $B$, du double de l'angle en $B$ : on arrive en $C'$, le symétrique de $C$ par rapport à $(AB)$ ;
+* $f^3$ tourne $C'$ autour de $A$, du double de l'angle en $A$ : on revient en $C$.
+
+<SchemaPlaceholder src="/images/annales/maths-2025-morley-c.svg" alt="Triangle ABC et son symétrique ABC prime par rapport à la droite AB. La rotation g au cube, de centre B, envoie C en C prime. La rotation f au cube, de centre A, ramène C prime en C" caption="Le point C fait un aller-retour." />
+
+Une translation qui laisse un point en place ne bouge rien : $f^3 \circ g^3 \circ h^3 = \mathrm{id}_{\mathbb{C}}$.
+
+</Question>
+
+<Question n="11" page="7" titre="Le cube du produit vaut 1" cours="mathematiques/01-nombres-complexes#forme-algebrique-et-representation-geometrique">
+
+Quand on compose deux fonctions de la forme $\alpha z + \beta$, les coefficients de $z$ se multiplient. Le coefficient de $f^3$ est donc $a_1^3$, celui de $g^3$ est $a_2^3$, celui de $h^3$ est $a_3^3$. Pour la composée :
+
+$$f^3 \circ g^3 \circ h^3(z) = (a_1a_2a_3)^3\,z + \text{constante}$$
+
+C'est l'identité (question 10), donc le coefficient de $z$ vaut $1$ : $(a_1a_2a_3)^3 = 1$.
+
+</Question>
+
+<Question n="12" page="7" titre="Calcul du produit w" cours="mathematiques/01-nombres-complexes#forme-trigonometrique-et-exponentielle-complexe">
+
+$f$ a pour angle $2a$, donc $a_1 = \mathrm{e}^{2ia}$. De même, $a_2 = \mathrm{e}^{2ib}$ et $a_3 = \mathrm{e}^{2ic}$ :
+
+$$w = a_1a_2a_3 = \mathrm{e}^{2i(a + b + c)}$$
+
+La somme des angles du triangle vaut $\pi$ : $3a + 3b + 3c = \pi$, donc $a + b + c = \frac{\pi}{3}$.
+
+$$w = \mathrm{e}^{\frac{2i\pi}{3}} = j$$
+
+**Attention.** Ne confonds pas l'angle $a$ et le nombre complexe $a_1$.
+
+</Question>
+
+<Question n="13" page="7" titre="Conclusion : le théorème de Morley" cours="mathematiques/01-nombres-complexes#5-lire-geometriquement-z-b-z-et-az">
+
+**Ce que tu écris sur ta copie.** $P$, $Q$ et $R$ sont distincts : deux d'entre eux sont toujours sur deux trisectrices différentes issues d'un même sommet. La relation admise est celle de la partie A. D'après les questions 3 à 6, $PQR$ est **équilatéral**.
+
+**La vraie relation.** Celle du sujet est fausse pour ce triangle : $Q$ et $R$ y sont échangés. La bonne est $j^2 z_Q + j z_P + z_R = 0$. Le calcul de la partie A donne alors :
+
+$$\frac{z_R - z_P}{z_Q - z_P} = -j^2 = \mathrm{e}^{\frac{i\pi}{3}}$$
+
+Le module vaut $1$, donc $PQ = PR$. L'argument vaut $\frac{\pi}{3}$, donc $(\vec{PQ}, \vec{PR}) = +\frac{\pi}{3}$. $PQR$ est équilatéral et **direct**, comme sur la figure 1 du sujet.
+
+</Question>
+
+</Partie>
