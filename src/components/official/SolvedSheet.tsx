@@ -10,6 +10,7 @@ import {
   chaptersToReview,
   loadSolvedCopy,
   NO_MARK,
+  questionList,
   saveSolvedCopy,
   scoreOn20,
   solvedKey,
@@ -82,10 +83,14 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
     (marks: string) => {
       update({ marks });
       if (marks.includes(NO_MARK)) return;
-      const missed = questions.filter((_, index) => marks[index] !== "2").map(({ number }) => `Question ${number}`);
+      const missed = parts.flatMap(({ group, questions: own }) =>
+        own
+          .filter((question) => marks[questions.indexOf(question)] !== "2")
+          .map(({ label }) => (group ? `${group}, question ${label}` : `Question ${label}`))
+      );
       saveDsRecord(key, { score: scoreOn20(marks), max: 20, date: Date.now(), missed: missed.slice(0, 60) });
     },
-    [key, questions, update]
+    [key, parts, questions, update]
   );
   const setMark = useCallback(
     (index: number, mark: string) => {
@@ -249,9 +254,7 @@ function Result({ paper, marks, onZero }: { paper: SolvedPaper; marks: string; o
                     {getChapterById(subjectId, chapterId)?.title}
                   </Link>
                   <span className="text-slate-600 dark:text-slate-400"> ({getSubjectById(subjectId)?.shortTitle})</span>
-                  <span className="block text-slate-700 dark:text-slate-300">
-                    Question{missed.length > 1 ? "s" : ""} {missed.map(({ number }) => number).join(", ")}
-                  </span>
+                  <span className="block text-slate-700 dark:text-slate-300">{questionList(paper.parts, missed)}</span>
                 </li>
               );
             })}

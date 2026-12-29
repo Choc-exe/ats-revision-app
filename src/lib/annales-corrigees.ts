@@ -3,7 +3,8 @@
  * Les énoncés ne nous appartiennent pas : content/annales/<matière>-<année>.mdx n'en garde que le numéro et la page.
  */
 export interface SolvedQuestion {
-  number: number;
+  /** Numéro imprimé dans le sujet : « 12 », « 3a ». */
+  label: string;
   title: string;
   /** Page du PDF officiel. */
   page: number;
@@ -13,6 +14,8 @@ export interface SolvedQuestion {
 
 export interface SolvedPart {
   title: string;
+  /** Exercice, quand les numéros repartent à 1 : « Exercice 2 ». Vide si le sujet numérote ses questions à la suite. */
+  group: string;
   questions: SolvedQuestion[];
 }
 
@@ -35,10 +38,10 @@ const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\b${name
 export function readParts(mdx: string): SolvedPart[] {
   const parts: SolvedPart[] = [];
   for (const [tag, name] of mdx.matchAll(/<(Partie|Question)\s[^>]*>/g)) {
-    if (name === "Partie") parts.push({ title: attribute(tag, "titre"), questions: [] });
+    if (name === "Partie") parts.push({ title: attribute(tag, "titre"), group: attribute(tag, "groupe"), questions: [] });
     else
       parts[parts.length - 1].questions.push({
-        number: Number(attribute(tag, "n")),
+        label: attribute(tag, "n"),
         title: attribute(tag, "titre"),
         page: Number(attribute(tag, "page")),
         course: attribute(tag, "cours"),
@@ -63,6 +66,21 @@ export const shareOf = (mark: string) => MARKS.find(({ value }) => value === mar
 
 /** Note sur 20, au dixième. */
 export const scoreOn20 = (marks: string) => Math.round((200 * [...marks].reduce((sum, mark) => sum + shareOf(mark), 0)) / marks.length) / 10;
+
+/** « 12, 14 » ou « Exercice 1 : 3a, 5b ; exercice 2 : 1a ». */
+export function questionList(parts: SolvedPart[], wanted: SolvedQuestion[]): string {
+  const groups = new Map<string, string[]>();
+  for (const part of parts) {
+    const labels = part.questions.filter((question) => wanted.includes(question)).map(({ label }) => label);
+    if (labels.length > 0) groups.set(part.group, [...(groups.get(part.group) ?? []), ...labels]);
+  }
+  return [...groups]
+    .map(([group, labels], index) => {
+      const name = index === 0 ? group : group.charAt(0).toLowerCase() + group.slice(1);
+      return name ? `${name} : ${labels.join(", ")}` : `Question${labels.length > 1 ? "s" : ""} ${labels.join(", ")}`;
+    })
+    .join(" ; ");
+}
 
 /** Questions où il manque des points, rangées par chapitre du cours, du plus grand manque au plus petit. */
 export function chaptersToReview(questions: SolvedQuestion[], marks: string) {

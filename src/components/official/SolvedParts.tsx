@@ -14,6 +14,8 @@ interface SolvedState {
 }
 
 export const SolvedContext = createContext<SolvedState | null>(null);
+/** Rang de la partie : deux exercices peuvent avoir chacun une question 1. */
+const PartContext = createContext(0);
 
 function useSolved() {
   const state = useContext(SolvedContext);
@@ -24,23 +26,26 @@ function useSolved() {
 const decimal = (value: number) => value.toLocaleString("fr-FR");
 
 /** Partie du sujet, avec les points déjà obtenus. */
-export function Partie({ titre, children }: { titre: string; children: React.ReactNode }) {
+export function Partie({ titre, groupe = "", children }: { titre: string; groupe?: string; children: React.ReactNode }) {
   const { parts, marks } = useSolved();
-  const rank = parts.findIndex((part) => part.title === titre);
+  const rank = parts.findIndex((part) => part.title === titre && part.group === groupe);
   const start = parts.slice(0, rank).reduce((sum, part) => sum + part.questions.length, 0);
   const own = [...marks.slice(start, start + parts[rank].questions.length)];
   const done = own.some((mark) => mark !== NO_MARK);
   return (
     <section id={`partie-${rank + 1}`} className="scroll-mt-20">
       <div className="mt-8 print:mt-4 print:break-after-avoid flex items-baseline justify-between gap-4 border-b-2 border-slate-300 dark:border-slate-600 pb-2">
-        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">{titre}</h2>
+        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+          {groupe && `${groupe}. `}
+          {titre}
+        </h2>
         {done && (
           <span className="no-print shrink-0 text-sm font-bold tabular-nums text-slate-700 dark:text-slate-300">
             {decimal(own.reduce((sum, mark) => sum + shareOf(mark), 0))} sur {own.length}
           </span>
         )}
       </div>
-      {children}
+      <PartContext.Provider value={rank}>{children}</PartContext.Provider>
     </section>
   );
 }
@@ -64,10 +69,12 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
   const { parts, marks, setMark, showPage } = useSolved();
   const [open, setOpen] = useState(false);
   const id = useId();
-  const index = parts.flatMap((part) => part.questions).findIndex((question) => question.number === Number(n));
+  const rank = useContext(PartContext);
+  const before = parts.slice(0, rank).reduce((sum, part) => sum + part.questions.length, 0);
+  const index = before + parts[rank].questions.findIndex((question) => question.label === n);
   const mark = marks[index];
   return (
-    <article id={`question-${n}`} className="scroll-mt-20 border-b border-slate-200 dark:border-slate-800 last:border-0 print:border-0">
+    <article id={`question-${index + 1}`} className="scroll-mt-20 border-b border-slate-200 dark:border-slate-800 last:border-0 print:border-0">
       <div className="flex items-center gap-1 print:break-after-avoid">
         <h3 className="min-w-0 flex-1">
           <button
@@ -77,7 +84,7 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
             aria-controls={id}
             className="no-print group flex min-h-12 w-full items-center gap-3 py-2 text-left cursor-pointer"
           >
-            <span className="grid h-7 w-9 shrink-0 place-content-center rounded-lg bg-slate-200 dark:bg-slate-800 text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+            <span className="grid h-7 min-w-9 shrink-0 px-1 place-content-center rounded-lg bg-slate-200 dark:bg-slate-800 text-sm font-bold tabular-nums text-slate-900 dark:text-white">
               {n}
             </span>
             <span className="min-w-0 flex-1 text-[0.9375rem] font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-300">

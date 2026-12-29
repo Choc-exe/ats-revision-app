@@ -271,9 +271,21 @@ function checkSolved(file, mdx) {
     if (opened !== closed) report(file, `<${tag}> ouvert ${opened} fois et fermé ${closed} fois`);
   }
   let last = 1;
-  [...content.matchAll(/<Question ([^>]*)>/g)].forEach(([, attributes], index) => {
-    const [, n, page, , course] = attributes.match(/^n="(\d+)" page="(\d+)" titre="([^"]+)" cours="([^"]+)"$/) ?? [];
-    if (Number(n) !== index + 1) return report(file, `question ${n ?? "illisible"} à la place ${index + 1}`);
+  let group = null;
+  let previous = "0";
+  [...content.matchAll(/<(Partie|Question) ([^>]*)>/g)].forEach(([, tag, attributes]) => {
+    if (tag === "Partie") {
+      // Dans un nouvel exercice (groupe), les numéros repartent à 1.
+      const next = attributes.match(/groupe="([^"]+)"/)?.[1] ?? "";
+      if (next !== group) previous = "0";
+      group = next;
+      return;
+    }
+    const [, n, page, , course] = attributes.match(/^n="(\d+[a-z]?)" page="(\d+)" titre="([^"]+)" cours="([^"]+)"$/) ?? [];
+    const [rank, letter] = [parseInt(previous, 10), previous.replace(/\d+/, "")];
+    const expected = [`${rank + 1}`, `${rank + 1}a`, ...(letter ? [`${rank}${String.fromCharCode(letter.charCodeAt(0) + 1)}`] : [])];
+    if (!expected.includes(n)) return report(file, `question ${n ?? "illisible"} après la question ${previous} ${group}`);
+    previous = n;
     if (Number(page) < last) report(file, `question ${n} : page ${page} après la page ${last}`);
     last = Number(page);
     const [chapter, section] = course.split("#");

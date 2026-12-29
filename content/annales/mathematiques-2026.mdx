@@ -1,0 +1,837 @@
+---
+title: "Fourier, matrices, complexes et suites"
+pdf: "https://www.concoursats.fr/pdfs/ats/annales/2026/Maths_ATS_956_2026.pdf"
+report: "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+duration: "3h"
+mean: 9.30
+---
+
+* **Programme.** C'est le premier sujet depuis le nouveau programme (rentrée 2025) : toutes les questions sont utiles.
+* **Calculatrice.** Elle est interdite.
+* **Temps.** Quatre exercices en 3 h, soit environ 45 minutes par exercice. Ils sont indépendants.
+* **Deux erreurs dans le sujet.** Dans l'exercice 1, les questions 14(a) et 15(c) conseillent d'utiliser « la question 6(b) ». Il faut lire **13(b)**.
+* **Beaucoup de réponses sont données.** Quand l'énoncé dit « montrer que », les points viennent des étapes et des justifications, pas du résultat. Si tu bloques, admets le résultat et continue.
+* **Conseils du jury.** Peu de candidats terminent un exercice. Certains sautent sans cesse d'un exercice à l'autre : reste plutôt sur le même tant que tu avances.
+
+<Partie groupe="Exercice 1" titre="Série de Fourier de f">
+
+<Question n="1" page="2" titre="Représenter f sur [−4π, 4π]" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+On construit la courbe en trois temps :
+
+* sur $]0, \pi[$, c'est le segment qui descend de $\frac{\pi}{2}$ à $0$ ;
+* $f$ est impaire : on complète sur $]-\pi, 0[$ par symétrie par rapport à l'origine, ce qui donne $f(t) = \frac{-\pi - t}{2}$ ;
+* $f$ est $2\pi$-périodique : on recopie tous les $2\pi$.
+
+En $\pi$, l'énoncé ne donne pas la valeur. La périodicité donne $f(\pi) = f(-\pi)$ et l'imparité $f(-\pi) = -f(\pi)$ : donc $f(\pi) = 0$, et la courbe n'a pas de saut à cet endroit.
+
+<SchemaPlaceholder src="/images/annales/maths-2026-dents.svg" alt="Fonction en dents de scie entre moins 4 pi et 4 pi : quatre segments qui descendent de pi sur 2 à moins pi sur 2, avec un saut tous les 2 pi, où la valeur est 0" caption="Les ronds vides ne font pas partie de la courbe. Aux multiples de 2π, la valeur est 0." />
+
+**À remarquer.** Sur tout l'intervalle $]0, 2\pi[$, $f(t) = \frac{\pi - t}{2}$. Les seuls sauts sont aux multiples de $2\pi$.
+
+<Jury>Peu de candidats ont tracé la bonne courbe. Certaines ne sont même pas symétriques par rapport à l'origine.</Jury>
+
+</Question>
+
+<Question n="2" page="2" titre="Coefficients aₙ nuls" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+$f$ est **impaire** et $t \mapsto \cos(nt)$ est paire : le produit $f(t)\cos(nt)$ est impair. Son intégrale sur $[-\pi, \pi]$, qui est symétrique par rapport à $0$, est nulle. Donc $a_n = 0$ pour tout $n \in \mathbb{N}$, y compris $a_0$.
+
+</Question>
+
+<Question n="3a" page="2" titre="Une intégrale par parties" cours="mathematiques/09-integration-segments-impropres#2-techniques-de-calcul-integration-par-parties-et-changement-de-variable">
+
+On dérive $u(x) = x$ et on intègre $v'(x) = \sin(nx)$, avec $v(x) = -\frac{\cos(nx)}{n}$. Ces fonctions sont de classe $\mathcal{C}^1$ sur $[0, \pi]$ :
+
+$$\int_0^\pi x\sin(nx)\,\mathrm{d}x = \left[-\frac{x\cos(nx)}{n}\right]_0^\pi + \frac{1}{n}\int_0^\pi \cos(nx)\,\mathrm{d}x = -\frac{\pi\cos(n\pi)}{n} + \frac{1}{n}\left[\frac{\sin(nx)}{n}\right]_0^\pi$$
+
+Comme $\cos(n\pi) = (-1)^n$ et $\sin(n\pi) = 0$, il reste $-\dfrac{\pi(-1)^n}{n}$.
+
+</Question>
+
+<Question n="3b" page="2" titre="Coefficients bₙ" cours="mathematiques/10-series-numeriques-fourier#2-series-de-fourier-d-un-signal-periodique">
+
+$f$ est impaire, donc on intègre sur une demi-période :
+
+$$b_n = \frac{2}{\pi}\int_0^\pi \frac{\pi - t}{2}\sin(nt)\,\mathrm{d}t = \int_0^\pi \sin(nt)\,\mathrm{d}t - \frac{1}{\pi}\int_0^\pi t\sin(nt)\,\mathrm{d}t$$
+
+La première intégrale vaut $\left[-\frac{\cos(nt)}{n}\right]_0^\pi = \frac{1 - (-1)^n}{n}$. La seconde vient de la question 3a :
+
+$$b_n = \frac{1 - (-1)^n}{n} + \frac{(-1)^n}{n} = \frac{1}{n}$$
+
+</Question>
+
+<Question n="4" page="2" titre="Convergence de la série de Fourier" cours="mathematiques/10-series-numeriques-fourier#3-theoreme-de-dirichlet-et-formule-de-parseval-energie-puissance">
+
+**Théorème de Dirichlet.** Si $f$ est $2\pi$-périodique et de classe $\mathcal{C}^1$ par morceaux, sa série de Fourier converge en tout point $t$ vers $\frac{f(t^+) + f(t^-)}{2}$.
+
+Ici, $f$ est formée de segments : elle est bien de classe $\mathcal{C}^1$ par morceaux.
+
+* Si $t$ n'est pas un multiple de $2\pi$, $f$ est continue en $t$ : la série converge vers $f(t)$.
+* Si $t$ est un multiple de $2\pi$, elle converge vers $\frac{1}{2}\left(\frac{\pi}{2} - \frac{\pi}{2}\right) = 0$, qui est aussi la valeur de $f$ en ce point.
+
+La série converge donc vers $f$ sur tout $\mathbb{R}$ :
+
+$$\forall t \in \mathbb{R}, \quad S(t) = \sum_{k=1}^{+\infty} \frac{\sin(kt)}{k} = f(t)$$
+
+<Jury>Le théorème est en général bien énoncé. Ce qui se passe aux points de discontinuité est moins bien compris : traite-les à part, comme ici.</Jury>
+
+</Question>
+
+<Question n="5a" page="2" titre="Valeurs de sin(kπ/2)" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+* Si $k$ est pair, $k = 2q$ : $\sin\left(\frac{k\pi}{2}\right) = \sin(q\pi) = 0$.
+* Si $k$ est impair, $k = 2q + 1$ : $\sin\left(q\pi + \frac{\pi}{2}\right) = \cos(q\pi) = (-1)^q$, avec $q = \frac{k-1}{2}$.
+
+</Question>
+
+<Question n="5b" page="2" titre="Une première somme de série" cours="mathematiques/10-series-numeriques-fourier#methode-traiter-un-exercice-sur-les-series-de-fourier">
+
+$\frac{\pi}{2}$ n'est pas un multiple de $2\pi$, donc d'après la question 4 : $S\left(\frac{\pi}{2}\right) = f\left(\frac{\pi}{2}\right) = \frac{\pi - \pi/2}{2} = \frac{\pi}{4}$.
+
+D'un autre côté, $S\left(\frac{\pi}{2}\right) = \sum_{k \ge 1} \frac{1}{k}\sin\left(\frac{k\pi}{2}\right)$. Les termes pairs sont nuls. Pour les termes impairs, on pose $k = 2p + 1$ :
+
+$$\sum_{p=0}^{+\infty} \frac{(-1)^p}{2p + 1} = \frac{\pi}{4}$$
+
+<Jury>Dirichlet et Parseval sont connus, mais mal appliqués pour trouver les sommes. L'idée est toujours la même : calculer la même quantité de deux façons, puis les égaler.</Jury>
+
+</Question>
+
+<Question n="6" page="2" titre="Parseval et somme des 1/n²" cours="mathematiques/10-series-numeriques-fourier#3-theoreme-de-dirichlet-et-formule-de-parseval-energie-puissance">
+
+**Hypothèses** : $f$ est $2\pi$-périodique et continue par morceaux. C'est le cas ici. Alors :
+
+$$\frac{1}{2\pi}\int_{-\pi}^{\pi} f(t)^2\,\mathrm{d}t = a_0^2 + \frac{1}{2}\sum_{n=1}^{+\infty}\left(a_n^2 + b_n^2\right)$$
+
+* **À gauche**, $f^2$ est paire :
+
+$$\frac{1}{\pi}\int_0^\pi \frac{(\pi - t)^2}{4}\,\mathrm{d}t = \frac{1}{4\pi}\left[-\frac{(\pi - t)^3}{3}\right]_0^\pi = \frac{1}{4\pi} \times \frac{\pi^3}{3} = \frac{\pi^2}{12}$$
+
+* **À droite**, il reste $\frac{1}{2}\sum_{n \ge 1} \frac{1}{n^2}$.
+
+$$\sum_{n=1}^{+\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$$
+
+</Question>
+
+<Question n="7a" page="2" titre="Lire un programme" cours="informatique/01-bases-tableaux#structures-de-controle-fonctions-et-assertions">
+
+La fonction additionne $\frac{1}{k^2}$ pour $k$ allant de $1$ à $n$ :
+
+$$f(3) = 1 + \frac{1}{4} + \frac{1}{9} = \frac{36 + 9 + 4}{36} = \frac{49}{36}$$
+
+</Question>
+
+<Question n="7b" page="2" titre="Écrire la fonction approx" cours="informatique/01-bases-tableaux#structures-de-controle-fonctions-et-assertions">
+
+On ne sait pas à l'avance combien de termes il faut : c'est une boucle `while`. Elle continue **tant que** l'écart est trop grand.
+
+```python
+from math import pi
+
+def approx(eps):
+    n = 1
+    S = 1
+    while abs(S - pi**2 / 6) > eps:
+        n = n + 1
+        S = S + 1 / n**2
+    return n
+
+print(approx(0.1))
+```
+
+* La boucle s'arrête, car la somme tend vers $\frac{\pi^2}{6}$ (question 6).
+* La condition du `while` est le **contraire** de celle demandée : on cherche $\le$, on continue tant que $>$.
+* On ajoute un seul terme à chaque tour, sans recalculer toute la somme.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 1" titre="Extremums de la somme partielle">
+
+<Question n="8" page="3" titre="Dérivée de Sₙ" cours="mathematiques/08-derivabilite-developpements-limites#1-derivabilite-en-un-point-tangente-et-fonctions-de-classe-c-k">
+
+$S_n(t) = \sum_{k=1}^n \frac{\sin(kt)}{k}$ est une somme **finie** de fonctions dérivables sur $\mathbb{R}$, donc elle est dérivable. On dérive terme à terme :
+
+$$S_n'(t) = \sum_{k=1}^n \frac{k\cos(kt)}{k} = \sum_{k=1}^n \cos(kt)$$
+
+**Le mot « finie » compte** : on ne peut pas dériver ainsi une somme infinie sans autre justification.
+
+</Question>
+
+<Question n="9a" page="3" titre="Passer aux exponentielles" cours="mathematiques/01-nombres-complexes#l-ensemble-u-formules-d-euler-et-de-moivre">
+
+Pour tout $k$, $\cos(kt) = \text{Re}(e^{ikt})$. La partie réelle d'une somme est la somme des parties réelles, donc $\sum_{k=1}^n \cos(kt) = \text{Re}\left(\sum_{k=1}^n e^{ikt}\right)$.
+
+</Question>
+
+<Question n="9b" page="3" titre="Somme géométrique et angle moitié" cours="mathematiques/01-nombres-complexes#applications-trigonometriques">
+
+Comme $t \notin 2\pi\mathbb{Z}$, la raison $e^{it}$ est différente de $1$. C'est une somme géométrique de $n$ termes, dont le premier est $e^{it}$ :
+
+$$\sum_{k=1}^n e^{ikt} = e^{it}\,\frac{e^{int} - 1}{e^{it} - 1}$$
+
+**Angle moitié.** On met $e^{i\frac{nt}{2}}$ en facteur en haut et $e^{i\frac{t}{2}}$ en bas, puis on utilise $e^{ix} - e^{-ix} = 2i\sin x$ :
+
+$$e^{it} \times \frac{e^{i\frac{nt}{2}} \times 2i\sin\left(\frac{nt}{2}\right)}{e^{i\frac{t}{2}} \times 2i\sin\left(\frac{t}{2}\right)} = e^{i(n+1)\frac{t}{2}}\,\frac{\sin\left(\frac{nt}{2}\right)}{\sin\left(\frac{t}{2}\right)}$$
+
+Les exposants s'ajoutent : $t + \frac{nt}{2} - \frac{t}{2} = \frac{(n+1)t}{2}$. On prend la partie réelle, avec la question 9a.
+
+</Question>
+
+<Question n="9c" page="3" titre="Prendre la partie réelle" cours="mathematiques/01-nombres-complexes#l-ensemble-u-formules-d-euler-et-de-moivre">
+
+Le quotient $\frac{\sin(nt/2)}{\sin(t/2)}$ est un nombre **réel** : il sort de la partie réelle. Il reste $\text{Re}\left(e^{i(n+1)\frac{t}{2}}\right) = \cos\left(\frac{(n+1)t}{2}\right)$ :
+
+$$\sum_{k=1}^n \cos(kt) = \frac{\cos\left(\frac{(n+1)t}{2}\right)\sin\left(\frac{nt}{2}\right)}{\sin\left(\frac{t}{2}\right)}$$
+
+</Question>
+
+<Question n="10a" page="3" titre="Annuler le sinus" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+$\sin x = 0 \iff x = m\pi$ avec $m \in \mathbb{Z}$. Donc $\frac{nt}{2} = m\pi \iff t = \frac{2m\pi}{n}$.
+
+</Question>
+
+<Question n="10b" page="3" titre="Annuler le cosinus" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+$\cos x = 0 \iff x = \frac{\pi}{2} + m\pi$ avec $m \in \mathbb{Z}$. Donc :
+
+$$\frac{(n+1)t}{2} = \frac{(2m+1)\pi}{2} \iff t = \frac{\pi(2m+1)}{n+1}$$
+
+</Question>
+
+<Question n="10c" page="3" titre="Tous les zéros de la dérivée" cours="mathematiques/00-raisonnement-calculs-base#les-raisonnements-a-savoir-rediger">
+
+La formule de la question 9c n'est vraie que si $t \notin 2\pi\mathbb{Z}$. On sépare donc deux cas.
+
+**Si $t \in 2\pi\mathbb{Z}$** : tous les cosinus valent $1$, donc $S_n'(t) = n \ne 0$. Ces points n'annulent pas la dérivée.
+
+**Si $t \notin 2\pi\mathbb{Z}$** : $S_n'(t) = 0$ si et seulement si le sinus ou le cosinus du numérateur est nul. On trouve les deux ensembles des questions 10a et 10b, sans les multiples de $2\pi$ :
+
+* $\frac{2m\pi}{n}$ est un multiple de $2\pi$ exactement quand $m$ est un multiple de $n$ : on retire ces valeurs, d'où $m \in \mathbb{Z} \setminus n\mathbb{Z}$ ;
+* $\frac{\pi(2m+1)}{n+1} = 2q\pi$ donnerait $2m + 1 = 2q(n+1)$. Un nombre impair ne peut pas être égal à un nombre pair : il n'y a rien à retirer.
+
+</Question>
+
+<Question n="11" page="3" titre="Points critiques entre 0 et 2π" cours="mathematiques/00-raisonnement-calculs-base#3-inegalites-et-valeur-absolue">
+
+* $0 \le \frac{2m\pi}{n} < 2\pi \iff 0 \le m < n$. On retire $m = 0$, qui est un multiple de $n$ : il reste $1 \le m \le n - 1$.
+* $0 \le \frac{\pi(2m+1)}{n+1} < 2\pi \iff 0 \le 2m + 1 < 2n + 2 \iff -\frac{1}{2} \le m < n + \frac{1}{2}$. Comme $m$ est entier : $0 \le m \le n$.
+
+</Question>
+
+<Question n="12" page="4" titre="Le cas n = 3" cours="mathematiques/00-raisonnement-calculs-base#3-inegalites-et-valeur-absolue">
+
+* $t_{1,m} = \frac{2m\pi}{3}$ pour $m = 1, 2$ : $\frac{2\pi}{3}$ et $\frac{4\pi}{3}$.
+* $t_{2,m} = \frac{(2m+1)\pi}{4}$ pour $m = 0, 1, 2, 3$ : $\frac{\pi}{4}$, $\frac{3\pi}{4}$, $\frac{5\pi}{4}$ et $\frac{7\pi}{4}$.
+
+<SchemaPlaceholder src="/images/annales/maths-2026-s3.svg" alt="Courbe de S3 entre 0 et 2 pi, proche de la droite de f, avec six points critiques : maximums en pi/4, 3pi/4 et 4pi/3, minimums en 2pi/3, 5pi/4 et 7pi/4" caption="S₃ et ses six points critiques. Leur nature est démontrée aux questions 14 et 15." />
+
+</Question>
+
+<Question n="13a" page="4" titre="Autre forme de la dérivée" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+On applique la formule rappelée avec $A = \frac{nt}{2}$ et $B = \frac{(n+1)t}{2}$ :
+
+* $A + B = \frac{(2n+1)t}{2} = \left(n + \frac{1}{2}\right)t$ ;
+* $A - B = -\frac{t}{2}$, et $\sin\left(-\frac{t}{2}\right) = -\sin\left(\frac{t}{2}\right)$.
+
+Donc $2\cos(B)\sin(A) = \sin\left(\left(n + \frac{1}{2}\right)t\right) - \sin\left(\frac{t}{2}\right)$. On divise par $2\sin\left(\frac{t}{2}\right)$ et on retrouve la formule demandée.
+
+</Question>
+
+<Question n="13b" page="4" titre="Dérivée seconde en un point critique" cours="mathematiques/08-derivabilite-developpements-limites#1-derivabilite-en-un-point-tangente-et-fonctions-de-classe-c-k">
+
+On dérive le quotient :
+
+$$S_n''(t) = \frac{N'(t)D(t) - N(t)D'(t)}{D(t)^2}$$
+
+En un point critique, $S_n'(t) = 0$, donc $N(t) = 0$. Le second terme disparaît et on simplifie par $D(t)$, qui n'est pas nul :
+
+$$S_n''(t) = \frac{N'(t)}{D(t)}$$
+
+**À retenir.** C'est l'astuce de tout le reste de l'exercice : on évite la dérivée complète du quotient.
+
+</Question>
+
+<Question n="14a" page="4" titre="Dérivée seconde aux points t₁,ₘ" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+On utilise la question 13b (le sujet écrit 6(b) par erreur). D'abord :
+
+$$N'(t) = \left(n + \tfrac{1}{2}\right)\cos\left(\left(n + \tfrac{1}{2}\right)t\right) - \tfrac{1}{2}\cos\left(\tfrac{t}{2}\right)$$
+
+En $t_{1,m} = \frac{2m\pi}{n}$, on a $\frac{t}{2} = \frac{m\pi}{n}$ et $\left(n + \frac{1}{2}\right)t = 2m\pi + \frac{m\pi}{n}$. Les deux cosinus sont donc égaux à $\cos\left(\frac{m\pi}{n}\right)$ :
+
+$$N'(t_{1,m}) = \left(n + \tfrac{1}{2} - \tfrac{1}{2}\right)\cos\left(\tfrac{m\pi}{n}\right) = n\cos\left(\tfrac{m\pi}{n}\right)$$
+
+Comme $D(t_{1,m}) = 2\sin\left(\frac{m\pi}{n}\right)$ :
+
+$$S_n''(t_{1,m}) = \frac{n}{2}\,\frac{\cos\left(\frac{m\pi}{n}\right)}{\sin\left(\frac{m\pi}{n}\right)}$$
+
+</Question>
+
+<Question n="14b" page="4" titre="Signe aux points t₁,ₘ" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+Comme $1 \le m \le n - 1$, l'angle $\frac{m\pi}{n}$ est dans $]0, \pi[$ : son sinus est strictement positif. Le signe est donc celui du cosinus.
+
+* Si $m < \frac{n}{2}$, l'angle est dans $\left]0, \frac{\pi}{2}\right[$ : cosinus positif, $S_n''(t_{1,m}) > 0$.
+* Si $m > \frac{n}{2}$, l'angle est dans $\left]\frac{\pi}{2}, \pi\right[$ : cosinus négatif, $S_n''(t_{1,m}) < 0$.
+
+</Question>
+
+<Question n="14c" page="4" titre="Nature des points t₁,ₘ" cours="mathematiques/08-derivabilite-developpements-limites#4-chercher-un-maximum-ou-un-minimum">
+
+La dérivée première est nulle, et le signe de la dérivée seconde donne la nature du point :
+
+* $m < \frac{n}{2}$ : $S_n'' > 0$, c'est un **minimum local** ;
+* $m > \frac{n}{2}$ : $S_n'' < 0$, c'est un **maximum local**.
+
+**Pourquoi exclure $m = \frac{n}{2}$ ?** Ce cas n'existe que si $n$ est pair. Alors $t_{1,m} = t_{2,m} = \pi$ : c'est le seul point commun aux deux familles. La dérivée seconde y est nulle et ne permet pas de conclure.
+
+</Question>
+
+<Question n="15a" page="4" titre="Un calcul d'angle aux points t₂,ₘ" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+On écrit $n + \frac{1}{2} = (n + 1) - \frac{1}{2}$ :
+
+$$\left(n + \tfrac{1}{2}\right)t_{2,m} = (n+1)\,\frac{\pi(2m+1)}{n+1} - \frac{1}{2} \times \frac{\pi(2m+1)}{n+1} = \pi(2m+1) - \frac{\pi(2m+1)}{2(n+1)}$$
+
+$\pi(2m+1)$ est un multiple **impair** de $\pi$, et $\cos\left((2m+1)\pi - x\right) = \cos(\pi - x) = -\cos x$. D'où le résultat.
+
+</Question>
+
+<Question n="15b" page="5" titre="Dérivée du numérateur" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+On note $x = \frac{\pi(2m+1)}{2(n+1)}$, qui est aussi égal à $\frac{t_{2,m}}{2}$. Avec l'expression de $N'$ de la question 14a et la question 15a :
+
+$$N'(t_{2,m}) = \left(n + \tfrac{1}{2}\right)(-\cos x) - \tfrac{1}{2}\cos x = -(n+1)\cos x$$
+
+</Question>
+
+<Question n="15c" page="5" titre="Dérivée seconde aux points t₂,ₘ" cours="mathematiques/08-derivabilite-developpements-limites#1-derivabilite-en-un-point-tangente-et-fonctions-de-classe-c-k">
+
+$D(t_{2,m}) = 2\sin\left(\frac{t_{2,m}}{2}\right) = 2\sin x$. Avec la question 13b :
+
+$$S_n''(t_{2,m}) = -\frac{n+1}{2}\,\frac{\cos x}{\sin x} \quad \text{où} \quad x = \frac{\pi(2m+1)}{2(n+1)}$$
+
+</Question>
+
+<Question n="15d" page="5" titre="Signe aux points t₂,ₘ" cours="mathematiques/00-raisonnement-calculs-base#4-trigonometrie">
+
+Comme $0 \le m \le n$, on a $1 \le 2m + 1 \le 2n + 1 < 2(n+1)$ : l'angle $x$ est dans $]0, \pi[$ et $\sin x > 0$.
+
+De plus, $x < \frac{\pi}{2} \iff 2m + 1 < n + 1 \iff m < \frac{n}{2}$.
+
+* Si $m < \frac{n}{2}$ : $\cos x > 0$, et le signe moins donne $S_n''(t_{2,m}) < 0$.
+* Si $m > \frac{n}{2}$ : $\cos x < 0$, donc $S_n''(t_{2,m}) > 0$.
+
+</Question>
+
+<Question n="15e" page="5" titre="Nature des points t₂,ₘ" cours="mathematiques/08-derivabilite-developpements-limites#4-chercher-un-maximum-ou-un-minimum">
+
+* $m < \frac{n}{2}$ : dérivée seconde négative, c'est un **maximum local**.
+* $m > \frac{n}{2}$ : dérivée seconde positive, c'est un **minimum local**.
+
+C'est l'inverse des points $t_{1,m}$. Tu peux le vérifier sur la courbe de $S_3$, à la question 12.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 2" titre="Diagonalisation et puissances de A">
+
+<Question n="1a" page="5" titre="Polynôme caractéristique" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+La somme de chaque ligne de $XI_3 - A$ vaut $X - 2$. On remplace la première colonne par la somme des trois colonnes, puis on met $X - 2$ en facteur :
+
+$$\chi_A(X) = \begin{vmatrix} X & -1 & -1 \\ -1 & X & -1 \\ -1 & -1 & X \end{vmatrix} = (X - 2)\begin{vmatrix} 1 & -1 & -1 \\ 1 & X & -1 \\ 1 & -1 & X \end{vmatrix}$$
+
+On retranche la première ligne aux deux autres. Le déterminant devient triangulaire :
+
+$$\chi_A(X) = (X - 2)\begin{vmatrix} 1 & -1 & -1 \\ 0 & X + 1 & 0 \\ 0 & 0 & X + 1 \end{vmatrix} = (X - 2)(X + 1)^2$$
+
+Sous forme développée : $X^3 - 3X - 2$. Si ton cours utilise $\det(A - XI_3)$, tu trouves l'opposé, et les mêmes racines.
+
+<Jury>Le polynôme caractéristique trouvé n'est pas toujours de degré 3. Pour une matrice de taille 3, c'est forcément une erreur : vérifie-le tout de suite.</Jury>
+
+</Question>
+
+<Question n="1b" page="5" titre="Valeurs propres" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+Les valeurs propres sont les racines de $\chi_A$ : $\lambda_1 = -1$, de multiplicité $2$, et $\lambda_2 = 2$, de multiplicité $1$.
+
+**Contrôle.** Leur somme, avec les multiplicités, est la trace : $-1 - 1 + 2 = 0$, et la diagonale de $A$ est nulle.
+
+</Question>
+
+<Question n="2a" page="5" titre="Sous-espace propre pour λ₂ = 2" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+On résout $AX = 2X$ :
+
+$$\begin{cases} -2x + y + z = 0 \\ x - 2y + z = 0 \\ x + y - 2z = 0 \end{cases}$$
+
+La première ligne moins la deuxième donne $-3x + 3y = 0$, donc $x = y$. La première devient alors $z = x$. La troisième est vérifiée.
+
+$$E_2(A) = \text{Vect}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$$
+
+</Question>
+
+<Question n="2b" page="5" titre="Sous-espace propre pour λ₁ = −1" cours="mathematiques/06-reduction-endomorphismes#valeurs-propres-vecteurs-propres-et-sous-espaces-propres">
+
+$AX = -X$ donne trois fois la même équation : $x + y + z = 0$. Donc $x = -y - z$ et
+
+$$\begin{pmatrix} x \\ y \\ z \end{pmatrix} = y\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} + z\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}$$
+
+$$E_{-1}(A) = \text{Vect}\left(\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}\right)$$
+
+Ces deux vecteurs ne sont pas colinéaires : ils forment une base, et $\dim E_{-1}(A) = 2$.
+
+<Jury>Certains calculent seulement la dimension avec le théorème du rang. « Déterminer » un sous-espace propre, c'est donner des vecteurs de base.</Jury>
+
+</Question>
+
+<Question n="2c" page="5" titre="A est diagonalisable" cours="mathematiques/06-reduction-endomorphismes#criteres-de-diagonalisabilite-et-de-trigonalisabilite">
+
+$\dim E_{-1}(A) + \dim E_2(A) = 2 + 1 = 3$, la taille de la matrice. Donc $A$ est diagonalisable.
+
+**Autre preuve, en une ligne** : $A$ est symétrique et réelle, donc diagonalisable d'après le théorème spectral.
+
+<Jury>Quelques candidats confondent « inversible » et « diagonalisable ». Ce sont deux notions sans lien : un déterminant non nul ne prouve pas que la matrice est diagonalisable.</Jury>
+
+</Question>
+
+<Question n="3a" page="5" titre="Décomposer A" cours="mathematiques/04-systemes-lineaires-matrices#produit-matriciel-et-formule-du-binome">
+
+$B - I_3$ a des $1 - 1 = 0$ sur la diagonale et des $1 - 0 = 1$ ailleurs : c'est bien $A$.
+
+</Question>
+
+<Question n="3b" page="5" titre="Formule du binôme pour des matrices" cours="mathematiques/04-systemes-lineaires-matrices#produit-matriciel-et-formule-du-binome">
+
+$B$ et $-I_3$ **commutent**, car $I_3$ commute avec toutes les matrices : $B(-I_3) = -B = (-I_3)B$. On peut donc utiliser la formule du binôme :
+
+$$A^n = \left(B + (-I_3)\right)^n = \sum_{k=0}^n \binom{n}{k} B^k (-I_3)^{n-k} = \sum_{k=0}^n \binom{n}{k}(-1)^{n-k}B^k$$
+
+car $(-I_3)^{n-k} = (-1)^{n-k}I_3$.
+
+<Jury>Il faut écrire que $B$ et $I$ commutent. Sans cette phrase, la formule du binôme n'est pas justifiée.</Jury>
+
+</Question>
+
+<Question n="3c" page="5" titre="Puissances de B" cours="mathematiques/00-raisonnement-calculs-base#les-raisonnements-a-savoir-rediger">
+
+Chaque coefficient de $B^2$ vaut $1 + 1 + 1 = 3$, donc $B^2 = 3B$.
+
+**Récurrence.** On note $P(k)$ : « $B^k = 3^{k-1}B$ ».
+
+* **Initialisation**, $k = 1$ : $3^0 B = B$. $P(1)$ est vraie.
+* **Hérédité** : si $P(k)$ est vraie pour un entier $k \ge 1$, alors $B^{k+1} = B^k B = 3^{k-1}B^2 = 3^{k-1} \times 3B = 3^k B$. $P(k+1)$ est vraie.
+* **Conclusion** : $B^k = 3^{k-1}B$ pour tout $k \ge 1$.
+
+<Jury>Les récurrences sont souvent mal rédigées, ou absentes. Écris les trois étapes, même quand le calcul est court.</Jury>
+
+</Question>
+
+<Question n="3d" page="5" titre="Séparer le terme k = 0" cours="mathematiques/00-raisonnement-calculs-base#5-sommes-et-produits">
+
+La formule $B^k = 3^{k-1}B$ n'est vraie que pour $k \ge 1$. On sort donc le terme $k = 0$, où $B^0 = I_3$ :
+
+$$A^n = (-1)^n I_3 + \sum_{k=1}^n \binom{n}{k}(-1)^{n-k}\,3^{k-1}B$$
+
+On met $B$ en facteur : c'est le résultat demandé.
+
+</Question>
+
+<Question n="3e" page="6" titre="Calculer la somme" cours="mathematiques/00-raisonnement-calculs-base#5-sommes-et-produits">
+
+On applique le binôme aux nombres $3$ et $-1$, dont la somme est $2$ :
+
+$$2^n = (3 - 1)^n = \sum_{k=0}^n \binom{n}{k}3^k(-1)^{n-k} = (-1)^n + 3\sum_{k=1}^n \binom{n}{k}3^{k-1}(-1)^{n-k}$$
+
+On isole la somme : elle vaut $\frac{1}{3}\left(2^n - (-1)^n\right)$.
+
+</Question>
+
+<Question n="3f" page="6" titre="Expression de Aⁿ" cours="mathematiques/06-reduction-endomorphismes#criteres-de-diagonalisabilite-et-de-trigonalisabilite">
+
+Pour $n \ge 1$, les questions 3d et 3e donnent $A^n = (-1)^n I_3 + \frac{2^n - (-1)^n}{3}B$.
+
+* Hors de la diagonale : $b_n = \dfrac{2^n - (-1)^n}{3}$.
+* Sur la diagonale : $a_n = (-1)^n + b_n = \dfrac{2^n + 2(-1)^n}{3}$.
+
+**Il reste $n = 0$** : $A^0 = I_3$, et les formules donnent bien $a_0 = 1$ et $b_0 = 0$.
+
+**Contrôle avec $n = 1$** : $a_1 = 0$ et $b_1 = 1$, on retrouve $A$.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 2" titre="Trois suites liées">
+
+<Question n="4" page="6" titre="Écriture matricielle" cours="mathematiques/06-reduction-endomorphismes#suites-recurrentes-x-n-1-a-x-n">
+
+$$AX_n = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}\begin{pmatrix} u_n \\ v_n \\ w_n \end{pmatrix} = \begin{pmatrix} v_n + w_n \\ u_n + w_n \\ u_n + v_n \end{pmatrix} = X_{n+1}$$
+
+</Question>
+
+<Question n="5" page="6" titre="Expression de Xₙ" cours="mathematiques/06-reduction-endomorphismes#suites-recurrentes-x-n-1-a-x-n">
+
+$X_n = A^n X_0$. On le montre par récurrence :
+
+* pour $n = 0$ : $A^0 X_0 = I_3 X_0 = X_0$ ;
+* si $X_n = A^n X_0$, alors $X_{n+1} = AX_n = A \times A^n X_0 = A^{n+1}X_0$.
+
+**L'ordre compte** : on écrit $A^n X_0$, jamais $X_0 A^n$, qui n'existe pas.
+
+</Question>
+
+<Question n="6" page="6" titre="Le cas X₀ = (1, 1, 1)" cours="mathematiques/06-reduction-endomorphismes#suites-recurrentes-x-n-1-a-x-n">
+
+D'après la question 2a, $X_0$ est un **vecteur propre** pour la valeur propre $2$ : $AX_0 = 2X_0$. En répétant, $A^n X_0 = 2^n X_0$. Donc $u_n = v_n = w_n = 2^n$.
+
+**Autre méthode**, avec la question 3f : chaque ligne donne $a_n + 2b_n = \frac{2^n + 2(-1)^n + 2 \times 2^n - 2(-1)^n}{3} = 2^n$.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 3" titre="Une transformation du plan complexe">
+
+<Question n="1" page="6" titre="f conserve le module" cours="mathematiques/01-nombres-complexes#conjugaison-et-module">
+
+Le module d'un produit est le produit des modules : $|f(z)| = |\lambda z| = |\lambda| \times |z| = |z|$, car $|\lambda| = 1$.
+
+</Question>
+
+<Question n="2" page="6" titre="Points fixes de f" cours="mathematiques/01-nombres-complexes#5-lire-geometriquement-z-b-z-et-az">
+
+$\lambda z = z \iff (\lambda - 1)z = 0$. Comme $\lambda \ne 1$, la seule solution est $z = 0$.
+
+**Attention.** Ne divise pas par $z$ : tu perdrais la solution $z = 0$.
+
+</Question>
+
+<Question n="3" page="7" titre="Argument de f(z)" cours="mathematiques/01-nombres-complexes#forme-trigonometrique-et-exponentielle-complexe">
+
+Pour $z \ne 0$ : $\arg(f(z)) = \arg(\lambda) + \arg(z) = \theta + \arg(z) \quad [2\pi]$.
+
+Le nombre $0$ n'a pas d'argument. Avec la question 1, le module ne change pas et l'argument augmente de $\theta$ : $f$ est la **rotation** de centre $0$ et d'angle $\theta$.
+
+<Jury>Exercice étonnamment peu traité. Le jury relève des incohérences sur le module et l'argument, et une mauvaise connaissance des formes trigonométrique et exponentielle.</Jury>
+
+</Question>
+
+<Question n="4" page="7" titre="Image d'une demi-droite" cours="mathematiques/01-nombres-complexes#5-lire-geometriquement-z-b-z-et-az">
+
+$D$ est l'ensemble des réels positifs ou nuls. Si $z = x$ avec $x \ge 0$, alors $f(z) = xe^{i\theta}$. Quand $x$ décrit $[0, +\infty[$, ce point décrit la demi-droite d'origine $0$ qui fait un angle $\theta$ avec l'axe réel :
+
+$$f(D) = \{xe^{i\theta} \mid x \ge 0\}$$
+
+<SchemaPlaceholder src="/images/annales/maths-2026-rotation.svg" alt="La demi-droite D, portée par l'axe réel positif, tourne d'un angle thêta autour de l'origine et devient f(D)" caption="L'image de D est D tournée de l'angle θ autour de l'origine." />
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 3" titre="La suite (zₙ)">
+
+<Question n="5" page="7" titre="Terme général" cours="mathematiques/07-suites-limites-continuite#suites-classiques">
+
+C'est une suite géométrique de raison $\lambda$. Par récurrence :
+
+* pour $n = 0$ : $\lambda^0 z_0 = z_0$ ;
+* si $z_n = \lambda^n z_0$, alors $z_{n+1} = \lambda z_n = \lambda^{n+1}z_0$.
+
+</Question>
+
+<Question n="6" page="7" titre="Module constant" cours="mathematiques/01-nombres-complexes#conjugaison-et-module">
+
+$|z_n| = |\lambda^n| \times |z_0| = |\lambda|^n \times |z_0| = 1^n \times |z_0| = |z_0|$.
+
+</Question>
+
+<Question n="7" page="7" titre="Tous les points sur un cercle" cours="mathematiques/01-nombres-complexes#forme-algebrique-et-representation-geometrique">
+
+La distance entre $0$ et le point d'affixe $z_n$ est $|z_n|$. Elle vaut $|z_0|$ pour tout $n$ (question 6) : le point est sur le cercle de centre $0$ et de rayon $|z_0|$.
+
+</Question>
+
+<Question n="8a" page="7" titre="Angle rationnel : une puissance vaut 1" cours="mathematiques/01-nombres-complexes#racines-n-iemes-de-l-unite-et-d-un-nombre-complexe">
+
+$\frac{\theta}{2\pi}$ est rationnel : il existe $q \in \mathbb{Z}$ et $p \in \mathbb{N}^*$ tels que $\frac{\theta}{2\pi} = \frac{q}{p}$. Donc $p\theta = 2\pi q$, et
+
+$$\lambda^p = e^{ip\theta} = e^{2i\pi q} = 1$$
+
+</Question>
+
+<Question n="8b" page="7" titre="La suite est périodique" cours="mathematiques/07-suites-limites-continuite#suites-classiques">
+
+Avec l'entier $p$ de la question 8a, pour tout $n \in \mathbb{N}$ : $z_{n+p} = \lambda^{n+p}z_0 = \lambda^p \times \lambda^n z_0 = z_n$. La suite est périodique et $p$ est une période.
+
+</Question>
+
+<Question n="9" page="7" titre="Angle irrationnel : pas de période" cours="mathematiques/00-raisonnement-calculs-base#les-raisonnements-a-savoir-rediger">
+
+**Raisonnement par l'absurde.** On suppose que la suite a une période $p \ge 1$. Avec $n = 0$ : $z_p = z_0$, donc $\lambda^p z_0 = z_0$. Comme $z_0 \ne 0$, on peut simplifier : $\lambda^p = 1$, soit $e^{ip\theta} = 1$.
+
+Il existe donc $q \in \mathbb{Z}$ tel que $p\theta = 2\pi q$, c'est-à-dire $\frac{\theta}{2\pi} = \frac{q}{p} \in \mathbb{Q}$. C'est contraire à l'hypothèse : la suite n'est pas périodique.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 3" titre="Application numérique">
+
+<Question n="10" page="7" titre="Module de z₀" cours="mathematiques/01-nombres-complexes#conjugaison-et-module">
+
+$r_0 = |1 + i| = \sqrt{1^2 + 1^2} = \sqrt{2}$.
+
+</Question>
+
+<Question n="11" page="7" titre="Racines N-ièmes de l'unité" cours="mathematiques/01-nombres-complexes#racines-n-iemes-de-l-unite-et-d-un-nombre-complexe">
+
+$$\lambda = e^{\frac{2ik\pi}{N}} = \cos\left(\frac{2k\pi}{N}\right) + i\sin\left(\frac{2k\pi}{N}\right) \quad \text{avec} \quad k \in \{0, 1, \dots, N-1\}$$
+
+L'exercice suppose $\lambda \ne 1$ depuis le début : dans ce cas, $k$ n'est pas nul.
+
+</Question>
+
+<Question n="12" page="7" titre="Une période de la suite" cours="mathematiques/01-nombres-complexes#racines-n-iemes-de-l-unite-et-d-un-nombre-complexe">
+
+Par définition de $\mathbb{U}_N$, $\lambda^N = 1$. Donc $z_{n+N} = \lambda^N z_n = z_n$ pour tout $n$ : la suite est périodique et **$N$ est une période**.
+
+Ce n'est pas toujours la plus petite. Exemple : $N = 4$ et $\lambda = -1$ donnent une suite de période $2$. L'énoncé demande **une** période, donc $N$ suffit.
+
+</Question>
+
+<Question n="13" page="7" titre="Image de l'ensemble des racines" cours="mathematiques/00-raisonnement-calculs-base#2-ensembles">
+
+On montre deux inclusions.
+
+* **$f(\mathbb{U}_N) \subset \mathbb{U}_N$** : si $z \in \mathbb{U}_N$, alors $(\lambda z)^N = \lambda^N z^N = 1$, donc $f(z) \in \mathbb{U}_N$.
+* **$\mathbb{U}_N \subset f(\mathbb{U}_N)$** : soit $y \in \mathbb{U}_N$. On pose $z = \frac{y}{\lambda}$. Alors $z^N = \frac{y^N}{\lambda^N} = 1$, donc $z \in \mathbb{U}_N$, et $f(z) = y$.
+
+Donc $f(\mathbb{U}_N) = \mathbb{U}_N$. Géométriquement, la rotation échange les sommets du polygone régulier entre eux.
+
+**Attention.** La première inclusion seule ne suffit pas pour écrire une égalité.
+
+</Question>
+
+<Question n="14" page="7" titre="Un angle particulier" cours="mathematiques/00-raisonnement-calculs-base#les-raisonnements-a-savoir-rediger">
+
+Ici $\theta = 2\sqrt{2}\,\pi$, donc $\frac{\theta}{2\pi} = \sqrt{2}$, qui est irrationnel. Comme $z_0 = 1 + i \ne 0$, la question 9 s'applique : la suite **n'est pas périodique**.
+
+</Question>
+
+<Question n="15" page="7" titre="Algorithme : approcher un point du cercle" cours="informatique/01-bases-tableaux#structures-de-controle-fonctions-et-assertions">
+
+On calcule les termes un par un, tant que le point est trop loin de $z$. En Python, le nombre $i$ s'écrit `1j` et `abs` donne le module d'un complexe.
+
+```python
+from math import cos, sin, pi
+
+def rang(theta, z, eps):
+    lam = cos(theta) + 1j * sin(theta)
+    zn = 1 + 1j
+    n = 0
+    while abs(zn - z) >= eps:
+        zn = lam * zn
+        n = n + 1
+    print(n)
+
+rang(2 * 2**0.5 * pi, -1 - 1j, 0.1)
+```
+
+* On cherche le plus petit $n$ avec $|z_n - z| < \varepsilon$ : on continue donc tant que $|z_n - z| \ge \varepsilon$.
+* On commence à $n = 0$, car $z_0$ peut déjà convenir.
+* On admet que la boucle s'arrête : quand $\frac{\theta}{2\pi}$ est irrationnel, les points $z_n$ finissent par passer aussi près qu'on veut de chaque point du cercle.
+
+Tu peux aussi répondre en pseudo-code : l'énoncé demande un algorithme, pas un langage précis.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 4, partie A" titre="La suite (aₙ)">
+
+<Question n="1a" page="7" titre="(aₙ) est croissante" cours="mathematiques/07-suites-limites-continuite#1-suites-numeriques-reelles-convergence-et-theoremes-d-existence">
+
+$a_{n+1} - a_n = \frac{1}{(n+1)!} > 0$ : la suite est croissante.
+
+<Jury>Certains calculent les premiers termes et concluent. Quelques valeurs ne prouvent rien : il faut étudier le signe de $a_{n+1} - a_n$ pour **tout** $n$.</Jury>
+
+</Question>
+
+<Question n="1b" page="7" titre="(bₙ) est décroissante" cours="mathematiques/07-suites-limites-continuite#1-suites-numeriques-reelles-convergence-et-theoremes-d-existence">
+
+$$b_{n+1} - b_n = \frac{1}{(n+1)!} + \frac{1}{(n+1)(n+1)!} - \frac{1}{n \cdot n!}$$
+
+On met tout sur le dénominateur $n(n+1)(n+1)!$. Comme $(n+1)! = (n+1) \times n!$, le dernier terme devient $\frac{(n+1)^2}{n(n+1)(n+1)!}$ :
+
+$$b_{n+1} - b_n = \frac{n(n+1) + n - (n+1)^2}{n(n+1)(n+1)!} = \frac{-1}{n(n+1)(n+1)!} < 0$$
+
+La suite est décroissante.
+
+</Question>
+
+<Question n="1c" page="8" titre="Suites adjacentes" cours="mathematiques/07-suites-limites-continuite#1-suites-numeriques-reelles-convergence-et-theoremes-d-existence">
+
+Il faut trois conditions :
+
+* $(a_n)$ est croissante (question 1a) ;
+* $(b_n)$ est décroissante (question 1b) ;
+* $b_n - a_n = \frac{1}{n \cdot n!}$ tend vers $0$.
+
+Les deux suites sont adjacentes.
+
+<Jury>Le cours sur les suites adjacentes est compris, mais pas toujours appliqué. La troisième condition doit être écrite.</Jury>
+
+</Question>
+
+<Question n="1d" page="8" titre="Convergence de (aₙ)" cours="mathematiques/07-suites-limites-continuite#1-suites-numeriques-reelles-convergence-et-theoremes-d-existence">
+
+Deux suites adjacentes convergent vers la même limite. Donc $(a_n)$ converge vers un réel $\ell$, et $a_n \le \ell \le b_n$ pour tout $n \ge 1$. Cet encadrement servira dans la partie C.
+
+</Question>
+
+<Question n="2a" page="8" titre="Encadrer fₙ" cours="mathematiques/09-integration-segments-impropres#encadrer-une-integrale">
+
+Si $0 \le t \le 1$, alors $-1 \le -t \le 0$. L'exponentielle est croissante, donc $\frac{1}{e} \le e^{-t} \le 1$.
+
+On multiplie par $t^n$, qui est **positif** sur $[0, 1]$, puis on intègre de $0$ à $1$ :
+
+$$\frac{1}{e}\int_0^1 t^n\,\mathrm{d}t \le f_n \le \int_0^1 t^n\,\mathrm{d}t \quad \text{avec} \quad \int_0^1 t^n\,\mathrm{d}t = \frac{1}{n+1}$$
+
+D'où $\dfrac{1}{e(n+1)} \le f_n \le \dfrac{1}{n+1}$.
+
+</Question>
+
+<Question n="2b" page="8" titre="Limite de (φₙ)" cours="mathematiques/07-suites-limites-continuite#1-suites-numeriques-reelles-convergence-et-theoremes-d-existence">
+
+On a $0 \le \frac{f_n}{n!} \le f_n \le \frac{1}{n+1}$. D'après le théorème des gendarmes, $\frac{f_n}{n!}$ tend vers $0$. Donc $(\varphi_n)$ converge vers $e \times (1 - 0) = e$.
+
+</Question>
+
+<Question n="3a" page="8" titre="Premiers termes" cours="mathematiques/09-integration-segments-impropres#primitives-a-reconnaitre">
+
+$$f_0 = \int_0^1 e^{-t}\,\mathrm{d}t = \left[-e^{-t}\right]_0^1 = 1 - \frac{1}{e}$$
+
+Comme $0! = 1$ : $\varphi_0 = e\,(1 - f_0) = e \times \frac{1}{e} = 1$.
+
+</Question>
+
+<Question n="3b" page="8" titre="Relation entre fₙ₊₁ et fₙ" cours="mathematiques/09-integration-segments-impropres#2-techniques-de-calcul-integration-par-parties-et-changement-de-variable">
+
+Intégration par parties : on dérive $t^{n+1}$ et on intègre $e^{-t}$, les deux fonctions étant de classe $\mathcal{C}^1$ sur $[0, 1]$ :
+
+$$f_{n+1} = \left[-t^{n+1}e^{-t}\right]_0^1 + (n+1)\int_0^1 t^n e^{-t}\,\mathrm{d}t = (n+1)f_n - \frac{1}{e}$$
+
+**Contrôle avec $n = 0$** : $f_1 = f_0 - \frac{1}{e} = 1 - \frac{2}{e} \approx 0{,}26$. C'est bien positif et inférieur à $\frac{1}{2}$, comme le demande la question 2a.
+
+</Question>
+
+<Question n="3c" page="8" titre="Relation entre φₙ₊₁ et φₙ" cours="mathematiques/07-suites-limites-continuite#suites-classiques">
+
+On divise la relation précédente par $(n+1)!$, sachant que $\frac{n+1}{(n+1)!} = \frac{1}{n!}$ :
+
+$$\frac{f_{n+1}}{(n+1)!} = \frac{f_n}{n!} - \frac{1}{e\,(n+1)!}$$
+
+$$\varphi_{n+1} = e\left(1 - \frac{f_n}{n!} + \frac{1}{e\,(n+1)!}\right) = \varphi_n + \frac{1}{(n+1)!}$$
+
+</Question>
+
+<Question n="3d" page="8" titre="φₙ = aₙ" cours="mathematiques/00-raisonnement-calculs-base#les-raisonnements-a-savoir-rediger">
+
+$a_{n+1}$ contient un terme de plus que $a_n$ : $a_{n+1} = a_n + \frac{1}{(n+1)!}$.
+
+Les deux suites vérifient donc la même relation. **Récurrence** pour $n \ge 1$ :
+
+* **Initialisation** : $\varphi_1 = \varphi_0 + \frac{1}{1!} = 2$ et $a_1 = \frac{1}{0!} + \frac{1}{1!} = 2$ ;
+* **Hérédité** : si $\varphi_n = a_n$, alors $\varphi_{n+1} = \varphi_n + \frac{1}{(n+1)!} = a_n + \frac{1}{(n+1)!} = a_{n+1}$.
+
+Donc $\varphi_n = a_n$ pour tout $n \ge 1$.
+
+</Question>
+
+<Question n="3e" page="8" titre="La limite est e" cours="mathematiques/07-suites-limites-continuite#1-suites-numeriques-reelles-convergence-et-theoremes-d-existence">
+
+$a_n = \varphi_n$ (question 3d) et $\varphi_n$ tend vers $e$ (question 2b) : la suite $(a_n)$ converge vers $\ell = e$.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 4, partie B" titre="La suite (cₙ)">
+
+<Question n="1" page="8" titre="Développement de cₙ" cours="mathematiques/08-derivabilite-developpements-limites#methode-calculer-un-developpement-limite">
+
+**Dans le logarithme.** $\frac{1}{n}$ tend vers $0$, donc on peut utiliser $\ln(1 + u) = u - \frac{u^2}{2} + o(u^2)$ avec $u = \frac{1}{n}$ :
+
+$$n\ln\left(1 + \frac{1}{n}\right) = n\left(\frac{1}{n} - \frac{1}{2n^2} + o\left(\frac{1}{n^2}\right)\right) = 1 - \frac{1}{2n} + o\left(\frac{1}{n}\right)$$
+
+**Dans l'exponentielle.** L'exposant tend vers $1$, pas vers $0$. On sort donc $e^1$ avant de développer :
+
+$$c_n = e \times e^{-\frac{1}{2n} + o\left(\frac{1}{n}\right)}$$
+
+Maintenant, l'exposant tend vers $0$ et $e^v = 1 + v + o(v)$ :
+
+$$c_n = e\left(1 - \frac{1}{2n} + o\left(\frac{1}{n}\right)\right) = e - \frac{e}{2n} + o\left(\frac{1}{n}\right)$$
+
+<Jury>Certains composent des développements limités sans vérifier que la variable tend vers $0$. C'est le piège de cette question : il faut d'abord mettre $e$ en facteur.</Jury>
+
+</Question>
+
+<Question n="2" page="8" titre="Limite de (cₙ)" cours="mathematiques/08-derivabilite-developpements-limites#calculer-une-limite">
+
+$\frac{e}{2n}$ et $o\left(\frac{1}{n}\right)$ tendent vers $0$ : la suite $(c_n)$ converge vers $e$.
+
+**Attention.** « $1 + \frac{1}{n}$ tend vers $1$, donc $c_n$ tend vers $1$ » est faux : l'exposant $n$ tend vers l'infini en même temps.
+
+</Question>
+
+</Partie>
+
+<Partie groupe="Exercice 4, partie C" titre="Comparer les vitesses de convergence">
+
+<Question n="1a" page="8" titre="Encadrer l'erreur e − aₙ" cours="mathematiques/07-suites-limites-continuite#mesurer-la-vitesse-de-convergence">
+
+On utilise les suites adjacentes de la partie A, dont la limite commune est $e$.
+
+* $(a_n)$ est croissante et tend vers $e$, donc $a_{n+1} \le e$. Comme $a_{n+1} = a_n + \frac{1}{(n+1)!}$, on obtient $\frac{1}{(n+1)!} \le e - a_n$.
+* $(b_n)$ est décroissante et tend vers $e$, donc $e \le b_n = a_n + \frac{1}{n \cdot n!}$, et $e - a_n \le \frac{1}{n \cdot n!}$.
+
+</Question>
+
+<Question n="1b" page="8" titre="Vitesse de (aₙ)" cours="mathematiques/07-suites-limites-continuite#mesurer-la-vitesse-de-convergence">
+
+D'après la question 1a, $e - a_n \ge \frac{1}{(n+1)!} > 0$ : la suite ne prend jamais la valeur $e$. On encadre le quotient. En haut, on majore avec la question 1a au rang $n + 1$ ; en bas, on minore au rang $n$ :
+
+$$0 \le \frac{|a_{n+1} - e|}{|a_n - e|} \le \frac{\dfrac{1}{(n+1)(n+1)!}}{\dfrac{1}{(n+1)!}} = \frac{1}{n+1}$$
+
+D'après le théorème des gendarmes, le quotient tend vers $\beta = 0$ : la convergence est **rapide**.
+
+</Question>
+
+<Question n="2a" page="8" titre="Équivalent de cₙ − e" cours="mathematiques/07-suites-limites-continuite#2-equivalents-negligeabilite-et-croissances-comparees">
+
+La question 1 de la partie B donne $c_n - e = -\frac{e}{2n} + o\left(\frac{1}{n}\right)$, donc :
+
+$$c_n - e \underset{n \to +\infty}{\sim} -\frac{e}{2n}$$
+
+</Question>
+
+<Question n="2b" page="8" titre="Vitesse de (cₙ)" cours="mathematiques/07-suites-limites-continuite#2-equivalents-negligeabilite-et-croissances-comparees">
+
+D'après la question 2a, $c_n - e$ n'est pas nul à partir d'un certain rang : le quotient a un sens. On fait le quotient de deux équivalents :
+
+$$\frac{|c_{n+1} - e|}{|c_n - e|} \sim \frac{\dfrac{e}{2(n+1)}}{\dfrac{e}{2n}} = \frac{n}{n+1} \longrightarrow 1$$
+
+Donc $\beta = 1$ : la convergence est **lente**.
+
+**En pratique.** Avec $n = 10$, l'erreur est d'environ $3 \cdot 10^{-8}$ pour $a_{10}$ et de $0{,}12$ pour $c_{10}$. Pour calculer $e$, on choisit la somme.
+
+</Question>
+
+</Partie>
