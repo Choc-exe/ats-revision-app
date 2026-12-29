@@ -283,18 +283,20 @@ function checkSolved(file, mdx) {
       group = next;
       return;
     }
-    const [, n, page, , course] = attributes.match(/^n="(\d+[a-z]?)" page="(\d+)" titre="([^"]+)" cours="([^"]+)"$/) ?? [];
+    const [, n, page, , key, value] = attributes.match(/^n="(\d+[a-z]?)" page="(\d+)" titre="([^"]+)" (cours|hors)="([^"]+)"$/) ?? [];
     const [rank, letter] = [parseInt(previous, 10), previous.replace(/\d+/, "")];
     const expected = [`${rank + 1}`, `${rank + 1}a`, ...(letter ? [`${rank}${String.fromCharCode(letter.charCodeAt(0) + 1)}`] : [])];
     if (!expected.includes(n)) return report(file, `question ${n ?? "illisible"} après la question ${previous} ${group}`);
     previous = n;
     if (Number(page) < last) report(file, `question ${n} : page ${page} après la page ${last}`);
     last = Number(page);
-    const [chapter, section] = course.split("#");
+    // Question sortie du programme : une phrase remplace la section du cours.
+    if (key === "hors") return value.endsWith(".") || report(file, `question ${n} : hors="…" est une phrase, avec un point`);
+    const [chapter, section] = value.split("#");
     const lesson = path.join(CONTENT, chapter, "course.mdx");
     if (!fs.existsSync(lesson)) return report(file, `question ${n} : cours inconnu ${chapter}`);
     const titles = [...fs.readFileSync(lesson, "utf-8").matchAll(/^#{2,3}\s+(.+?)\s*$/gm)].map((match) => slug(match[1]));
-    if (!titles.includes(section)) report(file, `question ${n} : section inconnue ${course}`);
+    if (!titles.includes(section)) report(file, `question ${n} : section inconnue ${value}`);
   });
 }
 

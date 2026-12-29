@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import type { FlashcardItem, QcmBankItem, QcmSource, ReadingContext } from "@/types/pedagogy";
 import type { OfficialPaper } from "@/lib/annales-anglais";
-import { readParts, type SolvedPaper } from "@/lib/annales-corrigees";
+import { countOutdated, readParts, type SolvedPaper } from "@/lib/annales-corrigees";
 import { ATS_CURRICULUM, getSubjectById } from "@/lib/curriculum";
 import { durationMinutes } from "@/lib/ds";
 import { isWordPoint } from "@/lib/english";
@@ -196,6 +196,7 @@ export function getSolvedPapers(): (SolvedPaper & { content: string })[] {
         minutes: durationMinutes(String(data.duration)),
         mean: Number(data.mean),
         criteria: data.criteria === true,
+        outdated: countOutdated(content),
         parts: readParts(content),
         content: prepareMdx(content),
       };

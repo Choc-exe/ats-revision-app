@@ -31,6 +31,8 @@ export interface SolvedPaper {
   mean: number;
   /** Français : deux exercices rédigés, notés par critères. « Question » devient « Critère ». */
   criteria: boolean;
+  /** Nombre de questions sorties du programme : elles sont corrigées, mais ne comptent pas dans la note. */
+  outdated: number;
   parts: SolvedPart[];
 }
 
@@ -39,12 +41,12 @@ export const itemWord = (criteria: boolean) => (criteria ? "Critère" : "Questio
 
 const attribute = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
 
-/** Plan du sujet, lu dans les balises <Partie> et <Question> du corrigé. */
+/** Plan du sujet, lu dans les balises <Partie> et <Question> du corrigé. Les questions hors programme n'y sont pas. */
 export function readParts(mdx: string): SolvedPart[] {
   const parts: SolvedPart[] = [];
   for (const [tag, name] of mdx.matchAll(/<(Partie|Question)\s[^>]*>/g)) {
     if (name === "Partie") parts.push({ title: attribute(tag, "titre"), group: attribute(tag, "groupe"), questions: [] });
-    else
+    else if (!attribute(tag, "hors"))
       parts[parts.length - 1].questions.push({
         label: attribute(tag, "n"),
         title: attribute(tag, "titre"),
@@ -54,6 +56,9 @@ export function readParts(mdx: string): SolvedPart[] {
   }
   return parts;
 }
+
+/** Questions marquées `hors="…"` : elles ne sont plus au programme. */
+export const countOutdated = (mdx: string) => [...mdx.matchAll(/<Question\s[^>]*\bhors="/g)].length;
 
 export const solvedHref = (subjectId: string, year: number) => `/annales/${subjectId}/${year}`;
 

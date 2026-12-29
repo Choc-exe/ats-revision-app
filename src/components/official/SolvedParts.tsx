@@ -61,12 +61,15 @@ interface QuestionProps {
   n: string;
   page: string;
   titre: string;
-  cours: string;
+  /** Section du cours à revoir. */
+  cours?: string;
+  /** Pourquoi la question n'est plus au programme. Elle remplace `cours` : la question n'est pas notée. */
+  hors?: string;
   children: React.ReactNode;
 }
 
 /** Une question : son sujet en quelques mots, puis le corrigé, l'avis du jury, le cours à revoir et les points. */
-export function Question({ n, page, titre, cours, children }: QuestionProps) {
+export function Question({ n, page, titre, cours = "", hors, children }: QuestionProps) {
   const { parts, criteria, marks, setMark, showPage } = useSolved();
   const word = itemWord(criteria);
   const [open, setOpen] = useState(false);
@@ -74,9 +77,9 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
   const rank = useContext(PartContext);
   const before = parts.slice(0, rank).reduce((sum, part) => sum + part.questions.length, 0);
   const index = before + parts[rank].questions.findIndex((question) => question.label === n);
-  const mark = marks[index];
+  const mark = hors ? NO_MARK : marks[index];
   return (
-    <article id={`question-${index + 1}`} className="scroll-mt-20 border-b border-slate-200 dark:border-slate-800 last:border-0 print:border-0">
+    <article id={hors ? undefined : `question-${index + 1}`} className="scroll-mt-20 border-b border-slate-200 dark:border-slate-800 last:border-0 print:border-0">
       <div className="flex items-center gap-1 print:break-after-avoid">
         <h3 className="min-w-0 flex-1">
           <button
@@ -86,11 +89,18 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
             aria-controls={id}
             className="no-print group flex min-h-12 w-full items-center gap-3 py-2 text-left cursor-pointer"
           >
-            <span className="grid h-7 min-w-9 shrink-0 px-1 place-content-center rounded-lg bg-slate-200 dark:bg-slate-800 text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+            <span
+              className={`grid h-7 min-w-9 shrink-0 px-1 place-content-center rounded-lg text-sm font-bold tabular-nums ${
+                hors
+                  ? "border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400"
+                  : "bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white"
+              }`}
+            >
               {n}
             </span>
             <span className="min-w-0 flex-1 text-[0.9375rem] font-semibold leading-snug text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-300">
               {titre}
+              {hors && <span className="block text-xs text-slate-600 dark:text-slate-400">Plus au programme</span>}
             </span>
             {mark !== NO_MARK && (
               <span className={`shrink-0 text-sm font-bold ${MARK_STYLE[mark]}`}>{MARKS.find(({ value }) => value === mark)?.label}</span>
@@ -101,6 +111,7 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
           </button>
           <span className="hidden print:block font-bold">
             {word} {n}. {titre}
+            {hors && " (plus au programme)"}
           </span>
         </h3>
         <button
@@ -114,29 +125,35 @@ export function Question({ n, page, titre, cours, children }: QuestionProps) {
       </div>
       <section id={id} className={`${open ? "" : "hidden print:block"} pb-5 print:pb-0 text-base`}>
         {children}
-        <div className="no-print flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-slate-200 dark:border-slate-800 pt-3">
-          <Link href={courseHref(cours)} className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline">
-            <BookOpen className="h-4 w-4" /> Revoir le cours
-          </Link>
-          <div role="group" aria-label={`Tes points, ${word.toLowerCase()} ${n}`} className="flex items-center gap-1.5">
-            <span className="mr-1 text-sm text-slate-600 dark:text-slate-400">Tes points</span>
-            {MARKS.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={mark === value}
-                onClick={() => setMark(index, mark === value ? NO_MARK : value)}
-                className={`min-h-10 min-w-12 rounded-lg border px-2.5 text-sm font-bold cursor-pointer ${
-                  mark === value
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-500"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+        {hors ? (
+          <p className="no-print border-t border-slate-200 dark:border-slate-800 pt-3 text-sm text-slate-600 dark:text-slate-400">
+            {hors} Cette question ne compte pas dans ta note.
+          </p>
+        ) : (
+          <div className="no-print flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-slate-200 dark:border-slate-800 pt-3">
+            <Link href={courseHref(cours)} className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-blue-700 dark:text-sky-300 hover:underline">
+              <BookOpen className="h-4 w-4" /> Revoir le cours
+            </Link>
+            <div role="group" aria-label={`Tes points, ${word.toLowerCase()} ${n}`} className="flex items-center gap-1.5">
+              <span className="mr-1 text-sm text-slate-600 dark:text-slate-400">Tes points</span>
+              {MARKS.map(({ value, label }) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={mark === value}
+                  onClick={() => setMark(index, mark === value ? NO_MARK : value)}
+                  className={`min-h-10 min-w-12 rounded-lg border px-2.5 text-sm font-bold cursor-pointer ${
+                    mark === value
+                      ? "border-blue-600 bg-blue-600 text-white"
+                      : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-blue-500"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
     </article>
   );

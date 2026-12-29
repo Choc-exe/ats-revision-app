@@ -121,7 +121,7 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
               {subjectTitle}, session {year}
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              {paper.title}. {criteria ? `${parts.length} exercices` : `${questions.length} questions`} en {duration}. Moyenne au concours : {decimal(paper.mean, 2)}.
+              {paper.title}. {criteria ? `${parts.length} exercices` : `${questions.length + paper.outdated} questions`} en {duration}. Moyenne au concours : {decimal(paper.mean, 2)}.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
