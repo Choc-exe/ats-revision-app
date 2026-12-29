@@ -1,0 +1,874 @@
+---
+title: "La Citroën AMI"
+pdf: "https://www.concoursats.fr/pdfs/ats/annales/2025/SI_ATS_959_2025.pdf"
+report: "https://www.concoursats.fr/pdfs/ats/annales/2025/Rapport_Jury_ATS_2025.pdf"
+duration: "5h"
+mean: 9.47
+---
+
+* **Programme.** Ce sujet date de l'ancien programme. Deux questions ne peuvent plus tomber : la 3 et la 4, sur l'hyperstatisme. Elles sont signalées et ne comptent pas dans ta note. Toutes les autres te servent.
+* **Documents réponses.** Ils sont dans [un autre fichier](https://www.concoursats.fr/pdfs/ats/annales/2025/SI_DR_ATS_959_2025.pdf). Imprime ses 3 pages avant de commencer.
+* **Calculatrice.** Elle était autorisée pour ce sujet. La notice 2027 l'interdit à l'écrit : essaie de faire les calculs à la main.
+* **Temps.** 57 questions en 5 h, soit un peu plus de 5 minutes par question. Les parties sont indépendantes.
+* **Erreurs dans le sujet.** Page 8, la roue 2 est la roue avant **gauche**, comme sur les figures 6 et 9. À la question 39, la trame du document réponse 6 n'est pas celle de la figure 18. Les autres sont signalées dans les corrigés.
+* **Conseils du jury.** Lis bien les documents techniques. Surveille les unités, surtout les tours par minute et les radians par seconde. Pour conclure, reprends la valeur demandée par l'exigence.
+
+<Partie titre="Mise en route du véhicule">
+
+<Question n="1" page="7" titre="Compléter les chronogrammes" cours="sii/06-logique-etats-chronogrammes#4-chronogrammes">
+
+Tu suis le diagramme d'états de la figure 4, instant par instant. Une graduation vaut 1 s : l'état de départ dure 5 graduations, et on le quitte après 5 s.
+
+* **À 6 s**, les 5 s sont passées et le pied n'est pas sur le frein. On entre dans « Avertissement » et le bip commence.
+* **À 8 s**, 2 s de plus sont passées et le pied est sur le frein. L'avertissement et le bip s'arrêtent.
+* **À 10,5 s**, le frein à main est desserré, mais le pied n'est plus sur le frein : rien ne change. L'appui sur D à 11 s ne fait rien non plus.
+* **À 12 s**, le pied revient sur le frein, avec le frein à main desserré. On entre dans « Démarrage ».
+* **À 14 s**, appui sur D, pied sur le frein, voiture arrêtée : on entre dans « Marche avant » et le voyant D s'allume.
+* **À 26 s**, le conducteur appuie sur l'accélérateur. La voiture part : « Voiture arrêtée » passe à 0. Le document réponse la montre encore arrêtée après 18 s, frein relâché : c'est donc bien l'accélérateur qui la fait partir.
+
+<SchemaPlaceholder src="/images/annales/sii-2025-chronogrammes.svg" alt="Chronogrammes complétés : avertissement et bip de 6 à 8 secondes, démarrage de 12 à 14 secondes, voyant D et marche avant à partir de 14 secondes, voiture arrêtée jusqu'à 26 secondes" caption="En bleu, les chronogrammes à compléter." />
+
+**À 10,5 s, le sujet est ambigu.** Au sens strict, un événement compte à l'instant où il se produit. Le pied n'est pas sur le frein, donc la transition serait perdue. Mais le document réponse donne « Frein à main desserré » comme un signal qui reste à 1 : il faut attendre que les deux conditions soient vraies ensemble.
+
+**Avec le programme actuel**, un diagramme d'états a quatre états au plus. Tu aurais le même travail, sur un cas plus simple.
+
+<Jury>Presque personne n'a su lire ce diagramme d'états. Entraîne-toi : on avance d'un instant à l'autre, sans rien deviner.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Direction et rayon de braquage">
+
+<Question n="2" page="8" titre="Graphe des liaisons" cours="sii/02-cinematique-solide#les-liaisons-normalisees-usuelles">
+
+<SchemaPlaceholder src="/images/annales/sii-2025-graphe.svg" alt="Graphe des liaisons : le châssis est relié à la crémaillère 1 par une glissière et aux roues 2 et 2′ par des pivots ; les biellettes 4 et 4′ sont reliées à la crémaillère par des sphériques et aux roues par des pivots" caption="Six solides et sept liaisons." />
+
+Écris le nom de chaque liaison **et** sa caractéristique géométrique : l'axe d'un pivot, le centre d'une sphérique, la direction d'une glissière.
+
+<Jury>Donne une direction pour une glissière, pas un axe : le jury le rappelle. Le reste du graphe est souvent bon.</Jury>
+
+</Question>
+
+<Question n="3" page="8" titre="Degré d'hyperstatisme" hors="L'hyperstatisme n'est plus au programme depuis la rentrée 2025.">
+
+* **Inconnues d'effort** : une glissière ($5$), deux sphériques ($2 \times 3$) et quatre pivots ($4 \times 5$), soit $I_s = 31$.
+* **Équations** : $6$ par solide, sans le châssis, soit $E_s = 6 \times 5 = 30$.
+* **Mobilité** : $m = 1$. Si le volant est bloqué, plus rien ne bouge. Une biellette ne tourne pas sur elle-même, car son pivot l'en empêche.
+
+$$h = m + I_s - E_s = 1 + 31 - 30 = 2$$
+
+**Vérification par la cinématique.** Il y a $7 - 6 + 1 = 2$ boucles et $1 + 2 \times 3 + 4 \times 1 = 11$ inconnues de mouvement : $h = 1 + 6 \times 2 - 11 = 2$.
+
+<Jury>La formule est connue de presque tous. L'erreur vient de la mobilité $m$.</Jury>
+
+</Question>
+
+<Question n="4" page="8" titre="Rendre le modèle isostatique" hors="L'hyperstatisme n'est plus au programme depuis la rentrée 2025.">
+
+Il y a une contrainte en trop de chaque côté : la hauteur (suivant $\vec{z}_1$). Le pivot en $A$ et la sphérique en $B$ l'imposent tous les deux à la biellette.
+
+* **Solution 1.** Remplacer les pivots en $A$ et $A'$ par des **pivots glissants** de même axe : $I_s = 29$ et $m = 1$, donc $h = 1 + 29 - 30 = 0$.
+* **Solution 2.** Mettre des **sphériques** en $A$ et $A'$, comme sur une vraie voiture : $I_s = 27$. Chaque biellette peut alors tourner sur elle-même, donc $m = 3$ et $h = 3 + 27 - 30 = 0$.
+
+<Jury>Les candidats proposent souvent une modification sans dire pourquoi elle convient. Recalcule $h$ : il doit valoir $0$.</Jury>
+
+</Question>
+
+<Question n="5" page="8" titre="Fermeture géométrique" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+On fait le tour de la boucle et on revient au point de départ : la somme des vecteurs est nulle.
+
+$$\vec{OB} + \vec{BA} + \vec{AO_2} + \vec{O_2H} + \vec{HO} = \vec{0}$$
+
+On remplace avec le tableau du sujet. Attention aux vecteurs pris à l'envers : $\vec{BA} = +l\,\vec{x}_4$, $\vec{AO_2} = -a\,\vec{y}_g$ et $\vec{HO} = -e\,\vec{x}_1$.
+
+$$-y\,\vec{y}_1 + l\,\vec{x}_4 - a\,\vec{y}_g + \frac{d}{2}\,\vec{y}_1 - e\,\vec{x}_1 = \vec{0}$$
+
+</Question>
+
+<Question n="6" page="8" titre="Projection sur deux axes" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+La figure 7 donne les vecteurs inclinés dans la base 1 :
+
+$$\vec{x}_4 = \cos\alpha_4\,\vec{x}_1 + \sin\alpha_4\,\vec{y}_1 \quad ; \quad \vec{y}_g = -\sin\alpha_g\,\vec{x}_1 + \cos\alpha_g\,\vec{y}_1$$
+
+On obtient deux équations :
+
+* sur $\vec{x}_1$ : $l\cos\alpha_4 + a\sin\alpha_g - e = 0$ ;
+* sur $\vec{y}_1$ : $-y + l\sin\alpha_4 - a\cos\alpha_g + \dfrac{d}{2} = 0$.
+
+<Jury>Question réussie dans l'ensemble. Il faut deux équations sans vecteurs, bien séparées.</Jury>
+
+</Question>
+
+<Question n="7" page="8" titre="Position de la crémaillère en fonction de l'angle" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+On isole les termes en $\alpha_4$, puis on élève au carré et on additionne. L'angle $\alpha_4$ disparaît, car $\cos^2\alpha_4 + \sin^2\alpha_4 = 1$ :
+
+$$l\cos\alpha_4 = e - a\sin\alpha_g \quad ; \quad l\sin\alpha_4 = y + a\cos\alpha_g - \frac{d}{2}$$
+
+$$l^2 = \left(e - a\sin\alpha_g\right)^2 + \left(y + a\cos\alpha_g - \frac{d}{2}\right)^2$$
+
+$$y = \frac{d}{2} - a\cos\alpha_g - \sqrt{l^2 - \left(e - a\sin\alpha_g\right)^2}$$
+
+**Pourquoi le signe moins ?** Le point $B$ reste entre le centre $O$ et la roue, donc $y$ est plus petit que $\frac{d}{2}$. Avec le signe plus, $B$ serait en dehors de la voiture.
+
+<Jury>Les deux équations de la question 6 suffisent, mais peu de copies pensent à s'en resservir.</Jury>
+
+</Question>
+
+<Question n="8" page="9" titre="Bornes de départ de la dichotomie" cours="informatique/02-algorithmique-numerique#a-methode-de-dichotomie">
+
+La dichotomie cherche une solution entre deux bornes $a$ et $b$. Il faut donc choisir un intervalle qui la contient.
+
+Quand on tourne à gauche, $y$ augmente et $\alpha_g$ devient négatif (figure 8). La solution est entre $-90^\circ$ et $0^\circ$ :
+
+$$a = -\frac{\pi}{2} \quad ; \quad b = 0$$
+
+On écrit les angles en **radians**, car les fonctions `sin` et `cos` les attendent ainsi.
+
+**Deux défauts du programme donné (DT3).** La lettre `a` sert à la fois pour une longueur (80 mm) et pour une borne : il faudrait deux noms. Et avec `d = 1235`, la fonction ne s'annule jamais pour $y = 294$ mm. La figure 8 correspond à $d = 1400$ mm.
+
+<Jury>La question a dérouté beaucoup de monde : elle fait appel à la dichotomie, vue en informatique.</Jury>
+
+</Question>
+
+<Question n="9" page="9" titre="Rôle de la variable epsilon" cours="informatique/02-algorithmique-numerique#a-methode-de-dichotomie">
+
+$\varepsilon$ est la largeur $|b - a|$ de l'intervalle qui contient la solution. Elle a deux rôles :
+
+* **arrêter la boucle** : on continue tant que $\varepsilon > 0{,}001$ ;
+* **fixer la précision** : à la fin, l'angle est connu à $0{,}001$ radian près, soit $0{,}06^\circ$.
+
+La première valeur, $\varepsilon = 1$, sert seulement à entrer dans la boucle.
+
+**Pour aller plus loin.** L'intervalle de départ mesure $\frac{\pi}{2} \approx 1{,}57$ et il est divisé par 2 à chaque passage. La boucle s'arrête après 12 passages.
+
+</Question>
+
+<Question n="10" page="9" titre="Positions extrêmes de la crémaillère" cours="sii/02-cinematique-solide#rapport-de-transmission-des-transmetteurs-de-puissance-usuels">
+
+Pour un tour de volant, le pignon de rayon 15 mm fait avancer la crémaillère d'une circonférence :
+
+$$\Delta y = 2\pi \times 15 \approx 94\ \text{mm}$$
+
+On part du centre ($y = 200$ mm) et on tourne à gauche :
+
+$$(y_{min}\,;\,y_{max}) = (200\ \text{mm}\,;\,294\ \text{mm})$$
+
+C'est bien l'intervalle de la figure 8. Un tour à droite ferait descendre $y$ à 106 mm.
+
+**Piège.** Un tour fait avancer de $2\pi R$, pas de $R$.
+
+<Jury>La position maximale est souvent fausse.</Jury>
+
+</Question>
+
+<Question n="11" page="9" titre="Angles de braquage maximaux" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+On lit la figure 8 au bout des courbes, à $y = 294$ mm :
+
+$$|\alpha_g| \approx 68^\circ \quad ; \quad |\alpha_d| \approx 68^\circ$$
+
+**Attention aux signes.** La figure 8 donne deux angles opposés. Avec les conventions des figures 6 et 9, deux roues qui tournent du même côté ont des angles de même signe. Seules les valeurs absolues comptent ici.
+
+</Question>
+
+<Question n="12" page="11" titre="Tangentes des angles de braquage" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+Quand les quatre roues roulent sans glisser, leurs axes passent tous par le point $O$. On regarde le triangle $O\,I_3\,I_2$, rectangle en $I_3$ :
+
+<SchemaPlaceholder src="/images/annales/sii-2025-virage.svg" alt="Vue de dessus : deux triangles rectangles de sommet O. Le premier a pour côtés lambda moins d sur 2 et L, le second lambda plus d sur 2 et L" caption="La roue gauche est plus proche de O : elle braque plus." />
+
+$$|\tan\alpha_g| = \frac{I_3I_2}{OI_3} = \frac{L}{\lambda - \frac{d}{2}} \quad ; \quad |\tan\alpha_d| = \frac{L}{\lambda + \frac{d}{2}}$$
+
+**Le signe.** Sur la figure 9, $\vec{z}_1$ va vers le sol. Pour un virage à gauche, les deux angles sont donc négatifs :
+
+$$\tan\alpha_g = -\frac{L}{\lambda - \frac{d}{2}} \quad ; \quad \tan\alpha_d = -\frac{L}{\lambda + \frac{d}{2}}$$
+
+<Jury>Un triangle rectangle suffit, et presque personne ne l'a vu sur la figure.</Jury>
+
+</Question>
+
+<Question n="13" page="11" titre="Angles pour un rayon de 7,5 m" cours="sii/02-cinematique-solide#fermetures-geometriques-et-cinematiques">
+
+$$|\tan\alpha_g| = \frac{1{,}85}{7{,}5 - 0{,}615} = 0{,}269 \;\Rightarrow\; |\alpha_g| \approx 15^\circ$$
+
+$$|\tan\alpha_d| = \frac{1{,}85}{7{,}5 + 0{,}615} = 0{,}228 \;\Rightarrow\; |\alpha_d| \approx 13^\circ$$
+
+Avec les signes : $\alpha_g \approx -15^\circ$ et $\alpha_d \approx -13^\circ$.
+
+**À la main.** Pour un petit angle, $\tan\alpha \approx \alpha$ en radians, et $1\ \text{rad} \approx 57^\circ$. On trouve $0{,}27 \times 57 \approx 15^\circ$ et $0{,}23 \times 57 \approx 13^\circ$.
+
+</Question>
+
+<Question n="14" page="11" titre="Conclusion sur le rayon de braquage" cours="sii/05-ingenierie-systeme-conception-exp#1-demarche-de-l-ingenieur-sii-triptyque-et-diagrammes-sysml">
+
+Un rayon de 7,5 m demande des angles de 15° et 13°. La direction peut aller jusqu'à 68° environ (question 11) : la voiture peut tourner plus court.
+
+L'exigence 1.3.1 (rayon inférieur à 7,5 m) est **respectée**, avec une grande marge.
+
+</Question>
+
+<Question n="15" page="11" titre="Vitesse de la roue gauche" cours="sii/02-cinematique-solide#composition-des-mouvements-et-vitesse-de-glissement">
+
+Rouler sans glisser en $I_2$ veut dire que la roue et le sol ont la même vitesse à cet endroit : $\vec{V}(I_2 \in 2/0) = \vec{0}$. On compose les mouvements :
+
+$$\vec{V}(I_2 \in 2/5) + \vec{V}(I_2 \in 5/0) = \vec{0}$$
+
+* **Roue par rapport au châssis** : $\vec{V}(I_2 \in 2/5) = \vec{I_2O_2} \wedge \omega_g\,\vec{y}_g = -R\,\vec{z}_1 \wedge \omega_g\,\vec{y}_g = R\,\omega_g\,\vec{x}_g$
+* **Châssis par rapport au sol** : $\vec{V}(I_2 \in 5/0) = \vec{I_2O} \wedge \omega_{50}\,\vec{z}_1 = -l\,\vec{y}_g \wedge \omega_{50}\,\vec{z}_1 = -l\,\omega_{50}\,\vec{x}_g$
+
+La somme est nulle, donc $R\,\omega_g - l\,\omega_{50} = 0$ :
+
+$$\omega_g = \frac{l}{R}\,\omega_{50}$$
+
+**Vérification.** Plus la roue est loin de $O$, plus elle tourne vite : c'est logique.
+
+<Jury>Trois copies sur quatre n'ont pas la bonne réponse aux questions 15 et 16. Commence toujours par écrire que la vitesse est nulle au point de contact.</Jury>
+
+</Question>
+
+<Question n="16" page="11" titre="Vitesse de la roue droite" cours="sii/02-cinematique-solide#composition-des-mouvements-et-vitesse-de-glissement">
+
+Le raisonnement est le même, avec la longueur $l'$ à la place de $l$ :
+
+$$\omega_d = \frac{l'}{R}\,\omega_{50}$$
+
+</Question>
+
+<Question n="17" page="11" titre="Rapport des vitesses et rôle du différentiel" cours="sii/02-cinematique-solide#composition-des-mouvements-et-vitesse-de-glissement">
+
+$$\frac{\omega_g}{\omega_d} = \frac{l}{l'}$$
+
+Dans les triangles de la question 12, $\sin|\alpha_g| = \frac{L}{l}$ et $\sin|\alpha_d| = \frac{L}{l'}$. On remplace $l$ et $l'$ :
+
+$$\frac{\omega_g}{\omega_d} = \frac{\sin\alpha_d}{\sin\alpha_g}$$
+
+Pour un rayon de 7,5 m, ce rapport vaut $0{,}86$ : dans un virage à gauche, la roue gauche tourne 14 % moins vite que la droite.
+
+**Rôle du différentiel.** Un seul moteur entraîne les deux roues avant. Le différentiel leur permet de tourner à des vitesses différentes. Sans lui, une des roues glisserait et la voiture ne suivrait plus le virage prévu. Il est donc nécessaire pour respecter l'exigence 1.3.1.
+
+<Jury>Le rapport est souvent juste, mais l'explication s'arrête trop tôt. Dis ce qui se passerait sans différentiel.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Moteur et contrôleur">
+
+<Question n="18" page="12" titre="Loi des mailles et diagramme de Fresnel" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Sur la figure 12, le courant entre dans le moteur (convention récepteur) :
+
+$$\underline{V} = \underline{E} + R\,\underline{I} + jX\,\underline{I}$$
+
+On trace $\vec{I}$ à l'horizontale, puis on met les vecteurs bout à bout : $\vec{E}$, ensuite $R\,\vec{I}$ parallèle à $\vec{I}$, enfin $X\,\vec{I}$ perpendiculaire, en avance de 90°. $\vec{V}$ relie le début à la fin.
+
+<SchemaPlaceholder src="/images/annales/sii-2025-fresnel.svg" alt="Diagramme de Fresnel : E fait un angle psi avec I, on ajoute R I parallèle à I puis jXI perpendiculaire à I, et V fait un angle phi avec I" caption="ψ est l'angle entre I et E, φ est l'angle entre I et V." />
+
+<Jury>Quatre erreurs reviennent dans les questions 18 à 21 : le facteur 3 du triphasé oublié, une loi d'Ohm fausse, du continu mélangé avec de l'alternatif, et un moteur pris pour un autre type de machine. Entraîne-toi aussi à tracer Fresnel : peu de candidats savent s'en servir.</Jury>
+
+</Question>
+
+<Question n="19" page="12" titre="Puissance absorbée et pertes Joule" cours="sii/04-convertisseurs-machines#puissances-en-regime-sinusoidal-monophase-et-triphase-equilibre">
+
+Le moteur a trois enroulements identiques, d'où le facteur 3 :
+
+$$P_e = 3\,V\,I\cos\varphi \quad ; \quad P_j = 3\,R\,I^2$$
+
+</Question>
+
+<Question n="20" page="12" titre="Puissance et couple électromagnétiques" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Ce qui n'est pas perdu en chaleur devient de la puissance électromagnétique :
+
+$$P_{em} = P_e - P_j = 3\,V\,I\cos\varphi - 3\,R\,I^2$$
+
+On projette le diagramme de Fresnel sur la direction de $\vec{I}$. Le vecteur $jX\,\vec{I}$ est perpendiculaire, donc il disparaît :
+
+$$V\cos\varphi = E\cos\psi + R\,I$$
+
+$$P_{em} = 3\,I\left(E\cos\psi + R\,I\right) - 3\,R\,I^2 = 3\,E\,I\cos\psi$$
+
+Ensuite, $C_{em} = \frac{P_{em}}{\omega_m}$ et $E = K_E\,\omega_m$ :
+
+$$C_{em} = 3\,K_E\,I\cos\psi$$
+
+</Question>
+
+<Question n="21" page="12" titre="Intérêt d'un angle ψ nul" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Quand $\psi = 0$, $\cos\psi = 1$ : c'est le plus grand couple possible pour un courant donné. On obtient donc le couple voulu avec le moins de courant. Les pertes $3\,R\,I^2$ sont les plus faibles, et la voiture va plus loin avec la même batterie.
+
+$$C_{em} = 3\,K_E\,I = K_T\,I \quad \text{avec} \quad K_T = 3\,K_E = \frac{3}{30} = 0{,}1\ \text{N}\cdot\text{m}\cdot\text{A}^{-1}$$
+
+C'est la valeur du tableau 1. Le moteur se commande alors comme une machine à courant continu.
+
+</Question>
+
+<Question n="22" page="13" titre="Vitesse de la roue et rapport de réduction" cours="sii/02-cinematique-solide#rapport-de-transmission-des-transmetteurs-de-puissance-usuels">
+
+$45\ \text{km}\cdot\text{h}^{-1} = \frac{45}{3{,}6} = 12{,}5\ \text{m}\cdot\text{s}^{-1}$ et le rayon de la roue vaut $R = 0{,}275$ m :
+
+$$\omega_r = \frac{V}{R} = \frac{12{,}5}{0{,}275} = 45{,}5\ \text{rad}\cdot\text{s}^{-1} \quad ; \quad N_r = 45{,}5 \times \frac{60}{2\pi} = 434\ \text{tr}\cdot\text{min}^{-1}$$
+
+$$\frac{N_r}{N_m} = \frac{434}{6694} = 0{,}0648 \approx \frac{1}{15{,}4}$$
+
+Le moteur tourne environ 15,4 fois plus vite que les roues.
+
+<Jury>Un rapport de réduction compare des vitesses. Un rendement compare des puissances. Plus de la moitié des copies mélangent les deux.</Jury>
+
+</Question>
+
+<Question n="23" page="13" titre="Puissances de la batterie aux roues" cours="sii/05-ingenierie-systeme-conception-exp#a-la-chaine-de-puissance">
+
+On part de la batterie et on multiplie par chaque rendement :
+
+* batterie : $P_b = U_b\,I_b = 45{,}4 \times 114{,}6 = 5203$ W ;
+* entrée du moteur : $P_e = 0{,}95 \times 5203 = 4943$ W ;
+* arbre du moteur : $P_m = 0{,}908 \times 4943 = 4488$ W ;
+* roues : $P_r = P_m$, car le rendement du réducteur vaut 1.
+
+| | Effort | Vitesse ou courant | Puissance |
+| :--- | :--- | :--- | :--- |
+| Batterie | 45,4 V | 114,6 A | 5,20 kW |
+| Entrée du moteur | $V$ : question 25 | $I$ : question 24 | 4,94 kW |
+| Arbre du moteur | 6,4 N·m | 6694 tr/min | 4,49 kW |
+| Roues | 98,7 N·m | 434 tr/min | 4,49 kW |
+
+Pour le couple aux roues, le réducteur ne perd rien : la vitesse est divisée par 15,42, donc le couple est multiplié par 15,42. On a $C_r = 6{,}4 \times 15{,}42 = 98{,}7\ \text{N}\cdot\text{m}$.
+
+**Vérification.** Les mesures donnent $P_m = C_m\,\omega_m = 6{,}4 \times 701 = 4486$ W. C'est la même valeur.
+
+<Jury>Des points faciles : ceux qui essaient réussissent.</Jury>
+
+</Question>
+
+<Question n="24" page="13" titre="Puissance électromagnétique, courant et pertes" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Les pertes mécaniques et les pertes dans le fer sont négligées. Toute la puissance électromagnétique arrive donc sur l'arbre :
+
+$$\omega_m = 6694 \times \frac{2\pi}{60} = 701\ \text{rad}\cdot\text{s}^{-1} \quad ; \quad P_{em} = C_m\,\omega_m = 6{,}4 \times 701 = 4486\ \text{W}$$
+
+$$I = \frac{C_{em}}{K_T} = \frac{6{,}4}{0{,}1} = 64\ \text{A} \quad ; \quad P_j = 3\,R\,I^2 = 3 \times 0{,}037 \times 64^2 = 455\ \text{W}$$
+
+**Vérification.** $P_{em} + P_j = 4941$ W : on retrouve $P_e$ (question 23).
+
+<Jury>Des tours par minute pris pour des radians par seconde donnent une puissance plus grande en sortie qu'en entrée. C'est impossible, et cela doit t'alerter.</Jury>
+
+</Question>
+
+<Question n="25" page="13" titre="Fresnel avec ψ nul : calcul de E et de V" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+$$E = K_E\,\omega_m = \frac{701}{30} = 23{,}4\ \text{V}$$
+
+Avec $\psi = 0$, $\vec{E}$ et $R\,\vec{I}$ sont sur la direction de $\vec{I}$. $X\,\vec{I}$ est perpendiculaire :
+
+<SchemaPlaceholder src="/images/annales/sii-2025-fresnel-psi-nul.svg" alt="Diagramme de Fresnel avec psi nul : E vaut 23,4 volts et RI 2,4 volts sur l'horizontale, XI vaut 11,0 volts à la verticale, V vaut 28,0 volts et fait un angle de 23 degrés avec I" caption="Un triangle rectangle : on utilise Pythagore." />
+
+$$V = \sqrt{(E + R\,I)^2 + (X\,I)^2} = \sqrt{25{,}7^2 + 11{,}0^2} \approx 28\ \text{V}$$
+
+Sur le document réponse 3, on ajoute $V = 28$ V et $I = 64$ A.
+
+</Question>
+
+<Question n="26" page="13" titre="Facteur de puissance et inductance" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Dans le même triangle :
+
+$$\cos\varphi = \frac{E + R\,I}{V} = \frac{25{,}7}{28{,}0} = 0{,}92$$
+
+$$P_e = 3\,V\,I\cos\varphi = 3 \times 28{,}0 \times 64 \times 0{,}92 \approx 4{,}9\ \text{kW}$$
+
+C'est bien la valeur de la question 23.
+
+Le moteur a une seule paire de pôles, donc la pulsation électrique est $\omega = p\,\omega_m = 701\ \text{rad}\cdot\text{s}^{-1}$ :
+
+$$X = L_c\,\omega \;\Rightarrow\; L_c = \frac{0{,}172}{701} = 2{,}5 \times 10^{-4}\ \text{H} = 0{,}25\ \text{mH}$$
+
+</Question>
+
+<Question n="27" page="14" titre="Régler la vitesse et le couple, limiter le courant" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+* **Vitesse** : le rotor suit le champ tournant, $\omega_m = \frac{2\pi f}{p}$. On fait varier la **fréquence** $f$. La tension $V$ augmente en même temps, car $E = K_E\,\omega_m$ augmente.
+* **Couple** : avec $\psi = 0$, $C_{em} = K_T\,I$. On fait varier la **valeur efficace du courant** $I$.
+
+**Conséquences de la limitation.** Pendant l'accélération (figure 13), le courant de la batterie plafonne vers 215 A sous 44 V. La puissance reste donc vers 9,5 kW. Comme $C = \frac{P}{\omega}$, le couple baisse quand la vitesse monte : la voiture accélère de moins en moins et met plus de temps à atteindre 45 km/h. En échange, la batterie et le contrôleur sont protégés.
+
+<Jury>C'est la conclusion qui fait perdre des points : les grandeurs qui règlent la vitesse et le couple sont souvent mal choisies. Retiens : fréquence pour la vitesse, courant pour le couple.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Recharge de la batterie">
+
+<Question n="28" page="14" titre="Sens de l'énergie" cours="sii/04-convertisseurs-machines#les-4-convertisseurs-statiques-au-programme-ats">
+
+<SchemaPlaceholder src="/images/annales/sii-2025-energie.svg" alt="En bleu, l'énergie du réseau traverse le redresseur, le PFC et le hacheur jusqu'à la batterie 48 volts, et une branche alimente la batterie 12 volts. En vert, l'énergie va de l'alterno-démarreur au contrôleur, puis à la batterie 48 volts" caption="Deux chemins différents vers la même batterie." />
+
+La batterie 12 V est branchée sur le même bus 48 V : elle peut donc être alimentée dans les deux cas.
+
+En décélération, ce sont les roues qui entraînent la machine :
+
+* la machine fonctionne en **génératrice** (alternateur) ;
+* le contrôleur fonctionne en **redresseur** : il transforme l'alternatif en continu. Il doit donc être réversible.
+
+</Question>
+
+<Question n="29" page="14" titre="Rôle du correcteur de facteur de puissance" cours="sii/04-convertisseurs-machines#puissances-en-regime-sinusoidal-monophase-et-triphase-equilibre">
+
+Sur la figure 15, le courant passe par zéro en même temps que la tension et il a presque la même forme. Vu du réseau, le chargeur se comporte comme une **résistance** : son facteur de puissance est proche de 1.
+
+Les mesures de la page 15 le confirment :
+
+$$k = \frac{P}{V\,I} = \frac{1390}{227 \times 6{,}14} = 0{,}997$$
+
+**Intérêt.** Pour la même puissance, le courant est le plus faible possible. Il y a moins de pertes dans les câbles, et on reste loin des 16 A du disjoncteur. Le courant contient aussi peu d'harmoniques, donc on perturbe moins le réseau.
+
+Sans ce circuit, un redresseur suivi d'un condensateur prendrait son courant par courtes impulsions.
+
+<Jury>Le jury est satisfait des réponses aux questions 28 et 29.</Jury>
+
+</Question>
+
+<Question n="30" page="15" titre="Rendement du chargeur et temps de charge" cours="sii/04-convertisseurs-machines#1-place-dans-la-chaine-de-puissance-et-stockage-d-energie">
+
+La batterie reçoit $P = 49 \times 26{,}6 = 1303$ W :
+
+$$\eta = \frac{1303}{1390} = 0{,}94$$
+
+On vide la batterie à 80 % au plus. Il faut donc lui rendre :
+
+$$W = 0{,}80 \times 5{,}35 = 4{,}28\ \text{kWh}$$
+
+$$t = \frac{W}{P} = \frac{4{,}28}{1{,}303} = 3{,}28\ \text{h} \approx 3\ \text{h}\ 17\ \text{min}$$
+
+**Piège.** On divise par la puissance reçue par la batterie, pas par celle du réseau. Le courant $I_b$ est négatif parce qu'il entre dans la batterie : elle se charge.
+
+<Jury>C'est le temps de charge qui pose problème, pas le rendement.</Jury>
+
+</Question>
+
+<Question n="31" page="15" titre="Conclusion sur la recharge" cours="sii/04-convertisseurs-machines#1-place-dans-la-chaine-de-puissance-et-stockage-d-energie">
+
+L'exigence 1.6 demande trois choses :
+
+* **recharger en 3 h** : il faut 3 h 17 min, soit 9 % de trop. Ce n'est **pas tout à fait respecté**. Un chargeur 10 % plus puissant suffirait, et la prise le permet (6,8 A pour 16 A possibles) ;
+* **recharger en décélération ou en descente** : c'est **respecté**, grâce au contrôleur réversible (question 28) ;
+* **rouler 70 km** : rien ne le montre ici. À 45 km/h constants, la batterie fournit 5,20 kW (question 23). Ses 4,28 kWh durent 49 min, soit 37 km. En ville, on roule moins vite et on récupère de l'énergie au freinage.
+
+</Question>
+
+</Partie>
+
+<Partie titre="Lecture de la pédale d'accélérateur">
+
+<Question n="32" page="15" titre="Pourquoi un premier ordre ne suffit pas" cours="sii/07-acquerir-communiquer#2-filtrer-le-signal">
+
+Le gabarit demande au moins $-1$ dB à 1 Hz et au plus $-20$ dB à 10 Hz. Le gain doit donc perdre 19 dB en une décade. Pour un premier ordre :
+
+$$G = -10\log\left(1 + \left(\frac{f}{f_c}\right)^2\right)$$
+
+* Si on règle $f_c$ pour avoir $-1$ dB à 1 Hz ($f_c \approx 2{,}0$ Hz), on a seulement $-14$ dB à 10 Hz.
+* Si on règle $f_c$ pour avoir $-20$ dB à 10 Hz ($f_c \approx 1{,}0$ Hz), on a déjà $-3$ dB à 1 Hz.
+
+Les deux conditions ne sont jamais vraies ensemble. Il faut un filtre d'ordre 2.
+
+**En une phrase.** Un premier ordre perd 20 dB par décade seulement loin après sa fréquence de coupure. Ici, la coupure est dans la décade : la pente est trop faible.
+
+<Jury>Lire un gabarit s'apprend : la plupart des candidats n'y arrivent pas.</Jury>
+
+</Question>
+
+<Question n="33" page="16" titre="Forme normalisée d'un second ordre" cours="sii/01-systemes-asservis-slci#systeme-fondamental-du-second-ordre">
+
+$$H(p) = \frac{1}{1 + \dfrac{2z}{\omega_0}\,p + \dfrac{p^2}{\omega_0^2}}$$
+
+* Le gain statique vaut $1$.
+* $\omega_0 = 2\pi f_0$ est la pulsation propre, en $\text{rad}\cdot\text{s}^{-1}$.
+* $z$ est le facteur d'amortissement, sans unité. Ton cours le note aussi $\xi$.
+
+<Jury>Une copie sur deux seulement connaît cette forme. Apprends-la par cœur.</Jury>
+
+</Question>
+
+<Question n="34" page="16" titre="Trouver la fréquence propre sur le graphique" cours="sii/01-systemes-asservis-slci#6-reponse-frequentielle-et-diagrammes-de-bode">
+
+Les asymptotes d'un second ordre sont simples : $0$ dB jusqu'à $f_0$, puis une pente de $-40$ dB par décade.
+
+1. On place le point (10 Hz ; $-20$ dB).
+2. On trace la droite de pente $-40$ dB par décade qui passe par ce point.
+3. Elle coupe l'axe $0$ dB en $f_0$.
+
+<SchemaPlaceholder src="/images/annales/sii-2025-filtre.svg" alt="Diagramme de Bode : la droite de pente moins 40 décibels par décade passe par le point 10 hertz, moins 20 décibels, et coupe l'axe 0 décibel à 3,2 hertz. La courbe évite les deux zones interdites" caption="En rouge, les zones interdites du gabarit." />
+
+Pour remonter de 20 dB, il faut une demi-décade :
+
+$$f_0 = \frac{10}{\sqrt{10}} \approx 3{,}2\ \text{Hz}$$
+
+**À 1 Hz**, les asymptotes donnent $0$ dB, mais il faut le gain réel. Avec $x = \frac{f}{f_0} = \frac{1}{\sqrt{10}}$, donc $x^2 = 0{,}1$ :
+
+$$|H| = \frac{1}{\sqrt{(1 - x^2)^2 + (2zx)^2}} = \frac{1}{\sqrt{0{,}81 + 0{,}256}} = 0{,}97 \;\Rightarrow\; G \approx -0{,}3\ \text{dB}$$
+
+Ce gain est entre $-1$ et $0$ dB : le gabarit est **respecté**.
+
+<Jury>Ne mélange pas les deux tracés : les asymptotes donnent $f_0$, la courbe réelle donne le gain à 1 Hz.</Jury>
+
+</Question>
+
+<Question n="35" page="16" titre="Précision de la mesure en degrés" cours="sii/07-acquerir-communiquer#quantification-le-convertisseur-analogique-numerique-can">
+
+Un convertisseur de 8 bits a $2^8 = 256$ valeurs. Elles se partagent les 40° de la pédale :
+
+$$\frac{40}{256} = 0{,}15625^\circ$$
+
+En tension, cela fait $\frac{12}{256} \approx 47$ mV.
+
+</Question>
+
+<Question n="36" page="16" titre="Valeurs de N au départ et au déclenchement" cours="sii/07-acquerir-communiquer#quantification-le-convertisseur-analogique-numerique-can">
+
+$$N_{20^\circ} = \frac{20}{0{,}15625} = 128$$
+
+Relâcher de 2° amène la pédale à 18° :
+
+$$\frac{18}{0{,}15625} = 115{,}2$$
+
+$N$ est un entier : la récupération d'énergie se déclenche dès que $N \leqslant 115$.
+
+**Vérification.** $N = 116$ correspond à un écart de 1,9° : pas assez. $N = 115$ correspond à un écart de 2,03° : c'est bon.
+
+</Question>
+
+<Question n="37" page="16" titre="Nombre de nœuds et durée d'une trame" cours="sii/07-acquerir-communiquer#liaison-serie-asynchrone">
+
+**Nombre de nœuds.** D'après le DT2, l'identificateur a 11 bits. Il y a donc $2^{11} = 2048$ constituants possibles. Sur le DT1, on en voit trois reliés au bus : le calculateur, la batterie et l'ensemble onduleur-machine.
+
+**Durée.** On additionne les bits de tous les champs, avec un octet de données :
+
+$$1 + 12 + 6 + 8 + 16 + 2 + 7 + 3 = 55\ \text{bits}$$
+
+$$T = \frac{55}{500 \times 10^3} = 110\ \mu\text{s}$$
+
+**Piège.** Compte les 3 bits d'espace entre deux trames (IFS) : le sujet demande le temps jusqu'au début de la trame suivante.
+
+<Jury>Un document technique lu trop vite suffit à perdre les points. À part cela, les questions 35 à 38 sont plutôt réussies.</Jury>
+
+</Question>
+
+<Question n="38" page="17" titre="Lire la trame : identifiant, donnée, angle" cours="sii/07-acquerir-communiquer#bases-2-10-et-16">
+
+On lit la figure 18. D'après le DT2, le bit de poids fort est envoyé en premier.
+
+* Identifiant : $00000010100$, soit $16 + 4 = 20$.
+* Donnée : $01010101$, soit $64 + 16 + 4 + 1 = 85$.
+* Position de la pédale : $85 \times 0{,}15625 \approx 13{,}3^\circ$.
+
+</Question>
+
+<Question n="39" page="17" titre="Tensions sur les deux lignes du bus" cours="sii/07-acquerir-communiquer#reseaux">
+
+* Un **0** est dominant : CAN High est à 3,5 V et CAN Low à 1,5 V.
+* Un **1** est récessif : les deux lignes sont à 2,5 V.
+* Un bit dure $\frac{1}{500 \times 10^3} = 2\ \mu\text{s}$.
+
+<SchemaPlaceholder src="/images/annales/sii-2025-bus-can.svg" alt="Tensions CAN High et CAN Low pendant les 55 bits de la trame du document réponse 6, de 0 à 110 microsecondes : quand CAN High monte à 3,5 volts, CAN Low descend à 1,5 volt" caption="Trame du document réponse 6. Les deux courbes sont symétriques par rapport à 2,5 V." />
+
+**Attention.** La trame du document réponse 6 est différente de celle de la figure 18 : sa donnée vaut $1$, pas $85$. On trace celle du document réponse. Sur le DT2, l'oscillogramme indique 1,5 V d'écart avec les 2,5 V, mais le tableau donne 1 V : on suit le tableau.
+
+<Jury>Peu de candidats tentent les questions 39 et 40. C'est dommage : tout est dans le DT2, et ceux qui essaient s'en sortent bien.</Jury>
+
+</Question>
+
+<Question n="40" page="17" titre="Conclusion sur l'acquisition" cours="sii/07-acquerir-communiquer#reseaux">
+
+* **Durée** : la position arrive en $110\ \mu\text{s} = 0{,}11$ ms. L'exigence 1.3.6 demande moins de 0,25 ms.
+* **Priorités** : sur ce bus, un 0 l'emporte sur un 1. Un petit identifiant est donc prioritaire, et celui de la pédale est petit (20).
+
+L'exigence 1.3.6 est **respectée**.
+
+**Une limite.** Si un long message vient de partir (8 octets, 111 bits, 0,22 ms), la pédale doit attendre qu'il finisse. Dans ce cas, on dépasse 0,25 ms.
+
+</Question>
+
+</Partie>
+
+<Partie titre="Accélération en côte">
+
+<Question n="41" page="19" titre="Rapport de transmission" cours="sii/02-cinematique-solide#rapport-de-transmission-des-transmetteurs-de-puissance-usuels">
+
+$$r = \frac{V}{\omega_{moteur}} = \frac{12{,}5}{701} = 0{,}0178\ \text{m}$$
+
+C'est la distance parcourue par la voiture quand le moteur tourne d'un radian.
+
+<Jury>Beaucoup d'erreurs de conversion. Passe en mètres par seconde et en radians par seconde avant de diviser.</Jury>
+
+</Question>
+
+<Question n="42" page="19" titre="Énergie cinétique et masse équivalente" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+Le châssis est en translation. Chaque essieu avance **et** tourne :
+
+$$E_c = \frac{1}{2}m_5V^2 + \left(\frac{1}{2}m_2V^2 + \frac{1}{2}J_2\,\omega^2\right) + \left(\frac{1}{2}m_3V^2 + \frac{1}{2}J_3\,\omega^2\right)$$
+
+Les roues roulent sans glisser, donc $\omega = \frac{V}{R}$. Avec $M = m_5 + m_2 + m_3$ :
+
+$$E_c = \frac{1}{2}\left(M + \frac{J_2 + J_3}{R^2}\right)V^2 \quad \Rightarrow \quad M_{eq} = M + \frac{J_2 + J_3}{R^2}$$
+
+$$M_{eq} = 640 + \frac{2{,}0}{0{,}275^2} = 640 + 26 = 666\ \text{kg}$$
+
+**Une erreur page 18.** Le torseur $\left\{\mathcal{V}_{5/0}\right\}$ est écrit à l'envers. C'est la rotation qui est nulle, et la vitesse vaut $V\,\vec{x}_5$ : la voiture avance tout droit.
+
+**Avec le programme actuel**, tu dois savoir faire ce calcul pour une translation ou une rotation. Pour une roue qui avance et tourne en même temps, l'expression est donnée.
+
+<Jury>La plupart des candidats échouent, car il y a plusieurs solides. Écris un terme par solide, puis additionne.</Jury>
+
+</Question>
+
+<Question n="43" page="19" titre="Bilan des actions extérieures" cours="sii/03-statique-dynamique-pfd#principe-fondamental-de-la-statique-pfs-et-strategie-d-isolement">
+
+On isole $\Sigma = \{5, 2, 3\}$ et on cherche ce qui agit depuis l'**extérieur** : la Terre, le sol et l'air.
+
+<SchemaPlaceholder src="/images/annales/sii-2025-forces.svg" alt="Voiture sur une pente montante : poids appliqué en G vers le bas, effort du sol N2 et T2 sur la roue avant en I2, effort N3 sur la roue arrière en I3, résistance de l'air en C vers l'arrière" caption="Les quatre actions extérieures. La pente est dessinée plus forte qu'en vrai." />
+
+$$\left\{\mathcal{T}_{pes \to \Sigma}\right\} = \left\{\begin{array}{c} -M g\,\vec{z}_0 \\ \vec{0} \end{array}\right\}_G \quad ; \quad \left\{\mathcal{T}_{air \to \Sigma}\right\} = \left\{\begin{array}{c} -K V^2\,\vec{x}_5 \\ \vec{0} \end{array}\right\}_C$$
+
+$$\left\{\mathcal{T}_{0 \to 2}\right\} = \left\{\begin{array}{c} T_2\,\vec{x}_5 + N_2\,\vec{z}_5 \\ \vec{0} \end{array}\right\}_{I_2} \quad ; \quad \left\{\mathcal{T}_{0 \to 3}\right\} = \left\{\begin{array}{c} N_3\,\vec{z}_5 \\ \vec{0} \end{array}\right\}_{I_3}$$
+
+* À l'arrière, le contact est supposé parfait : il n'y a pas de force le long du sol.
+* $G$ est le centre de gravité du châssis seul. En toute rigueur, il y a trois poids : $-m_5 g\,\vec{z}_0$ en $G$, $-m_2 g\,\vec{z}_0$ en $O_2$ et $-m_3 g\,\vec{z}_0$ en $O_3$. Ces trois points ont la même vitesse : les regrouper en $G$ ne change pas la puissance.
+
+**Piège.** Le couple moteur $C_{roue}$ et le frottement $C_f$ agissent entre 5 et 2 : ils sont **à l'intérieur** de $\Sigma$. Ils n'ont rien à faire ici.
+
+<Jury>Beaucoup de bilans contiennent des actions intérieures, et il en manque d'autres. Trace la frontière du système, puis cherche seulement ce qui agit à travers elle.</Jury>
+
+</Question>
+
+<Question n="44" page="19" titre="Puissance des actions extérieures" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+* **Sol** : les roues ne glissent pas, donc la vitesse est nulle en $I_2$ et en $I_3$. La puissance est nulle.
+* **Pesanteur** : $-M g\,\vec{z}_0 \cdot V\,\vec{x}_5$. Comme $\vec{z}_0 \cdot \vec{x}_5 = -\sin\alpha$, elle vaut $M g V\sin\alpha$.
+* **Air** : $-K V^2 \times V = -K V^3$.
+
+$$\mathcal{P}_{ext} = M g V\sin\alpha - K V^3$$
+
+**Vérification.** Ici $\alpha = -3^\circ$, donc $\sin\alpha$ est négatif. La voiture monte et son poids la freine : c'est cohérent.
+
+<Jury>Questions 44 et 46 : peu traitées et souvent fausses. Chaque puissance vient d'une ligne du bilan.</Jury>
+
+</Question>
+
+<Question n="45" page="19" titre="Bilan des actions intérieures" cours="sii/03-statique-dynamique-pfd#principe-fondamental-de-la-statique-pfs-et-strategie-d-isolement">
+
+Dans le pivot entre le châssis 5 et l'essieu avant 2, il y a deux couples :
+
+$$\left\{\mathcal{T}_{m \to 2}\right\} = \left\{\begin{array}{c} \vec{0} \\ C_{roue}\,\vec{y}_0 \end{array}\right\}_{O_2} \quad ; \quad \left\{\mathcal{T}_{f \to 2}\right\} = \left\{\begin{array}{c} \vec{0} \\ C_f\,\vec{y}_0 \end{array}\right\}_{O_2}$$
+
+Il reste les efforts transmis par les deux pivots. Dans la base $(\vec{x}_5, \vec{y}_5, \vec{z}_5)$ :
+
+$$\left\{\mathcal{T}_{5 \to 2}\right\} = \left\{\begin{array}{cc} X_{52} & L_{52} \\ Y_{52} & 0 \\ Z_{52} & N_{52} \end{array}\right\}_{O_2} \quad ; \quad \left\{\mathcal{T}_{5 \to 3}\right\} = \left\{\begin{array}{cc} X_{53} & L_{53} \\ Y_{53} & 0 \\ Z_{53} & N_{53} \end{array}\right\}_{O_3}$$
+
+La seule rotation possible se fait autour de $\vec{y}_5$, et le moment y est nul. Ces efforts n'ont donc aucune puissance.
+
+</Question>
+
+<Question n="46" page="19" titre="Puissance des actions intérieures" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+On multiplie les couples par la vitesse de rotation de l'essieu **par rapport au châssis**, $\omega = \frac{V}{R}$ :
+
+$$\mathcal{P}_{int} = (C_{roue} + C_f)\,\omega = (C_{roue} + C_f)\,\frac{V}{R}$$
+
+$C_f$ est négatif : le frottement fait perdre de la puissance.
+
+</Question>
+
+<Question n="47" page="19" titre="Théorème de l'énergie cinétique" cours="sii/03-statique-dynamique-pfd#puissance-d-une-action-mecanique-et-energie-cinetique">
+
+Le repère lié au sol est galiléen :
+
+$$\frac{\mathrm{d}E_c}{\mathrm{d}t} = \mathcal{P}_{ext} + \mathcal{P}_{int}$$
+
+$$M_{eq}\,V\,\frac{\mathrm{d}V}{\mathrm{d}t} = M g V\sin\alpha - K V^3 + (C_{roue} + C_f)\,\frac{V}{R}$$
+
+On divise par $V$, on multiplie par $R$ et on isole $C_{roue}$ :
+
+$$C_{roue} = R\,M_{eq}\,\frac{\mathrm{d}V}{\mathrm{d}t} + K R\,V^2 - M g R\sin\alpha - C_f$$
+
+* $A = R\,M_{eq} = 0{,}275 \times 666 = 183\ \text{kg}\cdot\text{m}$
+* $B = K R = 0{,}2 \times 0{,}275 = 0{,}055\ \text{kg}$
+* $C = -M g R\sin\alpha - C_f = 90{,}4 + 3 = 93{,}4\ \text{N}\cdot\text{m}$
+
+**Une erreur d'unité dans le tableau 2.** $K V^2$ est une force, donc $K$ s'exprime en $\text{N}\cdot\text{m}^{-2}\cdot\text{s}^2$.
+
+<Jury>Réciter le théorème ne suffit pas : c'est son application que la plupart des copies ratent.</Jury>
+
+</Question>
+
+<Question n="48" page="20" titre="Accélération" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+$$\gamma = \frac{12{,}5}{10} = 1{,}25\ \text{m}\cdot\text{s}^{-2}$$
+
+<Jury>Le seul risque est l'unité : convertis les kilomètres par heure.</Jury>
+
+</Question>
+
+<Question n="49" page="20" titre="Couple maximal aux roues" cours="sii/02-cinematique-solide#loi-de-vitesse-en-trapeze">
+
+Pendant l'accélération, $\frac{\mathrm{d}V}{\mathrm{d}t}$ est constant et $V^2$ augmente. Le couple est donc maximal **juste avant $t_1$** : la voiture atteint 45 km/h et accélère encore.
+
+$$C_{roue} = A\,\gamma + B\,V^2 + C = 183 \times 1{,}25 + 0{,}055 \times 12{,}5^2 + 93{,}4$$
+
+$$C_{roue} = 229 + 9 + 93 = 331\ \text{N}\cdot\text{m}$$
+
+<Jury>Le calcul est fait au mauvais instant. Cherche d'abord quand chaque terme est le plus grand.</Jury>
+
+</Question>
+
+<Question n="50" page="20" titre="Le moteur suffit-il ?" cours="sii/04-convertisseurs-machines#machines-synchrone-ms-et-asynchrone-mas-et-commande">
+
+Sans pertes, on divise par le rapport de réduction :
+
+$$C_m = \frac{331}{15{,}4} = 21{,}5\ \text{N}\cdot\text{m}$$
+
+On compare avec le tableau 1 :
+
+* **couple** : 21,5 N·m, pour 65 N·m possibles ;
+* **vitesse** : 6694 tr/min, pour 20 000 tr/min possibles ;
+* **puissance** : $331 \times 45{,}5 \approx 15$ kW juste avant $t_1$, pour 9 kW nominaux. Elle dépasse 9 kW à partir de 27 km/h.
+
+**Conclusion.** Le moteur a assez de couple et de vitesse pour atteindre 45 km/h : l'exigence 1.3.3 est respectée. Mais sur cette pente, le 0-45 km/h en 10 s lui demande une surcharge de quelques secondes.
+
+**Pour aller plus loin.** Le contrôleur limite la batterie à 9,5 kW environ (question 27). Avec le modèle de la question 47, il faut alors environ 11 s sur cette pente.
+
+<Jury>Très peu de réponses à cette question.</Jury>
+
+</Question>
+
+<Question n="51" page="21" titre="Comparer l'essai et la simulation" cours="sii/05-ingenierie-systeme-conception-exp#1-demarche-de-l-ingenieur-sii-triptyque-et-diagrammes-sysml">
+
+<SchemaPlaceholder src="/images/annales/sii-2025-essai.svg" alt="Allure des courbes simulées : le couple monte à 38 newtons mètres puis descend à 8 newtons mètres, la vitesse monte jusqu'à 6500 tours par minute. L'accélération dure environ 18 secondes, la vitesse est ensuite constante" caption="Allure des deux courbes simulées, avec les repères a à e." />
+
+| | Essai (figure 21) | Simulation (figure 22) |
+| :--- | :--- | :--- |
+| a. Accélération | la vitesse monte | la vitesse monte, jusqu'à 18 s environ |
+| b. Vitesse constante | palier | palier |
+| c. Couple maximal | environ 36 N·m | 38 N·m |
+| d. Vitesse en régime permanent | environ 6700 tr/min | 6500 tr/min |
+| e. Couple en régime permanent | environ 7,5 N·m | 8 N·m |
+
+La figure 21 n'a pas d'échelle de temps : on compare les allures et les valeurs, pas les durées.
+
+<Jury>N'oublie pas la courbe de couple : les deux phases s'y repèrent aussi, pas seulement sur la vitesse.</Jury>
+
+</Question>
+
+<Question n="52" page="21" titre="Validité du modèle et améliorations" cours="sii/05-ingenierie-systeme-conception-exp#1-demarche-de-l-ingenieur-sii-triptyque-et-diagrammes-sysml">
+
+Les courbes ont la même allure. Les écarts sont faibles : moins de 10 % sur les couples et 3 % sur la vitesse. Le modèle est **valide** pour ce trajet.
+
+Le sujet précise que le couple simulé est calculé à partir de la vitesse mesurée. Pour améliorer le modèle, il faut donc mieux compter les efforts que le moteur doit vaincre. Deux propositions :
+
+1. **Ajouter l'inertie du moteur et de la transmission.** Le moteur tourne 15,4 fois plus vite que les roues. Vue des roues, son inertie est multipliée par $15{,}4^2 \approx 240$.
+2. **Ajouter la résistance au roulement des pneus.** Sur le plat à 45 km/h, la formule de la question 47 donne seulement 0,75 N·m au moteur. L'essai de la figure 13 donne 6,4 N·m : il manque des résistances.
+
+Tu peux aussi proposer de mesurer la vraie pente tout le long du trajet, ou de tenir compte du vent.
+
+<Jury>Commenter les courbes n'améliore pas un modèle : il faut en changer une hypothèse. Presque aucune copie ne le fait.</Jury>
+
+</Question>
+
+</Partie>
+
+<Partie titre="Asservissement du courant">
+
+<Question n="53" page="22" titre="Passage dans le domaine de Laplace" cours="sii/01-systemes-asservis-slci#hypotheses-slci-et-formalisme-de-laplace">
+
+Les conditions initiales sont nulles : dériver revient à multiplier par $p$.
+
+$$V_q(p) = (R_{eq} + L_{eq}\,p)\,I_q(p) + K_E\,\Omega_m(p)$$
+
+$$C_{em}(p) = K_T\,I_q(p) = J_{eq}\,p\,\Omega_m(p)$$
+
+Sur la figure 24, $H_1$ reçoit $V_q - K_E\,\Omega_m$ et donne $I_q$. $H_2$ reçoit $C_{em}$ et donne $\Omega_m$ :
+
+$$H_1(p) = \frac{1}{R_{eq} + L_{eq}\,p} \quad ; \quad H_2(p) = \frac{1}{J_{eq}\,p}$$
+
+<Jury>Deux étapes font perdre des points dans les questions 53 à 55 : écrire les équations avec $p$, et calculer l'erreur statique. Ce sont des classiques, à refaire jusqu'à les réussir sans hésiter.</Jury>
+
+</Question>
+
+<Question n="54" page="23" titre="Fonction de transfert entre la tension et le courant" cours="sii/01-systemes-asservis-slci#construire-et-transformer-un-schema-bloc">
+
+La sortie $I_q$ est juste après $H_1$. La chaîne directe est donc $H_1$, et le retour est $K_T\,H_2\,K_E$. Avec la formule de Black :
+
+$$T(p) = \frac{H_1}{1 + H_1\,K_T\,H_2\,K_E} = \frac{J_{eq}\,p}{K_E K_T + R_{eq}J_{eq}\,p + L_{eq}J_{eq}\,p^2}$$
+
+On divise par $K_E K_T$ pour avoir $1$ au dénominateur :
+
+$$T(p) = \frac{\dfrac{J_{eq}}{K_E K_T}\,p}{1 + \dfrac{R_{eq}J_{eq}}{K_E K_T}\,p + \dfrac{L_{eq}J_{eq}}{K_E K_T}\,p^2}$$
+
+Par identification avec la forme donnée ensuite :
+
+$$T_0 = \frac{J_{eq}}{K_E K_T} \quad ; \quad \omega_0 = \sqrt{\frac{K_E K_T}{L_{eq}J_{eq}}} \quad ; \quad m = \frac{R_{eq}}{2}\sqrt{\frac{J_{eq}}{L_{eq}K_E K_T}}$$
+
+</Question>
+
+<Question n="55" page="23" titre="Erreur en régime permanent et choix de K1" cours="sii/01-systemes-asservis-slci#b-la-precision-en-regime-permanent">
+
+$$\text{FTBO}(p) = C_1(p)\,T(p) = K_1\,\frac{1 + \tau_i\,p}{\tau_i\,p} \times \frac{T_0\,p}{1 + \frac{2m}{\omega_0}p + \frac{p^2}{\omega_0^2}}$$
+
+Les deux $p$ se simplifient. Il ne reste aucun intégrateur : la boucle est de classe $0$, avec un gain $K_{BO} = \frac{K_1\,T_0}{\tau_i}$. L'erreur relative pour un échelon vaut donc :
+
+$$\varepsilon_\infty = \frac{1}{1 + K_{BO}} = \frac{1}{1 + \frac{K_1\,T_0}{\tau_i}}$$
+
+Avec $\tau_i = T_0$ :
+
+$$\frac{1}{1 + K_1} \leqslant 0{,}02 \quad \Rightarrow \quad K_1 \geqslant 49$$
+
+$K_1$ transforme une erreur de courant en tension : il s'exprime en volts par ampère, c'est-à-dire en ohms.
+
+**Piège.** D'habitude, un correcteur PI annule cette erreur. Ici, le $p$ au numérateur de $T(p)$ supprime son intégrateur.
+
+</Question>
+
+</Partie>
+
+<Partie titre="Conclusion générale">
+
+<Question n="56" page="23" titre="Bilan des études : l'AMI en ville" cours="sii/05-ingenierie-systeme-conception-exp#1-demarche-de-l-ingenieur-sii-triptyque-et-diagrammes-sysml">
+
+On reprend chaque exigence avec sa valeur :
+
+| Exigence | Résultat | Respectée ? |
+| :--- | :--- | :--- |
+| 1.3.1 Rayon de braquage inférieur à 7,5 m | 15° suffisent, 68° possibles | oui |
+| 1.3.2 Boîte automatique à boutons | il faut le pied sur le frein pour partir | oui |
+| 1.3.3 Vitesse limitée à 45 km/h | atteinte, même sur une pente de 3° | oui |
+| 1.3.6 Lecture de la pédale en 0,25 ms | 0,11 ms | oui |
+| 1.3.7 Couple et vitesse contrôlés | erreur de courant sous 2 % | oui |
+| 1.6 Recharge en 3 h | 3 h 17 min | presque |
+
+L'AMI est adaptée à la ville : elle tourne court, elle démarre en sécurité, et 86 % de l'énergie de la batterie arrive aux roues ($0{,}95 \times 0{,}908$). Ses limites sont la recharge un peu longue, l'accélération en côte, et l'autonomie de 70 km, qui n'est pas atteinte à 45 km/h constants.
+
+<Jury>Cite les exigences une par une : sans elles, la conclusion paraît trop rapide.</Jury>
+
+</Question>
+
+<Question n="57" page="23" titre="Véhicules électriques et mobilité durable" cours="sii/05-ingenierie-systeme-conception-exp#3-cycle-de-vie-et-impact-environnemental">
+
+Une réponse claire suit les trois piliers du développement durable.
+
+* **Environnement.** Aucun gaz à effet de serre en roulant. La consommation est faible : 5,35 kWh pour 70 km, soit 7,6 kWh aux 100 km. La batterie est petite, donc elle demande moins de matières premières. Mais il faut compter tout le cycle de vie : fabriquer la batterie, produire l'électricité, recycler.
+* **Social.** Elle fait peu de bruit, prend peu de place et se conduit dès 14 ans. Mais elle a deux places et protège moins qu'une voiture classique en cas de choc.
+* **Économie.** Elle consomme peu et se recharge sur une prise ordinaire. Mais elle ne remplace pas une voiture pour les longs trajets.
+
+**Conclusion possible.** C'est une bonne solution pour les petits trajets en ville, en complément du vélo et des transports en commun.
+
+<Jury>Le jury apprécie le recul montré ici, et voudrait le retrouver dans toute l'épreuve. Va juste un peu plus loin dans tes arguments.</Jury>
+
+</Question>
+
+</Partie>
