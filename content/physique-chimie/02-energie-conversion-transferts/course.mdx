@@ -141,10 +141,25 @@ D'après le premier et le second principe (inégalité de Clausius), les perform
 
 <SchemaPlaceholder src="/images/physique-chimie/machine-receptrice.svg" alt="Machine réceptrice : elle reçoit du travail et transfère la chaleur de la source froide vers la source chaude" caption="Figure 2.3 — Réfrigérateur et pompe à chaleur : même machine, l'utilité change." />
 
+### Cycle de Carnot et diagramme $(T, S)$
+Sur ce diagramme, dit **entropique**, on porte l'entropie $S$ en abscisse et la température $T$ en ordonnée.
+
+<SchemaPlaceholder src="/images/physique-chimie/cycle-carnot.svg" alt="Cycle de Carnot moteur dans le diagramme (P, V) et dans le diagramme (T, S), où il est un rectangle parcouru dans le sens horaire" caption="Figure 2.4 — Le même cycle de Carnot moteur sur les deux diagrammes." />
+
+* **Isotherme** : segment horizontal. **Adiabatique réversible** : segment vertical, car $S$ ne change pas.
+* **Transfert thermique** : si la transformation est réversible, $Q = \int T\,\mathrm{d}S$. C'est l'aire sous la courbe, positive vers la droite et négative vers la gauche.
+* **Sens du cycle** : sur $(P, V)$ comme sur $(T, S)$, un cycle **moteur** tourne dans le **sens horaire**. Un cycle récepteur (réfrigérateur, pompe à chaleur) tourne dans le sens trigonométrique. Si le cycle est réversible, son aire est la valeur absolue du travail échangé.
+
+**Retrouver le rendement de Carnot.** Sur un cycle, $\Delta U = 0$, donc $-W = Q_C + Q_F$. Entre les états 1 et 2, l'entropie augmente de $\Delta S$. Entre 3 et 4, elle baisse d'autant. Donc $Q_C = T_C\,\Delta S$, $Q_F = -T_F\,\Delta S$ et :
+
+$$\eta = \frac{-W}{Q_C} = 1 + \frac{Q_F}{Q_C} = 1 - \frac{T_F}{T_C}$$
+
+**Avec un changement d'état.** La courbe de saturation a la forme d'une cloche : liquide à gauche, vapeur à droite, mélange en dessous. Dans le mélange, une isobare est horizontale, car la température ne change pas pendant le changement d'état. Dans le liquide et dans la vapeur, elle monte.
+
 ### Moteurs à pistons
 Un moteur à combustion interne est modélisé par un cycle **moteur** : parcouru dans le sens horaire dans le diagramme $(P, V)$, avec $W < 0$.
 
-<SchemaPlaceholder src="/images/physique-chimie/cycles-moteurs.svg" alt="Cycles de Beau de Rochas et Diesel dans le diagramme de Watt" caption="Figure 2.4 — Cycle de Beau de Rochas (essence) et cycle Diesel. L'aire du cycle est le travail fourni." />
+<SchemaPlaceholder src="/images/physique-chimie/cycles-moteurs.svg" alt="Cycles de Beau de Rochas et Diesel dans le diagramme de Watt" caption="Figure 2.5 — Cycle de Beau de Rochas (essence) et cycle Diesel. L'aire du cycle est le travail fourni." />
 
 <CriticalFormula title="Rendement du cycle de Beau de Rochas (moteur à essence)">
 Compression $1 \to 2$ et détente $3 \to 4$ adiabatiques réversibles, combustion $2 \to 3$ et refroidissement $4 \to 1$ isochores. Avec le **taux de compression** $a = \frac{V_{\max}}{V_{\min}}$ :
