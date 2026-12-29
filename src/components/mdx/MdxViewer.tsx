@@ -87,9 +87,11 @@ export const mdxComponents = {
     const code = extractText(children);
     if (language.includes("language-python")) return <PythonSandbox initialCode={code} />;
     return (
-      <pre className="rounded-xl bg-slate-900 text-emerald-300 font-mono text-sm p-4 overflow-x-auto my-6 border border-slate-700">
-        {code}
-      </pre>
+      <div className="my-6">
+        <pre className="rounded-xl bg-slate-900 text-emerald-300 font-mono text-sm p-4 overflow-x-auto border border-slate-700">
+          <code>{code}</code>
+        </pre>
+      </div>
     );
   },
   code: (props: Props<HTMLElement>) => (

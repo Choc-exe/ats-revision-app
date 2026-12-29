@@ -80,7 +80,7 @@ export function Question({ n, page, titre, cours = "", hors, children }: Questio
   const mark = hors ? NO_MARK : marks[index];
   return (
     <article id={hors ? undefined : `question-${index + 1}`} className="scroll-mt-20 border-b border-slate-200 dark:border-slate-800 last:border-0 print:border-0">
-      <div className="flex items-center gap-1 print:break-after-avoid">
+      <div className="flex items-center gap-1 print:break-after-avoid print:break-inside-avoid">
         <h3 className="min-w-0 flex-1">
           <button
             type="button"
