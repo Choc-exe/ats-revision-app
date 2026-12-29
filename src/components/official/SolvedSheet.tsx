@@ -27,6 +27,8 @@ const card = "rounded-2xl border border-slate-200 dark:border-slate-800 bg-white
 const secondary =
   "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-600 px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-blue-500 hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer";
 
+const FORMULA_FONTS = ["Main", "AMS", "Caligraphic", "Size1", "Size2", "Size3", "Size4"].map((name) => `1em KaTeX_${name}`).concat("italic 1em KaTeX_Math");
+
 const decimal = (value: number, digits = 1) =>
   value.toLocaleString("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
@@ -64,9 +66,9 @@ export default function SolvedSheet({ paper, children }: { paper: SolvedPaper; c
     if (saved.endsAt !== null) start(Math.max(1, Math.round((saved.endsAt - Date.now()) / 1000)));
   }, [key, questions.length, start]);
 
-  // Un corrigé fermé ne charge pas ses polices : sans elles, ses grandes parenthèses manqueraient sur papier.
+  // Un corrigé fermé ne charge pas les polices de ses formules : sans elles, les formules manqueraient sur papier.
   useEffect(() => {
-    ["Caligraphic", "Size1", "Size2", "Size3", "Size4"].forEach((name) => document.fonts.load(`1em KaTeX_${name}`).catch(() => undefined));
+    FORMULA_FONTS.forEach((font) => document.fonts.load(font).catch(() => undefined));
   }, []);
 
   const toggleClock = () => {

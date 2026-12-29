@@ -9,14 +9,14 @@ interface PrintPdfButtonProps {
   running?: string;
 }
 
-/** Les schémas plus bas dans la page ne sont pas encore chargés : on les attend, trois secondes au plus. */
+/** Les schémas plus bas dans la page et les polices des formules ne sont pas encore chargés : on les attend, trois secondes au plus. */
 async function loadFigures() {
   const images = [...document.querySelectorAll<HTMLImageElement>(".print-article img")];
   images.forEach((image) => {
     image.loading = "eager";
   });
   await Promise.race([
-    Promise.allSettled(images.map((image) => image.decode())),
+    Promise.allSettled([document.fonts.ready, ...images.map((image) => image.decode())]),
     new Promise((resolve) => setTimeout(resolve, 3000)),
   ]);
 }
