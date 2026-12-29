@@ -63,8 +63,13 @@ export const mdxComponents = {
   ol: (props: Props<HTMLOListElement>) => (
     <ol className="list-decimal list-outside pl-5 sm:pl-6 space-y-2 mb-5 text-slate-700 leading-[1.75]" {...props} />
   ),
+  // Un lien vers un autre site s'ouvre à part : l'élève garde sa page.
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a className="font-semibold text-blue-700 dark:text-sky-300 underline underline-offset-2" {...props} />
+    <a
+      className="font-semibold text-blue-700 dark:text-sky-300 underline underline-offset-2"
+      {...(props.href?.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+      {...props}
+    />
   ),
   hr: () => <hr className="my-8 border-slate-200" />,
   blockquote: (props: Props<HTMLQuoteElement>) => (
