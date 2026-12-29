@@ -58,7 +58,7 @@ export default async function MockPaperPage({ params }: PaperPageProps) {
             source={data.content}
             frontmatter={data.frontmatter}
             subjectTitle={paper.title}
-            rulesFor={paper.id}
+            rulesFor={paper.id === "anglais" ? "concours-anglais" : paper.id}
             kind="Concours blanc"
             after={{ href: `/${MOCK_EXAM}`, label: "Voir ta moyenne et tes chapitres à revoir" }}
           />

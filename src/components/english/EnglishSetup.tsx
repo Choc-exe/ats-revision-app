@@ -17,6 +17,7 @@ import {
 import { cardTier, questionTier } from "@/lib/priority";
 import { subjectStyle } from "@/lib/subject-style";
 import Segmented from "@/components/layout/Segmented";
+import OfficialLink from "@/components/official/OfficialLink";
 
 const LENGTHS = [10, 20, 30, 50];
 const CHOICE_KEY = "ats-english-choice-v1";
@@ -282,10 +283,11 @@ export default function EnglishSetup({ data, onStart }: EnglishSetupProps) {
           <span className="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-300">
             Test au format du concours
           </span>
-          <span className="block text-xs text-slate-600 dark:text-slate-400">100 questions en 2 h, en conditions réelles</span>
+          <span className="block text-xs text-slate-600 dark:text-slate-400">140 questions en 2 h, composées comme un vrai sujet</span>
         </span>
         <ChevronRight className="w-4 h-4 shrink-0 text-slate-400" />
       </Link>
+      <OfficialLink />
     </>
   );
 }

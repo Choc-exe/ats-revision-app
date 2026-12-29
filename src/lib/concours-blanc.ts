@@ -26,7 +26,7 @@ export const MOCK_PAPERS: MockPaper[] = [
   { id: "mathematiques", title: "Mathématiques", about: "Quatre exercices et du Python", coefficient: 3, day: 1, start: 8.5, end: 11.5 },
   { id: "francais-philosophie", title: "Français", about: "Résumé en 120 mots, puis dissertation", coefficient: 2, day: 1, start: 13.5, end: 17.5 },
   { id: "physique-chimie", title: "Sciences physiques", about: "Autour du monde à la voile", coefficient: 3, day: 2, start: 8.5, end: 11.5 },
-  { id: "anglais", title: "Anglais", about: "QCM de 100 questions", coefficient: 2, day: 2, start: 13.5, end: 15.5 },
+  { id: "anglais", title: "Anglais", about: "QCM de 140 questions", coefficient: 2, day: 2, start: 13.5, end: 15.5 },
   { id: "sii", title: "Sciences industrielles", about: "Un téléphérique en ville", coefficient: 4, day: 3, start: 8, end: 13 },
 ];
 

@@ -14,7 +14,7 @@ interface DsExamViewerProps {
   source: string;
   frontmatter: Record<string, unknown>;
   subjectTitle: string;
-  /** Matière qui donne les consignes et nom affiché en tête : à préciser pour une épreuve du concours blanc. */
+  /** Consignes à afficher en tête (voir SUBJECT_RULES) : à préciser pour une épreuve du concours blanc. */
   rulesFor?: string;
   kind?: string;
   /** Lien proposé une fois la note enregistrée. */
@@ -50,6 +50,12 @@ const SUBJECT_RULES: Record<string, string[]> = {
     "Aucun document ni dictionnaire, comme au concours.",
     "QCM : une seule bonne réponse par question. Ici, une erreur ne retire pas de point.",
     "Ne reste pas bloqué : passe à la question suivante et reviens à la fin.",
+  ],
+  // Concours blanc d'anglais : le vrai barème.
+  "concours-anglais": [
+    "Aucun document ni dictionnaire, comme au concours.",
+    "QCM : une seule bonne réponse par question. +3 si elle est juste, −1 si elle est fausse, 0 sans réponse.",
+    "Aucune idée : laisse vide. Un choix éliminé : réponds.",
   ],
 };
 

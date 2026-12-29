@@ -2,8 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import { ChevronDown, Languages, Play } from "lucide-react";
+import OfficialLink from "@/components/official/OfficialLink";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
 import { drawForSelection } from "@/lib/dynamic-qcm";
+import { buildEnglishExam } from "@/lib/english";
 import { prepareQuestion } from "@/lib/qcm";
 import { orderBank } from "@/lib/priority";
 import { shuffleArray } from "@/lib/text";
@@ -16,7 +18,6 @@ interface ExamSetupProps {
   onStart: (items: ExamItem[], settings: ExamSettings) => void;
 }
 
-const ENGLISH_COUNT = 100;
 const field =
   "w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-base text-slate-900 dark:text-white";
 
@@ -67,14 +68,11 @@ export default function ExamSetup({ bank, englishBank, onStart }: ExamSetupProps
     );
   };
 
-  /** Format du concours : grammaire et vocabulaire, puis compréhension d'articles, 100 questions en 2 h. */
+  /** Un tiers de point retiré par erreur : c'est le barème du concours, +3 et −1. */
   const startEnglish = () => {
-    const reading = englishBank.filter((item) => item.question.context);
-    const language = englishBank.filter((item) => !item.question.context);
-    const items = [...shuffleArray(orderBank(language).slice(0, ENGLISH_COUNT - reading.length)), ...reading];
     onStart(
-      items.map((item) => ({ ...item, question: prepareQuestion(item.question) })),
-      { minutes: 120, negative: false, immediate: false, label: "Anglais, format concours" }
+      buildEnglishExam(englishBank).map((item) => ({ ...item, question: prepareQuestion(item.question) })),
+      { minutes: 120, negative: true, immediate: false, label: "Anglais, format concours" }
     );
   };
 
@@ -86,8 +84,8 @@ export default function ExamSetup({ bank, englishBank, onStart }: ExamSetupProps
             <Languages className="w-5 h-5 text-blue-600 dark:text-sky-400" /> Anglais, format concours
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            {Math.min(ENGLISH_COUNT, englishBank.length)} questions en 2 h : grammaire, vocabulaire et articles. Au
-            concours, l&apos;écrit d&apos;anglais est le seul QCM.
+            Environ 140 questions en 2 h, comme dans un vrai sujet : cent de grammaire et de vocabulaire, un texte à trous,
+            le sens de mots en contexte et de la compréhension. Barème du concours : +3, −1 par erreur, 0 sans réponse.
           </p>
         </div>
         <button
@@ -98,6 +96,7 @@ export default function ExamSetup({ bank, englishBank, onStart }: ExamSetupProps
           Commencer
         </button>
       </section>
+      <OfficialLink />
 
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-5">
         <h2 className="text-base font-bold text-slate-900 dark:text-white">Test par chapitre</h2>

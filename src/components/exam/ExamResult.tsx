@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { RotateCcw, Settings2 } from "lucide-react";
+import { pointLabel } from "@/lib/english";
 import { correctLetter } from "@/lib/qcm";
 import QuestionCard, { QuestionCorrection } from "@/components/modules/QuestionCard";
 import { formatTime } from "@/components/modules/useCountdown";
@@ -40,11 +41,16 @@ export default function ExamResult({ exam, onRetry, onNew }: ExamResultProps) {
 
   const byChapter = useMemo(() => {
     const groups = new Map<string, { title: string; href: string; right: number; total: number }>();
+    const oneSubject = exam.items.every((item) => item.subjectId === exam.items[0].subjectId);
     for (const item of exam.items) {
-      const key = `${item.subjectId}/${item.chapterId}`;
+      const { point } = item.question;
+      const chapter = `${item.subjectId}/${item.chapterId}`;
+      // En anglais, un point de langue en dit plus que le chapitre, et mène à des QCM sur ce point.
+      const key = point ?? `${chapter}/${item.chapterTitle}`;
+      const name = point ? pointLabel(point) : item.chapterTitle;
       const group = groups.get(key) ?? {
-        title: `${item.subjectTitle}, ${item.chapterTitle}`,
-        href: `/${key}/synthese`,
+        title: oneSubject ? name : `${item.subjectTitle}, ${name}`,
+        href: point ? `/entrainement-anglais?points=${point}` : `/${chapter}/synthese`,
         right: 0,
         total: 0,
       };
@@ -73,6 +79,9 @@ export default function ExamResult({ exam, onRetry, onNew }: ExamResultProps) {
             {right} juste{right > 1 ? "s" : ""}, {wrong} fausse{wrong > 1 ? "s" : ""}, {count("blank")} sans réponse, en{" "}
             {formatTime(seconds)}
           </p>
+          {exam.settings.negative && (
+            <p className="text-sm text-slate-600 dark:text-slate-400">Une erreur retire un tiers de point, comme au concours en anglais.</p>
+          )}
         </div>
         <div className="flex h-3 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700" aria-hidden>
           <span className="bg-emerald-600" style={{ width: `${(100 * right) / total}%` }} />
@@ -98,7 +107,7 @@ export default function ExamResult({ exam, onRetry, onNew }: ExamResultProps) {
 
       {byChapter.length > 1 && (
         <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">Par chapitre, du plus faible au plus fort</h2>
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">Du plus faible au plus fort</h2>
           <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {byChapter.map((group) => (
               <li key={group.title}>
@@ -133,7 +142,7 @@ export default function ExamResult({ exam, onRetry, onNew }: ExamResultProps) {
       {shown.length === 0 && <p className="text-sm text-slate-500 text-center py-6">Aucune question ici.</p>}
       {shown.map((item) => (
         <div key={item.question.id} className="space-y-3">
-          <QuestionCard question={item.question} selected={exam.answers[item.question.id] ?? null} revealed />
+          <QuestionCard question={item.question} selected={exam.answers[item.question.id] ?? null} revealed folded />
           <QuestionCorrection question={item.question} selected={exam.answers[item.question.id] ?? null} />
         </div>
       ))}
