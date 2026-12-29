@@ -1,8 +1,10 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { FlashcardItem, QcmBankItem, QcmSource } from "@/types/pedagogy";
+import type { FlashcardItem, QcmBankItem, QcmSource, ReadingContext } from "@/types/pedagogy";
+import type { OfficialPaper } from "@/lib/annales-anglais";
 import { ATS_CURRICULUM } from "@/lib/curriculum";
+import { isWordPoint } from "@/lib/english";
 import { ORALS, type OralExercise, type OralSummary } from "@/lib/kholles";
 
 /**
@@ -135,31 +137,42 @@ export function getSections(source: string) {
 
 interface EnglishExamFile {
   language: QcmSource[];
-  articles: { title: string; text: string; questions: QcmSource[] }[];
+  articles: { title: string; kind?: ReadingContext["kind"]; text: string; questions: QcmSource[] }[];
 }
 
-/** Banque du test d'anglais : chapitres d'anglais, puis content/anglais/concours.json. */
+const READING_TITLES = { cloze: "Texte à trous", words: "Sens des mots", reading: "Compréhension d'article" };
+
+/** Banque du test d'anglais : chapitre de grammaire, puis content/anglais/concours.json. */
 export function getEnglishExamBank(): QcmBankItem[] {
-  // Le chapitre 02 porte sur la méthode, en français : il n'a pas sa place dans l'épreuve.
-  const chapters = getQcmBank().filter(
-    (item) => item.subjectId === "anglais" && !item.chapterId.startsWith("02")
-  );
+  // Le chapitre 02 porte sur la méthode, le 03 sur le vocabulaire de l'industrie, rare dans l'épreuve.
+  const chapters = getQcmBank().filter((item) => item.subjectId === "anglais" && item.chapterId.startsWith("01"));
   const file = path.join(CONTENT_ROOT, "anglais", "concours.json");
   if (!fs.existsSync(file)) return chapters;
   const exam = JSON.parse(fs.readFileSync(file, "utf-8")) as EnglishExamFile;
-  const grammar = { subjectId: "anglais", subjectTitle: "Anglais", chapterId: "01-grammaire-structures-concours" };
-  const reading = { subjectId: "anglais", subjectTitle: "Anglais", chapterId: "02-methodologie-qcm-oral" };
+  const subject = { subjectId: "anglais", subjectTitle: "Anglais" };
+  const grammar = { ...subject, chapterId: "01-grammaire-structures-concours", chapterTitle: "Grammaire" };
+  const words = { ...subject, chapterId: "03-vocabulaire-industrie-transition", chapterTitle: "Vocabulaire et expressions" };
+  const reading = { ...subject, chapterId: "02-methodologie-qcm-oral" };
   return [
     ...chapters,
-    ...exam.language.map((question) => ({ ...grammar, chapterTitle: "Grammaire et vocabulaire", question })),
-    ...exam.articles.flatMap((article) =>
-      article.questions.map((question) => ({
+    ...exam.language.map((question) => ({ ...(isWordPoint(question.point) ? words : grammar), question })),
+    ...exam.articles.flatMap(({ title, kind = "reading", text, questions }) =>
+      questions.map((question, index) => ({
         ...reading,
-        chapterTitle: "Compréhension d'article",
-        question: { ...question, context: { title: article.title, text: article.text } },
+        chapterTitle: READING_TITLES[kind],
+        question: { ...question, context: { title, text, kind, ...(kind === "cloze" ? { blank: index + 1 } : {}) } },
       }))
     ),
   ];
+}
+
+/** Vrais sujets d'anglais du concours : content/anglais/annales.json, du plus récent au plus ancien. */
+export function getOfficialPapers(): OfficialPaper[] {
+  const file = path.join(CONTENT_ROOT, "anglais", "annales.json");
+  const papers = JSON.parse(fs.readFileSync(file, "utf-8")) as Record<string, Omit<OfficialPaper, "year">>;
+  return Object.entries(papers)
+    .map(([year, paper]) => ({ year: Number(year), ...paper }))
+    .sort((a, b) => b.year - a.year);
 }
 
 /** Exercices de khôlle d'une matière : content/kholles/<matière>.json */

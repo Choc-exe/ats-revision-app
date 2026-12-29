@@ -76,7 +76,7 @@ function useReplay(count: number, onEnd: () => void): number {
   return played;
 }
 
-function tallyUntil(answers: SessionAnswer[], played: number): Tally {
+function tallyUntil(answers: Pick<SessionAnswer, "result">[], played: number): Tally {
   const tally: Tally = { right: 0, wrong: 0, skipped: 0 };
   answers.forEach(({ result }, index) => {
     tally[result] += Math.min(1, Math.max(0, played - index));
@@ -137,14 +137,19 @@ function Arc({ from, to, color }: { from: number; to: number; color: string }) {
   );
 }
 
+const decimal = (value: number) => value.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 /** Score de la séance : l'anneau se remplit de vert et de rouge, la part passée reste vide. */
 export function Scoreboard({
   answers,
   onReplayed,
+  markOf,
   children,
 }: {
-  answers: SessionAnswer[];
+  answers: Pick<SessionAnswer, "result">[];
   onReplayed: () => void;
+  /** Note sur 20 à écrire au centre, à la place du pourcentage. */
+  markOf?: (tally: Tally) => number;
   /** Texte sous les trois nombres. */
   children?: React.ReactNode;
 }) {
@@ -155,7 +160,7 @@ export function Scoreboard({
   return (
     <div className="flex flex-col sm:flex-row items-center gap-x-10 gap-y-6">
       <p className="sr-only">
-        {Math.round((100 * final.right) / total)} % de réussite : {describe(final)}.
+        {markOf ? `Note : ${decimal(markOf(final))} sur 20` : `${Math.round((100 * final.right) / total)} % de réussite`} : {describe(final)}.
       </p>
       <div className="relative w-44 h-44 shrink-0" aria-hidden>
         <svg viewBox="0 0 100 100" className="w-full h-full">
@@ -165,10 +170,10 @@ export function Scoreboard({
         </svg>
         <div className="absolute inset-0 grid place-content-center text-center">
           <span className="text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">
-            {Math.round(100 * right)}
-            <span className="text-xl font-bold text-slate-600 dark:text-slate-400">{"\u00a0%"}</span>
+            {markOf ? decimal(markOf(now)) : Math.round(100 * right)}
+            {!markOf && <span className="text-xl font-bold text-slate-600 dark:text-slate-400">{"\u00a0%"}</span>}
           </span>
-          <span className="mt-1 text-xs font-semibold text-slate-600 dark:text-slate-400">de réussite</span>
+          <span className="mt-1 text-xs font-semibold text-slate-600 dark:text-slate-400">{markOf ? "sur 20" : "de réussite"}</span>
         </div>
       </div>
       <div className="w-full space-y-5">

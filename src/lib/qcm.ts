@@ -16,6 +16,7 @@ export function prepareQuestion(source: QcmSource): QcmQuestion {
   return {
     id: source.id,
     difficulty: source.difficulty,
+    point: source.point,
     question: source.question,
     options: order.map((originalIndex, position) => ({
       letter: LETTERS[position],
@@ -27,6 +28,7 @@ export function prepareQuestion(source: QcmSource): QcmQuestion {
     trap: source.trap ? relabel(source.trap) : undefined,
     image: source.image,
     context: source.context,
+    official: source.official,
     source,
   };
 }

@@ -50,6 +50,7 @@ export async function GET() {
     { title: "Devoirs surveillés", text: "ds devoir sujet corrigé note barème", href: "/devoirs" },
     { title: "Concours blanc", text: "cinq épreuves écrites sujet corrigé barème moyenne coefficients horaires", href: `/${MOCK_EXAM}` },
     { title: "Annales officielles", text: "sujets rapports de jury concours", href: "/annales" },
+    { title: "Vrais sujets d'anglais", text: "annales qcm corrigé officiel 2022 2023 2024 2025 2026 barème points faibles", href: "/annales/anglais" },
     { title: "Formulaires à imprimer", text: "formules pdf a4", href: "/formulaires" },
     { title: "Khôlles", text: "colle oral blanc planche tirage passage au tableau examinateur entretien", href: "/kholle" },
     { title: "Test chronométré", text: "examen qcm anglais", href: "/examen" },

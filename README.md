@@ -22,7 +22,10 @@ npm run build      # vérifie et construit le site
 | Khôlles : la voix devient du texte sur l'appareil | `src/lib/voice-local.ts`, `public/voix-worker.js`, `public/voix-micro.js` |
 | Khôlles : la voix devient du texte par le navigateur | `src/lib/voice-online.ts` |
 | Formulaires A4 | `content/formulaires/<matière>.mdx` |
-| Test d'anglais au format du concours | `content/anglais/concours.json` |
+| Test d'anglais au format du concours : questions et textes (trous `[1]`, mots soulignés `__…__`) | `content/anglais/concours.json` |
+| Test d'anglais : tirage d'un sujet, points de langue et leur part au concours | `src/lib/english.ts` |
+| Vrais sujets d'anglais : bonnes lettres, explications, moyennes (jamais le texte des questions) | `content/anglais/annales.json` |
+| Vrais sujets d'anglais : barème, feuille de réponses, corrigé | `src/lib/annales-anglais.ts`, `src/components/official/` |
 | Concours blanc : les cinq sujets, et le chapitre de chaque question (`revoir`) | `content/concours-blanc/<matière>.mdx` |
 | Concours blanc : horaires, coefficients, moyenne, chapitres à revoir | `src/lib/concours-blanc.ts`, `src/components/exam/MockPlanning.tsx` |
 | Sessions du concours : rentrée, dates, durées, notice | `src/lib/concours.ts` |
@@ -30,7 +33,7 @@ npm run build      # vérifie et construit le site
 | Logo et icônes du site | `src/lib/logo.ts` |
 | Couleur de chaque matière | `src/lib/subject-style.ts` |
 | Couleurs du mode clair et du mode sombre | `src/app/globals.css` (« MODE CLAIR ADOUCI », « THÈME SOMBRE ») |
-| Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.chapter-width`, `html`) |
+| Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.page-full`, `.chapter-width`, `html`) |
 | Boutons de choix avec la pastille qui glisse, fenêtres | `src/components/layout/Segmented.tsx`, `Dialog.tsx` |
 | Flèche des listes déroulantes | `src/app/globals.css` (« Listes déroulantes ») |
 | Coupure des grandes formules sur téléphone | `src/components/mdx/formula-lines.ts` |

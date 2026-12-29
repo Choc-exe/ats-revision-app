@@ -113,6 +113,20 @@ html.dark body {
   }
 }
 
+/* Vrai sujet et feuille de réponses côte à côte : toute la place disponible. */
+.page-full {
+  max-width: 110rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Un texte à lire à côté de sa question : la page s'élargit sur un écran d'ordinateur. */
+@media (min-width: 1280px) {
+  .page-narrow:has([data-reading]) {
+    max-width: 72rem;
+  }
+}
+
 /* Largeur d'un chapitre : le titre, les onglets et le contenu partagent le même bord */
 .chapter-width {
   max-width: var(--reading-width);

@@ -3,15 +3,16 @@
 import React, { useEffect, useState } from "react";
 import type { FlashcardItem, QcmBankItem } from "@/types/pedagogy";
 import type { SessionBlock } from "@/lib/agent";
-import { partLabel, partOfQuestion, type EnglishData } from "@/lib/english";
+import { buildPointSession, LANGUAGE_POINTS, partLabel, partOfQuestion, pointLabel, type EnglishData } from "@/lib/english";
 import EnglishSetup from "@/components/english/EnglishSetup";
 import SessionRun, { type SessionSummary } from "@/components/agent/SessionRun";
 import SessionResult from "@/components/agent/SessionResult";
 
 type Step =
   | { name: "setup" }
-  | { name: "run"; blocks: SessionBlock[] }
-  | { name: "result"; summary: SessionSummary };
+  /** « points » : séance sur quelques points de langue, demandée par l'adresse de la page. */
+  | { name: "run"; blocks: SessionBlock[]; points?: string[] }
+  | { name: "result"; summary: SessionSummary; points?: string[] };
 
 /** Tout l'anglais au même endroit : les trois chapitres, les questions et les articles du format concours. */
 export default function EnglishPage() {
@@ -24,10 +25,11 @@ export default function EnglishPage() {
       .then(([cards, questions, exam]: [FlashcardItem[], QcmBankItem[], QcmBankItem[]]) => {
         // Les deux listes ont des questions en commun : on n'en garde qu'une de chaque.
         const all = [...questions.filter((item) => item.subjectId === "anglais"), ...exam];
-        setData({
-          cards: cards.filter((card) => card.subjectId === "anglais"),
-          bank: [...new Map(all.map((item) => [item.question.id, item])).values()],
-        });
+        const bank = [...new Map(all.map((item) => [item.question.id, item])).values()];
+        setData({ cards: cards.filter((card) => card.subjectId === "anglais"), bank });
+        const wanted = new URLSearchParams(window.location.search).get("points")?.split(",") ?? [];
+        const points = wanted.filter((point) => point in LANGUAGE_POINTS);
+        if (points.length > 0) setStep({ name: "run", blocks: buildPointSession(bank, points), points });
       })
       .catch(() => setFailed(true));
   }, []);
@@ -57,11 +59,11 @@ export default function EnglishPage() {
         <SessionRun
           blocks={step.blocks}
           practice
-          groupOf={(item) => partLabel(partOfQuestion(item))}
-          onEnd={(summary) => go({ name: "result", summary })}
+          groupOf={(item) => (step.points ? pointLabel(item.question.point) : partLabel(partOfQuestion(item)))}
+          onEnd={(summary) => go({ name: "result", summary, points: step.points })}
         />
       ) : (
-        <SessionResult summary={step.summary} onRestart={() => go({ name: "setup" })} groupTitle="Par partie" />
+        <SessionResult summary={step.summary} onRestart={() => go({ name: "setup" })} groupTitle={step.points ? "Par point de langue" : "Par partie"} />
       )}
     </div>
   );

@@ -12,6 +12,9 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
 const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const VOICE_MODELS = "https://huggingface.co/csukuangfj/ https://*.hf.co";
 
+/** Sujets officiels, affichés depuis le site du concours à côté de la feuille de réponses. Rien d'autre de ce site. */
+const OFFICIAL_PAPERS = "https://www.concoursats.fr/pdfs/ats/annales/";
+
 const csp = (rules: Record<string, string>) => ({
   key: "Content-Security-Policy",
   value: Object.entries(rules).map(([name, value]) => `${name} ${value}`).join("; "),
@@ -29,7 +32,7 @@ const PAGE_RULES = csp({
   "style-src": "'self' 'unsafe-inline'",
   "img-src": "'self' data:",
   "connect-src": `'self'${dev ? " ws:" : ""}`,
-  "frame-src": "'none'",
+  "frame-src": OFFICIAL_PAPERS,
   "object-src": "'none'",
   "base-uri": "'none'",
   "form-action": "'self'",

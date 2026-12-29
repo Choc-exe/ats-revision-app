@@ -2,6 +2,7 @@
   {
     "id": "ang-03-qcm-01",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "What does 'baseload power' mean?",
     "options": [
       "The minimum level of power that the grid needs all day long",
@@ -17,6 +18,7 @@
   {
     "id": "qcm-ang-03-02",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*« Renewable energy is often intermittent. »* Que veut dire *intermittent* ici ?",
     "options": [
       "Not available all the time",
@@ -32,6 +34,7 @@
   {
     "id": "qcm-ang-03-03",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "What is a *shortage*?",
     "options": [
       "A situation in which there is not enough of something",
@@ -47,6 +50,7 @@
   {
     "id": "qcm-ang-03-04",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "Sales *plummeted* last year. What happened?",
     "options": [
       "They fell sharply",
@@ -62,6 +66,7 @@
   {
     "id": "qcm-ang-03-05",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "Which word means « rendement » (d'une machine) ?",
     "options": [
       "efficiency",
@@ -77,6 +82,7 @@
   {
     "id": "qcm-ang-03-06",
     "difficulty": "Intermédiaire",
+    "point": "particules",
     "question": "The factory had to …… 200 workers because orders had fallen.",
     "options": [
       "lay off",
@@ -92,6 +98,7 @@
   {
     "id": "qcm-ang-03-07",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "The new law will help to …… carbon emissions.",
     "options": [
       "curb",
@@ -107,6 +114,7 @@
   {
     "id": "qcm-ang-03-08",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "Which phrase means « l'empreinte carbone » ?",
     "options": [
       "the carbon footprint",
@@ -122,6 +130,7 @@
   {
     "id": "qcm-ang-03-09",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "A *supply chain* is:",
     "options": [
       "the steps that bring a product from raw materials to customers",
@@ -137,6 +146,7 @@
   {
     "id": "qcm-ang-03-10",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "*« The company weathered the crisis. »* What does it mean?",
     "options": [
       "It survived the crisis",
@@ -152,6 +162,7 @@
   {
     "id": "qcm-ang-03-11",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "Planned obsolescence means that a product is:",
     "options": [
       "designed to stop working or go out of fashion early",
@@ -167,6 +178,7 @@
   {
     "id": "qcm-ang-03-12",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "*« Critics say the plan is greenwashing. »* What do critics think?",
     "options": [
       "The plan only looks good for the environment",
@@ -182,6 +194,7 @@
   {
     "id": "qcm-ang-03-13",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "What is *a power outage*?",
     "options": [
       "A period without electricity",
@@ -197,6 +210,7 @@
   {
     "id": "qcm-ang-03-16",
     "difficulty": "Application directe",
+    "point": "particules",
     "question": "*“The country will phase out coal.”* What will happen?",
     "options": [
       "Coal will be abandoned step by step",
@@ -212,6 +226,7 @@
   {
     "id": "qcm-ang-03-17",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A drought* is a long period:",
     "options": [
       "without enough rain",
@@ -227,6 +242,7 @@
   {
     "id": "qcm-ang-03-18",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "Comment dit-on « le réchauffement climatique » ?",
     "options": [
       "global warming",
@@ -242,6 +258,7 @@
   {
     "id": "qcm-ang-03-19",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "This old building is badly ……, so a lot of heat is lost.",
     "options": [
       "insulated",
@@ -257,6 +274,7 @@
   {
     "id": "qcm-ang-03-20",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A dam* is:",
     "options": [
       "a wall built across a river",
@@ -272,6 +290,7 @@
   {
     "id": "qcm-ang-03-21",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "Engineers want to *harness* the power of the waves. They want to:",
     "options": [
       "use it",
@@ -287,6 +306,7 @@
   {
     "id": "qcm-ang-03-22",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "Burning coal …… CO₂ into the atmosphere.",
     "options": [
       "releases",
@@ -302,6 +322,7 @@
   {
     "id": "qcm-ang-03-23",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A landfill* is a place where:",
     "options": [
       "waste is buried",
@@ -317,6 +338,7 @@
   {
     "id": "qcm-ang-03-24",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*A by-product* is something that is:",
     "options": [
       "produced in addition to the main product",
@@ -332,6 +354,7 @@
   {
     "id": "qcm-ang-03-25",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "Solar farms produce too much at noon and nothing at night, so …… is essential.",
     "options": [
       "storage",
@@ -347,6 +370,7 @@
   {
     "id": "qcm-ang-03-26",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*A sustainable solution* is one that:",
     "options": [
       "can last without harming future generations",
@@ -362,6 +386,7 @@
   {
     "id": "qcm-ang-03-27",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "Comment dit-on « une chaîne de montage » ?",
     "options": [
       "an assembly line",
@@ -377,6 +402,7 @@
   {
     "id": "qcm-ang-03-28",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*Raw materials* are materials that:",
     "options": [
       "have not been processed yet",
@@ -392,6 +418,7 @@
   {
     "id": "qcm-ang-03-29",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "The parts were ……, so they were sent back.",
     "options": [
       "faulty",
@@ -407,6 +434,7 @@
   {
     "id": "qcm-ang-03-30",
     "difficulty": "Application directe",
+    "point": "particules",
     "question": "*“The pump has broken down.”* What happened?",
     "options": [
       "It has stopped working",
@@ -422,6 +450,7 @@
   {
     "id": "qcm-ang-03-31",
     "difficulty": "Application directe",
+    "point": "particules",
     "question": "*“They carried out tests.”* They:",
     "options": [
       "performed them",
@@ -437,6 +466,7 @@
   {
     "id": "qcm-ang-03-32",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*Reshoring* means:",
     "options": [
       "bringing production back to the home country",
@@ -452,6 +482,7 @@
   {
     "id": "qcm-ang-03-33",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "Which tool do you use to tighten a nut?",
     "options": [
       "a wrench",
@@ -467,6 +498,7 @@
   {
     "id": "qcm-ang-03-34",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "*Wear and tear* is:",
     "options": [
       "damage caused by normal use",
@@ -482,6 +514,7 @@
   {
     "id": "qcm-ang-03-35",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "The two metal sheets are …… together with intense heat.",
     "options": [
       "welded",
@@ -497,6 +530,7 @@
   {
     "id": "qcm-ang-03-36",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "All products must *comply with* safety standards. They must:",
     "options": [
       "respect them",
@@ -512,6 +546,7 @@
   {
     "id": "qcm-ang-03-37",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A deadline* is:",
     "options": [
       "the date by which work must be finished",
@@ -527,6 +562,7 @@
   {
     "id": "qcm-ang-03-38",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*“The project is behind schedule.”* The project is:",
     "options": [
       "late",
@@ -542,6 +578,7 @@
   {
     "id": "qcm-ang-03-39",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "When a firm *outsources* its IT support, it:",
     "options": [
       "pays another company to do it",
@@ -557,6 +594,7 @@
   {
     "id": "qcm-ang-03-40",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*A patent* gives an inventor:",
     "options": [
       "the exclusive right to use an invention for some years",
@@ -572,6 +610,7 @@
   {
     "id": "qcm-ang-03-41",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "Comment dit-on « un entrepôt » ?",
     "options": [
       "a warehouse",
@@ -587,6 +626,7 @@
   {
     "id": "qcm-ang-03-42",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "This steel beam can …… very heavy loads.",
     "options": [
       "withstand",
@@ -602,6 +642,7 @@
   {
     "id": "qcm-ang-03-43",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A data breach* happens when:",
     "options": [
       "private data are accessed or stolen",
@@ -617,6 +658,7 @@
   {
     "id": "qcm-ang-03-44",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A skilled worker* is someone who:",
     "options": [
       "has the training needed for the job",
@@ -632,6 +674,7 @@
   {
     "id": "qcm-ang-03-45",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "Which verb is the opposite of *to hire*?",
     "options": [
       "to dismiss",
@@ -647,6 +690,7 @@
   {
     "id": "qcm-ang-03-46",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "The workers went on …… to demand better pay.",
     "options": [
       "strike",
@@ -662,6 +706,7 @@
   {
     "id": "qcm-ang-03-47",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "The campaign aims to *raise awareness* of water waste. It aims to:",
     "options": [
       "make people conscious of the problem",
@@ -677,6 +722,7 @@
   {
     "id": "qcm-ang-03-48",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "She applied for a job in a robotics firm. She:",
     "options": [
       "asked to be given the job",
@@ -692,6 +738,7 @@
   {
     "id": "qcm-ang-03-49",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "*“The gap between rich and poor is widening.”* This means that:",
     "options": [
       "inequality is growing",
@@ -707,6 +754,7 @@
   {
     "id": "qcm-ang-03-50",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "The factory cannot *meet the demand*. It:",
     "options": [
       "does not produce enough",
@@ -722,6 +770,7 @@
   {
     "id": "qcm-ang-03-51",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*A user-friendly app* is:",
     "options": [
       "easy to use",
@@ -737,6 +786,7 @@
   {
     "id": "qcm-ang-03-52",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "Red tape *hampers* innovation. It:",
     "options": [
       "makes it more difficult",
@@ -752,6 +802,7 @@
   {
     "id": "qcm-ang-03-53",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "Tax cuts are supposed to *foster* innovation. They should:",
     "options": [
       "encourage it",
@@ -767,6 +818,7 @@
   {
     "id": "qcm-ang-03-54",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "Some firms use *a loophole* to pay less tax. *A loophole* is:",
     "options": [
       "a gap in the law",
@@ -782,6 +834,7 @@
   {
     "id": "qcm-ang-03-55",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*“Prices rose slightly.”* They rose:",
     "options": [
       "a little",
@@ -797,6 +850,7 @@
   {
     "id": "qcm-ang-03-56",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*“After a sharp rise, output levelled off.”* What did output do in the end?",
     "options": [
       "It became stable",
@@ -812,6 +866,7 @@
   {
     "id": "qcm-ang-03-57",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "Unemployment went from 10% to 8%. It fell:",
     "options": [
       "by two percentage points",
@@ -827,6 +882,7 @@
   {
     "id": "qcm-ang-03-59",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*A tenfold increase* means that the figure was:",
     "options": [
       "multiplied by ten",
@@ -842,6 +898,7 @@
   {
     "id": "qcm-ang-03-60",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "Comment écrit-on « 1,5 million » en anglais ?",
     "options": [
       "1.5 million",
@@ -857,6 +914,7 @@
   {
     "id": "qcm-ang-03-61",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*Roughly* 300 people came. That means:",
     "options": [
       "about 300",
@@ -872,6 +930,7 @@
   {
     "id": "qcm-ang-03-62",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "*The bulk of* the energy comes from gas. That means:",
     "options": [
       "most of it",
@@ -887,6 +946,7 @@
   {
     "id": "qcm-ang-03-63",
     "difficulty": "Application directe",
+    "point": "particules",
     "question": "*“They set up a company.”* They:",
     "options": [
       "created it",
@@ -902,6 +962,7 @@
   {
     "id": "qcm-ang-03-64",
     "difficulty": "Application directe",
+    "point": "particules",
     "question": "We must *cut down on* waste. We must:",
     "options": [
       "reduce it",
@@ -917,6 +978,7 @@
   {
     "id": "qcm-ang-03-65",
     "difficulty": "Intermédiaire",
+    "point": "particules",
     "question": "She finally *figured out* the problem. She:",
     "options": [
       "understood it",
@@ -932,6 +994,7 @@
   {
     "id": "qcm-ang-03-66",
     "difficulty": "Application directe",
+    "point": "particules",
     "question": "They *gave up* the project. They:",
     "options": [
       "abandoned it",
@@ -947,6 +1010,7 @@
   {
     "id": "qcm-ang-03-67",
     "difficulty": "Intermédiaire",
+    "point": "particules",
     "question": "Cities must *cope with* more heatwaves. They must:",
     "options": [
       "deal with them",
@@ -962,6 +1026,7 @@
   {
     "id": "qcm-ang-03-68",
     "difficulty": "Application directe",
+    "point": "prepositions",
     "question": "The plant relies …… imported gas.",
     "options": [
       "on",
@@ -977,6 +1042,7 @@
   {
     "id": "qcm-ang-03-69",
     "difficulty": "Type Concours",
+    "point": "particules",
     "question": "The new law *brought about* major changes. It:",
     "options": [
       "caused them",
@@ -992,6 +1058,7 @@
   {
     "id": "qcm-ang-03-70",
     "difficulty": "Intermédiaire",
+    "point": "particules",
     "question": "The agency will *look into* the accident. It will:",
     "options": [
       "investigate it",
@@ -1007,6 +1074,7 @@
   {
     "id": "qcm-ang-03-71",
     "difficulty": "Type Concours",
+    "point": "vocabulaire",
     "question": "The country *fell short of* its target. It:",
     "options": [
       "did not reach it",
@@ -1022,6 +1090,7 @@
   {
     "id": "qcm-ang-03-72",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*To upgrade* a machine means to:",
     "options": [
       "improve it with newer parts or software",

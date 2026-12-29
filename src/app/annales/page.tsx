@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
 import MockExamLink from "@/components/exam/MockExamLink";
+import OfficialLink from "@/components/official/OfficialLink";
 import { NOTICE, SESSIONS, toConfirm } from "@/lib/concours";
 
 export const metadata: Metadata = { title: "Annales" };
@@ -13,7 +14,7 @@ const EXAMS = [
   ["Sciences physiques", "3 h", "3", "Problèmes, sans calculatrice"],
   ["Sciences industrielles", "5 h", "4", "Étude d'un système réel, sans calculatrice"],
   ["Français", "4 h", "2", "Résumé en 120 mots (± 10 %), puis dissertation sur une citation du texte avec les deux œuvres"],
-  ["Anglais", "2 h", "2", "QCM : grammaire, vocabulaire et compréhension d'articles"],
+  ["Anglais", "2 h", "2", "QCM : cent questions de grammaire et de vocabulaire, puis 3 ou 4 articles. +3, −1 par erreur, 0 sans réponse"],
 ];
 
 export default function AnnalesPage() {
@@ -43,6 +44,7 @@ export default function AnnalesPage() {
         ))}
       </section>
 
+      <OfficialLink />
       <MockExamLink />
 
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6">

@@ -2,6 +2,7 @@
   {
     "id": "ang-01-qcm-01",
     "difficulty": "Application directe",
+    "point": "quantite",
     "question": "Choose the correct sentence.",
     "options": [
       "The latest equipment installed in the plant has provided reliable evidence of efficiency.",
@@ -17,6 +18,7 @@
   {
     "id": "ang-01-qcm-02",
     "difficulty": "Application directe",
+    "point": "adjectifs",
     "question": "Traduire : « Plus les batteries sont légères, plus l'autonomie du véhicule est grande. »",
     "options": [
       "The lighter the batteries are, the greater the vehicle's range is.",
@@ -33,6 +35,7 @@
   {
     "id": "qcm-ang-01-03",
     "difficulty": "Application directe",
+    "point": "temps",
     "question": "The engineers …… on this project since 2023.",
     "options": [
       "have been working",
@@ -49,6 +52,7 @@
   {
     "id": "qcm-ang-01-04",
     "difficulty": "Application directe",
+    "point": "passif",
     "question": "The bridge …… in 1932.",
     "options": [
       "was built",
@@ -64,6 +68,7 @@
   {
     "id": "qcm-ang-01-05",
     "difficulty": "Application directe",
+    "point": "condition",
     "question": "If the sensor failed, the machine …… immediately.",
     "options": [
       "would stop",
@@ -79,6 +84,7 @@
   {
     "id": "qcm-ang-01-06",
     "difficulty": "Intermédiaire",
+    "point": "condition",
     "question": "If they had tested the valve, the accident …… .",
     "options": [
       "would not have happened",
@@ -94,6 +100,7 @@
   {
     "id": "qcm-ang-01-07",
     "difficulty": "Application directe",
+    "point": "liaison",
     "question": "This is the technician …… repaired the pump.",
     "options": [
       "who",
@@ -109,6 +116,7 @@
   {
     "id": "qcm-ang-01-08",
     "difficulty": "Intermédiaire",
+    "point": "liaison",
     "question": "The company …… factory burned down has reopened.",
     "options": [
       "whose",
@@ -124,6 +132,7 @@
   {
     "id": "qcm-ang-01-09",
     "difficulty": "Intermédiaire",
+    "point": "infinitif-ing",
     "question": "They look forward to …… the prototype.",
     "options": [
       "seeing",
@@ -139,6 +148,7 @@
   {
     "id": "qcm-ang-01-10",
     "difficulty": "Intermédiaire",
+    "point": "quantite",
     "question": "There were …… accidents this year than last year.",
     "options": [
       "fewer",
@@ -154,6 +164,7 @@
   {
     "id": "qcm-ang-01-11",
     "difficulty": "Type Concours",
+    "point": "condition",
     "question": "The report recommends that the plant …… closed.",
     "options": [
       "be",
@@ -169,6 +180,7 @@
   {
     "id": "qcm-ang-01-12",
     "difficulty": "Type Concours",
+    "point": "questions",
     "question": "Hardly …… the motor started when the fuse blew.",
     "options": [
       "had",
@@ -184,6 +196,7 @@
   {
     "id": "qcm-ang-01-13",
     "difficulty": "Application directe",
+    "point": "temps",
     "question": "Water …… at 100 °C at sea level.",
     "options": [
       "boils",
@@ -199,6 +212,7 @@
   {
     "id": "qcm-ang-01-14",
     "difficulty": "Application directe",
+    "point": "temps",
     "question": "Be quiet: they …… a test right now.",
     "options": [
       "are running",
@@ -214,6 +228,7 @@
   {
     "id": "qcm-ang-01-15",
     "difficulty": "Application directe",
+    "point": "temps",
     "question": "The pump …… down three days ago.",
     "options": [
       "broke",
@@ -229,6 +244,7 @@
   {
     "id": "qcm-ang-01-16",
     "difficulty": "Intermédiaire",
+    "point": "temps",
     "question": "When we arrived, the meeting …… , so we missed everything.",
     "options": [
       "had already finished",
@@ -244,6 +260,7 @@
   {
     "id": "qcm-ang-01-17",
     "difficulty": "Application directe",
+    "point": "temps",
     "question": "I will call you as soon as the results …… ready.",
     "options": [
       "are",
@@ -259,6 +276,7 @@
   {
     "id": "qcm-ang-01-18",
     "difficulty": "Intermédiaire",
+    "point": "temps",
     "question": "We …… the results yet.",
     "options": [
       "haven't received",
@@ -274,6 +292,7 @@
   {
     "id": "qcm-ang-01-19",
     "difficulty": "Intermédiaire",
+    "point": "temps",
     "question": "This is the first time I …… a wind turbine up close.",
     "options": [
       "have seen",
@@ -289,6 +308,7 @@
   {
     "id": "qcm-ang-01-20",
     "difficulty": "Intermédiaire",
+    "point": "temps",
     "question": "“How long …… for this company?” “Since 2019.”",
     "options": [
       "have you been working",
@@ -304,6 +324,7 @@
   {
     "id": "qcm-ang-01-21",
     "difficulty": "Type Concours",
+    "point": "temps",
     "question": "By 2035, the country …… its last coal plant.",
     "options": [
       "will have closed",
@@ -319,6 +340,7 @@
   {
     "id": "qcm-ang-01-22",
     "difficulty": "Type Concours",
+    "point": "temps",
     "question": "While the technician …… the valve, the pressure suddenly dropped.",
     "options": [
       "was checking",
@@ -334,6 +356,7 @@
   {
     "id": "qcm-ang-01-23",
     "difficulty": "Application directe",
+    "point": "condition",
     "question": "If you …… this button, the machine stops.",
     "options": [
       "press",
@@ -349,6 +372,7 @@
   {
     "id": "qcm-ang-01-24",
     "difficulty": "Intermédiaire",
+    "point": "condition",
     "question": "What would you do if you …… your job?",
     "options": [
       "lost",
@@ -364,6 +388,7 @@
   {
     "id": "qcm-ang-01-25",
     "difficulty": "Intermédiaire",
+    "point": "liaison",
     "question": "…… we act now, the shortage will get worse.",
     "options": [
       "Unless",
@@ -379,6 +404,7 @@
   {
     "id": "qcm-ang-01-26",
     "difficulty": "Type Concours",
+    "point": "condition",
     "question": "If they …… the warning, nobody would have been hurt.",
     "options": [
       "had heeded",
@@ -394,6 +420,7 @@
   {
     "id": "qcm-ang-01-27",
     "difficulty": "Type Concours",
+    "point": "condition",
     "question": "If she had studied physics, she …… an engineer now.",
     "options": [
       "would be",
@@ -409,6 +436,7 @@
   {
     "id": "qcm-ang-01-28",
     "difficulty": "Intermédiaire",
+    "point": "condition",
     "question": "You can borrow the device provided that you …… it back on Monday.",
     "options": [
       "bring",
@@ -424,6 +452,7 @@
   {
     "id": "qcm-ang-01-29",
     "difficulty": "Application directe",
+    "point": "modaux",
     "question": "You …… smoke near the gas tank: it is forbidden.",
     "options": [
       "mustn't",
@@ -439,6 +468,7 @@
   {
     "id": "qcm-ang-01-30",
     "difficulty": "Application directe",
+    "point": "modaux",
     "question": "It's a day off: you …… come to work, but you can if you want.",
     "options": [
       "don't have to",
@@ -454,6 +484,7 @@
   {
     "id": "qcm-ang-01-31",
     "difficulty": "Intermédiaire",
+    "point": "modaux",
     "question": "He isn't answering. He …… be in a meeting, but I'm not sure.",
     "options": [
       "may",
@@ -469,6 +500,7 @@
   {
     "id": "qcm-ang-01-32",
     "difficulty": "Type Concours",
+    "point": "modaux",
     "question": "The lights were on all night: someone …… to turn them off.",
     "options": [
       "must have forgotten",
@@ -484,6 +516,7 @@
   {
     "id": "qcm-ang-01-33",
     "difficulty": "Intermédiaire",
+    "point": "modaux",
     "question": "You …… have told me earlier: now it's too late.",
     "options": [
       "should",
@@ -499,6 +532,7 @@
   {
     "id": "qcm-ang-01-34",
     "difficulty": "Intermédiaire",
+    "point": "modaux",
     "question": "After three attempts, they …… to start the engine.",
     "options": [
       "were able",
@@ -514,6 +548,7 @@
   {
     "id": "qcm-ang-01-35",
     "difficulty": "Application directe",
+    "point": "passif",
     "question": "The results …… next week.",
     "options": [
       "will be published",
@@ -529,6 +564,7 @@
   {
     "id": "qcm-ang-01-36",
     "difficulty": "Intermédiaire",
+    "point": "passif",
     "question": "Two workers …… in the accident yesterday.",
     "options": [
       "were injured",
@@ -544,6 +580,7 @@
   {
     "id": "qcm-ang-01-37",
     "difficulty": "Intermédiaire",
+    "point": "passif",
     "question": "Nuclear power …… to produce little CO₂.",
     "options": [
       "is said",
@@ -559,6 +596,7 @@
   {
     "id": "qcm-ang-01-38",
     "difficulty": "Type Concours",
+    "point": "infinitif-ing",
     "question": "The old bridge needs …….",
     "options": [
       "repairing",
@@ -574,6 +612,7 @@
   {
     "id": "qcm-ang-01-39",
     "difficulty": "Intermédiaire",
+    "point": "passif",
     "question": "All visitors …… to wear a badge.",
     "options": [
       "are required",
@@ -589,6 +628,7 @@
   {
     "id": "qcm-ang-01-40",
     "difficulty": "Application directe",
+    "point": "infinitif-ing",
     "question": "They avoided …… the question.",
     "options": [
       "answering",
@@ -604,6 +644,7 @@
   {
     "id": "qcm-ang-01-41",
     "difficulty": "Application directe",
+    "point": "infinitif-ing",
     "question": "The firm can't afford …… new machines.",
     "options": [
       "to buy",
@@ -619,6 +660,7 @@
   {
     "id": "qcm-ang-01-42",
     "difficulty": "Application directe",
+    "point": "infinitif-ing",
     "question": "Would you mind …… the window?",
     "options": [
       "opening",
@@ -634,6 +676,7 @@
   {
     "id": "qcm-ang-01-43",
     "difficulty": "Intermédiaire",
+    "point": "infinitif-ing",
     "question": "They succeeded …… the leak.",
     "options": [
       "in fixing",
@@ -649,6 +692,7 @@
   {
     "id": "qcm-ang-01-44",
     "difficulty": "Intermédiaire",
+    "point": "infinitif-ing",
     "question": "The rain prevented the team …… the work.",
     "options": [
       "from finishing",
@@ -664,6 +708,7 @@
   {
     "id": "qcm-ang-01-45",
     "difficulty": "Type Concours",
+    "point": "infinitif-ing",
     "question": "Remember …… the power off before you open the panel.",
     "options": [
       "to turn",
@@ -679,6 +724,7 @@
   {
     "id": "qcm-ang-01-46",
     "difficulty": "Application directe",
+    "point": "infinitif-ing",
     "question": "The manager wants us …… the report today.",
     "options": [
       "to finish",
@@ -694,6 +740,7 @@
   {
     "id": "qcm-ang-01-47",
     "difficulty": "Application directe",
+    "point": "quantite",
     "question": "We need …… about the new rules.",
     "options": [
       "some information",
@@ -709,6 +756,7 @@
   {
     "id": "qcm-ang-01-48",
     "difficulty": "Application directe",
+    "point": "quantite",
     "question": "She gave me …… advice.",
     "options": [
       "a piece of",
@@ -724,6 +772,7 @@
   {
     "id": "qcm-ang-01-49",
     "difficulty": "Intermédiaire",
+    "point": "quantite",
     "question": "Every worker …… trained last month.",
     "options": [
       "was",
@@ -739,6 +788,7 @@
   {
     "id": "qcm-ang-01-50",
     "difficulty": "Intermédiaire",
+    "point": "quantite",
     "question": "…… the parts were delivered late, but a few arrived on time.",
     "options": [
       "Most of",
@@ -754,6 +804,7 @@
   {
     "id": "qcm-ang-01-51",
     "difficulty": "Type Concours",
+    "point": "quantite",
     "question": "The number of accidents …… fallen since 2020.",
     "options": [
       "has",
@@ -769,6 +820,7 @@
   {
     "id": "qcm-ang-01-52",
     "difficulty": "Application directe",
+    "point": "quantite",
     "question": "There isn't …… oil left in the tank.",
     "options": [
       "any",
@@ -784,6 +836,7 @@
   {
     "id": "qcm-ang-01-53",
     "difficulty": "Intermédiaire",
+    "point": "quantite",
     "question": "Only …… engineers have the skills we need.",
     "options": [
       "a few",
@@ -799,6 +852,7 @@
   {
     "id": "qcm-ang-01-54",
     "difficulty": "Application directe",
+    "point": "adjectifs",
     "question": "This material is …… than steel.",
     "options": [
       "lighter",
@@ -814,6 +868,7 @@
   {
     "id": "qcm-ang-01-55",
     "difficulty": "Application directe",
+    "point": "quantite",
     "question": "The new process uses …… energy than the old one.",
     "options": [
       "less",
@@ -829,6 +884,7 @@
   {
     "id": "qcm-ang-01-56",
     "difficulty": "Intermédiaire",
+    "point": "adjectifs",
     "question": "Their results are far …… than ours.",
     "options": [
       "better",
@@ -844,6 +900,7 @@
   {
     "id": "qcm-ang-01-57",
     "difficulty": "Intermédiaire",
+    "point": "adjectifs",
     "question": "It is one of …… machines in the world.",
     "options": [
       "the most accurate",
@@ -859,6 +916,7 @@
   {
     "id": "qcm-ang-01-58",
     "difficulty": "Intermédiaire",
+    "point": "liaison",
     "question": "…… the high cost, the project was approved.",
     "options": [
       "Despite",
@@ -874,6 +932,7 @@
   {
     "id": "qcm-ang-01-59",
     "difficulty": "Intermédiaire",
+    "point": "liaison",
     "question": "The town …… I grew up has changed a lot.",
     "options": [
       "where",
@@ -889,6 +948,7 @@
   {
     "id": "qcm-ang-01-60",
     "difficulty": "Type Concours",
+    "point": "questions",
     "question": "Not only …… cheaper, but it is also safer.",
     "options": [
       "is it",
@@ -904,6 +964,7 @@
   {
     "id": "qcm-ang-01-61",
     "difficulty": "Type Concours",
+    "point": "adjectifs",
     "question": "The harder they worked, …… .",
     "options": [
       "the better their results were",
@@ -919,6 +980,7 @@
   {
     "id": "qcm-ang-01-62",
     "difficulty": "Intermédiaire",
+    "point": "adjectifs",
     "question": "The new software works …….",
     "options": [
       "very well",
@@ -934,6 +996,7 @@
   {
     "id": "qcm-ang-01-63",
     "difficulty": "Application directe",
+    "point": "temps",
     "question": "I haven't seen him …… Monday.",
     "options": [
       "since",
@@ -949,6 +1012,7 @@
   {
     "id": "qcm-ang-01-64",
     "difficulty": "Application directe",
+    "point": "questions",
     "question": "The test was successful, ……?",
     "options": [
       "wasn't it",
@@ -964,6 +1028,7 @@
   {
     "id": "qcm-ang-01-65",
     "difficulty": "Type Concours",
+    "point": "temps",
     "question": "He asked me whether I …… the report.",
     "options": [
       "had read",
@@ -979,6 +1044,7 @@
   {
     "id": "qcm-ang-01-66",
     "difficulty": "Application directe",
+    "point": "prepositions",
     "question": "The meeting is …… Monday …… 9 a.m.",
     "options": [
       "on … at",
@@ -994,6 +1060,7 @@
   {
     "id": "qcm-ang-01-67",
     "difficulty": "Application directe",
+    "point": "prepositions",
     "question": "The company is famous …… its batteries.",
     "options": [
       "for",
@@ -1009,6 +1076,7 @@
   {
     "id": "qcm-ang-01-68",
     "difficulty": "Intermédiaire",
+    "point": "prepositions",
     "question": "The system consists …… three modules.",
     "options": [
       "of",
@@ -1024,6 +1092,7 @@
   {
     "id": "qcm-ang-01-69",
     "difficulty": "Intermédiaire",
+    "point": "prepositions",
     "question": "Many residents object …… the new road.",
     "options": [
       "to",
@@ -1039,6 +1108,7 @@
   {
     "id": "qcm-ang-01-70",
     "difficulty": "Application directe",
+    "point": "vocabulaire",
     "question": "*“He is actually an engineer.”* Que veut dire *actually* ?",
     "options": [
       "En réalité",
@@ -1054,6 +1124,7 @@
   {
     "id": "qcm-ang-01-71",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*“The company eventually accepted.”* Que comprend-on ?",
     "options": [
       "Elle a fini par accepter",
@@ -1069,6 +1140,7 @@
   {
     "id": "qcm-ang-01-72",
     "difficulty": "Intermédiaire",
+    "point": "vocabulaire",
     "question": "*“It was a sensible decision.”* La décision était :",
     "options": [
       "raisonnable",

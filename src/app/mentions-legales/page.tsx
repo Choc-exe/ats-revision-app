@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Mentions légales et confidentialité" };
 
-const UPDATED = "28 décembre 2026";
+const UPDATED = "29 décembre 2026";
 
 function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
@@ -186,7 +186,10 @@ export default function LegalPage() {
               "ChatGPT, Claude, Gemini et Mistral",
               "le site prépare un message avec ta question, ton niveau et tes erreurs du chapitre. Rien ne part tant que tu ne l'as pas collé et envoyé toi-même. N'y ajoute pas d'information personnelle.",
             ],
-            ["Annales et notice", "ce sont des liens vers le site officiel du concours. Elles ne sont pas copiées ici."],
+            [
+              "Annales et notice",
+              "ce sont des liens vers le site officiel du concours. Elles ne sont pas copiées ici. Sur un ordinateur, un vrai sujet d'anglais s'affiche à côté de ta feuille de réponses : ton navigateur le charge depuis www.concoursats.fr, qui reçoit ton adresse IP, mais pas tes réponses.",
+            ],
           ]}
         />
       </Section>
