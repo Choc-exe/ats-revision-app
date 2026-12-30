@@ -6,7 +6,8 @@ import { RotateCcw } from "lucide-react";
 import { formatDuration } from "@/lib/ds";
 import { sessionPrompt } from "@/lib/tutor";
 import AiLinks from "@/components/pedagogy/AiLinks";
-import { AnswerStrip, GroupBars, Scoreboard, totalOf, type Group } from "./ResultCharts";
+import { titleFont } from "@/app/title-font";
+import { AnswerStairs, GroupBars, totalOf, type Group } from "./ResultCharts";
 import type { SessionAnswer, SessionSummary } from "./SessionRun";
 
 const LEVELS = ["Application directe", "Calculatoire", "Intermédiaire", "Type Concours"];
@@ -75,18 +76,15 @@ export default function SessionResult({
 
   return (
     <>
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-6">
+      <section className={`${titleFont.variable} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-6`}>
         <header>
-          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">Bilan de la séance</h1>
+          <h1 className="font-title text-2xl font-extrabold text-slate-900 dark:text-white">Bilan de la séance</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">{describeSession(summary)}</p>
         </header>
         {answers.length > 0 && (
-          <>
-            <Scoreboard answers={answers} onReplayed={() => setReplayed(true)}>
-              <Advice groups={groups} />
-            </Scoreboard>
-            <AnswerStrip answers={answers} />
-          </>
+          <AnswerStairs answers={answers} onReplayed={() => setReplayed(true)}>
+            <Advice groups={groups} />
+          </AnswerStairs>
         )}
         <button
           type="button"

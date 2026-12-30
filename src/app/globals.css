@@ -6,7 +6,7 @@
 /* Police du site (chargée dans src/app/font.ts) */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Titre et grands nombres de l'accueil (chargée dans src/app/title-font.ts) */
+  /* Titre et grands nombres de la séance du jour et de son bilan (chargée dans src/app/title-font.ts) */
   --font-title: var(--font-national-park), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Réponses fausses dans les graphiques : un rouge moins vif que celui des boutons, car il couvre plus de surface */
   --color-missed: #e04545;
@@ -343,19 +343,10 @@ html.dark .schema-canvas {
 /* =========================================================
    BILAN DE SÉANCE : les questions se rejouent dans l'ordre, puis les barres du détail se remplissent
    ========================================================= */
-@keyframes answer-rise {
-  from {
-    transform: scaleY(0);
-  }
-}
 @keyframes bar-fill {
   from {
     clip-path: inset(0 100% 0 0);
   }
-}
-.answer-bar {
-  transform-origin: bottom;
-  animation: answer-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 .result-bar {
   animation: bar-fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards paused;
@@ -364,7 +355,6 @@ html.dark .schema-canvas {
   animation-play-state: running;
 }
 @media print, (prefers-reduced-motion: reduce) {
-  .answer-bar,
   .result-bar {
     animation: none;
   }

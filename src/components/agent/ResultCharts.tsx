@@ -1,7 +1,8 @@
 "use client";
 
-import React, { memo, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Minus, X } from "lucide-react";
+import { GOAL_LEVEL } from "@/lib/srs-storage";
 import type { SessionAnswer } from "./SessionRun";
 
 type Result = SessionAnswer["result"];
@@ -9,14 +10,13 @@ export type Tally = Record<Result, number>;
 
 export const totalOf = (tally: Tally) => tally.right + tally.wrong + tally.skipped;
 
-/** La couleur ne suffit jamais à elle seule : chaque résultat a aussi une icône, un mot et une hauteur de barre. */
-const RESULTS: { id: Result; words: [string, string]; fill: string; badge: string; height: string; Icon: typeof Check }[] = [
+/** La couleur ne suffit jamais à elle seule : chaque résultat a aussi une icône et un mot. */
+const RESULTS: { id: Result; words: [string, string]; fill: string; badge: string; Icon: typeof Check }[] = [
   {
     id: "right",
     words: ["juste", "justes"],
     fill: "bg-emerald-600",
     badge: "bg-emerald-600 text-white",
-    height: "100%",
     Icon: Check,
   },
   {
@@ -24,7 +24,6 @@ const RESULTS: { id: Result; words: [string, string]; fill: string; badge: strin
     words: ["fausse", "fausses"],
     fill: "bg-missed",
     badge: "bg-missed text-white",
-    height: "55%",
     Icon: X,
   },
   {
@@ -32,7 +31,6 @@ const RESULTS: { id: Result; words: [string, string]; fill: string; badge: strin
     words: ["passée", "passées"],
     fill: "bg-slate-400 dark:bg-slate-500",
     badge: "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200",
-    height: "20%",
     Icon: Minus,
   },
 ];
@@ -50,9 +48,8 @@ const describe = (tally: Tally, ids: Result[] = ["right", "wrong", "skipped"]) =
 
 const REPLAY_START = 250;
 const REPLAY_TIME = 1300;
-/** Avance vite au début, ralentit à la fin. L'inverse donne le moment où une question est atteinte. */
+/** Avance vite au début, ralentit à la fin. */
 const ease = (time: number) => 1 - (1 - time) ** 2;
-const timeOf = (share: number) => 1 - Math.sqrt(1 - share);
 
 /** Nombre de questions déjà rejouées, de 0 à « count ». Va tout de suite à la fin si l'élève refuse les animations. */
 function useReplay(count: number, onEnd: () => void): number {
@@ -198,77 +195,140 @@ export function Scoreboard({
   );
 }
 
-/* ---- Questions dans l'ordre ---- */
+/* ---- Escalier : la séance dessinée comme une réponse qui monte vers la consigne ---- */
 
-/** Au-delà, les barres passent sur une deuxième ligne : elles restent visibles sur un téléphone. */
-const PER_LINE = 50;
-/** Part de la largeur laissée au vide entre deux barres. */
-const SPACING = 42;
+const STAIRS: { id: Result; stroke: string }[] = [
+  { id: "skipped", stroke: "stroke-slate-400 dark:stroke-slate-500" },
+  { id: "wrong", stroke: "stroke-missed" },
+  { id: "right", stroke: "stroke-emerald-600" },
+];
 
-function bestStreak(answers: SessionAnswer[]): number {
-  let best = 0;
-  let current = 0;
-  for (const { result } of answers) {
-    current = result === "right" ? current + 1 : 0;
-    best = Math.max(best, current);
-  }
-  return best;
-}
-
-/** Une barre par question, dans l'ordre : haute si elle est juste, moyenne si elle est fausse, basse si elle est passée. */
-export const AnswerStrip = memo(function AnswerStrip({ answers }: { answers: SessionAnswer[] }) {
+/**
+ * Une question par colonne. Juste : une marche de plus. Fausse ou passée : un palier.
+ * La hauteur à la fin est donc le score, et la ligne jaune la consigne.
+ */
+export function AnswerStairs({
+  answers,
+  onReplayed,
+  children,
+}: {
+  answers: SessionAnswer[];
+  onReplayed: () => void;
+  /** Texte à côté des trois nombres. */
+  children?: React.ReactNode;
+}) {
+  const total = answers.length;
+  const played = useReplay(total, onReplayed);
   const [pointed, setPointed] = useState<number | null>(null);
-  const lines = Math.ceil(answers.length / PER_LINE);
-  const columns = Math.ceil(answers.length / lines);
-  const streak = bestStreak(answers);
+  const goal = (GOAL_LEVEL / 100) * total;
+  const final = tallyUntil(answers, total);
+  const now = tallyUntil(answers, played);
+  /** Réponses justes avant chaque question. */
+  const before = answers.map((_, index) => tallyUntil(answers, index).right);
+  const reached = before.findIndex((right, index) => answers[index].result === "right" && right + 1 >= goal);
+  const missing = Math.ceil(goal) - final.right;
+  const x = (question: number) => (100 * question) / total;
+  // Un peu d'air au-dessus du sans-faute.
+  const y = (right: number) => 100 - (94 * right) / total;
+  const step = (index: number) =>
+    answers[index].result === "right"
+      ? `M${x(index)} ${y(before[index])}V${y(before[index] + 1)}H${x(index + 1)}`
+      : `M${x(index)} ${y(before[index])}H${x(index + 1)}`;
+  /** Le trait s'affine dans une longue séance ou sur téléphone, pour que les marches ne se touchent pas. */
+  const width = `clamp(3px, ${40 / total}cqi, 7px)`;
   const current = pointed === null ? undefined : answers[pointed];
   const point = (event: React.PointerEvent) => {
     const box = event.currentTarget.getBoundingClientRect();
-    const column = Math.floor(((event.clientX - box.left) / box.width) * columns);
-    const line = Math.floor(((event.clientY - box.top) / box.height) * lines);
-    const index = line * columns + column;
+    const index = Math.floor(((event.clientX - box.left) / box.width) * total);
     setPointed(index in answers ? index : null);
   };
+  const line = { vectorEffect: "non-scaling-stroke" as const };
+  /** Avec une ou deux questions, l'escalier ne dirait rien de plus que le nombre. */
+  const drawn = total > 2;
+  const number = "font-title font-extrabold tabular-nums text-slate-900 dark:text-white";
   return (
-    <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="text-sm font-bold text-slate-900 dark:text-white">Question par question</h2>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {current
-            ? `Question ${pointed! + 1}, ${current.group}\u00a0: ${wordOf(current.result, 1)}`
-            : streak > 1 && `Meilleure série\u00a0: ${streak} justes d'affilée`}
+    <div className="space-y-5">
+      <div className="relative">
+        <p className={`${number} ${drawn ? "absolute left-0 top-0" : ""} text-5xl sm:text-6xl leading-none`} aria-hidden>
+          {Math.round((100 * now.right) / total)}
+          <span className="text-3xl">&nbsp;%</span>
         </p>
+        <p className="sr-only">
+          {Math.round((100 * final.right) / total)} % de réussite : {describe(final)}. Consigne : {GOAL_LEVEL} %.
+        </p>
+        {drawn && (
+          <>
+            <div aria-hidden onPointerMove={point} onPointerDown={point} onPointerLeave={() => setPointed(null)} className="@container relative h-56 sm:h-64">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" strokeLinecap="round" className="absolute inset-0 w-full h-full overflow-visible">
+                {pointed !== null && <path d={`M${x(pointed)} 0H${x(pointed + 1)}V100H${x(pointed)}Z`} className="fill-slate-200/70 dark:fill-slate-800" />}
+                <path d="M0 100H100" strokeWidth={1.5} className="stroke-slate-300 dark:stroke-slate-700" style={line} />
+                <path d={`M0 ${y(goal)}H100`} strokeWidth={5} className="stroke-amber-400" style={line} />
+              </svg>
+              {/* La séance se rejoue : le cache s'ouvre vers la droite. Il déborde un peu, pour ne pas couper le bout des traits. */}
+              <div className="absolute -inset-3" style={{ clipPath: `inset(0 calc((100% - 1.5rem) * ${(1 - played / total).toFixed(4)}) 0 0)` }}>
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] overflow-visible"
+                >
+                  {STAIRS.map(({ id, stroke }) => (
+                    <path
+                      key={id}
+                      d={answers.map(({ result }, index) => (result === id ? step(index) : "")).join("")}
+                      className={stroke}
+                      // Une question passée est en pointillés : sans les couleurs, elle se distingue encore d'une question fausse.
+                      style={{ ...line, strokeWidth: width, strokeDasharray: id === "skipped" ? `0 calc(1.5 * ${width})` : undefined }}
+                    />
+                  ))}
+                </svg>
+              </div>
+              {/* À gauche, l'escalier est encore bas : il ne passe pas sur le texte. */}
+              <p style={{ top: `${y(goal)}%` }} className="absolute left-0 pt-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
+                Consigne : {GOAL_LEVEL}&nbsp;%
+              </p>
+            </div>
+            <div className="mt-2 min-h-5 flex items-baseline justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+              <span className="shrink-0">
+                <span className="max-sm:sr-only">Question </span>1
+              </span>
+              {/* Une seule ligne, coupée au besoin : le reste de la page ne bouge pas. */}
+              <span className="min-w-0 truncate sm:text-sm">
+                {current
+                  ? `Question ${pointed! + 1}\u00a0: ${wordOf(current.result, 1)}. ${current.group}`
+                  : played < total
+                    ? "\u00a0"
+                    : reached >= 0
+                      ? `Consigne atteinte à la question ${reached + 1}`
+                      : `À ${missing} ${missing > 1 ? "bonnes réponses" : "bonne réponse"} de la consigne`}
+              </span>
+              <span className="tabular-nums">{total}</span>
+            </div>
+          </>
+        )}
       </div>
-      <div
-        role="img"
-        aria-label={`${answers.length} questions dans l'ordre : ${describe(tallyUntil(answers, answers.length))}`}
-        onPointerMove={point}
-        onPointerDown={point}
-        onPointerLeave={() => setPointed(null)}
-        className="mt-3 grid gap-y-2"
-        style={{
-          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-          columnGap: `${SPACING / columns}%`,
-          maxWidth: `${columns * 2.6}rem`,
-        }}
-      >
-        {answers.map(({ result }, index) => {
-          const { fill, height } = resultOf(result);
-          return (
-            <span key={index} className="h-10 flex items-end">
-              <span
-                className={`answer-bar w-full rounded-[0.1875rem] transition-opacity ${fill} ${
-                  pointed === null || pointed === index ? "" : "opacity-40"
-                }`}
-                style={{ height, animationDelay: `${REPLAY_START + REPLAY_TIME * timeOf(index / answers.length)}ms` }}
-              />
-            </span>
-          );
-        })}
+
+      <div className="flex flex-col sm:flex-row sm:items-center gap-x-10 gap-y-5">
+        <ul className="shrink-0 flex gap-4" aria-hidden>
+          {RESULTS.map(({ id, badge, Icon }) => (
+            <li key={id} className="min-w-18">
+              <span className="flex items-center gap-2">
+                <span className={`w-6 h-6 grid place-content-center rounded-md ${badge}`}>
+                  <Icon className="w-3.5 h-3.5" strokeWidth={3.5} />
+                </span>
+                <span className={`${number} text-3xl leading-none`}>{Math.round(now[id])}</span>
+              </span>
+              <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">{wordOf(id, final[id])}</span>
+            </li>
+          ))}
+        </ul>
+        {children}
       </div>
     </div>
   );
-});
+}
 
 /* ---- Barres par partie ou par difficulté ---- */
 

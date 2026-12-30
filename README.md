@@ -48,7 +48,7 @@ npm run build      # vérifie et construit le site
 | Réglages de la séance (programme, chapitres, durée), après le clic sur l'accueil | `src/components/agent/SessionSetup.tsx`, `ProgramChoice.tsx`, `src/lib/agent-choice.ts` |
 | Écoles après l'ATS : places, frais, villes, autres voies | `src/lib/ecoles.ts` |
 | Tri des écoles, et test facultatif pour choisir (règles de classement) | `src/lib/orientation.ts`, `src/components/orientation/` |
-| Bilan de fin de séance : anneau, barres, animation | `src/components/agent/ResultCharts.tsx` |
+| Bilan de fin de séance : escalier des réponses, barres, animation (et anneau des vrais sujets d'anglais) | `src/components/agent/ResultCharts.tsx` |
 | Messages préparés pour l'IA (tuteur, correction de copie) | `src/lib/tutor.ts` |
 | Questions à valeurs aléatoires | `src/lib/dynamic-qcm.ts` |
 | Comptes et synchronisation entre appareils | `src/lib/comptes.ts`, `src/lib/sync.ts`, `src/app/compte/` |
