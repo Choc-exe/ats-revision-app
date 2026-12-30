@@ -42,6 +42,8 @@ npm run build      # vérifie et construit le site
 | Mise en page des PDF (marges, encadrés, sauts de page) | `src/app/globals.css` (« SUR PAPIER »), `src/components/mdx/PrintPdfButton.tsx` |
 | Accueil : séance du jour, programme | `src/components/home/` |
 | Accueil : courbe de l'année (niveau de chaque jour, séances, dates du concours) | `src/components/home/Timeline.tsx` |
+| Cartes : retournement, départ d'une carte notée | `src/components/modules/FlashcardDeck.tsx`, `src/app/globals.css` (« CARTES DE RÉVISION ») |
+| Cartes : petite courbe de chaque chapitre (facultative) | `src/lib/chapter-curves.ts` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Réglages de la séance (programme, chapitres, durée), après le clic sur l'accueil | `src/components/agent/SessionSetup.tsx`, `ProgramChoice.tsx`, `src/lib/agent-choice.ts` |
 | Écoles après l'ATS : places, frais, villes, autres voies | `src/lib/ecoles.ts` |

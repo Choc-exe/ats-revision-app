@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, Shuffle } from "lucide-react";
 import type { FlashcardItem } from "@/types/pedagogy";
 import {
@@ -12,6 +12,9 @@ import {
   type SrsRating,
 } from "@/lib/srs-storage";
 import { cardTier, orderCards } from "@/lib/priority";
+import { CHAPTER_CURVES } from "@/lib/chapter-curves";
+import { shortTitle } from "@/lib/curriculum";
+import { subjectStyle } from "@/lib/subject-style";
 import MathText from "@/components/mdx/MathText";
 import { ignoreShortcut } from "./QuestionCard";
 
@@ -38,6 +41,8 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
   const [queue, setQueue] = useState<string[]>(() => cards.map((card) => card.id));
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  /** Carte qui vient d'être notée : elle s'en va par-dessus la suivante, déjà en place. On n'attend jamais la fin du mouvement. */
+  const [gone, setGone] = useState<{ card: FlashcardItem; place: number; rating: SrsRating } | null>(null);
 
   const byId = useMemo(() => new Map(cards.map((card) => [card.id, card])), [cards]);
   const categories = useMemo(() => Array.from(new Set(cards.map((card) => card.category))), [cards]);
@@ -59,6 +64,7 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
       setQueue(ids);
       setIndex(0);
       setFlipped(false);
+      setGone(null);
     },
     [cards]
   );
@@ -71,11 +77,16 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
   }, [start, startWithDue, cards]);
 
   const card = byId.get(queue[index]);
+  /** La carte suivante se prépare à l'avance, cachée : ses formules sont prêtes quand son tour vient. */
+  const nextPlace = useDeferredValue(index + 1, 0);
+  const next = nextPlace > index ? byId.get(queue[nextPlace]) : undefined;
+  const chapterOf = (item: FlashcardItem) => `${item.subjectId ?? subjectId}/${item.chapterId ?? chapterId}`;
   const dueCount = cards.filter((item) => isDue(records[item.id])).length;
   const knownCount = cards.filter((item) => (records[item.id]?.intervalDays ?? 0) >= MASTERED_INTERVAL).length;
 
   const move = useCallback(
     (step: number) => {
+      setGone(null);
       setFlipped(false);
       setIndex((i) => Math.max(0, Math.min(queue.length - 1, i + step)));
     },
@@ -94,10 +105,11 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
       setRecords((all) => ({ ...all, [card.id]: updated }));
       // Une carte « À revoir » repasse à la fin de la série.
       if (rating === "again") setQueue((ids) => [...ids, card.id]);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setGone({ card, place: index, rating });
       setFlipped(false);
-      setIndex((i) => i + 1);
+      setIndex(index + 1);
     },
-    [card, subjectId, chapterId]
+    [card, index, subjectId, chapterId]
   );
 
   useEffect(() => {
@@ -170,12 +182,30 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
         </div>
       ) : (
         <>
-          <FlashcardFace
-            card={card}
-            flipped={flipped}
-            label={`Carte ${index + 1} / ${queue.length}`}
-            onFlip={() => setFlipped(!flipped)}
-          />
+          <div className="relative isolate mb-7">
+            {/* Le reste du paquet dépasse un peu dessous, jusqu'à la dernière carte. */}
+            {index < queue.length - 2 && <span aria-hidden className={`${UNDER} inset-x-5 -bottom-3`} />}
+            {index < queue.length - 1 && <span aria-hidden className={`${UNDER} inset-x-2.5 -bottom-1.5`} />}
+            {gone && (
+              <FlashcardFace
+                key={`${gone.place} ${gone.card.id}`}
+                card={gone.card}
+                chapter={chapterOf(gone.card)}
+                flipped
+                leaving={gone.rating}
+                onGone={() => setGone(null)}
+              />
+            )}
+            <FlashcardFace
+              key={`${index} ${card.id}`}
+              card={card}
+              chapter={chapterOf(card)}
+              flipped={flipped}
+              label={`Carte ${index + 1} / ${queue.length}`}
+              onFlip={() => setFlipped(!flipped)}
+            />
+            {next && <FlashcardFace key={`${nextPlace} ${next.id}`} card={next} chapter={chapterOf(next)} flipped={false} waiting />}
+          </div>
 
           <div className="flex items-stretch gap-2">
             <button
@@ -225,62 +255,118 @@ export default function FlashcardDeck({ cards, subjectId, chapterId, startWithDu
   );
 }
 
-/** Recto ou verso d'une carte. */
-export function FlashcardFace({
-  card,
-  flipped,
-  label,
-  onFlip,
-}: {
-  card: FlashcardItem;
-  flipped: boolean;
-  label: string;
-  onFlip: () => void;
-}) {
+/** Le texte d'une carte ne change pas : ses formules ne sont pas recalculées quand elle se retourne ou s'en va. */
+const CardText = memo(MathText);
+
+/** Bord d'une carte restée dans le paquet. */
+const UNDER = "absolute z-0 top-2 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900";
+
+/** Petite courbe du chapitre, dans le même dessin que le logo : en jaune, sa référence. */
+function ChapterCurve({ chapter }: { chapter: string }) {
+  const drawing = CHAPTER_CURVES[chapter];
+  if (!drawing) return null;
+  return (
+    <svg viewBox="7 3 146 94" fill="none" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="w-11 shrink-0 overflow-visible">
+      <path d={drawing.target} strokeWidth={7} className="stroke-amber-400" />
+      <path d={drawing.curve} className="stroke-(--tint)" />
+      {drawing.dots && <path d={drawing.dots} strokeWidth={14} className="stroke-amber-400" />}
+    </svg>
+  );
+}
+
+/** Une face de la carte. Celle qui est cachée ne se lit pas, même avec un lecteur d'écran. */
+function Side({ hidden, back = false, children }: { hidden: boolean; back?: boolean; children: React.ReactNode }) {
   return (
     <div
-      onClick={onFlip}
-      className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-sky-500 p-5 sm:p-8 min-h-[17.5rem] flex flex-col cursor-pointer shadow-sm"
+      aria-hidden={hidden}
+      inert={hidden}
+      className={`[grid-area:1/1] min-w-0 flex flex-col rounded-2xl border border-slate-300 dark:border-slate-700 group-hover:border-blue-400 dark:group-hover:border-sky-500 bg-white dark:bg-slate-900 p-5 sm:p-7 [backface-visibility:hidden] ${
+        back ? "[transform:rotateY(180deg)]" : "bristol"
+      }`}
     >
-      <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-        <span>
-          {label} · {card.category}
-        </span>
-        <span className="text-blue-600 dark:text-sky-400">{flipped ? "Réponse" : "Question"}</span>
-      </div>
+      {children}
+    </div>
+  );
+}
 
-      <div className="my-auto py-6">
-        {!flipped ? (
-          <div className="math-flow text-center text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
-            <MathText text={card.front} />
+/** Une carte de révision : elle se retourne pour montrer la réponse. */
+export function FlashcardFace({
+  card,
+  chapter,
+  flipped,
+  label = "",
+  waiting = false,
+  leaving,
+  onFlip,
+  onGone,
+}: {
+  card: FlashcardItem;
+  /** « matière/chapitre » : la carte dit d'où elle vient, utile quand un paquet mélange les chapitres. */
+  chapter: string;
+  flipped: boolean;
+  label?: string;
+  /** Prête mais cachée : c'est la prochaine du paquet. */
+  waiting?: boolean;
+  /** Note qui vient d'être donnée : la carte s'en va, sur le côté ou sous le paquet. */
+  leaving?: SrsRating;
+  onFlip?: () => void;
+  onGone?: () => void;
+}) {
+  const [subjectId, chapterId] = chapter.split("/");
+  const { text, tint } = subjectStyle(subjectId);
+  const head = (right: string) => (
+    <div className="flex items-center gap-3 border-b-2 border-(--tint) pb-3 text-xs text-slate-600 dark:text-slate-400">
+      <ChapterCurve chapter={chapter} />
+      <span className="min-w-0 leading-snug">
+        <strong className={`block text-sm ${text}`}>{shortTitle(subjectId, chapterId)}</strong>
+        {card.category}
+      </span>
+      <span className="ml-auto shrink-0 font-semibold tabular-nums">{right}</span>
+    </div>
+  );
+  const place = waiting
+    ? "absolute inset-0 overflow-hidden invisible"
+    : leaving
+      ? `absolute z-20 inset-x-0 top-0 pointer-events-none ${leaving === "again" ? "card-under" : "card-away"}`
+      : "relative z-10 cursor-pointer";
+  return (
+    <div onClick={onFlip} onAnimationEnd={onGone} aria-hidden={Boolean(leaving)} className={`group ${tint} ${place} [perspective:1800px]`}>
+      <div
+        className={`grid min-h-[19rem] transition-transform duration-[180ms] ease-out motion-reduce:transition-none [transform-style:preserve-3d] ${
+          flipped ? "[transform:rotateY(180deg)]" : ""
+        }`}
+      >
+        <Side hidden={flipped}>
+          {head(label)}
+          <div className="math-flow my-auto py-6 text-center text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed text-balance">
+            <CardText text={card.front} />
           </div>
-        ) : (
-          <div className="space-y-4">
+          <p className="text-center text-xs text-slate-600 dark:text-slate-400">
+            Touche la carte<span className="hidden sm:inline"> (ou la barre d&apos;espace)</span> pour voir la réponse
+          </p>
+        </Side>
+        <Side hidden={!flipped} back>
+          {head("Réponse")}
+          <div className="my-auto py-5 space-y-4">
             <div className="math-flow text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
-              <MathText text={card.back} />
+              <CardText text={card.back} />
             </div>
             {card.formula && (
               <div className="rounded-xl border border-red-200 dark:border-red-900/60 border-l-4 border-l-red-600 bg-red-50/40 dark:bg-red-950/25 p-3 text-slate-900 dark:text-white">
-                <MathText text={card.formula} displayMode />
+                <CardText text={card.formula} displayMode />
               </div>
             )}
             {card.tip && (
               <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3 text-sm flex items-start gap-2.5 text-amber-900">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <span className="math-flow min-w-0">
-                  <MathText text={card.tip} />
+                  <CardText text={card.tip} />
                 </span>
               </div>
             )}
           </div>
-        )}
+        </Side>
       </div>
-
-      {!flipped && (
-        <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-          Touche la carte<span className="hidden sm:inline"> (ou la barre d&apos;espace)</span> pour voir la réponse
-        </p>
-      )}
     </div>
   );
 }

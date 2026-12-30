@@ -389,6 +389,42 @@ html.dark .schema-canvas {
   }
 }
 /* =========================================================
+   CARTES DE RÉVISION : le quadrillage d'une fiche bristol, et le départ d'une carte notée.
+   Sue, elle part sur le côté. À revoir, elle passe sous le paquet. La suivante est déjà en place : rien ne fait attendre.
+   ========================================================= */
+.bristol {
+  --line: color-mix(in oklab, var(--tint) 9%, transparent);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
+  background-position: center;
+}
+/* Vers la gauche : à droite, la carte élargirait la page et ferait apparaître une barre de défilement. */
+@keyframes card-away {
+  to {
+    opacity: 0;
+    transform: translateX(-40%) rotate(-6deg);
+  }
+}
+.card-away {
+  animation: card-away 0.16s ease-in forwards;
+}
+@keyframes card-under {
+  50% {
+    z-index: 20;
+    transform: translateY(5rem) scale(0.97);
+  }
+  51% {
+    z-index: -1;
+  }
+  to {
+    z-index: -1;
+    transform: translateY(0.75rem) scale(0.95);
+  }
+}
+.card-under {
+  animation: card-under 0.2s ease-in-out forwards;
+}
+/* =========================================================
    QUESTIONNAIRE D'ORIENTATION : la question suivante arrive par la droite
    ========================================================= */
 @keyframes step-in {

@@ -236,7 +236,14 @@ export default function SessionRun({
 
       {item.kind === "card" && (
         <>
-          <FlashcardFace card={item.card} flipped={flipped} label="Carte" onFlip={() => setFlipped(!flipped)} />
+          <FlashcardFace
+            key={index}
+            card={item.card}
+            chapter={`${item.card.subjectId}/${item.card.chapterId}`}
+            flipped={flipped}
+            label="Question"
+            onFlip={() => setFlipped(!flipped)}
+          />
           {flipped ? (
             <div className="flex gap-2">
               {RATINGS.map((option) => (
