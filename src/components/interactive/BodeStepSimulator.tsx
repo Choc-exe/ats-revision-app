@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Segmented from "@/components/layout/Segmented";
 import { ResetButton, Results, Slider, Workbench } from "./controls";
-import Plot, { fmt, fmt3, GREEN, GREY, RED, type Tick } from "./Plot";
+import Plot, { fmt, fmt3, GREEN, GREY, SII, TARGET, type Tick } from "./Plot";
 
 const DEFAULTS = { K: 1, E0: 1, tau: 0.5, w0: 10, xi: 0.35 };
 const ORDERS = [
@@ -222,20 +222,21 @@ export default function BodeStepSimulator() {
                     },
                   ]
                 : []),
-              { color: RED, points: data.stepPoints },
+              { color: TARGET, width: 4, points: [[0, data.final], [data.tMax, data.final]] },
+              { color: SII, points: data.stepPoints },
             ]}
             marks={
               order === 1
                 ? [
-                    { x: tau, y: 0.632 * data.final, color: RED, label: "τ : 63 %" },
-                    { x: 3 * tau, y: 0.95 * data.final, color: GREEN, label: "3τ : 95 %" },
+                    { x: tau, y: 0.632 * data.final, color: SII, label: "τ : 63 %", side: "right" },
+                    { x: 3 * tau, y: 0.95 * data.final, color: GREEN, label: "3τ : 95 %", side: "right" },
                   ]
                 : data.overshoot > 0.0005
                   ? [
                       {
                         x: data.tPeak,
                         y: data.final * (1 + data.overshoot),
-                        color: RED,
+                        color: SII,
                         label: `D₁ = ${fmt(100 * data.overshoot, 1)} %`,
                       },
                     ]
@@ -260,7 +261,7 @@ export default function BodeStepSimulator() {
                   [2, data.db - 2 * data.slope],
                 ],
               },
-              { color: RED, points: data.logs.map((x) => [x, data.gain(x)]) },
+              { color: SII, points: data.logs.map((x) => [x, data.gain(x)]) },
             ]}
             marks={
               data.resonance
@@ -268,7 +269,7 @@ export default function BodeStepSimulator() {
                     {
                       x: Math.log10(data.resonance.w / data.wc),
                       y: data.resonance.db,
-                      color: RED,
+                      color: SII,
                       label: "résonance",
                       dropLine: false,
                     },
@@ -295,12 +296,12 @@ export default function BodeStepSimulator() {
                   [2, floor],
                 ],
               },
-              { color: RED, points: data.logs.map((x) => [x, data.phase(x)]) },
+              { color: SII, points: data.logs.map((x) => [x, data.phase(x)]) },
             ]}
-            marks={[{ x: 0, y: floor / 2, color: RED, label: `${wcName} : ${fmt(floor / 2)}°` }]}
+            marks={[{ x: 0, y: floor / 2, color: SII, label: `${wcName} : ${fmt(floor / 2)}°` }]}
           />
           <p className="max-lg:hidden text-xs text-slate-600 dark:text-slate-400">
-            Traits pleins rouges : courbes réelles. Tirets gris : asymptotes
+            Orange : courbes réelles. Jaune : valeur finale. Tirets gris : asymptotes
             {order === 1 ? " et tangente à l'origine" : ""}.
           </p>
         </>

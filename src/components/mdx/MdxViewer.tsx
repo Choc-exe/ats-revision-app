@@ -16,7 +16,7 @@ import { extractText } from "./extract-text";
 import { remarkHeadingIds, remarkFrench } from "./heading-ids";
 import { rehypeFormulaHtml, rehypeFormulaLines } from "./formula-lines";
 import { getChapterById, getSubjectById } from "@/lib/curriculum";
-import { subjectInk } from "@/lib/subject-style";
+import { subjectInk, subjectStyle } from "@/lib/subject-style";
 
 type Props<T> = React.HTMLAttributes<T>;
 
@@ -47,7 +47,8 @@ export const mdxComponents = {
       className="scroll-mt-20 text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 flex items-start gap-2.5"
       {...props}
     >
-      <span className="w-1.5 h-5 mt-1 rounded-full bg-blue-600 dark:bg-sky-400 inline-block shrink-0" />
+      {/* Trait à la couleur de la matière, donnée par la page (« tint ») */}
+      <span className="w-1.5 h-5 mt-1 rounded-full bg-[var(--tint,currentColor)] inline-block shrink-0" />
       <span className="min-w-0">{children}</span>
     </h2>
   ),
@@ -156,7 +157,7 @@ export default function MdxViewer({ source, variant, subjectId, chapterId }: Mdx
     <article
       data-print={variant}
       style={{ "--subject-ink": subjectInk(subjectId) } as React.CSSProperties}
-      className="print-article min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-10 text-base sm:text-[1.0625rem]"
+      className={`${subjectStyle(subjectId).tint} print-article min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 md:p-10 text-base sm:text-[1.0625rem]`}
     >
       {/* Titre imprimé en haut du PDF : à l'écran, il est déjà dans l'en-tête. */}
       <div className="print-title hidden">

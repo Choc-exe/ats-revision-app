@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import CriticalFormula from "@/components/mdx/CriticalFormula";
 import MathText from "@/components/mdx/MathText";
 import { Chip, ResetButton, Results, Slider, Workbench } from "./controls";
-import Plot, { BLUE, fmt, GREY, RED, type Curve, type Mark } from "./Plot";
+import Plot, { fmt, GREY, INK, MATHS, TARGET, type Curve, type Mark } from "./Plot";
 
 interface Equation {
   label: string;
@@ -82,13 +82,13 @@ export default function NewtonSimulator() {
   // De l'axe jusqu'à la courbe, puis le long de la tangente jusqu'à l'axe.
   const path: Curve[] = steps.slice(0, -1).flatMap((x, k) => [
     { color: GREY, dashed: true, points: [[x, 0], [x, f(x)]] },
-    { color: BLUE, points: [[x, f(x)], [steps[k + 1], 0]] },
+    { color: TARGET, width: 4, points: [[x, f(x)], [steps[k + 1], 0]] },
   ]);
   // Près de la solution, les points se confondent : seuls ceux qui se distinguent ont un nom.
   const marks: Mark[] = [];
   steps.forEach((x, k) => {
     if (marks.every((mark) => Math.abs(mark.x - x) > 0.07 * (xRange[1] - xRange[0])))
-      marks.push({ x, y: 0, color: BLUE, label: `x${"₀₁₂₃₄₅₆"[k]}`, dropLine: false, side: f(x) > 0 ? "below" : "above" });
+      marks.push({ x, y: 0, color: INK, label: `x${"₀₁₂₃₄₅₆"[k]}`, dropLine: false, side: f(x) > 0 ? "below" : "above" });
   });
   const ticks = (range: [number, number]) => {
     const wanted = (range[1] - range[0]) / 5;
@@ -146,13 +146,13 @@ export default function NewtonSimulator() {
           yTicks={ticks(yRange)}
           xLabel="x"
           zero
-          curves={[{ color: RED, points: curve }, ...path]}
+          curves={[...path, { color: MATHS, points: curve }]}
           marks={marks}
         />
       }
       details={
         <>
-          <p className="text-xs text-slate-600 dark:text-slate-400">Rouge : courbe de f. Bleu : tangentes. Tirets gris : on remonte de l&apos;axe à la courbe.</p>
+          <p className="text-xs text-slate-600 dark:text-slate-400">Violet : courbe de f. Jaune : tangentes. Tirets gris : on remonte de l&apos;axe à la courbe.</p>
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4">
             <h2 className="px-4 text-base font-extrabold text-slate-900 dark:text-white">Étape par étape</h2>
             <p className="px-4 text-sm text-slate-600 dark:text-slate-400">

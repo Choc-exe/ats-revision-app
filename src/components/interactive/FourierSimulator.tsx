@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import MathText from "@/components/mdx/MathText";
 import Segmented from "@/components/layout/Segmented";
 import { Chip, ResetButton, Results, Slider, Workbench } from "./controls";
-import Plot, { fmt, GREY, RED } from "./Plot";
+import Plot, { fmt, MATHS, TARGET } from "./Plot";
 
 const { PI } = Math;
 
@@ -159,8 +159,8 @@ export default function FourierSimulator() {
             xLabel="t"
             zero
             curves={[
-              { color: GREY, dashed: true, points: signal.exact },
-              { color: RED, points: data.points },
+              { color: TARGET, width: 4, points: signal.exact },
+              { color: MATHS, points: data.points },
             ]}
           />
           <Plot
@@ -178,7 +178,7 @@ export default function FourierSimulator() {
       }
       details={
         <>
-          <p className="text-xs text-slate-600 dark:text-slate-400">Trait plein rouge : somme de Fourier. Tirets gris : signal exact.</p>
+          <p className="text-xs text-slate-600 dark:text-slate-400">Violet : somme de Fourier. Jaune : signal exact.</p>
           <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             <h2 className="text-base font-extrabold text-slate-900 dark:text-white">Le calcul : {signal.label.toLowerCase()}</h2>
             <div className="math-flow text-base text-slate-900 dark:text-white">

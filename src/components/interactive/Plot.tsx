@@ -2,10 +2,14 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 
-export const RED = "#dc2626";
+/** Courbe étudiée, à la couleur de la matière. Le rouge reste aux formules à savoir. Le fond est clair, même en mode sombre. */
+export const SII = "#c2570c";
+export const MATHS = "#7008e7";
+/** Référence de la courbe : valeur finale, signal à approcher, tangente. En jaune, comme la consigne de l'accueil. */
+export const TARGET = "#ffb900";
 export const GREEN = "#16a34a";
 export const GREY = "#64748b";
-export const BLUE = "#2563eb";
+export const INK = "#334155";
 
 /** Nombre à la française, sans zéros inutiles : 1000, 12,5, 0,35. */
 export function fmt(value: number, decimals = 2): string {
@@ -19,6 +23,8 @@ export function fmt3(value: number): string {
 export interface Curve {
   color: string;
   dashed?: boolean;
+  /** Épaisseur du trait. Par défaut : 3, ou 1,8 en tirets. */
+  width?: number;
   points: [number, number][];
 }
 export interface Tick {
@@ -31,8 +37,8 @@ export interface Mark {
   color: string;
   label: string;
   dropLine?: boolean;
-  /** Texte centré au-dessus ou en dessous du point, au lieu d'à côté. */
-  side?: "above" | "below";
+  /** Place du texte : centré au-dessus ou en dessous du point, ou à droite et plus bas. Sans précision : à côté, un peu au-dessus. */
+  side?: "above" | "below" | "right";
 }
 
 interface PlotProps {
@@ -45,7 +51,7 @@ interface PlotProps {
   curves: Curve[];
   marks?: Mark[];
   band?: [number, number];
-  /** Bâtons partant de zéro, pour un spectre. */
+  /** Bâtons partant de zéro, pour un spectre (maths). */
   bars?: { x: number; y: number }[];
   /** Trace l'axe horizontal à y = 0, et pas seulement en bas. */
   zero?: boolean;
@@ -135,7 +141,7 @@ export default function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, cu
           </clipPath>
           <g clipPath={`url(#${clip})`}>
             {bars.map((bar) => (
-              <line key={bar.x} x1={toX(bar.x)} x2={toX(bar.x)} y1={toY(0)} y2={toY(bar.y)} stroke={RED} strokeWidth="5" />
+              <line key={bar.x} x1={toX(bar.x)} x2={toX(bar.x)} y1={toY(0)} y2={toY(bar.y)} stroke={MATHS} strokeWidth="5" />
             ))}
             {curves.map((curve, i) => (
               <path
@@ -143,14 +149,17 @@ export default function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, cu
                 d={path(curve.points)}
                 fill="none"
                 stroke={curve.color}
-                strokeWidth={curve.dashed ? 1.8 : 2.5}
+                strokeWidth={curve.width ?? (curve.dashed ? 1.8 : 3)}
+                strokeLinejoin="round"
                 strokeDasharray={curve.dashed ? "6 4" : undefined}
               />
             ))}
           </g>
           {marks.map((mark) => {
             const x = toX(mark.x);
-            const onRight = x < width * 0.6;
+            const onRight = mark.side === "right" || x < width * 0.6;
+            const centered = mark.side === "above" || mark.side === "below";
+            const under = mark.side === "below" || mark.side === "right";
             return (
               <g key={mark.label}>
                 {mark.dropLine !== false && (
@@ -158,9 +167,9 @@ export default function Plot({ title, xRange, yRange, xTicks, yTicks, xLabel, cu
                 )}
                 <circle cx={x} cy={toY(mark.y)} r="4" fill={mark.color} stroke="#fff" />
                 <text
-                  x={mark.side ? x : onRight ? x + 8 : x - 8}
-                  y={mark.side === "below" ? toY(mark.y) + 18 : Math.max(top + 10, toY(mark.y) - (mark.side ? 10 : 7))}
-                  textAnchor={mark.side ? "middle" : onRight ? "start" : "end"}
+                  x={centered ? x : onRight ? x + 8 : x - 8}
+                  y={under ? toY(mark.y) + 18 : Math.max(top + 10, toY(mark.y) - (centered ? 10 : 7))}
+                  textAnchor={centered ? "middle" : onRight ? "start" : "end"}
                   fontSize="12"
                   fontWeight="700"
                   fill={mark.color}
