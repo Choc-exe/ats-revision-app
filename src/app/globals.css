@@ -6,6 +6,8 @@
 /* Police du site (chargée dans src/app/font.ts) */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Titre et grands nombres de l'accueil (chargée dans src/app/title-font.ts) */
+  --font-title: var(--font-national-park), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Réponses fausses dans les graphiques : un rouge moins vif que celui des boutons, car il couvre plus de surface */
   --color-missed: #e04545;
 }
@@ -364,6 +366,25 @@ html.dark .schema-canvas {
 @media print, (prefers-reduced-motion: reduce) {
   .answer-bar,
   .result-bar {
+    animation: none;
+  }
+}
+/* =========================================================
+   ACCUEIL : la courbe de l'année se trace de la rentrée aux écrits. Les nombres, eux, sont là tout de suite.
+   ========================================================= */
+@keyframes year-draw {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% 0);
+  }
+}
+.year-draw {
+  animation: year-draw 0.6s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .year-draw {
     animation: none;
   }
 }

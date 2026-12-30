@@ -155,6 +155,7 @@ export function cleanProgress(data: Record<string, unknown>) {
     results: records(data.results, cleanResult),
     ds: records(data.ds, cleanDs),
     sessions: records(data.sessions, cleanSession, /^\d+$/),
+    levels: records(data.levels, (level) => number(level, 0, 100), /^20\d{2}-[01]\d-[0-3]\d$/),
     // « english » : ancien nom de « seen ».
     seen: records(data.seen ?? data.english, past),
     later: records(data.later, past),

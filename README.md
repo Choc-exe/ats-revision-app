@@ -40,7 +40,8 @@ npm run build      # vérifie et construit le site
 | Flèche des listes déroulantes | `src/app/globals.css` (« Listes déroulantes ») |
 | Formules des cours : coupure sur téléphone, écriture d'un seul bloc (construction plus rapide) | `src/components/mdx/formula-lines.ts` |
 | Mise en page des PDF (marges, encadrés, sauts de page) | `src/app/globals.css` (« SUR PAPIER »), `src/components/mdx/PrintPdfButton.tsx` |
-| Accueil : séance du jour, frise du concours, programme | `src/components/home/` |
+| Accueil : séance du jour, programme | `src/components/home/` |
+| Accueil : courbe de l'année (niveau de chaque jour, séances, dates du concours) | `src/components/home/Timeline.tsx` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
 | Réglages de la séance (programme, chapitres, durée), après le clic sur l'accueil | `src/components/agent/SessionSetup.tsx`, `ProgramChoice.tsx`, `src/lib/agent-choice.ts` |
 | Écoles après l'ATS : places, frais, villes, autres voies | `src/lib/ecoles.ts` |

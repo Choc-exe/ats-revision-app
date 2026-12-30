@@ -6,6 +6,7 @@ import { getBackground, type Profile } from "@/lib/profile";
 import {
   chapterKey,
   chapterLevel,
+  GOAL_LEVEL,
   isDue,
   LATER_DAYS,
   type ChapterResult,
@@ -364,13 +365,13 @@ export function sessionFor(data: AgentData, choice: AgentChoice): { mode: Progra
 }
 
 /**
- * Rythme pour amener les chapitres à 60 %.
+ * Rythme pour amener les chapitres à la consigne (`GOAL_LEVEL`).
  * Avant la rentrée, l'objectif est le premier semestre ; ensuite, tout le programme avant l'écrit.
  */
 export function weeklyPace(states: ChapterState[], session: Session, now = Date.now()) {
   const ahead = now < new Date(session.schoolStart).getTime();
   const goal = ahead ? states.filter((state) => state.semester === 1) : states;
-  const remaining = goal.filter((state) => state.level < 60).length;
+  const remaining = goal.filter((state) => state.level < GOAL_LEVEL).length;
   const target = new Date(ahead ? session.schoolStart : session.writtenStart).getTime();
   const weeks = Math.max(0, Math.floor((target - now) / (7 * DAY)));
   return { ahead, total: goal.length, remaining, weeks, perWeek: weeks > 0 ? Math.ceil(remaining / weeks) : remaining };

@@ -8,6 +8,8 @@ const MISTAKES_KEY = "ats-major-mistakes-v1";
 const RESULTS_KEY = "ats-results-v1";
 const DS_KEY = "ats-ds-v1";
 const SESSIONS_KEY = "ats-sessions-v1";
+/** Niveau moyen du programme, un nombre par jour : la courbe de l'accueil. */
+const LEVELS_KEY = "ats-levels-v1";
 const LATER_KEY = "ats-later-v1";
 /** Le nom date de l'onglet Anglais ; il est gardé pour ne pas perdre ce qui est déjà enregistré. */
 const SEEN_KEY = "ats-english-seen-v1";
@@ -337,6 +339,19 @@ export function saveSession(session: SessionRecord) {
   write(SESSIONS_KEY, { ...read<SessionRecord>(SESSIONS_KEY), [session.date]: session });
 }
 
+/** Niveau à atteindre dans chaque chapitre avant les écrits : la consigne. */
+export const GOAL_LEVEL = 60;
+
+/** Niveau moyen de chaque jour, du plus ancien au plus récent : [« 2026-12-30 », 33.4]. */
+export const getLevels = () => Object.entries(read<number>(LEVELS_KEY)).sort(([a], [b]) => a.localeCompare(b));
+
+/** Garde le meilleur niveau du jour. */
+export function saveLevel(level: number, date = new Date()) {
+  const day = date.toLocaleDateString("sv-SE");
+  const levels = read<number>(LEVELS_KEY);
+  if (level > (levels[day] ?? 0)) write(LEVELS_KEY, { ...levels, [day]: level });
+}
+
 /** Niveau d'un chapitre de 0 à 100 : moyenne des cartes sues, du score de QCM et du DS s'il est noté. */
 export function chapterLevel(
   subjectId: string,
@@ -359,7 +374,7 @@ export function chapterLevel(
 
 // ---------------------------------------------------------------- Sauvegarde et fusion
 
-const PROGRESS_KEYS = [SRS_KEY, MISTAKES_KEY, RESULTS_KEY, DS_KEY, SESSIONS_KEY, LATER_KEY, SEEN_KEY, CLEARED_KEY];
+const PROGRESS_KEYS = [SRS_KEY, MISTAKES_KEY, RESULTS_KEY, DS_KEY, SESSIONS_KEY, LEVELS_KEY, LATER_KEY, SEEN_KEY, CLEARED_KEY];
 /** Travail en cours et derniers réglages : pas synchronisés, mais la personne suivante ne doit pas les trouver. */
 const LOCAL_KEYS = ["ats-exam-current-v1", "ats-agent-v1", "ats-english-choice-v1", "ats-annales-anglais-v1", "ats-annales-corrigees-v1", "ats-kholle-v1", "ats-last-page-v1", "ats-orientation-v1"];
 const QCM_SESSION = "ats-qcm-session:";
@@ -375,6 +390,7 @@ export function exportProgress(): string {
     results: getChapterResults(),
     ds: getDsRecords(),
     sessions: read<SessionRecord>(SESSIONS_KEY),
+    levels: read<number>(LEVELS_KEY),
     seen: getSeenQuestions(),
     later: getLaterChapters(),
     cleared: read<number>(CLEARED_KEY),
@@ -395,9 +411,9 @@ export function clearProgress() {
   clearProfile();
 }
 
-/** Garde la date la plus récente pour chaque clé. */
-function mergeDates(current: Record<string, number>, added: Record<string, number>): Record<string, number> {
-  for (const [id, date] of Object.entries(added)) current[id] = Math.max(date, current[id] ?? 0);
+/** Garde la plus grande valeur pour chaque clé : la date la plus récente, ou le meilleur niveau du jour. */
+function mergeMax(current: Record<string, number>, added: Record<string, number>): Record<string, number> {
+  for (const [id, value] of Object.entries(added)) current[id] = Math.max(value, current[id] ?? 0);
   return current;
 }
 
@@ -427,7 +443,7 @@ export function importProgress(json: string): { cards: number; mistakes: number 
   }
 
   // Erreurs : la plus récente ; à égalité, celle qui a le plus de réussites. Une erreur effacée ne revient pas.
-  const cleared = mergeDates(read<number>(CLEARED_KEY), added.cleared);
+  const cleared = mergeMax(read<number>(CLEARED_KEY), added.cleared);
   const mistakes = getMistakesBook();
   for (const [id, record] of Object.entries(added.mistakes)) {
     const own = mistakes[id];
@@ -462,8 +478,9 @@ export function importProgress(json: string): { cards: number; mistakes: number 
     write(RESULTS_KEY, results);
     write(DS_KEY, ds);
     write(SESSIONS_KEY, { ...added.sessions, ...read<SessionRecord>(SESSIONS_KEY) });
-    write(SEEN_KEY, mergeDates(getSeenQuestions(), added.seen));
-    write(LATER_KEY, mergeDates(getLaterChapters(), added.later));
+    write(LEVELS_KEY, mergeMax(read<number>(LEVELS_KEY), added.levels));
+    write(SEEN_KEY, mergeMax(getSeenQuestions(), added.seen));
+    write(LATER_KEY, mergeMax(getLaterChapters(), added.later));
     saveProfile({ session: profile.session ?? saved.session, background: profile.background ?? saved.background });
   } finally {
     merging = false;

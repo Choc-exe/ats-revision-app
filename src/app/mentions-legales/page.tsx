@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Mentions légales et confidentialité" };
 
-const UPDATED = "29 décembre 2026";
+const UPDATED = "30 décembre 2026";
 
 function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
@@ -83,9 +83,9 @@ export default function LegalPage() {
 
       <Section title="Sans compte, ta progression reste chez toi">
         <p>
-          Tes cartes, tes erreurs, tes notes et tes réglages sont enregistrés dans ton navigateur et ne sont pas envoyés au
-          site. Comme pour tout site, l&apos;hébergeur reçoit l&apos;adresse IP de ton appareil pour t&apos;envoyer les
-          pages et bloquer les attaques.
+          Tes cartes, tes erreurs, tes notes, ton niveau de chaque jour et tes réglages sont enregistrés dans ton navigateur
+          et ne sont pas envoyés au site. Comme pour tout site, l&apos;hébergeur reçoit l&apos;adresse IP de ton appareil
+          pour t&apos;envoyer les pages et bloquer les attaques.
         </p>
       </Section>
 
@@ -99,7 +99,7 @@ export default function LegalPage() {
             ],
             [
               "Ta progression",
-              "cartes, erreurs, notes, séances, session du concours et diplôme choisis. Gardée jusqu'à ce que tu l'effaces, ou un an après ta dernière connexion.",
+              "cartes, erreurs, notes, séances, niveau moyen de chaque jour, session du concours et diplôme choisis. Gardée jusqu'à ce que tu l'effaces, ou un an après ta dernière connexion.",
             ],
             [
               "Tes appareils connectés",
