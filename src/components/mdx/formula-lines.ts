@@ -115,3 +115,43 @@ export function rehypeFormulaLines() {
   };
   return (tree: HastNode) => visit(tree, false);
 }
+
+const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+const escapeHtml = (value: string) => value.replace(/[&<>"]/g, (character) => ESCAPES[character]);
+const ATTRIBUTES: Record<string, string> = { className: "class", ariaHidden: "aria-hidden" };
+
+function toHtml(node: HastNode): string {
+  if (node.type === "text") return escapeHtml(node.value ?? "");
+  const attributes = Object.entries(node.properties ?? {})
+    .map(([name, value]) => ` ${ATTRIBUTES[name] ?? name}="${escapeHtml(Array.isArray(value) ? value.join(" ") : String(value))}"`)
+    .join("");
+  const start = `<${node.tagName}${attributes}>`;
+  return node.tagName === "wbr" ? start : `${start}${(node.children ?? []).map(toHtml).join("")}</${node.tagName}>`;
+}
+
+/**
+ * Écrit chaque formule d'un seul bloc (composant « Formula » de MdxViewer.tsx) au lieu d'un élément React par symbole.
+ * La page affichée est la même, mais le site se construit bien plus vite et le téléphone a moins de calculs à faire.
+ */
+export function rehypeFormulaHtml() {
+  const attribute = (name: string, value: string) => ({ type: "mdxJsxAttribute", name, value });
+  const visit = (node: HastNode) => {
+    node.children = node.children?.map((child) => {
+      if (!has(child, "katex") && !has(child, "katex-display")) {
+        visit(child);
+        return child;
+      }
+      return {
+        type: "mdxJsxTextElement",
+        name: "Formula",
+        attributes: [
+          attribute("className", classesOf(child).join(" ")),
+          attribute("html", (child.children ?? []).map(toHtml).join("")),
+          attribute("text", textOf(child)),
+        ],
+        children: [],
+      };
+    });
+  };
+  return visit;
+}

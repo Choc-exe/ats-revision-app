@@ -14,7 +14,7 @@ import Choix from "./Choix";
 import ScrollHints from "./ScrollHints";
 import { extractText } from "./extract-text";
 import { remarkHeadingIds, remarkFrench } from "./heading-ids";
-import { rehypeFormulaLines } from "./formula-lines";
+import { rehypeFormulaHtml, rehypeFormulaLines } from "./formula-lines";
 import { getChapterById, getSubjectById } from "@/lib/curriculum";
 import { subjectInk } from "@/lib/subject-style";
 
@@ -36,6 +36,9 @@ export const mdxComponents = {
   SchemaPlaceholder,
   DsSolution,
   Choix,
+  Formula: ({ className, html }: { className: string; html: string; text: string }) => (
+    <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
+  ),
 
   // Le titre du chapitre est déjà dans l'en-tête de la page.
   h1: () => null,
@@ -127,7 +130,7 @@ export const mdxComponents = {
 export const mdxOptions = {
   mdxOptions: {
     remarkPlugins: [remarkGfm, remarkMath, remarkFrench, remarkHeadingIds],
-    rehypePlugins: [[rehypeKatex, { strict: false }], rehypeFormulaLines],
+    rehypePlugins: [[rehypeKatex, { strict: false }], rehypeFormulaLines, rehypeFormulaHtml],
   },
 } as React.ComponentProps<typeof MDXRemote>["options"];
 

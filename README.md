@@ -38,7 +38,7 @@ npm run build      # vérifie et construit le site
 | Largeur des pages, taille du site sur un grand écran | `src/app/globals.css` (`.page-narrow`, `.page-wide`, `.page-full`, `.chapter-width`, `html`) |
 | Boutons de choix avec la pastille qui glisse, fenêtres | `src/components/layout/Segmented.tsx`, `Dialog.tsx` |
 | Flèche des listes déroulantes | `src/app/globals.css` (« Listes déroulantes ») |
-| Coupure des grandes formules sur téléphone | `src/components/mdx/formula-lines.ts` |
+| Formules des cours : coupure sur téléphone, écriture d'un seul bloc (construction plus rapide) | `src/components/mdx/formula-lines.ts` |
 | Mise en page des PDF (marges, encadrés, sauts de page) | `src/app/globals.css` (« SUR PAPIER »), `src/components/mdx/PrintPdfButton.tsx` |
 | Accueil : séance du jour, frise du concours, programme | `src/components/home/` |
 | Règles de choix de l'agent de révision (coefficients, durées) | `src/lib/agent.ts` |
