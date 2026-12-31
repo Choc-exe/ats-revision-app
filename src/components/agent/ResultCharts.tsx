@@ -245,7 +245,7 @@ export function AnswerStairs({
   const line = { vectorEffect: "non-scaling-stroke" as const };
   /** Avec une ou deux questions, l'escalier ne dirait rien de plus que le nombre. */
   const drawn = total > 2;
-  const number = "font-title font-extrabold tabular-nums text-slate-900 dark:text-white";
+  const number = "font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white";
   return (
     <div className="space-y-5">
       <div className="relative">

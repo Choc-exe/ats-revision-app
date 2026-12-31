@@ -10,7 +10,7 @@ export interface ChapterMeta {
   id: string;
   number: string;
   title: string;
-  /** Titre plus court, pour les cartes et l'accueil. Absent : « title » convient. */
+  /** Titre plus court, pour les cartes. Absent : « title » convient. */
   short?: string;
   semester: 1 | 2;
   /** Sessions du concours concernées, pour un chapitre qui change chaque année. Absent : toutes. */

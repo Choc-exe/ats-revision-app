@@ -6,7 +6,6 @@ import { RotateCcw } from "lucide-react";
 import { formatDuration } from "@/lib/ds";
 import { sessionPrompt } from "@/lib/tutor";
 import AiLinks from "@/components/pedagogy/AiLinks";
-import { titleFont } from "@/app/title-font";
 import { AnswerStairs, GroupBars, totalOf, type Group } from "./ResultCharts";
 import type { SessionAnswer, SessionSummary } from "./SessionRun";
 
@@ -76,9 +75,9 @@ export default function SessionResult({
 
   return (
     <>
-      <section className={`${titleFont.variable} rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-6`}>
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-6">
         <header>
-          <h1 className="font-title text-2xl font-extrabold text-slate-900 dark:text-white">Bilan de la séance</h1>
+          <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">Bilan de la séance</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">{describeSession(summary)}</p>
         </header>
         {answers.length > 0 && (

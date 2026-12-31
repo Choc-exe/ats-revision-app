@@ -4,7 +4,7 @@ import type { ChapterMeta, SubjectMeta } from "@/types/pedagogy";
  * Menu du site. « id » est le nom du dossier dans content/<matière>/.
  * Pour changer l'ordre des chapitres (par exemple selon la progression de la classe),
  * il suffit de déplacer les lignes : les dossiers et la progression enregistrée ne changent pas.
- * « short » est un titre plus court, pour les cartes et l'accueil. Sans lui, c'est « title » qui s'affiche. « \u00ad » : coupure possible.
+ * « short » est un titre plus court, pour les cartes. Sans lui, c'est « title » qui s'affiche. « \u00ad » : coupure possible.
  * « sessions » réserve un chapitre à certaines sessions du concours : l'agent ne le propose pas pour les autres.
  */
 export const ATS_CURRICULUM: SubjectMeta[] = [

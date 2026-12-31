@@ -6,8 +6,6 @@
 /* Police du site (chargée dans src/app/font.ts) */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Titre et grands nombres de la séance du jour et de son bilan (chargée dans src/app/title-font.ts) */
-  --font-title: var(--font-national-park), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Réponses fausses dans les graphiques : un rouge moins vif que celui des boutons, car il couvre plus de surface */
   --color-missed: #e04545;
 }
